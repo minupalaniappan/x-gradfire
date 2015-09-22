@@ -12,7 +12,7 @@ CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
  CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
  term_month smallint,
- crn smallint,
+ crn int,
  units smallint,
  subject varchar(3),
  max_enrollment smallint,
