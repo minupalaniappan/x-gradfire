@@ -36,7 +36,6 @@ CREATE TABLE ge_areas (id SERIAL, shorthand varchar(4), name text,
  thursday boolean,
  friday boolean,
  saturday boolean,
- sunday boolean,
  PRIMARY KEY (id),
  FOREIGN KEY (instructor_id) REFERENCES instructors(id)
 );
