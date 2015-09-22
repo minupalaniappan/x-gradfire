@@ -2,13 +2,14 @@
 
 CREATE DATABASE davis_course_search;
 \c davis_course_search
-CREATE TABLE ge_areas (id int, shorthand varchar(4), name text,
- PRIMARY KEY (id));
 
- CREATE TABLE instructors (id int, name text,
- PRIMARY KEY (id));
+CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
+grant all privileges on database davis_course_search to dcs;
 
- CREATE TABLE courses (id int,
+CREATE TABLE ge_areas (id SERIAL PRIMARY KEY, shorthand varchar(4), name text);
+CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
+
+ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
  term_month smallint,
  crn smallint,
@@ -18,26 +19,27 @@ CREATE TABLE ge_areas (id int, shorthand varchar(4), name text,
  number smallint,
  title text,
  available_seats smallint,
- instructor_id int,
+ instructor_id int REFERENCES instructors(id),
  description text,
- meeting_location text,
- start_time smallint,
- end_time smallint,
  section text, 
  drop_time smallint,
- prerequesites text,
- monday boolean,
- tuesday boolean,
- wednesday boolean,
- thursday boolean,
- friday boolean,
- saturday boolean,
- sunday boolean,
- PRIMARY KEY (id),
- FOREIGN KEY (instructor_id) REFERENCES instructors(id)
+ prerequesites text
 );
 
-CREATE TABLE courses_ge_areas (course_id int,
- ge_area_id int,
- FOREIGN KEY (course_id) REFERENCES courses(id),
- FOREIGN KEY (ge_area_id) REFERENCES ge_areas(id));
+CREATE TABLE meetings (id SERIAL PRIMARY KEY,
+	course_id int REFERENCES courses(id),
+	start_time time,
+	end_time time,
+	location text,
+	monday boolean,
+	tuesday boolean,
+	wednesday boolean,
+	thursday boolean,
+	friday boolean,
+	saturday boolean);
+
+CREATE TABLE courses_ge_areas (course_id int REFERENCES courses(id),
+ ge_area_id int REFERENCES ge_areas(id));
+
+CREATE TABLE courses_meetings (course_id int REFERENCES courses(id),
+meeting_id int REFERENCES meetings);
