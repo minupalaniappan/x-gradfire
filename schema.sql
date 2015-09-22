@@ -24,23 +24,29 @@ CREATE TABLE ge_areas (id SERIAL, shorthand varchar(4), name text,
  available_seats smallint,
  instructor_id int,
  description text,
- meeting_location text,
- start_time smallint,
- end_time smallint,
  section text, 
  drop_time smallint,
- prerequesites text,
- monday boolean,
- tuesday boolean,
- wednesday boolean,
- thursday boolean,
- friday boolean,
- saturday boolean,
+ prerequesites text
  PRIMARY KEY (id),
  FOREIGN KEY (instructor_id) REFERENCES instructors(id)
 );
+
+CREATE TABLE meetings (id SERIAL,
+	course_id int FOREIGN KEY REFERENCES courses(id),
+	start_time time,
+	end_time time,
+	location text,
+	monday boolean,
+	tuesday boolean,
+	wednesday boolean,
+	thursday boolean,
+	friday boolean,
+	saturday boolean);
 
 CREATE TABLE courses_ge_areas (course_id int,
  ge_area_id int,
  FOREIGN KEY (course_id) REFERENCES courses(id),
  FOREIGN KEY (ge_area_id) REFERENCES ge_areas(id));
+
+CREATE TABLE courses_meetings (course_id int FOREIGN KEY REFERENCES courses(id),
+meeting_id int FOREIGN KEY REFERENCES meetings
