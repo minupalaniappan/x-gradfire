@@ -6,13 +6,13 @@ CREATE DATABASE davis_course_search;
 CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
 grant all privileges on database davis_course_search to dcs;
 
-CREATE TABLE ge_areas (id int, shorthand varchar(4), name text,
+CREATE TABLE ge_areas (id SERIAL, shorthand varchar(4), name text,
  PRIMARY KEY (id));
 
- CREATE TABLE instructors (id int, name text,
+ CREATE TABLE instructors (id SERIAL, name text,
  PRIMARY KEY (id));
 
- CREATE TABLE courses (id int,
+ CREATE TABLE courses (id SERIAL,
  term_year smallint,
  term_month smallint,
  crn smallint,
