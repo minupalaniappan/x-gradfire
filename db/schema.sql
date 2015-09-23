@@ -4,8 +4,8 @@ CREATE DATABASE davis_course_search;
 \c davis_course_search
 
 CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
-grant all privileges on database davis_course_search to dcs;
-
+GRANT ALL PRIVILEGES on database davis_course_search to dcs;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs; 
 CREATE TABLE ge_areas (id SERIAL PRIMARY KEY, shorthand varchar(4), name text);
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
