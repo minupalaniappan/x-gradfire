@@ -9,10 +9,10 @@ grant all privileges on database davis_course_search to dcs;
 CREATE TABLE ge_areas (id SERIAL PRIMARY KEY, shorthand varchar(4), name text);
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
- CREATE TABLE courses (id SERIAL PRIMARY KEY,
+CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
  term_month smallint,
- crn smallint,
+ crn varchar(10),
  units smallint,
  subject varchar(3),
  max_enrollment smallint,
