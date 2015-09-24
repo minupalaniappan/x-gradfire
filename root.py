@@ -1,6 +1,22 @@
-from flask import Flask
-from flask import render_template
+#imports
+import time
+from sqlite3 import dbapi2 as sqlite3
+from hashlib import md5
+from datetime import datetime
+from flask import Flask, request, session, url_for, redirect, \
+     render_template, abort, g, flash, _app_ctx_stack
+from werkzeug import check_password_hash, generate_password_hash
+
 app = Flask(__name__)
+app.config.from_object(__name__)
+app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
+
+# configuration
+#DATABASE = '/tmp/flaskr.db'
+#DEBUG = True
+#SECRET_KEY = 'development key'
+#USERNAME = 'admin'
+#PASSWORD = 'default'
 
 @app.route("/")
 def hello():
