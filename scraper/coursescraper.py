@@ -9,6 +9,22 @@ logger.addHandler(logging.StreamHandler(sys.stderr))
 conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 cur = conn.cursor()
 
+def get_instructor_id(instructor_name):
+    cur.execute("""INSERT INTO instructors (name)
+        SELECT %(name)s 
+        WHERE
+        NOT EXISTS (
+            SELECT name FROM instructors WHERE name = %(name)s
+        ) RETURNING id; """, {'name': instructor_name})
+    
+    new_instructor_row = cur.fetchone()
+    if not new_instructor_row:
+        # Fetch existing instructor row
+        cur.execute("SELECT id FROM instructors WHERE name = %s", (instructor_name,))
+        return cur.fetchone()[0]
+    
+    return new_instructor_row[0]
+
 def insert_course(course):
     query_fields = {
         'term_year': course.term.year , 
@@ -19,7 +35,6 @@ def insert_course(course):
         'number': course.number,
         'title': course.title,
         'available_seats' : course.available_seats,
-        'instructor_id': 0,
         'description': course.description,
         'section': course.section ,
         'drop_time': course.drop_time,
@@ -31,6 +46,7 @@ def insert_course(course):
     else:
         query_fields['units_low'] = query_fields['units_hi'] = course.units
 
+    query_fields['instructor_id'] = get_instructor_id(course.instructor)
     db_result = cur.execute("""INSERT INTO courses 
         (term_year,
         term_month,
@@ -64,12 +80,15 @@ def insert_course(course):
         %(prerequesites)s);
         """, query_fields)
 
-    import pdb;pdb.set_trace()
+    conn.commit()
 
-def scrape_course_detail(term):
+def scrape_course_detail(term, start_subject=None):
     r = Registrar()    
 
     for subject in SUBJECTS:
+        if start_subject and subject < start_subject:
+            continue
+
         crns = r.course_query(term, subject=subject)
         logger.debug('query subject {}'.format(subject))
         for crn in crns:
@@ -79,7 +98,12 @@ def scrape_course_detail(term):
 
 
 def main():
-    scrape_course_detail(Term(2015, 'fall'))
+    try:
+        start_subject = sys.argv[1]
+    except IndexError:
+        start_subject = None
+    
+    scrape_course_detail(Term(2015, 'fall'), start_subject)
 
 if __name__ == "__main__":
     main()
