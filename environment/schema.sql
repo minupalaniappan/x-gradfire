@@ -3,10 +3,6 @@
 CREATE DATABASE davis_course_search;
 \c davis_course_search
 
-CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
-GRANT ALL PRIVILEGES on database davis_course_search to dcs;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs; 
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dcs; 
 CREATE TABLE ge_areas (id SERIAL PRIMARY KEY, shorthand varchar(4), name text);
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
@@ -18,7 +14,7 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  units_hi smallint,
  subject varchar(3),
  max_enrollment smallint,
- number smallint,
+ number varchar(4),
  title text,
  available_seats smallint,
  instructor_id int REFERENCES instructors(id),
@@ -45,3 +41,8 @@ CREATE TABLE courses_ge_areas (course_id int REFERENCES courses(id),
 
 CREATE TABLE courses_meetings (course_id int REFERENCES courses(id),
 meeting_id int REFERENCES meetings);
+
+CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
+GRANT ALL PRIVILEGES on database davis_course_search to dcs;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs; 
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dcs; 
