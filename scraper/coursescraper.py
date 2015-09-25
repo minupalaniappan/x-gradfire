@@ -17,19 +17,19 @@ def get_instructor_id(instructor_name):
             SELECT name FROM instructors WHERE name = %(name)s
         ) RETURNING id; """, {'name': instructor_name})
     
-    new_instructor_row = cur.fetchone()
-    if not new_instructor_row:
-        # Fetch existing instructor row
+    inserted_instructor_row = cur.fetchone()
+    if not inserted_instructor_row:
+        # instructor already exists in table
         cur.execute("SELECT id FROM instructors WHERE name = %s", (instructor_name,))
         return cur.fetchone()[0]
     
-    return new_instructor_row[0]
+    return inserted_instructor_row[0]
 
 def insert_course(course):
-    query_fields = {
+    course_fields = {
         'term_year': course.term.year , 
         'term_month': course.term.session.value,
-        'crn': course.crn ,
+        'crn': course.crn,
         'subject': SUBJECT_CODES_BY_NAME[course.subject],
         'max_enrollment': course.max_enrollment,
         'number': course.number,
@@ -42,11 +42,11 @@ def insert_course(course):
     }
     
     if isinstance(course.units, tuple):
-        query_fields['units_low'], query_fields['units_hi'] = course.units
+        course_fields['units_low'], course_fields['units_hi'] = course.units
     else:
-        query_fields['units_low'] = query_fields['units_hi'] = course.units
+        course_fields['units_low'] = course_fields['units_hi'] = course.units
 
-    query_fields['instructor_id'] = get_instructor_id(course.instructor)
+    course_fields['instructor_id'] = get_instructor_id(course.instructor)
     db_result = cur.execute("""INSERT INTO courses 
         (term_year,
         term_month,
@@ -63,7 +63,7 @@ def insert_course(course):
         section,
         drop_time,
         prerequesites) 
-        VALUES (%(term_year)s,
+        SELECT %(term_year)s,
         %(term_month)s,
         %(crn)s,
         %(units_low)s,
@@ -77,8 +77,11 @@ def insert_course(course):
         %(description)s,
         %(section)s,
         %(drop_time)s,
-        %(prerequesites)s);
-        """, query_fields)
+        %(prerequesites)s
+        WHERE NOT EXISTS (
+            SELECT 1 FROM courses WHERE 
+                term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
+        );""", course_fields)
 
     conn.commit()
 
@@ -95,7 +98,6 @@ def scrape_course_detail(term, start_subject=None):
             course_detail = r.course_detail(term, crn)
             logger.debug('term: {}, crn: {}'.format(term, crn))
             insert_course(course_detail)
-
 
 def main():
     try:
