@@ -1,11 +1,18 @@
 from davislib import Registrar, Term
-from constants import SUBJECTS, SUBJECT_CODES_BY_NAME
+from constants import SUBJECTS, SUBJECT_CODES_BY_NAME, QUERY_TIMEOUT
+import eventlet
 import sys
 import psycopg2
 import logging
+eventlet.monkey_patch(socket=True)
+
 logger = logging.getLogger(__name__)
+log_handler = logging.StreamHandler(sys.stderr)
+log_formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+log_handler.setFormatter(log_formatter)
+logger.addHandler(log_handler)
 logger.setLevel(logging.DEBUG)
-logger.addHandler(logging.StreamHandler(sys.stderr))
+
 conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 cur = conn.cursor()
 
@@ -91,12 +98,25 @@ def scrape_course_detail(term, start_subject=None):
     for subject in SUBJECTS:
         if start_subject and subject < start_subject:
             continue
+        crns = None
+        while crns == None:
+            with eventlet.Timeout(QUERY_TIMEOUT, False):
+                logger.info('listing crns for subject {}'.format(subject))
+                crns = r.course_query(term, subject=subject)
+            if crns == None:
+                logger.warn('timeout listing crns for {}'.format(crns))
 
-        crns = r.course_query(term, subject=subject)
-        logger.debug('query subject {}'.format(subject))
         for crn in crns:
-            course_detail = r.course_detail(term, crn)
-            logger.debug('term: {}, crn: {}'.format(term, crn))
+            course_detail = None
+            logline = 'term: {}, crn: {}'.format(term, crn)
+
+            while course_detail == None:
+                with eventlet.Timeout(QUERY_TIMEOUT, False):
+                    course_detail = r.course_detail(term, crn)
+                if course_detail == None:
+                    logger.warn('timeout querying course detail {}'.format(logline))
+
+            logger.info(logline)
             insert_course(course_detail)
 
 def main():

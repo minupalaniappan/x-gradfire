@@ -248,3 +248,5 @@ SUBJECT_CODES_BY_NAME = {
 'Wildlife, Fish & Conserv Biol': 'WFC',
 'Women\'s Studies': 'WMS',
 'Workload': 'WLD'}
+
+QUERY_TIMEOUT = 15
