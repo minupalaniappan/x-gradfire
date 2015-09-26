@@ -117,7 +117,10 @@ def scrape_course_detail(term, start_subject=None):
                     logger.warn('timeout querying course detail {}'.format(logline))
 
             logger.info(logline)
-            insert_course(course_detail)
+            try:
+                insert_course(course_detail)
+            except Exception as e:
+                logger.exception('exception inserting course {}'.format(course_detail))
 
 def main():
     try:
