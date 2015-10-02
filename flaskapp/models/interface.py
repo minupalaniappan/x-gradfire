@@ -51,9 +51,8 @@ class DbInterface(object):
 			for column, value in filters.items():
 				print(column, value)
 
-				cmpr = "{0} = %({0})s".format(column)
+				cmpr = "{0} = '%({0})s'".format(column)
 				comparisons.append(cmpr)
-			query += ','.join(comparisons) + ';'
-			print(query)
+			query += ' AND '.join(comparisons) + ';'
 
 		yield from self.course_query(query, filters)
