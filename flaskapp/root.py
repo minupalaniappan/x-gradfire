@@ -22,7 +22,7 @@ TERM_MONTH_BY_SESSION = {
 def hello():
     return render_template('index.html')
 
-@app.route('/search/<query>/')
+@app.route('/search/<query>')
 def result(query=None):
     return render_template('results.html', query=query)
 
