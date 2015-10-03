@@ -1,2 +1,26 @@
-body {padding: 0px; margin: 0px;}
-p {color: red; }
+@font-face {font-family: Regular; src: url(fonts/HelveticaNeue-Light.otf);}
+@font-face {font-family: Bold; src: url(fonts/HelveticaNeue.ttf);}
+@font-face {font-family: Proxima-Black; src: url(fonts/PNBLACK.otf);}
+@font-face {font-family: Proxima-Bold; src: url(fonts/PNBOLD.otf);}
+@font-face {font-family: Proxima-Light; src: url(fonts/PNLIGHT.otf);}
+@font-face {font-family: Proxima-Regular; src: url(fonts/PNREGULAR.otf);}
+@font-face {font-family: Proxima-SemiBold; src: url(fonts/PNSEMIBOLD.otf);}
+@font-face {font-family: Dojo; src: url(fonts/CO.ttf);}
+
+
+body {
+	padding: 0px; 
+	margin: 0px; 
+	background-color: #fafafa
+}
+
+.headerbar
+{
+	height: 50px; 
+	padding-top: 10px; 
+	padding-bottom: 10px; 
+	padding-left: 10px; 
+	padding-left: 10px; 
+	border-bottom: 1px solid #D1D1D1; 
+	background-color: white; 
+}

@@ -1,0 +1,451 @@
+LOG:  database system was shut down at 2015-10-02 20:37:55 PDT
+LOG:  MultiXact member wraparound protections are now enabled
+LOG:  database system is ready to accept connections
+LOG:  autovacuum launcher started
+FATAL:  database "minupal6" does not exist
+FATAL:  lock file "postmaster.pid" already exists
+HINT:  Is another postmaster (PID 17175) running in data directory "/usr/local/var/postgres"?
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_ge_areas OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_id_seq OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_meetings OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas_id_seq OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors_id_seq OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings_id_seq OWNER TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SCHEMA public FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SCHEMA public TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_ge_areas TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_ge_areas TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE courses_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE courses_id_seq TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE courses_id_seq TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_meetings TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_meetings TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE ge_areas TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE ge_areas TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE ge_areas_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE ge_areas_id_seq TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE ge_areas_id_seq TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE instructors FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE instructors TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE instructors TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE instructors_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE instructors_id_seq TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE instructors_id_seq TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE meetings TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON TABLE meetings TO dcs;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE meetings_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE meetings_id_seq TO postgres;
+ERROR:  role "dcs" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE meetings_id_seq TO dcs;
+ERROR:  relation "courses" already exists
+STATEMENT:  CREATE TABLE courses (
+	    id integer NOT NULL,
+	    term_year smallint,
+	    term_month smallint,
+	    crn character varying(10),
+	    units_low smallint,
+	    units_hi smallint,
+	    subject character varying(3),
+	    max_enrollment smallint,
+	    number text,
+	    title text,
+	    available_seats smallint,
+	    instructor_id integer,
+	    description text,
+	    section text,
+	    drop_time smallint,
+	    prerequesites text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses OWNER TO postgres;
+ERROR:  relation "courses_ge_areas" already exists
+STATEMENT:  CREATE TABLE courses_ge_areas (
+	    course_id integer,
+	    ge_area_id integer
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_ge_areas OWNER TO postgres;
+ERROR:  relation "courses_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE courses_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_id_seq OWNER TO postgres;
+ERROR:  relation "courses_meetings" already exists
+STATEMENT:  CREATE TABLE courses_meetings (
+	    course_id integer,
+	    meeting_id integer
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_meetings OWNER TO postgres;
+ERROR:  relation "ge_areas" already exists
+STATEMENT:  CREATE TABLE ge_areas (
+	    id integer NOT NULL,
+	    shorthand character varying(4),
+	    name text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas OWNER TO postgres;
+ERROR:  relation "ge_areas_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE ge_areas_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas_id_seq OWNER TO postgres;
+ERROR:  relation "instructors" already exists
+STATEMENT:  CREATE TABLE instructors (
+	    id integer NOT NULL,
+	    name text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors OWNER TO postgres;
+ERROR:  relation "instructors_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE instructors_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors_id_seq OWNER TO postgres;
+ERROR:  relation "meetings" already exists
+STATEMENT:  CREATE TABLE meetings (
+	    id integer NOT NULL,
+	    course_id integer,
+	    start_time time without time zone,
+	    end_time time without time zone,
+	    location text,
+	    monday boolean,
+	    tuesday boolean,
+	    wednesday boolean,
+	    thursday boolean,
+	    friday boolean,
+	    saturday boolean
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings OWNER TO postgres;
+ERROR:  relation "meetings_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE meetings_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings_id_seq OWNER TO postgres;
+ERROR:  insert or update on table "courses" violates foreign key constraint "courses_instructor_id_fkey"
+DETAIL:  Key (instructor_id)=(4) is not present in table "instructors".
+STATEMENT:  COPY courses (id, term_year, term_month, crn, units_low, units_hi, subject, max_enrollment, number, title, available_seats, instructor_id, description, section, drop_time, prerequesites) FROM stdin;
+ERROR:  multiple primary keys for table "courses" are not allowed
+STATEMENT:  ALTER TABLE ONLY courses
+	    ADD CONSTRAINT courses_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "ge_areas" are not allowed
+STATEMENT:  ALTER TABLE ONLY ge_areas
+	    ADD CONSTRAINT ge_areas_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "instructors" are not allowed
+STATEMENT:  ALTER TABLE ONLY instructors
+	    ADD CONSTRAINT instructors_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "meetings" are not allowed
+STATEMENT:  ALTER TABLE ONLY meetings
+	    ADD CONSTRAINT meetings_pkey PRIMARY KEY (id);
+ERROR:  constraint "courses_ge_areas_course_id_fkey" for relation "courses_ge_areas" already exists
+STATEMENT:  ALTER TABLE ONLY courses_ge_areas
+	    ADD CONSTRAINT courses_ge_areas_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  constraint "courses_ge_areas_ge_area_id_fkey" for relation "courses_ge_areas" already exists
+STATEMENT:  ALTER TABLE ONLY courses_ge_areas
+	    ADD CONSTRAINT courses_ge_areas_ge_area_id_fkey FOREIGN KEY (ge_area_id) REFERENCES ge_areas(id);
+ERROR:  constraint "courses_instructor_id_fkey" for relation "courses" already exists
+STATEMENT:  ALTER TABLE ONLY courses
+	    ADD CONSTRAINT courses_instructor_id_fkey FOREIGN KEY (instructor_id) REFERENCES instructors(id);
+ERROR:  constraint "courses_meetings_course_id_fkey" for relation "courses_meetings" already exists
+STATEMENT:  ALTER TABLE ONLY courses_meetings
+	    ADD CONSTRAINT courses_meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  constraint "courses_meetings_meeting_id_fkey" for relation "courses_meetings" already exists
+STATEMENT:  ALTER TABLE ONLY courses_meetings
+	    ADD CONSTRAINT courses_meetings_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES meetings(id);
+ERROR:  constraint "meetings_course_id_fkey" for relation "meetings" already exists
+STATEMENT:  ALTER TABLE ONLY meetings
+	    ADD CONSTRAINT meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SCHEMA public FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SCHEMA public TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_ge_areas TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE courses_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE courses_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_meetings TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE ge_areas TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE ge_areas_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE ge_areas_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE instructors FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE instructors TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE instructors_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE instructors_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE meetings TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE meetings_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE meetings_id_seq TO postgres;
+ERROR:  relation "courses" already exists
+STATEMENT:  CREATE TABLE courses (
+	    id integer NOT NULL,
+	    term_year smallint,
+	    term_month smallint,
+	    crn character varying(10),
+	    units_low smallint,
+	    units_hi smallint,
+	    subject character varying(3),
+	    max_enrollment smallint,
+	    number text,
+	    title text,
+	    available_seats smallint,
+	    instructor_id integer,
+	    description text,
+	    section text,
+	    drop_time smallint,
+	    prerequesites text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses OWNER TO postgres;
+ERROR:  relation "courses_ge_areas" already exists
+STATEMENT:  CREATE TABLE courses_ge_areas (
+	    course_id integer,
+	    ge_area_id integer
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_ge_areas OWNER TO postgres;
+ERROR:  relation "courses_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE courses_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_id_seq OWNER TO postgres;
+ERROR:  relation "courses_meetings" already exists
+STATEMENT:  CREATE TABLE courses_meetings (
+	    course_id integer,
+	    meeting_id integer
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.courses_meetings OWNER TO postgres;
+ERROR:  relation "ge_areas" already exists
+STATEMENT:  CREATE TABLE ge_areas (
+	    id integer NOT NULL,
+	    shorthand character varying(4),
+	    name text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas OWNER TO postgres;
+ERROR:  relation "ge_areas_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE ge_areas_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.ge_areas_id_seq OWNER TO postgres;
+ERROR:  relation "instructors" already exists
+STATEMENT:  CREATE TABLE instructors (
+	    id integer NOT NULL,
+	    name text
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors OWNER TO postgres;
+ERROR:  relation "instructors_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE instructors_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.instructors_id_seq OWNER TO postgres;
+ERROR:  relation "meetings" already exists
+STATEMENT:  CREATE TABLE meetings (
+	    id integer NOT NULL,
+	    course_id integer,
+	    start_time time without time zone,
+	    end_time time without time zone,
+	    location text,
+	    monday boolean,
+	    tuesday boolean,
+	    wednesday boolean,
+	    thursday boolean,
+	    friday boolean,
+	    saturday boolean
+	);
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings OWNER TO postgres;
+ERROR:  relation "meetings_id_seq" already exists
+STATEMENT:  CREATE SEQUENCE meetings_id_seq
+	    START WITH 1
+	    INCREMENT BY 1
+	    NO MINVALUE
+	    NO MAXVALUE
+	    CACHE 1;
+ERROR:  role "postgres" does not exist
+STATEMENT:  ALTER TABLE public.meetings_id_seq OWNER TO postgres;
+ERROR:  duplicate key value violates unique constraint "instructors_pkey"
+DETAIL:  Key (id)=(1) already exists.
+CONTEXT:  COPY instructors, line 1
+STATEMENT:  COPY instructors (id, name) FROM stdin;
+ERROR:  multiple primary keys for table "courses" are not allowed
+STATEMENT:  ALTER TABLE ONLY courses
+	    ADD CONSTRAINT courses_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "ge_areas" are not allowed
+STATEMENT:  ALTER TABLE ONLY ge_areas
+	    ADD CONSTRAINT ge_areas_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "instructors" are not allowed
+STATEMENT:  ALTER TABLE ONLY instructors
+	    ADD CONSTRAINT instructors_pkey PRIMARY KEY (id);
+ERROR:  multiple primary keys for table "meetings" are not allowed
+STATEMENT:  ALTER TABLE ONLY meetings
+	    ADD CONSTRAINT meetings_pkey PRIMARY KEY (id);
+ERROR:  constraint "courses_ge_areas_course_id_fkey" for relation "courses_ge_areas" already exists
+STATEMENT:  ALTER TABLE ONLY courses_ge_areas
+	    ADD CONSTRAINT courses_ge_areas_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  constraint "courses_ge_areas_ge_area_id_fkey" for relation "courses_ge_areas" already exists
+STATEMENT:  ALTER TABLE ONLY courses_ge_areas
+	    ADD CONSTRAINT courses_ge_areas_ge_area_id_fkey FOREIGN KEY (ge_area_id) REFERENCES ge_areas(id);
+ERROR:  constraint "courses_instructor_id_fkey" for relation "courses" already exists
+STATEMENT:  ALTER TABLE ONLY courses
+	    ADD CONSTRAINT courses_instructor_id_fkey FOREIGN KEY (instructor_id) REFERENCES instructors(id);
+ERROR:  constraint "courses_meetings_course_id_fkey" for relation "courses_meetings" already exists
+STATEMENT:  ALTER TABLE ONLY courses_meetings
+	    ADD CONSTRAINT courses_meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  constraint "courses_meetings_meeting_id_fkey" for relation "courses_meetings" already exists
+STATEMENT:  ALTER TABLE ONLY courses_meetings
+	    ADD CONSTRAINT courses_meetings_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES meetings(id);
+ERROR:  constraint "meetings_course_id_fkey" for relation "meetings" already exists
+STATEMENT:  ALTER TABLE ONLY meetings
+	    ADD CONSTRAINT meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SCHEMA public FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SCHEMA public TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_ge_areas TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE courses_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE courses_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE courses_meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE courses_meetings TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE ge_areas FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE ge_areas TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE ge_areas_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE ge_areas_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE instructors FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE instructors TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE instructors_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE instructors_id_seq TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON TABLE meetings FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON TABLE meetings TO postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  REVOKE ALL ON SEQUENCE meetings_id_seq FROM postgres;
+ERROR:  role "postgres" does not exist
+STATEMENT:  GRANT ALL ON SEQUENCE meetings_id_seq TO postgres;
+FATAL:  database "davis_course_earch" does not exist

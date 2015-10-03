@@ -23,6 +23,7 @@ def hello():
     return render_template('index.html')
 
 
+
 @app.route('/course/<int:term_year>/<session>/<int:crn>')
 def show_course_profile(term_year=None, session=None, crn=None):
     term_month=None
