@@ -4,7 +4,15 @@
 </head>
 <body>
 	<div class = "headerbar">
-		<p></p>
+		<div class ="headerbar-left">
+			<p class = "headerbarfont"><span style = "font-family: Proxima-Semibold">davis</span>(search)</p>
+		</div>
+		<div class ="headerbar-right">
+			<img src="{{ url_for('static',filename='imgs/search.png') }}" style="width: 25px; height: auto; margin-top: 18px; margin-left: 16px; display: inline-block">
+			<form action="" class = "search">
+			  <input type="text" name="keyword" placeholder = "ecs50" class = "searchkeyword">
+			</form>
+		</div>
 	</div>
-	<title>Davis Course Search</title>
+	<title>Davis search</title>
 </body>

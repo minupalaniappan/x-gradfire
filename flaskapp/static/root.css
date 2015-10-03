@@ -16,11 +16,58 @@ body {
 
 .headerbar
 {
-	height: 50px; 
-	padding-top: 10px; 
-	padding-bottom: 10px; 
-	padding-left: 10px; 
-	padding-left: 10px; 
+	height: 60px; 
 	border-bottom: 1px solid #D1D1D1; 
 	background-color: white; 
+}
+
+.headerbar-left
+{
+	width: auto; 
+	height: 60px; 
+	display: inline-block;
+	border-right: 1px solid #D1D1D1;
+	padding-left: 25px; 
+	padding-right: 25px; 
+}
+
+.headerbarfont
+{
+	font-family: Proxima-Regular; 
+	color: #3B3B3B;
+	font-size: 1.3em; 
+}
+
+.headerbar-right
+{
+	height: 60px; 
+	display: inline-block;
+	vertical-align: top; 
+	width: auto;
+
+}
+
+.search
+{
+	display: inline-block;
+	vertical-align: top;
+	margin-top: 10px; 
+	margin-left: 15px; 
+
+}
+
+
+.searchkeyword
+{
+	height: 40px; 
+	border: none;
+	font-family: Proxima-Regular; 
+	font-size: 1.5em; 
+	color: #363636; 
+
+}
+
+.searchkeyword:focus
+{
+	outline: none;
 }
