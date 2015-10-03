@@ -9,236 +9,1905 @@ SET standard_conforming_strings = on;
 SET check_function_bodies = false;
 SET client_min_messages = warning;
 
---
--- Name: plpgsql; Type: EXTENSION; Schema: -; Owner: 
---
-
-CREATE EXTENSION IF NOT EXISTS plpgsql WITH SCHEMA pg_catalog;
-
-
---
--- Name: EXTENSION plpgsql; Type: COMMENT; Schema: -; Owner: 
---
-
-COMMENT ON EXTENSION plpgsql IS 'PL/pgSQL procedural language';
-
-
 SET search_path = public, pg_catalog;
 
-SET default_tablespace = '';
-
-SET default_with_oids = false;
-
 --
--- Name: courses; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
+-- Data for Name: instructors; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-CREATE TABLE courses (
-    id integer NOT NULL,
-    term_year smallint,
-    term_month smallint,
-    crn character varying(10),
-    units_low smallint,
-    units_hi smallint,
-    subject character varying(3),
-    max_enrollment smallint,
-    number text,
-    title text,
-    available_seats smallint,
-    instructor_id integer,
-    description text,
-    section text,
-    drop_time smallint,
-    prerequesites text
-);
+COPY instructors (id, name) FROM stdin;
+1	Bettina Ng'weno
+2	Laurie Lambert
+3	The Staff
+4	Halifu Osumare
+5	Stuart Meyers
+6	Joy Mench
+7	Roberto Sainz
+8	Richard Connon
+9	Thomas Famula
+10	Robert Kimsey
+11	Caswell-Chen/Nansen
+12	Michael Mienaltowski
+13	Mir Shafii
+14	Stavros Vougioukas
+15	Robert Yetman
+16	Michelle Yetman
+17	Willard Snyder
+18	Martindale/Mccabe
+19	Susan Ebeler
+20	William Horwath
+21	Letha Ch'Ien
+22	Katharine Burnett
+23	Diana Strazdes
+24	James Housefield
+25	Talinn Grigor
+26	Heather Wallace
+27	Hannah Sigur
+28	Karl Zoller
+29	Caren Kaplan
+30	Eric Smoodin
+31	Tallie Ben Daniel
+32	Julie Sze
+33	Ryan Cartwright
+34	Eleftheria Arapoglou
+35	Jeffrey Schank
+36	Michael Miller
+37	Dietmar Kueltz
+38	James Fadel
+39	Sandra Weisker
+40	Geraldine Meyers-Brown
+41	Frank Mitloehner
+42	Anita Oberbauer
+43	Annie King
+44	Elizabeth Maga
+45	Dana Van Liew
+46	Mench/Lee
+47	Silas Hung
+48	Kristin Rauch
+49	Cristiana Giordano
+50	Jeffrey Kahn
+51	Alan Klima
+52	Smriti Srinivas
+53	Suzana Sawyer
+54	Adam Liebman
+55	Nicolas Zwyns
+56	Donald Donham
+57	Lynne Isbell
+58	James Smith
+59	Christyann Darwent
+60	Monique Borgerhoff Mulder
+61	Rima Praspaliauskiene
+62	John Darwent
+63	
+64	Timothy Weaver
+65	Jelmer Eerkens
+66	Ingrid Lagos
+67	Robert Bettinger
+68	Shaheen Amirebrahimi
+69	Reen Wu
+70	Jocelyn Sharlet
+71	Shayma Hassouna
+72	Al-Shatarat/Hassouna
+73	Dongqing Liu
+74	John Constantine
+75	Julian Alston
+76	Marilyn Whitney
+77	Aaron Smith
+78	Gerald Lundblad
+79	Stephen Boucher
+80	Clifford Anderson
+81	Timothy Beatty
+82	Colin Carter
+83	Richard Green
+84	Pierre Merel
+85	James Wilen
+86	Heather Rose
+87	Burkhard Schipper
+88	John Maxey
+89	Kristin Kiesel
+90	A. Cameron
+91	Wilen/Lin
+92	May Wilson
+93	Timothy Hyde
+94	Shiva Ahmadi
+95	Beatrice Parsons
+96	Darrin Martin
+97	William Pardee
+98	Youngsuk Suh
+99	Noah Breuer
+100	Bryce Vinokurov
+101	Hough/Mayry
+102	Gina Werfel
+103	Annabeth Rosen
+104	Robin Hill
+105	Lucy Puls
+106	Darrell Hamamoto
+107	Caroline Valverde
+108	Wendy Ho
+109	Lori Lubin
+110	Patricia Boeshaar
+111	Christopher Fassnacht
+112	Robert Becker
+113	Christopher Cappa
+114	Cort Anastasio
+115	Kyaw Paw U
+116	Ian Faloona
+117	Richard Grotjahn
+118	Paul Ullrich
+119	Lubell/Fogg/Ullrich
+120	Joshua Hull
+121	Kirk Klasing
+122	YeunShin Lee
+123	Richard Tucker
+124	Kermit Carraway
+125	Joanne Engebrecht
+126	Enoch Baldwin
+127	Robert Fairclough
+128	David Wilson
+129	Bruce Draper
+130	Carraway/Chen
+131	Michael Seldin
+132	Kit Lam
+133	Volkmar Heinrich
+134	Tingrui Pan
+135	Nam Tran
+136	Eduardo Silva
+137	Anthony Passerini
+138	Michael Savageau
+139	Soichiro Yamada
+140	Jinyi Qi
+141	David Rocke
+142	Laura Marcu
+143	Craig Benham
+144	Sharon Aviran
+145	Yong Duan
+146	Vivek Srinivasan
+147	Jonathan Leach
+148	Scott Simon
+149	Jennifer Choi
+150	Cheemeng Tan
+151	Abhijit Chaudhari
+152	Charles Langley
+153	Peter Wainwright
+154	Dawson/Nunnari
+155	Erin Easlon
+156	Keen/Dehesh
+157	Kenneth Hilt
+158	Mitchell Singer
+159	Robert Randolph
+160	Schmitt/Schreiber
+161	Callis/Zerbe
+162	Steven Theg
+163	Bo Liu
+164	Schreiber/Schmitt
+165	Charles Gasser
+166	Julin Maloof
+167	R. Holland Cheng
+168	Starr/Carrasco Garcia
+169	Engebrecht/Nord
+170	John Yoder
+171	Alexei Stuchebrukhov
+172	Miglioretti/Tancredi
+173	Sweet/Villablanca
+174	Qizhi Gong
+175	Vahid Eskandari
+176	Ozcan Gulacar
+177	Tomoyuki Hayashi
+178	Andreas Toupadakis
+179	Shota Atsumi
+180	Delmar Larsen
+181	Susan Kauzlarich
+182	Krishnan Nambiar
+183	Sarah Lievens
+184	Terry Ng
+185	Melekeh Nasiri
+186	Michelle Dicus
+187	Wesley Sughrue
+188	Bryan Enderle
+189	Louise Berben
+190	Lee Wang
+191	Kyrylo Kovnir
+192	Daniel Nurco
+193	Joel Hwang
+194	Ling Huang
+195	Ting Guo
+196	Sheila David
+197	Kelly Trunnelle
+198	Mark Kurth
+199	Tonya Atkins
+200	Gang-Yu Liu
+201	Paige McKibbin
+202	Andrew Fisher
+203	Alvin Mao
+204	Donald Land
+205	Michael Toney
+206	Jared Shaw
+207	Kyle Crabtree
+208	Fatemeh Niyati-Shirkhodaee
+209	Dean Tantillo
+210	Kiet Tran
+211	Clyde Mccurdy
+212	Jacquelyn Gervay Hague
+213	David Goodin
+214	Yulia Zaikina
+215	Brittany Armstrong
+216	Peter Beal
+217	Peter Kelly
+218	Vera Alino
+219	Rafael Vasquez
+220	Carlos Jackson
+221	Lorena Marquez
+222	Samantha Ponce
+223	Natalia Deeb Sossa
+224	A. Chabram-Dernersesian
+225	Sergio De La Mora
+226	Susy Zepeda
+227	Zhang/Wang
+228	Lu/Chu
+229	Lee/Chu
+230	Li/Chu
+231	Chengzhi Chu
+232	Yang/Chu
+233	Wang/Chu
+234	Xiaobin Yang
+235	Mark Halperin
+236	Hou/Chu
+237	David Dayton
+238	Zhang/Chu
+239	Melissa Stem
+240	Timothy Brelinski
+241	Poonam Chauhan
+242	Shennan Hutton
+243	Knowlton/Chiamvimonvat
+244	Lars Berglund
+245	Ozonoff/Chedin/Guo
+246	Christine Hotz
+247	Mark Yarborough
+248	Murphy/Schweitzer
+249	Lihong Qi
+250	Meyers/Schweitzer
+251	Sweeney/Knoepfler
+252	Ann Bonham
+253	Knowlton/Robbins/Stevenson
+254	Lisa Ikemoto
+255	Alice Tarantal
+256	Nipavan Chiamvimonvat
+257	Patrick Romano
+258	Jeanette Ruiz
+259	Alisa Shubb
+260	Jorge Pena
+261	Laramie Taylor
+262	Virginia Hamilton
+263	Martin Hilbert
+264	John Theobald
+265	Catherine Puckering
+266	Robert Bell
+267	Jaeho Cho
+268	Bo Feng
+269	Nicholas Palomares
+270	Jooyoung Jang
+271	Archana Venkatesan
+272	Sean Sell
+273	Young Hui
+274	Brenda Schildgen
+275	Celine Piser
+276	Linda Matheson
+277	Cheryl Ross
+278	Amy Riddle
+279	Patrick Cabell
+280	Jeffrey Weiner
+281	Stefan Hoesel-Uhlig
+282	Juliana Schiesari
+283	Deborah Young
+284	Noha Radwan
+285	Sayyeda Zehra Razvi
+286	Navid Saberi-Najafi
+287	James Straub
+288	Bernadette Tarallo
+289	Tometi Gbedema
+290	Ryan Galt
+291	Margaret La Rochelle
+292	Jesus Hernandez
+293	Martin Kenney
+294	Kenney/Gbedema
+295	Luis Guarnizo
+296	Evan Watkins
+297	Robert Irwin
+298	Maurice Stierl
+299	Kriss Ravetto-Biagioli
+300	Emelie Mahdavian
+301	Julie Wyman
+302	John Iacovelli
+303	Maxwell Fung
+304	Nasim Fazel
+305	Matthew Lechowick
+306	David Hurwich
+307	Barbara Molloy
+308	Marc Ishisaka-Nolfi
+309	Brett Snyder
+310	Helen Koo
+311	Adele Zhang
+312	Timothy Mcneil
+313	Simon Sadler
+314	John Driscoll
+315	Glenda Drew
+316	Joseph Pierre
+317	Melissa Chandon
+318	Gale Okumura
+319	Mark Kessler
+320	Emily Pilloton
+321	Michael Siminovitch
+322	Susan Abplanalp
+323	Christina Cogdell
+324	Konstantinos Papamichael
+325	Susan Avila
+326	Rosemary Kelly
+327	Jiayi Young
+328	Robin Gray
+329	Malia Jones
+330	Lucas Hatton
+331	Peter Lichtenfels
+332	Mary Cavanaugh
+333	Lynette Hunter
+334	Kevin O'Connor
+335	Amber Muller
+336	Nicole Katrine Peisl
+337	Joselle Miller
+338	Danika Burmester
+339	Maggie Morgan
+340	Lisa Quoresimo
+341	Burmester/Hernandez Rodriguez
+342	Margaret Kemp
+343	Robert Pierotti
+344	Raissa Simpson
+345	Stephen Robinson
+346	Nesrin Sarigul-Klijn
+347	Sanjay Joshi
+348	Aliki Dragona
+349	D Price
+350	Tina Zicari
+351	Durham Giles
+352	Mark Grismer
+353	Ruihong Zhang
+354	David Slaughter
+355	Brendan Higgins
+356	Jenkins/Fathallah
+357	Thomas Harter
+358	Tien-Chieh Hung
+359	Ronald Phillips
+360	Nael El Farra
+361	Gregory Miller
+362	Palazoglu/White
+363	Kuhl/Tseregounis
+364	Kjelstrom/Mcdonald/Rodriguez
+365	Roland Faller
+366	Spyros Tseregounis
+367	Thomas Young
+368	Jason DeJong
+369	Ross Boulanger
+370	Bassam Younis
+371	Colleen Bronner
+372	Jeannie Darby
+373	Boris Jeremic
+374	John Harvey
+375	Michael Kleeman
+376	Timothy Ginn
+377	Bruce Kutter
+378	Debbie Niemeier
+379	Kenneth Loh
+380	Michael Zhang
+381	Fabian Bombardelli
+382	Yuk Chai
+383	Jay Lund
+384	Miguel Jaller Martelo
+385	Natarajan Sukumar
+386	John Bolander
+387	Lijuan Cheng
+388	Gian-Claudia Sciara
+389	Alissa Kendall
+390	Susan Harrison
+391	Sebastian Schreiber
+392	Ullrich/Fogg/Lubell
+393	Thomas Schoener
+394	Alan Hastings
+395	David Neale
+396	Ristenpart/Kuhl
+397	Yayoi Takamura
+398	James Bushnell
+399	Douglas Miller
+400	David Lang
+401	Emanuel Frenkel
+402	Andre Boik
+403	Gregory Clark
+404	Bagher Modjtahedi
+405	Marianne Page
+406	Janine Wilson
+407	Deborah Swenson
+408	Ina Simonovska
+409	Robert Feenstra
+410	Derek Stimel
+411	Athanasios Geromichalos
+412	Mark Siegler
+413	James Cloyne
+414	Erich Muehlegger
+415	David Rapson
+416	Francisco Martorell
+417	Martine Quinzii
+418	Geromichalos/Simonovska
+419	Miller/Carrell
+420	Matthew Butner
+421	Sean Davis
+422	Nelson Max
+423	Bernd Hamann
+424	Cindy Rubio Gonzalez
+425	Zhendong Su
+426	Annamaria Amenta
+427	Cho-Jui Hsieh
+428	Matthew Farrens
+429	Kurt Eiselt
+430	Dipak Ghosal
+431	Francois Gygi
+432	Matthew Bishop
+433	David Doty
+434	Christopher Nitta
+435	Ilias Tagkopoulos
+436	Daniel Gusfield
+437	Matthew Franklin
+438	Yong Jae Lee
+439	Zhaojun Bai
+440	Vladimir Filkov
+441	Donal Walsh
+442	Michal Kurlaender
+443	Emily Solari
+444	Lee Martin
+445	Yuuko Tonkovich
+446	Karen Watson-Gegeo
+447	Megan Welsh
+448	Mary Stevenson
+449	Cristina Gonzalez
+450	Christopher Thaiss
+451	Jamal Abedi
+452	Kerry Enright
+453	Charles Horn
+454	Kathlan Latimer
+455	Alvin Mendle
+456	Chen-Nee Chuah
+457	Bernard Levy
+458	Venkatesh Akella
+459	Stephen Lewis
+460	Hooman Rashtian
+461	Charles Hunt
+462	Hussain Al-Asaad
+463	George Branner
+464	Erkin Seker
+465	Anh-Vu Pham
+466	Xiaoguang Liu
+467	Joshua Hihath
+468	Andre Knoesen
+469	Diego Yankelevich
+470	A Gundes
+471	Luis Bustamante
+472	M. Saiful Islam
+473	Omeed Momeni
+474	Khaled Abdel-Ghaffar
+475	Aaron Stillmaker
+476	Zhi Ding
+477	Lance Halsted
+478	Sung-Joo Yoo
+479	Jerry Woodall
+480	Neville Luhmann
+481	Valeria La Saponara
+482	Jason Moore
+483	Niels Jensen
+484	Harry Cheng
+485	Fidelis Eke
+486	Jae Wan Park
+487	Cornelis Van Dam
+488	Benjamin Shaw
+489	Kevin Gucwa
+490	Rida Farouki
+491	Farhad Assadian
+492	Masakazu Soshi
+493	Vinod Narayanan
+494	Paul Erickson
+495	Gang Sun
+496	Susan Gentry
+497	Sabyasachi Sen
+498	Mark Modera
+499	Mohamed Hafez
+500	Brian Giffin
+501	Paul Hurst
+502	James Schaaf
+503	Zhaodan Kong
+504	Ahmet Karakas
+505	Qun Gu
+506	Josh Hanson
+507	Ian Kennedy
+508	Wesley Shaw
+509	Jean-Pierre Delplanque
+510	Subhash Risbud
+511	Ronald Hess
+512	Mark Rashid
+513	Seyed Parsa Taheri Tehrani
+514	Truman Young
+515	Cadenasso/Volder
+516	Astrid Volder
+517	Richard Evans
+518	James Harding
+519	Greg Glazner
+520	Jordan Carroll
+521	Scott Shershow
+522	W Hicks
+523	Kathleen Peterson
+524	Parama Roy
+525	Jessica Jordan
+526	Timothy O'Neil
+527	Seeta Chaganti
+528	Margaret Ferguson
+529	Matthew Vernon
+530	Tobias Menely
+531	Matthew Stratton
+532	Kevin Peterson
+533	Angela Lewandowski
+534	Molly Ball
+535	David Simpson
+536	Clara Barr
+537	Desiree Martin
+538	Jasmine Kitses
+539	Elizabeth Miller
+540	Peter Weise
+541	Richard Levin
+542	Ryan Page
+543	Thomas Johnson
+544	Cara Shipe
+545	Yiyun Li
+546	Jennifer Tinonga
+547	Katja Jylkka
+548	Colin Milburn
+549	Treena Balds
+550	Frances Dolan
+551	William Hughes
+552	Joe Wenderoth
+553	Simon Abramowitsch
+554	Alessa Johns
+555	Lillian Hodges
+556	Kendra Smith
+557	Michael Martel
+558	Pamela Houston
+559	Rebecca Kling
+560	Russell Backman
+561	Christopher Wallis
+562	Scott Simmon
+563	Mark Jerng
+564	Melissa Wills
+565	Kenneth Connally
+566	Annette Hulbert
+567	Teresa Nelson
+568	Ryan Wander
+569	Bryan Wallis
+570	Claire Waters
+571	Leilani Serafin
+572	Renee Bryzik
+573	Diane Ullman
+574	Lark Schneider
+575	Lynn Kimsey
+576	Ullman/Gilbertson/Lucas
+577	Chiu/Luckhart/Parrella
+578	Rosenheim/Nansen
+579	James Carey
+580	Neal Williams
+581	Rosemary Cress
+582	Smith/Pollock
+583	J Paul Leigh
+584	Hertz-Picciotto/Schmidt
+585	Laurel Beckett
+586	Dahlgren/Latimer/Zwieniecki
+587	Yufang Jin
+588	Arnold/Holyoak
+589	Susan Pike
+590	Mark Lubell
+591	Eliska Rejmankova
+592	Tessa Hill
+593	Thomas Tomich
+594	Rice/Denison
+595	Ronald Tjeerdema
+596	Michele La Merrill
+597	Qi Zhang
+598	Oteiza De Fraga/Haj
+599	Charlie Li
+600	Denison/Last/Margolis/Pinkerton
+601	Michael Denison
+602	Melanie Marty
+603	Norman Kado
+604	Seiber/Gaikwad
+605	Santiago Ramirez
+606	Gail Patricelli
+607	Steven Nadler
+608	Donald Strong
+609	David Begun
+610	Marcel Rejmanek
+611	Paul Salitsky
+612	Bodine/Shaffrath
+613	Lauren Liets
+614	James Shaffrath
+615	Sanford Simpson
+616	Baar/Shaffrath
+617	Charles Stebbins
+618	Dorothy Fraser
+619	Michelle O'Rourke
+620	Virginia Hass
+621	Christopher Hopkins
+622	George Sensabaugh
+623	Matthew Wood
+624	Ann Neumann
+625	Jeffrey Rodzen
+626	You-Lo Hsieh
+627	Elisabeth Griffart-Meissner
+628	Claire Goldstein
+629	Julia Simon
+630	Eric Dickson
+631	Megan McMullan
+632	Jeff Fort
+633	Kiho Cho
+634	Christoph Lossin
+635	David Segal
+636	Kupiri Ackerman-Barger
+637	Bruce Jaffee
+638	Tsung-Yu Chen
+639	Stephen Phinney
+640	Ashutosh Bhagwat
+641	Hagop Atamian
+642	Kurt Kreith
+643	Sensiper/Zhang
+644	Ali Dad-Del
+645	Eric Steidlmayer
+646	Brenda Rinard
+647	Crystal Ripplinger
+648	Andrew Jones
+649	Daniel Potter
+650	Peter Hernes
+651	Michael Ziser
+652	David Hawkins
+653	Peter Green
+654	Barbara Shebloski
+655	Eleanor Schwarz
+656	Sean McDonnell
+657	Kathleen Stuart
+658	Edward Caswell-Chen
+659	David Follette
+660	John Furlow
+661	Kenneth Verosub
+662	Kenneth Kaplan
+663	Theresa Walsh
+664	Amy Joy
+665	David Campbell
+666	Dawn Takaoglu
+667	Gerhard Bauer
+668	Patricia Mackinnon
+669	Alison Bright
+670	Shannon Pella
+671	Samuel Griffith
+672	Jeannette Money
+673	Wei Yao
+674	Wendy Terry
+675	Kelly Twibell
+676	Elina Nino
+677	Haruko Sakakibara
+678	Carlos Puente
+679	Rance Lefebvre
+680	Stephen Bronzan
+681	Carolyn Thomas
+682	Samuel Nichols
+683	Yajun Graves
+684	Amy Clarke
+685	Steven Nam
+686	David Granger
+687	Kevin Nosek
+688	Eve Isham
+689	Ian Korf
+690	Clayton Tanaka
+691	Louise Lanoue
+692	Yuyou Duan
+693	Ralph Hexter
+694	Kenneth Andersen
+695	Alberto Odor
+696	Lisa Tell
+697	Nancy Pearsall
+698	Masoud Kayhanian
+699	Shirley Chiang
+700	Peter Motekaitis
+701	Pamela Demory
+702	William Sewell
+703	Frank Verstraete
+704	Katharine Rodger
+705	James Adams
+706	Elizabeth Grandia
+707	Alan Rose
+708	Stephen Wheeler
+709	Carl Whithaus
+710	Melissa Bender
+711	Joan Frank
+712	Francene Steinberg
+713	Stephanie Dungan
+714	Christopher Simmons
+715	Carolyn Slupsky
+716	Michael Omahony
+717	Carl Winter
+718	Charles Bamforth
+719	Michael Mccarthy
+720	Gary Smith
+721	Charlotte Biltekoff
+722	Gail Bornhorst
+723	Taha/Barile
+724	James Brown
+725	Leveau/Cook
+726	Rizzo/Casteel
+727	Magali Billen
+728	Ryosuke Motani
+729	Sarah Stewart-Mukhopadhyay
+730	Sarah Lambart
+731	David Osleger
+732	Louise Kellogg
+733	Geerat Vermeij
+734	Isabel Montanez
+735	Kari Cooper
+736	Michael Oskin
+737	Sandra Carlson
+738	Ann Russell
+739	Eric Cowgill
+740	Robert Hijmans
+741	Diana Davis
+742	Sven-Erik Rose
+743	Carlson Arnett
+744	Chunjie Zhang
+745	Kirsten Harjes
+746	Alexander Nord
+747	Luckhart/Chedin
+748	Segal/Bannasch
+749	Thomas Glaser
+750	Valentina Popescu
+751	John Rundin
+752	Carey Seal
+753	Adrienne Nishina
+754	Jay Belsky
+755	Beth Ober
+756	Lisa Cantrell
+757	Anne Dunlea
+758	Lisa Rapalyea
+759	Nicole Hollis
+760	Daniel Choe
+761	Leah Hibel
+762	Katherine Conger
+763	Galia Franco
+764	Beverly Bossler
+765	Edward Dickinson
+766	Chad Anderson
+767	Tezcan/Oropeza
+768	Ian Campbell
+769	Cecilia Tsu
+770	Tyson Reeder
+771	Juan Carlos Medel Toro
+772	Baki Tezcan
+773	Cameron Johnson
+774	David Biale
+775	Charles Walker
+776	Beth Slutsky
+777	Ali Anooshahr
+778	S Spyridakis
+779	Corrie Decker
+780	Rachel Jean-Baptiste
+781	Lorena Oropeza
+782	Sally Mckee
+783	Eric Rauchway
+784	Rachel Reeves
+785	Susan Miller
+786	Olmsted/Rauchway
+787	Neel Amin
+788	Gregory Downs
+789	Daniel Stolzenberg
+790	Keith Watenpaugh
+791	Heghnar Watenpaugh
+792	David Copp
+793	Diane Wolf
+794	Michael Lazzara
+795	Marisol De La Cadena
+796	Cristina Martinez-Carazo
+797	W. Miller
+798	Meaghan O'Keefe
+799	Almerindo Ojeda
+800	David Kyle
+801	Payne/Widdicombe
+802	Ferns/Zheng
+803	Jernstedt/Brummer/Dandekar/Gaudin
+804	Noah Guynn
+805	Gerald Miller
+806	Bunn/Bell/Mackill
+807	Satya Dandekar
+808	Paul Aronowitz
+809	Faith Fitzgerald
+810	Robert O'Donnell
+811	Emanual Maverakis
+812	Stephen Mcsorley
+813	Lisa Miller
+814	Denneal Jamison-McClung
+815	Carmen Gomez
+816	Jay Grossi
+817	Margherita Heyer-Caput
+818	Joann Cannon
+819	Naoko McHale
+820	Joseph Sorensen
+821	Mayumi Saito
+822	Junko Ito
+823	Moeko Watanabe
+824	Miyo Uchida
+825	David Gundry
+826	Yoko Kato
+827	Carolyn Wheeler
+828	Emily Albu
+829	Nina Napawan
+830	Brett Milligan
+831	Anna Kiers
+832	Elizabeth Boults
+833	Monica Perrone
+834	Keith Wilson
+835	David De La Pena
+836	Steven Greco
+837	David Corina
+838	Santiago Barreda-Castanon
+839	Raul Aranovich
+840	Robert Bayley
+841	Georgia Zellou
+842	Michelle Cohn
+843	Julia Menard-Warwick
+844	Roger Davis
+845	Ralph Aldredge
+846	Dean Karnopp
+847	Barbara Linke
+848	Steven Velinsky
+849	Donald Margolis
+850	Matthew Nelsenador
+851	Andrew Sornborger
+852	Michael Kapovich
+853	James Bremer
+854	Andrew Waldron
+855	Roland Freund
+856	Elbridge Puckett
+857	John Hunter
+858	William Tavernetti
+859	Andre Kornell
+860	Jennifer Schultens
+861	Zeke Vogler
+862	Fu Liu
+863	Anne Schilling
+864	Patrick Weed
+865	Erik Slivken
+866	Steven Pon
+867	Brian Osserman
+868	Craig Tracy
+869	Matthias Koeppe
+870	Janko Gravner
+871	David Cherney
+872	Michael Bishop
+873	Lori Maloney
+874	Duane Kouba
+875	Eric Babson
+876	Albert Fannjiang
+877	Keith Sollers
+878	Qinglan Xia
+879	Michael Friedlander
+880	Rohit Thomas
+881	Kirill Paramonov
+882	Joseph Biello
+883	Gregory Kuperberg
+884	Lawrence Marx
+885	Albert Schwarz
+886	Babak Moazzez
+887	Francisco Arsuaga
+888	Monica Vazirani
+889	Evgeny Gorskiy
+890	Jacob Miller
+891	Stella Dong
+892	Ning Liu
+893	Benjamin Morris
+894	Rafael Granero Belinchon
+895	Nam Lam
+896	Tynan Lazarus
+897	Ying He
+898	Jason Barnett
+899	Daniel Dewoskin
+900	Bruno Nachtergaele
+901	Samuel Walcott
+902	Angela Cheer
+903	Bohan Zhou
+904	Qiang Wang
+905	Frederic Chedin
+906	Morand/Liu
+907	Natzle/Harmer
+908	Jonathan Scholey
+909	Jeanette Natzle
+910	Larry Morand
+911	Stacey Harmer
+912	Christopher Fraser
+913	Francis Mcnally
+914	Grandi/Chen
+915	Andrew Ishida
+916	Sack/Yarov-Yarovoy
+917	Jie Zheng
+918	Richard Kravitz
+919	Bakerjian/Shaikh
+920	Xiaowei Yang
+921	Frederick Meyers
+922	Michael Wilkes
+923	Arthur Huntley
+924	Lee/Molla/Sciolla
+925	Brandt/Brodie
+926	John Rutledge
+927	Vijaya Kumari
+928	Wun/Kon
+929	Donald Palmer
+930	Marcus Lowe
+931	Ashwin Aravindakshan
+932	Olivier Rubel
+933	Joanne Bethlahmy
+934	Victor Stango
+935	Mehul Rangwala
+936	Brian Kennedy
+937	Ayako Yasuda
+938	Joseph Chen
+939	Eamonn Dolan
+940	Andrew Hargadon
+941	Nishith Mathur
+942	Robert Strait
+943	Paul Wong
+944	Farzaneh Tabnak
+945	Robert Lorber
+946	Hemant Vaidya
+947	Cyrus Aram
+948	Jordan Ryan
+949	Joseph Kennedy
+950	John Hancock
+951	Joseph Dinunzio
+952	Jay Hopman
+953	Nicholas Briscoe
+954	Emilie Mazzacurati
+955	Michael Maher
+956	Mark Carroll
+957	Sean Peisert
+958	Michael Hogarth
+959	Richard Levenson
+960	Bart Weimer
+961	Cho/Rodrigues
+962	Eric Mann
+963	Miriam Martin
+964	Martin Privalsky
+965	John Roth
+966	Valley Stewart
+967	Lifeng Xu
+968	Torres/George/Sankaran
+969	Jonna Ann Mazet
+970	Janet Foley
+971	Richard Scalettar
+972	Magid Shihade
+973	Nicholas Olson
+974	Knieriem/Olson
+975	Phebe Craig
+976	Matilda Hofman
+977	Amelia Triest
+978	Scott Choate
+979	Katherine Lee
+980	Carol Hess
+981	Marilyn Swan
+982	Scott Macomber
+983	Zoila Munoz-Diaz
+984	Michael Orland
+985	Laurie San Martin
+986	Christopher Froh
+987	Jolan Friedhoff
+988	Christian Baldini
+989	Jonathan Nadel
+990	Ann Lavin
+991	Kevin Stewart
+992	Peter Nowlen
+993	Kurt Rohde
+994	Craig/Triest
+995	Thomas Derthick
+996	Sahai/Spiller
+997	Sarah Messbauer
+998	Jeffrey Thomas
+999	Ellen Rose
+1000	Bruce Chrisp
+1001	Philip Acimovic
+1002	Alexander Stalarow
+1003	Laura Reynolds
+1004	Lois Brandwynne
+1005	Michael Goldberg
+1006	Christopher Reynolds
+1007	Michael Sand
+1008	Daniel Flanagan
+1009	Susan Lamb
+1010	Henry Spiller
+1011	Steve Crum
+1012	Justin Spence
+1013	Elisabeth Middleton
+1014	Daniel Cornejo-Warner
+1015	Elliott Housman-Turrubiate
+1016	Hulleah Tsinhnahjinnie
+1017	Zoila Mendoza
+1018	Rebeca Figueroa
+1019	Vanessa Esquivido-Meza
+1020	Spencer Mann
+1021	Ashley Rowson
+1022	Liets/Bautista
+1023	Sutter/Miller
+1024	Klasing/Hahn
+1025	Barbara Horwitz
+1026	Mark Goldman
+1027	Goldman/Britten/Ditterich/Usrey
+1028	Furlow/Recanzone/Ryan
+1029	Sutter/Recanzone
+1030	Erwin Bautista
+1031	Kenneth Britten
+1032	Hwai-Jong Cheng
+1033	Apesoa-Varano/Murray-Garcia
+1034	Mark Christiansen
+1035	David Amaral
+1036	Elva Denise Diaz
+1037	Burns/Chen
+1038	Patricia Oteiza De Fraga
+1039	Bo Lonnerdal
+1040	Christine Stewart
+1041	Nilesh Gaikwad
+1042	Sheri Zidenberg-Cherr
+1043	Elizabeth Applegate
+1044	Meredith Heinig
+1045	Fawaz Haj
+1046	Kathryn Dewey
+1047	Carl Keen
+1048	Dena Towner
+1049	Shagufta Yasmeen
+1050	Hilary Brodie
+1051	Jonathan Sykes
+1052	Schreiber/Coop/Kopp
+1053	Andrew Groover
+1054	Jernstedt/Comai/Potter/Ross-Ibarra
+1055	Kentaro Inoue
+1056	William Maze
+1057	Gregory Chapla
+1058	Steven Doten
+1059	Maryclaire Robinson
+1060	James Wright
+1061	Cyril Williams
+1062	Erin Bridges-Thorpe
+1063	Karen Yoder
+1064	Christopher Leer
+1065	Theresa Ladouceur
+1066	Kandace Waldthaler
+1067	Twila Kaufman
+1068	Sara Morenc
+1069	Rozanne Deweese
+1070	Jamie Holmes
+1071	Matthew Vaughn
+1072	Jennifer Gross
+1073	Richard Henderson
+1074	Mark Johnson
+1075	Alexander Antipa
+1076	Dwayne Shaffer
+1077	Daryl Lee
+1078	Ronald Manara
+1079	Andrea Khoo
+1080	Daniel Leyson
+1081	James Les
+1082	Barbara Jahn
+1083	Kevin Tretter
+1084	Daniel Conners
+1085	Anna Temple
+1086	John Lavallee
+1087	Adam Getchell
+1088	Ron Gould
+1089	Tiffany-Lynne Huisman
+1090	James Griesemer
+1091	Elaine Landry
+1092	William Biggerstaff
+1093	Adam Sennet
+1094	Timothy Houk
+1095	Christina Rulli
+1096	George Mattey
+1097	Han-Ti Kao
+1098	Gian Antonelli
+1099	Roberta Millstein
+1100	Zoe Drayson
+1101	Benjamin Sacks
+1102	Kitran Colwell
+1103	Randy Harris
+1104	Sergey Savrasov
+1105	Dong Yu
+1106	Thomas Weideman
+1107	Lin/Houtz
+1108	Farnsworth/Zora
+1109	Marusa Bradac
+1110	Lynch/Stoltenberg
+1111	Warren Pickett
+1112	David Webb
+1113	Hsin-Chia Cheng
+1114	Conway/Zhabinskaya
+1115	Webb/Zhabinskaya
+1116	Houtz/Lin
+1117	Daniel Cox
+1118	Robin Erbacher
+1119	J. Anthony Tyson
+1120	Kai Liu
+1121	Daniel Cebra
+1122	Lloyd Knox
+1123	Benjamin Cain
+1124	Markus Luty
+1125	Rajiv Singh
+1126	Nemanja Kaloper
+1127	Maxwell Chertok
+1128	Ching-Yao Fong
+1129	Nicholas Curro
+1130	Steven Carlip
+1131	John Rundle
+1132	Robert Svoboda
+1133	Lucas/Dehesh
+1134	Sharman Oneill
+1135	David Rizzo
+1136	Gilbertson/Lucas/Ullman
+1137	Epstein/Falk
+1138	Douglas Cook
+1139	Muhammad Marrush
+1140	Blumwald/Cantwell/Drakakaki/Gilbert
+1141	Daniel Frank
+1142	Emilio Laca
+1143	Li Tian
+1144	Maeli Melotto
+1145	Thomas Gradziel
+1146	Matthew Gilbert
+1147	Al-Khatib/Nansen
+1148	Jeffrey Mitchell
+1149	Saltveit/Cantwell
+1150	Judy Jernstedt
+1151	Laca/Medrano
+1152	Mark Van Horn
+1153	Paul Gepts
+1154	Gandour-Edwards/Jensen
+1155	Veronica Martinez-Cerdeno
+1156	Robert Taylor
+1157	Vincent Cevasco
+1158	Erik Engstrom
+1159	Heather Mckibben
+1160	Zeev Maoz
+1161	Brandon Kinne
+1162	Stuart Hill
+1163	Lauren Peritz
+1164	Jeremy Fortier
+1165	Josephine Andrews
+1166	Adrienne Hosek
+1167	Thomas Kaplan
+1168	Shalini Satkunanandan
+1169	Scott Mackenzie
+1170	Kyle Joyce
+1171	Leslie-Anne Fitzpatrick
+1172	Nathan Rexford
+1173	Paul Johnson
+1174	Shareefa Al-Adwani
+1175	Christine Cahill
+1176	Daniel Tapia-Jimenez
+1177	Matthew Lesenyie
+1178	Christopher Hare
+1179	Eugenia Magnoli Da Silva Fernandes
+1180	Debra Long
+1181	Shelley Blozis
+1182	Eva Schepeler
+1183	Dean Simonton
+1184	Emilio Ferrer-Caja
+1185	Petr Janata
+1186	Alison Ledgerwood
+1187	Joshua Herrington
+1188	Arne Ekstrom
+1189	Victoria Cross
+1190	Katharine Graf Estes
+1191	Erin Freed
+1192	Shannon Callahan
+1193	Brian Wiltgen
+1194	Richard Robins
+1195	Adele Seelke
+1196	Andrew Yonelinas
+1197	Paul Hastings
+1198	Kristin Lagattuta
+1199	Danielle Stolzenberg
+1200	Ross Thompson
+1201	Brian Trainor
+1202	Katherine Sorensen
+1203	Maria Ferreira
+1204	Priscilla San Souci
+1205	Lisa Oakes
+1206	Cynthia Pickett
+1207	Andres Martinez
+1208	John Henderson
+1209	Charan Ranganath
+1210	Hendry Ton
+1211	Martin Leamon
+1212	Prabhakara Choudary
+1213	Puschner/Knych
+1214	Boone/Seibert
+1215	Allison Coudert
+1216	Mairaj Syed
+1217	Liliana Avramenko
+1218	Jenny Kaminer
+1219	Olga Stuchebrukhov
+1220	Gregory Pasternack
+1221	Pamela Ronald
+1222	Thomas Gordon
+1223	Ebeler/Bloom
+1224	Parul Baxi
+1225	Drew Halfmann
+1226	Elizabeth Sweet
+1227	Timothy Gutierrez
+1228	Lalia Kiburi
+1229	Ryan Finnigan
+1230	David Orzechowicz
+1231	Jaime Becker
+1232	Bruce Haynes
+1233	Kimberlee Shauman
+1234	Xiaoling Shu
+1235	Christina Smith
+1236	Nathen Menard
+1237	Eddy U
+1238	Erin Hamilton
+1239	Stephanie Mudge
+1240	Thomas Beamish
+1241	William Mccarthy
+1242	Jabou McCoy
+1243	Miguel Ruiz
+1244	Francisco Alarcon
+1245	Claudia Sanchez-Gutierrez
+1246	Robert Blake
+1247	Emilio Bejel
+1248	Maria Colombi
+1249	Charles Oriel
+1250	Linda Egan
+1251	John Slater
+1252	Travis Bradley
+1253	Ana Peluffo
+1254	Stephen Mccurdy
+1255	Marc Schenker
+1256	Roberto De Vogli
+1257	Koga/Kass
+1258	Scow/Southard
+1259	Jan Hopmans
+1260	Randy Dahlgren
+1261	Hao Chen
+1262	Kristin Van Gaasbeck
+1263	Erin Melcon
+1264	Christiana Drake
+1265	Abdolrahman Azari
+1266	Debashis Paul
+1267	Joshua Patrick
+1268	Hee Min Choi
+1269	Susan Alber
+1270	Miles Lopes
+1271	George Roussas
+1272	Jiming Jiang
+1273	Dmitriy Izyumin
+1274	Fushing Hsieh
+1275	Rudolf Beran
+1276	Jie Peng
+1277	Duncan Temple Lang
+1278	Dumit/O'Connor
+1279	Timothy Choy
+1280	James Holcroft
+1281	Jesse Drew
+1282	Gretchen Jude
+1283	Susan Handy
+1284	Elizabeth Mukiibi
+1285	Nan Turner
+1286	Ning Pan
+1287	Elaine Mccollom
+1288	Agnes Stark
+1289	Katherine Arosteguy
+1290	Stephen Magagnini
+1291	Scott Herring
+1292	Bohdana Demchuk
+1293	Nathaniel Williams
+1294	Brad Henderson
+1295	Jamie Ferrando
+1296	Maureen Burdock
+1297	Kathleen Caslin
+1298	James Mc Elroy
+1299	Sarah Faye
+1300	Victor Squitieri
+1301	John Samsel
+1302	Zachary Kissinger
+1303	Rachel Simon
+1304	Randeep Padda
+1305	Julian Elias
+1306	Aimee Fountain
+1307	Sylvia Morales
+1308	Emily Foss
+1309	Shannah Lester
+1310	Lindsay Snodgrass
+1311	Sarah Powers
+1312	Matthew Oliver
+1313	Lisa Klotz
+1314	Donald Meisenheimer
+1315	Bradley Sekedat
+1316	Danielle Schmidli
+1317	Michele Zugnoni
+1318	Miles Miniaci
+1319	Megan Arkenberg
+1320	Catherine Hatzakos
+1321	David Masiel
+1322	Anne Whitaker
+1323	Heather Milton
+1324	Elizabeth Constable
+1325	Mary Power
+1326	Cassie Hemstrom
+1327	Briana Wagner
+1328	Jessica Krzeminski
+1329	Ellen Lange
+1330	Cynthia Davis
+1331	Lisa Sperber
+1332	Wrye Sententia
+1333	Lindsay Baltus
+1334	Ashley Sarpong
+1335	Rebecca Hogue
+1336	Marlene Clarke
+1337	Malia Chang
+1338	Jeffrey Magnin
+1339	Sarah Haertig
+1340	Sarah Perrault
+1341	Sophia Jin
+1342	David Coad
+1343	Katherina Sibbald
+1344	Joseph Horton
+1345	Sasha Abramsky
+1346	Aaron Lanser
+1347	Jillian Azevedo
+1348	Kaozong Mouavangsou
+1349	Aylin Atilgan
+1350	Kelly Crosby
+1351	Jessica Gray
+1352	Elyse Lord
+1353	Dennis Quinn
+1354	Jennifer Colmenero
+1355	Samantha Snively
+1356	Jenae Cohn
+1357	Thomas Hintze
+1358	Lee Emrich
+1359	Bryan Coller
+1360	Michael Walker
+1361	Jean-Jacques Lambert
+1362	Andrew Waterhouse
+1363	Dario Cantu
+1364	Hildegarde Heymann
+1365	Linda Bisson
+1366	Anita Oberholster
+1367	David Smart
+1368	Larry Williams
+1369	Christine Johnson
+1370	Sparger/George
+1371	Eadie/Walsh
+1372	John Eadie
+1373	Eadie/Wells
+1374	Dirk Van Vuren
+1375	Matthew Young
+1376	Brian Todd
+1377	Cynthia Kellogg
+1378	Karma Waltonen
+1379	Benjamin Hinshaw
+1380	Julie Colombo
+1381	Sara Hawkes
+1382	Kate Pastoor
+1383	Charles Dobbs
+1384	Laura Torres
+1385	April Boyd
+1386	John Leyva
+1387	Heather Watson-Perez
+1388	Rafael Sanchez
+1389	Christina Gifford
+1390	Matthew Zellmer
+1391	Brett Perkins
+1392	Dana Fore
+1393	Evan Jones
+1394	Ellen Abrams
+1395	Swathi Sreerangarajan
+1396	Danny Romero
+1397	Iqbal Mahmood
+1398	Poonam Sachdev
+1399	Sandra Christenson
+1400	Caron Treon
+1401	Rosalinda Salazar
+1402	Michelle Brough
+1403	Elisabeth Lore
+1404	Carolyn Waggoner
+1405	Susan Durosko
+1406	Sandra Bracka
+1407	Ann Jacobsen
+1408	Rana Jaleel
+1409	Kimberly Nettles-Barcelon
+1410	Donika Kelly
+1411	Adewale Adebanwi
+1412	Elisa White
+1413	Fadel/Kebreab
+1414	Anne Todgham
+1415	Matthias Hess
+1416	Bryan Jenkins
+1417	Crystal Ekanayake
+1418	Shannon Anderson
+1419	Neal Van Alfen
+1420	Margaret Martindale
+1421	L Roller
+1422	Catherine Anderson
+1423	Grace Wang
+1424	Robert Ostertag
+1425	Andrew Sih
+1426	Gagan Mahajan
+1427	Juan Medrano
+1428	Russell Hovey
+1429	Cassandra Tucker
+1430	Xinjun Zhang
+1431	Margaret Crofoot
+1432	Teresa Steele
+1433	Li Zhang
+1434	Doris Duangboudda
+1435	Tarik Elhaik
+1436	Damian Genetos
+1437	Manar Al-Shatarat
+1438	Rachael Goodhue
+1439	Quirino Paris
+1440	Jeffrey Williams
+1441	Douglas Larson
+1442	Dalia Ghanem
+1443	Shu Shen
+1444	Goodhue/Sexton
+1445	Gregory House
+1446	Shermain Hardesty
+1447	Ralph Pavey
+1448	Daniel Sumner
+1449	Richard Sexton
+1450	Michael Carter
+1451	Oscar Jorda
+1452	C.-Y. Cynthia Lin
+1453	Sunaina Maira
+1454	Richard Kim
+1455	Terrence Nathan
+1456	Shu-Hua Chen
+1457	Ted Edmund Powers
+1458	Baldwin/Albeck/Haudenschild/Tian
+1459	A Hari Reddi
+1460	Gregory Mitchell
+1461	Alexander Revzin
+1462	Luca Comai
+1463	Marc Facciotti
+1464	Mark Schwartz
+1465	Sinha/Rizzo/Ward
+1466	Mona Monfared
+1467	Artyom Kopp
+1468	Marina Ellefson Crowder
+1469	Potter/Caswell-Chen/Jasieniuk
+1470	Oliver Fiehn
+1471	Walter Leal
+1472	Dawson/Collins
+1473	Su-Ju Lin
+1474	Silvia Carrasco Garcia
+1475	Abhaya Dandekar
+1476	Diane Beckles
+1477	Alla Fomina
+1478	Yin Yeh
+1479	Hans-Georg Mueller
+1480	Danielle Harvey
+1481	Douglas Gross
+1482	Gross/Tucker
+1483	Kenneth Beck
+1484	Maceo Montoya
+1485	Clarissa Rojas
+1486	Yvette Flores
+1487	Xiaomei Chen
+1488	Yuan/Chu
+1489	Yuming He
+1490	Colin Webster
+1491	Albu/Rundin
+1492	Anna Uhlig
+1493	Rundin/Albu
+1494	Tzipora Goldkorn
+1495	Anne Knowlton
+1496	Rich/Ikemoto
+1497	Kyoungmi Kim
+1498	Cuihua Shen
+1499	Narine Yegiyan
+1500	Georg Gunther
+1501	Neil Larsen
+1502	Sheldon Lu
+1503	Gail Finney
+1504	Dennis Pendleton
+1505	Michael Neff
+1506	Susan Verba
+1507	Mahan Soltanzadeh
+1508	Stuart Carroll
+1509	David Grenke
+1510	Jon Rossini
+1511	Michele Leavy
+1512	Zhiliang Fan
+1513	Shrinivasa Upadhyaya
+1514	Powell/Gates/Tseregounis
+1515	Bruce Gates
+1516	Faller/Moule
+1517	Tseregounis/Gates/Powell
+1518	Jason White
+1519	Gates/Powell/Tseregounis
+1520	Marjorie Longo
+1521	Karen Mcdonald
+1522	Pieter Stroeve
+1523	Adam Moule
+1524	M Kavvas
+1525	Frank Loge
+1526	Sashi Kunnath
+1527	Yannis Dafalias
+1528	Stefan Wuertz
+1529	Norman Abrahamson
+1530	S Schladow
+1531	Brian Maroney
+1532	Yueyue Fan
+1533	Jonathan Herman
+1534	Karban/Lawler
+1535	Kuhl/Ristenpart
+1536	Giovanni Peri
+1537	Scott Carrell
+1538	Giacomo Bonanno
+1539	Alan Taylor
+1540	Espen Henriksen
+1541	Kevin Salyer
+1542	Katheryn Russ
+1543	Christopher Meissner
+1544	Premkumar Devanbu
+1545	Robert Gysel
+1546	Norman Matloff
+1547	Karl Levitt
+1548	Xin Liu
+1549	Ian Davidson
+1550	Kwan-Liu Ma
+1551	Phillip Rogaway
+1552	Biswanath Mukherjee
+1553	Patrice Koehl
+1554	Judith Turgeon
+1555	Gloria Rodriguez
+1556	Peter Mundy
+1557	Cary Trexler
+1558	Cassandra Hart
+1559	Cynthia Passmore
+1560	Laura Dubcovsky
+1561	Cynthia Ching
+1562	Heidi Ballard
+1563	Soheil Ghiasihafezi
+1564	Rajeevan Amirtharajah
+1565	Kent Wilken
+1566	John Owens
+1567	Michael Hill
+1568	Cristina Davis
+1569	Sangtae Kim
+1570	Denise Krol
+1571	Ricardo Castro
+1572	Klaus Van Benthem
+1573	Subhash Mahajan
+1574	Castro/Powers
+1575	Michael Delwiche
+1576	Raissa D'Souza
+1577	Berry/Volder
+1578	J Lieth
+1579	Gina Bloom
+1580	Joshua Clover
+1581	Gregory Dobbins
+1582	John Marx
+1583	Dana Ferris
+1584	Lucy Corin
+1585	Margaret Ronda
+1586	Zalom/Godfrey
+1587	Shirley Luckhart
+1588	Edwin Lewis
+1589	Kara Moore O'Leary
+1590	Gregory Lanzaro
+1591	Lanzaro/Lee
+1592	Sharon Lawler
+1593	Joanna Chiu
+1594	Heejung Bang
+1595	Ellen Gold
+1596	Tim Carpenter
+1597	Kathryn Deriemer
+1598	Andrew Latimer
+1599	Susan Ustin
+1600	Benjamin Houlton
+1601	Michael Springborn
+1602	James Mcclain
+1603	Steven Morgan
+1604	Trevor Macenski
+1605	James Sanchirico
+1606	George Alexeeff
+1607	Karen Riveles
+1608	Cecilia Von Beroldingen
+1609	Robert Rice
+1610	Eric Sanford
+1611	Moore/Turelli
+1612	Moore/Wainwright
+1613	Jonathan Eisen
+1614	Elma Stewart
+1615	Wetona Eidson-Ton
+1616	Anthony Jerant
+1617	Tobias Warner
+1618	Peter Hays
+1619	Daniela Barile
+1620	J German
+1621	Alyson Mitchell
+1622	Nitin Nitin
+1623	Kyria Boundy-Mills
+1624	Elisabeth Garcia
+1625	Jean-Xavier Guinard
+1626	Maria Marco
+1627	Douglas Mcroberts
+1628	Gitta Coaker
+1629	Howard Spero
+1630	Ji-Yeon Shin
+1631	Holly Schreiber
+1632	Jennifer Fehrenbacher
+1633	Graham Fogg
+1634	Nicholas Pinter
+1635	Dawn Sumner
+1636	Sarah Roeske
+1637	Qing-Zhu Yin
+1638	Michael Rios
+1639	Nobuko Hagiwara
+1640	Chedin/Luckhart
+1641	Korf/Comai
+1642	Zhe Chen
+1643	Siwei Liu
+1644	Adam Zientek
+1645	Omnia El Shakry
+1646	Alice Harris
+1647	Kyu Kim
+1648	Lisa Materson
+1649	Quinn Javers
+1650	Marian Schlotterbeck
+1651	Louis Warren
+1652	Dejong/Zwieniecki
+1653	Virginia Cahill
+1654	Patrick Brown
+1655	Stephen Vosti
+1656	Samuel Louie
+1657	Franks/Romano
+1658	Bold/Lane
+1659	Mark Henderson
+1660	Laurel Gershwin
+1661	Chia-Ning Chang
+1662	Catherine Chin
+1663	Phong Hoang
+1664	John Truscott
+1665	Sheryl-Ann Simpson
+1666	Kevin Perry
+1667	Vai Ramanathan
+1668	Patrick Farrell
+1669	David Hwang
+1670	Bahram Ravani
+1671	Alexander Soshnikov
+1672	Becca Thomases
+1673	Rolf Aalbu
+1674	Naoki Saito
+1675	Anastasiia Tsvietkova
+1676	Ruifang Song
+1677	Garving Luli
+1678	Dan Romik
+1679	Steve Shkoller
+1680	Jesus De Loera
+1681	Robert Guy
+1682	J. Temple
+1683	Hilt/Theg
+1684	Lesilee Rose
+1685	Judy Callis
+1686	Callis/Tian
+1687	Burgess/Engebrecht
+1688	Susan Lott
+1689	Burgess/Gasser
+1690	Hilt/Cheng
+1691	Chen/Bossuyt
+1692	Pablo Ross
+1693	Clara Paik
+1694	Mark Servis
+1695	Prasad Naik
+1696	Gina Dokko
+1697	Greta Hsu
+1698	Charles Ansbach
+1699	Hemant Bhargava
+1700	Kay Peters
+1701	Yinghui Yang
+1702	Chih-Ling Tsai
+1703	Bruce Susich
+1704	James Olson
+1705	Yu Meng
+1706	John Goldberg
+1707	Jerome Suran
+1708	Hollis Skaife
+1709	James Greene
+1710	Dawson/Parales
+1711	Judith Kjelstrom
+1712	Lorena Navarro
+1713	Falk/Luciw
+1714	Rebecca Parales
+1715	John Meeks
+1716	Wolf Heyer
+1717	Katherine Ralston
+1718	Andreas Baumler
+1719	Solnick/Bevins
+1720	Charles Bevins
+1721	Beatriz Martinez Lopez
+1722	Mary Christopher
+1723	Thomas Farver
+1724	Ian Gardner
+1725	Timothy Lewis
+1726	Wendy Desouza
+1727	Aimee Myrick
+1728	Patrick Rose
+1729	D Kern Holoman
+1730	Pablo Ortiz
+1731	Triest/Craig
+1732	Mika Pelo
+1733	Ross Bauer
+1734	Jessie Owens
+1735	Jessica Perea
+1736	Ines Hernandez-Avila
+1737	Trish Berger
+1738	Recanzone/Sutter
+1739	Earl Carstens
+1740	John Werner
+1741	James Trimmer
+1742	Krubitzer/Recanzone
+1743	Jochen Ditterich
+1744	Bautista/Liets
+1745	Usrey/Debello/Ditterich
+1746	Anne Usrey
+1747	Mitchell Sutter
+1748	John Wingfield
+1749	Kevin Comerford
+1750	Keen/Lanoue
+1751	Angela Zivkovic
+1752	E Depeters
+1753	Keen/Oteiza De Fraga
+1754	Jiang/Steinberg
+1755	Marlia Braun
+1756	Melody Hou
+1757	Daniel Benson
+1758	Amir Jamali
+1759	Rab/Fyhrie
+1760	Yang/Lawler/Ramirez
+1761	Lagarias/Harmer/Jasieniuk
+1762	John Harada
+1763	Georgia Drakakaki
+1764	Venkatesan Sundaresan
+1765	Hufford/Butani
+1766	Lawrence Bogad
+1767	Kevin Daft
+1768	Robert Watts
+1769	Amanda Kammes
+1770	Anthony Schifano
+1771	Vadim Keyser
+1772	James Blackmon
+1773	Robert May
+1774	Bernard Molyneux
+1775	Christopher Buckels
+1776	Jan Szaif
+1777	Russell Disilvestro
+1778	Lynette Hart
+1779	Bruno Chomel
+1780	Edward Atwill
+1781	Coleman/Pantic
+1782	Charles Fadley
+1783	Michael Mulhearn
+1784	Dina Zhabinskaya
+1785	John Conway
+1786	Daniel Ferenc
+1787	Andreas Albrecht
+1788	Sudhindra Tripathi
+1789	John Gunion
+1790	Tyson/Zhu
+1791	Zhu/Tyson
+1792	James Crutchfield
+1793	Gergely Zimanyi
+1794	Harada/Sundaresan
+1795	Gordon/Leveau
+1796	Bryce Falk
+1797	Bostock/Coaker
+1798	Richard Davis
+1799	Dina St Clair
+1800	Kent Bradford
+1801	Florence Zakharov
+1802	Eviner/Cadenasso
+1803	Edward Brummer
+1804	Di Tomaso/Al-Khatib
+1805	Van Kessel/Hijmans
+1806	Theodore Dejong
+1807	Daniel Runcie
+1808	Roger Chetelat
+1809	Kenneth Tate
+1810	Mary Cadenasso
+1811	Bradford Jones
+1812	Gabriella Montinola
+1813	Matthew Shugart
+1814	Rodger Huckfeldt
+1815	Ethan Scheiner
+1816	John Scott
+1817	Amber Boydstun
+1818	Miroslav Nincic
+1819	Darien Shanske
+1820	Walter Stone
+1821	Benjamin Highton
+1822	Leopoldo Bernucci
+1823	Leah Krubitzer
+1824	Wiebke Bleidorn
+1825	Joanna Scheib
+1826	Susan Rivera
+1827	Simine Vazire
+1828	Nolan Zane
+1829	Tamara Swaab
+1830	Robert Emmons
+1831	Joy Geng
+1832	Xiong/Minzenberg
+1833	Ton/Onate
+1834	Paul Cox
+1835	Jon Sack
+1836	Angelastro/Eiserich
+1837	Heike Wulff
+1838	Judith Van De Water
+1839	Mark Elmore
+1840	Arnold Bloom
+1841	Lynn Epstein
+1842	Jarvis/Kornbluth
+1843	Johan Leveau
+1844	David Mccourt
+1845	Jacob Hibel
+1846	Ming-Cheng Lo
+1847	Victoria Smith
+1848	Robert Faris
+1849	Robert Newcomb
+1850	Adrienne Martin
+1851	Deborah Bennett
+1852	Mccurdy/Pocekay
+1853	Janet Meizel
+1854	Bruce Leistikow
+1855	Diana Cassady
+1856	Byung Kwang Yoo
+1857	Philip Kass
+1858	Randal Southard
+1859	Sanjai Parikh
+1860	Kate Scow
+1861	Ethan Anderes
+1862	Wolfgang Polonik
+1863	Prabir Burman
+1864	Jane-Ling Wang
+1865	Patrick Carroll
+1866	Helene Mialet-Wintroub
+1867	Kristopher Fallon
+1868	Joan Ogden
+1869	Margaret Rucker
+1870	Kendon Kurzer
+1871	Daniel Melzer
+1872	Laurie Glover
+1873	Rebekka Andersen
+1874	Douglas Adams
+1875	Roger Boulton
+1876	Aiming Yu
+1877	Kent Pinkerton
+1878	Nann Fangue
+1879	Alan Krakauer
+1880	Louis Botsford
+1881	Elisa Bursten
+1882	Tiffany Denman
+1883	Caroline Mama
+1884	Wulff/Horuk/Rogawski
+1885	Segal/Fleming
+1886	Johannes Hell
+1887	Joseph Fischer
+\.
 
-
-ALTER TABLE public.courses OWNER TO postgres;
 
 --
--- Name: courses_ge_areas; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
---
-
-CREATE TABLE courses_ge_areas (
-    course_id integer,
-    ge_area_id integer
-);
-
-
-ALTER TABLE public.courses_ge_areas OWNER TO postgres;
-
---
--- Name: courses_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE courses_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER TABLE public.courses_id_seq OWNER TO postgres;
-
---
--- Name: courses_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE courses_id_seq OWNED BY courses.id;
-
-
---
--- Name: courses_meetings; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
---
-
-CREATE TABLE courses_meetings (
-    course_id integer,
-    meeting_id integer
-);
-
-
-ALTER TABLE public.courses_meetings OWNER TO postgres;
-
---
--- Name: ge_areas; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
---
-
-CREATE TABLE ge_areas (
-    id integer NOT NULL,
-    shorthand character varying(4),
-    name text
-);
-
-
-ALTER TABLE public.ge_areas OWNER TO postgres;
-
---
--- Name: ge_areas_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE ge_areas_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER TABLE public.ge_areas_id_seq OWNER TO postgres;
-
---
--- Name: ge_areas_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE ge_areas_id_seq OWNED BY ge_areas.id;
-
-
---
--- Name: instructors; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
---
-
-CREATE TABLE instructors (
-    id integer NOT NULL,
-    name text
-);
-
-
-ALTER TABLE public.instructors OWNER TO postgres;
-
---
--- Name: instructors_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE instructors_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER TABLE public.instructors_id_seq OWNER TO postgres;
-
---
--- Name: instructors_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE instructors_id_seq OWNED BY instructors.id;
-
-
---
--- Name: meetings; Type: TABLE; Schema: public; Owner: postgres; Tablespace: 
---
-
-CREATE TABLE meetings (
-    id integer NOT NULL,
-    course_id integer,
-    start_time time without time zone,
-    end_time time without time zone,
-    location text,
-    monday boolean,
-    tuesday boolean,
-    wednesday boolean,
-    thursday boolean,
-    friday boolean,
-    saturday boolean
-);
-
-
-ALTER TABLE public.meetings OWNER TO postgres;
-
---
--- Name: meetings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE meetings_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER TABLE public.meetings_id_seq OWNER TO postgres;
-
---
--- Name: meetings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE meetings_id_seq OWNED BY meetings.id;
-
-
---
--- Name: id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses ALTER COLUMN id SET DEFAULT nextval('courses_id_seq'::regclass);
-
-
---
--- Name: id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY ge_areas ALTER COLUMN id SET DEFAULT nextval('ge_areas_id_seq'::regclass);
-
-
---
--- Name: id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY instructors ALTER COLUMN id SET DEFAULT nextval('instructors_id_seq'::regclass);
-
-
---
--- Name: id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY meetings ALTER COLUMN id SET DEFAULT nextval('meetings_id_seq'::regclass);
-
-
---
--- Data for Name: courses; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: courses; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY courses (id, term_year, term_month, crn, units_low, units_hi, subject, max_enrollment, number, title, available_seats, instructor_id, description, section, drop_time, prerequesites) FROM stdin;
@@ -11015,30 +12684,7 @@ COPY courses (id, term_year, term_month, crn, units_low, units_hi, subject, max_
 
 
 --
--- Data for Name: courses_ge_areas; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY courses_ge_areas (course_id, ge_area_id) FROM stdin;
-\.
-
-
---
--- Name: courses_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
-SELECT pg_catalog.setval('courses_id_seq', 10797, true);
-
-
---
--- Data for Name: courses_meetings; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY courses_meetings (course_id, meeting_id) FROM stdin;
-\.
-
-
---
--- Data for Name: ge_areas; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: ge_areas; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY ge_areas (id, shorthand, name) FROM stdin;
@@ -11046,1916 +12692,22 @@ COPY ge_areas (id, shorthand, name) FROM stdin;
 
 
 --
--- Name: ge_areas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Data for Name: courses_ge_areas; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('ge_areas_id_seq', 1, false);
-
-
---
--- Data for Name: instructors; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY instructors (id, name) FROM stdin;
-1	Bettina Ng'weno
-2	Laurie Lambert
-3	The Staff
-4	Halifu Osumare
-5	Stuart Meyers
-6	Joy Mench
-7	Roberto Sainz
-8	Richard Connon
-9	Thomas Famula
-10	Robert Kimsey
-11	Caswell-Chen/Nansen
-12	Michael Mienaltowski
-13	Mir Shafii
-14	Stavros Vougioukas
-15	Robert Yetman
-16	Michelle Yetman
-17	Willard Snyder
-18	Martindale/Mccabe
-19	Susan Ebeler
-20	William Horwath
-21	Letha Ch'Ien
-22	Katharine Burnett
-23	Diana Strazdes
-24	James Housefield
-25	Talinn Grigor
-26	Heather Wallace
-27	Hannah Sigur
-28	Karl Zoller
-29	Caren Kaplan
-30	Eric Smoodin
-31	Tallie Ben Daniel
-32	Julie Sze
-33	Ryan Cartwright
-34	Eleftheria Arapoglou
-35	Jeffrey Schank
-36	Michael Miller
-37	Dietmar Kueltz
-38	James Fadel
-39	Sandra Weisker
-40	Geraldine Meyers-Brown
-41	Frank Mitloehner
-42	Anita Oberbauer
-43	Annie King
-44	Elizabeth Maga
-45	Dana Van Liew
-46	Mench/Lee
-47	Silas Hung
-48	Kristin Rauch
-49	Cristiana Giordano
-50	Jeffrey Kahn
-51	Alan Klima
-52	Smriti Srinivas
-53	Suzana Sawyer
-54	Adam Liebman
-55	Nicolas Zwyns
-56	Donald Donham
-57	Lynne Isbell
-58	James Smith
-59	Christyann Darwent
-60	Monique Borgerhoff Mulder
-61	Rima Praspaliauskiene
-62	John Darwent
-63	
-64	Timothy Weaver
-65	Jelmer Eerkens
-66	Ingrid Lagos
-67	Robert Bettinger
-68	Shaheen Amirebrahimi
-69	Reen Wu
-70	Jocelyn Sharlet
-71	Shayma Hassouna
-72	Al-Shatarat/Hassouna
-73	Dongqing Liu
-74	John Constantine
-75	Julian Alston
-76	Marilyn Whitney
-77	Aaron Smith
-78	Gerald Lundblad
-79	Stephen Boucher
-80	Clifford Anderson
-81	Timothy Beatty
-82	Colin Carter
-83	Richard Green
-84	Pierre Merel
-85	James Wilen
-86	Heather Rose
-87	Burkhard Schipper
-88	John Maxey
-89	Kristin Kiesel
-90	A. Cameron
-91	Wilen/Lin
-92	May Wilson
-93	Timothy Hyde
-94	Shiva Ahmadi
-95	Beatrice Parsons
-96	Darrin Martin
-97	William Pardee
-98	Youngsuk Suh
-99	Noah Breuer
-100	Bryce Vinokurov
-101	Hough/Mayry
-102	Gina Werfel
-103	Annabeth Rosen
-104	Robin Hill
-105	Lucy Puls
-106	Darrell Hamamoto
-107	Caroline Valverde
-108	Wendy Ho
-109	Lori Lubin
-110	Patricia Boeshaar
-111	Christopher Fassnacht
-112	Robert Becker
-113	Christopher Cappa
-114	Cort Anastasio
-115	Kyaw Paw U
-116	Ian Faloona
-117	Richard Grotjahn
-118	Paul Ullrich
-119	Lubell/Fogg/Ullrich
-120	Joshua Hull
-121	Kirk Klasing
-122	YeunShin Lee
-123	Richard Tucker
-124	Kermit Carraway
-125	Joanne Engebrecht
-126	Enoch Baldwin
-127	Robert Fairclough
-128	David Wilson
-129	Bruce Draper
-130	Carraway/Chen
-131	Michael Seldin
-132	Kit Lam
-133	Volkmar Heinrich
-134	Tingrui Pan
-135	Nam Tran
-136	Eduardo Silva
-137	Anthony Passerini
-138	Michael Savageau
-139	Soichiro Yamada
-140	Jinyi Qi
-141	David Rocke
-142	Laura Marcu
-143	Craig Benham
-144	Sharon Aviran
-145	Yong Duan
-146	Vivek Srinivasan
-147	Jonathan Leach
-148	Scott Simon
-149	Jennifer Choi
-150	Cheemeng Tan
-151	Abhijit Chaudhari
-152	Charles Langley
-153	Peter Wainwright
-154	Dawson/Nunnari
-155	Erin Easlon
-156	Keen/Dehesh
-157	Kenneth Hilt
-158	Mitchell Singer
-159	Robert Randolph
-160	Schmitt/Schreiber
-161	Callis/Zerbe
-162	Steven Theg
-163	Bo Liu
-164	Schreiber/Schmitt
-165	Charles Gasser
-166	Julin Maloof
-167	R. Holland Cheng
-168	Starr/Carrasco Garcia
-169	Engebrecht/Nord
-170	John Yoder
-171	Alexei Stuchebrukhov
-172	Miglioretti/Tancredi
-173	Sweet/Villablanca
-174	Qizhi Gong
-175	Vahid Eskandari
-176	Ozcan Gulacar
-177	Tomoyuki Hayashi
-178	Andreas Toupadakis
-179	Shota Atsumi
-180	Delmar Larsen
-181	Susan Kauzlarich
-182	Krishnan Nambiar
-183	Sarah Lievens
-184	Terry Ng
-185	Melekeh Nasiri
-186	Michelle Dicus
-187	Wesley Sughrue
-188	Bryan Enderle
-189	Louise Berben
-190	Lee Wang
-191	Kyrylo Kovnir
-192	Daniel Nurco
-193	Joel Hwang
-194	Ling Huang
-195	Ting Guo
-196	Sheila David
-197	Kelly Trunnelle
-198	Mark Kurth
-199	Tonya Atkins
-200	Gang-Yu Liu
-201	Paige McKibbin
-202	Andrew Fisher
-203	Alvin Mao
-204	Donald Land
-205	Michael Toney
-206	Jared Shaw
-207	Kyle Crabtree
-208	Fatemeh Niyati-Shirkhodaee
-209	Dean Tantillo
-210	Kiet Tran
-211	Clyde Mccurdy
-212	Jacquelyn Gervay Hague
-213	David Goodin
-214	Yulia Zaikina
-215	Brittany Armstrong
-216	Peter Beal
-217	Peter Kelly
-218	Vera Alino
-219	Rafael Vasquez
-220	Carlos Jackson
-221	Lorena Marquez
-222	Samantha Ponce
-223	Natalia Deeb Sossa
-224	A. Chabram-Dernersesian
-225	Sergio De La Mora
-226	Susy Zepeda
-227	Zhang/Wang
-228	Lu/Chu
-229	Lee/Chu
-230	Li/Chu
-231	Chengzhi Chu
-232	Yang/Chu
-233	Wang/Chu
-234	Xiaobin Yang
-235	Mark Halperin
-236	Hou/Chu
-237	David Dayton
-238	Zhang/Chu
-239	Melissa Stem
-240	Timothy Brelinski
-241	Poonam Chauhan
-242	Shennan Hutton
-243	Knowlton/Chiamvimonvat
-244	Lars Berglund
-245	Ozonoff/Chedin/Guo
-246	Christine Hotz
-247	Mark Yarborough
-248	Murphy/Schweitzer
-249	Lihong Qi
-250	Meyers/Schweitzer
-251	Sweeney/Knoepfler
-252	Ann Bonham
-253	Knowlton/Robbins/Stevenson
-254	Lisa Ikemoto
-255	Alice Tarantal
-256	Nipavan Chiamvimonvat
-257	Patrick Romano
-258	Jeanette Ruiz
-259	Alisa Shubb
-260	Jorge Pena
-261	Laramie Taylor
-262	Virginia Hamilton
-263	Martin Hilbert
-264	John Theobald
-265	Catherine Puckering
-266	Robert Bell
-267	Jaeho Cho
-268	Bo Feng
-269	Nicholas Palomares
-270	Jooyoung Jang
-271	Archana Venkatesan
-272	Sean Sell
-273	Young Hui
-274	Brenda Schildgen
-275	Celine Piser
-276	Linda Matheson
-277	Cheryl Ross
-278	Amy Riddle
-279	Patrick Cabell
-280	Jeffrey Weiner
-281	Stefan Hoesel-Uhlig
-282	Juliana Schiesari
-283	Deborah Young
-284	Noha Radwan
-285	Sayyeda Zehra Razvi
-286	Navid Saberi-Najafi
-287	James Straub
-288	Bernadette Tarallo
-289	Tometi Gbedema
-290	Ryan Galt
-291	Margaret La Rochelle
-292	Jesus Hernandez
-293	Martin Kenney
-294	Kenney/Gbedema
-295	Luis Guarnizo
-296	Evan Watkins
-297	Robert Irwin
-298	Maurice Stierl
-299	Kriss Ravetto-Biagioli
-300	Emelie Mahdavian
-301	Julie Wyman
-302	John Iacovelli
-303	Maxwell Fung
-304	Nasim Fazel
-305	Matthew Lechowick
-306	David Hurwich
-307	Barbara Molloy
-308	Marc Ishisaka-Nolfi
-309	Brett Snyder
-310	Helen Koo
-311	Adele Zhang
-312	Timothy Mcneil
-313	Simon Sadler
-314	John Driscoll
-315	Glenda Drew
-316	Joseph Pierre
-317	Melissa Chandon
-318	Gale Okumura
-319	Mark Kessler
-320	Emily Pilloton
-321	Michael Siminovitch
-322	Susan Abplanalp
-323	Christina Cogdell
-324	Konstantinos Papamichael
-325	Susan Avila
-326	Rosemary Kelly
-327	Jiayi Young
-328	Robin Gray
-329	Malia Jones
-330	Lucas Hatton
-331	Peter Lichtenfels
-332	Mary Cavanaugh
-333	Lynette Hunter
-334	Kevin O'Connor
-335	Amber Muller
-336	Nicole Katrine Peisl
-337	Joselle Miller
-338	Danika Burmester
-339	Maggie Morgan
-340	Lisa Quoresimo
-341	Burmester/Hernandez Rodriguez
-342	Margaret Kemp
-343	Robert Pierotti
-344	Raissa Simpson
-345	Stephen Robinson
-346	Nesrin Sarigul-Klijn
-347	Sanjay Joshi
-348	Aliki Dragona
-349	D Price
-350	Tina Zicari
-351	Durham Giles
-352	Mark Grismer
-353	Ruihong Zhang
-354	David Slaughter
-355	Brendan Higgins
-356	Jenkins/Fathallah
-357	Thomas Harter
-358	Tien-Chieh Hung
-359	Ronald Phillips
-360	Nael El Farra
-361	Gregory Miller
-362	Palazoglu/White
-363	Kuhl/Tseregounis
-364	Kjelstrom/Mcdonald/Rodriguez
-365	Roland Faller
-366	Spyros Tseregounis
-367	Thomas Young
-368	Jason DeJong
-369	Ross Boulanger
-370	Bassam Younis
-371	Colleen Bronner
-372	Jeannie Darby
-373	Boris Jeremic
-374	John Harvey
-375	Michael Kleeman
-376	Timothy Ginn
-377	Bruce Kutter
-378	Debbie Niemeier
-379	Kenneth Loh
-380	Michael Zhang
-381	Fabian Bombardelli
-382	Yuk Chai
-383	Jay Lund
-384	Miguel Jaller Martelo
-385	Natarajan Sukumar
-386	John Bolander
-387	Lijuan Cheng
-388	Gian-Claudia Sciara
-389	Alissa Kendall
-390	Susan Harrison
-391	Sebastian Schreiber
-392	Ullrich/Fogg/Lubell
-393	Thomas Schoener
-394	Alan Hastings
-395	David Neale
-396	Ristenpart/Kuhl
-397	Yayoi Takamura
-398	James Bushnell
-399	Douglas Miller
-400	David Lang
-401	Emanuel Frenkel
-402	Andre Boik
-403	Gregory Clark
-404	Bagher Modjtahedi
-405	Marianne Page
-406	Janine Wilson
-407	Deborah Swenson
-408	Ina Simonovska
-409	Robert Feenstra
-410	Derek Stimel
-411	Athanasios Geromichalos
-412	Mark Siegler
-413	James Cloyne
-414	Erich Muehlegger
-415	David Rapson
-416	Francisco Martorell
-417	Martine Quinzii
-418	Geromichalos/Simonovska
-419	Miller/Carrell
-420	Matthew Butner
-421	Sean Davis
-422	Nelson Max
-423	Bernd Hamann
-424	Cindy Rubio Gonzalez
-425	Zhendong Su
-426	Annamaria Amenta
-427	Cho-Jui Hsieh
-428	Matthew Farrens
-429	Kurt Eiselt
-430	Dipak Ghosal
-431	Francois Gygi
-432	Matthew Bishop
-433	David Doty
-434	Christopher Nitta
-435	Ilias Tagkopoulos
-436	Daniel Gusfield
-437	Matthew Franklin
-438	Yong Jae Lee
-439	Zhaojun Bai
-440	Vladimir Filkov
-441	Donal Walsh
-442	Michal Kurlaender
-443	Emily Solari
-444	Lee Martin
-445	Yuuko Tonkovich
-446	Karen Watson-Gegeo
-447	Megan Welsh
-448	Mary Stevenson
-449	Cristina Gonzalez
-450	Christopher Thaiss
-451	Jamal Abedi
-452	Kerry Enright
-453	Charles Horn
-454	Kathlan Latimer
-455	Alvin Mendle
-456	Chen-Nee Chuah
-457	Bernard Levy
-458	Venkatesh Akella
-459	Stephen Lewis
-460	Hooman Rashtian
-461	Charles Hunt
-462	Hussain Al-Asaad
-463	George Branner
-464	Erkin Seker
-465	Anh-Vu Pham
-466	Xiaoguang Liu
-467	Joshua Hihath
-468	Andre Knoesen
-469	Diego Yankelevich
-470	A Gundes
-471	Luis Bustamante
-472	M. Saiful Islam
-473	Omeed Momeni
-474	Khaled Abdel-Ghaffar
-475	Aaron Stillmaker
-476	Zhi Ding
-477	Lance Halsted
-478	Sung-Joo Yoo
-479	Jerry Woodall
-480	Neville Luhmann
-481	Valeria La Saponara
-482	Jason Moore
-483	Niels Jensen
-484	Harry Cheng
-485	Fidelis Eke
-486	Jae Wan Park
-487	Cornelis Van Dam
-488	Benjamin Shaw
-489	Kevin Gucwa
-490	Rida Farouki
-491	Farhad Assadian
-492	Masakazu Soshi
-493	Vinod Narayanan
-494	Paul Erickson
-495	Gang Sun
-496	Susan Gentry
-497	Sabyasachi Sen
-498	Mark Modera
-499	Mohamed Hafez
-500	Brian Giffin
-501	Paul Hurst
-502	James Schaaf
-503	Zhaodan Kong
-504	Ahmet Karakas
-505	Qun Gu
-506	Josh Hanson
-507	Ian Kennedy
-508	Wesley Shaw
-509	Jean-Pierre Delplanque
-510	Subhash Risbud
-511	Ronald Hess
-512	Mark Rashid
-513	Seyed Parsa Taheri Tehrani
-514	Truman Young
-515	Cadenasso/Volder
-516	Astrid Volder
-517	Richard Evans
-518	James Harding
-519	Greg Glazner
-520	Jordan Carroll
-521	Scott Shershow
-522	W Hicks
-523	Kathleen Peterson
-524	Parama Roy
-525	Jessica Jordan
-526	Timothy O'Neil
-527	Seeta Chaganti
-528	Margaret Ferguson
-529	Matthew Vernon
-530	Tobias Menely
-531	Matthew Stratton
-532	Kevin Peterson
-533	Angela Lewandowski
-534	Molly Ball
-535	David Simpson
-536	Clara Barr
-537	Desiree Martin
-538	Jasmine Kitses
-539	Elizabeth Miller
-540	Peter Weise
-541	Richard Levin
-542	Ryan Page
-543	Thomas Johnson
-544	Cara Shipe
-545	Yiyun Li
-546	Jennifer Tinonga
-547	Katja Jylkka
-548	Colin Milburn
-549	Treena Balds
-550	Frances Dolan
-551	William Hughes
-552	Joe Wenderoth
-553	Simon Abramowitsch
-554	Alessa Johns
-555	Lillian Hodges
-556	Kendra Smith
-557	Michael Martel
-558	Pamela Houston
-559	Rebecca Kling
-560	Russell Backman
-561	Christopher Wallis
-562	Scott Simmon
-563	Mark Jerng
-564	Melissa Wills
-565	Kenneth Connally
-566	Annette Hulbert
-567	Teresa Nelson
-568	Ryan Wander
-569	Bryan Wallis
-570	Claire Waters
-571	Leilani Serafin
-572	Renee Bryzik
-573	Diane Ullman
-574	Lark Schneider
-575	Lynn Kimsey
-576	Ullman/Gilbertson/Lucas
-577	Chiu/Luckhart/Parrella
-578	Rosenheim/Nansen
-579	James Carey
-580	Neal Williams
-581	Rosemary Cress
-582	Smith/Pollock
-583	J Paul Leigh
-584	Hertz-Picciotto/Schmidt
-585	Laurel Beckett
-586	Dahlgren/Latimer/Zwieniecki
-587	Yufang Jin
-588	Arnold/Holyoak
-589	Susan Pike
-590	Mark Lubell
-591	Eliska Rejmankova
-592	Tessa Hill
-593	Thomas Tomich
-594	Rice/Denison
-595	Ronald Tjeerdema
-596	Michele La Merrill
-597	Qi Zhang
-598	Oteiza De Fraga/Haj
-599	Charlie Li
-600	Denison/Last/Margolis/Pinkerton
-601	Michael Denison
-602	Melanie Marty
-603	Norman Kado
-604	Seiber/Gaikwad
-605	Santiago Ramirez
-606	Gail Patricelli
-607	Steven Nadler
-608	Donald Strong
-609	David Begun
-610	Marcel Rejmanek
-611	Paul Salitsky
-612	Bodine/Shaffrath
-613	Lauren Liets
-614	James Shaffrath
-615	Sanford Simpson
-616	Baar/Shaffrath
-617	Charles Stebbins
-618	Dorothy Fraser
-619	Michelle O'Rourke
-620	Virginia Hass
-621	Christopher Hopkins
-622	George Sensabaugh
-623	Matthew Wood
-624	Ann Neumann
-625	Jeffrey Rodzen
-626	You-Lo Hsieh
-627	Elisabeth Griffart-Meissner
-628	Claire Goldstein
-629	Julia Simon
-630	Eric Dickson
-631	Megan McMullan
-632	Jeff Fort
-633	Kiho Cho
-634	Christoph Lossin
-635	David Segal
-636	Kupiri Ackerman-Barger
-637	Bruce Jaffee
-638	Tsung-Yu Chen
-639	Stephen Phinney
-640	Ashutosh Bhagwat
-641	Hagop Atamian
-642	Kurt Kreith
-643	Sensiper/Zhang
-644	Ali Dad-Del
-645	Eric Steidlmayer
-646	Brenda Rinard
-647	Crystal Ripplinger
-648	Andrew Jones
-649	Daniel Potter
-650	Peter Hernes
-651	Michael Ziser
-652	David Hawkins
-653	Peter Green
-654	Barbara Shebloski
-655	Eleanor Schwarz
-656	Sean McDonnell
-657	Kathleen Stuart
-658	Edward Caswell-Chen
-659	David Follette
-660	John Furlow
-661	Kenneth Verosub
-662	Kenneth Kaplan
-663	Theresa Walsh
-664	Amy Joy
-665	David Campbell
-666	Dawn Takaoglu
-667	Gerhard Bauer
-668	Patricia Mackinnon
-669	Alison Bright
-670	Shannon Pella
-671	Samuel Griffith
-672	Jeannette Money
-673	Wei Yao
-674	Wendy Terry
-675	Kelly Twibell
-676	Elina Nino
-677	Haruko Sakakibara
-678	Carlos Puente
-679	Rance Lefebvre
-680	Stephen Bronzan
-681	Carolyn Thomas
-682	Samuel Nichols
-683	Yajun Graves
-684	Amy Clarke
-685	Steven Nam
-686	David Granger
-687	Kevin Nosek
-688	Eve Isham
-689	Ian Korf
-690	Clayton Tanaka
-691	Louise Lanoue
-692	Yuyou Duan
-693	Ralph Hexter
-694	Kenneth Andersen
-695	Alberto Odor
-696	Lisa Tell
-697	Nancy Pearsall
-698	Masoud Kayhanian
-699	Shirley Chiang
-700	Peter Motekaitis
-701	Pamela Demory
-702	William Sewell
-703	Frank Verstraete
-704	Katharine Rodger
-705	James Adams
-706	Elizabeth Grandia
-707	Alan Rose
-708	Stephen Wheeler
-709	Carl Whithaus
-710	Melissa Bender
-711	Joan Frank
-712	Francene Steinberg
-713	Stephanie Dungan
-714	Christopher Simmons
-715	Carolyn Slupsky
-716	Michael Omahony
-717	Carl Winter
-718	Charles Bamforth
-719	Michael Mccarthy
-720	Gary Smith
-721	Charlotte Biltekoff
-722	Gail Bornhorst
-723	Taha/Barile
-724	James Brown
-725	Leveau/Cook
-726	Rizzo/Casteel
-727	Magali Billen
-728	Ryosuke Motani
-729	Sarah Stewart-Mukhopadhyay
-730	Sarah Lambart
-731	David Osleger
-732	Louise Kellogg
-733	Geerat Vermeij
-734	Isabel Montanez
-735	Kari Cooper
-736	Michael Oskin
-737	Sandra Carlson
-738	Ann Russell
-739	Eric Cowgill
-740	Robert Hijmans
-741	Diana Davis
-742	Sven-Erik Rose
-743	Carlson Arnett
-744	Chunjie Zhang
-745	Kirsten Harjes
-746	Alexander Nord
-747	Luckhart/Chedin
-748	Segal/Bannasch
-749	Thomas Glaser
-750	Valentina Popescu
-751	John Rundin
-752	Carey Seal
-753	Adrienne Nishina
-754	Jay Belsky
-755	Beth Ober
-756	Lisa Cantrell
-757	Anne Dunlea
-758	Lisa Rapalyea
-759	Nicole Hollis
-760	Daniel Choe
-761	Leah Hibel
-762	Katherine Conger
-763	Galia Franco
-764	Beverly Bossler
-765	Edward Dickinson
-766	Chad Anderson
-767	Tezcan/Oropeza
-768	Ian Campbell
-769	Cecilia Tsu
-770	Tyson Reeder
-771	Juan Carlos Medel Toro
-772	Baki Tezcan
-773	Cameron Johnson
-774	David Biale
-775	Charles Walker
-776	Beth Slutsky
-777	Ali Anooshahr
-778	S Spyridakis
-779	Corrie Decker
-780	Rachel Jean-Baptiste
-781	Lorena Oropeza
-782	Sally Mckee
-783	Eric Rauchway
-784	Rachel Reeves
-785	Susan Miller
-786	Olmsted/Rauchway
-787	Neel Amin
-788	Gregory Downs
-789	Daniel Stolzenberg
-790	Keith Watenpaugh
-791	Heghnar Watenpaugh
-792	David Copp
-793	Diane Wolf
-794	Michael Lazzara
-795	Marisol De La Cadena
-796	Cristina Martinez-Carazo
-797	W. Miller
-798	Meaghan O'Keefe
-799	Almerindo Ojeda
-800	David Kyle
-801	Payne/Widdicombe
-802	Ferns/Zheng
-803	Jernstedt/Brummer/Dandekar/Gaudin
-804	Noah Guynn
-805	Gerald Miller
-806	Bunn/Bell/Mackill
-807	Satya Dandekar
-808	Paul Aronowitz
-809	Faith Fitzgerald
-810	Robert O'Donnell
-811	Emanual Maverakis
-812	Stephen Mcsorley
-813	Lisa Miller
-814	Denneal Jamison-McClung
-815	Carmen Gomez
-816	Jay Grossi
-817	Margherita Heyer-Caput
-818	Joann Cannon
-819	Naoko McHale
-820	Joseph Sorensen
-821	Mayumi Saito
-822	Junko Ito
-823	Moeko Watanabe
-824	Miyo Uchida
-825	David Gundry
-826	Yoko Kato
-827	Carolyn Wheeler
-828	Emily Albu
-829	Nina Napawan
-830	Brett Milligan
-831	Anna Kiers
-832	Elizabeth Boults
-833	Monica Perrone
-834	Keith Wilson
-835	David De La Pena
-836	Steven Greco
-837	David Corina
-838	Santiago Barreda-Castanon
-839	Raul Aranovich
-840	Robert Bayley
-841	Georgia Zellou
-842	Michelle Cohn
-843	Julia Menard-Warwick
-844	Roger Davis
-845	Ralph Aldredge
-846	Dean Karnopp
-847	Barbara Linke
-848	Steven Velinsky
-849	Donald Margolis
-850	Matthew Nelsenador
-851	Andrew Sornborger
-852	Michael Kapovich
-853	James Bremer
-854	Andrew Waldron
-855	Roland Freund
-856	Elbridge Puckett
-857	John Hunter
-858	William Tavernetti
-859	Andre Kornell
-860	Jennifer Schultens
-861	Zeke Vogler
-862	Fu Liu
-863	Anne Schilling
-864	Patrick Weed
-865	Erik Slivken
-866	Steven Pon
-867	Brian Osserman
-868	Craig Tracy
-869	Matthias Koeppe
-870	Janko Gravner
-871	David Cherney
-872	Michael Bishop
-873	Lori Maloney
-874	Duane Kouba
-875	Eric Babson
-876	Albert Fannjiang
-877	Keith Sollers
-878	Qinglan Xia
-879	Michael Friedlander
-880	Rohit Thomas
-881	Kirill Paramonov
-882	Joseph Biello
-883	Gregory Kuperberg
-884	Lawrence Marx
-885	Albert Schwarz
-886	Babak Moazzez
-887	Francisco Arsuaga
-888	Monica Vazirani
-889	Evgeny Gorskiy
-890	Jacob Miller
-891	Stella Dong
-892	Ning Liu
-893	Benjamin Morris
-894	Rafael Granero Belinchon
-895	Nam Lam
-896	Tynan Lazarus
-897	Ying He
-898	Jason Barnett
-899	Daniel Dewoskin
-900	Bruno Nachtergaele
-901	Samuel Walcott
-902	Angela Cheer
-903	Bohan Zhou
-904	Qiang Wang
-905	Frederic Chedin
-906	Morand/Liu
-907	Natzle/Harmer
-908	Jonathan Scholey
-909	Jeanette Natzle
-910	Larry Morand
-911	Stacey Harmer
-912	Christopher Fraser
-913	Francis Mcnally
-914	Grandi/Chen
-915	Andrew Ishida
-916	Sack/Yarov-Yarovoy
-917	Jie Zheng
-918	Richard Kravitz
-919	Bakerjian/Shaikh
-920	Xiaowei Yang
-921	Frederick Meyers
-922	Michael Wilkes
-923	Arthur Huntley
-924	Lee/Molla/Sciolla
-925	Brandt/Brodie
-926	John Rutledge
-927	Vijaya Kumari
-928	Wun/Kon
-929	Donald Palmer
-930	Marcus Lowe
-931	Ashwin Aravindakshan
-932	Olivier Rubel
-933	Joanne Bethlahmy
-934	Victor Stango
-935	Mehul Rangwala
-936	Brian Kennedy
-937	Ayako Yasuda
-938	Joseph Chen
-939	Eamonn Dolan
-940	Andrew Hargadon
-941	Nishith Mathur
-942	Robert Strait
-943	Paul Wong
-944	Farzaneh Tabnak
-945	Robert Lorber
-946	Hemant Vaidya
-947	Cyrus Aram
-948	Jordan Ryan
-949	Joseph Kennedy
-950	John Hancock
-951	Joseph Dinunzio
-952	Jay Hopman
-953	Nicholas Briscoe
-954	Emilie Mazzacurati
-955	Michael Maher
-956	Mark Carroll
-957	Sean Peisert
-958	Michael Hogarth
-959	Richard Levenson
-960	Bart Weimer
-961	Cho/Rodrigues
-962	Eric Mann
-963	Miriam Martin
-964	Martin Privalsky
-965	John Roth
-966	Valley Stewart
-967	Lifeng Xu
-968	Torres/George/Sankaran
-969	Jonna Ann Mazet
-970	Janet Foley
-971	Richard Scalettar
-972	Magid Shihade
-973	Nicholas Olson
-974	Knieriem/Olson
-975	Phebe Craig
-976	Matilda Hofman
-977	Amelia Triest
-978	Scott Choate
-979	Katherine Lee
-980	Carol Hess
-981	Marilyn Swan
-982	Scott Macomber
-983	Zoila Munoz-Diaz
-984	Michael Orland
-985	Laurie San Martin
-986	Christopher Froh
-987	Jolan Friedhoff
-988	Christian Baldini
-989	Jonathan Nadel
-990	Ann Lavin
-991	Kevin Stewart
-992	Peter Nowlen
-993	Kurt Rohde
-994	Craig/Triest
-995	Thomas Derthick
-996	Sahai/Spiller
-997	Sarah Messbauer
-998	Jeffrey Thomas
-999	Ellen Rose
-1000	Bruce Chrisp
-1001	Philip Acimovic
-1002	Alexander Stalarow
-1003	Laura Reynolds
-1004	Lois Brandwynne
-1005	Michael Goldberg
-1006	Christopher Reynolds
-1007	Michael Sand
-1008	Daniel Flanagan
-1009	Susan Lamb
-1010	Henry Spiller
-1011	Steve Crum
-1012	Justin Spence
-1013	Elisabeth Middleton
-1014	Daniel Cornejo-Warner
-1015	Elliott Housman-Turrubiate
-1016	Hulleah Tsinhnahjinnie
-1017	Zoila Mendoza
-1018	Rebeca Figueroa
-1019	Vanessa Esquivido-Meza
-1020	Spencer Mann
-1021	Ashley Rowson
-1022	Liets/Bautista
-1023	Sutter/Miller
-1024	Klasing/Hahn
-1025	Barbara Horwitz
-1026	Mark Goldman
-1027	Goldman/Britten/Ditterich/Usrey
-1028	Furlow/Recanzone/Ryan
-1029	Sutter/Recanzone
-1030	Erwin Bautista
-1031	Kenneth Britten
-1032	Hwai-Jong Cheng
-1033	Apesoa-Varano/Murray-Garcia
-1034	Mark Christiansen
-1035	David Amaral
-1036	Elva Denise Diaz
-1037	Burns/Chen
-1038	Patricia Oteiza De Fraga
-1039	Bo Lonnerdal
-1040	Christine Stewart
-1041	Nilesh Gaikwad
-1042	Sheri Zidenberg-Cherr
-1043	Elizabeth Applegate
-1044	Meredith Heinig
-1045	Fawaz Haj
-1046	Kathryn Dewey
-1047	Carl Keen
-1048	Dena Towner
-1049	Shagufta Yasmeen
-1050	Hilary Brodie
-1051	Jonathan Sykes
-1052	Schreiber/Coop/Kopp
-1053	Andrew Groover
-1054	Jernstedt/Comai/Potter/Ross-Ibarra
-1055	Kentaro Inoue
-1056	William Maze
-1057	Gregory Chapla
-1058	Steven Doten
-1059	Maryclaire Robinson
-1060	James Wright
-1061	Cyril Williams
-1062	Erin Bridges-Thorpe
-1063	Karen Yoder
-1064	Christopher Leer
-1065	Theresa Ladouceur
-1066	Kandace Waldthaler
-1067	Twila Kaufman
-1068	Sara Morenc
-1069	Rozanne Deweese
-1070	Jamie Holmes
-1071	Matthew Vaughn
-1072	Jennifer Gross
-1073	Richard Henderson
-1074	Mark Johnson
-1075	Alexander Antipa
-1076	Dwayne Shaffer
-1077	Daryl Lee
-1078	Ronald Manara
-1079	Andrea Khoo
-1080	Daniel Leyson
-1081	James Les
-1082	Barbara Jahn
-1083	Kevin Tretter
-1084	Daniel Conners
-1085	Anna Temple
-1086	John Lavallee
-1087	Adam Getchell
-1088	Ron Gould
-1089	Tiffany-Lynne Huisman
-1090	James Griesemer
-1091	Elaine Landry
-1092	William Biggerstaff
-1093	Adam Sennet
-1094	Timothy Houk
-1095	Christina Rulli
-1096	George Mattey
-1097	Han-Ti Kao
-1098	Gian Antonelli
-1099	Roberta Millstein
-1100	Zoe Drayson
-1101	Benjamin Sacks
-1102	Kitran Colwell
-1103	Randy Harris
-1104	Sergey Savrasov
-1105	Dong Yu
-1106	Thomas Weideman
-1107	Lin/Houtz
-1108	Farnsworth/Zora
-1109	Marusa Bradac
-1110	Lynch/Stoltenberg
-1111	Warren Pickett
-1112	David Webb
-1113	Hsin-Chia Cheng
-1114	Conway/Zhabinskaya
-1115	Webb/Zhabinskaya
-1116	Houtz/Lin
-1117	Daniel Cox
-1118	Robin Erbacher
-1119	J. Anthony Tyson
-1120	Kai Liu
-1121	Daniel Cebra
-1122	Lloyd Knox
-1123	Benjamin Cain
-1124	Markus Luty
-1125	Rajiv Singh
-1126	Nemanja Kaloper
-1127	Maxwell Chertok
-1128	Ching-Yao Fong
-1129	Nicholas Curro
-1130	Steven Carlip
-1131	John Rundle
-1132	Robert Svoboda
-1133	Lucas/Dehesh
-1134	Sharman Oneill
-1135	David Rizzo
-1136	Gilbertson/Lucas/Ullman
-1137	Epstein/Falk
-1138	Douglas Cook
-1139	Muhammad Marrush
-1140	Blumwald/Cantwell/Drakakaki/Gilbert
-1141	Daniel Frank
-1142	Emilio Laca
-1143	Li Tian
-1144	Maeli Melotto
-1145	Thomas Gradziel
-1146	Matthew Gilbert
-1147	Al-Khatib/Nansen
-1148	Jeffrey Mitchell
-1149	Saltveit/Cantwell
-1150	Judy Jernstedt
-1151	Laca/Medrano
-1152	Mark Van Horn
-1153	Paul Gepts
-1154	Gandour-Edwards/Jensen
-1155	Veronica Martinez-Cerdeno
-1156	Robert Taylor
-1157	Vincent Cevasco
-1158	Erik Engstrom
-1159	Heather Mckibben
-1160	Zeev Maoz
-1161	Brandon Kinne
-1162	Stuart Hill
-1163	Lauren Peritz
-1164	Jeremy Fortier
-1165	Josephine Andrews
-1166	Adrienne Hosek
-1167	Thomas Kaplan
-1168	Shalini Satkunanandan
-1169	Scott Mackenzie
-1170	Kyle Joyce
-1171	Leslie-Anne Fitzpatrick
-1172	Nathan Rexford
-1173	Paul Johnson
-1174	Shareefa Al-Adwani
-1175	Christine Cahill
-1176	Daniel Tapia-Jimenez
-1177	Matthew Lesenyie
-1178	Christopher Hare
-1179	Eugenia Magnoli Da Silva Fernandes
-1180	Debra Long
-1181	Shelley Blozis
-1182	Eva Schepeler
-1183	Dean Simonton
-1184	Emilio Ferrer-Caja
-1185	Petr Janata
-1186	Alison Ledgerwood
-1187	Joshua Herrington
-1188	Arne Ekstrom
-1189	Victoria Cross
-1190	Katharine Graf Estes
-1191	Erin Freed
-1192	Shannon Callahan
-1193	Brian Wiltgen
-1194	Richard Robins
-1195	Adele Seelke
-1196	Andrew Yonelinas
-1197	Paul Hastings
-1198	Kristin Lagattuta
-1199	Danielle Stolzenberg
-1200	Ross Thompson
-1201	Brian Trainor
-1202	Katherine Sorensen
-1203	Maria Ferreira
-1204	Priscilla San Souci
-1205	Lisa Oakes
-1206	Cynthia Pickett
-1207	Andres Martinez
-1208	John Henderson
-1209	Charan Ranganath
-1210	Hendry Ton
-1211	Martin Leamon
-1212	Prabhakara Choudary
-1213	Puschner/Knych
-1214	Boone/Seibert
-1215	Allison Coudert
-1216	Mairaj Syed
-1217	Liliana Avramenko
-1218	Jenny Kaminer
-1219	Olga Stuchebrukhov
-1220	Gregory Pasternack
-1221	Pamela Ronald
-1222	Thomas Gordon
-1223	Ebeler/Bloom
-1224	Parul Baxi
-1225	Drew Halfmann
-1226	Elizabeth Sweet
-1227	Timothy Gutierrez
-1228	Lalia Kiburi
-1229	Ryan Finnigan
-1230	David Orzechowicz
-1231	Jaime Becker
-1232	Bruce Haynes
-1233	Kimberlee Shauman
-1234	Xiaoling Shu
-1235	Christina Smith
-1236	Nathen Menard
-1237	Eddy U
-1238	Erin Hamilton
-1239	Stephanie Mudge
-1240	Thomas Beamish
-1241	William Mccarthy
-1242	Jabou McCoy
-1243	Miguel Ruiz
-1244	Francisco Alarcon
-1245	Claudia Sanchez-Gutierrez
-1246	Robert Blake
-1247	Emilio Bejel
-1248	Maria Colombi
-1249	Charles Oriel
-1250	Linda Egan
-1251	John Slater
-1252	Travis Bradley
-1253	Ana Peluffo
-1254	Stephen Mccurdy
-1255	Marc Schenker
-1256	Roberto De Vogli
-1257	Koga/Kass
-1258	Scow/Southard
-1259	Jan Hopmans
-1260	Randy Dahlgren
-1261	Hao Chen
-1262	Kristin Van Gaasbeck
-1263	Erin Melcon
-1264	Christiana Drake
-1265	Abdolrahman Azari
-1266	Debashis Paul
-1267	Joshua Patrick
-1268	Hee Min Choi
-1269	Susan Alber
-1270	Miles Lopes
-1271	George Roussas
-1272	Jiming Jiang
-1273	Dmitriy Izyumin
-1274	Fushing Hsieh
-1275	Rudolf Beran
-1276	Jie Peng
-1277	Duncan Temple Lang
-1278	Dumit/O'Connor
-1279	Timothy Choy
-1280	James Holcroft
-1281	Jesse Drew
-1282	Gretchen Jude
-1283	Susan Handy
-1284	Elizabeth Mukiibi
-1285	Nan Turner
-1286	Ning Pan
-1287	Elaine Mccollom
-1288	Agnes Stark
-1289	Katherine Arosteguy
-1290	Stephen Magagnini
-1291	Scott Herring
-1292	Bohdana Demchuk
-1293	Nathaniel Williams
-1294	Brad Henderson
-1295	Jamie Ferrando
-1296	Maureen Burdock
-1297	Kathleen Caslin
-1298	James Mc Elroy
-1299	Sarah Faye
-1300	Victor Squitieri
-1301	John Samsel
-1302	Zachary Kissinger
-1303	Rachel Simon
-1304	Randeep Padda
-1305	Julian Elias
-1306	Aimee Fountain
-1307	Sylvia Morales
-1308	Emily Foss
-1309	Shannah Lester
-1310	Lindsay Snodgrass
-1311	Sarah Powers
-1312	Matthew Oliver
-1313	Lisa Klotz
-1314	Donald Meisenheimer
-1315	Bradley Sekedat
-1316	Danielle Schmidli
-1317	Michele Zugnoni
-1318	Miles Miniaci
-1319	Megan Arkenberg
-1320	Catherine Hatzakos
-1321	David Masiel
-1322	Anne Whitaker
-1323	Heather Milton
-1324	Elizabeth Constable
-1325	Mary Power
-1326	Cassie Hemstrom
-1327	Briana Wagner
-1328	Jessica Krzeminski
-1329	Ellen Lange
-1330	Cynthia Davis
-1331	Lisa Sperber
-1332	Wrye Sententia
-1333	Lindsay Baltus
-1334	Ashley Sarpong
-1335	Rebecca Hogue
-1336	Marlene Clarke
-1337	Malia Chang
-1338	Jeffrey Magnin
-1339	Sarah Haertig
-1340	Sarah Perrault
-1341	Sophia Jin
-1342	David Coad
-1343	Katherina Sibbald
-1344	Joseph Horton
-1345	Sasha Abramsky
-1346	Aaron Lanser
-1347	Jillian Azevedo
-1348	Kaozong Mouavangsou
-1349	Aylin Atilgan
-1350	Kelly Crosby
-1351	Jessica Gray
-1352	Elyse Lord
-1353	Dennis Quinn
-1354	Jennifer Colmenero
-1355	Samantha Snively
-1356	Jenae Cohn
-1357	Thomas Hintze
-1358	Lee Emrich
-1359	Bryan Coller
-1360	Michael Walker
-1361	Jean-Jacques Lambert
-1362	Andrew Waterhouse
-1363	Dario Cantu
-1364	Hildegarde Heymann
-1365	Linda Bisson
-1366	Anita Oberholster
-1367	David Smart
-1368	Larry Williams
-1369	Christine Johnson
-1370	Sparger/George
-1371	Eadie/Walsh
-1372	John Eadie
-1373	Eadie/Wells
-1374	Dirk Van Vuren
-1375	Matthew Young
-1376	Brian Todd
-1377	Cynthia Kellogg
-1378	Karma Waltonen
-1379	Benjamin Hinshaw
-1380	Julie Colombo
-1381	Sara Hawkes
-1382	Kate Pastoor
-1383	Charles Dobbs
-1384	Laura Torres
-1385	April Boyd
-1386	John Leyva
-1387	Heather Watson-Perez
-1388	Rafael Sanchez
-1389	Christina Gifford
-1390	Matthew Zellmer
-1391	Brett Perkins
-1392	Dana Fore
-1393	Evan Jones
-1394	Ellen Abrams
-1395	Swathi Sreerangarajan
-1396	Danny Romero
-1397	Iqbal Mahmood
-1398	Poonam Sachdev
-1399	Sandra Christenson
-1400	Caron Treon
-1401	Rosalinda Salazar
-1402	Michelle Brough
-1403	Elisabeth Lore
-1404	Carolyn Waggoner
-1405	Susan Durosko
-1406	Sandra Bracka
-1407	Ann Jacobsen
-1408	Rana Jaleel
-1409	Kimberly Nettles-Barcelon
-1410	Donika Kelly
-1411	Adewale Adebanwi
-1412	Elisa White
-1413	Fadel/Kebreab
-1414	Anne Todgham
-1415	Matthias Hess
-1416	Bryan Jenkins
-1417	Crystal Ekanayake
-1418	Shannon Anderson
-1419	Neal Van Alfen
-1420	Margaret Martindale
-1421	L Roller
-1422	Catherine Anderson
-1423	Grace Wang
-1424	Robert Ostertag
-1425	Andrew Sih
-1426	Gagan Mahajan
-1427	Juan Medrano
-1428	Russell Hovey
-1429	Cassandra Tucker
-1430	Xinjun Zhang
-1431	Margaret Crofoot
-1432	Teresa Steele
-1433	Li Zhang
-1434	Doris Duangboudda
-1435	Tarik Elhaik
-1436	Damian Genetos
-1437	Manar Al-Shatarat
-1438	Rachael Goodhue
-1439	Quirino Paris
-1440	Jeffrey Williams
-1441	Douglas Larson
-1442	Dalia Ghanem
-1443	Shu Shen
-1444	Goodhue/Sexton
-1445	Gregory House
-1446	Shermain Hardesty
-1447	Ralph Pavey
-1448	Daniel Sumner
-1449	Richard Sexton
-1450	Michael Carter
-1451	Oscar Jorda
-1452	C.-Y. Cynthia Lin
-1453	Sunaina Maira
-1454	Richard Kim
-1455	Terrence Nathan
-1456	Shu-Hua Chen
-1457	Ted Edmund Powers
-1458	Baldwin/Albeck/Haudenschild/Tian
-1459	A Hari Reddi
-1460	Gregory Mitchell
-1461	Alexander Revzin
-1462	Luca Comai
-1463	Marc Facciotti
-1464	Mark Schwartz
-1465	Sinha/Rizzo/Ward
-1466	Mona Monfared
-1467	Artyom Kopp
-1468	Marina Ellefson Crowder
-1469	Potter/Caswell-Chen/Jasieniuk
-1470	Oliver Fiehn
-1471	Walter Leal
-1472	Dawson/Collins
-1473	Su-Ju Lin
-1474	Silvia Carrasco Garcia
-1475	Abhaya Dandekar
-1476	Diane Beckles
-1477	Alla Fomina
-1478	Yin Yeh
-1479	Hans-Georg Mueller
-1480	Danielle Harvey
-1481	Douglas Gross
-1482	Gross/Tucker
-1483	Kenneth Beck
-1484	Maceo Montoya
-1485	Clarissa Rojas
-1486	Yvette Flores
-1487	Xiaomei Chen
-1488	Yuan/Chu
-1489	Yuming He
-1490	Colin Webster
-1491	Albu/Rundin
-1492	Anna Uhlig
-1493	Rundin/Albu
-1494	Tzipora Goldkorn
-1495	Anne Knowlton
-1496	Rich/Ikemoto
-1497	Kyoungmi Kim
-1498	Cuihua Shen
-1499	Narine Yegiyan
-1500	Georg Gunther
-1501	Neil Larsen
-1502	Sheldon Lu
-1503	Gail Finney
-1504	Dennis Pendleton
-1505	Michael Neff
-1506	Susan Verba
-1507	Mahan Soltanzadeh
-1508	Stuart Carroll
-1509	David Grenke
-1510	Jon Rossini
-1511	Michele Leavy
-1512	Zhiliang Fan
-1513	Shrinivasa Upadhyaya
-1514	Powell/Gates/Tseregounis
-1515	Bruce Gates
-1516	Faller/Moule
-1517	Tseregounis/Gates/Powell
-1518	Jason White
-1519	Gates/Powell/Tseregounis
-1520	Marjorie Longo
-1521	Karen Mcdonald
-1522	Pieter Stroeve
-1523	Adam Moule
-1524	M Kavvas
-1525	Frank Loge
-1526	Sashi Kunnath
-1527	Yannis Dafalias
-1528	Stefan Wuertz
-1529	Norman Abrahamson
-1530	S Schladow
-1531	Brian Maroney
-1532	Yueyue Fan
-1533	Jonathan Herman
-1534	Karban/Lawler
-1535	Kuhl/Ristenpart
-1536	Giovanni Peri
-1537	Scott Carrell
-1538	Giacomo Bonanno
-1539	Alan Taylor
-1540	Espen Henriksen
-1541	Kevin Salyer
-1542	Katheryn Russ
-1543	Christopher Meissner
-1544	Premkumar Devanbu
-1545	Robert Gysel
-1546	Norman Matloff
-1547	Karl Levitt
-1548	Xin Liu
-1549	Ian Davidson
-1550	Kwan-Liu Ma
-1551	Phillip Rogaway
-1552	Biswanath Mukherjee
-1553	Patrice Koehl
-1554	Judith Turgeon
-1555	Gloria Rodriguez
-1556	Peter Mundy
-1557	Cary Trexler
-1558	Cassandra Hart
-1559	Cynthia Passmore
-1560	Laura Dubcovsky
-1561	Cynthia Ching
-1562	Heidi Ballard
-1563	Soheil Ghiasihafezi
-1564	Rajeevan Amirtharajah
-1565	Kent Wilken
-1566	John Owens
-1567	Michael Hill
-1568	Cristina Davis
-1569	Sangtae Kim
-1570	Denise Krol
-1571	Ricardo Castro
-1572	Klaus Van Benthem
-1573	Subhash Mahajan
-1574	Castro/Powers
-1575	Michael Delwiche
-1576	Raissa D'Souza
-1577	Berry/Volder
-1578	J Lieth
-1579	Gina Bloom
-1580	Joshua Clover
-1581	Gregory Dobbins
-1582	John Marx
-1583	Dana Ferris
-1584	Lucy Corin
-1585	Margaret Ronda
-1586	Zalom/Godfrey
-1587	Shirley Luckhart
-1588	Edwin Lewis
-1589	Kara Moore O'Leary
-1590	Gregory Lanzaro
-1591	Lanzaro/Lee
-1592	Sharon Lawler
-1593	Joanna Chiu
-1594	Heejung Bang
-1595	Ellen Gold
-1596	Tim Carpenter
-1597	Kathryn Deriemer
-1598	Andrew Latimer
-1599	Susan Ustin
-1600	Benjamin Houlton
-1601	Michael Springborn
-1602	James Mcclain
-1603	Steven Morgan
-1604	Trevor Macenski
-1605	James Sanchirico
-1606	George Alexeeff
-1607	Karen Riveles
-1608	Cecilia Von Beroldingen
-1609	Robert Rice
-1610	Eric Sanford
-1611	Moore/Turelli
-1612	Moore/Wainwright
-1613	Jonathan Eisen
-1614	Elma Stewart
-1615	Wetona Eidson-Ton
-1616	Anthony Jerant
-1617	Tobias Warner
-1618	Peter Hays
-1619	Daniela Barile
-1620	J German
-1621	Alyson Mitchell
-1622	Nitin Nitin
-1623	Kyria Boundy-Mills
-1624	Elisabeth Garcia
-1625	Jean-Xavier Guinard
-1626	Maria Marco
-1627	Douglas Mcroberts
-1628	Gitta Coaker
-1629	Howard Spero
-1630	Ji-Yeon Shin
-1631	Holly Schreiber
-1632	Jennifer Fehrenbacher
-1633	Graham Fogg
-1634	Nicholas Pinter
-1635	Dawn Sumner
-1636	Sarah Roeske
-1637	Qing-Zhu Yin
-1638	Michael Rios
-1639	Nobuko Hagiwara
-1640	Chedin/Luckhart
-1641	Korf/Comai
-1642	Zhe Chen
-1643	Siwei Liu
-1644	Adam Zientek
-1645	Omnia El Shakry
-1646	Alice Harris
-1647	Kyu Kim
-1648	Lisa Materson
-1649	Quinn Javers
-1650	Marian Schlotterbeck
-1651	Louis Warren
-1652	Dejong/Zwieniecki
-1653	Virginia Cahill
-1654	Patrick Brown
-1655	Stephen Vosti
-1656	Samuel Louie
-1657	Franks/Romano
-1658	Bold/Lane
-1659	Mark Henderson
-1660	Laurel Gershwin
-1661	Chia-Ning Chang
-1662	Catherine Chin
-1663	Phong Hoang
-1664	John Truscott
-1665	Sheryl-Ann Simpson
-1666	Kevin Perry
-1667	Vai Ramanathan
-1668	Patrick Farrell
-1669	David Hwang
-1670	Bahram Ravani
-1671	Alexander Soshnikov
-1672	Becca Thomases
-1673	Rolf Aalbu
-1674	Naoki Saito
-1675	Anastasiia Tsvietkova
-1676	Ruifang Song
-1677	Garving Luli
-1678	Dan Romik
-1679	Steve Shkoller
-1680	Jesus De Loera
-1681	Robert Guy
-1682	J. Temple
-1683	Hilt/Theg
-1684	Lesilee Rose
-1685	Judy Callis
-1686	Callis/Tian
-1687	Burgess/Engebrecht
-1688	Susan Lott
-1689	Burgess/Gasser
-1690	Hilt/Cheng
-1691	Chen/Bossuyt
-1692	Pablo Ross
-1693	Clara Paik
-1694	Mark Servis
-1695	Prasad Naik
-1696	Gina Dokko
-1697	Greta Hsu
-1698	Charles Ansbach
-1699	Hemant Bhargava
-1700	Kay Peters
-1701	Yinghui Yang
-1702	Chih-Ling Tsai
-1703	Bruce Susich
-1704	James Olson
-1705	Yu Meng
-1706	John Goldberg
-1707	Jerome Suran
-1708	Hollis Skaife
-1709	James Greene
-1710	Dawson/Parales
-1711	Judith Kjelstrom
-1712	Lorena Navarro
-1713	Falk/Luciw
-1714	Rebecca Parales
-1715	John Meeks
-1716	Wolf Heyer
-1717	Katherine Ralston
-1718	Andreas Baumler
-1719	Solnick/Bevins
-1720	Charles Bevins
-1721	Beatriz Martinez Lopez
-1722	Mary Christopher
-1723	Thomas Farver
-1724	Ian Gardner
-1725	Timothy Lewis
-1726	Wendy Desouza
-1727	Aimee Myrick
-1728	Patrick Rose
-1729	D Kern Holoman
-1730	Pablo Ortiz
-1731	Triest/Craig
-1732	Mika Pelo
-1733	Ross Bauer
-1734	Jessie Owens
-1735	Jessica Perea
-1736	Ines Hernandez-Avila
-1737	Trish Berger
-1738	Recanzone/Sutter
-1739	Earl Carstens
-1740	John Werner
-1741	James Trimmer
-1742	Krubitzer/Recanzone
-1743	Jochen Ditterich
-1744	Bautista/Liets
-1745	Usrey/Debello/Ditterich
-1746	Anne Usrey
-1747	Mitchell Sutter
-1748	John Wingfield
-1749	Kevin Comerford
-1750	Keen/Lanoue
-1751	Angela Zivkovic
-1752	E Depeters
-1753	Keen/Oteiza De Fraga
-1754	Jiang/Steinberg
-1755	Marlia Braun
-1756	Melody Hou
-1757	Daniel Benson
-1758	Amir Jamali
-1759	Rab/Fyhrie
-1760	Yang/Lawler/Ramirez
-1761	Lagarias/Harmer/Jasieniuk
-1762	John Harada
-1763	Georgia Drakakaki
-1764	Venkatesan Sundaresan
-1765	Hufford/Butani
-1766	Lawrence Bogad
-1767	Kevin Daft
-1768	Robert Watts
-1769	Amanda Kammes
-1770	Anthony Schifano
-1771	Vadim Keyser
-1772	James Blackmon
-1773	Robert May
-1774	Bernard Molyneux
-1775	Christopher Buckels
-1776	Jan Szaif
-1777	Russell Disilvestro
-1778	Lynette Hart
-1779	Bruno Chomel
-1780	Edward Atwill
-1781	Coleman/Pantic
-1782	Charles Fadley
-1783	Michael Mulhearn
-1784	Dina Zhabinskaya
-1785	John Conway
-1786	Daniel Ferenc
-1787	Andreas Albrecht
-1788	Sudhindra Tripathi
-1789	John Gunion
-1790	Tyson/Zhu
-1791	Zhu/Tyson
-1792	James Crutchfield
-1793	Gergely Zimanyi
-1794	Harada/Sundaresan
-1795	Gordon/Leveau
-1796	Bryce Falk
-1797	Bostock/Coaker
-1798	Richard Davis
-1799	Dina St Clair
-1800	Kent Bradford
-1801	Florence Zakharov
-1802	Eviner/Cadenasso
-1803	Edward Brummer
-1804	Di Tomaso/Al-Khatib
-1805	Van Kessel/Hijmans
-1806	Theodore Dejong
-1807	Daniel Runcie
-1808	Roger Chetelat
-1809	Kenneth Tate
-1810	Mary Cadenasso
-1811	Bradford Jones
-1812	Gabriella Montinola
-1813	Matthew Shugart
-1814	Rodger Huckfeldt
-1815	Ethan Scheiner
-1816	John Scott
-1817	Amber Boydstun
-1818	Miroslav Nincic
-1819	Darien Shanske
-1820	Walter Stone
-1821	Benjamin Highton
-1822	Leopoldo Bernucci
-1823	Leah Krubitzer
-1824	Wiebke Bleidorn
-1825	Joanna Scheib
-1826	Susan Rivera
-1827	Simine Vazire
-1828	Nolan Zane
-1829	Tamara Swaab
-1830	Robert Emmons
-1831	Joy Geng
-1832	Xiong/Minzenberg
-1833	Ton/Onate
-1834	Paul Cox
-1835	Jon Sack
-1836	Angelastro/Eiserich
-1837	Heike Wulff
-1838	Judith Van De Water
-1839	Mark Elmore
-1840	Arnold Bloom
-1841	Lynn Epstein
-1842	Jarvis/Kornbluth
-1843	Johan Leveau
-1844	David Mccourt
-1845	Jacob Hibel
-1846	Ming-Cheng Lo
-1847	Victoria Smith
-1848	Robert Faris
-1849	Robert Newcomb
-1850	Adrienne Martin
-1851	Deborah Bennett
-1852	Mccurdy/Pocekay
-1853	Janet Meizel
-1854	Bruce Leistikow
-1855	Diana Cassady
-1856	Byung Kwang Yoo
-1857	Philip Kass
-1858	Randal Southard
-1859	Sanjai Parikh
-1860	Kate Scow
-1861	Ethan Anderes
-1862	Wolfgang Polonik
-1863	Prabir Burman
-1864	Jane-Ling Wang
-1865	Patrick Carroll
-1866	Helene Mialet-Wintroub
-1867	Kristopher Fallon
-1868	Joan Ogden
-1869	Margaret Rucker
-1870	Kendon Kurzer
-1871	Daniel Melzer
-1872	Laurie Glover
-1873	Rebekka Andersen
-1874	Douglas Adams
-1875	Roger Boulton
-1876	Aiming Yu
-1877	Kent Pinkerton
-1878	Nann Fangue
-1879	Alan Krakauer
-1880	Louis Botsford
-1881	Elisa Bursten
-1882	Tiffany Denman
-1883	Caroline Mama
-1884	Wulff/Horuk/Rogawski
-1885	Segal/Fleming
-1886	Johannes Hell
-1887	Joseph Fischer
+COPY courses_ge_areas (course_id, ge_area_id) FROM stdin;
 \.
 
 
 --
--- Name: instructors_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: courses_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('instructors_id_seq', 1887, true);
+SELECT pg_catalog.setval('courses_id_seq', 10797, true);
 
 
 --
--- Data for Name: meetings; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: meetings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY meetings (id, course_id, start_time, end_time, location, monday, tuesday, wednesday, thursday, friday, saturday) FROM stdin;
@@ -12963,200 +12715,32 @@ COPY meetings (id, course_id, start_time, end_time, location, monday, tuesday, w
 
 
 --
--- Name: meetings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Data for Name: courses_meetings; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY courses_meetings (course_id, meeting_id) FROM stdin;
+\.
+
+
+--
+-- Name: ge_areas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('ge_areas_id_seq', 1, false);
+
+
+--
+-- Name: instructors_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('instructors_id_seq', 1887, true);
+
+
+--
+-- Name: meetings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('meetings_id_seq', 1, false);
-
-
---
--- Name: courses_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres; Tablespace: 
---
-
-ALTER TABLE ONLY courses
-    ADD CONSTRAINT courses_pkey PRIMARY KEY (id);
-
-
---
--- Name: ge_areas_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres; Tablespace: 
---
-
-ALTER TABLE ONLY ge_areas
-    ADD CONSTRAINT ge_areas_pkey PRIMARY KEY (id);
-
-
---
--- Name: instructors_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres; Tablespace: 
---
-
-ALTER TABLE ONLY instructors
-    ADD CONSTRAINT instructors_pkey PRIMARY KEY (id);
-
-
---
--- Name: meetings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres; Tablespace: 
---
-
-ALTER TABLE ONLY meetings
-    ADD CONSTRAINT meetings_pkey PRIMARY KEY (id);
-
-
---
--- Name: courses_ge_areas_course_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses_ge_areas
-    ADD CONSTRAINT courses_ge_areas_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
-
-
---
--- Name: courses_ge_areas_ge_area_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses_ge_areas
-    ADD CONSTRAINT courses_ge_areas_ge_area_id_fkey FOREIGN KEY (ge_area_id) REFERENCES ge_areas(id);
-
-
---
--- Name: courses_instructor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses
-    ADD CONSTRAINT courses_instructor_id_fkey FOREIGN KEY (instructor_id) REFERENCES instructors(id);
-
-
---
--- Name: courses_meetings_course_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses_meetings
-    ADD CONSTRAINT courses_meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
-
-
---
--- Name: courses_meetings_meeting_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY courses_meetings
-    ADD CONSTRAINT courses_meetings_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES meetings(id);
-
-
---
--- Name: meetings_course_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY meetings
-    ADD CONSTRAINT meetings_course_id_fkey FOREIGN KEY (course_id) REFERENCES courses(id);
-
-
---
--- Name: public; Type: ACL; Schema: -; Owner: postgres
---
-
-REVOKE ALL ON SCHEMA public FROM PUBLIC;
-REVOKE ALL ON SCHEMA public FROM postgres;
-GRANT ALL ON SCHEMA public TO postgres;
-GRANT ALL ON SCHEMA public TO PUBLIC;
-
-
---
--- Name: courses; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE courses FROM PUBLIC;
-REVOKE ALL ON TABLE courses FROM postgres;
-GRANT ALL ON TABLE courses TO postgres;
-GRANT ALL ON TABLE courses TO dcs;
-
-
---
--- Name: courses_ge_areas; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE courses_ge_areas FROM PUBLIC;
-REVOKE ALL ON TABLE courses_ge_areas FROM postgres;
-GRANT ALL ON TABLE courses_ge_areas TO postgres;
-GRANT ALL ON TABLE courses_ge_areas TO dcs;
-
-
---
--- Name: courses_id_seq; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON SEQUENCE courses_id_seq FROM PUBLIC;
-REVOKE ALL ON SEQUENCE courses_id_seq FROM postgres;
-GRANT ALL ON SEQUENCE courses_id_seq TO postgres;
-GRANT ALL ON SEQUENCE courses_id_seq TO dcs;
-
-
---
--- Name: courses_meetings; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE courses_meetings FROM PUBLIC;
-REVOKE ALL ON TABLE courses_meetings FROM postgres;
-GRANT ALL ON TABLE courses_meetings TO postgres;
-GRANT ALL ON TABLE courses_meetings TO dcs;
-
-
---
--- Name: ge_areas; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE ge_areas FROM PUBLIC;
-REVOKE ALL ON TABLE ge_areas FROM postgres;
-GRANT ALL ON TABLE ge_areas TO postgres;
-GRANT ALL ON TABLE ge_areas TO dcs;
-
-
---
--- Name: ge_areas_id_seq; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON SEQUENCE ge_areas_id_seq FROM PUBLIC;
-REVOKE ALL ON SEQUENCE ge_areas_id_seq FROM postgres;
-GRANT ALL ON SEQUENCE ge_areas_id_seq TO postgres;
-GRANT ALL ON SEQUENCE ge_areas_id_seq TO dcs;
-
-
---
--- Name: instructors; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE instructors FROM PUBLIC;
-REVOKE ALL ON TABLE instructors FROM postgres;
-GRANT ALL ON TABLE instructors TO postgres;
-GRANT ALL ON TABLE instructors TO dcs;
-
-
---
--- Name: instructors_id_seq; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON SEQUENCE instructors_id_seq FROM PUBLIC;
-REVOKE ALL ON SEQUENCE instructors_id_seq FROM postgres;
-GRANT ALL ON SEQUENCE instructors_id_seq TO postgres;
-GRANT ALL ON SEQUENCE instructors_id_seq TO dcs;
-
-
---
--- Name: meetings; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON TABLE meetings FROM PUBLIC;
-REVOKE ALL ON TABLE meetings FROM postgres;
-GRANT ALL ON TABLE meetings TO postgres;
-GRANT ALL ON TABLE meetings TO dcs;
-
-
---
--- Name: meetings_id_seq; Type: ACL; Schema: public; Owner: postgres
---
-
-REVOKE ALL ON SEQUENCE meetings_id_seq FROM PUBLIC;
-REVOKE ALL ON SEQUENCE meetings_id_seq FROM postgres;
-GRANT ALL ON SEQUENCE meetings_id_seq TO postgres;
-GRANT ALL ON SEQUENCE meetings_id_seq TO dcs;
 
 
 --
