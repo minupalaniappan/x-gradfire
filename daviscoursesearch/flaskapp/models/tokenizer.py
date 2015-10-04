@@ -1,0 +1,115 @@
+import re
+import daviscoursesearch.common.constants as const
+
+"""
+Normalized query token types:
+    crn
+        regex
+    
+    course number
+        regex
+    
+    term year
+        2 or 4 digit integer regex
+        potential conflict w/ course number
+            throw an exception, or return a special value
+    
+    term month / session
+        exact match of session name with term month
+        'summer' - show all summer
+    
+    available seats
+        if "open" and "seats" found, sort by avable seats
+    
+    "ge" + any category
+        mapping of category keywords to categories
+    
+    units
+        match integer before "unit" or "units" keywords
+    
+    day(s) of week
+
+    "after" "before" and "at"
+        "at" has to take into account +10min in afternoon
+            "at 2" -> "at 2:10"
+
+    full-text search with unrecognized words:
+        subject
+        instructor
+        title
+"""
+
+def tokenize(keywords):
+    if isinstance(keywords, str):
+        keywords = keywords.split(' ')
+
+    tokens, unmatched_keywords = tokenize_keywords(keywords)
+    tokens += tokenize_fulltext(keywords)
+
+    return tokens
+
+TOKEN_TYPES = ['crn', 'subject']
+SUBJECT_IGNORE = ('for', 'dan')
+
+class Token(object):
+    def __init__(self, token_type, keywords):
+        if token_type not in TOKEN_TYPES:
+            raise ValueError('Unrecognized token type {}'.format(token_type))
+        self.type = token_type
+        self.keywords = keywords
+        # generate normalized value here
+        # self.normalized_value = normalized_value
+
+    def __str__(self):
+        return '{} token with keywords: {}'.format(self.type, self.keywords)
+
+
+def tokenize_keywords(keywords):
+    tokens = list()
+    unmatched_keywords = list()
+    for keyword in keywords:
+        for matcher_method in KEYWORD_MATCHERS:
+            token = matcher_method(keyword)
+            
+            # TODO keep track of conflicts
+            if token:
+                tokens.append(token)
+            else:
+                unmatched_keywords.append(keyword)
+
+    return (tokens, unmatched_keywords)
+
+def tokenize_fulltext(keywords):
+    tokens = list()
+    for matcher_method in FULLTEXT_MATCHERS:
+        token = matcher_method(keywords)
+        if token:
+            tokens.append(token)
+
+    return tokens
+
+def match_crn(keyword):
+    """
+    Parameters:
+        keyword
+    """
+    if re.match(r'[0-9]{5}$', keyword):
+        return Token(token_type='crn', keywords=(int(keyword),))
+
+    return None
+
+def match_subject(keywords):
+    """
+    Match keywords to subject names
+    """
+    for keyword in keywords:
+        if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
+            return Token(token_type='subject', keywords=(keyword,))
+
+KEYWORD_MATCHERS = [
+    match_crn
+]
+
+FULLTEXT_MATCHERS = [
+    match_subject
+]

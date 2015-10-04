@@ -1,0 +1,228 @@
+LOG:  database system was shut down at 2015-09-24 18:12:13 PDT
+LOG:  MultiXact member wraparound protections are now enabled
+LOG:  database system is ready to accept connections
+LOG:  autovacuum launcher started
+ERROR:  permission denied for relation instructors
+STATEMENT:  INSERT INTO instructors (name)
+	        SELECT 'Bettina Ng''weno' 
+	        WHERE
+	        NOT EXISTS (
+	            SELECT name FROM instructors WHERE name = 'Bettina Ng''weno'
+	        ) RETURNING id; 
+FATAL:  database "davis_course_search" does not exist
+ERROR:  role "dcs" already exists
+STATEMENT:  CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
+ERROR:  invalid input syntax for integer: "20 Day Drop" at character 764
+STATEMENT:  INSERT INTO courses 
+	        (term_year,
+	        term_month,
+	        crn,
+	        units_low,
+	        units_hi,
+	        subject,
+	        max_enrollment,
+	        number,
+	        title,
+	        available_seats,
+	        instructor_id,
+	        description,
+	        section,
+	        drop_time,
+	        prerequesites) 
+	        SELECT 2015,
+	        '10',
+	        '73056',
+	        4.0,
+	        4.0,
+	        'AAS',
+	        45,
+	        '172',
+	        'Diaspora Identities',
+	        15,
+	        1,
+	        'Critical analysis about what it means to be Black/African American in the United States today. Topics include old and new diasporas, immigration, national origin, language, religion, class, education, politics, identity and cultural heritage.',
+	        '001',
+	        '20 Day Drop',
+	        ''
+	        WHERE NOT EXISTS (
+	            SELECT 1 FROM courses WHERE 
+	                term_year = 2015 AND term_month = '10' AND crn = '73056'
+	        );
+ERROR:  operator does not exist: character varying = integer at character 32
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  select * from courses WHERE crn=40002;
+ERROR:  operator does not exist: character varying = integer at character 33
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  select * from courses WHERE crn = 40002;
+ERROR:  operator does not exist: character varying = integer at character 41
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  select * from courses WHERE courses.crn = 40002;
+WARNING:  worker took too long to start; canceled
+WARNING:  autovacuum worker started without a worker entry
+LOG:  using stale statistics instead of current ones because stats collector is not responding
+ERROR:  syntax error at or near "," at character 45
+STATEMENT:  SELECT * FROM courses WHERE term_year = 2015,term_month = 10,crn = 50530;
+ERROR:  syntax error at or near "," at character 44
+STATEMENT:  SELECT * FROM courses WHERE term_month = 10, crn = 50530, term_year = 2015;
+ERROR:  operator does not exist: character varying = integer at character 33
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  SELECT * FROM courses WHERE crn = 50530 AND term_year = 2015 AND term_month = 10;
+LOG:  unexpected EOF on client connection with an open transaction
+ERROR:  operator does not exist: point = record at character 2030
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401.0, ('37.72596807145192', '-122.39015249918263'), 'price', '1441663203', '[{"estimate": "$52-68", "high_estimate": 68, "currency_code": "USD", "minimum": 5, "display_name": "uberX", "low_estimate": 52, "localized_display_name": "uberX", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"estimate": "$85-110", "high_estimate": 110, "currency_code": "USD", "minimum": 8, "display_name": "uberXL", "low_estimate": 85, "localized_display_name": "uberXL", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"estimate": "$133-174", "high_estimate": 174, "currency_code": "USD", "minimum": 15, "display_name": "UberBLACK", "low_estimate": 133, "localized_display_name": "UberBLACK", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"estimate": "$154-200", "high_estimate": 200, "currency_code": "USD", "minimum": 25, "display_name": "UberSUV", "low_estimate": 154, "localized_display_name": "UberSUV", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"estimate": "$52-68", "high_estimate": 68, "currency_code": "USD", "minimum": 5, "display_name": "ASSIST", "low_estimate": 52, "localized_display_name": "ASSIST", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"estimate": "$85-110", "high_estimate": 110, "currency_code": "USD", "minimum": 8, "display_name": "uberWAV", "low_estimate": 85, "localized_display_name": "uberWAV", "duration": 3791, "surge_multiplier": 1.0, "distance": 24.44, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401.0 AND latlng = ('37.72596807145192', '-122.39015249918263')
+	        )
+	        
+ERROR:  operator does not exist: point = record at character 2028
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401.0, ('37.72596807145192', '-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d", "low_estimate": 52, "duration": 3791, "minimum": 5, "localized_display_name": "uberX", "display_name": "uberX", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$52-68", "distance": 24.44}, {"high_estimate": 110, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449", "low_estimate": 85, "duration": 3791, "minimum": 8, "localized_display_name": "uberXL", "display_name": "uberXL", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$85-110", "distance": 24.44}, {"high_estimate": 174, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4", "low_estimate": 133, "duration": 3791, "minimum": 15, "localized_display_name": "UberBLACK", "display_name": "UberBLACK", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$133-174", "distance": 24.44}, {"high_estimate": 200, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0", "low_estimate": 154, "duration": 3791, "minimum": 25, "localized_display_name": "UberSUV", "display_name": "UberSUV", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$154-200", "distance": 24.44}, {"high_estimate": 68, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3", "low_estimate": 52, "duration": 3791, "minimum": 5, "localized_display_name": "ASSIST", "display_name": "ASSIST", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$52-68", "distance": 24.44}, {"high_estimate": 110, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7", "low_estimate": 85, "duration": 3791, "minimum": 8, "localized_display_name": "uberWAV", "display_name": "uberWAV", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$85-110", "distance": 24.44}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401.0 AND latlng = ('37.72596807145192', '-122.39015249918263')
+	        )
+	        
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401.0, ('37.72596807145192', '-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d", "low_estimate": 52, "duration": 3791, "minimum": 5, "localized_display_name": "uberX", "display_name": "uberX", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$52-68", "distance": 24.44}, {"high_estimate": 110, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449", "low_estimate": 85, "duration": 3791, "minimum": 8, "localized_display_name": "uberXL", "display_name": "uberXL", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$85-110", "distance": 24.44}, {"high_estimate": 174, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4", "low_estimate": 133, "duration": 3791, "minimum": 15, "localized_display_name": "UberBLACK", "display_name": "UberBLACK", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$133-174", "distance": 24.44}, {"high_estimate": 200, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0", "low_estimate": 154, "duration": 3791, "minimum": 25, "localized_display_name": "UberSUV", "display_name": "UberSUV", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$154-200", "distance": 24.44}, {"high_estimate": 68, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3", "low_estimate": 52, "duration": 3791, "minimum": 5, "localized_display_name": "ASSIST", "display_name": "ASSIST", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$52-68", "distance": 24.44}, {"high_estimate": 110, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7", "low_estimate": 85, "duration": 3791, "minimum": 8, "localized_display_name": "uberWAV", "display_name": "uberWAV", "currency_code": "USD", "surge_multiplier": 1.0, "estimate": "$85-110", "distance": 24.44}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401.0 AND latlng = ('37.72596807145192', '-122.39015249918263')
+	        )
+	        
+ERROR:  operator does not exist: point = record at character 2024
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, ('37.72596807145192', '-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401 AND latlng = ('37.72596807145192', '-122.39015249918263')
+	        )
+	        
+ERROR:  operator does not exist: point ~= record at character 2024
+HINT:  No operator matches the given name and argument type(s). You might need to add explicit type casts.
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, ('37.72596807145192', '-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401 AND latlng ~= ('37.72596807145192', '-122.39015249918263')
+	        )
+	        
+ERROR:  column "latlng" is of type point but expression is of type record at character 122
+HINT:  You will need to rewrite or cast the expression.
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, ('37.72596807145192', '-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401
+	        )
+	        
+ERROR:  syntax error at or near "37.72596807145192" at character 125
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, '('37.72596807145192,-122.39015249918263')', 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401 AND latlng ~= ''37.72596807145192,-122.39015249918263''
+	        )
+	        
+ERROR:  syntax error at or near "37.72596807145192" at character 2026
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, ('37.72596807145192,-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401 AND latlng ~= ''37.72596807145192,-122.39015249918263''
+	        )
+	        
+ERROR:  syntax error at or near "37.72596807145192" at character 2027
+STATEMENT:  INSERT INTO estimates
+	        (run_timestamp, latlng, endpoint, response_timestamp, response)
+	        SELECT 1441688401, ('37.72596807145192,-122.39015249918263'), 'price', 1441663203, '[{"high_estimate": 68, "localized_display_name": "uberX", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberX", "minimum": 5, "product_id": "a1111c8c-c720-46c3-8534-2fcdd730040d"}, {"high_estimate": 110, "localized_display_name": "uberXL", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberXL", "minimum": 8, "product_id": "821415d8-3bd5-4e27-9604-194e4359a449"}, {"high_estimate": 174, "localized_display_name": "UberBLACK", "low_estimate": 133, "duration": 3791, "estimate": "$133-174", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberBLACK", "minimum": 15, "product_id": "d4abaae7-f4d6-4152-91cc-77523e8165a4"}, {"high_estimate": 200, "localized_display_name": "UberSUV", "low_estimate": 154, "duration": 3791, "estimate": "$154-200", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "UberSUV", "minimum": 25, "product_id": "8920cb5e-51a4-4fa4-acdf-dd86c5e18ae0"}, {"high_estimate": 68, "localized_display_name": "ASSIST", "low_estimate": 52, "duration": 3791, "estimate": "$52-68", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "ASSIST", "minimum": 5, "product_id": "ff5ed8fe-6585-4803-be13-3ca541235de3"}, {"high_estimate": 110, "localized_display_name": "uberWAV", "low_estimate": 85, "duration": 3791, "estimate": "$85-110", "distance": 24.44, "currency_code": "USD", "surge_multiplier": 1.0, "display_name": "uberWAV", "minimum": 8, "product_id": "2832a1f5-cfc0-48bb-ab76-7ea7a62060e7"}]'
+	        WHERE NOT EXISTS (
+	            SELECT 1 from estimates 
+	                WHERE run_timestamp = 1441688401 AND latlng ~= '('37.72596807145192,-122.39015249918263')'
+	        )
+	        
+ERROR:  type "x" does not exist at character 76
+STATEMENT:  select * from estimates WHERE (SELECT 1 from json_populate_recordset(null::x, response))
+	;
+ERROR:  argument of WHERE must be type boolean, not type integer at character 31
+STATEMENT:  select * from estimates WHERE (SELECT 1 from json_populate_recordset(null::estimates, response))
+	;
+ERROR:  argument of WHERE must be type boolean, not type integer at character 31
+STATEMENT:  select * from estimates WHERE (SELECT 1 from json_populate_recordset(null::estimates, response) WHERE endpoint='price')
+	;
+ERROR:  column "display_name" does not exist at character 131
+STATEMENT:  select * from estimates WHERE endpoint='price' AND EXISTS (SELECT 1 from json_populate_recordset(null::estimates, response) WHERE display_name='uberX')
+	;
+ERROR:  syntax error at or near "select" at character 111
+STATEMENT:  select * from json_populate_recordset(null::price_response, (SELECT * from estimates WHERE endpoint='price'))
+	select * from estimates WHERE endpoint='price' AND EXISTS (SELECT 1 from json_populate_recordset(null::price_response, response) WHERE display_name='uberX')
+	;
+ERROR:  subquery must return only one column at character 61
+STATEMENT:  select * from json_populate_recordset(null::price_response, (SELECT * from estimates WHERE endpoint='price'));
+ERROR:  more than one row returned by a subquery used as an expression
+STATEMENT:  select * from json_populate_recordset(null::price_response, (SELECT response from estimates WHERE endpoint='price'));
+ERROR:  cannot deconstruct an array as an object
+STATEMENT:  select json_each_text(response) from estimates WHERE endpoint='price' AND EXISTS (SELECT 1 from json_populate_recordset(null::price_response, response) WHERE display_name='uberX');
+ERROR:  subquery in FROM must have an alias at character 28
+HINT:  For example, FROM (SELECT ...) [AS] foo.
+STATEMENT:  SELECT json_each_text FROM (select response from estimates WHERE endpoint='price' AND EXISTS (SELECT 1 from json_populate_recordset(null::price_response, response) WHERE display_name='uberX'));
+ERROR:  cannot deconstruct an array as an object
+STATEMENT:  SELECT json_each_text(response) FROM (select response from estimates WHERE endpoint='price' AND EXISTS (SELECT 1 from json_populate_recordset(null::price_response, response) WHERE display_name='uberX')) AS response;
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, estimate text);
+ERROR:  syntax error at or near "SELECT" at character 61
+STATEMENT:  select * FROM json_populate_recordset(null::price_response, SELECT response FROM estimates WHERE endpoint='price');
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, estimate text);
+ERROR:  more than one row returned by a subquery used as an expression
+STATEMENT:  select * FROM json_populate_recordset(null::price_response, (SELECT response FROM estimates WHERE endpoint='price'));
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, estimate text);
+ERROR:  column "literal" does not exist at character 62
+STATEMENT:  select json_populate_recordset(null::price_response, (SELECT LITERAL response FROM estimates WHERE endpoint='price'));
+ERROR:  subquery in FROM must have an alias at character 69
+HINT:  For example, FROM (SELECT ...) [AS] foo.
+STATEMENT:  select json_populate_recordset(null::price_response, response) FROM (SELECT response FROM estimates WHERE endpoint='price')
+	;
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, surge_multiplier float, low_estimate int, high_estimate int);
+ERROR:  more than one row returned by a subquery used as an expression
+STATEMENT:  select * FROM json_populate_recordset(null::price_response, (SELECT response FROM estimates WHERE endpoint='price'));
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, surge_multiplier float, low_estimate int, high_estimate int);
+ERROR:  type "price_response" already exists
+STATEMENT:  create type price_response as (display_name text, surge_multiplier float, low_estimate int, high_estimate int);
+ERROR:  column "surge_multiplier" does not exist at character 153
+STATEMENT:  select  json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response WHERE surge_multiplier > 1;
+ERROR:  syntax error at or near "FROM" at character 72
+STATEMENT:  select * from  json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response WHERE surge_multiplier > 1;
+ERROR:  subquery in FROM must have an alias at character 15
+HINT:  For example, FROM (SELECT ...) [AS] foo.
+STATEMENT:  SELECT * FROM (select json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response) WHERE surge_multiplier > 1;
+ERROR:  column "surge_multiplier" does not exist at character 181
+STATEMENT:  SELECT * FROM (select json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response) AS estimates WHERE surge_multiplier > 1;
+ERROR:  column estimates.surge_multiplier does not exist at character 181
+STATEMENT:  SELECT * FROM (select json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response) AS estimates WHERE estimates.surge_multiplier > 1;
+ERROR:  syntax error at or near "json_populate_recordset" at character 1
+STATEMENT:  json_populate_recordset(null::price_response, response) FROM (SELECT latlng, response FROM estimates WHERE endpoint='price')
+	 AS response;
+LOG:  could not close temporary statistics file "pg_stat_tmp/db_0.tmp": No space left on device
+FATAL:  could not write init file
