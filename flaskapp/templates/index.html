@@ -3,8 +3,63 @@
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root.css') }}">
 </head>
 <body>
-	<div class = "headerbar">
-		<p></p>
+	<style type="text/css">
+		body
+		{
+			width: 500px; 
+			margin: 0 auto;
+			background-color: #4B77BE; 
+		}
+
+		.searchengine
+		{
+			text-align: center; 
+		}
+
+		.centeredsearch
+		{
+			
+		}
+
+		.focusedsearch
+		{
+			border: none;
+			background-color: white; 
+			border-radius: 2px;
+			width: 480px; 
+			height: 45px; 
+			font-family: Proxima-Regular; 
+			font-size: 1.1em;
+			padding-left: 25px;
+
+		}
+
+		.focusedsearch:focus
+		{
+			outline: none;
+		}
+
+		h3
+		{
+			font-family: Regular; 
+			color: white; 
+			font-size: 1.5em;
+			margin-top: 40%; 
+		}
+	</style>
+	<title>Davis search</title>
+	<div class = "searchengine">
+		<h3>Davis(search)</h3>
+		<form class = "centeredsearch">
+			<input type="text" name="keyword" placeholder = "type a term" class = "focusedsearch" onkeydown="search(this)">
+		</form>
+
+		<script type="text/javascript">
+					function search(ele) {
+					    if(event.keyCode == 13) {
+					    	window.open("/search/" + ele.value);
+					    }
+					}
+		</script>
 	</div>
-	<title>Davis Course Search</title>
 </body>
