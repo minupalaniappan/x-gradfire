@@ -1,4 +1,0 @@
--e git://github.com/andyh2/davislib.git#egg=davislib
-psycopg2
-eventlet
-flask
