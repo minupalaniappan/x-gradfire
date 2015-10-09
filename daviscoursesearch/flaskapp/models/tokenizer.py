@@ -52,13 +52,12 @@ TOKEN_TYPES = ['crn', 'subject']
 SUBJECT_IGNORE = ('for', 'dan')
 
 class Token(object):
-    def __init__(self, token_type, keywords):
+    def __init__(self, token_type, keywords, normalized_value):
         if token_type not in TOKEN_TYPES:
             raise ValueError('Unrecognized token type {}'.format(token_type))
         self.type = token_type
         self.keywords = keywords
-        # generate normalized value here
-        # self.normalized_value = normalized_value
+        self.normalized_value = normalized_value
 
     def __str__(self):
         return '{} token with keywords: {}'.format(self.type, self.keywords)
@@ -94,17 +93,39 @@ def match_crn(keyword):
         keyword
     """
     if re.match(r'[0-9]{5}$', keyword):
-        return Token(token_type='crn', keywords=(int(keyword),))
+        return Token(token_type='crn', keywords=(keyword,), normalized_value=int(keyword))
 
     return None
 
+def toggle_plural(word):
+    if word[-1] == 's':
+        return word[:-1]
+    else:
+        return word + 's'
+
 def match_subject(keywords):
     """
-    Match keywords to subject names
+    Match keywords to subject codes and names
     """
-    for keyword in keywords:
+    keywords_by_subject = dict()
+    for keyword in keywords + list(map(toggle_plural, keywords)):
         if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
-            return Token(token_type='subject', keywords=(keyword,))
+            return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
+        # find subject with most keyword matches
+
+        keyword = keyword.lower()
+        for subject_code in const.SUBJECTS_BY_KEYWORD.get(keyword, []):
+            try:
+                keywords_by_subject[subject_code] += (keyword,)
+            except KeyError:
+                keywords_by_subject[subject_code] = (keyword,)
+    try:
+        top_match = max(keywords_by_subject.items(), key=lambda pair: len(pair[1]))
+        return Token(token_type='subject', keywords=(keywords_by_subject,), normalized_value=top_match[0])
+    except ValueError:
+        return None
+
+
 
 KEYWORD_MATCHERS = [
     match_crn
