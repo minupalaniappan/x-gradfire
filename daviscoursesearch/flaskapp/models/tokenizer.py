@@ -97,18 +97,12 @@ def match_crn(keyword):
 
     return None
 
-def toggle_plural(word):
-    if word[-1] == 's':
-        return word[:-1]
-    else:
-        return word + 's'
-
 def match_subject(keywords):
     """
     Match keywords to subject codes and names
     """
     keywords_by_subject = dict()
-    for keyword in keywords + list(map(toggle_plural, keywords)):
+    for keyword in keywords:
         if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
             return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
         # find subject with most keyword matches
