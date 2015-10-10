@@ -2,12 +2,14 @@
 import inflect
 import re
 from collections import namedtuple
-from constants import SUBJECT_CODES_BY_NAME, SUBJECT_WORD_SYNONYMS
-from itertools import combinations, tee, chain
+import daviscoursesearch.common.constants as common_constants
+from constants import SUBJECT_WORD_SYNONYMS
+from itertools import combinations, chain
 from pprint import PrettyPrinter
 
 DELIMETERS = ['-', '&', '/']
 infl = inflect.engine()
+
 def split_word(word):
 	for delimeter in DELIMETERS:
 		split = word.split(delimeter)
@@ -30,7 +32,8 @@ def flatten_keywords(subjects):
 
 SubjectKeywords = namedtuple('SubjectKeywords', ['keywords', 'code'])
 subject_keywords = map(
-	lambda subject: SubjectKeywords(keywords=subject[0].split(' '), code=subject[1]), SUBJECT_CODES_BY_NAME.items()
+	lambda subject: SubjectKeywords(keywords=subject[0].split(' '), code=subject[1]), 
+		common_constants.SUBJECT_CODES_BY_NAME.items()
 )
 
 # Remove unecessary special characters
@@ -46,7 +49,7 @@ subject_keywords = map(
 	lambda subject: subject._replace(keywords=map(lambda word: word.lower(), subject.keywords)), subject_keywords
 	)
 
-# split by dash, ampersand
+# split by DELIMETERS constant
 subject_keywords = map(
 	lambda subject: subject._replace(keywords=map(split_word, subject.keywords)), subject_keywords
 )
