@@ -48,7 +48,7 @@ def tokenize(keywords):
 
     return tokens
 
-TOKEN_TYPES = ['crn', 'course_number', 'subject']
+TOKEN_TYPES = ['crn', 'course_number', 'subject', 'term_year']
 SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
 class Token(object):
@@ -109,6 +109,18 @@ def match_course_number(keyword):
             number = ''.join(['0' for i in range(3 - len(number))]) + number
 
         return Token(token_type='course_number', keywords=(keyword,), normalized_value=number + letters.upper())
+    
+    return None
+
+def match_term_year(keyword):
+    matches = re.match(r'([0-9]{2}|[0-9]{4})$', keyword)
+    if matches:
+        year = matches.group(1)
+        if len(year) == 2:
+            year = '20' + year
+
+        return Token(token_type='term_year', keywords=(keyword,), normalized_value=year)
+
     return None
 
 def match_subject(keywords):
