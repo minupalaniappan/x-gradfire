@@ -34,7 +34,7 @@ Normalized query token types:
             "at 2" -> "at 2:10"
 
     full-text search with unrecognized words:
-        subject
+        subject DONE
         instructor
         title
 """
@@ -48,8 +48,8 @@ def tokenize(keywords):
 
     return tokens
 
-TOKEN_TYPES = ['crn', 'subject']
-SUBJECT_IGNORE = ('for', 'dan')
+TOKEN_TYPES = ['crn', 'course_number', 'subject']
+SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
 class Token(object):
     def __init__(self, token_type, keywords, normalized_value):
@@ -60,7 +60,8 @@ class Token(object):
         self.normalized_value = normalized_value
 
     def __str__(self):
-        return '{} token with keywords: {}'.format(self.type, self.keywords)
+        return '{} token with normalized value: {} from keywords: {}'.format(self.type, 
+            self.normalized_value, self.keywords)
 
 
 def tokenize_keywords(keywords):
@@ -97,13 +98,26 @@ def match_crn(keyword):
 
     return None
 
+def match_course_number(keyword):
+    matches = re.match(r'([0-9]{1,3})([A-Za-z]{1,2})?$', keyword)
+    if matches:
+        number, letters = matches.groups()
+        if not letters:
+            letters = ''
+
+        if int(number) < 100 and len(number) < 3:
+            number = ''.join(['0' for i in range(3 - len(number))]) + number
+
+        return Token(token_type='course_number', keywords=(keyword,), normalized_value=number + letters.upper())
+    return None
+
 def match_subject(keywords):
     """
     Match keywords to subject codes and names
     """
     keywords_by_subject = dict()
     for keyword in keywords:
-        if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
+        if keyword.upper() in const.SUBJECTS and keyword.lower() not in SUBJECT_IGNORE:
             return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
         # find subject with most keyword matches
 
@@ -119,10 +133,9 @@ def match_subject(keywords):
     except ValueError:
         return None
 
-
-
 KEYWORD_MATCHERS = [
-    match_crn
+    match_crn,
+    match_course_number
 ]
 
 FULLTEXT_MATCHERS = [
