@@ -1372,4 +1372,34 @@ TERM_MONTH_BY_SESSION = {
     'winter': '01'
 }
 
+MEETING_DAYS_BY_CHAR = {
+    'M': 'monday',
+    'T': 'tuesday',
+    'W': 'wednesday',
+    'R': 'thursday',
+    'F': 'friday',
+    'S': 'saturday'
+}
+
+GE_CATEGORIES = [
+    'Topical Breadth',
+    'Core Literacies'
+]
+
+GE_AREAS_BY_CATEGORY = {
+    'Topical Breadth': [
+        'Arts & Humanities', 
+        'Science & Engineering', 
+        'Social Sciences'],
+    'Core Literacies': [
+       # 'English Composition', (this requirement differs by college)
+       'Writing Experience',
+       'Oral Literacy',
+       'Visual Literacy',
+       'American Culture, Government, and History',
+       'World Cultures',
+       'Quantitative Literacy',
+       'Scientific Literacy']
+}
+
 QUERY_TIMEOUT = 15

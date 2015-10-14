@@ -3,7 +3,6 @@
 CREATE DATABASE davis_course_search;
 \c davis_course_search
 
-CREATE TABLE ge_areas (id SERIAL PRIMARY KEY, shorthand varchar(4), name text);
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
 CREATE TABLE courses (id SERIAL PRIMARY KEY,
@@ -21,13 +20,15 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  description text,
  section text, 
  drop_time smallint,
- prerequesites text
+ prerequesites text,
+ ge_areas text[]
 );
 
 CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses(id),
 	start_time time,
 	end_time time,
+	time_tba boolean,
 	location text,
 	monday boolean,
 	tuesday boolean,
@@ -35,9 +36,6 @@ CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	thursday boolean,
 	friday boolean,
 	saturday boolean);
-
-CREATE TABLE courses_ge_areas (course_id int REFERENCES courses(id),
- ge_area_id int REFERENCES ge_areas(id));
 
 CREATE TABLE courses_meetings (course_id int REFERENCES courses(id),
 meeting_id int REFERENCES meetings);

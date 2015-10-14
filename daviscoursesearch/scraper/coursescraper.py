@@ -32,7 +32,61 @@ def get_instructor_id(instructor_name):
     
     return inserted_instructor_row[0]
 
-def insert_course(course):
+def insert_meetings_for_course(course_id, meetings):
+    for meeting in meetings:
+        meeting_values = dict()
+
+        try:
+            start, end = meeting['hours'].split(' - ')
+        except ValueError:
+            start = end = None
+
+        meeting_values['course_id'] = course_id
+        meeting_values['location'] = meeting['location']
+        meeting_values['start_time'] = start
+        meeting_values['end_time'] = end
+
+        try:
+            meeting_day_chars = set(meeting['days'])
+            valid_day_chars = set(const.MEETING_DAYS_BY_CHAR.keys())
+
+            if meeting_day_chars - valid_day_chars:
+                raise ValueError("""Invalid day character found 
+                    in daystring {}""".format(meeting['days']))
+            else:
+                for c in meeting_day_chars & valid_day_chars:
+                    name = const.MEETING_DAYS_BY_CHAR[c]
+                    meeting_values[name] = True
+                for c in valid_day_chars - meeting_day_chars:
+                    name = const.MEETING_DAYS_BY_CHAR[c]
+                    meeting_values[name] = False
+        except ValueError: 
+            for day_name in const.MEETING_DAYS_BY_CHAR.values():
+                meeting_values[day_name] = None
+
+        cur.execute("""INSERT INTO meetings 
+            (course_id, 
+            start_time, 
+            end_time, 
+            location, 
+            monday, 
+            tuesday, 
+            wednesday, 
+            thursday, 
+            friday, 
+            saturday) VALUES 
+            (%(course_id)s, 
+            %(start_time)s,
+            %(end_time)s,
+            %(location)s, 
+            %(monday)s,
+            %(tuesday)s,
+            %(wednesday)s,
+            %(thursday)s,
+            %(friday)s,
+            %(saturday)s);""", meeting_values)
+
+def insert_course_row(course):
     course_fields = {
         'term_year': course.term.year , 
         'term_month': course.term.session.value,
@@ -45,7 +99,8 @@ def insert_course(course):
         'description': course.description,
         'section': course.section ,
         'drop_time': course.drop_time,
-        'prerequesites': ''
+        'prerequesites': '',
+        'ge_areas': course.ge_areas
     }
     
     if isinstance(course.units, tuple):
@@ -69,7 +124,8 @@ def insert_course(course):
         description,
         section,
         drop_time,
-        prerequesites) 
+        prerequesites,
+        ge_areas) 
         SELECT %(term_year)s,
         %(term_month)s,
         %(crn)s,
@@ -84,12 +140,24 @@ def insert_course(course):
         %(description)s,
         %(section)s,
         %(drop_time)s,
-        %(prerequesites)s
+        %(prerequesites)s,
+        %(ge_areas)s
         WHERE NOT EXISTS (
             SELECT 1 FROM courses WHERE 
                 term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
-        );""", course_fields)
+        ) RETURNING id;""", course_fields)
 
+def insert_course(course):
+    insert_course_row(course)
+    course_id = None
+    try:
+        row = cur.fetchone()
+        course_id = row[0]
+    except (psycopg2.ProgrammingError, TypeError):
+        conn.commit()
+        return
+    
+    insert_meetings_for_course(course_id, course.meetings)
     conn.commit()
 
 def scrape_course_detail(term, start_subject=None):
