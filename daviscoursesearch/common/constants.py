@@ -1365,4 +1365,11 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'writing': ('UWP',),
     'writings': ('UWP',)}
 
+TERM_MONTH_BY_SESSION = {
+    'fall': '10',
+    'summer': ('05', '06', '07'),
+    'spring': '03',
+    'winter': '01'
+}
+
 QUERY_TIMEOUT = 15

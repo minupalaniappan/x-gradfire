@@ -18,11 +18,7 @@ Normalized query token types:
         exact match of session name with term month
         'summer' - show all summer
     
-    available seats
-        if "open" and "seats" found, sort by avable seats
-    
-    "ge" + any category
-        mapping of category keywords to categories
+    "ge" - TODO until we have student personal data
     
     units
         match integer before "unit" or "units" keywords
@@ -48,7 +44,7 @@ def tokenize(keywords):
 
     return tokens
 
-TOKEN_TYPES = ['crn', 'course_number', 'subject', 'term_year']
+TOKEN_TYPES = ['crn', 'course_number', 'subject', 'term_year', 'term_month', 'unit']
 SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
 class Token(object):
@@ -67,7 +63,7 @@ class Token(object):
 def tokenize_keywords(keywords):
     tokens = list()
     unmatched_keywords = list()
-    for keyword in keywords:
+    for keyword in [w.lower() for w in keywords]:
         for matcher_method in KEYWORD_MATCHERS:
             token = matcher_method(keyword)
             
@@ -123,17 +119,36 @@ def match_term_year(keyword):
 
     return None
 
+def match_term_month(keyword):
+    for month in const.TERM_MONTH_BY_SESSION.keys():
+        if keyword == month:
+            return Token(token_type='term_month', keywords=(keyword,), normalized_value=month)
+
+    return None
+
+def match_units(keywords):
+    keyword_itr = iter(keywords)
+    for keyword in keyword_itr:
+        if re.match(r'[0-9]$', keyword):
+            try:
+                next_keyword = next(keyword_itr)
+                if next_keyword == 'unit' or next_keyword == 'units':
+                    return Token(token_type='unit', keywords=(keyword, next_keyword), normalized_value=int(keyword))
+            except StopIteration:
+                pass
+    return None
+
+
 def match_subject(keywords):
     """
     Match keywords to subject codes and names
     """
     keywords_by_subject = dict()
     for keyword in keywords:
-        if keyword.upper() in const.SUBJECTS and keyword.lower() not in SUBJECT_IGNORE:
+        if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
             return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
         # find subject with most keyword matches
 
-        keyword = keyword.lower()
         for subject_code in const.SUBJECTS_BY_KEYWORD.get(keyword, []):
             try:
                 keywords_by_subject[subject_code] += (keyword,)
@@ -151,5 +166,6 @@ KEYWORD_MATCHERS = [
 ]
 
 FULLTEXT_MATCHERS = [
-    match_subject
+    match_subject,
+    match_units
 ]
