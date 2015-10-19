@@ -49,5 +49,6 @@ SUBJECT_WORD_SYNONYMS = {
     'physiol': 'physiology',
     'envir': 'environmental',
     'grp': 'group',
-    'vm': 'veterinary medicine'
+    'vm': 'veterinary medicine',
+    'math': 'mathematics'
 }

@@ -1,6 +1,5 @@
-from flask import Flask, render_template
-from models import DbInterface
-
+from flask import Flask, render_template, request
+from .models import DbInterface
 app = Flask(__name__)
 app.debug = True
 app.config.from_object(__name__)
@@ -22,8 +21,12 @@ TERM_MONTH_BY_SESSION = {
 def hello():
     return render_template('index.html')
 
-
-
+@app.route("/search")
+def search_response():
+    query = request.args.get('q')
+    courses = dbi.courses_for_search_query(query)
+    return render_template('results.html', courses=courses)
+    
 @app.route('/course/<int:term_year>/<session>/<int:crn>')
 def show_course_profile(term_year=None, session=None, crn=None):
     term_month=None

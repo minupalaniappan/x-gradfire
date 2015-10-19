@@ -1,6 +1,7 @@
 <!doctype html>
 <head>
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root.css') }}">
+	<title>{{query}}</title>
 </head>
 <body>
 	<div class = "headerbar">
@@ -14,5 +15,11 @@
 			</form>
 		</div>
 	</div>
-	<title>{{query}}</title>
+	<section class="results">
+	<ul>
+	{% for course in courses %}
+	<li>{{ course['subject'] ~ ' ' ~ course['number'] ~ ' - ' ~ course['term_year'] ~ course['term_month'] }}</li>
+	{% endfor %}
+	</ul>
+	</section>
 </body>

@@ -1,4 +1,5 @@
 import re
+from ...common import constants
 import daviscoursesearch.common.constants as const
 
 """
@@ -147,13 +148,13 @@ def match_subject(keywords):
     for keyword in keywords:
         if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
             return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
-        # find subject with most keyword matches
-
+        
         for subject_code in const.SUBJECTS_BY_KEYWORD.get(keyword, []):
             try:
                 keywords_by_subject[subject_code] += (keyword,)
             except KeyError:
                 keywords_by_subject[subject_code] = (keyword,)
+    
     try:
         top_match = max(keywords_by_subject.items(), key=lambda pair: len(pair[1]))
         return Token(token_type='subject', keywords=(keywords_by_subject,), normalized_value=top_match[0])

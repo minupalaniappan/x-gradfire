@@ -67,6 +67,8 @@ subject_keywords = map(
 	)
 subject_keywords = flatten_keywords(subject_keywords)
 
+# TODO dedupe subject codes
+
 # Print dictionary of subjects by keyword
 subjects_by_keyword = dict()
 for subject in subject_keywords:
