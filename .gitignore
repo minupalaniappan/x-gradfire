@@ -1,4 +1,5 @@
 *.pyc
+logs
 .DS_Store
 *.egg-info
 dist
