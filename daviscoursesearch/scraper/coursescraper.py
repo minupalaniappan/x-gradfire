@@ -187,6 +187,7 @@ def scrape_course_detail(term, start_subject=None):
             try:
                 insert_course(course_detail)
             except Exception as e:
+                conn.rollback()
                 logger.exception('exception inserting course {}'.format(course_detail))
 
 def main():
