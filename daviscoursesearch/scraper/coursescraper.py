@@ -169,7 +169,12 @@ def scrape_course_detail(term, start_subject=None):
         while crns == None:
             with eventlet.Timeout(const.QUERY_TIMEOUT, False):
                 logger.info('listing crns for subject {}'.format(subject))
-                crns = r.course_query(term, subject=subject)
+                try:
+                    crns = r.course_query(term, subject=subject)
+                except Exception as e:
+                    logger.exception('exception on r.course_query for term: {}'.format(term))
+                    continue
+            
             if crns == None:
                 logger.warn('timeout listing crns for {}'.format(crns))
 
@@ -179,7 +184,12 @@ def scrape_course_detail(term, start_subject=None):
 
             while course_detail == None:
                 with eventlet.Timeout(const.QUERY_TIMEOUT, False):
-                    course_detail = r.course_detail(term, crn)
+                    try:
+                        course_detail = r.course_detail(term, crn)
+                    except Exception as e:
+                        logger.exception('exception on r.course_detail: {}'.format(course_detail))
+                        continue
+
                 if course_detail == None:
                     logger.warn('timeout querying course detail {}'.format(logline))
 
