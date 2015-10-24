@@ -57,7 +57,7 @@ class Token(object):
         self.normalized_value = normalized_value
 
     def __str__(self):
-        return '{} token with normalized value: {} from keywords: {}'.format(self.type, 
+        return '{} token with normalized value: {} from kw {}'.format(self.type, 
             self.normalized_value, self.keywords)
 
 
@@ -121,9 +121,9 @@ def match_term_year(keyword):
     return None
 
 def match_term_month(keyword):
-    for month in const.TERM_MONTH_BY_SESSION.keys():
+    for month, session_number in const.TERM_MONTH_BY_SESSION.items():
         if keyword == month:
-            return Token(token_type='term_month', keywords=(keyword,), normalized_value=month)
+            return Token(token_type='term_month', keywords=(keyword,), normalized_value=int(session_number))
 
     return None
 
@@ -147,7 +147,7 @@ def match_subject(keywords):
     keywords_by_subject = dict()
     for keyword in keywords:
         if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
-            return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword)
+            return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword.upper())
         
         for subject_code in const.SUBJECTS_BY_KEYWORD.get(keyword, []):
             try:
@@ -163,7 +163,10 @@ def match_subject(keywords):
 
 KEYWORD_MATCHERS = [
     match_crn,
-    match_course_number
+    match_course_number,
+    match_term_month,
+    match_term_year,
+    match_units
 ]
 
 FULLTEXT_MATCHERS = [
