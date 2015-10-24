@@ -31,6 +31,16 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
 CREATE TABLE students_completed_courses(student_id int REFERENCES students, 
 course_id int REFERENCES courses);
 
+CREATE TABLE students_ge_progress(student_id int REFERENCES students,
+ge_area text,
+units int,
+CONSTRAINT uniqueness UNIQUE (student_id, ge_area));
+
+CREATE TABLE ge_areas(id SERIAL PRIMARY KEY,
+name text,
+category text,
+min_units int);
+
 CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses(id),
 	start_time time,

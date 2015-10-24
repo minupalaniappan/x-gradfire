@@ -1,10 +1,21 @@
 import re
+import psycopg2
 from ...common import constants as const
 from davislib import Term
 from ..models.interface import dbi
 from itertools import chain
 
 def units_completed_by_ge_area(user_id):
+  dbi.cur.execute("""SELECT ge_area, units FROM students_ge_progress 
+    WHERE student_id = %s""", (user_id,))
+  area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
+  for record in dbi.cur:
+    area, total = record
+    area_totals[area] = total
+
+  return area_totals
+
+def store_ge_progress(user_id):
   dbi.cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
       JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
       WHERE students_completed_courses.student_id = %s;""", (user_id,))
@@ -38,7 +49,15 @@ def units_completed_by_ge_area(user_id):
       min_area = min(conflicting_areas, key=lambda area: area_totals[area])
       area_totals[min_area] += units_hi
 
-  return area_totals
+  for area, total in area_totals.items():
+    try:
+      dbi.query_and_commit("""
+        INSERT INTO students_ge_progress (student_id, ge_area, units) VALUES (%s, %s, %s)
+        """, (user_id, area, total))
+    except psycopg2.InternalError as e:
+      dbi.cur.execute("""
+        UPDATE students_ge_progress SET units = %s WHERE student_id = %s AND ge_area = %s
+        """, (total, user_id, area))
 
 def user_id_by_email(email):
   dbi.cur.execute('SELECT id FROM students WHERE email = %s', (email,))
@@ -89,4 +108,7 @@ def handle_transcript(user_id, transcript_text):
         SELECT 1 from students_completed_courses WHERE 
         student_id = %(student_id)s AND course_id = %(course_id)s);""",
         student_course_pairing)
+
+    store_ge_progress()
+
 
