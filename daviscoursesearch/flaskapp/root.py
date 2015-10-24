@@ -1,7 +1,10 @@
+from collections import OrderedDict
 from flask import Flask, render_template, request, redirect, session, url_for
 from .models.interface import dbi
-from .utils import student_utils
+from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email
 from ..common.config import secret_key
+from ..common import constants as const
+
 app = Flask(__name__)
 app.debug = True
 app.config.from_object(__name__)
@@ -35,7 +38,7 @@ def login():
             return render_template('login.html')
     else:
         email = request.form['email']
-        user_id = student_utils.user_id_by_email(email)
+        user_id = user_id_by_email(email)
         # TODO handle when user_id is None
         session['user_id'] = user_id
 
@@ -43,8 +46,7 @@ def login():
 
 @app.route("/search")
 def search_response():
-    query = request.args.get('q')
-    courses = dbi.courses_for_search_query(query)
+    courses = dbi.courses_for_search_query(request.args, session.get('user_id', None))
     return render_template('results.html', courses=courses)
     
 @app.route('/course/<int:term_year>/<session>/<int:crn>')
@@ -70,7 +72,7 @@ def transcript_upload():
     else:
         transcript = request.form['transcript']
         user_id = session['user_id']
-        student_utils.handle_transcript(user_id, transcript)
+        handle_transcript(user_id, transcript)
         return redirect(url_for('profile'))
 
 
@@ -80,6 +82,8 @@ def profile():
         return redirect(url_for('login'))
 
     ge_req_progress = units_completed_by_ge_area(session['user_id'])
+    ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     
-    return render_template('profile.html', ge_req_progress=ge_req_progress)
+    sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
+    return render_template('profile.html', area_minimums=const.AREA_MINIMUMS, ge_req_progress=sorted_progress)
 
