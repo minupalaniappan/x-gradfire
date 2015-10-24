@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+{% for area, units in ge_req_progress.items() %}
+  <p>{{ area }}: {{ units }} / {{ area_minimums[area] }} units</p>
+{% endfor %}
+</body>
+</html>
