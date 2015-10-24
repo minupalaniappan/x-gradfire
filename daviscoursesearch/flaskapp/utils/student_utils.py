@@ -5,32 +5,40 @@ from ..models.interface import dbi
 from itertools import chain
 
 def units_completed_by_ge_area(user_id):
-  dbi.cur.execute("""SELECT id, units_low, units_hi, ge_areas FROM courses 
+  dbi.cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
       JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
-      WHERE students_completed_courses.student_id = %s;""", user_id)
+      WHERE students_completed_courses.student_id = %s;""", (user_id,))
 
   conflicting_records = []
   area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
 
   for record in dbi.cur:
-    units_lo, units_hi, ge_areas = record
+    _, title, units_lo, units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
-    record_area_credits = {area: 0 for area in area_totals.keys()}
     for area in ge_areas:
       for category, cat_areas in const.GE_AREAS_BY_CATEGORY.items():
         if area in cat_areas:
           category_counts[category] += 1
     
-    if any(c > 0 for c in category_counts):
-      conflicting_records.append(record)
-    else:
-      for area, total in record_area_totals.items():
-        area_totals[area] += total
+    category_conflicts = list(cat for cat, count in category_counts.items() if count > 1)
+    conflicting_records.append((category_conflicts, record))
 
+    # Add units for non-conflicting categories
+    for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
+      for area in ge_areas:
+        if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
+          area_totals[area] += units_hi
+  
+  # Resolve category conflicts by adding units into area with minimum units completed
+  for category_conflicts, record in conflicting_records:
+    _, title, units_lo, units_hi, ge_areas = record
+    for cat in category_conflicts:
+      conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
+      min_area = min(conflicting_areas, key=lambda area: area_totals[area])
+      area_totals[min_area] += units_hi
 
-  import ipdb; ipdb.set_trace()
-
+  return area_totals
 
 def user_id_by_email(email):
   dbi.cur.execute('SELECT id FROM students WHERE email = %s', (email,))
@@ -57,6 +65,10 @@ def handle_transcript(user_id, transcript_text):
 
     subject, number = line_split[:2]
     title, grade = (' '.join(line_split[2:-1]), line_split[-1])
+    
+    if grade == 'NP' or grade == 'F':
+      continue
+
     course = None
     try:
       course = next(dbi.get_courses(term_year=int(term.year), 
