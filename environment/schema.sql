@@ -3,6 +3,10 @@
 CREATE DATABASE davis_course_search;
 \c davis_course_search
 
+CREATE TABLE students (id SERIAL PRIMARY KEY, 
+	email text, 
+	password text);
+
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
 CREATE TABLE courses (id SERIAL PRIMARY KEY,
@@ -23,6 +27,9 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  prerequesites text,
  ge_areas text[]
 );
+
+CREATE TABLE students_completed_courses(student_id int REFERENCES students, 
+course_id int REFERENCES courses);
 
 CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses(id),
