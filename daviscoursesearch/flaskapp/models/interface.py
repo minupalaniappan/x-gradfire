@@ -1,6 +1,18 @@
 import psycopg2
+import logging
+import json
+import os.path
+from datetime import datetime
 from .tokenizer import tokenize
 from .models import QueryConditions
+from ...common import config
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+log_file = os.path.join(config.logging_dir, 'query.log')
+log_handler = logging.FileHandler(log_file)
+logger.addHandler(log_handler)
 
 conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 
@@ -8,10 +20,20 @@ class DbInterface(object):
   def __init__(self):
     self.cur = conn.cursor()
 
+  def query_and_commit(self, query, *args, **kwargs):
+    try:
+      self.cur.execute(query, *args, **kwargs)
+      print(self.cur.query)
+      conn.commit()
+    except psycopg2.InternalError as e:
+      conn.rollback()
+      self.cur.execute(query, *args, **kwargs)
+
   def course_query(self, query, *args, **kwargs):
     try:
       self.cur.execute(query, *args, **kwargs)
-    except psycopg2.InternalError:
+    except psycopg2.InternalError as e:
+      import ipdb; ipdb.set_trace()
       conn.rollback()
       self.cur.execute(query, *args, **kwargs)
 
@@ -20,7 +42,7 @@ class DbInterface(object):
     for record in self.cur:
       row_mapping = {columns[i]: record[i] for i in range(0, len(columns))}
       course = {
-        'term_year': row_mapping['term_year'],
+        'id': row_mapping['id'],
         'term_year': row_mapping['term_year'],
         'term_month': row_mapping['term_month'],
         'crn': row_mapping['crn'],
@@ -50,11 +72,11 @@ class DbInterface(object):
     if filters:
       query += " WHERE "
       comparisons = list()
+      
       for column, value in filters.items():
-        print(column, value)
-
-        cmpr = "{0} = '%({0})s'".format(column)
+        cmpr = "{0} = %({0})s".format(column)
         comparisons.append(cmpr)
+      
       query += ' AND '.join(comparisons) + ';'
 
     yield from self.course_query(query, filters)
@@ -64,7 +86,6 @@ class DbInterface(object):
 
     self.cur.execute(query)
     return self.cur.fetchone()
-
 
   def _sql_conditions_for_tokens(self, tokens):
     """
@@ -78,11 +99,26 @@ class DbInterface(object):
     return ' AND '.join(conditions)
 
   def _sql_ordering_for_tokens(self, tokens):
-    return 'ORDER BY term_year, term_month'
+    return ' ORDER BY term_year, term_month'
+
+  def _log_query(self, query, tokens):
+    timestamp = datetime.now().strftime('%m/%d/%Y:%H:%M:%S')
+    log_info = {
+      'timestamp': timestamp,
+      'query': query,
+      'tokens': [
+        {'type': token.type,
+         'keywords': token.keywords,
+         'value': token.normalized_value
+        } for token in tokens
+      ]
+    }
+    logger.debug(json.dumps(log_info))
 
   def courses_for_search_query(self, query, page=0):
     tokens = tokenize(query)
-
+    self._log_query(query, tokens)
+    
     sql_conditions = self._sql_conditions_for_tokens(tokens)
     sql_query = """SELECT * FROM courses WHERE {}""".format(sql_conditions)
     # TODO Sorting
@@ -97,3 +133,5 @@ class DbInterface(object):
     # Use exact match tokens to filter query 
 
     # Use ranked tokens to sort
+
+dbi = DbInterface()
