@@ -1381,6 +1381,23 @@ MEETING_DAYS_BY_CHAR = {
     'S': 'saturday'
 }
 
+CAT_MINIMUMS = {'Topical Breadth': 52, 
+                'Core Literacies': 35}
+
+AREA_MINIMUMS = {
+    'Arts & Humanities': (12, 20),
+    'Science & Engineering': (12, 20),
+    'Social Sciences': (12, 20),
+    # 'English Composition': 8, (this requirement differs by college)
+    'Writing Experience': 6,
+    'Oral Literacy': 3,
+    'Visual Literacy': 3,
+    'American Culture, Government, and History': 6,
+    'World Cultures': 3,
+    'Quantitative Literacy': 3,
+    'Scientific Literacy': 3
+}
+
 GE_CATEGORIES = [
     'Topical Breadth',
     'Core Literacies'
