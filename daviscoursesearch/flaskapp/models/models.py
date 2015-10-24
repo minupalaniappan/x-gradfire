@@ -1,3 +1,5 @@
+from ..utils.course_utils import CourseQuery
+
 class Course(object):
     def __init__(self, term_year=None, term_month=None, crn=None, units_low=None, units_hi=None,
         subject=None, max_enrollment=None, number=None, title=None, available_seats=None, 
@@ -16,7 +18,40 @@ class Course(object):
         self.description = description
         self.section = section
         self.drop_time = drop_time
-    
+
+class FilterConditions(object):
+    @classmethod
+    def ge_areas(cls, ge_areas):
+        """
+        Parameters:
+            ge_areas: Comma separated list of ge_areas to filter on
+        """
+        ge_array_elements = "'{}'".format(ge_areas.replace(',', "','"))
+
+        return 'ARRAY[{}]::text[] && courses.ge_areas'.format(ge_array_elements)
+
+filter_conditions_by_name = {
+    'ge_areas': FilterConditions.ge_areas
+}
+
+"""
+ELECT sgp.ge_area,* FROM 
+(SELECT DISTINCT ON (term_year, term_month, subject, number) * FROM courses) 
+as courses JOIN students_ge_progress sgp on sgp.student_id = 1               and courses.ge_areas @> ARRAY[sgp.ge_area]::text[]  ORDER BY number DESC, term_year DESC,term_month DESC,sgp.units ASC LIMIT 10;
+"""
+class RequirementFilters(object):
+    @classmethod
+    def satisfy_ge(cls, user_id):
+        return CourseQuery(
+            fields=('sgp.ge_area', '*'),
+            join="""students_ge_progress sgp ON sgp.student_id = {} 
+                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""".format(user_id),
+            order_by=('sgp.units ASC',))
+
+requirement_filters_by_name = {
+    'satisfy_my_ge': RequirementFilters.satisfy_ge
+}
+
 class QueryConditions(object):
     @classmethod
     def condition_for_token(cls, token):
