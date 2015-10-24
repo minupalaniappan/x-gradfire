@@ -46,10 +46,6 @@ class QueryConditions(object):
     def unit(cls, token):
         return "term_year = '{}'".format(token.normalized_value)
 
-    @classmethod
-    def subject(cls, token):
-        # TODO implement ordering. Does this count as query condition? 
-        pass
 
 query_conditions_by_token_type = {
     'crn': QueryConditions.crn,
