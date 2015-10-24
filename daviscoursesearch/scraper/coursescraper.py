@@ -1,4 +1,4 @@
-from davislib import Registrar, Term
+from davislib import Registrar, Sisweb, Term
 import daviscoursesearch.common.constants as const
 import eventlet
 import sys
@@ -91,7 +91,7 @@ def insert_course_row(course):
         'term_year': course.term.year , 
         'term_month': course.term.session.value,
         'crn': course.crn,
-        'subject': const.SUBJECT_CODES_BY_NAME[course.subject],
+        'subject': const.SUBJECT_CODES_BY_NAME.get(course.subject, course.subject),
         'max_enrollment': course.max_enrollment,
         'number': course.number,
         'title': course.title,
@@ -157,10 +157,11 @@ def insert_course(course):
         conn.commit()
         return
     
-    insert_meetings_for_course(course_id, course.meetings)
+    if course.meetings:
+        insert_meetings_for_course(course_id, course.meetings)
     conn.commit()
 
-def scrape_course_detail(term, start_subject=None):
+def _scrape_registrar_detail(term, start_subject=None):
     r = Registrar()    
     for subject in const.SUBJECTS:
         if start_subject and subject < start_subject:
@@ -199,6 +200,22 @@ def scrape_course_detail(term, start_subject=None):
             except Exception as e:
                 conn.rollback()
                 logger.exception('exception inserting course {}'.format(course_detail))
+
+def _scrape_sisweb_detail(term, username, password, start_subject=None):
+    sw = Sisweb(username, password)
+    for subject in const.SUBJECTS:
+        logger.info('Scraping subject {}'.format(subject))
+        courses = sw.course_query(term, subject)
+        for course in courses:
+            insert_course(course)
+
+def scrape_course_detail(term, start_subject=None, username=None, password=None):
+    year = int(term.year)
+    month = int(term.session.value)
+    if year < 2008 or (year > 2015 and month > 1):
+        _scrape_sisweb_detail(term, username, password)
+    else:
+        _scrape_registrar_detail(term)
 
 def main():
     try:
