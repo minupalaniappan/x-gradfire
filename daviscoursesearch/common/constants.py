@@ -1,3 +1,13 @@
+from collections import OrderedDict
+
+ACTIVE_TERM = (2016, 1)
+VALID_SESSIONS = [
+    (1, 'winter'),
+    (3, 'spring'),
+    (10, 'fall')
+]
+VALID_SESSIONS = OrderedDict(VALID_SESSIONS)
+
 SUBJECTS = ['AAS', 'ABG', 'ABI', 'ABS', 'ABT', 'ACC', 'AED', 'AGC', 'AGE', 'AGR', 'AHI', 'AMR', 'AMS', 'ANB', 'ANE', 'ANG', 'ANS', 'ANT', 'APC', 'ARB', 'ARE', 'ART', 'ASA', 'ASE', 'AST', 'ATM', 'AVS', 'BCB', 'BCM', 'BIM', 'BIS', 'BIT', 'BMB', 'BPH', 'BPT', 'BST', 'CAN', 'CAR', 'CDB', 'CEL', 'CHA', 'CHE', 'CHI', 'CHN', 'CLA', 'CLH', 'CLR', 'CMH', 'CMN', 'CNE', 'CNS', 'COM', 'CPS', 'CRD', 'CRI', 'CRO', 'CSM', 'CST', 'CTS', 'DAN', 'DEB', 'DER', 'DES', 'DRA', 'DVM', 'EAD', 'EAE', 'EAL', 'EAP', 'EAS', 'EBS', 'ECH', 'ECI', 'ECL', 'ECM', 'ECN', 'ECS', 'EDO', 'EDU', 'EEC', 'EJS', 'EME', 'EMR', 'EMS', 'ENG', 'ENH', 'ENL', 'ENM', 'ENP', 'ENT', 'EPI', 'EPP', 'ERS', 'ESM', 'ESP', 'EST', 'ETX', 'EVE', 'EXB', 'EXS', 'FAP', 'FMS', 'FOR', 'FPS', 'FRE', 'FRS', 'FSM', 'FST', 'GAS', 'GDB', 'GEL', 'GEO', 'GER', 'GGG', 'GMD', 'GRK', 'HDE', 'HEB', 'HIN', 'HIS', 'HMR', 'HNR', 'HON', 'HPH', 'HPS', 'HRT', 'HUM', 'HUN', 'HYD', 'IAD', 'ICL', 'IDI', 'IMD', 'IMM', 'IPM', 'IRE', 'IST', 'ITA', 'JPN', 'JST', 'LAH', 'LAT', 'LAW', 'LDA', 'LIN', 'MAE', 'MAT', 'MCB', 'MCP', 'MDI', 'MDS', 'MGB', 'MGP', 'MGT', 'MHI', 'MIB', 'MIC', 'MMI', 'MPH', 'MPM', 'MPS', 'MSA', 'MSC', 'MST', 'MUS', 'NAC', 'NAS', 'NCM', 'NEM', 'NEP', 'NEU', 'NGG', 'NPB', 'NRS', 'NSC', 'NSU', 'NUB', 'NUT', 'OBG', 'OEH', 'OPT', 'OSU', 'OTO', 'PAS', 'PBG', 'PBI', 'PED', 'PFS', 'PGG', 'PHA', 'PHE', 'PHI', 'PHR', 'PHY', 'PLB', 'PLP', 'PLS', 'PMD', 'PMI', 'PMR', 'POL', 'POM', 'POR', 'PPP', 'PSC', 'PSU', 'PSY', 'PTX', 'PUL', 'RAL', 'RDI', 'REL', 'RMT', 'RNU', 'RON', 'RST', 'RUS', 'SAF', 'SAS', 'SOC', 'SPA', 'SPH', 'SSC', 'STA', 'STH', 'STP', 'STS', 'SUR', 'TCS', 'TSK', 'TTP', 'TXC', 'URD', 'URO', 'UWP', 'VCR', 'VEN', 'VET', 'VMB', 'VMD', 'VME', 'VSR', 'WFB', 'WFC', 'WLD', 'WMS']
 
 SUBJECT_CODES_BY_NAME = {
@@ -1367,11 +1377,11 @@ TERM_MONTH_BY_SESSION = {
 }
 
 TERM_SESSION_BY_MONTH = {
-    '01': 'winter',
-    '03': 'spring',
-    '05': 'summer',
-    '06': 'summer',
-    '07': 'summer',
+    '1': 'winter',
+    '3': 'spring',
+    '5': 'summer',
+    '6': 'summer',
+    '7': 'summer',
     '10': 'fall'
 }
 
