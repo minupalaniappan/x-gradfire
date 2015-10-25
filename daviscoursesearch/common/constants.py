@@ -250,6 +250,8 @@ SUBJECT_CODES_BY_NAME = {
     'Workload': 'WLD'
 }
 
+CONJUNCTIONS = ['and']
+
 SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'abroads': ('STP', 'EAP'),
     'accountancies': ('ACC',),
@@ -278,8 +280,6 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'anatomies': ('APC', 'CHA'),
     'anatomy': ('APC', 'CHA'),
     'anats': ('CHA',),
-    'and': ('NAC', 'SAS', 'MCB', 'EVE', 'FPS', 'CDM', 'VME'),
-    'ands': ('NAC', 'SAS', 'MCB', 'EVE', 'FPS', 'CDM', 'VME'),
     'anesthesiologies': ('ANE',),
     'anesthesiology': ('ANE',),
     'animal': ('ANB', 'ABG', 'ANS', 'ANG', 'ABI'),
@@ -302,10 +302,8 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'assistants': ('PAS',),
     'astronomies': ('AST',),
     'astronomy': ('AST',),
-    'at': ('CLR',),
     'atmospheric': ('ATM',),
     'atmospherics': ('ATM',),
-    'ats': ('CLR',),
     'avian': ('AVS',),
     'avians': ('AVS',),
     'bay': ('MGB',),
@@ -414,8 +412,8 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'compus': ('EEC',),
     'computational': ('EEC',),
     'computationals': ('EEC',),
-    'computer': ('ECS',),
-    'computers': ('ECS',),
+    'computer': ('ECS', 'EEC'),
+    'computers': ('ECS', 'EEC'),
     'conserv': ('WFC',),
     'conservation': ('WFC',),
     'conservations': ('WFC',),
@@ -434,8 +432,6 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'cultures': ('NAC',),
     'danish': ('DAN',),
     'danishes': ('DAN',),
-    'davi': ('EAD',),
-    'davis': ('EAD',),
     'dermatologies': ('DER',),
     'dermatology': ('DER',),
     'desig': ('DEB', 'CRI'),
@@ -1050,8 +1046,6 @@ SUBJECTS_BY_KEYWORD = {   'abroad': ('STP', 'EAP'),
     'obstetrics': ('OBG',),
     'occupational': ('OEH',),
     'occupationals': ('OEH',),
-    'of': ('REL', 'HPS', 'MPH', 'VET'),
-    'ofs': ('REL', 'HPS', 'MPH', 'VET'),
     'oncol': ('HON',),
     'oncologies': ('HON', 'RON'),
     'oncology': ('HON', 'RON'),
@@ -1419,4 +1413,7 @@ GE_AREAS_BY_CATEGORY = {
        'Scientific Literacy']
 }
 
+REQUIRED_MAJOR_COURSES = {
+    ''
+}
 QUERY_TIMEOUT = 15

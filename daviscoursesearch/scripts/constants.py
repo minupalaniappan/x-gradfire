@@ -28,7 +28,7 @@ SUBJECT_WORD_SYNONYMS = {
     'microbiol': 'microbiology',
     'agric': 'agriculture',
     'reprod': 'reproductive',
-    'compu': 'computational',
+    'compu': 'computer',
     'environ': 'environmental',
     'toxic': 'toxicology',
     'nutr': 'nutrition',
