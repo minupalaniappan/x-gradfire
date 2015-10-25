@@ -6,7 +6,7 @@
 <body>
   <div class = "headerbar">
     <div>
-    <h1 id="title">Davis Course Club</h1>
+    <a href="/" id="home"><p class = "headerbarfont"><span style = "font-family: Proxima-Semibold">Davis</span> Course Club</p></a>
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
@@ -20,7 +20,7 @@
       {% endif %}
     </div>
   </div>
-  <div id="main">
+  <div id="home_main">
     <form action="/search">
       <input type="text" name="q" />
       <input type="submit" value="Search" id="submit_query" />

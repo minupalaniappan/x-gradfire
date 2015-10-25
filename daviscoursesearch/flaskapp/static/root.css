@@ -34,6 +34,10 @@ body {
 	margin-right: 20px;
 }
 
+.headerbarfont {
+	font-size: 24px;
+	line-height: 5px	;
+}
 #headerbar-right {
 	padding-top :15px;
 }
@@ -50,6 +54,7 @@ body {
 	float: left;
 }
 
+
 #filters {
 	float: left;
 	width: 200px;
@@ -59,11 +64,12 @@ body {
 
 #results {
 	float: left;
-	width: 800px;
+	min-width: 300px;
 }
 
 #results ul {
 	list-style-type: none;
+	width: 400px;
 }
 
 #results > ul > li {
@@ -84,12 +90,12 @@ body {
 	display: inline;
 }
 
-#main {
+#home_main {
 	height: 100%;
 	padding-top: 200px;
 }
 
-#main input {
+#home_main input {
 	display: block;
 	width: 400px;
 	height: 20px;
@@ -117,4 +123,51 @@ a:visited {
 	display: block;
 	width: 200px !important;
 	margin-top: 30px !important;
+}
+
+a#home {
+	color: black;
+	text-decoration: none
+}
+
+#profile_content {
+	padding: 30px;
+}
+
+.req_container {
+	border-bottom: 1px solid #000;
+	width: 525px;
+	position: relative
+}
+.req_progress {
+	width: 200px;
+	height: 50px;
+	margin-bottom: 30px;
+	display: inline-block;
+	margin-right: 20px;
+	position: relative;
+}
+
+.visual_progress {
+	height: 100%;
+	top: 15px;
+	left: 200px;
+	position: absolute;
+	display: inline-block;	
+	background-color: #0042a6;
+}
+
+.req_container span {
+	display: inline-block;
+	position: absolute;
+	top: 35px;
+}
+
+.unit_count {
+	right: 0;
+}
+
+.ge_area_title {
+	width: 200px;
+	display: inline-block;
 }
