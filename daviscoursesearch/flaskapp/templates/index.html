@@ -1,10 +1,17 @@
 <!doctype html>
 <head>
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root.css') }}">
+	<title>Davis Course Club</title>
 </head>
 <body>
-	<div class = "headerbar">
-		<p></p>
-	</div>
-	<title>Davis Course Search</title>
+  <div class = "headerbar">
+    <h1 id="title">Davis Course Club</h1>
+    {% if 'user_id' in session %}
+    <a href="/profile">Profile</a>
+    <span>|</span>
+    <a href="/logout">Logout</a> 
+    {% else %}
+    <a id="login" href="/login">Login</a>
+    %{ endif %}
+  </div>
 </body>

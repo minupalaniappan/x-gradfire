@@ -7,11 +7,15 @@
 @font-face {font-family: Proxima-SemiBold; src: url(fonts/PNSEMIBOLD.otf);}
 @font-face {font-family: Dojo; src: url(fonts/CO.ttf);}
 
+html, body {
+	height: 100%;
+}
 
 body {
 	padding: 0px; 
 	margin: 0px; 
-	background-color: #fafafa
+	background-color: #fafafa;
+	font-family: Proxima-Regular;
 }
 
 .headerbar
@@ -23,4 +27,46 @@ body {
 	padding-left: 10px; 
 	border-bottom: 1px solid #D1D1D1; 
 	background-color: white; 
+}
+
+.headerbar > div {
+	float: left;
+	margin-right: 20px;
+}
+
+#headerbar-right {
+	padding-top :15px;
+}
+
+#search_icon {
+	display: inline-block;
+	float: left;
+	width: 25px;
+	height: 25px;
+	padding-left: 10px;
+}
+
+#search_form {
+	float: left;
+}
+
+#filters {
+	float: left;
+	width: 200px;
+	height: 100%;
+	background-color: #E6E6E6
+}
+
+#results {
+	float: left;
+	width: 800px;
+}
+
+#results ul {
+	list-style-type: none;
+}
+
+#results ul > li {
+	height: 30px;
+	width: 100%;
 }
