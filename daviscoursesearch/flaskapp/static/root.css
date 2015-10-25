@@ -51,10 +51,8 @@ body {
 }
 
 #search_form {
-	float: left;
+	height: 100%;
 }
-
-
 #filters {
 	float: left;
 	width: 200px;
@@ -170,4 +168,21 @@ a#home {
 .ge_area_title {
 	width: 200px;
 	display: inline-block;
+	z-index: 10;
+}
+
+.ge_area_title a {
+	text-decoration: none;
+}
+#requirement_filters {
+	padding-left: 15px;
+}
+
+#requirement_filters ul > li {
+	cursor: pointer;
+	color: #0033CC;
+}
+
+.req_selected {
+	font-weight: bold;
 }

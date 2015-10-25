@@ -15,12 +15,12 @@
 	</script>
 </head>
 <body>
+	<form action="" id="search_form">
 	<div class = "headerbar">
 		<div id ="headerbar-left">
 			<a href="/" id="home"><p class = "headerbarfont"><span style = "font-family: Proxima-Semibold">Davis</span> Course Club</p></a>
 		</div>
 		<div id ="headerbar-right">
-			<form action="" id="search_form">
 				{% if '1' in request.args.getlist('satisfy_major') %}
 				<input type="hidden" name="satisfy_major" value="1" />
 				{% endif %}
@@ -40,7 +40,6 @@
 					{% endfor %}
 				</select>
 			  <input type="text" name="q" value = "{{ request.args.get('q', '') }}" class = "searchkeyword">
-			</form>
 			<img id="search_icon" src="{{ url_for('static',filename='imgs/search.png') }}">
 		</div>
 	</div>
@@ -48,15 +47,20 @@
 		<div id="requirement_filters">
 			<h3>Requirements</h3>
 			<ul>
-				<li><a href="{{ request.base_url ~ '?satisfy_my_ge=1' }}">General Education</a></li>
-				<li><a href="{{ request.base_url ~ '?satisfy_major=1' }}">Major</a></li>
+				<li onclick="var ele = document.createElement('input'); ele.type='hidden'; ele.name = 'satisfy_my_ge'; ele.value = 1; var form = document.getElementById('search_form'); 
+				form.appendChild(ele); form.submit();" {% if '1' in request.args.getlist('satisfy_my_ge') %} class="req_selected" {% endif %}>General Education</li>
+				<li onclick="var ele = document.createElement('input'); ele.type='hidden'; ele.name = 'satisfy_major'; ele.value = 1; var form = document.getElementById('search_form'); form.appendChild(ele); form.submit();" {% if '1' in request.args.getlist('satisfy_major') %} class="req_selected" {% endif %}>Major</li>
 			</ul>
 		</div>
 	</div>
 	<section id="results">
 	<ul>
 	{% for course in courses %}
-	<li><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a> {{ ' - ' ~ course['session'].title() ~ ' ' ~ course['term_year'] }}</li>
+	<li>
+		<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a> 
+		{{ ' - ' ~ course['session'].title() ~ ' ' ~ course['term_year'] }}
+		
+	</li>
 	{% endfor %}
 	<li>
 		<ul id="pagination">
@@ -68,5 +72,6 @@
 	</ul>
 
 	</section>
+	</form>
 	<div style="clear: both;overflow: auto"></div>
 </body>
