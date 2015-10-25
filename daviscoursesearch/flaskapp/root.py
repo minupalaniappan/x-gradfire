@@ -12,17 +12,6 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
-TERM_MONTH_BY_SESSION = {
-    'fall': 10,
-    'fall_semester': 9,
-    'summer_session_2': 7, 
-    'summer_special': 6,
-    'summer_session_1': 5,
-    'spring': 3,
-    'spring_semester': 2,
-    'winter': 1
-}
-
 @app.route("/")
 def home():
     return render_template('index.html')
@@ -50,13 +39,13 @@ def search_response():
     courses = courses_for_search_query(request.args, session.get('user_id', None))
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], crn=course['crn'])
-    return render_template('results.html', courses=courses)
+    return render_template('results.html', sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
     
 @app.route('/course/<int:term_year>/<session>/<crn>')
 def course(term_year=None, session=None, crn=None):
     term_month=None
     try:
-        term_month = TERM_MONTH_BY_SESSION[session]
+        term_month = const.TERM_MONTH_BY_SESSION[session]
     except IndexError:
         # TODO return 400 bad req
         pass
