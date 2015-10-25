@@ -1406,7 +1406,7 @@ AREA_MINIMUMS = {
     'Writing Experience': 6,
     'Oral Literacy': 3,
     'Visual Literacy': 3,
-    'American Culture, Government, and History': 6,
+    'American Cultures, Governance & History': 6,
     'World Cultures': 3,
     'Quantitative Literacy': 3,
     'Scientific Literacy': 3
@@ -1427,7 +1427,7 @@ GE_AREAS_BY_CATEGORY = {
        'Writing Experience',
        'Oral Literacy',
        'Visual Literacy',
-       'American Culture, Government, and History',
+       'American Cultures, Governance & History',
        'World Cultures',
        'Quantitative Literacy',
        'Scientific Literacy']

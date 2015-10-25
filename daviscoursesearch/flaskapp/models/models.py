@@ -118,7 +118,7 @@ class FilterConditions(object):
         Parameters:
             ge_areas: Comma separated list of ge_areas to filter on
         """
-        ge_array_elements = "'{}'".format(ge_areas.replace(',', "','"))
+        ge_array_elements = "'{}'".format(ge_areas.replace(',,', "','"))
 
         return 'ARRAY[{}]::text[] && courses.ge_areas'.format(ge_array_elements)
     
