@@ -1,10 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root.css') }}">
+
 </head>
 <body>
-{% for area, units in ge_req_progress.items() %}
-  <p>{{ area }}: {{ units }} / {{ area_minimums[area] }} units</p>
+<div class = "headerbar">
+    <div>
+    <a href="/" id="home"><p class = "headerbarfont"><span style = "font-family: Proxima-Semibold">Davis</span> Course Club</p></a>
+    </div>
+    <div id="user_actions">
+      {% if 'user_id' in session %}
+      <a href="/profile">Profile</a>
+      <span>|</span>
+      <a href="/logout">Logout</a> 
+      {% else %}
+      <a id="login" href="/login">Login</a>
+      <span>|</span>
+      <a id="join" href="/join">Join</a>
+      {% endif %}
+    </div>
+  </div>
+<div id="profile_content">
+  <div><span style="font-weight: bold">{{ user_meta['email'] }}'s</span> profile
+  <p><a href="/transcript_upload">Upload Transcript</a></p></div>
+{% for area, req in ge_req_progress.items() %}
+  <div class="req_container"><span class="ge_area_title">{{ area }}</span><div class="req_progress"><div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div></div><span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span></div>
 {% endfor %}
+</div>
 </body>
 </html>

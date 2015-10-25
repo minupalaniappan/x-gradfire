@@ -1,7 +1,7 @@
 from collections import OrderedDict
 from flask import Flask, render_template, request, redirect, session, url_for
 from .models.interface import dbi
-from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email
+from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id
 from .utils.course_utils import courses_for_search_query
 from ..common.config import secret_key
 from ..common import constants as const
@@ -13,6 +13,12 @@ app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+
+@app.route('/', defaults={'path': ''})
+@app.route('/<path:path>')
+def catch_all(path):
+    if 'user_id' not in session:
+        session['user_id'] = 1
 
 @app.route("/")
 def home():
@@ -75,16 +81,43 @@ def transcript_upload():
         handle_transcript(user_id, transcript)
         return redirect(url_for('profile'))
 
+def _progress_color(completion):
+    if completion < 0.25:
+        color = '#bc0000'
+    elif completion < 0.5:
+        color = '#ffa800'
+    elif completion < 0.75:
+        color = '#ccff00'
+    elif completion < 1:
+        color = '#90ff00'
+    elif completion == 1:
+        color = '#00ab00'   
+    return color
+
 @app.route("/profile")
 def profile():
     if 'user_id' not in session:
         return redirect(url_for('login'))
 
     ge_req_progress = units_completed_by_ge_area(session['user_id'])
-    ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     
+    for area, units in ge_req_progress.items():
+        min_units = const.AREA_MINIMUMS[area]
+        try:
+            min_units = min_units[0]
+        except TypeError:
+            pass
+        completion = float(units) / float(min_units)
+        if completion > 1:
+            completion = 1
+        ge_req_progress[area] = {'units': units, 'min': min_units, 'completion': completion, 'color': _progress_color(completion)}
+
+    ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
-    return render_template('profile.html', area_minimums=const.AREA_MINIMUMS, ge_req_progress=sorted_progress)
+
+    user_meta = user_meta_by_id(session['user_id'])
+    # add completiton ratio
+    return render_template('profile.html', user_meta=user_meta, ge_req_progress=sorted_progress)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

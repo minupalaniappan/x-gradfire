@@ -5,6 +5,10 @@ from davislib import Term
 from ..models.interface import dbi
 from itertools import chain
 
+def user_meta_by_id(user_id):
+  dbi.cur.execute("SELECT email from STUDENTS WHERE id = %s", (user_id,))
+  return {'email': dbi.cur.fetchone()[0]}
+
 def major_id_for_student_id(user_id):
   dbi.cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))
   return dbi.cur.fetchone()[0]
