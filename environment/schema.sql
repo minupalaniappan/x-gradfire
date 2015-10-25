@@ -5,9 +5,23 @@ CREATE DATABASE davis_course_search;
 
 CREATE TABLE students (id SERIAL PRIMARY KEY, 
 	email text, 
+	major text,
 	password text);
 
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
+
+CREATE TABLE majors(id SERIAL PRIMARY KEY,
+name text);
+
+CREATE TABLE major_courses(major_id int REFERENCES majors,
+course_number text,
+course_subject varchar(3));
+
+INSERT INTO majors (name) VALUES ('Computer Science');
+INSERT INTO majors (name) VALUES ('Engineering: Civil and Environmental');
+INSERT INTO majors (name) VALUES ('Computer Science and Engineering');
+INSERT INTO majors (name) VALUES ('Animal Science');
+INSERT INTO majors (name) VALUES ('Nutrition Science');
 
 CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
