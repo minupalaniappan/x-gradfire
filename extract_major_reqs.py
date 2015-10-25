@@ -83,11 +83,16 @@ def extract_courses(cell_contents):
   return courses
 
 def extract_units(cell_contents):
-  pass
+  matches = re.match(r'^([0-9]+)', cell_contents)
+  if matches:
+    return int(matches.group(1))
+  return 0
 
-def insert_major_courses(major, major_courses):
+def insert_major_courses(major, units, major_courses):
   dbi.cur.execute("SELECT id FROM majors WHERE name = %s", (major,))
   major_id = dbi.cur.fetchone()[0]
+  dbi.cur.execute("UPDATE majors SET units = %s WHERE id = %s", (units, major_id))
+
   for subject, number in major_courses:
     query = """
     INSERT INTO major_courses (major_id, course_subject, course_number) VALUES (%s, %s, %s)
@@ -102,7 +107,7 @@ def main():
     
     req_table = soup.find('td', {'id': 'announcements'}).find('table')
     major_courses = list()
-
+    units = 0
     for row in req_table.find_all('tr'):
       cells = row.find_all('td')
 
@@ -114,9 +119,9 @@ def main():
       
       major_courses += extract_courses(course_cell.text)
       if unit_cell:
-        units = extract_units(unit_cell.text)
-    
-    insert_major_courses(major, set(major_courses))
+        units += extract_units(unit_cell.text)
+    print(units)
+    insert_major_courses(major, units, set(major_courses))
 
 if __name__ == '__main__':
   main()
