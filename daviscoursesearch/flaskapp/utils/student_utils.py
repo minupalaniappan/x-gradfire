@@ -5,6 +5,10 @@ from davislib import Term
 from ..models.interface import dbi
 from itertools import chain
 
+def major_id_for_student_id(user_id):
+  dbi.cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))
+  return dbi.cur.fetchone()[0]
+
 def units_completed_by_ge_area(user_id):
   dbi.cur.execute("""SELECT ge_area, units FROM students_ge_progress 
     WHERE student_id = %s""", (user_id,))

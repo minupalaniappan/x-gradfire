@@ -5,7 +5,7 @@ CREATE DATABASE davis_course_search;
 
 CREATE TABLE students (id SERIAL PRIMARY KEY, 
 	email text, 
-	major text,
+	major_id int REFERENCES majors,
 	password text);
 
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);

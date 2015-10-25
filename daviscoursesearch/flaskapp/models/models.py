@@ -1,6 +1,82 @@
-from ..utils.course_utils import CourseQuery
+from ..utils.student_utils import major_id_for_student_id
 
+
+class CourseQuery(object):
+  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='', 
+    where_conditions=(), order_by=(), limit=None):
+    """
+    Parameters:
+      table_alias: string, SELECT * FROM courses table_alias
+      condition: string e.g. DISTINCT ON ...
+      fields: tuple column names
+      subquery: CourseQuery object to substitute in FROM statement
+      join: optional string following 'JOIN'
+      where_conditions: tuple of conditions following 'WHERE'
+      order_by: tuple of conditions following 'ORDER BY'
+      limit: number following 'LIMIT'
+
+      everything is optional
+    """
+    self.table_alias = table_alias
+    self.condition = condition
+    self.fields = fields
+    self.subquery = subquery
+    self.join = join
+    self.where_conditions = where_conditions
+    self.order_by = order_by
+    self.limit = limit
+
+  def merge(self, other):
+    # TODO make this DRY
+    table_alias = self.table_alias
+    if not table_alias:
+      table_alias = other.table_alias
+
+    subquery = self.subquery
+    if not subquery:
+      subquery = other.subquery
+
+    condition = self.condition
+    if not condition:
+      condition = other.condition
+
+    join = self.join
+    if not join:
+      join = other.join
+
+    limit = self.limit
+    if not limit:
+      limit = other.limit
+
+    return CourseQuery(
+      table_alias=table_alias,
+      condition=condition,
+      subquery=subquery,
+      fields=tuple(set(self.fields + other.fields)),
+      join=join,
+      where_conditions=tuple(self.where_conditions) + tuple(other.where_conditions),
+      order_by=self.order_by + other.order_by,
+      limit=limit)
+
+  def __str__(self):
+    if not self.subquery:
+      from_ = 'courses {}'.format(self.table_alias)
+    else:
+      from_ = '({}) as {}'.format(str(self.subquery), self.table_alias)
+
+    query = 'SELECT {} {} FROM {}'.format(self.condition, ','.join(self.fields), from_)
+    if self.join:
+      query += ' JOIN {}'.format(self.join)
+    if self.where_conditions:
+      query += ' WHERE {}'.format(' AND '.join(self.where_conditions))
+    if self.order_by:
+      query += ' ORDER BY {}'.format(','.join(self.order_by))
+    if self.limit:
+      query += ' LIMIT {}'.format(self.limit)
+    
+    return query
 class Course(object):
+
     def __init__(self, term_year=None, term_month=None, crn=None, units_low=None, units_hi=None,
         subject=None, max_enrollment=None, number=None, title=None, available_seats=None, 
         instructor_id=None, description=None, section=None, drop_time=None, prerequesites=None):
@@ -35,9 +111,12 @@ filter_conditions_by_name = {
 }
 
 """
-ELECT sgp.ge_area,* FROM 
-(SELECT DISTINCT ON (term_year, term_month, subject, number) * FROM courses) 
-as courses JOIN students_ge_progress sgp on sgp.student_id = 1               and courses.ge_areas @> ARRAY[sgp.ge_area]::text[]  ORDER BY number DESC, term_year DESC,term_month DESC,sgp.units ASC LIMIT 10;
+SELECT * from courses c1  # support table alias
+    JOIN major_courses mc ON mc.major_id = 9 AND mc.course_number = c1.number AND mc.course_subject = c1.subject 
+WHERE NOT EXISTS 
+    (SELECT 1 FROM courses c2 
+        JOIN students_completed_courses scc on scc.course_id = c2.id 
+    WHERE c1.subject = c2.subject AND c1.number = c2.number);
 """
 class RequirementFilters(object):
     @classmethod
@@ -47,9 +126,28 @@ class RequirementFilters(object):
             join="""students_ge_progress sgp ON sgp.student_id = {} 
                 AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""".format(user_id),
             order_by=('sgp.units ASC',))
+    @classmethod
+    def satisfy_major(cls, user_id):
+        major_id = major_id_for_student_id(user_id)
+        exclude_completed_courses_query = CourseQuery(
+            fields=('1',),
+            table_alias='c2',
+            join="""students_completed_courses scc 
+                ON scc.student_id = {} AND scc.course_id = c2.id""".format(user_id),
+            where_conditions=['c1.subject = c2.subject', 'c1.number = c2.number']
+            )
+        return CourseQuery(
+            table_alias='c1',
+            join="""major_courses mc ON 
+                mc.major_id = {} 
+                    AND mc.course_number = c1.number 
+                    AND mc.course_subject = c1.subject""".format(major_id),
+            where_conditions=['NOT EXISTS ({})'.format(exclude_completed_courses_query)]
+            )
 
 requirement_filters_by_name = {
-    'satisfy_my_ge': RequirementFilters.satisfy_ge
+    'satisfy_my_ge': RequirementFilters.satisfy_ge,
+    'satisfy_major': RequirementFilters.satisfy_major
 }
 
 class QueryConditions(object):
