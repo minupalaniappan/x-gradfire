@@ -1,6 +1,7 @@
 from collections import OrderedDict
 
-ACTIVE_TERM = (2016, 1)
+COURSES_PER_PAGE = 15
+ACTIVE_TERM = (2015, 10)
 VALID_SESSIONS = [
     (1, 'winter'),
     (3, 'spring'),

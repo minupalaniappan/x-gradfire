@@ -2,6 +2,17 @@
 <head>
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root.css') }}">
 	<title>{{query}}</title>
+	<script type="text/javascript">
+		function addParam(url, param, value) {
+			if(url.indexOf('?') == -1) {
+				url += '?' + param + '=' + value
+			}
+			else {
+				url += '&' + param + '=' + value;
+			}
+			return url;
+		}
+	</script>
 </head>
 <body>
 	<div class = "headerbar">
@@ -10,17 +21,19 @@
 		</div>
 		<div id ="headerbar-right">
 			<form action="" id="search_form">
-				<select name="term_year">
+				<select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
 					{% for year in range(2008, 2017) %}
-						<option {% if active_term[0] == year %} selected="1" {% endif %} value="{{ year }}">{{ year }}</option>
+						<option 
+							{% if request_args['term_year'] == year|string %} selected {% endif %} value="{{ year }}">{{ year }}</option>
 					{% endfor %}
 				</select>
-				<select name="term_month">
+				<select name="term_month" onchange="document.getElementById('search_form').submit()">
 					{% for month, session in sessions.items() %}
-						<option value="{{ month }}">{{ session.title() }}</option>
+						<option {% if request_args['term_month'] == month|string %} selected {% endif %}
+						value="{{ month }}">{{ session.title() }}</option>
 					{% endfor %}
 				</select>
-			  <input type="text" name="q" value = "{{ request.args.get('q' '') }}" class = "searchkeyword">
+			  <input type="text" name="q" value = "{{ request.args.get('q', '') }}" class = "searchkeyword">
 			</form>
 			<img id="search_icon" src="{{ url_for('static',filename='imgs/search.png') }}">
 		</div>
@@ -29,8 +42,8 @@
 		<div id="requirement_filters">
 			<h3>Requirements</h3>
 			<ul>
-				<li>General Education</li>
-				<li>Major</li>
+				<li><a href="{{ request.base_url ~ '?satisfy_my_ge=1' }}">General Education</li>
+				<li><a href="{{ request.base_url ~ '?satisfy_major=1' }}">Major</li>
 			</ul>
 		</div>
 	</div>
@@ -39,7 +52,15 @@
 	{% for course in courses %}
 	<li><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a> {{ ' - ' ~ course['session'].title() ~ ' ' ~ course['term_year'] }}</li>
 	{% endfor %}
+	<li>
+		<ul id="pagination">
+			{% for url in pages %}
+				<li><a href="{{ url }}">{{ loop.index }}</a></li>
+			{% endfor %}
+		</ul>
+	</li>
 	</ul>
+
 	</section>
 	<div style="clear: both;overflow: auto"></div>
 </body>

@@ -11,7 +11,8 @@ CREATE TABLE students (id SERIAL PRIMARY KEY,
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
 CREATE TABLE majors(id SERIAL PRIMARY KEY,
-name text);
+name text,
+units int);
 
 CREATE TABLE major_courses(major_id int REFERENCES majors,
 course_number text,

@@ -1,9 +1,9 @@
 from ..utils.student_utils import major_id_for_student_id
-
-
+from ...common import constants as const
+from copy import deepcopy
 class CourseQuery(object):
   def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='', 
-    where_conditions=(), order_by=(), limit=None):
+    where_conditions=(), order_by=(), limit=None, offset=None):
     """
     Parameters:
       table_alias: string, SELECT * FROM courses table_alias
@@ -25,6 +25,15 @@ class CourseQuery(object):
     self.where_conditions = where_conditions
     self.order_by = order_by
     self.limit = limit
+    self.offset = offset
+
+  def count_query(self):
+    query = deepcopy(self)
+    query.fields = ('COUNT(DISTINCT (term_year, term_month, subject, number))',)
+    query.condition = ''
+    query.order_by = ()
+    query.offset =  None
+    return query
 
   def merge(self, other):
     # TODO make this DRY
@@ -48,6 +57,10 @@ class CourseQuery(object):
     if not limit:
       limit = other.limit
 
+    offset = self.offset
+    if not offset:
+        offset = other.offset
+
     return CourseQuery(
       table_alias=table_alias,
       condition=condition,
@@ -56,7 +69,8 @@ class CourseQuery(object):
       join=join,
       where_conditions=tuple(self.where_conditions) + tuple(other.where_conditions),
       order_by=self.order_by + other.order_by,
-      limit=limit)
+      limit=limit,
+      offset=offset)
 
   def __str__(self):
     if not self.subquery:
@@ -73,6 +87,8 @@ class CourseQuery(object):
       query += ' ORDER BY {}'.format(','.join(self.order_by))
     if self.limit:
       query += ' LIMIT {}'.format(self.limit)
+    if self.offset:
+      query += ' OFFSET {}'.format(self.offset)
     
     return query
 class Course(object):
@@ -105,9 +121,19 @@ class FilterConditions(object):
         ge_array_elements = "'{}'".format(ge_areas.replace(',', "','"))
 
         return 'ARRAY[{}]::text[] && courses.ge_areas'.format(ge_array_elements)
+    
+    @classmethod
+    def term_year(cls, year):
+        return 'term_year = {}'.format(year)
+    
+    @classmethod
+    def term_month(cls, term_month):
+        return 'term_month = {}'.format(term_month)
 
 filter_conditions_by_name = {
-    'ge_areas': FilterConditions.ge_areas
+    'ge_areas': FilterConditions.ge_areas,
+    'term_year': FilterConditions.term_year,
+    'term_month': FilterConditions.term_month
 }
 
 """

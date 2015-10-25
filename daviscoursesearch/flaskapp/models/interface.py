@@ -33,26 +33,8 @@ class DbInterface(object):
     records = self.cur.fetchall()
     courses = list()
     for record in records:
-      row_mapping = {columns[i]: record[i] for i in range(0, len(columns))}
-      course = {
-        'id': row_mapping['id'],
-        'term_year': row_mapping['term_year'],
-        'term_month': row_mapping['term_month'],
-        'session': const.TERM_SESSION_BY_MONTH[str(row_mapping['term_month'])],
-        'crn': row_mapping['crn'],
-        'units_low': row_mapping['units_low'],
-        'units_hi': row_mapping['units_hi'],
-        'subject': row_mapping['subject'],
-        'max_enrollment': row_mapping['max_enrollment'],
-        'number': row_mapping['number'],
-        'title': row_mapping['title'],
-        'available_seats': row_mapping['available_seats'],
-        'instructor_id': row_mapping['instructor_id'],
-        'description': row_mapping['description'],
-        'section': row_mapping['section'],
-        'drop_time': row_mapping['drop_time'],
-        'ge_areas': row_mapping['ge_areas']
-      }
+      course = {columns[i]: record[i] for i in range(0, len(columns))}
+      course['session'] = const.TERM_SESSION_BY_MONTH[str(course['term_month'])]
       course['instructor'] = self.get_instructor_by_id(course['instructor_id'])
       del course['instructor_id']
       courses.append(course)

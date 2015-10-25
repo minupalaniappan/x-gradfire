@@ -5,13 +5,26 @@
 </head>
 <body>
   <div class = "headerbar">
+    <div>
     <h1 id="title">Davis Course Club</h1>
-    {% if 'user_id' in session %}
-    <a href="/profile">Profile</a>
-    <span>|</span>
-    <a href="/logout">Logout</a> 
-    {% else %}
-    <a id="login" href="/login">Login</a>
-    %{ endif %}
+    </div>
+    <div id="user_actions">
+      {% if 'user_id' in session %}
+      <a href="/profile">Profile</a>
+      <span>|</span>
+      <a href="/logout">Logout</a> 
+      {% else %}
+      <a id="login" href="/login">Login</a>
+      <span>|</span>
+      <a id="join" href="/join">Join</a>
+      {% endif %}
+    </div>
+  </div>
+  <div id="main">
+    <form action="/search">
+      <input type="text" name="q" />
+      <input type="submit" value="Search" id="submit_query" />
+    </form>
+
   </div>
 </body>

@@ -66,7 +66,55 @@ body {
 	list-style-type: none;
 }
 
-#results ul > li {
+#results > ul > li {
 	height: 30px;
 	width: 100%;
+}
+
+#title {
+	display: inline;
+}
+
+#pagination {
+	margin: 0;
+	padding: 0
+}
+#pagination > li {
+	width: 30px	!important;
+	display: inline;
+}
+
+#main {
+	height: 100%;
+	padding-top: 200px;
+}
+
+#main input {
+	display: block;
+	width: 400px;
+	height: 20px;
+	margin: 0 auto;
+}
+
+#title {
+	line-height: 50px;
+}
+#user_actions {
+
+	padding-top: 15px;
+	float: right;
+}
+
+a {
+	color: #0033CC;
+}
+
+a:visited {
+	color: #0033CC;
+}
+
+#submit_query {
+	display: block;
+	width: 200px !important;
+	margin-top: 30px !important;
 }

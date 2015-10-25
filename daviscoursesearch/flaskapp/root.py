@@ -5,6 +5,8 @@ from .utils.student_utils import handle_transcript, units_completed_by_ge_area, 
 from .utils.course_utils import courses_for_search_query
 from ..common.config import secret_key
 from ..common import constants as const
+import urllib.parse
+import math
 
 app = Flask(__name__)
 app.debug = True
@@ -35,11 +37,17 @@ def login():
     return redirect(url_for('profile'))
 
 @app.route("/search")
-def search_response():
-    courses = courses_for_search_query(request.args, session.get('user_id', None))
+def search():
+    page = request.args.get('page', 1)
+    request_args = request.args.to_dict()
+    if not 'term_year' in request_args:
+        request_args['term_year'], request_args['term_month'] = const.ACTIVE_TERM
+    courses, count = courses_for_search_query(request_args, session.get('user_id', None), page=int(page))
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], crn=course['crn'])
-    return render_template('results.html', sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
+    pages = [paginate_link(i + 1) for i in    
+        range(math.ceil(count / const.COURSES_PER_PAGE))]
+    return render_template('results.html', request_args=request_args, pages=pages, sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
     
 @app.route('/course/<int:term_year>/<session>/<crn>')
 def course(term_year=None, session=None, crn=None):
@@ -67,7 +75,6 @@ def transcript_upload():
         handle_transcript(user_id, transcript)
         return redirect(url_for('profile'))
 
-
 @app.route("/profile")
 def profile():
     if 'user_id' not in session:
@@ -79,3 +86,11 @@ def profile():
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
     return render_template('profile.html', area_minimums=const.AREA_MINIMUMS, ge_req_progress=sorted_progress)
 
+def paginate_link(page):
+    query = urllib.parse.urlparse(request.url).query
+    if query:
+        args = dict(urllib.parse.parse_qsl(query))
+        args['page'] = page
+        return request.base_url + '?' + urllib.parse.urlencode(args)
+    else:
+        return request.url + '?page={}'.format(page)

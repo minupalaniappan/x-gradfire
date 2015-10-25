@@ -2,6 +2,7 @@ from ..models.interface import dbi
 from ..models.tokenizer import tokenize
 from ..models.models import CourseQuery, RequirementFilters, QueryConditions, filter_conditions_by_name, requirement_filters_by_name
 from ...common import config
+from ...common import constants as const
 from datetime import datetime
 import json
 import logging
@@ -62,9 +63,8 @@ def _log_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
-def courses_for_search_query(request_args, user_id, page=0):
+def courses_for_search_query(request_args, user_id, page=1):
   query = request_args.get('q', '')
-
   tokens = tokenize(query)
   _log_query(query, tokens)
   
@@ -83,5 +83,11 @@ def courses_for_search_query(request_args, user_id, page=0):
   else:
     keyword_sql_query.condition = 'DISTINCT ON (term_year, term_month, subject, number)'
   
-  sql_query = str(filter_sql_query.merge(keyword_sql_query))
-  return dbi.course_query(sql_query)
+  sql_query = filter_sql_query.merge(keyword_sql_query)
+  sql_query.limit = const.COURSES_PER_PAGE
+  sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
+  print(sql_query)
+  courses = dbi.course_query(str(sql_query))
+  dbi.cur.execute(str(sql_query.count_query()))
+  count = dbi.cur.fetchone()[0]
+  return (courses, count)
