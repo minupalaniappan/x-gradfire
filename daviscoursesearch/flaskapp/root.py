@@ -14,12 +14,9 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
-@app.route('/', defaults={'path': ''})
-@app.route('/<path:path>')
-def catch_all(path):
-    if 'user_id' not in session:
-        session['user_id'] = 1
-
+@app.before_request
+def before_request():
+    session['user_id'] = 1
 @app.route("/")
 def home():
     return render_template('index.html')
