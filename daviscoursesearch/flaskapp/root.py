@@ -2,6 +2,7 @@ from collections import OrderedDict
 from flask import Flask, render_template, request, redirect, session, url_for
 from .models.interface import dbi
 from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email
+from .utils.course_utils import courses_for_search_query
 from ..common.config import secret_key
 from ..common import constants as const
 
@@ -46,11 +47,13 @@ def login():
 
 @app.route("/search")
 def search_response():
-    courses = dbi.courses_for_search_query(request.args, session.get('user_id', None))
+    courses = courses_for_search_query(request.args, session.get('user_id', None))
+    for course in courses:
+        course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], crn=course['crn'])
     return render_template('results.html', courses=courses)
     
-@app.route('/course/<int:term_year>/<session>/<int:crn>')
-def show_course_profile(term_year=None, session=None, crn=None):
+@app.route('/course/<int:term_year>/<session>/<crn>')
+def course(term_year=None, session=None, crn=None):
     term_month=None
     try:
         term_month = TERM_MONTH_BY_SESSION[session]

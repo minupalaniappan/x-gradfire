@@ -18,7 +18,7 @@
 	<section class="results">
 	<ul>
 	{% for course in courses %}
-	<li>{{ course['subject'] ~ ' ' ~ course['number'] ~ ' - ' ~ course['term_year'] ~ course['term_month'] }}</li>
+	<li><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a> {{ ' - ' ~ course['term_year'] ~ course['term_month'] }}</li>
 	{% endfor %}
 	</ul>
 	</section>

@@ -4,7 +4,7 @@ import json
 import os.path
 from datetime import datetime
 from .tokenizer import tokenize
-
+from ...common import constants as const
 conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 conn.autocommit = True
 
@@ -38,6 +38,7 @@ class DbInterface(object):
         'id': row_mapping['id'],
         'term_year': row_mapping['term_year'],
         'term_month': row_mapping['term_month'],
+        'session': const.TERM_SESSION_BY_MONTH[str(row_mapping['term_month'])],
         'crn': row_mapping['crn'],
         'units_low': row_mapping['units_low'],
         'units_hi': row_mapping['units_hi'],

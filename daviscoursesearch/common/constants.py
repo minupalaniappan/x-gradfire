@@ -1366,6 +1366,15 @@ TERM_MONTH_BY_SESSION = {
     'winter': '01'
 }
 
+TERM_SESSION_BY_MONTH = {
+    '01': 'winter',
+    '03': 'spring',
+    '05': 'summer',
+    '06': 'summer',
+    '07': 'summer',
+    '10': 'fall'
+}
+
 MEETING_DAYS_BY_CHAR = {
     'M': 'monday',
     'T': 'tuesday',
