@@ -25,7 +25,7 @@
   <div><span style="font-weight: bold">{{ user_meta['email'] }}'s</span> profile
   <p><a href="/transcript_upload">Upload Transcript</a></p></div>
 {% for area, req in ge_req_progress.items() %}
-  <div class="req_container"><span class="ge_area_title"><a href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a></span><div class="req_progress"><div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div></div><span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span></div>
+  <div class="req_container"><span class="ge_area_title"><a href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a></span><div class="req_progress"><div class="progress_range"></div><div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div></div><span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span></div>
 {% endfor %}
 </div>
 </body>

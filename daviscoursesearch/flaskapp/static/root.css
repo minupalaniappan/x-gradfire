@@ -146,6 +146,17 @@ a#home {
 	position: relative;
 }
 
+.progress_range {
+	height: 100%;
+	top: 15px;
+	left: 200px;
+	width: 200px;
+	opacity: 0.3;
+	position: absolute;
+	display: inline-block;	
+	background-color: #abcdff;
+}
+
 .visual_progress {
 	height: 100%;
 	top: 15px;
