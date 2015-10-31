@@ -117,6 +117,6 @@ def handle_transcript(user_id, transcript_text):
         student_id = %(student_id)s AND course_id = %(course_id)s);""",
         student_course_pairing)
 
-    store_ge_progress()
+    store_ge_progress(user_id)
 
 
