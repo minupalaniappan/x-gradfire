@@ -10,6 +10,6 @@ setup(name='daviscoursesearch',
       author='Andy Haden',
       author_email='achaden@ucdavis.edu',
       install_requires=install_requires,
-      packages=['daviscoursesearch'],
+      packages=['daviscoursesearch', 'daviscoursesearch.common'],
       zip_safe=False
      )
