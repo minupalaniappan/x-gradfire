@@ -1,6 +1,7 @@
 from davislib import Sisweb, Term
 from daviscoursesearch.common.constants import SUBJECTS
 import json
+import os.path
 import sys
 import time
 
@@ -30,7 +31,8 @@ def main():
     return
 
   try:
-    username, password = open('credentials', 'r').read().split()
+    credentials_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credentials')
+    username, password = open(credentials_path, 'r').read().split()
   except IOError as e:
     print(e)
     return
