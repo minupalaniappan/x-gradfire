@@ -184,9 +184,6 @@ def insert_course(course):
     except TypeError:
         # Duplicate course
         update_existing_course(course_fields)
-        conn.commit()
-        if course.prerequisites:
-            import ipdb; ipdb.set_trace()
     except psycopg2.ProgrammingError:
         conn.commit()
         return
