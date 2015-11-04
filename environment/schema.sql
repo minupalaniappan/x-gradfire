@@ -39,9 +39,12 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  description text,
  section text, 
  drop_time smallint,
- prerequesites text,
+ prerequisites text,
  ge_areas text[]
 );
+
+CREATE TABLE course_prerequisites(course_id int REFERENCES courses,
+prerequisite_course_id int REFERENCES courses);
 
 CREATE TABLE students_completed_courses(student_id int REFERENCES students, 
 course_id int REFERENCES courses);

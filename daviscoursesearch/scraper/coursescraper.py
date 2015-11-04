@@ -86,7 +86,7 @@ def insert_meetings_for_course(course_id, meetings):
             %(friday)s,
             %(saturday)s);""", meeting_values)
 
-def insert_course_row(course):
+def _course_fields_from_obj(course):
     course_fields = {
         'term_year': course.term.year , 
         'term_month': course.term.session.value,
@@ -99,7 +99,7 @@ def insert_course_row(course):
         'description': course.description,
         'section': course.section ,
         'drop_time': course.drop_time,
-        'prerequesites': '',
+        'prerequisites': course.prerequisites,
         'ge_areas': course.ge_areas
     }
     
@@ -109,7 +109,11 @@ def insert_course_row(course):
         course_fields['units_low'] = course_fields['units_hi'] = course.units
 
     course_fields['instructor_id'] = get_instructor_id(course.instructor)
-    db_result = cur.execute("""INSERT INTO courses 
+
+    return course_fields
+
+def insert_course_row(course_fields):
+    cur.execute("""INSERT INTO courses 
         (term_year,
         term_month,
         crn,
@@ -124,7 +128,7 @@ def insert_course_row(course):
         description,
         section,
         drop_time,
-        prerequesites,
+        prerequisites,
         ge_areas) 
         SELECT %(term_year)s,
         %(term_month)s,
@@ -140,20 +144,50 @@ def insert_course_row(course):
         %(description)s,
         %(section)s,
         %(drop_time)s,
-        %(prerequesites)s,
+        %(prerequisites)s,
         %(ge_areas)s
         WHERE NOT EXISTS (
             SELECT 1 FROM courses WHERE 
                 term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
         ) RETURNING id;""", course_fields)
 
+def update_existing_course(course_fields):
+    cur.execute("""
+        UPDATE courses SET
+            term_year = %(term_year)s,
+            term_month = %(term_month)s,
+            crn = %(crn)s,
+            units_low = %(units_low)s,
+            units_hi = %(units_hi)s,
+            subject = %(subject)s,
+            max_enrollment = %(max_enrollment)s,
+            number = %(number)s,
+            title = %(title)s,
+            available_seats = %(available_seats)s,
+            instructor_id = %(instructor_id)s,
+            description = %(description)s,
+            section = %(section)s,
+            drop_time = %(drop_time)s,
+            prerequisites = %(prerequisites)s,
+            ge_areas = %(ge_areas)s
+        WHERE term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
+        """, course_fields)
+
 def insert_course(course):
-    insert_course_row(course)
+    course_fields = _course_fields_from_obj(course)
+    insert_course_row(course_fields)
+
     course_id = None
     try:
         row = cur.fetchone()
         course_id = row[0]
-    except (psycopg2.ProgrammingError, TypeError):
+    except TypeError:
+        # Duplicate course
+        update_existing_course(course_fields)
+        conn.commit()
+        if course.prerequisites:
+            import ipdb; ipdb.set_trace()
+    except psycopg2.ProgrammingError:
         conn.commit()
         return
     
