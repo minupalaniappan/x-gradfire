@@ -52,3 +52,8 @@ SUBJECT_WORD_SYNONYMS = {
     'vm': 'veterinary medicine',
     'math': 'mathematics'
 }
+
+# Include reverse synonyms as well
+for k, v in SUBJECT_WORD_SYNONYMS.copy().items():
+    SUBJECT_WORD_SYNONYMS[v] = k
+
