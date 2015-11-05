@@ -86,8 +86,8 @@ def courses_for_search_query(request_args, user_id, page=1):
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.limit = const.COURSES_PER_PAGE
   sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
-  print(sql_query)
-  courses = dbi.course_query(str(sql_query))
-  dbi.cur.execute(str(sql_query.count_query()))
+
+  courses = dbi.course_query(*sql_query.sql_and_values())
+  dbi.cur.execute(*sql_query.count_query().sql_and_values())
   count = dbi.cur.fetchone()[0]
   return (courses, count)
