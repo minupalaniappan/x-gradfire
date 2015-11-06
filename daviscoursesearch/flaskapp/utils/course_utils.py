@@ -1,4 +1,4 @@
-from ..models.interface import dbi
+from .db_utils import conn as db_conn
 from ..models.tokenizer import tokenize
 from ..models.models import CourseQuery, RequirementFilters, QueryConditions, filter_conditions_by_name, requirement_filters_by_name
 from ...common import config
@@ -14,6 +14,47 @@ logger.setLevel(logging.DEBUG)
 log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
+
+def course_query(query, *args, **kwargs):
+  cur = db_conn.cursor()
+  try:
+    cur.execute(query, *args, **kwargs)
+  except psycopg2.InternalError as e:
+    db_conn.rollback()
+    cur.execute(query, *args, **kwargs)
+
+  columns = [column[0] for column in cur.description]
+
+  records = cur.fetchall()
+  courses = list()
+  for record in records:
+    course = {columns[i]: record[i] for i in range(0, len(columns))}
+    course['session'] = const.TERM_SESSION_BY_MONTH[str(course['term_month'])]
+    course['instructor'] = get_instructor_by_id(course['instructor_id'])
+    del course['instructor_id']
+    courses.append(course)
+
+  return courses
+
+def get_instructor_by_id(id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
+  return cur.fetchone()[0]
+
+def get_courses(**filters):
+  query = "SELECT * FROM courses"
+  
+  if filters:
+    query += " WHERE "
+    comparisons = list()
+    
+    for column, value in filters.items():
+      cmpr = "{0} = %({0})s".format(column)
+      comparisons.append(cmpr)
+    
+    query += ' AND '.join(comparisons) + ';'
+
+  yield from course_query(query, filters)
 
 def _sql_conditions_for_tokens(tokens):
   """
@@ -49,7 +90,7 @@ def _sql_query_for_requirement_filter(filters, user_id):
     except KeyError:
       pass
 
-def _log_query(query, tokens):
+def _log_search_query(query, tokens):
   timestamp = datetime.now().strftime('%m/%d/%Y:%H:%M:%S')
   log_info = {
     'timestamp': timestamp,
@@ -66,7 +107,7 @@ def _log_query(query, tokens):
 def courses_for_search_query(request_args, user_id, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
-  _log_query(query, tokens)
+  _log_search_query(query, tokens)
   
   query_sql_conditions = _sql_conditions_for_tokens(tokens)
   query_sql_ordering = _sql_ordering_for_tokens(tokens)
@@ -87,7 +128,9 @@ def courses_for_search_query(request_args, user_id, page=1):
   sql_query.limit = const.COURSES_PER_PAGE
   sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
 
-  courses = dbi.course_query(*sql_query.sql_and_values())
-  dbi.cur.execute(*sql_query.count_query().sql_and_values())
-  count = dbi.cur.fetchone()[0]
+  courses = course_query(*sql_query.sql_and_values())
+
+  cur = db_conn.cursor()
+  cur.execute(*sql_query.count_query().sql_and_values())
+  count = cur.fetchone()[0]
   return (courses, count)

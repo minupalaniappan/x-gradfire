@@ -1,8 +1,7 @@
 from collections import OrderedDict
 from flask import Flask, render_template, request, redirect, session, url_for
-from .models.interface import dbi
 from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id
-from .utils.course_utils import courses_for_search_query
+from .utils.course_utils import courses_for_search_query, get_courses
 from ..common.config import secret_key
 from ..common import constants as const
 import urllib.parse
@@ -17,6 +16,7 @@ app.secret_key = secret_key
 @app.before_request
 def before_request():
     session['user_id'] = 1
+
 @app.route("/")
 def home():
     return render_template('index.html')
@@ -61,7 +61,7 @@ def course(term_year=None, session=None, crn=None):
         # TODO return 400 bad req
         pass
 
-    courses = dbi.get_courses(term_year=term_year, term_month=term_month, crn=crn)
+    courses = get_courses(term_year=term_year, term_month=term_month, crn=crn)
     try:
         return render_template('course.html', course=next(courses))
     except StopIteration:

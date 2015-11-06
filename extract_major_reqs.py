@@ -4,7 +4,7 @@ Sum major unit requirement and list courses mentioned on page
 import requests
 from bs4 import BeautifulSoup
 import daviscoursesearch.common.constants as const
-from daviscoursesearch.flaskapp.models.interface import dbi
+from daviscoursesearch.flaskapp.utils.db_utils import conn as db_conn
 import re
 
 REQ_PAGE_BY_MAJOR = {
@@ -89,16 +89,17 @@ def extract_units(cell_contents):
   return 0
 
 def insert_major_courses(major, units, major_courses):
-  dbi.cur.execute("SELECT id FROM majors WHERE name = %s", (major,))
-  major_id = dbi.cur.fetchone()[0]
-  dbi.cur.execute("UPDATE majors SET units = %s WHERE id = %s", (units, major_id))
+  cur = db_conn.cursor()
+  cur.execute("SELECT id FROM majors WHERE name = %s", (major,))
+  major_id = cur.fetchone()[0]
+  cur.execute("UPDATE majors SET units = %s WHERE id = %s", (units, major_id))
 
   for subject, number in major_courses:
     query = """
     INSERT INTO major_courses (major_id, course_subject, course_number) VALUES (%s, %s, %s)
     """
-
-    dbi.cur.execute(query, (major_id, subject, number))
+    cur.execute(query, (major_id, subject, number))
+  
 def main():
   for major, req_url in REQ_PAGE_BY_MAJOR.items():
     print('Major {}'.format(major))

@@ -2,36 +2,41 @@ import re
 import psycopg2
 from ...common import constants as const
 from davislib import Term
-from ..models.interface import dbi
+from .db_utils import query_and_commit, conn as db_conn
+from .course_utils import get_courses
 from itertools import chain
 
 def user_meta_by_id(user_id):
-  dbi.cur.execute("SELECT email from STUDENTS WHERE id = %s", (user_id,))
-  return {'email': dbi.cur.fetchone()[0]}
+  cur = db_conn.cursor()
+  cur.execute("SELECT email from STUDENTS WHERE id = %s", (user_id,))
+  return {'email': cur.fetchone()[0]}
 
 def major_id_for_student_id(user_id):
-  dbi.cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))
-  return dbi.cur.fetchone()[0]
+  cur = db_conn.cursor()
+  cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))
+  return cur.fetchone()[0]
 
 def units_completed_by_ge_area(user_id):
-  dbi.cur.execute("""SELECT ge_area, units FROM students_ge_progress 
+  cur = db_conn.cursor()
+  cur.execute("""SELECT ge_area, units FROM students_ge_progress 
     WHERE student_id = %s""", (user_id,))
   area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
-  for record in dbi.cur:
+  for record in cur:
     area, total = record
     area_totals[area] = total
 
   return area_totals
 
 def store_ge_progress(user_id):
-  dbi.cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
+  cur = db_conn.cursor()
+  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
       JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
       WHERE students_completed_courses.student_id = %s;""", (user_id,))
 
   conflicting_records = []
   area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
 
-  for record in dbi.cur:
+  for record in cur:
     _, title, units_lo, units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
@@ -59,17 +64,19 @@ def store_ge_progress(user_id):
 
   for area, total in area_totals.items():
     try:
-      dbi.query_and_commit("""
+      query_and_commit("""
         INSERT INTO students_ge_progress (student_id, ge_area, units) VALUES (%s, %s, %s)
         """, (user_id, area, total))
     except psycopg2.InternalError as e:
-      dbi.cur.execute("""
+      cursor = db_conn.cursor()
+      cur.execute("""
         UPDATE students_ge_progress SET units = %s WHERE student_id = %s AND ge_area = %s
         """, (total, user_id, area))
 
 def user_id_by_email(email):
-  dbi.cur.execute('SELECT id FROM students WHERE email = %s', (email,))
-  row = dbi.cur.fetchone()
+  cur = db_conn.cursor()
+  cur.execute('SELECT id FROM students WHERE email = %s', (email,))
+  row = cur.fetchone()
   if row:
     return row[0]
 
@@ -98,7 +105,7 @@ def handle_transcript(user_id, transcript_text):
 
     course = None
     try:
-      course = next(dbi.get_courses(term_year=int(term.year), 
+      course = next(get_courses(term_year=int(term.year), 
         term_month=int(term.session.value), 
         subject=subject, 
         number=number))
@@ -110,7 +117,7 @@ def handle_transcript(user_id, transcript_text):
       'course_id': course['id']
     }
 
-    dbi.query_and_commit("""INSERT INTO students_completed_courses (student_id, course_id) 
+    query_and_commit("""INSERT INTO students_completed_courses (student_id, course_id) 
       SELECT %(student_id)s, %(course_id)s
       WHERE NOT EXISTS (
         SELECT 1 from students_completed_courses WHERE 
