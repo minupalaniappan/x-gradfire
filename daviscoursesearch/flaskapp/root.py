@@ -1,6 +1,6 @@
 from collections import OrderedDict
 from flask import Flask, render_template, request, redirect, session, url_for
-from .utils.student_utils import handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id
+from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id
 from .utils.course_utils import courses_for_search_query, get_courses
 from ..common.config import secret_key
 from ..common import constants as const
@@ -45,7 +45,9 @@ def search():
     request_args = request.args.to_dict()
     if not 'term_year' in request_args:
         request_args['term_year'], request_args['term_month'] = const.ACTIVE_TERM
-    courses, count = courses_for_search_query(request_args, session.get('user_id', None), page=int(page))
+    
+    user_meta = user_meta_by_id(session.get('user_id'))
+    courses, count = courses_for_search_query(request_args, user_meta, page=int(page))
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], crn=course['crn'])
     pages = [paginate_link(i + 1) for i in    

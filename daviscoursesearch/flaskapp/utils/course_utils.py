@@ -82,10 +82,10 @@ def _sql_conditions_for_filters(filters):
 
 # def _requirement_filter/
 
-def _sql_query_for_requirement_filter(filters, user_id):
+def _sql_query_for_requirement_filter(filters, user_meta):
   for fltr, value in filters.items():
     try:
-      query = requirement_filters_by_name[fltr](user_id)
+      query = requirement_filters_by_name[fltr](user_meta)
       return query
     except KeyError:
       pass
@@ -104,7 +104,7 @@ def _log_search_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
-def courses_for_search_query(request_args, user_id, page=1):
+def courses_for_search_query(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
   _log_search_query(query, tokens)
@@ -116,7 +116,7 @@ def courses_for_search_query(request_args, user_id, page=1):
     order_by=query_sql_ordering)
 
   filter_sql_conditions = _sql_conditions_for_filters(request_args)
-  filter_requirement_query = _sql_query_for_requirement_filter(request_args, user_id)
+  filter_requirement_query = _sql_query_for_requirement_filter(request_args, user_meta)
   filter_sql_query = CourseQuery(where_conditions=filter_sql_conditions)
   if filter_requirement_query:
     filter_sql_query = filter_requirement_query.merge(filter_sql_query)

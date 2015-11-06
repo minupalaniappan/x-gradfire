@@ -8,8 +8,11 @@ from itertools import chain
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT email from STUDENTS WHERE id = %s", (user_id,))
-  return {'email': cur.fetchone()[0]}
+  cur.execute("SELECT email, major_id from STUDENTS WHERE id = %s", (user_id,))
+  row = cur.fetchone()
+  return { 'id': user_id,
+           'email': row[0],
+           'major_id': row[1] }
 
 def major_id_for_student_id(user_id):
   cur = db_conn.cursor()

@@ -1,4 +1,3 @@
-from ..utils.student_utils import major_id_for_student_id
 from ...common import constants as const
 from copy import deepcopy
 
@@ -181,20 +180,19 @@ WHERE NOT EXISTS
 """
 class RequirementFilters(object):
     @classmethod
-    def satisfy_ge(cls, user_id):
+    def satisfy_ge(cls, user_meta):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
             join=("""students_ge_progress sgp ON sgp.student_id = %s 
-                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),
+                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),
             order_by=('sgp.units ASC',))
     @classmethod
-    def satisfy_major(cls, user_id):
-        major_id = major_id_for_student_id(user_id)
+    def satisfy_major(cls, user_meta):
         exclude_completed_courses_query = CourseQuery(
             fields=('1',),
             table_alias='c2',
             join=("""students_completed_courses scc 
-                ON scc.student_id = %s AND scc.course_id = c2.id""", user_id),
+                ON scc.student_id = %s AND scc.course_id = c2.id""", user_meta['id']),
             where_conditions=['c1.subject = c2.subject', 'c1.number = c2.number']
             )
         return CourseQuery(
@@ -202,7 +200,7 @@ class RequirementFilters(object):
             join=("""major_courses mc ON 
                 mc.major_id = %s
                     AND mc.course_number = c1.number 
-                    AND mc.course_subject = c1.subject""", major_id),
+                    AND mc.course_subject = c1.subject""", user_meta['major_id']),
             where_conditions=[('NOT EXISTS (%s)', exclude_completed_courses_query)]
             )
 
