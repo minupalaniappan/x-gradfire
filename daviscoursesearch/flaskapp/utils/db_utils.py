@@ -2,7 +2,7 @@ import psycopg2
 conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 conn.autocommit = True
 
-def query_and_commit(self, query, *args, **kwargs):
+def query_and_commit(query, *args, **kwargs):
     try:
       cur = conn.cursor()
       cur.execute(query, *args, **kwargs)
