@@ -30,8 +30,5 @@ class TestCourseQuery(unittest.TestCase):
     self.assertTrue('subject NOT NULL' in sql)
     self.assertTrue('term_year = 2015' in sql)
 
-  def test_merge_should_properly_handle_subqueries(self):
-    self.assertTrue(False)
-
 if __name__ == '__main__':
   unittest.main()
