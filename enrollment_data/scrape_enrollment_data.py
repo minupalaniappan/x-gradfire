@@ -1,4 +1,4 @@
-from davislib import Sisweb, Term
+from davislib import ScheduleBuilder, Term
 from daviscoursesearch.common.constants import SUBJECTS
 import json
 import os.path
@@ -6,19 +6,15 @@ import sys
 import time
 
 
-def display_enrollment_data(sw, term):
+def display_enrollment_data(sb, term):
   for subject in SUBJECTS:
-    courses = sw.course_query(term, subject=subject)
+    courses = sb.course_query(term, subject=subject)
     for course in courses:
       enrollment_data = {
         'crn': course.crn,
         'timestamp': int(time.time()),
-        'max_enrollment': course.max_enrollment,
         'available_seats': course.available_seats,
-        'wl_capacity': course.wl_capacity,
-        'wl_length': course.wl_length,
-        'xl_capacity': course.xl_capacity,
-        'xl_length': course.xl_length
+        'wl_length': course.wl_length
       }
       print(json.dumps(enrollment_data))
 
@@ -40,8 +36,8 @@ def main():
     print('Credentials file not of format: "{username} {password}"')
     return
 
-  sw = Sisweb(username, password)
-  display_enrollment_data(sw, Term(year, season))
+  sb = ScheduleBuilder(username, password)
+  display_enrollment_data(sb, Term(year, season))
 
 if __name__ == '__main__':
   main()
