@@ -1,4 +1,5 @@
 from collections import OrderedDict
+from itertools import chain
 
 COURSES_PER_PAGE = 15
 ACTIVE_TERM = (2015, 10)
@@ -1618,6 +1619,7 @@ GE_AREAS_BY_CATEGORY = {
        'Scientific Literacy']
 }
 
+GE_AREAS = list(chain(*GE_AREAS_BY_CATEGORY.values()))
 REQUIRED_MAJOR_COURSES = {
     ''
 }

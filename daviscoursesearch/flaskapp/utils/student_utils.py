@@ -42,19 +42,18 @@ def _ge_completion_initial_sum(course_completion_records):
     both of which are of the same GE category. 
   """
   conflicting_records = []
-  area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
+  area_totals = {area: 0 for area in const.GE_AREAS}
 
   for record in course_completion_records:
     _, __, ___, units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
-
     for area in ge_areas:
       for category, cat_areas in const.GE_AREAS_BY_CATEGORY.items():
         if area in cat_areas:
           category_counts[category] += 1
-    
-    category_conflicts = list(cat for cat, count in category_counts.items() if count > 1)
-    conflicting_records.append((category_conflicts, record))
+    category_conflicts = [cat for cat, count in category_counts.items() if count > 1]
+    if category_conflicts:
+      conflicting_records.append((category_conflicts, record))
 
     # Add units for non-conflicting categories
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
