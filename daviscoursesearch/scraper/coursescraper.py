@@ -36,16 +36,14 @@ def insert_meetings_for_course(course_id, meetings):
     for meeting in meetings:
         meeting_values = dict()
 
-        try:
-            start, end = meeting['hours'].split(' - ')
-        except ValueError:
-            start = end = None
-
         meeting_values['course_id'] = course_id
         meeting_values['location'] = meeting['location']
-        meeting_values['start_time'] = start
-        meeting_values['end_time'] = end
-
+        meeting_values['start_time'] = meeting_values['end_time'] = None
+        try:
+            meeting_values['start_time'], meeting_values['end_time'] = meeting['times']
+        except TypeError:
+            # times TBA
+            pass
         try:
             meeting_day_chars = set(meeting['days'])
             valid_day_chars = set(const.MEETING_DAYS_BY_CHAR.keys())
