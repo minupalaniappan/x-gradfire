@@ -48,12 +48,13 @@ CREATE TABLE course_prerequisites(course_id int REFERENCES courses,
 prerequisite_course_id int REFERENCES courses);
 
 CREATE TABLE students_completed_courses(student_id int REFERENCES students, 
-course_id int REFERENCES courses);
+course_id int REFERENCES courses,
+CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_ge_progress(student_id int REFERENCES students,
 ge_area text,
 units int,
-CONSTRAINT uniqueness UNIQUE (student_id, ge_area));
+CONSTRAINT unique_completed_course UNIQUE (student_id, ge_area));
 
 CREATE TABLE ge_areas(id SERIAL PRIMARY KEY,
 name text,
