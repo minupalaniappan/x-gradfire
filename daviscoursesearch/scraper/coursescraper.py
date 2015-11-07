@@ -130,7 +130,7 @@ def insert_course_row(course_fields):
         drop_time,
         prerequisites,
         ge_areas) 
-        SELECT %(term_year)s,
+        VALUES (%(term_year)s,
         %(term_month)s,
         %(crn)s,
         %(units_low)s,
@@ -145,11 +145,8 @@ def insert_course_row(course_fields):
         %(section)s,
         %(drop_time)s,
         %(prerequisites)s,
-        %(ge_areas)s
-        WHERE NOT EXISTS (
-            SELECT 1 FROM courses WHERE 
-                term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
-        ) RETURNING id;""", course_fields)
+        %(ge_areas)s)
+        RETURNING id""", course_fields)
 
 def update_existing_course(course_fields):
     cur.execute("""
@@ -171,23 +168,24 @@ def update_existing_course(course_fields):
             prerequisites = %(prerequisites)s,
             ge_areas = %(ge_areas)s
         WHERE term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
+        RETURNING id
         """, course_fields)
 
 def insert_course(course):
     course_fields = _course_fields_from_obj(course)
-    insert_course_row(course_fields)
 
-    course_id = None
     try:
-        row = cur.fetchone()
-        course_id = row[0]
-    except TypeError:
-        # Duplicate course
+        insert_course_row(course_fields)
+    except psycopg2.IntegrityError:
+        # Duplicate key
+        conn.rollback()
         update_existing_course(course_fields)
-    except psycopg2.ProgrammingError:
+    except psycopg2.ProgrammingError as e:
         conn.commit()
-        return
+        raise e
     
+    row = cur.fetchone()
+    course_id = row[0]
     if course.meetings:
         insert_meetings_for_course(course_id, course.meetings)
     conn.commit()

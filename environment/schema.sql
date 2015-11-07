@@ -40,7 +40,8 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  section text, 
  drop_time smallint,
  prerequisites text,
- ge_areas text[]
+ ge_areas text[],
+ CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
 );
 
 CREATE TABLE course_prerequisites(course_id int REFERENCES courses,
@@ -70,7 +71,13 @@ CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	wednesday boolean,
 	thursday boolean,
 	friday boolean,
-	saturday boolean);
+	saturday boolean,
+	CONSTRAINT unique_meeting UNIQUE (course_id, start_time, 
+		end_time, time_tba, 
+		location, monday, 
+		tuesday, wednesday, 
+		thursday, friday, saturday)
+	);
 
 CREATE TABLE courses_meetings (course_id int REFERENCES courses(id),
 meeting_id int REFERENCES meetings);
