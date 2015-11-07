@@ -30,17 +30,22 @@ def units_completed_by_ge_area(user_id):
 
   return area_totals
 
-def store_ge_progress(user_id):
-  cur = db_conn.cursor()
-  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
-      JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
-      WHERE students_completed_courses.student_id = %s;""", (user_id,))
+def _ge_completion_initial_sum(course_completion_records):
+  """
+  Returns tuple (
+    area_totals: {'area': count, ...}, 
+    conflicting_records: [(category_conflicts, record), ...]
+    )
 
+  by summing GE completion by category and noting conflicts:
+    where one course satisfies two GE areas, 
+    both of which are of the same GE category. 
+  """
   conflicting_records = []
   area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
 
-  for record in cur:
-    _, title, units_lo, units_hi, ge_areas = record
+  for record in course_completion_records:
+    _, __, ___, units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
     for area in ge_areas:
@@ -57,24 +62,35 @@ def store_ge_progress(user_id):
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
           area_totals[area] += units_hi
   
-  # Resolve category conflicts by adding units into area with minimum units completed
+  return (area_totals, conflicting_records)
+
+def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
   for category_conflicts, record in conflicting_records:
-    _, title, units_lo, units_hi, ge_areas = record
+    _, __, ___, units_hi, ge_areas = record
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
       min_area = min(conflicting_areas, key=lambda area: area_totals[area])
       area_totals[min_area] += units_hi
 
-  for area, total in area_totals.items():
+  return area_totals
+
+def store_ge_progress(user_id):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
+      JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
+      WHERE students_completed_courses.student_id = %s;""", (user_id,))
+
+  area_totals, conflicting_records = _ge_completion_initial_sum(cur.fetchall())
+  # Resolve category conflicts by adding units into area with minimum units completed
+  _ge_completion_resolve_conflicts(area_totals, conflicting_records)
+  for area, unit_total in area_totals.items():
     try:
       query_and_commit("""
         INSERT INTO students_ge_progress (student_id, ge_area, units) VALUES (%s, %s, %s)
-        """, (user_id, area, total))
-    except psycopg2.InternalError as e:
-      cursor = db_conn.cursor()
-      cur.execute("""
-        UPDATE students_ge_progress SET units = %s WHERE student_id = %s AND ge_area = %s
-        """, (total, user_id, area))
+        """, (user_id, area, unit_total))
+    except psycopg2.IntegrityError as e:
+      # GE Progress already stored; continue...
+      continue
 
 def user_id_by_email(email):
   cur = db_conn.cursor()
@@ -83,27 +99,45 @@ def user_id_by_email(email):
   if row:
     return row[0]
 
-def handle_transcript(user_id, transcript_text):
+def _parse_transcript_line(line):
+  """
+  Parses provided line and returns either:
+    Term object parsed from a quarter header line
+    or
+    4-tuple (subject, number, title, grade) parsed from a course completion line
+  """
+  line_split = line.split()
+  if not line_split:
+    return
+
+  if 'Quarter' in line_split and re.search('[0-9]{4}', line_split[-1]):
+    # this line should follow format {{Season}} Quarter {{Year}}
+    season = line_split[0].lower()
+    year = line_split[2]
+    term = Term(year, season)
+    return term
+
+  if line_split[0] not in const.SUBJECT_CODES_BY_NAME.values():
+    return
+
+  subject, number = line_split[:2]
+  title, grade = (' '.join(line_split[2:-1]), line_split[-1])
+
+  return (subject, number, title, grade)
+
+def _completed_course_ids_for_transcript(transcript_text):
   term = None
+  completed_course_ids = list()
   for line in transcript_text.split('\n'):
-    line_split = line.split()
-    if not line_split:
+    parsed_line = _parse_transcript_line(line)
+    subject = number = title = grade = None
+    try:
+      subject, number, title, grade = parsed_line
+    except TypeError:
+      if isinstance(parsed_line, Term):
+        term = parsed_line
       continue
-
-    if 'Quarter' in line_split and re.search('[0-9]{4}', line_split[-1]):
-      # this line should follow format {{Season}} Quarter {{Year}}
-      season = line_split[0].lower()
-      year = line_split[2]
-      term = Term(year, season)
-      continue
-
-    if line_split[0] not in const.SUBJECT_CODES_BY_NAME.values():
-      continue
-
-    subject, number = line_split[:2]
-    title, grade = (' '.join(line_split[2:-1]), line_split[-1])
-    
-    if grade == 'NP' or grade == 'F':
+    if grade == 'NP' or grade == 'F': # Don't store non-complete courses
       continue
 
     course = None
@@ -112,21 +146,30 @@ def handle_transcript(user_id, transcript_text):
         term_month=int(term.session.value), 
         subject=subject, 
         number=number))
+    except AttributeError as e:
+      import ipdb; ipdb.set_trace()
+      # Term not parsed yet
+      continue 
     except StopIteration as e:
+      import ipdb; ipdb.set_trace()
       return
 
-    student_course_pairing = {
-      'student_id': int(user_id),
-      'course_id': course['id']
-    }
+    completed_course_ids.append(course['id'])
 
-    query_and_commit("""INSERT INTO students_completed_courses (student_id, course_id) 
-      SELECT %(student_id)s, %(course_id)s
-      WHERE NOT EXISTS (
-        SELECT 1 from students_completed_courses WHERE 
-        student_id = %(student_id)s AND course_id = %(course_id)s);""",
-        student_course_pairing)
+  return completed_course_ids
 
-    store_ge_progress(user_id)
+def handle_transcript(user_id, transcript_text):  
+  completed_course_ids = _completed_course_ids_for_transcript(transcript_text)
+  print(completed_course_ids)
+  for course_id in completed_course_ids:
+    try:
+      query_and_commit("""INSERT INTO students_completed_courses 
+        (student_id, course_id) 
+        VALUES (%s, %s)""", (user_id, course_id))
+    except psycopg2.IntegrityError:
+      # Course completion already stored; move along
+      pass
+    
+  store_ge_progress(user_id)
 
 
