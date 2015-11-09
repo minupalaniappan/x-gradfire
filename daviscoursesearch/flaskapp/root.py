@@ -13,10 +13,6 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
-@app.before_request
-def before_request():
-    session['user_id'] = 1
-
 @app.route("/")
 def home():
     return render_template('index.html')
