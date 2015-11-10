@@ -37,7 +37,7 @@ def main():
     return
 
   sb = ScheduleBuilder(username, password)
-  sb.get(ScheduleBuilder.HOME_ENDPOINT + '?termCode=' + term.code)
+  term = Term(year, season)
   display_enrollment_data(sb, term)
 
 if __name__ == '__main__':
