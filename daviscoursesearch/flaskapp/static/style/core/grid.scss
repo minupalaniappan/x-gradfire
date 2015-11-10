@@ -1,0 +1,3 @@
+@mixin col($col, $max-cols: 12) {
+  width: (100%/$max-cols)*$col;
+}
