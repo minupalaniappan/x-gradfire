@@ -65,9 +65,9 @@ def insert_requirement(requirement, np_pos, requirements):
   parent = find_parent(np_pos, requirements)
   parent['children'].append(requirement)
 
-PHRASE_LABELS = ['NP', 'ADJP', 'QP', 'NUMP']
-CONJUNCTION_LABELS = ['CC', ':']
-CONJUNCTIONS = ['and', 'or', ';']
+PHRASE_LABELS = ['NP', 'ADJP', 'QP', 'NUMP', 'UCP']
+CONJUNCTION_LABELS = ['CC']
+CONJUNCTIONS = ['and', 'or']
 HARD_REQ_INVALIDATORS = ['recommended', 'concurrent', 'concurrently', 'equivalent']
 
 def remove_np_pos(requirements):
@@ -98,6 +98,7 @@ def flatten_relationships(requirements, parent=None):
         requirements['children'].remove(child)
         requirements['children'] += child['children']
 
+  # Then recurse
   for child in requirements['children']:
     if isinstance(child, dict):
       flatten_relationships(child, requirements)
@@ -114,6 +115,7 @@ def dedupe(requirements):
     else:
       if child not in deduped_children:
         deduped_children.append(child)
+
   requirements['children'] = deduped_children
   return requirements
 
@@ -203,14 +205,27 @@ def parse_requirements(tree):
 
   populate_requirements(tree)
   remove_np_pos(requirements) # remove np_pos b/c it is irrelevant outside this funciton
-  requirements = dedupe(requirements)
-  requirements = flatten_relationships(requirements)
+  dedupe(requirements)
 
+  if not requirements['children']:
+    requirements = None
   return requirements
 
 def parse_prereq_text(text):
   normalized_text = ' '.join([word.strip().lower() for word in text.split()])
-  sentence_trees = parser.raw_parse(normalized_text)
-  tree = ParentedTree.convert(next(sentence_trees))
-  tree.pretty_print()
-  return parse_requirements(tree)
+  sentence_split = [sentence.strip() for sentence in re.split('\.|;', normalized_text) if sentence.strip()]
+  requirements = {
+    'relationship': 'and',
+    'children': []
+  }
+  for sentence in sentence_split:
+    sentence_trees = parser.raw_parse(sentence)
+    tree = ParentedTree.convert(next(sentence_trees))
+    tree.pretty_print()
+    sentence_requirements = parse_requirements(tree)
+    if sentence_requirements:
+      requirements['children'].append(sentence_requirements)
+
+  requirements = flatten_relationships(requirements)
+
+  return requirements
