@@ -50,7 +50,8 @@ SUBJECT_WORD_SYNONYMS = {
     'envir': 'environmental',
     'grp': 'group',
     'vm': 'veterinary medicine',
-    'math': 'mathematics'
+    'math': 'mathematics',
+    'neurology': 'neurobiology'
 }
 
 # Include reverse synonyms as well

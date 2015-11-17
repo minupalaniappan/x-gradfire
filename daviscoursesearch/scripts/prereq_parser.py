@@ -91,13 +91,13 @@ def flatten_relationships(requirements, parent=None):
         requirements['children'] = children[0]['children']
         requirements['relationship'] = children[0]['relationship']
 
-  # Flatten immediate children
+  # Flatten immediate children -- can this be refactored so we don't process children twice?
+
   for child in requirements['children']:
     if isinstance(child, dict):
       if child['relationship'] == requirements['relationship']:
         requirements['children'].remove(child)
         requirements['children'] += child['children']
-
   # Then recurse
   for child in requirements['children']:
     if isinstance(child, dict):
@@ -119,7 +119,7 @@ def dedupe(requirements):
   requirements['children'] = deduped_children
   return requirements
 
-def parse_requirements(tree):
+def parse_requirements(tree, initial_subject=None):
   invalidated_nodes = []
 
   for idx, leaf in enumerate(tree.leaves()):
@@ -139,7 +139,7 @@ def parse_requirements(tree):
       invalidated_nodes.append(closest_np_or_root)
 
   requirements = {'children': [], 'relationship': 'and', 'np_pos': None}
-  subject = None
+  subject = initial_subject
   subject_candidate = ([], set()) # (['kw1', 'kw2', ...], set('SUBJ1', 'SUBJ2', ...))
   idx = 0
   treepositions = tree.treepositions()
@@ -155,8 +155,6 @@ def parse_requirements(tree):
         for child in node:
           if child.label() in CONJUNCTION_LABELS:
             relationship = child.leaves()[0]
-            if relationship == ';':
-              relationship = 'and'
             insert_relationship(relationship, pos, requirements)
       for child in node:
         if child not in invalidated_nodes:
@@ -209,7 +207,8 @@ def parse_requirements(tree):
 
   if not requirements['children']:
     requirements = None
-  return requirements
+
+  return requirements, subject
 
 def parse_prereq_text(text):
   normalized_text = ' '.join([word.strip().lower() for word in text.split()])
@@ -218,11 +217,12 @@ def parse_prereq_text(text):
     'relationship': 'and',
     'children': []
   }
+  starting_subject = None
   for sentence in sentence_split:
     sentence_trees = parser.raw_parse(sentence)
     tree = ParentedTree.convert(next(sentence_trees))
     tree.pretty_print()
-    sentence_requirements = parse_requirements(tree)
+    sentence_requirements, starting_subject = parse_requirements(tree, starting_subject)
     if sentence_requirements:
       requirements['children'].append(sentence_requirements)
 
