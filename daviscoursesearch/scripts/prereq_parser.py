@@ -68,7 +68,10 @@ def insert_requirement(requirement, np_pos, requirements):
 PHRASE_LABELS = ['NP', 'ADJP', 'QP', 'NUMP', 'UCP']
 CONJUNCTION_LABELS = ['CC']
 CONJUNCTIONS = ['and', 'or']
-HARD_REQ_INVALIDATORS = ['recommended', 'concurrent', 'concurrently', 'equivalent']
+
+REQ_NODE_IGNORE = ['preferred']
+REQ_NODE_INVALIDATORS = ['recommended', 'concurrent', 'concurrently']
+REQ_LEAF_INVALIDATORS = ['equivalent']
 
 def remove_np_pos(requirements):
   requirements.pop('np_pos', None)
@@ -119,48 +122,71 @@ def dedupe(requirements):
   requirements['children'] = deduped_children
   return requirements
 
+def remove_invalidated_courses(requirements, invalidated_courses):
+  valid_children = list()
+  for child in requirements['children']:
+    if isinstance(child, dict):
+      remove_invalidated_courses(child, invalidated_courses)
+      if any(invalidator in child['children'] for invalidator in REQ_LEAF_INVALIDATORS):
+        child['children'] = None
+
+      if child['children']: # prevents {'children': [], 'relationship': 'or'} from showing up
+        valid_children.append(child)
+    elif child not in invalidated_courses:
+      valid_children.append(child)
+
+  requirements['children'] = valid_children 
+
+def add_leaf_exception(tree, leaf_idx, exception_seq):
+  tree_pos = tree.leaf_treeposition(leaf_idx)
+  # tree[tree_pos[:-2]] always represents leaf's containing phrase. parent() call is necessary
+  # for the next level above, because can't assume that trimming off the tuple 
+  # will always yield the correct parent
+
+  parent = tree[tree_pos[:-2]].parent()
+  closest_np_or_root = tree[0]
+  while parent and closest_np_or_root == tree[0]:
+    if parent.label() in PHRASE_LABELS:
+      closest_np_or_root = parent
+    parent = parent.parent()
+  exception_seq.append(closest_np_or_root)
+
 def parse_requirements(tree, initial_subject=None):
   invalidated_nodes = []
+  ignored_nodes = []
 
   for idx, leaf in enumerate(tree.leaves()):
-    if leaf in HARD_REQ_INVALIDATORS:
-      tree_pos = tree.leaf_treeposition(idx)
-
-      # tree[tree_pos[:-2]] always represents leaf's containing phrase. parent() call is necessary
-      # for the next level above, because can't assume that trimming off the tuple 
-      # will always yield the correct parent
-
-      parent = tree[tree_pos[:-2]].parent()
-      closest_np_or_root = tree[0]
-      while parent and closest_np_or_root == tree[0]:
-        if parent.label() in PHRASE_LABELS:
-          closest_np_or_root = parent
-        parent = parent.parent()
-      invalidated_nodes.append(closest_np_or_root)
+    if leaf in REQ_NODE_INVALIDATORS:
+      add_leaf_exception(tree, idx, invalidated_nodes)
+    elif leaf in REQ_NODE_IGNORE:
+      add_leaf_exception(tree, idx, ignored_nodes)
 
   requirements = {'children': [], 'relationship': 'and', 'np_pos': None}
+  invalidated_courses = []
   subject = initial_subject
   subject_candidate = ([], set()) # (['kw1', 'kw2', ...], set('SUBJ1', 'SUBJ2', ...))
   idx = 0
+  leaves = tree.leaves()
   treepositions = tree.treepositions()
+  course_found = False
 
-  def populate_requirements(node):
-    nonlocal idx, subject_candidate, subject, requirements
+  def populate_requirements(node, node_invalidated=False):
+    nonlocal idx, subject_candidate, subject, requirements, invalidated_courses, course_found
     pos = treepositions[idx]
     idx = idx + 1
 
     if isinstance(node, Tree):
       label = node.label()
-      if label in PHRASE_LABELS:
+      if label in PHRASE_LABELS and not node_invalidated:
         for child in node:
           if child.label() in CONJUNCTION_LABELS:
             relationship = child.leaves()[0]
             insert_relationship(relationship, pos, requirements)
       for child in node:
-        if child not in invalidated_nodes:
+        if node_invalidated or child in invalidated_nodes:
+          populate_requirements(child, node_invalidated=True)
+        elif child not in ignored_nodes:
           populate_requirements(child)
-        else:
-          idx = idx + 1
     else:
       course_number_match = match_course_number(node)
       if course_number_match: 
@@ -191,41 +217,75 @@ def parse_requirements(tree, initial_subject=None):
             # node is beginning of new subject_candidate
             subject_candidate = ([node], node_subjects)
 
-      if subject and course_number_match: 
-        requirement = (subject, course_number_match.normalized_value)
-        try:
-          parent = find_nearest_parent(pos, requirements)
-          parent['children'].append(requirement)
-        except TypeError:
-          # This occurs when no conjunctions are used in the prerequisite string. 
-          # Default to AND
-          requirements['children'].append(requirement)          
+      if node in REQ_LEAF_INVALIDATORS:
+        parent = find_nearest_parent(pos, requirements)
+        parent['children'].append(node)
+
+      if subject and course_number_match:
+        course_found = True
+        # If no requirement yet, and we've already matched a course number, 
+        course = (subject, course_number_match.normalized_value)
+        if node_invalidated: 
+          invalidated_courses.append(course)
+        else:
+          try:
+            parent = find_nearest_parent(pos, requirements)
+            if pos == treepositions[-1] and parent == requirements: # Handles case observed in 
+              pos = tree.leaf_treeposition(len(leaves) - 2)
+              parent = find_nearest_parent(pos, requirements)
+            parent['children'].append(course)
+          except TypeError:
+            # This occurs when no conjunctions are used in the prerequisite string. 
+            # Default to AND
+            requirements['children'].append(course)          
 
   populate_requirements(tree)
   remove_np_pos(requirements) # remove np_pos b/c it is irrelevant outside this funciton
   dedupe(requirements)
-
-  if not requirements['children']:
+  if not requirements['children']:  
     requirements = None
+  
+  if invalidated_nodes and not course_found:
+    # Invalidates a previous course; -1 used as marker
+    invalidated_courses = [-1]
 
-  return requirements, subject
+  return requirements, subject, invalidated_courses
+
+def remove_last_course(requirements):
+  if not isinstance(requirements['children'][-1], dict):
+    requirements['children'] = requirements['children'][:-1]
+  else:
+    remove_last_course(requirements['children'][-1])
 
 def parse_prereq_text(text):
   normalized_text = ' '.join([word.strip().lower() for word in text.split()])
-  sentence_split = [sentence.strip() for sentence in re.split('\.|;', normalized_text) if sentence.strip()]
+  sentence_split = [sentence.strip() for sentence in re.split('\.|;|\(|\)', normalized_text) if sentence.strip()]
+
   requirements = {
     'relationship': 'and',
     'children': []
   }
   starting_subject = None
+  invalidated_courses = list()
+
   for sentence in sentence_split:
     sentence_trees = parser.raw_parse(sentence)
     tree = ParentedTree.convert(next(sentence_trees))
     tree.pretty_print()
-    sentence_requirements, starting_subject = parse_requirements(tree, starting_subject)
+    
+    (sentence_requirements, 
+    starting_subject, 
+    sentence_invalidated_courses) = parse_requirements(tree, starting_subject)
+    if sentence_invalidated_courses == [-1]:
+      # Sentence invalidates previous course
+      remove_last_course(requirements)
+    else:
+      invalidated_courses += sentence_invalidated_courses
+
     if sentence_requirements:
       requirements['children'].append(sentence_requirements)
-
+  
+  remove_invalidated_courses(requirements, invalidated_courses)  
   requirements = flatten_relationships(requirements)
 
   return requirements
