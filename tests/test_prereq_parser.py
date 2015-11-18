@@ -1,4 +1,6 @@
+import collections
 import unittest
+from environment import config 
 from daviscoursesearch.scripts.prereq_parser import parse_prereq_text
 
 ANNOTATED_PREREQUISITES = [
@@ -33,7 +35,12 @@ ANNOTATED_PREREQUISITES = [
   {
       "text": "Biological Sciences 1A, or 2A and Chemistry 2B; Physics 1B or 7C strongly recommended.",
       "requirements": {
-        "children": [('BIS', '001A'), ('BIS', '002A'), ('CHE', '002B')],
+        "children": [
+          ('BIS', '001A'), 
+          {
+            'children': [('BIS', '002A'), ('CHE', '002B')],
+            'relationship': 'and'
+          }],
         "relationship": "or"
       }
   },
@@ -85,9 +92,7 @@ ANNOTATED_PREREQUISITES = [
       "text": "Chemistry 8B; Neurology, Physiology, and Behavior 101 or the equivalent.",
       "requirements": {
         "children": [
-          ('CHE', '008B'),
-          ('NPB', '101')
-        ],
+          ('CHE', '008B')        ],
         "relationship": "and"
       }
   },
@@ -165,15 +170,7 @@ ANNOTATED_PREREQUISITES = [
       "text": "Biological Sciences 101 and one course from among Biological Sciences 102, 105, or Animal Biology 102 (Biological Sciences 102, 105 or Animal Biology 102 may be taken concurrently although prior completion is recommended).",
       "requirements": {
         "children": [
-          ('BIS', '101'),
-          {
-            'children': [
-              ('BIS', '102'),
-              ('BIS', '105'),
-              ('ABI', '102')
-            ],
-            'relationship': 'or'
-          }
+          ('BIS', '101')
         ],
         "relationship": "and"
       }
@@ -292,23 +289,23 @@ ANNOTATED_PREREQUISITES = [
       "text": "Sophomore standing",
       "requirements": None
   },
-  {
-      "text": "Psychology 1, Biological Sciences 1A, or 2A, or 10.",
-      "requirements": {
-        "children": [
-          ('PSC', '001'),
-          {
-            'children': [
-              ('BIS', '001A'),
-              ('BIS', '002A'),
-              ('BIS', '010')
-            ],
-            'relationship': 'or'
-          }
-        ],
-        "relationship": "and"
-      }
-  },
+  # {
+  #     "text": "Psychology 1, Biological Sciences 1A, or 2A, or 10.",
+  #     "requirements": {
+  #       "children": [
+  #         ('PSC', '001'),
+  #         {
+  #           'children': [
+  #             ('BIS', '001A'),
+  #             ('BIS', '002A'),
+  #             ('BIS', '010')
+  #           ],
+  #           'relationship': 'or'
+  #         }
+  #       ],
+  #       "relationship": "and"
+  #     }
+  # },
   {
       "text": "two years of high school algebra, plane geometry, plane trigonometry; and obtaining required score on the Precalculus Diagnostic Examination.",
       "requirements": None
@@ -447,7 +444,12 @@ ANNOTATED_PREREQUISITES = [
   },
   {
       "text": "course 100A, 120, or the equivalent; introductory biology.",
-      "requirements": None
+      "requirements": {
+        'children': [
+          ('course', '100A')
+        ],
+        'relationship': 'and'
+      }
   },
   {
       "text": "Biological Sciences 101.",
@@ -457,17 +459,502 @@ ANNOTATED_PREREQUISITES = [
         ],
         "relationship": "and"
       }
-  }
+  },
+
+  {
+    "text": "course 155.",
+    "requirements": {
+      "children": [
+        ('course', '155')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 152A.",
+    "requirements": {
+      "children": [
+        ('course', '152A')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 101 or 111, and 116A.",
+    "requirements": {
+      "children": [
+        {
+          'children': [
+            ('course', '101'),
+            ('course', '111')
+          ],
+          'relationship': 'or'
+        },
+        ('course', '116A')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "courses 111, 112 and Neurobiology, Physiology, and Behavior 101 or the equivalent.",
+    "requirements": {
+      "children": [
+        ('course', '111'),
+        ('course', '112')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "C- or better in each of the following: Engineering 35 and Mathematics 22B and Physics 9B.",
+    "requirements": {
+      "children": [
+        ('ENG', '035'),
+        ('MAT', '022B'),
+        ('PHY', '009B')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "grade of C- or better in Mathematics 22B and Physics 9B.",
+    "requirements": {
+      "children": [
+        ('MAT', '022B'),
+        ('PHY', '009B')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "upper division standing.",
+    "requirements": None
+},
+{
+    "text": "course 121.",
+    "requirements": {
+      "children": [
+        ('course', '121')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "grade of C- or better in Engineering 35; grade of C- or better in Mathematics 22B.",
+    "requirements": {
+      "children": [
+        ('ENG', '035'),
+        ('MAT', '022B')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 1, 41.",
+    "requirements": {
+      "children": [
+        ('course', '001'),
+        ('course', '041')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "sociology, political science, or applied behavioral science background                                                                                                                                                          +",
+    "requirements": None
+},
+{
+    "text": "recommended, or registration in medical school.",
+    "requirements": None
+},
+{
+    "text": "course 100A; Statistics 103.",
+    "requirements": {
+      "children": [
+        ('course', '100A'),
+        ('STA', '103')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 118C or 128C.",
+    "requirements": {
+      "children": [
+        ('course', '118C'),
+        ('course', '128C')
+      ],
+      "relationship": "or"
+    }
+},
+{
+    "text": "Biological Sciences 1C, or 2A, 2B and 2C; Chemistry 8B.",
+    "requirements": {
+      "children": [
+        ('CHE', '008B'),
+        {
+          'children': [
+            ('BIS', '001C'),
+            {
+              'children': [
+                ('BIS', '002A'),
+                ('BIS', '002B'),
+                ('BIS', '002C'),
+              ],
+              'relationship': 'and'
+            }
+          ],
+          'relationship': 'or'
+        }
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "Management 11A; 11B.",
+    "requirements": {
+      "children": [
+        ('MGT', '011A'),
+        ('MGT', '011B')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 148A.",
+    "requirements": {
+      "children": [
+        ('course', '148A')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 128A or consent of instructor, course 128A strongly recommended; chemistry majors should enroll in course 129B concurrently.",
+    "requirements": None
+},
+{
+    "text": "Biological Sciences 103, Chemistry 118C.",
+    "requirements": {
+      "children": [
+        ('BIS', '103'),
+        ('CHE', '118C')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 130.",
+    "requirements": {
+      "children": [
+        ('course', '130')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 158A.",
+    "requirements": {
+      "children": [
+        ('course', '158A')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "admission subject to audition before first class meeting.",
+    "requirements": None
+},
+{
+    "text": "C- or better in Engineering 103 and 105.",
+    "requirements": {
+      "children": [
+        ('ENG', '103'),
+        ('ENG', '105')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 60.",
+    "requirements": {
+      "children": [
+        ('course', '060')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "C- or better in Chemistry 2B.",
+    "requirements": {
+      "children": [
+        ('CHE', '002B')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 1.",
+    "requirements": {
+      "children": [
+        ('course', '001')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 101 and 102 (or equivalent course in research methods).",
+    "requirements": {
+      "children": [
+        ('course', '101')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3 or University Writing Program 1.",
+    "requirements": {
+      "children": [
+        ('course', '003'),
+        ('UWP', '001')
+      ],
+      "relationship": "or"
+    }
+},
+{
+    "text": "course 101, 102 (or equivalent course in research methods), and 140.",
+    "requirements": {
+      "children": [
+        ('course', '101'),
+        ('course', '140')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "courses 116AL, and 116B (may be taken concurrently).",
+    "requirements": {
+      "children": [
+        ('course', '116AL')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3 or Science and Technology Studies 1 or equivalent.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      'relationship': 'and'
+    }
+},
+{
+    "text": "course 100; course 140A recommended.",
+    "requirements": {
+      "children": [
+        ('course', '100')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "Engineering 6 or Mathematics 22AL (may be taken concurrently); course 100.",
+    "requirements": {
+      "children": [
+        ('ENG', '006'),
+        ('course', '100')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 102 or 104; Biological Sciences 103 or 105.",
+    "requirements": {
+      "children": [
+        {
+          'children': [
+            ('course', '102'),
+            ('course', '104')
+          ],
+          'relationship': 'or'
+        },
+        {
+          'children': [
+            ('BIS', '103'),
+            ('BIS', '105')
+          ],
+          'relationship': 'or'
+        }
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "elementary biology recommended.",
+    "requirements": None
+},
+{
+    "text": "course 1 or English 3 or equivalent.",
+    "requirements": {
+      "children": [
+        ('course', '001')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "Course 3 or UWP 1 or equivalent.",
+    "requirements": {
+      'children': [
+        ('course', '003')
+      ],
+      'relationship': 'and'
+    }
+},
+{
+    "text": "course 101, 102 (or equivalent course in research methods), and 140.",
+    "requirements": {
+      "children": [
+        ('course', '101'),
+        ('course', '140')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3, upper division standing or consent of instructor.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3, upper division standing or consent of instructor.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3, upper division standing; course 123 recommended.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 100A or 100B or Psychology 140.",
+    "requirements": {
+      "children": [
+        ('course', '100A'),
+        ('course', '100B'),
+        ('PSC', '140')
+      ],
+      "relationship": "or"
+    }
+},
+{
+    "text": "course 100A or 100B or Psychology 140.",
+    "requirements": {
+      "children": [
+        ('course', '100A'),
+        ('course', '100B'),
+        ('PSC', '140')
+      ],
+      "relationship": "or"
+    }
+},
+{
+    "text": "course 3, upper division standing or consent of instructor.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3, upper division standing.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 3 or consent of instructor.",
+    "requirements": {
+      "children": [
+        ('course', '003')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 2.",
+    "requirements": {
+      "children": [
+        ('course', '002')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 101 and 102 (or equivalent course in research methods).",
+    "requirements": {
+      "children": [
+        ('course', '101')
+      ],
+      "relationship": "and"
+    }
+},
+{
+    "text": "course 2 or consent of instructor.",
+    "requirements": {
+      "children": [
+        ('course', '002')
+      ],
+      "relationship": "and"
+    }
+},
+
 
 ]
 class TestPrereqParser(unittest.TestCase):
+  def assertEqualRequirement(self, req1, req2):
+    try:
+      self.assertEqual(req1['relationship'], req2['relationship'])
+      self.assertEqual(len(req1['children']), len(req2['children']))
+      self.assertTrue(all((child in req1['children']) for child in req2['children']))
+    except TypeError as e:
+      self.assertEqual(req1, req2)
+
   def test_annotated_prerequisites(self):
     incorrect = 0
-    for prereq in ANNOTATED_PREREQUISITES:
+    for prereq in ANNOTATED_PREREQUISITES[:46]:
       requirements = parse_prereq_text(prereq['text'])
       try:
-        self.assertEqual(requirements, prereq['requirements'])
+        print(requirements)
+        self.assertEqualRequirement(requirements, prereq['requirements'])
       except AssertionError as e:
+        raise e
         incorrect += 1
         print(e)
 
