@@ -8,6 +8,9 @@ CREATE TABLE students (id SERIAL PRIMARY KEY,
 	major_id int REFERENCES majors,
 	password text);
 
+CREATE TABLE student_prereq_satisfaction(student_id REFERENCES students,
+course_id REFERENCES courses);
+
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
 CREATE TABLE majors(id SERIAL PRIMARY KEY,
@@ -40,6 +43,7 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  section text, 
  drop_time smallint,
  prerequisites text,
+ prerequisite_tree text,
  ge_areas text[],
  CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
 );
