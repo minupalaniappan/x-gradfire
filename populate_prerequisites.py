@@ -16,11 +16,11 @@ def main():
 
   for record in reading_cur:
     subject, number, prerequisites = record
-    print(subject, number)
+    print(subject, number, flush=True)
     try:
       prereq_tree = parse_prereq_text(prerequisites)
     except Exception as e:
-      print('exception', repr(e))
+      print('exception', repr(e), flush=True)
       continue
     prereq_serialized = ''
     if prereq_tree:
