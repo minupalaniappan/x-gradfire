@@ -13,23 +13,30 @@ os.environ['STANFORD_MODELS'] = STANFORD_JARS
 parser = stanford.StanfordParser(model_path=MODEL_PATH)
 
 def find_nearest_parent(np_pos, requirement_node):
-  nearest_parent = requirement_node
-
+  nearest_parent = None
+  
   def traverse(node):
     nonlocal np_pos, nearest_parent
-    node_len = len(node['np_pos'])    
-    if node_len > len(nearest_parent['np_pos']) and np_pos[:node_len] == node['np_pos']:
-      nearest_parent = node
+    node_len = len(node['np_pos'])   
+
+    if np_pos[:node_len] == node['np_pos']:
+      try:
+        if node_len > len(nearest_parent['np_pos']):
+          nearest_parent = node
+      except TypeError: # nearest_parent not set yet
+        nearest_parent = node
 
     for child in node['children']:
       if isinstance(child, dict):
         traverse(child)
-  
-  traverse(requirement_node)
-  
-  if len(np_pos) == len(nearest_parent['np_pos']): 
-    # Parent cannot be same height
-    nearest_parent = None
+
+  if requirement_node['np_pos']:
+    traverse(requirement_node)
+    if nearest_parent and len(np_pos) == len(nearest_parent['np_pos']): 
+      # Parent cannot be same height
+      nearest_parent = None
+  else:
+    nearest_parent = requirement_node
 
   return nearest_parent
 
@@ -38,7 +45,6 @@ def insert_relationship(relationship, np_pos, requirements):
     requirements['relationship'] = relationship
     requirements['np_pos'] = np_pos
     return
-
   parent = find_nearest_parent(np_pos, requirements)
   if not parent: 
     # No suitable parent; set incoming relationship to the root
@@ -80,19 +86,21 @@ def remove_np_pos(requirements):
       remove_np_pos(child)
 
 def flatten_relationships(requirements, parent=None):
-  children = requirements['children']
-  if len(children) == 1:
+  while len(requirements['children']) == 1:
     if parent:
-      parent['children'].append(children[0])
+      parent['children'].append(requirements['children'][0])
       parent['children'].remove(requirements)
-      requirements = children[0]
+      requirements = requirements['children'][0]
       flatten_relationships(parent)
       if isinstance(requirements, tuple):
         return
     else:
-      if isinstance(children[0], dict):
-        requirements['children'] = children[0]['children']
-        requirements['relationship'] = children[0]['relationship']
+      if isinstance(requirements['children'][0], dict):
+        child_rel = requirements['children'][0]['relationship']
+        requirements['children'] = requirements['children'][0]['children']
+        requirements['relationship'] = child_rel
+      else:
+        break
 
   # Flatten immediate children -- can this be refactored so we don't process children twice?
 
@@ -122,13 +130,26 @@ def dedupe(requirements):
   requirements['children'] = deduped_children
   return requirements
 
+def remove_invalidated_leaves(requirements):
+  for invalidator in REQ_LEAF_INVALIDATORS:
+    try:
+      leaf_invalidator_idx = requirements['children'].index(invalidator)
+      requirements['children'].pop(leaf_invalidator_idx) # Remove the invalidator
+      requirements['children'].pop(leaf_invalidator_idx - 1) # and the leaf it invalidates
+    except ValueError:
+      pass
+
 def remove_invalidated_courses(requirements, invalidated_courses):
   valid_children = list()
   for child in requirements['children']:
     if isinstance(child, dict):
       remove_invalidated_courses(child, invalidated_courses)
-      if any(invalidator in child['children'] for invalidator in REQ_LEAF_INVALIDATORS):
-        child['children'] = None
+      try:
+        remove_invalidated_leaves(child)
+      except IndexError:
+        # Child invalidates the last parsed course
+        if valid_children:
+          remove_last_course(valid_children[-1])
 
       if child['children']: # prevents {'children': [], 'relationship': 'or'} from showing up
         valid_children.append(child)
@@ -182,6 +203,7 @@ def parse_requirements(tree, initial_subject=None):
           if child.label() in CONJUNCTION_LABELS:
             relationship = child.leaves()[0]
             insert_relationship(relationship, pos, requirements)
+
       for child in node:
         if node_invalidated or child in invalidated_nodes:
           populate_requirements(child, node_invalidated=True)
@@ -230,7 +252,7 @@ def parse_requirements(tree, initial_subject=None):
         else:
           try:
             parent = find_nearest_parent(pos, requirements)
-            if pos == treepositions[-1] and parent == requirements: # Handles case observed in 
+            if pos == treepositions[-1] and parent == requirements and len(leaves) > 1: # Handles case observed in 
               pos = tree.leaf_treeposition(len(leaves) - 2)
               parent = find_nearest_parent(pos, requirements)
             parent['children'].append(course)
@@ -252,10 +274,24 @@ def parse_requirements(tree, initial_subject=None):
   return requirements, subject, invalidated_courses
 
 def remove_last_course(requirements):
-  if not isinstance(requirements['children'][-1], dict):
-    requirements['children'] = requirements['children'][:-1]
+  try:
+    if not isinstance(requirements['children'][-1], dict):
+      requirements['children'] = requirements['children'][:-1]
+    else:
+      remove_last_course(requirements['children'][-1])
+  except IndexError:
+    pass
+
+def normalize_relationship(requirements):
+  # Default to 'and' relationship for any node with single leaf child
+
+  if len(requirements['children']) == 1 and not isinstance(requirements['children'][0], dict):
+    requirements['relationship'] = 'and'
   else:
-    remove_last_course(requirements['children'][-1])
+    for child in requirements:
+      if isinstance(child, dict):
+        normalize_relationship(child)
+
 
 def parse_prereq_text(text):
   normalized_text = ' '.join([word.strip().lower() for word in text.split()])
@@ -287,5 +323,7 @@ def parse_prereq_text(text):
   
   remove_invalidated_courses(requirements, invalidated_courses)  
   requirements = flatten_relationships(requirements)
+  if requirements:
+    normalize_relationship(requirements)
 
   return requirements
