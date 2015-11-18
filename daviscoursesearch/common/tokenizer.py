@@ -1,6 +1,5 @@
 import re
-from ...common import constants
-import daviscoursesearch.common.constants as const
+from . import constants as const
 
 """
 Normalized query token types:
