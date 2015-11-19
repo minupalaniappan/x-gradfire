@@ -3,8 +3,8 @@
 CREATE DATABASE davis_course_search;
 \c davis_course_search
 
-CREATE TABLE students (id SERIAL PRIMARY KEY, 
-	email text, 
+CREATE TABLE students (id SERIAL PRIMARY KEY,
+	email text,
 	major_id int REFERENCES majors,
 	password text);
 
@@ -40,7 +40,7 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  available_seats smallint,
  instructor_id int REFERENCES instructors(id),
  description text,
- section text, 
+ section text,
  drop_time smallint,
  prerequisites text,
  prerequisite_tree text,
@@ -51,9 +51,16 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
 CREATE TABLE course_prerequisites(course_id int REFERENCES courses,
 prerequisite_course_id int REFERENCES courses);
 
-CREATE TABLE students_completed_courses(student_id int REFERENCES students, 
+CREATE TABLE students_completed_courses(student_id int REFERENCES students,
 course_id int REFERENCES courses,
 CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
+
+CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
+	course_id int REFERENCES courses, -- Optional; certain equivalences have symbolic courses (APCS -> 'ECS TR1')
+	equivalent_course text,
+	equivalence_desc text, -- APCA - ADV PLAC Computer Science A (score: 5) 2.00  P
+	units float,					 -- May break this down into 'code' and 'description'
+	grade text);
 
 CREATE TABLE students_ge_progress(student_id int REFERENCES students,
 ge_area text,
@@ -77,10 +84,10 @@ CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	thursday boolean,
 	friday boolean,
 	saturday boolean,
-	CONSTRAINT unique_meeting UNIQUE (course_id, start_time, 
-		end_time, time_tba, 
-		location, monday, 
-		tuesday, wednesday, 
+	CONSTRAINT unique_meeting UNIQUE (course_id, start_time,
+		end_time, time_tba,
+		location, monday,
+		tuesday, wednesday,
 		thursday, friday, saturday)
 	);
 
@@ -89,5 +96,5 @@ meeting_id int REFERENCES meetings);
 
 CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
 GRANT ALL PRIVILEGES on database davis_course_search to dcs;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs; 
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dcs; 
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dcs;
