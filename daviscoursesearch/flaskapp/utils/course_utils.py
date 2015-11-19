@@ -1,5 +1,5 @@
 from .db_utils import conn as db_conn
-from ..models.tokenizer import tokenize
+from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, RequirementFilters, QueryConditions, filter_conditions_by_name, requirement_filters_by_name
 from ...common import config
 from ...common import constants as const
@@ -43,15 +43,15 @@ def get_instructor_by_id(id):
 
 def get_courses(**filters):
   query = "SELECT * FROM courses"
-  
+
   if filters:
     query += " WHERE "
     comparisons = list()
-    
+
     for column, value in filters.items():
       cmpr = "{0} = %({0})s".format(column)
       comparisons.append(cmpr)
-    
+
     query += ' AND '.join(comparisons) + ';'
 
   yield from course_query(query, filters)
@@ -108,11 +108,11 @@ def courses_for_search_query(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
   _log_search_query(query, tokens)
-  
+
   query_sql_conditions = _sql_conditions_for_tokens(tokens)
   query_sql_ordering = _sql_ordering_for_tokens(tokens)
-  
-  keyword_sql_query = CourseQuery(where_conditions=query_sql_conditions, 
+
+  keyword_sql_query = CourseQuery(where_conditions=query_sql_conditions,
     order_by=query_sql_ordering)
 
   filter_sql_conditions = _sql_conditions_for_filters(request_args)
@@ -123,7 +123,7 @@ def courses_for_search_query(request_args, user_meta, page=1):
     filter_sql_query.subquery = CourseQuery(condition='DISTINCT ON (term_year, term_month, subject, number)')
   else:
     keyword_sql_query.condition = 'DISTINCT ON (term_year, term_month, subject, number)'
-  
+
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.limit = const.COURSES_PER_PAGE
   sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
