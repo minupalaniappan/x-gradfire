@@ -21,7 +21,7 @@ def major_id_for_student_id(user_id):
 
 def units_completed_by_ge_area(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT ge_area, units FROM students_ge_progress 
+  cur.execute("""SELECT ge_area, units FROM students_ge_progress
     WHERE student_id = %s""", (user_id,))
   area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
   for record in cur:
@@ -33,13 +33,13 @@ def units_completed_by_ge_area(user_id):
 def _ge_completion_initial_sum(course_completion_records):
   """
   Returns tuple (
-    area_totals: {'area': count, ...}, 
+    area_totals: {'area': count, ...},
     conflicting_records: [(category_conflicts, record), ...]
     )
 
   by summing GE completion by category and noting conflicts:
-    where one course satisfies two GE areas, 
-    both of which are of the same GE category. 
+    where one course satisfies two GE areas,
+    both of which are of the same GE category.
   """
   conflicting_records = []
   area_totals = {area: 0 for area in const.GE_AREAS}
@@ -47,20 +47,29 @@ def _ge_completion_initial_sum(course_completion_records):
   for record in course_completion_records:
     _, __, ___, units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
+
     for area in ge_areas:
       for category, cat_areas in const.GE_AREAS_BY_CATEGORY.items():
         if area in cat_areas:
           category_counts[category] += 1
+
+    # Domestic Diversity credit counts for both itself and ACGH...
+    if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' in ge_areas:
+      category_counts['Core Literacies'] -= 1
+
     category_conflicts = [cat for cat, count in category_counts.items() if count > 1]
     if category_conflicts:
       conflicting_records.append((category_conflicts, record))
 
     # Add units for non-conflicting categories
+    if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' not in ge_areas:
+      area_totals['American Cultures, Governance & History'] += units_hi
+
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
       for area in ge_areas:
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
           area_totals[area] += units_hi
-  
+
   return (area_totals, conflicting_records)
 
 def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
@@ -75,8 +84,8 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
 
 def store_ge_progress(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses 
-      JOIN students_completed_courses ON courses.id = students_completed_courses.course_id 
+  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses
+      JOIN students_completed_courses ON courses.id = students_completed_courses.course_id
       WHERE students_completed_courses.student_id = %s;""", (user_id,))
 
   area_totals, conflicting_records = _ge_completion_initial_sum(cur.fetchall())
@@ -141,14 +150,14 @@ def _completed_course_ids_for_transcript(transcript_text):
 
     course = None
     try:
-      course = next(get_courses(term_year=int(term.year), 
-        term_month=int(term.session.value), 
-        subject=subject, 
+      course = next(get_courses(term_year=int(term.year),
+        term_month=int(term.session.value),
+        subject=subject,
         number=number))
     except AttributeError as e:
       import ipdb; ipdb.set_trace()
       # Term not parsed yet
-      continue 
+      continue
     except StopIteration as e:
       import ipdb; ipdb.set_trace()
       return
@@ -157,18 +166,18 @@ def _completed_course_ids_for_transcript(transcript_text):
 
   return completed_course_ids
 
-def handle_transcript(user_id, transcript_text):  
+def handle_transcript(user_id, transcript_text):
   completed_course_ids = _completed_course_ids_for_transcript(transcript_text)
   print(completed_course_ids)
   for course_id in completed_course_ids:
     try:
-      query_and_commit("""INSERT INTO students_completed_courses 
-        (student_id, course_id) 
+      query_and_commit("""INSERT INTO students_completed_courses
+        (student_id, course_id)
         VALUES (%s, %s)""", (user_id, course_id))
     except psycopg2.IntegrityError:
       # Course completion already stored; move along
       pass
-    
+
   store_ge_progress(user_id)
 
 

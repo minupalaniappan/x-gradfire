@@ -17,12 +17,12 @@ SUBJECT_CODES_BY_NAME = {
     'Agric Mngt & Range Resources': 'AMR',
     'Agricultural & Envir Chem Grad': 'AGC',
     'Agricultural & Resource Econ': 'ARE',
-    'Agricultural Economics': 'AGE', 
+    'Agricultural Economics': 'AGE',
     'Agricultural Education': 'AED',
     'Agricultural Systems & Envir': 'ASE',
     'Agronomy': 'AGR',
     'American Studies': 'AMS',
-    'Animal Behavior (Graduate Gp)': 'ANB', 
+    'Animal Behavior (Graduate Gp)': 'ANB',
     'Animal Biology': 'ABI',
     'Animal Biology Grad Gp': 'ABG',
     'Animal Genetics': 'ANG',
@@ -209,7 +209,7 @@ SUBJECT_CODES_BY_NAME = {
     'Nutritional Biology (Grad Grp)': 'NUB',
     'Performance Studies (Grad Grp)': 'PFS',
     'Pharmacology-Toxicology (Grad)': 'PTX',
-    'Philosophy': 'PHI', 
+    'Philosophy': 'PHI',
     'Physical Education': 'PHE',
     'Physician Assistant Studies': 'PAS',
     'Physics': 'PHY',
@@ -1583,7 +1583,7 @@ MEETING_DAYS_BY_CHAR = {
     'S': 'saturday'
 }
 
-CAT_MINIMUMS = {'Topical Breadth': 52, 
+CAT_MINIMUMS = {'Topical Breadth': 52,
                 'Core Literacies': 35}
 
 AREA_MINIMUMS = {
@@ -1595,6 +1595,7 @@ AREA_MINIMUMS = {
     'Oral Literacy': 3,
     'Visual Literacy': 3,
     'American Cultures, Governance & History': 6,
+    'Domestic Diversity': 3,
     'World Cultures': 3,
     'Quantitative Literacy': 3,
     'Scientific Literacy': 3
@@ -1607,8 +1608,8 @@ GE_CATEGORIES = [
 
 GE_AREAS_BY_CATEGORY = {
     'Topical Breadth': [
-        'Arts & Humanities', 
-        'Science & Engineering', 
+        'Arts & Humanities',
+        'Science & Engineering',
         'Social Sciences'],
     'Core Literacies': [
        # 'English Composition', (this requirement differs by college)
@@ -1616,6 +1617,7 @@ GE_AREAS_BY_CATEGORY = {
        'Oral Literacy',
        'Visual Literacy',
        'American Cultures, Governance & History',
+       'Domestic Diversity',
        'World Cultures',
        'Quantitative Literacy',
        'Scientific Literacy']
