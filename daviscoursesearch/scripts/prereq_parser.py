@@ -22,18 +22,18 @@ REQ_LEAF_INVALIDATORS = ['equivalent']
 
 def find_nearest_parent(pos, requirement_tree):
   """
-  Returns node in requirement_tree that corresponds to the 
-  nearest parent of node with tree position pos. 
+  Returns node in requirement_tree that corresponds to the
+  nearest parent of node with tree position pos.
 
   Parameters:
-    pos: tuple representing position of node in syntax tree 
+    pos: tuple representing position of node in syntax tree
     requirement_tree: dictionary representation of requirements
   """
   nearest_parent = None
-  
+
   def traverse(node):
     nonlocal pos, nearest_parent
-    node_len = len(node['pos'])   
+    node_len = len(node['pos'])
 
     if pos[:node_len] == node['pos']:
       try:
@@ -48,7 +48,7 @@ def find_nearest_parent(pos, requirement_tree):
 
   if requirement_tree['pos']:
     traverse(requirement_tree)
-    if nearest_parent and len(pos) == len(nearest_parent['pos']): 
+    if nearest_parent and len(pos) == len(nearest_parent['pos']):
       # Parent cannot be same height
       nearest_parent = None
   else:
@@ -58,8 +58,8 @@ def find_nearest_parent(pos, requirement_tree):
 
 def insert_relationship(relationship, pos, requirements):
   """
-  Inserts relationship, located in syntax tree at pos, into requirements tree at 
-  correct position. 
+  Inserts relationship, located in syntax tree at pos, into requirements tree at
+  correct position.
   Parameters:
     relationship: 'and' / 'or'
     pos: tuple, position of relationship in syntax tree
@@ -70,7 +70,7 @@ def insert_relationship(relationship, pos, requirements):
     requirements['pos'] = pos
     return
   parent = find_nearest_parent(pos, requirements)
-  if not parent: 
+  if not parent:
     # No suitable parent; set incoming relationship to the root
     child = requirements.copy()
     requirements['pos'] = pos
@@ -101,8 +101,8 @@ def insert_requirement(requirement, pos, requirements):
 
 def remove_pos(requirements):
   """
-  Removes 'pos' from each node in requirements tree, 
-  because it is irrelevant outside of the parsing logic. 
+  Removes 'pos' from each node in requirements tree,
+  because it is irrelevant outside of the parsing logic.
   """
   requirements.pop('pos', None)
   for child in requirements['children']:
@@ -111,8 +111,8 @@ def remove_pos(requirements):
 
 def flatten_relationships(requirements, parent=None):
   """
-  Flattens relationships in requirements tree by removing redundant 
-  and empty relationships. 
+  Flattens relationships in requirements tree by removing redundant
+  and empty relationships.
   """
   while len(requirements['children']) == 1:
     if parent:
@@ -148,7 +148,7 @@ def flatten_relationships(requirements, parent=None):
 
 def dedupe(requirements):
   """
-  Removes duplicate requirements in requirements tree. 
+  Removes duplicate requirements in requirements tree.
   """
   deduped_children = list()
   for child in requirements['children']:
@@ -186,14 +186,18 @@ def remove_invalidated_courses(requirements, invalidated_courses):
       except IndexError:
         # Child invalidates the last parsed course
         if valid_children:
-          remove_last_course(valid_children[-1])
+          last_child = valid_children[-1]
+          if isinstance(last_child, dict):
+            remove_last_course(valid_children[-1])
+          else:
+            valid_children.pop()
 
       if child['children']: # prevents {'children': [], 'relationship': 'or'} from showing up
         valid_children.append(child)
     elif child not in invalidated_courses:
       valid_children.append(child)
 
-  requirements['children'] = valid_children 
+  requirements['children'] = valid_children
 
 def add_leaf_exception(syntax_tree, leaf_idx, exception_seq):
   """
@@ -201,7 +205,7 @@ def add_leaf_exception(syntax_tree, leaf_idx, exception_seq):
   """
   tree_pos = syntax_tree.leaf_treeposition(leaf_idx)
   # tree[tree_pos[:-2]] always represents leaf's containing phrase. parent() call is necessary
-  # for the next level above, because can't assume that trimming off the tuple 
+  # for the next level above, because can't assume that trimming off the tuple
   # will always yield the correct parent
 
   parent = syntax_tree[tree_pos[:-2]].parent()
@@ -251,9 +255,9 @@ def parse_requirements(tree, initial_subject=None):
           populate_requirements(child)
     else:
       course_number_match = match_course_number(node)
-      if course_number_match: 
+      if course_number_match:
         # Course numbers immediately follow subject names, so try to update
-        # 'subject' when a course number is matched. 
+        # 'subject' when a course number is matched.
         candidate_words, subjects = subject_candidate
         subject_phrase = ' '.join([word.title() for word in candidate_words])
 
@@ -263,8 +267,8 @@ def parse_requirements(tree, initial_subject=None):
           subject = SUBJECT_CODES_BY_NAME.get(subject_phrase)
         elif len(subjects) == 1:
           subject = next(iter(subjects))
-        
-        if subject: 
+
+        if subject:
           # Reset subject candidate once a subject is identified
           subject_candidate = ([], set())
       else:
@@ -285,28 +289,28 @@ def parse_requirements(tree, initial_subject=None):
 
       if subject and course_number_match:
         course_found = True
-        # If no requirement yet, and we've already matched a course number, 
+        # If no requirement yet, and we've already matched a course number,
         course = (subject, course_number_match.normalized_value)
-        if node_invalidated: 
+        if node_invalidated:
           invalidated_courses.append(course)
         else:
           try:
             parent = find_nearest_parent(pos, requirements)
-            if pos == treepositions[-1] and parent == requirements and len(leaves) > 1: # Handles case observed in 
+            if pos == treepositions[-1] and parent == requirements and len(leaves) > 1: # Handles case observed in
               pos = tree.leaf_treeposition(len(leaves) - 2)
               parent = find_nearest_parent(pos, requirements)
             parent['children'].append(course)
           except TypeError:
-            # This occurs when no conjunctions are used in the prerequisite string. 
+            # This occurs when no conjunctions are used in the prerequisite string.
             # Default to AND
-            requirements['children'].append(course)          
+            requirements['children'].append(course)
 
   populate_requirements(tree)
   remove_pos(requirements)
   dedupe(requirements)
-  if not requirements['children']:  
+  if not requirements['children']:
     requirements = None
-  
+
   if invalidated_nodes and not course_found:
     # Invalidates a previous course; -1 used as marker
     invalidated_courses = [-1]
@@ -331,9 +335,20 @@ def normalize_relationship(requirements):
       if isinstance(child, dict):
         normalize_relationship(child)
 
-def parse_prereq_text(text):
+PREREQUISITE_TEXT_MISTAKES = {
+  "it's equivalent": 'its equivalent' # Looking at you, STA 137...
+}
+
+def split_normalize_prereq_text(text):
   normalized_text = ' '.join([word.strip().lower() for word in text.split()])
+  for mistake, correction in PREREQUISITE_TEXT_MISTAKES.items():
+    normalized_text = normalized_text.replace(mistake, correction)
+
   sentence_split = [sentence.strip() for sentence in re.split('\.|;|\(|\)', normalized_text) if sentence.strip()]
+  return sentence_split
+
+def parse_prereq_text(text):
+  sentences = split_normalize_prereq_text(text)
 
   requirements = {
     'relationship': 'and',
@@ -342,12 +357,12 @@ def parse_prereq_text(text):
   starting_subject = None
   invalidated_courses = list()
 
-  for sentence in sentence_split:
+  for sentence in sentences:
     sentence_trees = parser.raw_parse(sentence)
     tree = ParentedTree.convert(next(sentence_trees))
-    
-    (sentence_requirements, 
-    starting_subject, 
+
+    (sentence_requirements,
+    starting_subject,
     sentence_invalidated_courses) = parse_requirements(tree, starting_subject)
     if sentence_invalidated_courses == [-1]:
       # Sentence invalidates previous course
@@ -357,8 +372,8 @@ def parse_prereq_text(text):
 
     if sentence_requirements:
       requirements['children'].append(sentence_requirements)
-  
-  remove_invalidated_courses(requirements, invalidated_courses)  
+
+  remove_invalidated_courses(requirements, invalidated_courses)
   requirements = flatten_relationships(requirements)
   if requirements:
     normalize_relationship(requirements)
