@@ -53,6 +53,7 @@ prerequisite_course_id int REFERENCES courses);
 
 CREATE TABLE students_completed_courses(student_id int REFERENCES students,
 course_id int REFERENCES courses,
+letter_grading boolean,
 CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_course_equivalences(student_id int REFERENCES students,

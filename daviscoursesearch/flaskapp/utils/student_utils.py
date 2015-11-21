@@ -10,9 +10,12 @@ def user_meta_by_id(user_id):
   cur = db_conn.cursor()
   cur.execute("SELECT email, major_id from STUDENTS WHERE id = %s", (user_id,))
   row = cur.fetchone()
-  return { 'id': user_id,
-           'email': row[0],
-           'major_id': row[1] }
+  try:
+    return { 'id': user_id,
+             'email': row[0],
+             'major_id': row[1] }
+  except TypeError:
+    return None
 
 def major_id_for_student_id(user_id):
   cur = db_conn.cursor()
@@ -148,10 +151,11 @@ def _parse_transcript_line(line):
 
 def completed_and_equivalent_courses(transcript_text):
   """
-  Returns tuple (completed_course_ids, course_equivalences)
+  Returns tuple (completed_courses, course_equivalences)
+  completed_courses: [(course_id int, letter_grading boolean)]
   """
   term = None
-  completed_course_ids = list()
+  completed_courses = list()
   course_equivalences = list()
   for line in transcript_text.split('\n'):
     parsed_line = _parse_transcript_line(line)
@@ -186,24 +190,33 @@ def completed_and_equivalent_courses(transcript_text):
         course = next(get_courses(term_year=int(term.year),
           term_month=int(term.session.value),
           subject=subject,
-          number=number))
-        completed_course_ids.append(course['id'])
+          number=number,
+          title=title))
+
+        if grade == 'P' or grade == 'NP':
+          letter_grading = False
+        else:
+          letter_grading = True
+
+        completed_courses.append((course['id'], letter_grading))
       except StopIteration as e:
+        print('Completed course not found', subject, number, term, title)
         continue
 
-  return (completed_course_ids, course_equivalences)
+  return (completed_courses, course_equivalences)
 
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, course_equivalences = completed_and_equivalent_courses(transcript_text)
-  for course_id in completed_course_ids:
+  for course_id, is_letter_grading in completed_course_ids:
     try:
       cur = db_conn.cursor()
       cur.execute("""INSERT INTO students_completed_courses
-        (student_id, course_id)
-        VALUES (%s, %s)""", (user_id, course_id))
+        (student_id, course_id, letter_grading)
+        VALUES (%s, %s, %s)""", (user_id, course_id, is_letter_grading))
     except psycopg2.IntegrityError:
       # Course completion already stored; move along
       pass
+
   for equivalence in course_equivalences:
     try:
       cur = db_conn.cursor()
@@ -211,8 +224,7 @@ def handle_transcript(user_id, transcript_text):
       cur.execute("""INSERT INTO students_course_equivalences
         (student_id, subject, number, course_exists, description, term_year, term_month, units, grade)
         VALUES (%(student_id)s, %(subject)s, %(number)s, %(course_exists)s, %(description)s, %(term_year)s,
-          %(term_month)s, %(units)s, %(grade)s)""", (equivalence))
-
+          %(term_month)s, %(units)s, %(grade)s)""", equivalence)
     except psycopg2.IntegrityError:
       # Equivalence already stored
       pass
