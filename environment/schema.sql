@@ -56,6 +56,10 @@ course_id int REFERENCES courses,
 letter_grading boolean,
 CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
+CREATE TABLE students_tentative_courses(student_id int REFERENCES students,
+course_id int REFERENCES courses
+CONSTRAINT unique_tentative_course UNIQUE (student_id, course_id));
+
 CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
 	subject text,
 	number text,

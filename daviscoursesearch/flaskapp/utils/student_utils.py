@@ -144,18 +144,33 @@ def _parse_transcript_line(line):
   if re.match('[A-Z]', line_split[-1]):
     units, grade = line_split[-2:]
   else:
+    title += ' {}'.format(line_split[-2])
     units = line_split[-1]
     grade = None
 
   return (term, subject, number, title, units, grade, equivalance)
 
-def completed_and_equivalent_courses(transcript_text):
+def parse_transcript(transcript_text):
   """
-  Returns tuple (completed_courses, course_equivalences)
-  completed_courses: [(course_id int, letter_grading boolean)]
+  Returns tuple (completed_courses, tentative_courses, course_equivalences)
+  completed_courses: [(course_id int, letter_grading boolean), ...]
+  tentative_courses: [course_id int, ...]
+  course_equivalences: [
+    {
+      'term_year': int,
+      'term_month': int,
+      'subject': code, str,
+      'number': str,
+      'description': str,
+      'units': str,
+      'grade': str,
+      'course_exists': boolean
+    }, ...
+  ]
   """
   term = None
   completed_courses = list()
+  tentative_courses = list()
   course_equivalences = list()
   for line in transcript_text.split('\n'):
     parsed_line = _parse_transcript_line(line)
@@ -165,7 +180,7 @@ def completed_and_equivalent_courses(transcript_text):
       # Not a completed course or equivalence
       continue
 
-    if not grade or grade == 'NP' or grade == 'F': # Don't store non-complete courses
+    if grade == 'NP' or grade == 'F': # Don't store non-complete courses
       continue
 
     if is_equivalance:
@@ -192,29 +207,39 @@ def completed_and_equivalent_courses(transcript_text):
           subject=subject,
           number=number,
           title=title))
-
-        if grade == 'P' or grade == 'NP':
-          letter_grading = False
+        if not grade:
+          tentative_courses.append(course['id'])
         else:
-          letter_grading = True
+          if grade == 'P' or grade == 'NP':
+            letter_grading = False
+          else:
+            letter_grading = True
 
-        completed_courses.append((course['id'], letter_grading))
+          completed_courses.append((course['id'], letter_grading))
       except StopIteration as e:
         print('Completed course not found', subject, number, term, title)
         continue
 
-  return (completed_courses, course_equivalences)
+  return (completed_courses, tentative_courses, course_equivalences)
 
 def handle_transcript(user_id, transcript_text):
-  completed_course_ids, course_equivalences = completed_and_equivalent_courses(transcript_text)
+  completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
+  cur = db_conn.cursor()
   for course_id, is_letter_grading in completed_course_ids:
     try:
-      cur = db_conn.cursor()
       cur.execute("""INSERT INTO students_completed_courses
         (student_id, course_id, letter_grading)
         VALUES (%s, %s, %s)""", (user_id, course_id, is_letter_grading))
     except psycopg2.IntegrityError:
       # Course completion already stored; move along
+      pass
+
+  for course_id in tentative_course_ids:
+    try:
+      cur.execute("""INSERT INTO students_tentative_courses (student_id, course_id)
+        VALUES (%s, %s)""", (user_id, course_id))
+    except psycopg2.IntegrityError:
+      # Duplicate; move on
       pass
 
   for equivalence in course_equivalences:
