@@ -56,11 +56,15 @@ course_id int REFERENCES courses,
 CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
-	course_id int REFERENCES courses, -- Optional; certain equivalences have symbolic courses (APCS -> 'ECS TR1')
-	equivalent_course text,
-	equivalence_desc text, -- APCA - ADV PLAC Computer Science A (score: 5) 2.00  P
-	units float,					 -- May break this down into 'code' and 'description'
-	grade text);
+	subject text,
+	number text,
+	course_exists boolean,
+	description text, -- APCA - ADV PLAC Computer Science A (score: 5) 2.00  P
+	term_year int,				 -- May break this down into 'code' and 'description'
+	term_month int,
+	units float,
+	grade text,
+	CONSTRAINT unique_course_equivalence UNIQUE (student_id, subject, number, term_year, term_month));
 
 CREATE TABLE students_ge_progress(student_id int REFERENCES students,
 ge_area text,
