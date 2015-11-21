@@ -88,8 +88,8 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
 def store_ge_progress(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses
-      JOIN students_completed_courses ON courses.id = students_completed_courses.course_id
-      WHERE students_completed_courses.student_id = %s;""", (user_id,))
+      JOIN students_completed_courses scc ON courses.id = scc.course_id AND
+      scc.student_id = %s AND scc.letter_grading;""", (user_id,))
 
   area_totals, conflicting_records = _ge_completion_initial_sum(cur.fetchall())
   # Resolve category conflicts by adding units into area with minimum units completed
