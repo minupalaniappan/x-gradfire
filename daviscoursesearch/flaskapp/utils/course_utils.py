@@ -120,9 +120,9 @@ def courses_for_search_query(request_args, user_meta, page=1):
   filter_sql_query = CourseQuery(where_conditions=filter_sql_conditions)
   if filter_requirement_query:
     filter_sql_query = filter_requirement_query.merge(filter_sql_query)
-    filter_sql_query.subquery = CourseQuery(condition='DISTINCT ON (term_year, term_month, subject, number)')
+    filter_sql_query.subquery = CourseQuery(condition='DISTINCT ON (term_year, term_month, subject, number, title)')
   else:
-    keyword_sql_query.condition = 'DISTINCT ON (term_year, term_month, subject, number)'
+    keyword_sql_query.condition = 'DISTINCT ON (term_year, term_month, subject, number, title)'
 
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.limit = const.COURSES_PER_PAGE

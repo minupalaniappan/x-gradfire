@@ -2,7 +2,7 @@ from ...common import constants as const
 from copy import deepcopy
 
 class CourseQuery(object):
-  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='', 
+  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='',
     where_conditions=(), order_by=(), limit=None, offset=None):
     """
     Parameters:
@@ -82,7 +82,7 @@ class CourseQuery(object):
       subquery_sql, subquery_vals = self.subquery.sql_and_values()
       values += subquery_vals
       from_ = '({}) as {}'.format(subquery_sql, self.table_alias)
-    
+
     query = 'SELECT {} {} FROM {}'.format(self.condition, ','.join(self.fields), from_)
     if self.join:
       query += ' JOIN {}'.format(self.join[0])
@@ -93,18 +93,22 @@ class CourseQuery(object):
       condition_values = list()
       for condition in self.where_conditions:
         try:
-          sql, value = condition
-          if isinstance(value, CourseQuery): 
+          sql, corresp_values = condition
+          if isinstance(corresp_values, CourseQuery):
             # Value is a subquery; format its sql and add its values in order
-            subquery_sql, subquery_vals = value.sql_and_values()
+            subquery_sql, subquery_vals = corresp_values.sql_and_values()
             sql = sql.replace('%s', subquery_sql)
             condition_values += subquery_vals
           else:
             # Let psycopg handle all other types
-            condition_values.append(value)
+            if isinstance(corresp_values, str):
+              condition_values.append(corresp_values)
+            else:
+              # Assume corresp_values is iterable and can be added to a list
+              condition_values += corresp_values
 
           sql_conditions.append(sql)
-        except ValueError: 
+        except ValueError:
           # where condition is sql-only; add it to sql_conditions
           if isinstance(condition, str):
             sql_conditions.append(condition)
@@ -122,13 +126,13 @@ class CourseQuery(object):
 
     if self.offset:
       query += ' OFFSET {}'.format(self.offset)
-    
-    
+
+
     return (query, values)
 
 class Course(object):
     def __init__(self, term_year=None, term_month=None, crn=None, units_low=None, units_hi=None,
-        subject=None, max_enrollment=None, number=None, title=None, available_seats=None, 
+        subject=None, max_enrollment=None, number=None, title=None, available_seats=None,
         instructor_id=None, description=None, section=None, drop_time=None, prerequesites=None):
         self.term_year = term_year
         self.term_month = term_month
@@ -155,11 +159,11 @@ class FilterConditions(object):
         ge_area_seq = ge_areas.split(',,')
         array_elements = ','.join(['%s' for a in ge_area_seq])
         return ('ARRAY[{}]::text[] && courses.ge_areas'.format(array_elements), ge_area_seq)
-    
+
     @classmethod
     def term_year(cls, year):
         return ('term_year = %s', year)
-    
+
     @classmethod
     def term_month(cls, term_month):
         return ('term_month = %s', term_month)
@@ -172,10 +176,10 @@ filter_conditions_by_name = {
 
 """
 SELECT * from courses c1  # support table alias
-    JOIN major_courses mc ON mc.major_id = 9 AND mc.course_number = c1.number AND mc.course_subject = c1.subject 
-WHERE NOT EXISTS 
-    (SELECT 1 FROM courses c2 
-        JOIN students_completed_courses scc on scc.course_id = c2.id 
+    JOIN major_courses mc ON mc.major_id = 9 AND mc.course_number = c1.number AND mc.course_subject = c1.subject
+WHERE NOT EXISTS
+    (SELECT 1 FROM courses c2
+        JOIN students_completed_courses scc on scc.course_id = c2.id
     WHERE c1.subject = c2.subject AND c1.number = c2.number);
 """
 class RequirementFilters(object):
@@ -183,7 +187,7 @@ class RequirementFilters(object):
     def satisfy_ge(cls, user_meta):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
-            join=("""students_ge_progress sgp ON sgp.student_id = %s 
+            join=("""students_ge_progress sgp ON sgp.student_id = %s
                 AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),
             order_by=('sgp.units ASC',))
     @classmethod
@@ -191,15 +195,15 @@ class RequirementFilters(object):
         exclude_completed_courses_query = CourseQuery(
             fields=('1',),
             table_alias='c2',
-            join=("""students_completed_courses scc 
+            join=("""students_completed_courses scc
                 ON scc.student_id = %s AND scc.course_id = c2.id""", user_meta['id']),
             where_conditions=['c1.subject = c2.subject', 'c1.number = c2.number']
             )
         return CourseQuery(
             table_alias='c1',
-            join=("""major_courses mc ON 
+            join=("""major_courses mc ON
                 mc.major_id = %s
-                    AND mc.course_number = c1.number 
+                    AND mc.course_number = c1.number
                     AND mc.course_subject = c1.subject""", user_meta['major_id']),
             where_conditions=[('NOT EXISTS (%s)', exclude_completed_courses_query)]
             )
@@ -212,15 +216,15 @@ requirement_filters_by_name = {
 class QueryConditions(object):
     @classmethod
     def condition_for_token(cls, token):
-        return query_conditions_by_token_type[token.type](token) 
+        return query_conditions_by_token_type[token.type](token)
 
     @classmethod
     def crn(cls, token):
         return ('crn = %s', token.normalized_value)
-        
+
     @classmethod
     def course_number(cls, token):
-        return ('number = %s', token.normalized_value)
+        return ('left(number, %s) = %s', (len(token.normalized_value), token.normalized_value))
 
     @classmethod
     def subject(cls, token):
@@ -245,5 +249,5 @@ query_conditions_by_token_type = {
     'subject': QueryConditions.subject,
     'term_year': QueryConditions.term_year,
     'term_month': QueryConditions.term_month,
-    'unit': QueryConditions.unit 
+    'unit': QueryConditions.unit
 }
