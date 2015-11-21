@@ -6,3 +6,4 @@ dist
 build
 .sass-cache
 .ipynb_checkpoints
+*.ipynb
