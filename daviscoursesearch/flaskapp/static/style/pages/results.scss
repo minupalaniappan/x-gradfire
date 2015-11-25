@@ -1,0 +1,25 @@
+#filters {
+  @include col(3);
+  padding: 0 20px;
+  background-color: $uc-warm-gray-1;
+  height: 100%;
+  display: table-cell;
+}
+
+#results {
+  @include col(9);
+  display: table-cell;
+  overflow: hidden
+}
+
+#pagination > li {
+  list-style-type: none;
+  display: inline
+}
+
+#results_list > li {
+  height: 60px;
+  padding: 10px;
+  border-bottom: 1px solid $uc-warm-gray-1;
+  list-style-type: none
+}

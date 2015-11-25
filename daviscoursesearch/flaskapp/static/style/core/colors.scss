@@ -1,2 +1,22 @@
-$davis-blue: #4894F9;
-$davis-gold: #FFD83A;
+// http://brand.universityofcalifornia.edu/guidelines/color.html
+$uc-blue: rgb(18, 149, 216);
+$uc-gold: rgb(255, 181, 17);
+$uc-blue-dark: rgb(0, 85, 129);
+$uc-blue-light: rgb(114, 205, 244);
+$uc-gold-light: rgb(255, 210, 0);
+$uc-gold-lighter: rgb(255, 229, 82);
+$uc-gray: rgb(124, 126, 127);
+$uc-warm-gray-8: rgb(143, 136, 132);
+$uc-warm-gray-3: rgb(190, 182, 175);
+$uc-warm-gray-1: rgb(219, 213, 205);
+$uc-metallic-gold: rgb(180, 151, 90);
+$uc-teal: rgb(0, 119, 139);
+$uc-teal-light: rgb(0, 163, 173);
+$uc-pink: rgb(228, 76, 154);
+$uc-pink-light: rgb(255, 178, 224);
+$uc-orange: rgb(255, 110, 27);
+$uc-orange-light: rgb(255, 143, 40);
+
+body {
+  background-color: white;
+}

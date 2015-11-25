@@ -1,0 +1,21 @@
+#course_summary {
+  border-bottom: 1px solid $uc-warm-gray-8;
+  @extend .clearfix;
+}
+
+#course_title {
+  @include col(2);
+  float: left;
+}
+#course_meta {
+  @include col(6);
+  float: left;
+}
+
+.course_meta_row {
+  display: table;
+}
+
+.course_meta_row > div {
+  display: table-cell;
+}

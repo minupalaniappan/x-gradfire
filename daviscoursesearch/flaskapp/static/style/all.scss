@@ -1,5 +1,12 @@
+// Core
+@import 'core/reset.scss';
 @import 'core/colors.scss';
 @import 'core/fonts.scss';
 @import 'core/grid.scss';
-@import 'core/reset.scss';
+@import 'core/layout.scss';
 
+// Pages
+@import 'pages/home.scss';
+@import 'pages/results.scss';
+@import 'pages/course.scss';
+@import 'pages/profile.scss';

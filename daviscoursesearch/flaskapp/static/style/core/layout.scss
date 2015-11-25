@@ -1,0 +1,45 @@
+// Header
+header {
+  height: 50px;
+  line-height: 50px;
+  padding: 0 30px;
+  background-color: rgba($uc-warm-gray-1, 0.5);
+  border-bottom: 1px solid black;
+  overflow: hidden;
+  @extend .clearfix;
+}
+
+#branding {
+  @include col(4);
+  float: left;
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 2.4em;
+  font-size: 24px
+}
+
+#search {
+  @include col(6);
+  float: left
+}
+
+#user_actions {
+  @include col(2);
+  float: left;
+  text-align: right
+}
+
+// Body
+#main {
+  overflow: auto;
+  display: table;
+  padding: 30px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+// Footer
+footer {
+  border-top: 1px solid $uc-warm-gray-8;
+  padding: 10px;
+}

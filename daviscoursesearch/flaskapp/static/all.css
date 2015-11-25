@@ -1,0 +1,211 @@
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline; }
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block; }
+
+body {
+  line-height: 1; }
+
+ol, ul {
+  list-style: none; }
+
+blockquote, q {
+  quotes: none; }
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: '';
+  content: none; }
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0; }
+
+a {
+  text-decoration: none; }
+
+.clearfix:after, header:after, #course_summary:after {
+  content: "";
+  display: table;
+  clear: both; }
+
+body {
+  background-color: white; }
+
+@font-face {
+  font-family: Proxima-Bold;
+  src: url(fonts/PNBOLD.otf); }
+@font-face {
+  font-family: Proxima-Light;
+  src: url(fonts/PNLIGHT.otf); }
+@font-face {
+  font-family: Proxima-Regular;
+  src: url(fonts/PNREGULAR.otf); }
+@font-face {
+  font-family: Proxima-SemiBold;
+  src: url(fonts/PNSEMIBOLD.otf); }
+html {
+  font-family: "Proxima-Regular", sans-serif; }
+
+header {
+  height: 50px;
+  line-height: 50px;
+  padding: 0 30px;
+  background-color: rgba(219, 213, 205, 0.5);
+  border-bottom: 1px solid black;
+  overflow: hidden; }
+
+#branding {
+  width: 33.33333%;
+  float: left;
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 2.4em;
+  font-size: 24px; }
+
+#search {
+  width: 50%;
+  float: left; }
+
+#user_actions {
+  width: 16.66667%;
+  float: left;
+  text-align: right; }
+
+#main {
+  overflow: auto;
+  display: table;
+  padding: 30px;
+  box-sizing: border-box;
+  width: 100%; }
+
+footer {
+  border-top: 1px solid #8f8884;
+  padding: 10px; }
+
+#filters {
+  width: 25%;
+  padding: 0 20px;
+  background-color: #dbd5cd;
+  height: 100%;
+  display: table-cell; }
+
+#results {
+  width: 75%;
+  display: table-cell;
+  overflow: hidden; }
+
+#pagination > li {
+  list-style-type: none;
+  display: inline; }
+
+#results_list > li {
+  height: 60px;
+  padding: 10px;
+  border-bottom: 1px solid #dbd5cd;
+  list-style-type: none; }
+
+#course_summary {
+  border-bottom: 1px solid #8f8884; }
+
+#course_title {
+  width: 16.66667%;
+  float: left; }
+
+#course_meta {
+  width: 50%;
+  float: left; }
+
+.course_meta_row {
+  display: table; }
+
+.course_meta_row > div {
+  display: table-cell; }
+
+/* Common */
+.profile_heading {
+  font-family: 'Proxima-SemiBold'; }
+
+/* Student summary */
+#student_summary {
+  border-bottom: 1px solid #8f8884; }
+
+/* Requirement progress */
+#progress {
+  width: 50%;
+  display: table;
+  float: left; }
+
+#progress_heading {
+  font-family: 'Proxima-SemiBold'; }
+
+.req_container {
+  display: table-row;
+  position: relative; }
+
+.req_progress {
+  width: 58.33333%;
+  height: 50px;
+  display: inline-block;
+  position: relative; }
+
+.progress_range {
+  height: 100%;
+  width: 100%;
+  opacity: 0.3;
+  position: absolute;
+  display: inline-block;
+  background-color: #abcdff; }
+
+.visual_progress {
+  height: 100%;
+  position: absolute;
+  display: inline-block;
+  background-color: #0042a6; }
+
+.unit_count {
+  width: 25%;
+  display: table-cell; }
+
+.ge_area_title {
+  width: 16.66667%;
+  display: table-cell;
+  z-index: 10;
+  font-size: 14px;
+  text-decoration: none;
+  vertical-align: middle; }
+
+.ge_area_title a {
+  text-decoration: none;
+  vertical-align: middle; }
+
+/* Added courses */
+#added_courses {
+  width: 50%;
+  float: left; }
+
+/*# sourceMappingURL=all.css.map */

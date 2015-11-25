@@ -1,0 +1,50 @@
+<!doctype html>
+<head>
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='all.css') }}">
+	<title>Davis Course Club</title>
+</head>
+<body>
+  <header>
+    <div id="branding">
+      <a href="/" id="home"><span>Davis</span> Course Club</a>
+    </div>
+    <div id="search">
+      <form id="searchform" action="/search">
+        {% if '1' in request.args.getlist('satisfy_major') %}
+          <input type="hidden" name="satisfy_major" value="1" />
+        {% endif %}
+
+        {% if '1' in request.args.getlist('satisfy_my_ge') %}
+          <input type="hidden" name="satisfy_my_ge" value="1" />
+        {% endif %}
+
+        <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
+          {% for year in range(2008, 2017) %}
+            <option
+              {% if request.args.get('term_year', '')|string == year|string %} selected {% endif %} value="{{ year }}">
+              {{ year }}
+            </option>
+          {% endfor %}
+        </select>
+        <select name="term_month" onchange="document.getElementById('search_form').submit()">
+          {% for month, session in sessions.items() %}
+            <option {% if request.args.get('term_month', '')|string == month|string %} selected {% endif %}
+            value="{{ month }}">{{ session.title() }}</option>
+          {% endfor %}
+        </select>
+        <input type="text" name="q" value = "{{ request.args.get('q', '') }}" class = "searchkeyword">
+      </form>
+    </div>
+    <div id="user_actions">
+      {% if 'user_id' in session %}
+      <a href="/profile">Profile</a>
+      <span>|</span>
+      <a href="/logout">Logout</a>
+      {% else %}
+      <a id="login" href="/login">Login</a>
+      <span>|</span>
+      <a id="join" href="/join">Join</a>
+      {% endif %}
+    </div>
+  </header>
+  <section id="main">

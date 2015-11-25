@@ -1,4 +1,20 @@
-<!doctype html>
-<title>{{course['title']}}</title>
-<p>This is course crn = {{course['crn']}}</p>
-<p>The description is {{course['description']}}</p>
+{% include 'header.html' %}
+<section id="course_summary">
+  <div id="course_title">
+    <p>{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
+    <p>{{ course['title'] }}</p>
+  </div>
+  <div id="course_meta">
+    <div class="course_meta_row">
+      <div>
+        <span>"{{ course['description'] }}"</span>
+      </div>
+      <div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="course_sections">
+todo show all my sections
+</section>
+{% include 'footer.html' %}

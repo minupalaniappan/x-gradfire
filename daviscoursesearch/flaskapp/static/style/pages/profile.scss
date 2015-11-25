@@ -1,0 +1,75 @@
+/* Common */
+.profile_heading {
+  font-family: 'Proxima-SemiBold';
+}
+
+/* Student summary */
+#student_summary {
+  border-bottom: 1px solid $uc-warm-gray-8;
+}
+
+/* Requirement progress */
+#progress {
+  @include col(6);
+  display: table;
+  float: left
+}
+
+#progress_heading {
+  font-family: 'Proxima-SemiBold';
+}
+
+.req_container {
+  display: table-row;
+  position: relative
+}
+
+.req_progress {
+  @include col(7);
+  height: 50px;
+  display: inline-block;
+  position: relative;
+}
+
+.progress_range {
+  height: 100%;
+  width: 100%;
+  opacity: 0.3;
+  position: absolute;
+  display: inline-block;
+  background-color: #abcdff;
+}
+
+.visual_progress {
+  height: 100%;
+  position: absolute;
+  display: inline-block;
+  background-color: #0042a6;
+}
+
+.unit_count {
+  @include col(3);
+  display: table-cell;
+}
+
+.ge_area_title {
+  @include col(2);
+  display: table-cell;
+  z-index: 10;
+  font-size: 14px;
+  text-decoration: none;
+  vertical-align: middle
+}
+
+.ge_area_title a {
+  text-decoration: none;
+  vertical-align: middle
+}
+
+/* Added courses */
+
+#added_courses {
+  @include col(6);
+  float: left;
+
+}

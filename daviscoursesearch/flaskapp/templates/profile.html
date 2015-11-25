@@ -1,32 +1,25 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='root-hackathon.css') }}">
-
-</head>
-<body>
-<div class = "headerbar">
-    <div>
-    <a href="/" id="home"><p class = "headerbarfont"><span style = "font-family: Proxima-Semibold">Davis</span> Course Club</p></a>
+{% include 'header.html' %}
+  <section id="student_summary">
+    <p id="student_name">John Smith</p>
+    <p id="major">Computer Science, B.S. (L&amp;S)</p>
+    <p id="standing">Sophomore Standing</p>
+  </section>
+  <section id="content">
+    <div id="progress">
+      <p class="profile_heading">Progress</p>
+      {% for area, req in ge_req_progress.items() %}
+      <div class="req_container">
+          <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a>
+          <div class="req_progress">
+            <div class="progress_range"></div>
+            <div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div>
+          </div>
+          <span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span>
+      </div>
+      {% endfor %}
     </div>
-    <div id="user_actions">
-      {% if 'user_id' in session %}
-      <a href="/profile">Profile</a>
-      <span>|</span>
-      <a href="/logout">Logout</a> 
-      {% else %}
-      <a id="login" href="/login">Login</a>
-      <span>|</span>
-      <a id="join" href="/join">Join</a>
-      {% endif %}
+    <div id="added_courses">
+      <p class="profile_heading">Added Courses</p>
     </div>
-  </div>
-<div id="profile_content">
-  <div><span style="font-weight: bold">{{ user_meta['email'] }}'s</span> profile
-  <p><a href="/transcript_upload">Upload Transcript</a></p></div>
-{% for area, req in ge_req_progress.items() %}
-  <div class="req_container"><span class="ge_area_title"><a href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a></span><div class="req_progress"><div class="progress_range"></div><div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div></div><span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span></div>
-{% endfor %}
-</div>
-</body>
-</html>
+  </section>
+{% include 'footer.html' %}
