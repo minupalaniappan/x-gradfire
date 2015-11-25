@@ -13,9 +13,12 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
+def render_with_context(template, **kwargs):
+    return render_template(template, sessions=const.VALID_SESSIONS, **kwargs)
+
 @app.route("/")
 def home():
-    return render_template('index.html')
+    return render_with_context('index.html', )
 
 @app.route('/logout')
 def logout():
@@ -41,17 +44,17 @@ def search():
     request_args = request.args.to_dict()
     if not 'term_year' in request_args:
         request_args['term_year'], request_args['term_month'] = const.ACTIVE_TERM
-    
+
     user_meta = user_meta_by_id(session.get('user_id'))
     courses, count = courses_for_search_query(request_args, user_meta, page=int(page))
     for course in courses:
-        course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], crn=course['crn'])
-    pages = [paginate_link(i + 1) for i in    
+        course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], subject=course['subject'], number=course['number'])
+    pages = [paginate_link(i + 1) for i in
         range(math.ceil(count / const.COURSES_PER_PAGE))]
     return render_template('results.html', request_args=request_args, pages=pages, sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
-    
-@app.route('/course/<int:term_year>/<session>/<crn>')
-def course(term_year=None, session=None, crn=None):
+
+@app.route('/course/<int:term_year>/<session>/<subject>/<number>')
+def course(term_year=None, session=None, subject=None, number=None):
     term_month=None
     try:
         term_month = const.TERM_MONTH_BY_SESSION[session]
@@ -59,9 +62,9 @@ def course(term_year=None, session=None, crn=None):
         # TODO return 400 bad req
         pass
 
-    courses = get_courses(term_year=term_year, term_month=term_month, crn=crn)
+    courses = get_courses(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
     try:
-        return render_template('course.html', course=next(courses))
+        return render_with_context('course.html', course=next(courses))
     except StopIteration:
         # TODO return 404
         pass
@@ -86,7 +89,7 @@ def _progress_color(completion):
     elif completion < 1:
         color = '#90ff00'
     elif completion == 1:
-        color = '#00ab00'   
+        color = '#00ab00'
     return color
 
 @app.route("/profile")
@@ -95,7 +98,7 @@ def profile():
         return redirect(url_for('login'))
 
     ge_req_progress = units_completed_by_ge_area(session['user_id'])
-    
+
     for area, units in ge_req_progress.items():
         min_units = const.AREA_MINIMUMS[area]
         try:
@@ -112,7 +115,7 @@ def profile():
 
     user_meta = user_meta_by_id(session['user_id'])
     # add completiton ratio
-    return render_template('profile.html', user_meta=user_meta, ge_req_progress=sorted_progress)
+    return render_with_context('profile.html', user_meta=user_meta, ge_req_progress=sorted_progress)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
