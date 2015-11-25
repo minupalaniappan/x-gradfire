@@ -7,6 +7,7 @@ from datetime import datetime
 import json
 import logging
 import os
+import psycopg2
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
