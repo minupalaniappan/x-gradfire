@@ -1,5 +1,6 @@
 from ...common import constants as const
 from copy import deepcopy
+import collections
 
 class CourseQuery(object):
   def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='',
@@ -100,12 +101,10 @@ class CourseQuery(object):
             sql = sql.replace('%s', subquery_sql)
             condition_values += subquery_vals
           else:
-            # Let psycopg handle all other types
-            if isinstance(corresp_values, str):
-              condition_values.append(corresp_values)
-            else:
-              # Assume corresp_values is iterable and can be added to a list
+            if isinstance(corresp_values, collections.Iterable) and not isinstance(corresp_values, str):
               condition_values += corresp_values
+            else:
+              condition_values.append(corresp_values)
 
           sql_conditions.append(sql)
         except ValueError:
