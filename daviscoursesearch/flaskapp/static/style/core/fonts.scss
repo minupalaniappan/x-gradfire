@@ -3,10 +3,10 @@
   font-size: $sizeValue + rem;
 }
 
-@font-face {font-family: Proxima-Bold; src: url(fonts/PNBOLD.otf);}
-@font-face {font-family: Proxima-Light; src: url(fonts/PNLIGHT.otf);}
-@font-face {font-family: Proxima-Regular; src: url(fonts/PNREGULAR.otf);}
-@font-face {font-family: Proxima-SemiBold; src: url(fonts/PNSEMIBOLD.otf);}
+@font-face {font-family: Proxima-Bold; src: url(../fonts/PNBOLD.otf);}
+@font-face {font-family: Proxima-Light; src: url(../fonts/PNLIGHT.otf);}
+@font-face {font-family: Proxima-Regular; src: url(../fonts/PNREGULAR.otf);}
+@font-face {font-family: Proxima-SemiBold; src: url(../fonts/PNSEMIBOLD.otf);}
 
 $main-font-family: 'Proxima-Regular', sans-serif !default;
 

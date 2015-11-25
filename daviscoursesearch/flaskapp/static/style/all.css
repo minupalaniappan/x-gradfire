@@ -58,16 +58,16 @@ body {
 
 @font-face {
   font-family: Proxima-Bold;
-  src: url(fonts/PNBOLD.otf); }
+  src: url(../fonts/PNBOLD.otf); }
 @font-face {
   font-family: Proxima-Light;
-  src: url(fonts/PNLIGHT.otf); }
+  src: url(../fonts/PNLIGHT.otf); }
 @font-face {
   font-family: Proxima-Regular;
-  src: url(fonts/PNREGULAR.otf); }
+  src: url(../fonts/PNREGULAR.otf); }
 @font-face {
   font-family: Proxima-SemiBold;
-  src: url(fonts/PNSEMIBOLD.otf); }
+  src: url(../fonts/PNSEMIBOLD.otf); }
 html {
   font-family: "Proxima-Regular", sans-serif; }
 
