@@ -4,6 +4,7 @@ CREATE DATABASE davis_course_search;
 \c davis_course_search
 
 CREATE TABLE students (id SERIAL PRIMARY KEY,
+	name text,
 	email text,
 	major_id int REFERENCES majors,
 	password text);
