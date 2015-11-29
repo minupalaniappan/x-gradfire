@@ -17,6 +17,14 @@ def user_meta_by_id(user_id):
   except TypeError:
     return None
 
+def user_is_admin(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT is_admin FROM students WHERE id = %s", (user_id,))
+  try:
+    return cur.fetchone()[0]
+  except TypeError:
+    return None
+
 def major_id_for_student_id(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))

@@ -2,5 +2,8 @@
     <footer>
       <p>Davis Course Search is not affiliated with the University of California</p>
     </footer>
+    {% for script in footer_scripts %}
+      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) }}"></script>
+    {% endfor %}
   </body>
 </html>

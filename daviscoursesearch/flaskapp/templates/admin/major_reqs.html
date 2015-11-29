@@ -1,0 +1,50 @@
+{% set header_styles = ['admin.css'] %}
+{% include 'header.html' %}
+<label for="major">Major: </label>
+<select name="major">
+    {% for id, name in majors_by_id %}
+    <option value="{{ id }}">{{ name }}</option>
+    {% endfor %}
+</select>
+
+<div id="requirements">
+  <a id="add_root_req" href="javascript: void(0)">Add Group</a>
+</div>
+
+<div class="group req_item" id="group_template" style="display: none">
+  <div>
+    <a class="remove_self" href="javascript: void(0)">(-)</a>
+    <input type="text" class="group_name" value="Group name" />
+    <a href="javascript: void(0)" class="rel rel_on">AND</a>
+    <span> / </span>
+    <a href="javascript: void(0)" class="rel rel_off">OR</a>
+  </div>
+  <div>
+    <label>Min. courses: </label><input type="text" size="2" />
+  </div>
+  <div>
+    <label>Units: </label><input type="text" size="2" /> - <input type="text" size="2" />
+  </div>
+  <div class="children">
+    <div>
+      <a class="add_course" href="javascript: void(0)">Add Course</a>
+      <span> / </span>
+      <a class="add_group" href="javascript: void(0)">Add Group</a>
+    </div>
+    <div class="children_contents">
+    </div>
+  </div>
+</div>
+
+<div class="course req_item" id="course_template" style="display: none">
+  <a class="remove_self" href="javascript: void(0)">(-)</a>
+  <select>
+    {% for subject in subjects %}
+      <option>{{ subject }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" value="Number" size="6" />
+</div>
+
+{% set footer_scripts = ['major_req_input.js'] %}
+{% include 'footer.html' %}

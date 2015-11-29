@@ -1,7 +1,8 @@
 from collections import OrderedDict
-from flask import Flask, render_template, request, redirect, session, url_for
-from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id
+from flask import Flask, abort, render_template, request, redirect, session, url_for
+from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin
 from .utils.course_utils import courses_for_search_query, get_courses
+from .utils.major_utils import majors_by_id
 from ..common.config import secret_key
 from ..common import constants as const
 import urllib.parse
@@ -20,6 +21,15 @@ def render_with_context(template, **kwargs):
 def home():
     return render_with_context('index.html', )
 
+@app.route("/admin/major_reqs")
+def admin():
+    if user_is_admin(session.get('user_id')):
+        return render_with_context('admin/major_reqs.html',
+            majors_by_id=majors_by_id(),
+            subjects=const.SUBJECTS)
+    else:
+        abort(404)
+
 @app.route('/logout')
 def logout():
     session.pop('user_id')
@@ -29,7 +39,7 @@ def logout():
 def login():
     if request.method == 'GET':
         if 'user_id' not in session:
-            return render_template('login.html')
+            return render_with_context('login.html')
     else:
         email = request.form['email']
         user_id = user_id_by_email(email)
@@ -51,7 +61,7 @@ def search():
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], subject=course['subject'], number=course['number'])
     pages = [paginate_link(i + 1) for i in
         range(math.ceil(count / const.COURSES_PER_PAGE))]
-    return render_template('results.html', request_args=request_args, pages=pages, sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
+    return render_with_context('results.html', request_args=request_args, pages=pages, sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):
@@ -72,7 +82,7 @@ def course(term_year=None, session=None, subject=None, number=None):
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 def transcript_upload():
     if request.method == 'GET':
-        return render_template('transcript_upload.html')
+        return render_with_context('transcript_upload.html')
     else:
         transcript = request.form['transcript']
         user_id = session['user_id']
