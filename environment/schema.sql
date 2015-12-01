@@ -15,8 +15,10 @@ course_id REFERENCES courses);
 CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
 
 CREATE TABLE majors(id SERIAL PRIMARY KEY,
-name text,
-units int);
+	name text,
+  variant text,
+  requirements_json text,
+	CONSTRAINT unique_major_variants UNIQUE (name, variant));
 
 CREATE TABLE major_courses(major_id int REFERENCES majors,
 course_number text,

@@ -2,7 +2,7 @@ from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
 from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin
 from .utils.course_utils import courses_for_search_query, get_courses
-from .utils.major_utils import majors_by_id
+from .utils.major_utils import majors_by_id, get_major_reqs, store_major_reqs
 from ..common.config import secret_key
 from ..common import constants as const
 import urllib.parse
@@ -21,9 +21,16 @@ def render_with_context(template, **kwargs):
 def home():
     return render_with_context('index.html', )
 
-@app.route("/admin/major_reqs")
+@app.route("/admin/api/major_reqs_by_id")
+def major_reqs_by_id():
+    if user_is_admin(session.get('user_id')):
+        return get_major_reqs(request.args.get('major_id'))
+
+@app.route("/admin/major_reqs", methods=['GET', 'POST'])
 def admin():
     if user_is_admin(session.get('user_id')):
+        if request.method == 'POST':
+            store_major_reqs(request.form['major_id'], request.form['major_req_json'])
         return render_with_context('admin/major_reqs.html',
             majors_by_id=majors_by_id(),
             subjects=const.SUBJECTS)
