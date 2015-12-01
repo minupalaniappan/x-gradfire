@@ -2,7 +2,7 @@ from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
 from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin
 from .utils.course_utils import courses_for_search_query, get_courses
-from .utils.major_utils import majors_by_id, get_major_reqs, store_major_reqs
+from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key
 from ..common import constants as const
 import urllib.parse
@@ -15,7 +15,9 @@ app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
 def render_with_context(template, **kwargs):
-    return render_template(template, sessions=const.VALID_SESSIONS, **kwargs)
+    return render_template(template, sessions=const.VALID_SESSIONS,
+        is_admin=user_is_admin(session.get('user_id')),
+        **kwargs)
 
 @app.route("/")
 def home():
@@ -24,7 +26,7 @@ def home():
 @app.route("/admin/api/major_reqs_by_id")
 def api_major_reqs_by_id():
     if user_is_admin(session.get('user_id')):
-        return get_major_reqs(request.args.get('major_id'))
+        return get_major_req_json(request.args.get('major_id'))
 
 @app.route("/admin/api/store_major_reqs", methods=['POST'])
 def api_store_major_reqs():
@@ -32,8 +34,31 @@ def api_store_major_reqs():
         store_major_reqs(request.form['major_id'], request.form['major_req_json'])
         return 'success'
 
-@app.route("/admin/major_reqs")
-def admin():
+@app.route("/admin/")
+def admin_home():
+    if user_is_admin(session.get('user_id')):
+        return render_with_context('admin/index.html')
+
+@app.route("/admin/add_major", methods=['GET', 'POST'])
+def admin_add_major():
+    if user_is_admin(session.get('user_id')):
+        if request.method == 'POST':
+            if request.form.get('major_name'):
+                if request.form.get('major_id_to_update'):
+                    update_major(request.form['major_id_to_update'],
+                        request.form['major_name'],
+                        request.form['major_variant'])
+                else:
+                    add_major(request.form['major_name'],
+                    request.form['major_variant'])
+            else:
+                # Remove
+                remove_major(request.form['major_id_to_remove'])
+        return render_with_context('admin/add_major.html',
+            majors_by_id=majors_by_id())
+
+@app.route("/admin/update_major_reqs")
+def admin_major_reqs():
     if user_is_admin(session.get('user_id')):
         return render_with_context('admin/major_reqs.html',
             majors_by_id=majors_by_id(),

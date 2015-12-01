@@ -44,6 +44,10 @@
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
+      {% if is_admin %}
+      <a href="/admin">Admin</a>
+      <span>|</span>
+      {% endif %}
       <a href="/profile">Profile</a>
       <span>|</span>
       <a href="/logout">Logout</a>

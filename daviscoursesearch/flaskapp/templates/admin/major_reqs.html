@@ -1,10 +1,9 @@
-{% set header_styles = ['admin.css'] %}
-{% include 'header.html' %}
+{% include 'admin/admin-header.html' %}
 <form id="update_major_form" action="" method="POST">
   <label for="major">Major: </label>
   <select id="select_major" name="major_id">
-      {% for id, name in majors_by_id %}
-      <option value="{{ id }}">{{ name }}</option>
+      {% for id, name, variant in majors_by_id %}
+      <option value="{{ id }}">{{ name }} ({{ variant }})</option>
       {% endfor %}
   </select>
   <input type="hidden" name="major_req_json" id="major_req_json" />
