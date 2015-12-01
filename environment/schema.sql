@@ -20,10 +20,6 @@ CREATE TABLE majors(id SERIAL PRIMARY KEY,
   requirements_json text,
 	CONSTRAINT unique_major_variants UNIQUE (name, variant));
 
-CREATE TABLE major_courses(major_id int REFERENCES majors,
-course_number text,
-course_subject varchar(3));
-
 INSERT INTO majors (name) VALUES ('Computer Science');
 INSERT INTO majors (name) VALUES ('Engineering: Civil and Environmental');
 INSERT INTO majors (name) VALUES ('Computer Science and Engineering');
