@@ -105,6 +105,17 @@ def _log_search_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
+def course_numbers_for_subject(subject, min_number=None, max_number=None):
+  cur = db_conn.cursor()
+  query = "SELECT DISTINCT(number) FROM courses WHERE subject = %s"
+  if min_number:
+    query += " AND substring(number, 0, 4)::integer => %s"
+  if max_number:
+    query += " AND substring(number, 0, 4)::integer <= %s"
+
+  cur.execute(query, (subject, min_number, max_number))
+  return [row[0] for row in cur.fetchall()]
+
 def courses_for_search_query(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)

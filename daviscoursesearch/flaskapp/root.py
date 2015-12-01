@@ -22,15 +22,19 @@ def home():
     return render_with_context('index.html', )
 
 @app.route("/admin/api/major_reqs_by_id")
-def major_reqs_by_id():
+def api_major_reqs_by_id():
     if user_is_admin(session.get('user_id')):
         return get_major_reqs(request.args.get('major_id'))
 
-@app.route("/admin/major_reqs", methods=['GET', 'POST'])
+@app.route("/admin/api/store_major_reqs", methods=['POST'])
+def api_store_major_reqs():
+    if user_is_admin(session.get('user_id')):
+        store_major_reqs(request.form['major_id'], request.form['major_req_json'])
+        return 'success'
+
+@app.route("/admin/major_reqs")
 def admin():
     if user_is_admin(session.get('user_id')):
-        if request.method == 'POST':
-            store_major_reqs(request.form['major_id'], request.form['major_req_json'])
         return render_with_context('admin/major_reqs.html',
             majors_by_id=majors_by_id(),
             subjects=const.SUBJECTS)

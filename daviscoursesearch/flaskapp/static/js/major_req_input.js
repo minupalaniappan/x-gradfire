@@ -136,7 +136,10 @@ update_major_form.addEventListener('submit', function(e) {
   var requirements = {
     name: '',
     rel: 'AND',
-    children: []
+    children: [],
+    min_units: '',
+    max_units: '',
+    min_courses: ''
   }
   var req_groups = requirements_node.childNodes; // Top level children are all groups
 
@@ -149,7 +152,22 @@ update_major_form.addEventListener('submit', function(e) {
 
   var req_json_field = document.getElementById('major_req_json');
   req_json_field.value = JSON.stringify(requirements);
-  update_major_form.submit();
+
+  var formData = new FormData(update_major_form);
+  var xhr = new XMLHttpRequest();
+  var major_update_btn = document.getElementById('update_major');
+  major_update_btn.disabled = true;
+
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState == XMLHttpRequest.DONE) {
+      major_update_btn.disabled = false;
+      if(xhr.status == 200) {
+        pull_requirements();
+      }
+    }
+  };
+  xhr.open('POST', 'api/store_major_reqs');
+  xhr.send(formData);
 });
 
 function update_requirements_from_json(req_json) {
@@ -157,7 +175,7 @@ function update_requirements_from_json(req_json) {
   for(var i = 0; i < requirements.children.length; i++) {
     var child = requirements.children[i];
     if(child.nodeType == 1 && child.className.indexOf('group') != -1) {
-      requirements.children[i].remove();
+      requirements.children[i--].remove();
     }
   }
 
@@ -169,8 +187,7 @@ function update_requirements_from_json(req_json) {
   }
 }
 
-var major_dropdown = document.getElementById('select_major');
-major_dropdown.addEventListener('change', function(e) {
+function pull_requirements() {
   var xhr = new XMLHttpRequest();
   xhr.onreadystatechange = function() {
     if (xhr.readyState == XMLHttpRequest.DONE) {
@@ -186,4 +203,7 @@ major_dropdown.addEventListener('change', function(e) {
   };
   xhr.open('GET', 'api/major_reqs_by_id?major_id=' + major_dropdown.value);
   xhr.send(null);
-});
+}
+
+var major_dropdown = document.getElementById('select_major');
+major_dropdown.addEventListener('change', pull_requirements);
