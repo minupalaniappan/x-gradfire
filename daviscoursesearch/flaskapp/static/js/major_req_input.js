@@ -10,6 +10,7 @@ function nodeFromTemplate(template) {
   var remove_self_ele = node.getElementsByClassName('remove_self')[0];
   remove_self_ele.addEventListener('click', function(e) {
     node.remove();
+    pushRequirements();
   });
   return node;
 }
@@ -40,11 +41,13 @@ function initializeGroupNode() {
   var add_course_ele = group_ele.getElementsByClassName('add_course')[0];
   add_course_ele.addEventListener('click', function(e) {
     group_children.appendChild(nodeFromTemplate(requirement_course_template));
+    pushRequirements();
   });
 
   var add_group_ele = group_ele.getElementsByClassName('add_group')[0];
   add_group_ele.addEventListener('click', function(e) {
     appendRequirementGroupToElement(group_children);
+    pushRequirements();
   });
   setupGroupRelToggleListeners(group_ele);
   return group_ele;
@@ -130,9 +133,7 @@ function addRequirementNodeFromObject(parent_node, req_obj) {
   }
 }
 
-var update_major_form = document.getElementById('update_major_form');
-update_major_form.addEventListener('submit', function(e) {
-  e.preventDefault();
+function pushRequirements() {
   var requirements = {
     name: '',
     rel: 'AND',
@@ -168,6 +169,11 @@ update_major_form.addEventListener('submit', function(e) {
   };
   xhr.open('POST', 'api/store_major_reqs');
   xhr.send(formData);
+}
+var update_major_form = document.getElementById('update_major_form');
+update_major_form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  pushRequirements()
 });
 
 function update_requirements_from_json(req_json) {
