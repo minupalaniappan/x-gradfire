@@ -25,11 +25,6 @@ def user_is_admin(user_id):
   except TypeError:
     return None
 
-def major_id_for_student_id(user_id):
-  cur = db_conn.cursor()
-  cur.execute("""SELECT major_id FROM students WHERE id = %s""", (user_id,))
-  return cur.fetchone()[0]
-
 def units_completed_by_ge_area(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT ge_area, units FROM students_ge_progress
@@ -262,5 +257,3 @@ def handle_transcript(user_id, transcript_text):
       # Equivalence already stored
       pass
   store_ge_progress(user_id)
-
-
