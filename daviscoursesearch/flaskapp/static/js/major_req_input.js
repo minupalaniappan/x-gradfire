@@ -15,23 +15,42 @@ function nodeFromTemplate(template) {
   return node;
 }
 
+function groupRelToggle(group_ele, ele, ele_is_and, ele_is_or, complement) {
+  var unit_inputs = group_ele.getElementsByClassName('units')[0].getElementsByTagName('input');
+  var units_override = group_ele.getElementsByClassName('units_override')[0];
+  if(ele.className.indexOf('rel_on') != -1) {
+    ele.className = 'rel rel_on';
+    complement.className = 'rel rel_off';
+  }
+  else if (complement.className.indexOf('rel_on') != -1) {
+    ele.className = 'rel rel_on';
+    complement.className = 'rel rel_off';
+    if(ele_is_or) {
+      units_override.style.display = 'inline';
+      for(var i = 0; i < unit_inputs.length; i++) {
+        unit_inputs[i].readOnly = false;
+      }
+    }
+    else {
+      units_override.style.display = 'none';
+      units_override.getElementsByTagName('input')[0].checked = false;
+      for(var i = 0; i < unit_inputs.length; i++) {
+        unit_inputs[i].readOnly = true;
+      }
+    }
+  }
+}
+
 function setupGroupRelToggleListeners(group_ele) {
   var relationships = group_ele.getElementsByClassName('rel');
 
-  function addToggleListener(ele, complement) {
+  function addToggleListener(ele, ele_is_and, ele_is_or, complement) {
     ele.addEventListener('click', function(e) {
-      if(ele.className.indexOf('rel_on') != -1) {
-        ele.className = 'rel rel_on';
-        complement.className = 'rel rel_off';
-      }
-      else if (complement.className.indexOf('rel_on') != -1) {
-        ele.className = 'rel rel_on';
-        complement.className = 'rel rel_off';
-      }
+      groupRelToggle(group_ele, ele, ele_is_and, ele_is_or, complement);
     });
   }
-  addToggleListener(relationships[AND_REL], relationships[OR_REL]);
-  addToggleListener(relationships[OR_REL], relationships[AND_REL]);
+  addToggleListener(relationships[AND_REL], true, false, relationships[OR_REL]);
+  addToggleListener(relationships[OR_REL], false, true, relationships[AND_REL]);
 }
 
 function initializeGroupNode() {
@@ -78,6 +97,10 @@ function requirementsObjectFromNode(req_node) {
     var min_courses = req_node.getElementsByClassName('min_courses')[0].value;
     var min_units = req_node.getElementsByClassName('min_units')[0].value;
     var max_units = req_node.getElementsByClassName('max_units')[0].value;
+    var override_units = (req_node.getElementsByClassName('units_override')[0]
+      .getElementsByTagName('input')[0]
+      .checked);
+
 
     var children_container = req_node.getElementsByClassName('children_contents')[0];
     var children = [];
@@ -94,6 +117,7 @@ function requirementsObjectFromNode(req_node) {
       min_courses: min_courses,
       min_units: min_units,
       max_units: max_units,
+      override_units: override_units,
       children: children
     };
   }
@@ -106,8 +130,7 @@ function addRequirementNodeFromObject(parent_node, req_obj) {
     group_node.getElementsByClassName('group_name')[0].value = req_obj.name;
     if(req_obj.rel == 'OR') {
       var group_rels = group_node.getElementsByClassName('rel');
-      group_rels[AND_REL].className = 'rel rel_off';
-      group_rels[OR_REL].className = 'rel rel_on';
+      groupRelToggle(group_node, group_rels[OR_REL], false, true, group_rels[AND_REL]);
     }
 
     group_node.getElementsByClassName('min_courses')[0].value = req_obj.min_courses;
@@ -140,7 +163,8 @@ function pushRequirements() {
     children: [],
     min_units: '',
     max_units: '',
-    min_courses: ''
+    min_courses: '',
+    override_units: false
   }
   var req_groups = requirements_node.childNodes; // Top level children are all groups
 
