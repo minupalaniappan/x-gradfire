@@ -214,6 +214,10 @@ function update_requirements_from_json(req_json) {
   }
 
   var reqs = JSON.parse(req_json);
+  var total_units_lo = document.getElementById('major_units_low');
+  var total_units_hi = document.getElementById('major_units_hi');
+  total_units_lo.innerText = reqs.min_units;
+  total_units_hi.innerText = reqs.max_units;
 
   for(var i = 0; i < reqs.children.length; i++) {
     var child = reqs.children[i];

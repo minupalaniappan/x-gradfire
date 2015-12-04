@@ -2,10 +2,12 @@
 <form id="update_major_form" action="" method="POST">
   <label for="major">Major: </label>
   <select id="select_major" name="major_id">
+      <option>--</option>
       {% for id, name, variant in majors_by_id %}
       <option value="{{ id }}">{{ name }} ({{ variant }})</option>
       {% endfor %}
   </select>
+  <p id="major_total_units">Total units: <span id="major_units_low">0</span> - <span id="major_units_hi">0</span></p>
   <input type="hidden" name="major_req_json" id="major_req_json" />
   <input type="submit" id="update_major" value="Update" />
 </form>
