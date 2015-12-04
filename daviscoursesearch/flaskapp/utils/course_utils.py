@@ -16,6 +16,26 @@ log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
 
+def units_for_course(subject, number):
+  """
+  Returns unit range: (low, hi)
+  """
+  cur = db_conn.cursor()
+  cur.execute("""SELECT units_low, units_hi FROM courses WHERE subject = %s AND number = %s
+    ORDER BY term_year DESC, term_month DESC LIMIT 1""", (subject, number))
+  row = cur.fetchone()
+  if row:
+    return tuple([float(units) for units in row])
+  else:
+    return None
+
+def units_for_course_range(subject, course_range):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
+    WHERE subject = %s and substring(number, 0, 4)::integer <@ int4range(%s, %s)""",
+    (subject, *course_range))
+  return tuple([float(units) for units in cur.fetchone()])
+
 def course_query(query, *args, **kwargs):
   cur = db_conn.cursor()
   try:

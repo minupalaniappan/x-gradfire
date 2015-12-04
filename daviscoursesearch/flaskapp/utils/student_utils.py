@@ -4,6 +4,7 @@ from ...common import constants as const
 from davislib import Term
 from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses
+from .major_utils import compute_major_progress
 from itertools import chain
 
 def user_meta_by_id(user_id):
@@ -257,3 +258,22 @@ def handle_transcript(user_id, transcript_text):
       # Equivalence already stored
       pass
   store_ge_progress(user_id)
+
+def credited_courses_for_user(user_id):
+  """
+  Returns list of tuple (subject, number) containing
+  all completed and equivalent courses for provided user_id
+  """
+  cur = db_conn.cursor()
+  cur.execute("""SELECT subject, number FROM
+    (select subject, number FROM students_course_equivalences WHERE student_id = %s) sce
+    UNION
+    (SELECT subject, number FROM courses
+      JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s);
+  """, (user_id, user_id))
+
+  return cur.fetchall()
+
+def student_major_completion(user_id):
+  major_id = user_meta_by_id(user_id)['major_id']
+  return compute_major_progress(major_id, credited_courses_for_user(user_id))

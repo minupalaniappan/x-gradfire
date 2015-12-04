@@ -17,7 +17,7 @@ function nodeFromTemplate(template) {
 
 function groupRelToggle(group_ele, ele, ele_is_and, ele_is_or, complement) {
   var unit_inputs = group_ele.getElementsByClassName('units')[0].getElementsByTagName('input');
-  var units_override = group_ele.getElementsByClassName('units_override')[0];
+  var override_units = group_ele.getElementsByClassName('override_units')[0];
   if(ele.className.indexOf('rel_on') != -1) {
     ele.className = 'rel rel_on';
     complement.className = 'rel rel_off';
@@ -26,14 +26,14 @@ function groupRelToggle(group_ele, ele, ele_is_and, ele_is_or, complement) {
     ele.className = 'rel rel_on';
     complement.className = 'rel rel_off';
     if(ele_is_or) {
-      units_override.style.display = 'inline';
+      override_units.style.display = 'inline';
       for(var i = 0; i < unit_inputs.length; i++) {
         unit_inputs[i].readOnly = false;
       }
     }
     else {
-      units_override.style.display = 'none';
-      units_override.getElementsByTagName('input')[0].checked = false;
+      override_units.style.display = 'none';
+      override_units.getElementsByTagName('input')[0].checked = false;
       for(var i = 0; i < unit_inputs.length; i++) {
         unit_inputs[i].readOnly = true;
       }
@@ -97,7 +97,7 @@ function requirementsObjectFromNode(req_node) {
     var min_courses = req_node.getElementsByClassName('min_courses')[0].value;
     var min_units = req_node.getElementsByClassName('min_units')[0].value;
     var max_units = req_node.getElementsByClassName('max_units')[0].value;
-    var override_units = (req_node.getElementsByClassName('units_override')[0]
+    var override_units = (req_node.getElementsByClassName('override_units')[0]
       .getElementsByTagName('input')[0]
       .checked);
 
@@ -136,7 +136,9 @@ function addRequirementNodeFromObject(parent_node, req_obj) {
     group_node.getElementsByClassName('min_courses')[0].value = req_obj.min_courses;
     group_node.getElementsByClassName('min_units')[0].value = req_obj.min_units;
     group_node.getElementsByClassName('max_units')[0].value = req_obj.max_units;
-
+    group_node.getElementsByClassName('override_units')[0]
+      .getElementsByTagName('input')[0]
+      .checked = req_obj.override_units;
     var group_children = group_node.getElementsByClassName('children_contents')[0];
     for(var i = 0; i < req_obj.children.length; i++) {
       var child = req_obj.children[i];
