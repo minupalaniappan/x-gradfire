@@ -30,8 +30,8 @@ CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
  term_month smallint,
  crn varchar(10),
- units_low smallint,
- units_hi smallint,
+ units_low float,
+ units_hi float,
  subject varchar(3),
  max_enrollment smallint,
  number text,
@@ -52,11 +52,13 @@ prerequisite_course_id int REFERENCES courses);
 
 CREATE TABLE students_completed_courses(student_id int REFERENCES students,
 course_id int REFERENCES courses,
+units float,
 letter_grading boolean,
 CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_tentative_courses(student_id int REFERENCES students,
-course_id int REFERENCES courses
+course_id int REFERENCES courses,
+units float,
 CONSTRAINT unique_tentative_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
@@ -72,13 +74,13 @@ CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
 
 CREATE TABLE students_ge_progress(student_id int REFERENCES students,
 ge_area text,
-units int,
+units float,
 CONSTRAINT unique_completed_course UNIQUE (student_id, ge_area));
 
 CREATE TABLE ge_areas(id SERIAL PRIMARY KEY,
 name text,
 category text,
-min_units int);
+min_units float);
 
 CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses(id),
