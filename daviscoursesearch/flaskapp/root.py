@@ -97,7 +97,7 @@ def search():
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], subject=course['subject'], number=course['number'])
     pages = [paginate_link(i + 1) for i in
         range(math.ceil(count / const.COURSES_PER_PAGE))]
-    return render_with_context('results.html', request_args=request_args, pages=pages, sessions=const.VALID_SESSIONS, active_term=const.ACTIVE_TERM, courses=courses)
+    return render_with_context('results.html', request_args=request_args, pages=pages, active_term=const.ACTIVE_TERM, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):
