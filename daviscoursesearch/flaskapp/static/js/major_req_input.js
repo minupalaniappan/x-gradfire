@@ -1,6 +1,6 @@
 var requirement_group_template = document.getElementById('group_template');
 var requirement_course_template = document.getElementById('course_template');
-var requirements_node = document.getElementById('requirements');
+var requirements_root = document.getElementById('requirements');
 var AND_REL = 0;
 var OR_REL = 1;
 
@@ -79,7 +79,7 @@ function appendRequirementGroupToElement(ele) {
 
 var add_root_req_ele = document.getElementById('add_root_req');
 add_root_req_ele.addEventListener('click', function(e) {
-  appendRequirementGroupToElement(requirements_node);
+  appendRequirementGroupToElement(requirements_root);
 });
 
 function requirementsObjectFromNode(req_node) {
@@ -166,7 +166,7 @@ function pushRequirements() {
     min_courses: '',
     override_units: false
   }
-  var req_groups = requirements_node.childNodes; // Top level children are all groups
+  var req_groups = requirements_root.childNodes;
 
   for(var i = 0; i < req_groups.length; i++) {
     var group_node = req_groups[i];
@@ -202,18 +202,28 @@ update_major_form.addEventListener('submit', function(e) {
 
 function update_requirements_from_json(req_json) {
   // Reset req view
-  for(var i = 0; i < requirements.children.length; i++) {
-    var child = requirements.children[i];
+
+  var old_req_nodes = [];
+  for(var i = 0; i < requirements_root.childNodes.length; i++) {
+    var child = requirements_root.childNodes[i];
     if(child.nodeType == 1 && child.className.indexOf('group') != -1) {
-      requirements.children[i--].remove();
+      old_req_nodes.push(child);
     }
   }
 
   var reqs = JSON.parse(req_json);
-  var requirement_root = requirements
+
   for(var i = 0; i < reqs.children.length; i++) {
     var child = reqs.children[i];
-    addRequirementNodeFromObject(requirements, child);
+    addRequirementNodeFromObject(requirements_root, child);
+  }
+
+  var old_node_idx_bound = requirements.childNodes.length - reqs.children.length;
+  for(var i = 0; i < old_node_idx_bound; i++) {
+    if(old_req_nodes[0] == requirements_root.childNodes[i]) {
+      old_req_nodes.shift();
+      requirements_root.childNodes[i--].remove();
+    }
   }
 }
 
