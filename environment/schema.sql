@@ -20,12 +20,6 @@ CREATE TABLE majors(id SERIAL PRIMARY KEY,
   requirements_json text,
 	CONSTRAINT unique_major_variants UNIQUE (name, variant));
 
-INSERT INTO majors (name) VALUES ('Computer Science');
-INSERT INTO majors (name) VALUES ('Engineering: Civil and Environmental');
-INSERT INTO majors (name) VALUES ('Computer Science and Engineering');
-INSERT INTO majors (name) VALUES ('Animal Science');
-INSERT INTO majors (name) VALUES ('Nutrition Science');
-
 CREATE TABLE courses (id SERIAL PRIMARY KEY,
  term_year smallint,
  term_month smallint,
