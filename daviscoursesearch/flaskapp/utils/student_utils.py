@@ -157,8 +157,8 @@ def _parse_transcript_line(line):
 def parse_transcript(transcript_text):
   """
   Returns tuple (completed_courses, tentative_courses, course_equivalences)
-  completed_courses: [(course_id int, letter_grading boolean), ...]
-  tentative_courses: [course_id int, ...]
+  completed_courses: [(course_id int, units int, letter_grading boolean, ), ...]
+  tentative_courses: [(course_id int, units int), ...]
   course_equivalences: [
     {
       'term_year': int,
@@ -212,14 +212,14 @@ def parse_transcript(transcript_text):
           number=number,
           title=title))
         if not grade:
-          tentative_courses.append(course['id'])
+          tentative_courses.append((course['id'], units))
         else:
           if grade == 'P' or grade == 'NP':
             letter_grading = False
           else:
             letter_grading = True
 
-          completed_courses.append((course['id'], letter_grading))
+          completed_courses.append((course['id'], units, letter_grading))
       except StopIteration as e:
         print('Completed course not found', subject, number, term, title)
         continue
@@ -229,19 +229,19 @@ def parse_transcript(transcript_text):
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
   cur = db_conn.cursor()
-  for course_id, is_letter_grading in completed_course_ids:
+  for course_id, units, is_letter_grading in completed_course_ids:
     try:
       cur.execute("""INSERT INTO students_completed_courses
-        (student_id, course_id, letter_grading)
-        VALUES (%s, %s, %s)""", (user_id, course_id, is_letter_grading))
+        (student_id, course_id, letter_grading, units)
+        VALUES (%s, %s, %s, %s)""", (user_id, course_id, is_letter_grading, units))
     except psycopg2.IntegrityError:
       # Course completion already stored; move along
       pass
 
-  for course_id in tentative_course_ids:
+  for course_id, units in tentative_course_ids:
     try:
-      cur.execute("""INSERT INTO students_tentative_courses (student_id, course_id)
-        VALUES (%s, %s)""", (user_id, course_id))
+      cur.execute("""INSERT INTO students_tentative_courses (student_id, course_id, units)
+        VALUES (%s, %s, %s)""", (user_id, course_id, units))
     except psycopg2.IntegrityError:
       # Duplicate; move on
       pass
