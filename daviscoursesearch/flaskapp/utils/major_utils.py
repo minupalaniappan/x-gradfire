@@ -51,6 +51,7 @@ def compute_major_progress(major_id, completed_courses):
         course_credit = units_for_course(course[0], course[1])[0] # min default; TODO store student unit completion for accurate credit
         return course + (course_credit,)
   sum_completed_courses(major_reqs)
+  return (completed_units, total_major_units)
 
 def add_major(name, variant):
   cur = db_conn.cursor()
