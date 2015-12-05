@@ -3,59 +3,77 @@
 CREATE DATABASE davis_course_search;
 \c davis_course_search
 
-CREATE TABLE students (id SERIAL PRIMARY KEY,
+CREATE TABLE students (
+	id SERIAL PRIMARY KEY,
 	name text,
 	email text,
 	major_id int REFERENCES majors,
 	password text);
 
-CREATE TABLE student_prereq_satisfaction(student_id REFERENCES students,
-course_id REFERENCES courses);
+CREATE TABLE student_prereq_satisfaction(
+	student_id REFERENCES students,
+	course_id REFERENCES courses);
 
-CREATE TABLE instructors (id SERIAL PRIMARY KEY, name text);
+CREATE TABLE instructors (
+	id SERIAL PRIMARY KEY,
+	name text);
 
-CREATE TABLE majors(id SERIAL PRIMARY KEY,
+CREATE TABLE majors(
+	id SERIAL PRIMARY KEY,
 	name text,
   variant text,
   requirements_json text,
 	CONSTRAINT unique_major_variants UNIQUE (name, variant));
 
-CREATE TABLE courses (id SERIAL PRIMARY KEY,
- term_year smallint,
- term_month smallint,
- crn varchar(10),
- units_low float,
- units_hi float,
- subject varchar(3),
- max_enrollment smallint,
- number text,
- title text,
- available_seats smallint,
- instructor_id int REFERENCES instructors(id),
- description text,
- section text,
- drop_time smallint,
- prerequisites text,
- prerequisite_tree text,
- ge_areas text[],
- CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
+CREATE TABLE majors_required_courses(
+	major_id int REFERENCES majors,
+	subject text REFERENCES courses.subject,
+	number text REFERENCES courses.number,
+	is_hard_requirement boolean,
+	CONSTRAINT unique_requirement UNIQUE (major_id, subject, number, is_hard_requirement)
 );
 
-CREATE TABLE course_prerequisites(course_id int REFERENCES courses,
-prerequisite_course_id int REFERENCES courses);
+CREATE TABLE courses (
+	id SERIAL PRIMARY KEY,
+ 	term_year smallint,
+ 	term_month smallint,
+ 	crn varchar(10),
+ 	units_low float,
+ 	units_hi float,
+ 	subject varchar(3),
+ 	max_enrollment smallint,
+ 	number text,
+ 	title text,
+ 	available_seats smallint,
+ 	instructor_id int REFERENCES instructors(id),
+ 	description text,
+ 	section text,
+ 	drop_time smallint,
+ 	prerequisites text,
+ 	prerequisite_tree text,
+ 	ge_areas text[],
+ 	CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
+);
 
-CREATE TABLE students_completed_courses(student_id int REFERENCES students,
-course_id int REFERENCES courses,
-units float,
-letter_grading boolean,
-CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
+CREATE TABLE course_prerequisites(
+	course_id int REFERENCES courses,
+	prerequisite_course_id int REFERENCES courses);
 
-CREATE TABLE students_tentative_courses(student_id int REFERENCES students,
-course_id int REFERENCES courses,
-units float,
-CONSTRAINT unique_tentative_course UNIQUE (student_id, course_id));
+CREATE TABLE students_completed_courses(
+	student_id int REFERENCES students,
+	course_id int REFERENCES courses,
+	units float,
+	letter_grading boolean,
+	CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
-CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
+CREATE TABLE students_tentative_courses(
+	student_id int REFERENCES students,
+	course_id int REFERENCES courses,
+	units float,
+	CONSTRAINT unique_tentative_course UNIQUE (student_id, course_id));
+
+CREATE TABLE students_course_equivalences(
+	student_id int REFERENCES students,
 	subject text,
 	number text,
 	course_exists boolean,
@@ -66,17 +84,20 @@ CREATE TABLE students_course_equivalences(student_id int REFERENCES students,
 	grade text,
 	CONSTRAINT unique_course_equivalence UNIQUE (student_id, subject, number, term_year, term_month));
 
-CREATE TABLE students_ge_progress(student_id int REFERENCES students,
-ge_area text,
-units float,
-CONSTRAINT unique_completed_course UNIQUE (student_id, ge_area));
+CREATE TABLE students_ge_progress(
+	student_id int REFERENCES students,
+	ge_area text,
+	units float,
+	CONSTRAINT unique_completed_course UNIQUE (student_id, ge_area));
 
-CREATE TABLE ge_areas(id SERIAL PRIMARY KEY,
-name text,
-category text,
-min_units float);
+CREATE TABLE ge_areas(
+	id SERIAL PRIMARY KEY,
+	name text,
+	category text,
+	min_units float);
 
-CREATE TABLE meetings (id SERIAL PRIMARY KEY,
+CREATE TABLE meetings (
+	id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses(id),
 	start_time time,
 	end_time time,
@@ -95,8 +116,9 @@ CREATE TABLE meetings (id SERIAL PRIMARY KEY,
 		thursday, friday, saturday)
 	);
 
-CREATE TABLE courses_meetings (course_id int REFERENCES courses(id),
-meeting_id int REFERENCES meetings);
+CREATE TABLE courses_meetings (
+	course_id int REFERENCES courses(id),
+	meeting_id int REFERENCES meetings);
 
 CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
 GRANT ALL PRIVILEGES on database davis_course_search to dcs;
