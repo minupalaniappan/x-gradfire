@@ -27,8 +27,8 @@ CREATE TABLE majors(
 
 CREATE TABLE majors_required_courses(
 	major_id int REFERENCES majors,
-	subject text REFERENCES courses.subject,
-	number text REFERENCES courses.number,
+	subject text,
+	number text,
 	is_hard_requirement boolean,
 	CONSTRAINT unique_requirement UNIQUE (major_id, subject, number, is_hard_requirement)
 );
@@ -54,6 +54,7 @@ CREATE TABLE courses (
  	ge_areas text[],
  	CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
 );
+CREATE INDEX course_subject_number ON courses(subject, number);
 
 CREATE TABLE course_prerequisites(
 	course_id int REFERENCES courses,
