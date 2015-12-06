@@ -31,7 +31,7 @@ class CourseQuery(object):
 
   def count_query(self):
     query = deepcopy(self)
-    query.fields = ('COUNT(DISTINCT (term_year, term_month, subject, number))',)
+    query.fields = ('COUNT(DISTINCT (courses.term_year, courses.term_month, courses.subject, courses.number))',)
     query.condition = ''
     query.order_by = ()
     query.offset =  None
@@ -183,6 +183,20 @@ WHERE NOT EXISTS
 """
 class RequirementFilters(object):
     @classmethod
+    def personalize_to_major(cls, user_meta):
+      return CourseQuery(
+        join=(
+          """majors_required_courses mrc ON
+          mrc.major_id = %s AND
+            courses.subject = mrc.subject AND
+            courses.number = mrc.number""", user_meta['major_id']),
+        where_conditions=[(
+          """NOT EXISTS (
+          SELECT 1 FROM courses c
+          JOIN students_completed_courses scc ON scc.course_id = c.id AND scc.student_id = %s
+          WHERE c.subject = courses.subject AND c.number = courses.number)""", user_meta['id'])])
+
+    @classmethod
     def satisfy_ge(cls, user_meta):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
@@ -208,6 +222,7 @@ class RequirementFilters(object):
             )
 
 requirement_filters_by_name = {
+    'pslz_major': RequirementFilters.personalize_to_major,
     'satisfy_my_ge': RequirementFilters.satisfy_ge,
     'satisfy_major': RequirementFilters.satisfy_major
 }
@@ -219,27 +234,27 @@ class QueryConditions(object):
 
     @classmethod
     def crn(cls, token):
-        return ('crn = %s', token.normalized_value)
+        return ('courses.crn = %s', token.normalized_value)
 
     @classmethod
     def course_number(cls, token):
-        return ('left(number, %s) = %s', (len(token.normalized_value), token.normalized_value))
+        return ('left(courses.number, %s) = %s', (len(token.normalized_value), token.normalized_value))
 
     @classmethod
     def subject(cls, token):
-        return ('subject = %s', token.normalized_value)
+        return ('courses.subject = %s', token.normalized_value)
 
     @classmethod
     def term_year(cls, token):
-        return ('term_year = %s', token.normalized_value)
+        return ('courses.term_year = %s', token.normalized_value)
 
     @classmethod
     def term_month(cls, token):
-        return ('term_month = %s', token.normalized_value)
+        return ('courses.term_month = %s', token.normalized_value)
 
     @classmethod
     def unit(cls, token):
-        return ('term_year = %s', token.normalized_value)
+        return ('courses.term_year = %s', token.normalized_value)
 
 
 query_conditions_by_token_type = {
