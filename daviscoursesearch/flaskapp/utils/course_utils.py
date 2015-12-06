@@ -29,6 +29,15 @@ def units_for_course(subject, number):
   else:
     return None
 
+def courses_for_number_range(subject, number_range):
+  cur = db_conn.cursor()
+
+  cur.execute("""SELECT DISTINCT number FROM courses
+    WHERE subject = %s and
+      substring(number, 0, 4)::integer <@ int4range(%s, %s)
+  """, (subject, int(number_range[0]), int(number_range[1])))
+  return [(subject, number) for number in cur.fetchall()]
+
 def units_for_course_range(subject, course_range):
   cur = db_conn.cursor()
   cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
