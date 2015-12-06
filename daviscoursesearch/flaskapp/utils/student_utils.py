@@ -1,10 +1,11 @@
+import json
 import re
 import psycopg2
 from ...common import constants as const
 from davislib import Term
 from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses
-from .major_utils import compute_major_progress
+from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 
 def user_meta_by_id(user_id):
@@ -276,4 +277,5 @@ def credited_courses_for_user(user_id):
 
 def student_major_completion(user_id):
   major_id = user_meta_by_id(user_id)['major_id']
-  return compute_major_progress(major_id, credited_courses_for_user(user_id))
+  major_reqs = json.loads(get_major_req_json(major_id))
+  return compute_major_progress(major_reqs, credited_courses_for_user(user_id))
