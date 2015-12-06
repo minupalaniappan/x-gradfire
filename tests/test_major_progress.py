@@ -13,4 +13,8 @@ class TestMajorProgress(unittest.TestCase):
 
   def test_compute_completion_with_override(self):
     completion, _ = compute_major_progress(CS_MAJOR_REQS, CS_UPPER_DIV_OVERRIDE_COMPLETIONS)
+    # ECS 122A and 120 are hard requirements, but are
+    # also listed as *optional* as part of a CS elective.
+    # This assertion verifies that such courses are not
+    # double-counted.
     self.assertEqual(completion, 12)
