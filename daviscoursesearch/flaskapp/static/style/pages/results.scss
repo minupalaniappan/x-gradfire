@@ -1,9 +1,22 @@
 #filters {
-  @include col(3);
   padding: 0 20px;
   background-color: $uc-warm-gray-1;
   height: 100%;
   display: table-cell;
+  width: 200px;
+  box-sizing: border-box;
+  div {
+    padding: 5px;
+  }
+  .filter_icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+  }
+  a {
+    font-size: 13px;
+    vertical-align: middle;
+  }
 }
 
 #results {

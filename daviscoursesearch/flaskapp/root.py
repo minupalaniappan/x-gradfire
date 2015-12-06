@@ -14,9 +14,20 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
+def url_toggle_filter(filter_name):
+    args = request.args.to_dict()
+    if filter_name in args:
+        del args[filter_name]
+    else:
+        args[filter_name] = '1'
+
+    return request.base_url + '?' + urllib.parse.urlencode(args)
+
 def render_with_context(template, **kwargs):
     return render_template(template, sessions=const.VALID_SESSIONS,
+        active_term=const.ACTIVE_TERM,
         is_admin=user_is_admin(session.get('user_id')),
+        url_toggle_filter=url_toggle_filter,
         **kwargs)
 
 @app.route("/")
@@ -97,7 +108,7 @@ def search():
         course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], subject=course['subject'], number=course['number'])
     pages = [paginate_link(i + 1) for i in
         range(math.ceil(count / const.COURSES_PER_PAGE))]
-    return render_with_context('results.html', request_args=request_args, pages=pages, active_term=const.ACTIVE_TERM, courses=courses)
+    return render_with_context('results.html', request_args=request_args, pages=pages, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):

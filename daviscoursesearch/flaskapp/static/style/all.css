@@ -99,6 +99,7 @@ header {
 #main {
   overflow: auto;
   display: table;
+  table-layout: fixed;
   padding: 30px;
   box-sizing: border-box;
   width: 100%; }
@@ -108,11 +109,21 @@ footer {
   padding: 10px; }
 
 #filters {
-  width: 25%;
   padding: 0 20px;
   background-color: #dbd5cd;
   height: 100%;
-  display: table-cell; }
+  display: table-cell;
+  width: 200px;
+  box-sizing: border-box; }
+  #filters div {
+    padding: 5px; }
+  #filters .filter_icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle; }
+  #filters a {
+    font-size: 13px;
+    vertical-align: middle; }
 
 #results {
   width: 75%;
