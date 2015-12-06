@@ -1,5 +1,6 @@
 {% include 'header.html' %}
 	<section id="filters">
+		{% if is_logged_in %}
 		<p>Personal Filters</p>
 		<div>
 			<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
@@ -18,6 +19,7 @@
 			<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
 			<a href="{{ url_toggle_filter('pslz_ge') }}">Only courses I need for GE</a>
 		</div>
+		{% endif %}
 		<p>General Filters</p>
 		<div>
 			<!-- TODO print ge areas -->

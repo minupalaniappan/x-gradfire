@@ -24,7 +24,13 @@ def url_toggle_filter(filter_name):
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
 def render_with_context(template, **kwargs):
-    return render_template(template, sessions=const.VALID_SESSIONS,
+    is_logged_in = session.get('user_id', 0)
+    if is_logged_in:
+        is_logged_in = 1
+
+    return render_template(template,
+        is_logged_in=is_logged_in,
+        sessions=const.VALID_SESSIONS,
         active_term=const.ACTIVE_TERM,
         is_admin=user_is_admin(session.get('user_id')),
         url_toggle_filter=url_toggle_filter,
