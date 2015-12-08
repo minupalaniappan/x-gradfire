@@ -4,6 +4,7 @@ from ..models.models import CourseQuery, RequirementFilters, QueryConditions, fi
 from ...common import config
 from ...common import constants as const
 from datetime import datetime
+from itertools import groupby, chain
 import json
 import logging
 import os
@@ -55,13 +56,33 @@ def course_query(query, *args, **kwargs):
 
   columns = [column[0] for column in cur.description]
 
-  records = cur.fetchall()
+  records = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
+
+  sections_by_course = groupby(records, lambda section: (section['subject'], section['number'], section['title']))
   courses = list()
-  for record in records:
-    course = {columns[i]: record[i] for i in range(0, len(columns))}
-    course['session'] = const.TERM_SESSION_BY_MONTH[str(course['term_month'])]
-    course['instructor'] = get_instructor_by_id(course['instructor_id'])
+  for course, sections in sections_by_course:
+    course = {
+      'sections': []
+    }
+    first_section = next(sections)
+    for column, value in first_section.items():
+      course[column] = value
+    # TODO create explicit mappings of course  cols / sectin colds
+    # or maybe this hints courses should be split into 2 tables, courses and sections
+
     del course['instructor_id']
+    del course['available_seats']
+    del course['max_enrollment']
+    del course['crn']
+
+    for section in chain((first_section,), sections):
+      section_detail = {
+        'instructor': get_instructor_by_id(section['instructor_id']),
+        'available_seats': section['available_seats'],
+        'max_enrollment': section['max_enrollment']
+      }
+      # TODO cache this to reduce # queries
+      course['sections'].append(section_detail)
     courses.append(course)
 
   return courses
@@ -98,7 +119,7 @@ def _sql_conditions_for_tokens(tokens):
   return conditions
 
 def _sql_ordering_for_tokens(tokens):
-  return ('term_year DESC', 'term_month DESC')
+  return ('courses.subject', 'courses.number')
 
 def _sql_conditions_for_filters(filters):
   conditions = []
@@ -145,7 +166,7 @@ def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur.execute(query, (subject, min_number, max_number))
   return [row[0] for row in cur.fetchall()]
 
-def courses_for_search_query(request_args, user_meta, page=1):
+def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
   _log_search_query(query, tokens)
@@ -161,17 +182,17 @@ def courses_for_search_query(request_args, user_meta, page=1):
   filter_sql_query = CourseQuery(where_conditions=filter_sql_conditions)
   if filter_requirement_query:
     filter_sql_query = filter_requirement_query.merge(filter_sql_query)
-    filter_sql_query.subquery = CourseQuery(condition='DISTINCT ON (term_year, term_month, subject, number, title)')
-  else:
-    keyword_sql_query.condition = 'DISTINCT ON (term_year, term_month, subject, number, title)'
 
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.limit = const.COURSES_PER_PAGE
   sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
+  sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
+      SUM(max_enrollment) total_max_enrollment, SUM(available_seats) total_available_seats
+    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
+    ON course_agg.subject = courses.subject
+    AND course_agg.number = courses.number
+      AND course_agg.term_year = courses.term_year
+      AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
+  courses_and_sections = course_query(*sql_query.sql_and_values())
 
-  courses = course_query(*sql_query.sql_and_values())
-
-  cur = db_conn.cursor()
-  cur.execute(*sql_query.count_query().sql_and_values())
-  count = cur.fetchone()[0]
-  return (courses, count)
+  return courses_and_sections
