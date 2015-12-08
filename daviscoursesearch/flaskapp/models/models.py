@@ -1,9 +1,10 @@
 from ...common import constants as const
 from copy import deepcopy
+from itertools import chain
 import collections
 
 class CourseQuery(object):
-  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, join='',
+  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, joins=tuple(),
     where_conditions=(), order_by=(), limit=None, offset=None):
     """
     Parameters:
@@ -23,7 +24,7 @@ class CourseQuery(object):
     self.condition = condition
     self.fields = fields
     self.subquery = subquery
-    self.join = join
+    self.joins = joins
     self.where_conditions = where_conditions
     self.order_by = order_by
     self.limit = limit
@@ -51,9 +52,7 @@ class CourseQuery(object):
     if not condition:
       condition = other.condition
 
-    join = self.join
-    if not join:
-      join = other.join
+    joins = self.joins + other.joins
 
     limit = self.limit
     if not limit:
@@ -68,7 +67,7 @@ class CourseQuery(object):
       condition=condition,
       subquery=subquery,
       fields=tuple(set(self.fields + other.fields)),
-      join=join,
+      joins=joins,
       where_conditions=tuple(self.where_conditions) + tuple(other.where_conditions),
       order_by=self.order_by + other.order_by,
       limit=limit,
@@ -85,9 +84,9 @@ class CourseQuery(object):
       from_ = '({}) as {}'.format(subquery_sql, self.table_alias)
 
     query = 'SELECT {} {} FROM {}'.format(self.condition, ','.join(self.fields), from_)
-    if self.join:
-      query += ' JOIN {}'.format(self.join[0])
-      values += self.join[1:]
+    if self.joins:
+      query += ' JOIN {}'.format(' JOIN'.join([join[0] for join in self.joins]))
+      values += chain(*[join[1:] for join in self.joins if len(join) > 1])
 
     if self.where_conditions:
       sql_conditions = list()
@@ -169,8 +168,9 @@ class FilterConditions(object):
 
 filter_conditions_by_name = {
     'ge_areas': FilterConditions.ge_areas,
-    'term_year': FilterConditions.term_year,
-    'term_month': FilterConditions.term_month
+    # TODO return CourseQuery instead of tuple conditions
+    # 'term_year': FilterConditions.term_year,
+    # 'term_month': FilterConditions.term_month
 }
 
 """
@@ -185,11 +185,11 @@ class RequirementFilters(object):
     @classmethod
     def personalize_to_major(cls, user_meta):
       return CourseQuery(
-        join=(
+        joins=((
           """majors_required_courses mrc ON
           mrc.major_id = %s AND
             courses.subject = mrc.subject AND
-            courses.number = mrc.number""", user_meta['major_id']),
+            courses.number = mrc.number""", user_meta['major_id']),),
         where_conditions=[(
           """NOT EXISTS (
           SELECT 1 FROM courses c
@@ -200,24 +200,24 @@ class RequirementFilters(object):
     def satisfy_ge(cls, user_meta):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
-            join=("""students_ge_progress sgp ON sgp.student_id = %s
-                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),
+            joins=(("""students_ge_progress sgp ON sgp.student_id = %s
+                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),),
             order_by=('sgp.units ASC',))
     @classmethod
     def satisfy_major(cls, user_meta):
         exclude_completed_courses_query = CourseQuery(
             fields=('1',),
             table_alias='c2',
-            join=("""students_completed_courses scc
-                ON scc.student_id = %s AND scc.course_id = c2.id""", user_meta['id']),
+            joins=(("""students_completed_courses scc
+                ON scc.student_id = %s AND scc.course_id = c2.id""", user_meta['id']),),
             where_conditions=['c1.subject = c2.subject', 'c1.number = c2.number']
             )
         return CourseQuery(
             table_alias='c1',
-            join=("""major_courses mc ON
+            joins=(("""major_courses mc ON
                 mc.major_id = %s
                     AND mc.course_number = c1.number
-                    AND mc.course_subject = c1.subject""", user_meta['major_id']),
+                    AND mc.course_subject = c1.subject""", user_meta['major_id']),),
             where_conditions=[('NOT EXISTS (%s)', exclude_completed_courses_query)]
             )
 
