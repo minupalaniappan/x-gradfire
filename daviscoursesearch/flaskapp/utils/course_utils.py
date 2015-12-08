@@ -184,8 +184,6 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
     filter_sql_query = filter_requirement_query.merge(filter_sql_query)
 
   sql_query = filter_sql_query.merge(keyword_sql_query)
-  sql_query.limit = const.COURSES_PER_PAGE
-  sql_query.offset = const.COURSES_PER_PAGE * (page - 1)
   sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
       SUM(max_enrollment) total_max_enrollment, SUM(available_seats) total_available_seats
     FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
@@ -194,5 +192,4 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
-
   return courses_and_sections

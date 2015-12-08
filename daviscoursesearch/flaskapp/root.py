@@ -114,9 +114,8 @@ def search():
     term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
-    pages = [paginate_link(i + 1) for i in
-        range(math.ceil(len(courses) / const.COURSES_PER_PAGE))]
-    return render_with_context('results.html', request_args=request_args, pages=pages, courses=courses)
+
+    return render_with_context('results.html', request_args=request_args, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):

@@ -31,13 +31,8 @@
 			{% for course in courses %}
 			<li>
 				<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a>
-				{{ ' - ' ~ course['title'] }}
+				{{ ' - ' ~ course['title'] ~ ' - ' ~ course['total_available_seats'] ~ ' seats available' }}
 			</li>
-			{% endfor %}
-		</ul>
-		<ul id="pagination">
-			{% for url in pages %}
-				<li><a href="{{ url }}">{{ loop.index }}</a></li>
 			{% endfor %}
 		</ul>
 	</section>
