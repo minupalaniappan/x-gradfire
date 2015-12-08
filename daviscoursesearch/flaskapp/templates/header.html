@@ -28,8 +28,7 @@
         <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
           {% for year in range(2008, 2017) %}
             <option
-              {% if request.args.get('term_year', '')|string == year|string
-                  or active_term[0] == year %}
+              {% if session['term_year'] | int == year %}
                   selected
               {% endif %} value="{{ year }}">
               {{ year }}
@@ -37,14 +36,12 @@
           {% endfor %}
         </select>
         <select name="term_month" onchange="document.getElementById('search_form').submit()">
-          {% for month, session in sessions.items() %}
+          {% for month, term_session in sessions.items() %}
             <option
-            {% if request.args.get('term_month', '')|string == month|string
-                or active_term[1] == month
-            %}
+            {% if session['term_month'] | int  == month %}
               selected
             {% endif %}
-            value="{{ month }}">{{ session.title() }}</option>
+            value="{{ month }}">{{ term_session.title() }}</option>
           {% endfor %}
         </select>
         <input type="text" name="q" value = "{{ request.args.get('q', '') }}" class = "searchkeyword">

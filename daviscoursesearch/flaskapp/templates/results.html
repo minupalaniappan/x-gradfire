@@ -31,7 +31,7 @@
 			{% for course in courses %}
 			<li>
 				<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a>
-				{{ ' - ' ~ course['title'] ~ ' - ' ~ course['session'].title() ~ ' ' ~ course['term_year'] }}
+				{{ ' - ' ~ course['title'] }}
 			</li>
 			{% endfor %}
 		</ul>
