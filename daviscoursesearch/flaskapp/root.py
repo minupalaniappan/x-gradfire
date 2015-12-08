@@ -1,7 +1,7 @@
 from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
 from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin
-from .utils.course_utils import courses_for_search_query, get_courses
+from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key
 from ..common import constants as const
@@ -27,11 +27,13 @@ def render_with_context(template, **kwargs):
     is_logged_in = session.get('user_id', 0)
     if is_logged_in:
         is_logged_in = 1
-
+    if 'term_year' in request.args:
+        session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
+    else:
+        session['term_year'], session['term_month'] = const.ACTIVE_TERM
     return render_template(template,
         is_logged_in=is_logged_in,
         sessions=const.VALID_SESSIONS,
-        active_term=const.ACTIVE_TERM,
         is_admin=user_is_admin(session.get('user_id')),
         url_toggle_filter=url_toggle_filter,
         **kwargs)
@@ -105,15 +107,15 @@ def login():
 def search():
     page = request.args.get('page', 1)
     request_args = request.args.to_dict()
-    if not 'term_year' in request_args:
-        request_args['term_year'], request_args['term_month'] = const.ACTIVE_TERM
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    courses, count = courses_for_search_query(request_args, user_meta, page=int(page))
+    courses = courses_and_sections_for_search(request_args, user_meta, page=int(page))
+
+    term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
     for course in courses:
-        course['url'] = url_for('course', term_year=course['term_year'], session=course['session'], subject=course['subject'], number=course['number'])
+        course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
     pages = [paginate_link(i + 1) for i in
-        range(math.ceil(count / const.COURSES_PER_PAGE))]
+        range(math.ceil(len(courses) / const.COURSES_PER_PAGE))]
     return render_with_context('results.html', request_args=request_args, pages=pages, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
