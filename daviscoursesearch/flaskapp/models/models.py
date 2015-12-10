@@ -166,8 +166,13 @@ class FilterConditions(object):
     def term_month(cls, term_month):
         return ('term_month = %s', term_month)
 
+    @classmethod
+    def seats_available(cls, *args):
+      return ('total_available_seats > 0',)
+
 filter_conditions_by_name = {
     'ge_areas': FilterConditions.ge_areas,
+    'seats_avail': FilterConditions.seats_available
     # TODO return CourseQuery instead of tuple conditions
     # 'term_year': FilterConditions.term_year,
     # 'term_month': FilterConditions.term_month
@@ -181,7 +186,7 @@ WHERE NOT EXISTS
         JOIN students_completed_courses scc on scc.course_id = c2.id
     WHERE c1.subject = c2.subject AND c1.number = c2.number);
 """
-class RequirementFilters(object):
+class PersonalizedFilters(object):
     @classmethod
     def personalize_to_major(cls, user_meta):
       return CourseQuery(
@@ -221,10 +226,10 @@ class RequirementFilters(object):
             where_conditions=[('NOT EXISTS (%s)', exclude_completed_courses_query)]
             )
 
-requirement_filters_by_name = {
-    'pslz_major': RequirementFilters.personalize_to_major,
-    'satisfy_my_ge': RequirementFilters.satisfy_ge,
-    'satisfy_major': RequirementFilters.satisfy_major
+personalized_filters_by_name = {
+    'pslz_major': PersonalizedFilters.personalize_to_major,
+    'satisfy_my_ge': PersonalizedFilters.satisfy_ge,
+    'satisfy_major': PersonalizedFilters.satisfy_major
 }
 
 class QueryConditions(object):
@@ -255,7 +260,6 @@ class QueryConditions(object):
     @classmethod
     def unit(cls, token):
         return ('courses.term_year = %s', token.normalized_value)
-
 
 query_conditions_by_token_type = {
     'crn': QueryConditions.crn,

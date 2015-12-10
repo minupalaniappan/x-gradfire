@@ -1,6 +1,6 @@
 from .db_utils import conn as db_conn
 from ...common.tokenizer import tokenize
-from ..models.models import CourseQuery, RequirementFilters, QueryConditions, filter_conditions_by_name, requirement_filters_by_name
+from ..models.models import CourseQuery, PersonalizedFilters, QueryConditions, filter_conditions_by_name, personalized_filters_by_name
 from ...common import config
 from ...common import constants as const
 from datetime import datetime
@@ -136,7 +136,7 @@ def _sql_conditions_for_filters(filters):
 def _sql_query_for_requirement_filter(filters, user_meta):
   for fltr, value in filters.items():
     try:
-      query = requirement_filters_by_name[fltr](user_meta)
+      query = personalized_filters_by_name[fltr](user_meta)
       return query
     except KeyError:
       pass
