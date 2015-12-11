@@ -36,6 +36,8 @@
       <a class="add_course" href="javascript: void(0)">Add Course</a>
       <span> / </span>
       <a class="add_group" href="javascript: void(0)">Add Group</a>
+      <span> / </span>
+      <a class="add_course_options" href="javascript: void(0)">Add Course Options</a>
     </div>
     <div class="children_contents">
     </div>
@@ -52,5 +54,9 @@
   <input class="number_input" type="text" value="Number" size="6" />
 </div>
 
+<div class="course_options req_item" id="course_options_template" style="display: none">
+  <a class="remove_self" href="javascript: void(0)">(-)</a>
+  <input class="course_options_input" type="text" />
+</div>
 {% set footer_scripts = ['major_req_input.js'] %}
 {% include 'footer.html' %}

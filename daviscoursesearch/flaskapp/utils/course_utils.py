@@ -8,6 +8,7 @@ from itertools import groupby, chain
 import json
 import logging
 import os
+import re
 import psycopg2
 
 logger = logging.getLogger(__name__)
@@ -196,3 +197,69 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
   return courses_and_sections
+
+def match_course_number(text):
+  matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?', text)
+
+  if matches:
+      if len(matches.group(0)) == 1:
+        return (None, -1)
+      number, letters = matches.groups()
+      if not letters:
+          letters = ''
+
+      if int(number) < 100 and len(number) < 3:
+          number = ''.join(['0' for i in range(3 - len(number))]) + number
+
+      return (number + letters, matches.end(1))
+
+  return (None, -1)
+
+def courses_from_text(text):
+  courses = list()
+  offset = 0
+  subject = None
+  while offset != -1:
+    normalized_subject_codes_by_name = {k.lower(): v for k, v in const.SUBJECT_CODES_BY_NAME.items()}
+    text = text.replace('-', ' ')
+    course_number, offset = match_course_number(text)
+    matched_keywords = list()
+    exact_match_candidate = None
+    for keyword in text[:offset].split()[::-1]:
+      # Strip non-alphanumeric
+      keyword = re.sub(r'[^A-Za-z0-9 ]', '', keyword)
+      keyword = keyword.lower()
+      if keyword.upper() in const.SUBJECTS:
+        exact_match_candidate = keyword
+
+      try:
+        matched_subjects = const.SUBJECTS_BY_KEYWORD[keyword]
+        matched_keywords.insert(0, keyword)
+
+        try: # attempt exact match
+          exact_match_candidate = normalized_subject_codes_by_name[' '.join(matched_keywords)]
+        except KeyError:
+          exact_match_candidate = None
+          subject_sets = list()
+          for keyword in matched_keywords:
+            subject_sets.append(set(const.SUBJECTS_BY_KEYWORD[keyword]))
+
+          intersection = subject_sets[0]
+          for set_ in subject_sets[1:]:
+            intersection = intersection & set_
+
+          if len(intersection) == 1:
+            subject = next(iter(intersection))
+            break
+      except KeyError:
+        if exact_match_candidate and keyword not in const.CONJUNCTIONS:
+          subject = exact_match_candidate
+          break
+
+    if exact_match_candidate and keyword not in const.CONJUNCTIONS:
+        subject = exact_match_candidate
+    if course_number and subject:
+      courses.append((subject.upper(), course_number))
+    text = text[offset:]
+
+  return courses

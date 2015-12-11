@@ -1,5 +1,6 @@
 var requirement_group_template = document.getElementById('group_template');
 var requirement_course_template = document.getElementById('course_template');
+var course_options_template = document.getElementById('course_options_template');
 var requirements_root = document.getElementById('requirements');
 var AND_REL = 0;
 var OR_REL = 1;
@@ -68,6 +69,12 @@ function initializeGroupNode() {
     appendRequirementGroupToElement(group_children);
     pushRequirements();
   });
+
+  var add_course_options_ele = group_ele.getElementsByClassName('add_course_options')[0];
+  add_course_options_ele.addEventListener('click', function(e) {
+    group_children.appendChild(nodeFromTemplate(course_options_template));
+  });
+
   setupGroupRelToggleListeners(group_ele);
   return group_ele;
 }
@@ -83,7 +90,13 @@ add_root_req_ele.addEventListener('click', function(e) {
 });
 
 function requirementsObjectFromNode(req_node) {
-  if(req_node.className.indexOf('course') != -1) {
+  if(req_node.className.indexOf('course_options') != -1) {
+    var course_options = req_node.getElementsByClassName('course_options_input')[0];
+    return {
+      course_options: course_options.value
+    };
+  }
+  else if(req_node.className.indexOf('course') != -1) {
     var subject_select = req_node.getElementsByClassName('subject_selection')[0];
     var number_input = req_node.getElementsByClassName('number_input')[0];
     return {
@@ -196,6 +209,7 @@ function pushRequirements() {
   xhr.open('POST', 'api/store_major_reqs');
   xhr.send(formData);
 }
+
 var update_major_form = document.getElementById('update_major_form');
 update_major_form.addEventListener('submit', function(e) {
   e.preventDefault();

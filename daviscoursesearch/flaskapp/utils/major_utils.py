@@ -1,7 +1,7 @@
 import json
 import psycopg2
 from .db_utils import conn as db_conn
-from .course_utils import courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range
+from .course_utils import courses_from_text, courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range
 from ...common.tokenizer import match_course_number
 from operator import add
 
@@ -131,6 +131,27 @@ def floatOrZero(s):
 
 def normalize_major_reqs(major_req_json):
   req_tree = json.loads(major_req_json)
+
+  def expand_course_options(node, parent):
+    try:
+      nrml_children = list()
+      for child in node['children'].copy():
+        expand_course_options(child, node)
+          # nrml_children.append(child)
+    except KeyError:
+      if node.get('course_options', None):
+        courses = courses_from_text(node['course_options'])
+        for course in courses:
+          course_obj = {
+            'subject': course[0],
+            'number': course[1]
+          }
+          parent['children'].append(course_obj)
+        parent['children'].remove(node) # Remove course options
+
+    # return True
+  expand_course_options(req_tree, None)
+
   def normalize_node(node, parent):
     try:
       # Group node
@@ -165,7 +186,6 @@ def normalize_major_reqs(major_req_json):
 
       return unit_total
     except KeyError:
-      # Course node
       try:
         nrml_components = [match_course_number(number).normalized_value
           for number in node['number'].split('-') if number]
