@@ -88,13 +88,14 @@ CREATE TABLE students_course_equivalences(
 CREATE TABLE students_ge_progress(
 	student_id int REFERENCES students,
 	ge_area text,
+	category text,
 	units float,
+	is_complete boolean,
 	CONSTRAINT unique_completed_course UNIQUE (student_id, ge_area));
 
 CREATE TABLE ge_areas(
 	id SERIAL PRIMARY KEY,
 	name text,
-	category text,
 	min_units float);
 
 CREATE TABLE meetings (

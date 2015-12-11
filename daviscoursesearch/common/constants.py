@@ -1593,10 +1593,16 @@ MEETING_DAYS_BY_CHAR = {
 CAT_MINIMUMS = {'Topical Breadth': 52,
                 'Core Literacies': 35}
 
+CAT_HAS_EXACT_MINIMUM = {
+    'Topical Breadth': False,
+    'Core Literacies': True
+}
+
 AREA_MINIMUMS = {
-    'Arts & Humanities': (12, 20),
-    'Science & Engineering': (12, 20),
-    'Social Sciences': (12, 20),
+    'Topical Breadth': 52,
+    'Arts & Humanities': 12,
+    'Science & Engineering': 12,
+    'Social Sciences': 12,
     # 'English Composition': 8, (this requirement differs by college)
     'Writing Experience': 6,
     'Oral Literacy': 3,

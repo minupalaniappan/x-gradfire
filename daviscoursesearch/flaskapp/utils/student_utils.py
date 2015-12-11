@@ -99,11 +99,25 @@ def store_ge_progress(user_id):
   area_totals, conflicting_records = _ge_completion_initial_sum(cur.fetchall())
   # Resolve category conflicts by adding units into area with minimum units completed
   _ge_completion_resolve_conflicts(area_totals, conflicting_records)
+  # completion is marked by individual area minimum + category minimum
+  cat_totals = {cat: sum(total for area, total in area_totals.items() if area in cat_areas)
+    for cat, cat_areas in const.GE_AREAS_BY_CATEGORY.items()}
+
   for area, unit_total in area_totals.items():
+    category = next(category for category, areas in const.GE_AREAS_BY_CATEGORY.items() if area in areas)
+    if unit_total >= const.AREA_MINIMUMS[area]:
+      if const.CAT_HAS_EXACT_MINIMUM[category] or cat_totals[category] >= const.CAT_MINIMUMS[category]:
+        # Topical Breadth category has 52 units required, but its area minimums only sum to 36.
+        # So topical breadth does not have an 'exact minimum', and its areas should only be
+        # marked as complete if the entire category is complete.
+        is_complete = True
+    else:
+      is_complete = False
+
     try:
       query_and_commit("""
-        INSERT INTO students_ge_progress (student_id, ge_area, units) VALUES (%s, %s, %s)
-        """, (user_id, area, unit_total))
+        INSERT INTO students_ge_progress (student_id, ge_area, units, category, is_complete) VALUES (%s, %s, %s, %s, %s)
+        """, (user_id, area, unit_total, category, is_complete))
     except psycopg2.IntegrityError as e:
       # GE Progress already stored; continue...
       continue
