@@ -256,7 +256,6 @@ SUBJECT_CODES_BY_NAME = {
     'VM Population Health & Reprod': 'PHR',
     'VM Preventive Veterinary Med': 'MPM',
     'VM Surgical & Radiological Sci': 'VSR',
-    'Wildlife, Fish & Conserv Biol': 'WFB',
     'Wildlife, Fish & Conserv Biol': 'WFC',
     'Women\'s Studies': 'WMS',
     'Workload': 'WLD'
