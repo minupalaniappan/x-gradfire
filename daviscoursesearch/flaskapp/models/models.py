@@ -206,8 +206,9 @@ class PersonalizedFilters(object):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
             joins=(("""students_ge_progress sgp ON sgp.student_id = %s
-                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),),
-            order_by=('sgp.units ASC',))
+                AND sgp.is_complete = false
+                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),))
+
     @classmethod
     def satisfy_major(cls, user_meta):
         exclude_completed_courses_query = CourseQuery(
