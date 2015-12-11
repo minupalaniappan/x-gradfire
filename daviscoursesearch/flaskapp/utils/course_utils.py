@@ -133,13 +133,15 @@ def _sql_conditions_for_filters(filters):
 
 # def _requirement_filter/
 
-def _sql_query_for_requirement_filter(filters, user_meta):
+def _sql_query_for_personalized_filters(filters, user_meta):
+  query = CourseQuery()
   for fltr, value in filters.items():
     try:
-      query = personalized_filters_by_name[fltr](user_meta)
-      return query
+      query = query.merge(personalized_filters_by_name[fltr](user_meta))
     except KeyError:
       pass
+
+  return query
 
 def _log_search_query(query, tokens):
   timestamp = datetime.now().strftime('%m/%d/%Y:%H:%M:%S')
@@ -177,11 +179,11 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
   keyword_sql_query = CourseQuery(where_conditions=query_sql_conditions,
     order_by=query_sql_ordering)
 
+
   filter_sql_conditions = _sql_conditions_for_filters(request_args)
-  filter_requirement_query = _sql_query_for_requirement_filter(request_args, user_meta)
-  filter_sql_query = CourseQuery(where_conditions=filter_sql_conditions)
-  if filter_requirement_query:
-    filter_sql_query = filter_requirement_query.merge(filter_sql_query)
+  personalized_filter_query = _sql_query_for_personalized_filters(request_args, user_meta)
+  filter_sql_query = (CourseQuery(where_conditions=filter_sql_conditions)
+    .merge(personalized_filter_query))
 
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
@@ -191,5 +193,6 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
     AND course_agg.number = courses.number
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
+
   courses_and_sections = course_query(*sql_query.sql_and_values())
   return courses_and_sections

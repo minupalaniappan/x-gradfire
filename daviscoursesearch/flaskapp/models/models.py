@@ -85,7 +85,7 @@ class CourseQuery(object):
 
     query = 'SELECT {} {} FROM {}'.format(self.condition, ','.join(self.fields), from_)
     if self.joins:
-      query += ' JOIN {}'.format(' JOIN'.join([join[0] for join in self.joins]))
+      query += ' JOIN {}'.format(' JOIN '.join([join[0] for join in self.joins]))
       values += chain(*[join[1:] for join in self.joins if len(join) > 1])
 
     if self.where_conditions:
