@@ -188,7 +188,7 @@ WHERE NOT EXISTS
 """
 class PersonalizedFilters(object):
     @classmethod
-    def personalize_to_major(cls, user_meta):
+    def major(cls, user_meta):
       return CourseQuery(
         joins=((
           """majors_required_courses mrc ON
@@ -202,35 +202,16 @@ class PersonalizedFilters(object):
           WHERE c.subject = courses.subject AND c.number = courses.number)""", user_meta['id'])])
 
     @classmethod
-    def satisfy_ge(cls, user_meta):
+    def general_ed(cls, user_meta):
         return CourseQuery(
             fields=('sgp.ge_area', '*'),
             joins=(("""students_ge_progress sgp ON sgp.student_id = %s
                 AND sgp.is_complete = false
                 AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),))
 
-    @classmethod
-    def satisfy_major(cls, user_meta):
-        exclude_completed_courses_query = CourseQuery(
-            fields=('1',),
-            table_alias='c2',
-            joins=(("""students_completed_courses scc
-                ON scc.student_id = %s AND scc.course_id = c2.id""", user_meta['id']),),
-            where_conditions=['c1.subject = c2.subject', 'c1.number = c2.number']
-            )
-        return CourseQuery(
-            table_alias='c1',
-            joins=(("""major_courses mc ON
-                mc.major_id = %s
-                    AND mc.course_number = c1.number
-                    AND mc.course_subject = c1.subject""", user_meta['major_id']),),
-            where_conditions=[('NOT EXISTS (%s)', exclude_completed_courses_query)]
-            )
-
 personalized_filters_by_name = {
-    'pslz_major': PersonalizedFilters.personalize_to_major,
-    'satisfy_my_ge': PersonalizedFilters.satisfy_ge,
-    'satisfy_major': PersonalizedFilters.satisfy_major
+    'pslz_major': PersonalizedFilters.major,
+    'pslz_ge': PersonalizedFilters.general_ed
 }
 
 class QueryConditions(object):
