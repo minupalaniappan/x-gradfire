@@ -56,9 +56,14 @@ CREATE TABLE courses (
 );
 CREATE INDEX course_subject_number ON courses(subject, number);
 
-CREATE TABLE course_prerequisites(
+CREATE TABLE courses_prerequisites(
+	id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses,
-	prerequisite_course_id int REFERENCES courses);
+	parent_req int REFERENCES course_prerequisites,
+	rel varchar(3),
+	subject varchar(3),
+	number text
+);
 
 CREATE TABLE students_completed_courses(
 	student_id int REFERENCES students,
