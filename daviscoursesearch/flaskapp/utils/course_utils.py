@@ -185,8 +185,8 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
   personalized_filter_query = _sql_query_for_personalized_filters(request_args, user_meta)
   filter_sql_query = (CourseQuery(where_conditions=filter_sql_conditions)
     .merge(personalized_filter_query))
-
   sql_query = filter_sql_query.merge(keyword_sql_query)
+  sql_query.fields += ('total_max_enrollment', 'total_available_seats')
   sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
       SUM(max_enrollment) total_max_enrollment, SUM(available_seats) total_available_seats
     FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg

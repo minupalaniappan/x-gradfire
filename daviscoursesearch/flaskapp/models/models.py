@@ -4,7 +4,7 @@ from itertools import chain
 import collections
 
 class CourseQuery(object):
-  def __init__(self, table_alias='courses', condition='', fields=('*',), subquery=None, joins=tuple(),
+  def __init__(self, table_alias='courses', condition='', fields=('courses.*',), subquery=None, joins=tuple(),
     where_conditions=(), order_by=(), limit=None, offset=None):
     """
     Parameters:
@@ -125,27 +125,7 @@ class CourseQuery(object):
     if self.offset:
       query += ' OFFSET {}'.format(self.offset)
 
-
     return (query, values)
-
-class Course(object):
-    def __init__(self, term_year=None, term_month=None, crn=None, units_low=None, units_hi=None,
-        subject=None, max_enrollment=None, number=None, title=None, available_seats=None,
-        instructor_id=None, description=None, section=None, drop_time=None, prerequesites=None):
-        self.term_year = term_year
-        self.term_month = term_month
-        self.crn = crn
-        self.units_low = units_low
-        self.units_hi = units_hi
-        self.subject = subject
-        self.max_enrollment = max_enrollment
-        self.number = number
-        self.title = title
-        self.available_seats = available_seats
-        self.instructor_id = instructor_id
-        self.description = description
-        self.section = section
-        self.drop_time = drop_time
 
 class FilterConditions(object):
     @classmethod
@@ -209,9 +189,38 @@ class PersonalizedFilters(object):
                 AND sgp.is_complete = false
                 AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),))
 
+    @classmethod
+    def prerequisites(cls, user_meta):
+      return CourseQuery(
+        where_conditions=(("""((WITH RECURSIVE prereq_satisfied AS (
+          SELECT 0, parent_req, array_agg(sts) child_satisfactions FROM
+
+            (SELECT DISTINCT ON (id) cp.*, (scc.course_id IS NOT NULL) sts FROM courses_prerequisites cp
+            LEFT JOIN courses c ON c.subject = cp.subject AND c.number = cp.number
+            LEFT JOIN students_completed_courses scc ON student_id = %s AND scc.course_id = c.id
+            WHERE cp.course_id = courses.id AND cp.rel IS NULL ORDER BY id, sts DESC) course_satisfaction
+
+          GROUP BY parent_req
+          UNION
+          SELECT id, cp.parent_req,
+            ARRAY[((cp.rel = 'AND' AND true = all(ps.child_satisfactions))
+              OR cp.rel = 'OR' AND true = any(ps.child_satisfactions))]::boolean[]
+          FROM prereq_satisfied ps
+          JOIN courses_prerequisites cp ON ps.parent_req = cp.id
+          WHERE cp.parent_req IS NOT NULL)
+
+          SELECT (true = ALL(array_agg(child_satisfactions)))
+          FROM
+            (SELECT parent_req, unnest(child_satisfactions) FROM prereq_satisfied)
+            ps(parent_req, child_satisfactions)
+          WHERE parent_req = (SELECT id FROM courses_prerequisites WHERE course_id = courses.id AND parent_req IS NULL)
+          GROUP BY parent_req) = true or NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id))""",
+          user_meta['id']),))
+
 personalized_filters_by_name = {
     'pslz_major': PersonalizedFilters.major,
-    'pslz_ge': PersonalizedFilters.general_ed
+    'pslz_ge': PersonalizedFilters.general_ed,
+    'pslz_prereq': PersonalizedFilters.prerequisites
 }
 
 class QueryConditions(object):
