@@ -59,7 +59,7 @@ CREATE INDEX course_subject_number ON courses(subject, number);
 CREATE TABLE courses_prerequisites(
 	id SERIAL PRIMARY KEY,
 	course_id int REFERENCES courses,
-	parent_req int REFERENCES course_prerequisites,
+	parent_req int REFERENCES courses_prerequisites,
 	rel varchar(3),
 	subject varchar(3),
 	number text
