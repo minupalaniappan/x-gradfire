@@ -16,7 +16,7 @@ if args.host:
   config.host = args.host
 
 if args.port:
-  config.port = args.port
+  config.port = int(args.port)
 
 import daviscoursesearch.flaskapp.root as root
 root.app.run(host=config.host, port=config.port)
