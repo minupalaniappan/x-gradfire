@@ -4,6 +4,15 @@ var course_options_template = document.getElementById('course_options_template')
 var requirements_root = document.getElementById('requirements');
 var AND_REL = 0;
 var OR_REL = 1;
+var EMPTY_REQ_NODE = {
+    name: '',
+    rel: 'AND',
+    children: [],
+    min_units: '',
+    max_units: '',
+    min_courses: '',
+    override_units: false
+  };
 
 function nodeFromTemplate(template) {
   var node = template.cloneNode(true);
@@ -62,17 +71,29 @@ function initializeGroupNode() {
   add_course_ele.addEventListener('click', function(e) {
     group_children.appendChild(nodeFromTemplate(requirement_course_template));
     pushRequirements();
+    var input_elements = document.getElementsByTagName('input');
+    for(var i = 0 ; i < input_elements.length; i++) {
+      input_elements[i].addEventListener('keydown', pushOnEnter, false);
+    }
   });
 
   var add_group_ele = group_ele.getElementsByClassName('add_group')[0];
   add_group_ele.addEventListener('click', function(e) {
     appendRequirementGroupToElement(group_children);
     pushRequirements();
+    var input_elements = document.getElementsByTagName('input');
+    for(var i = 0 ; i < input_elements.length; i++) {
+      input_elements[i].addEventListener('keydown', pushOnEnter, false);
+    }
   });
 
   var add_course_options_ele = group_ele.getElementsByClassName('add_course_options')[0];
   add_course_options_ele.addEventListener('click', function(e) {
     group_children.appendChild(nodeFromTemplate(course_options_template));
+    var input_elements = document.getElementsByTagName('input');
+    for(var i = 0 ; i < input_elements.length; i++) {
+      input_elements[i].addEventListener('keydown', pushOnEnter, false);
+    }
   });
 
   setupGroupRelToggleListeners(group_ele);
@@ -158,6 +179,10 @@ function addRequirementNodeFromObject(parent_node, req_obj) {
       addRequirementNodeFromObject(group_children, child);
     }
     parent_node.appendChild(group_node);
+    var input_elements = document.getElementsByTagName('input');
+    for(var i = 0 ; i < input_elements.length; i++) {
+      input_elements[i].addEventListener('keydown', pushOnEnter, false);
+    }
   }
   else {
     // req_obj is a course
@@ -168,19 +193,16 @@ function addRequirementNodeFromObject(parent_node, req_obj) {
     var number_input = course_node.getElementsByClassName('number_input')[0];
     number_input.value = req_obj.number;
     parent_node.appendChild(course_node);
+    var input_elements = document.getElementsByTagName('input');
+    for(var i = 0 ; i < input_elements.length; i++) {
+      input_elements[i].addEventListener('keydown', pushOnEnter, false);
+    }
+
   }
 }
 
 function pushRequirements() {
-  var requirements = {
-    name: '',
-    rel: 'AND',
-    children: [],
-    min_units: '',
-    max_units: '',
-    min_courses: '',
-    override_units: false
-  }
+  var requirements = JSON.parse(JSON.stringify(EMPTY_REQ_NODE));
   var req_groups = requirements_root.childNodes;
 
   for(var i = 0; i < req_groups.length; i++) {
@@ -216,7 +238,7 @@ update_major_form.addEventListener('submit', function(e) {
   pushRequirements()
 });
 
-function update_requirements_from_json(req_json) {
+function update_requirements_from_node(req_node) {
   // Reset req view
 
   var old_req_nodes = [];
@@ -227,18 +249,17 @@ function update_requirements_from_json(req_json) {
     }
   }
 
-  var reqs = JSON.parse(req_json);
   var total_units_lo = document.getElementById('major_units_low');
   var total_units_hi = document.getElementById('major_units_hi');
-  total_units_lo.innerText = reqs.min_units;
-  total_units_hi.innerText = reqs.max_units;
+  total_units_lo.innerText = req_node.min_units;
+  total_units_hi.innerText = req_node.max_units;
 
-  for(var i = 0; i < reqs.children.length; i++) {
-    var child = reqs.children[i];
+  for(var i = 0; i < req_node.children.length; i++) {
+    var child = req_node.children[i];
     addRequirementNodeFromObject(requirements_root, child);
   }
 
-  var old_node_idx_bound = requirements.childNodes.length - reqs.children.length;
+  var old_node_idx_bound = requirements.childNodes.length - req_node.children.length;
   for(var i = 0; i < old_node_idx_bound; i++) {
     if(old_req_nodes[0] == requirements_root.childNodes[i]) {
       old_req_nodes.shift();
@@ -253,10 +274,13 @@ function pull_requirements() {
     if (xhr.readyState == XMLHttpRequest.DONE) {
       var major_update_btn = document.getElementById('update_major');
       if(xhr.status == 200) {
-        update_requirements_from_json(xhr.responseText);
+        if(xhr.responseText != "") {
+          update_requirements_from_node(JSON.parse(xhr.responseText));
+        } else {
+          update_requirements_from_node(EMPTY_REQ_NODE);
+        }
         major_update_btn.disabled = false;
-      }
-      else {
+      } else {
         major_update_btn.disabled = true;
       }
     }
@@ -267,3 +291,9 @@ function pull_requirements() {
 
 var major_dropdown = document.getElementById('select_major');
 major_dropdown.addEventListener('change', pull_requirements);
+
+function pushOnEnter(keypress) {
+  if(keypress.keyCode == 13) {
+    pushRequirements();
+  }
+}
