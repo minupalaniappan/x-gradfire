@@ -1,6 +1,7 @@
 {% include 'header.html' %}
 	<section id="filters">
 		{% if is_logged_in %}
+		<p>{{ courses | length }} courses</p>
 		<p>Personal Filters</p>
 		<div>
 			<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
