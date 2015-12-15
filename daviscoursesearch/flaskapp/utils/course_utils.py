@@ -202,8 +202,6 @@ def match_course_number(text):
   matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?', text)
 
   if matches:
-      if len(matches.group(0)) == 1:
-        return (None, -1)
       number, letters = matches.groups()
       if not letters:
           letters = ''
@@ -231,7 +229,6 @@ def courses_from_text(text):
       keyword = keyword.lower()
       if keyword.upper() in const.SUBJECTS:
         exact_match_candidate = keyword
-
       try:
         matched_subjects = const.SUBJECTS_BY_KEYWORD[keyword]
         matched_keywords.insert(0, keyword)
@@ -247,7 +244,6 @@ def courses_from_text(text):
           intersection = subject_sets[0]
           for set_ in subject_sets[1:]:
             intersection = intersection & set_
-
           if len(intersection) == 1:
             subject = next(iter(intersection))
             break
@@ -261,5 +257,4 @@ def courses_from_text(text):
     if course_number and subject:
       courses.append((subject.upper(), course_number))
     text = text[offset:]
-
   return courses
