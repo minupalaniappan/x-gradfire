@@ -20,6 +20,12 @@
 			<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
 			<a href="{{ url_toggle_filter('pslz_ge') }}">Only courses I need for GE</a>
 		</div>
+		<div>
+			<a href="{{ url_toggle_filter('pslz_prereq') }}">Only courses I have prerequisites for</a>
+		</div>
+		<div>
+			<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
+		</div>
 		{% endif %}
 		<p>General Filters</p>
 		<div>
