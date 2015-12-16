@@ -91,9 +91,10 @@ class CourseQuery(object):
     if self.where_conditions:
       sql_conditions = list()
       condition_values = list()
+
       for condition in self.where_conditions:
         try:
-          sql, corresp_values = condition
+          sql, *corresp_values = condition
           if isinstance(corresp_values, CourseQuery):
             # Value is a subquery; format its sql and add its values in order
             subquery_sql, subquery_vals = corresp_values.sql_and_values()
@@ -196,9 +197,10 @@ class PersonalizedFilters(object):
           ((WITH RECURSIVE prereq_satisfied AS (
               SELECT 0, parent_req, array_agg(sts) child_satisfactions FROM
 
-                 (SELECT DISTINCT ON (id) cp.*, (scc.course_id IS NOT NULL) sts FROM courses_prerequisites cp
+                 (SELECT DISTINCT ON (id) cp.*, (scc.student_id IS NOT NULL OR sce.student_id IS NOT NULL) sts FROM courses_prerequisites cp
                  LEFT JOIN courses c ON c.subject = cp.subject AND c.number = cp.number
-                 LEFT JOIN students_completed_courses scc ON student_id = %s AND scc.course_id = c.id
+                 LEFT JOIN students_completed_courses scc ON scc.student_id = %s AND scc.course_id = c.id
+                 LEFT JOIN students_course_equivalences sce ON sce.student_id = %s AND sce.subject = c.subject AND sce.number = c.number
                  WHERE cp.course_id = courses.id AND cp.rel IS NULL ORDER BY id, sts DESC) course_satisfaction
 
                GROUP BY parent_req
@@ -217,12 +219,30 @@ class PersonalizedFilters(object):
              ps(parent_req, child_satisfactions)
             JOIN courses_prerequisites root_req ON root_req.course_id = courses.id AND root_req.parent_req IS NULL AND ps.parent_req = root_req.id
             GROUP BY ps.parent_req, root_req.rel) = true or NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id))""",
-          user_meta['id']),))
+          user_meta['id'], user_meta['id']),))
 
+    @classmethod
+    def hide_completed_courses(cls, user_meta):
+      return CourseQuery(
+          where_conditions=(
+            ("""NOT EXISTS
+                (SELECT 1 FROM students_completed_courses scc
+                  JOIN courses c2 on scc.course_id = c2.id
+                  WHERE scc.student_id = %s
+                  AND courses.subject = c2.subject
+                  AND courses.number = c2.number)""", user_meta['id']),
+            ("""NOT EXISTS
+              (SELECT 1 FROM students_course_equivalences sce
+                WHERE sce.student_id = %s
+                AND sce.subject = courses.subject
+                AND sce.number = courses.number)""", user_meta['id'])
+            )
+        )
 personalized_filters_by_name = {
     'pslz_major': PersonalizedFilters.major,
     'pslz_ge': PersonalizedFilters.general_ed,
-    'pslz_prereq': PersonalizedFilters.prerequisites
+    'pslz_prereq': PersonalizedFilters.prerequisites,
+    'pslz_no_cc': PersonalizedFilters.hide_completed_courses
 }
 
 class QueryConditions(object):
