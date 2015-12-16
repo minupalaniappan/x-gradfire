@@ -18,21 +18,23 @@ cur = conn.cursor()
 
 def get_instructor_id(instructor_name):
     cur.execute("""INSERT INTO instructors (name)
-        SELECT %(name)s 
+        SELECT %(name)s
         WHERE
         NOT EXISTS (
             SELECT name FROM instructors WHERE name = %(name)s
         ) RETURNING id; """, {'name': instructor_name})
-    
+
     inserted_instructor_row = cur.fetchone()
     if not inserted_instructor_row:
         # instructor already exists in table
         cur.execute("SELECT id FROM instructors WHERE name = %s", (instructor_name,))
         return cur.fetchone()[0]
-    
+
     return inserted_instructor_row[0]
 
 def insert_meetings_for_course(course_id, meetings):
+    cur.execute("DELETE FROM meetings WHERE course_id = %s", (course_id,))
+
     for meeting in meetings:
         meeting_values = dict()
 
@@ -49,7 +51,7 @@ def insert_meetings_for_course(course_id, meetings):
             valid_day_chars = set(const.MEETING_DAYS_BY_CHAR.keys())
 
             if meeting_day_chars - valid_day_chars:
-                raise ValueError("""Invalid day character found 
+                raise ValueError("""Invalid day character found
                     in daystring {}""".format(meeting['days']))
             else:
                 for c in meeting_day_chars & valid_day_chars:
@@ -58,25 +60,25 @@ def insert_meetings_for_course(course_id, meetings):
                 for c in valid_day_chars - meeting_day_chars:
                     name = const.MEETING_DAYS_BY_CHAR[c]
                     meeting_values[name] = False
-        except ValueError: 
+        except ValueError:
             for day_name in const.MEETING_DAYS_BY_CHAR.values():
                 meeting_values[day_name] = None
 
-        cur.execute("""INSERT INTO meetings 
-            (course_id, 
-            start_time, 
-            end_time, 
-            location, 
-            monday, 
-            tuesday, 
-            wednesday, 
-            thursday, 
-            friday, 
-            saturday) VALUES 
-            (%(course_id)s, 
+        cur.execute("""INSERT INTO meetings
+            (course_id,
+            start_time,
+            end_time,
+            location,
+            monday,
+            tuesday,
+            wednesday,
+            thursday,
+            friday,
+            saturday) VALUES
+            (%(course_id)s,
             %(start_time)s,
             %(end_time)s,
-            %(location)s, 
+            %(location)s,
             %(monday)s,
             %(tuesday)s,
             %(wednesday)s,
@@ -86,7 +88,7 @@ def insert_meetings_for_course(course_id, meetings):
 
 def _course_fields_from_obj(course):
     course_fields = {
-        'term_year': course.term.year , 
+        'term_year': course.term.year ,
         'term_month': course.term.session.value,
         'crn': course.crn,
         'subject': const.SUBJECT_CODES_BY_NAME.get(course.subject, course.subject),
@@ -100,7 +102,7 @@ def _course_fields_from_obj(course):
         'prerequisites': course.prerequisites,
         'ge_areas': course.ge_areas
     }
-    
+
     if isinstance(course.units, tuple):
         course_fields['units_low'], course_fields['units_hi'] = course.units
     else:
@@ -111,7 +113,7 @@ def _course_fields_from_obj(course):
     return course_fields
 
 def insert_course_row(course_fields):
-    cur.execute("""INSERT INTO courses 
+    cur.execute("""INSERT INTO courses
         (term_year,
         term_month,
         crn,
@@ -127,7 +129,7 @@ def insert_course_row(course_fields):
         section,
         drop_time,
         prerequisites,
-        ge_areas) 
+        ge_areas)
         VALUES (%(term_year)s,
         %(term_month)s,
         %(crn)s,
@@ -181,7 +183,7 @@ def insert_course(course):
     except psycopg2.ProgrammingError as e:
         conn.commit()
         raise e
-    
+
     row = cur.fetchone()
     course_id = row[0]
     if course.meetings:
@@ -189,7 +191,7 @@ def insert_course(course):
     conn.commit()
 
 def _scrape_registrar_detail(term, start_subject=None):
-    r = Registrar()    
+    r = Registrar()
     for subject in const.SUBJECTS:
         if start_subject and subject < start_subject:
             continue
@@ -202,7 +204,7 @@ def _scrape_registrar_detail(term, start_subject=None):
                 except Exception as e:
                     logger.exception('exception on r.course_query for term: {}'.format(term))
                     continue
-            
+
             if crns == None:
                 logger.warn('timeout listing crns for {}'.format(crns))
 
@@ -239,7 +241,7 @@ def _scrape_sisweb_detail(term, username, password, start_subject=None):
 def scrape_course_detail(term, start_subject=None, username=None, password=None):
     year = int(term.year)
     month = int(term.session.value)
-    if year < 2008 or (year > 2015 and month > 1):
+    if year < 2008:
         _scrape_sisweb_detail(term, username, password)
     else:
         _scrape_registrar_detail(term)
@@ -249,7 +251,7 @@ def main():
         start_subject = sys.argv[1]
     except IndexError:
         start_subject = None
-    
+
     scrape_course_detail(Term(2015, 'fall'), start_subject)
 
 if __name__ == "__main__":
