@@ -123,10 +123,6 @@ CREATE TABLE meetings (
 		thursday, friday, saturday)
 	);
 
-CREATE TABLE courses_meetings (
-	course_id int REFERENCES courses(id),
-	meeting_id int REFERENCES meetings);
-
 CREATE USER dcs WITH PASSWORD 'Y3NxsYo8JNjARJ';
 GRANT ALL PRIVILEGES on database davis_course_search to dcs;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dcs;
