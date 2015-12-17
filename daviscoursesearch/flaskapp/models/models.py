@@ -149,7 +149,7 @@ class FilterConditions(object):
 
     @classmethod
     def seats_available(cls, *args):
-      return ('total_available_seats > 0',)
+      return ('(total_available_seats - total_waitlist_length) > 0',)
 
 filter_conditions_by_name = {
     'ge_areas': FilterConditions.ge_areas,
