@@ -108,6 +108,10 @@ function appendRequirementGroupToElement(ele) {
 var add_root_req_ele = document.getElementById('add_root_req');
 add_root_req_ele.addEventListener('click', function(e) {
   appendRequirementGroupToElement(requirements_root);
+  var input_elements = document.getElementsByTagName('input');
+  for(var i = 0 ; i < input_elements.length; i++) {
+    input_elements[i].addEventListener('keydown', pushOnEnter, false);
+  }
 });
 
 function requirementsObjectFromNode(req_node) {
