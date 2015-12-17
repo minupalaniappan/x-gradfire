@@ -89,9 +89,13 @@ def course_query(query, *args, **kwargs):
   return courses
 
 def get_instructor_by_id(id):
+
   cur = db_conn.cursor()
   cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
-  return cur.fetchone()[0]
+  try:
+    return cur.fetchone()[0]
+  except TypeError:
+    return None
 
 def get_courses(**filters):
   query = "SELECT * FROM courses"
