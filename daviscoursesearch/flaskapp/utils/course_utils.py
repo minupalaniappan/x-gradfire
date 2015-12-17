@@ -47,6 +47,14 @@ def units_for_course_range(subject, course_range):
     (subject, *course_range))
   return tuple([float(units) for units in cur.fetchone()])
 
+def correct_available_seats(available_seats, waitlist_length):
+  if waitlist_length > 0 and available_seats > 0:
+    available_seats = available_seats - waitlist_length
+    if available_seats < 0:
+      available_seats = 0
+
+  return available_seats
+
 def course_query(query, *args, **kwargs):
   cur = db_conn.cursor()
   try:
@@ -79,11 +87,17 @@ def course_query(query, *args, **kwargs):
     for section in chain((first_section,), sections):
       section_detail = {
         'instructor': get_instructor_by_id(section['instructor_id']),
-        'available_seats': section['available_seats'],
+        'available_seats': correct_available_seats(section['available_seats'], section['waitlist_length']),
+        'waitlist_length': section['waitlist_length'],
         'max_enrollment': section['max_enrollment']
       }
       # TODO cache this to reduce # queries
       course['sections'].append(section_detail)
+
+    course['total_available_seats'] = correct_available_seats(
+      course['total_available_seats'],
+      course['total_waitlist_length'])
+
     courses.append(course)
 
   return courses
@@ -190,9 +204,11 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
   filter_sql_query = (CourseQuery(where_conditions=filter_sql_conditions)
     .merge(personalized_filter_query))
   sql_query = filter_sql_query.merge(keyword_sql_query)
-  sql_query.fields += ('total_max_enrollment', 'total_available_seats')
+  sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
-      SUM(max_enrollment) total_max_enrollment, SUM(available_seats) total_available_seats
+      SUM(max_enrollment) total_max_enrollment,
+      SUM(waitlist_length) total_waitlist_length,
+      SUM(available_seats) total_available_seats
     FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
