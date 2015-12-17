@@ -1,0 +1,17 @@
+import argparse
+import daviscoursesearch.scraper.coursescraper as scraper
+from davislib import Term
+
+def main():
+  parser = argparse.ArgumentParser()
+  parser.add_argument('year')
+  parser.add_argument('month')
+  parser.add_argument('credentials_file')
+  args = parser.parse_args()
+
+  username, password = open(args.credentials_file, 'r').read().split()
+
+  scraper.scrape_courses_sb(Term(args.year, args.month), username, password)
+
+if __name__ == '__main__':
+  main()

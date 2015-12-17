@@ -217,14 +217,14 @@ def _update_max_enrollment_for_crns(term, crns):
         course = None
         while not course:
             with eventlet.Timeout(const.QUERY_TIMEOUT, False):
-                print('fetching max enrollment for crn {}'.format(crn)))
+                print('fetching max enrollment for crn {}'.format(crn))
                 course = r.course_detail(term, crn)
                 if course.max_enrollment:
                     cur.execute("""UPDATE courses SET max_enrollment = %s
                         WHERE term_year = %s AND term_month = %s AND crn = %s""",
                         (course.max_enrollment, int(term.year), int(term.session.value), crn))
 
-def _scrape_courses_sb(term, username, password, start_subject=None):
+def scrape_courses_sb(term, username, password, start_subject=None):
     sb = ScheduleBuilder(username, password)
     existing_crns = _existing_crns_for_term(term, start_subject=start_subject)
     scraped_crns = set()
