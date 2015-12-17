@@ -1,4 +1,6 @@
-from davislib import Registrar, Sisweb, Term
+from datetime import datetime
+from davislib import Registrar, ScheduleBuilder, Sisweb, Term
+from daviscoursesearch.flaskapp.utils.db_utils import conn
 import daviscoursesearch.common.constants as const
 import eventlet
 import sys
@@ -13,10 +15,12 @@ log_handler.setFormatter(log_formatter)
 logger.addHandler(log_handler)
 logger.setLevel(logging.DEBUG)
 
-conn = psycopg2.connect("dbname=davis_course_search user=dcs")
 cur = conn.cursor()
 
 def get_instructor_id(instructor_name):
+    if not instructor_name:
+        return None
+
     cur.execute("""INSERT INTO instructors (name)
         SELECT %(name)s
         WHERE
@@ -91,7 +95,7 @@ def _course_fields_from_obj(course):
         'term_year': course.term.year ,
         'term_month': course.term.session.value,
         'crn': course.crn,
-        'subject': const.SUBJECT_CODES_BY_NAME.get(course.subject, course.subject),
+        'subject': course.subject_code,
         'max_enrollment': course.max_enrollment,
         'number': course.number,
         'title': course.title,
@@ -100,7 +104,9 @@ def _course_fields_from_obj(course):
         'section': course.section ,
         'drop_time': course.drop_time,
         'prerequisites': course.prerequisites,
-        'ge_areas': course.ge_areas
+        'ge_areas': course.ge_areas,
+        'waitlist_length': course.wl_length,
+        'updated': datetime.now()
     }
 
     if isinstance(course.units, tuple):
@@ -129,7 +135,9 @@ def insert_course_row(course_fields):
         section,
         drop_time,
         prerequisites,
-        ge_areas)
+        ge_areas,
+        waitlist_length,
+        updated)
         VALUES (%(term_year)s,
         %(term_month)s,
         %(crn)s,
@@ -145,31 +153,23 @@ def insert_course_row(course_fields):
         %(section)s,
         %(drop_time)s,
         %(prerequisites)s,
-        %(ge_areas)s)
+        %(ge_areas)s,
+        %(waitlist_length)s,
+        %(updated)s)
         RETURNING id""", course_fields)
 
 def update_existing_course(course_fields):
-    cur.execute("""
+    fields_to_update = {k: v for k, v in course_fields.items() if v != None}
+    fields_set_directives = ','.join(["{0} = %({0})s".format(field) for field in fields_to_update.keys()])
+
+    query = """
         UPDATE courses SET
-            term_year = %(term_year)s,
-            term_month = %(term_month)s,
-            crn = %(crn)s,
-            units_low = %(units_low)s,
-            units_hi = %(units_hi)s,
-            subject = %(subject)s,
-            max_enrollment = %(max_enrollment)s,
-            number = %(number)s,
-            title = %(title)s,
-            available_seats = %(available_seats)s,
-            instructor_id = %(instructor_id)s,
-            description = %(description)s,
-            section = %(section)s,
-            drop_time = %(drop_time)s,
-            prerequisites = %(prerequisites)s,
-            ge_areas = %(ge_areas)s
+            {0}
         WHERE term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
         RETURNING id
-        """, course_fields)
+        """.format(fields_set_directives)
+
+    cur.execute(query, fields_to_update)
 
 def insert_course(course):
     course_fields = _course_fields_from_obj(course)
@@ -190,11 +190,50 @@ def insert_course(course):
         insert_meetings_for_course(course_id, course.meetings)
     conn.commit()
 
+def _existing_crns_for_term(term, start_subject=''):
+    cur.execute("""SELECT crn FROM courses
+        WHERE registrar_removed = false AND term_year = %s AND term_month = %s AND subject > %s""",
+        (int(term.year), int(term.session.value), start_subject))
+
+    return set([row[0] for row in cur.fetchall()])
+
+def _flag_removed_courses(term, scraped_crns, existing_crns):
+    removed_crns = existing_crns - scraped_crns
+    for crn in removed_crns:
+        cur.execute("""UPDATE courses SET registrar_removed = true
+            WHERE crn = %s AND term_year = %s AND term_month = %s""",
+            (crn, int(term.year), int(term.session.value)))
+
+def _scrape_courses_sb(term, username, password, start_subject=None):
+    sb = ScheduleBuilder(username, password)
+    existing_crns = _existing_crns_for_term(term, start_subject=start_subject)
+    scraped_crns = set()
+
+    for subject in const.SUBJECTS:
+        if start_subject and subject < start_subject:
+            continue
+
+        courses = None
+        while courses == None:
+            with eventlet.Timeout(const.QUERY_TIMEOUT, False):
+                logger.info('querying sb for subject {}'.format(subject))
+                courses = sb.course_query(term, subject=subject)
+
+                for course in courses:
+                    logger.info('inserting course {}'.format(course))
+                    insert_course(course)
+                    scraped_crns.add(course.crn)
+            if courses == None:
+                logger.warn('timeout')
+
+    _flag_removed_courses(term, scraped_crns, existing_crns)
+
 def _scrape_registrar_detail(term, start_subject=None):
     r = Registrar()
     for subject in const.SUBJECTS:
         if start_subject and subject < start_subject:
             continue
+
         crns = None
         while crns == None:
             with eventlet.Timeout(const.QUERY_TIMEOUT, False):
