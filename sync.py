@@ -1,4 +1,5 @@
 import argparse
+import environment
 import daviscoursesearch.scraper.coursescraper as scraper
 from davislib import Term
 
@@ -7,7 +8,7 @@ def main():
   parser.add_argument('year')
   parser.add_argument('month')
   parser.add_argument('credentials_file')
-  args = parser.parse_args()
+  args, _ = parser.parse_known_args()
 
   username, password = open(args.credentials_file, 'r').read().split()
 

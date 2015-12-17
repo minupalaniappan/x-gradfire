@@ -1,16 +1,10 @@
 import argparse
-import os.path
 from environment import config
-config.secret_key = open(os.path.join(config.project_root, 'secret', 'secret_key'), 'rb').read()
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--env')
 parser.add_argument('--host')
 parser.add_argument('--port')
-args = parser.parse_args()
-
-if args.env == 'dev':
-  config.db_name = 'dcs_dev'
+args, _ = parser.parse_known_args()
 
 if args.host:
   config.host = args.host
