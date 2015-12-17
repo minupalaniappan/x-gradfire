@@ -106,7 +106,8 @@ def _course_fields_from_obj(course):
         'prerequisites': course.prerequisites,
         'ge_areas': course.ge_areas,
         'waitlist_length': course.wl_length,
-        'updated': datetime.now()
+        'updated': datetime.now(),
+        'registrar_removed': False
     }
 
     if isinstance(course.units, tuple):
@@ -192,17 +193,36 @@ def insert_course(course):
 
 def _existing_crns_for_term(term, start_subject=''):
     cur.execute("""SELECT crn FROM courses
-        WHERE registrar_removed = false AND term_year = %s AND term_month = %s AND subject > %s""",
+        WHERE registrar_removed = false AND term_year = %s AND term_month = %s AND subject >= %s""",
         (int(term.year), int(term.session.value), start_subject))
 
     return set([row[0] for row in cur.fetchall()])
 
-def _flag_removed_courses(term, scraped_crns, existing_crns):
-    removed_crns = existing_crns - scraped_crns
+def _flag_removed_courses(term, removed_crns):
     for crn in removed_crns:
         cur.execute("""UPDATE courses SET registrar_removed = true
             WHERE crn = %s AND term_year = %s AND term_month = %s""",
             (crn, int(term.year), int(term.session.value)))
+
+def _update_max_enrollment_for_crns(term, crns):
+    """
+    This method queries the registrar for max enrollment
+    on all 'new_crns' and updates the courses table accordingly
+
+    ScheduleBuilder provides all course information except max enrollment, which
+    is exclusive to the Registrar and Sisweb data sources.
+    """
+    r = Registrar()
+    for crn in crns:
+        course = None
+        while not course:
+            with eventlet.Timeout(const.QUERY_TIMEOUT, False):
+                print('fetching max enrollment for crn {}'.format(crn)))
+                course = r.course_detail(term, crn)
+                if course.max_enrollment:
+                    cur.execute("""UPDATE courses SET max_enrollment = %s
+                        WHERE term_year = %s AND term_month = %s AND crn = %s""",
+                        (course.max_enrollment, int(term.year), int(term.session.value), crn))
 
 def _scrape_courses_sb(term, username, password, start_subject=None):
     sb = ScheduleBuilder(username, password)
@@ -226,7 +246,11 @@ def _scrape_courses_sb(term, username, password, start_subject=None):
             if courses == None:
                 logger.warn('timeout')
 
-    _flag_removed_courses(term, scraped_crns, existing_crns)
+    new_crns = scraped_crns - existing_crns
+    removed_crns = existing_crns - scraped_crns
+
+    _flag_removed_courses(term, removed_crns)
+    _update_max_enrollment_for_crns(term, new_crns)
 
 def _scrape_registrar_detail(term, start_subject=None):
     r = Registrar()
