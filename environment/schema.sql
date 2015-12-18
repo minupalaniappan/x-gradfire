@@ -12,14 +12,9 @@ CREATE TABLE students (
 
 CREATE TABLE students_added_courses (
 	student_id int REFERENCES students,
-	term_year smallint,
-	term_month smallint,
-	course_id REFERENCES courses
+	course_id int REFERENCES courses,
+	CONSTRAINT unique_added_course UNIQUE (student_id, course_id)
 );
-
-CREATE TABLE student_prereq_satisfaction(
-	student_id REFERENCES students,
-	course_id REFERENCES courses);
 
 CREATE TABLE instructors (
 	id SERIAL PRIMARY KEY,
