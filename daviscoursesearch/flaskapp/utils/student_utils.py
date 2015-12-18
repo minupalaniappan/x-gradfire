@@ -13,11 +13,17 @@ def added_courses_for_student(user_id, term_year, term_month):
   query = CourseQuery(joins=(("students_added_courses sac ON sac.course_id = courses.id",),),
     where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
 
-  return sections_for_query(*query.sql_and_values())
+  sections = sections_for_query(*query.sql_and_values())
+  return {section['id']: section for section in sections}
 
 def add_course_for_student(user_id, course_id):
   cur = db_conn.cursor()
   cur.execute("INSERT INTO students_added_courses (student_id, course_id) VALUES (%s, %s)",
+    (user_id, course_id))
+
+def del_course_for_student(user_id, course_id):
+  cur = db_conn.cursor()
+  cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND course_id = %s",
     (user_id, course_id))
 
 def user_meta_by_id(user_id):

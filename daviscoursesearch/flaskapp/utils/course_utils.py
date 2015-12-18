@@ -90,7 +90,9 @@ def course_query(query, *args, **kwargs):
 
     for section in chain((first_section,), sections):
       section_detail = {
+        'id': section['id'],
         'title': section['title'],
+        'section': section['section'],
         'instructor': get_instructor_by_id(section['instructor_id']),
         'available_seats': correct_available_seats(section['available_seats'], section['waitlist_length']),
         'waitlist_length': section['waitlist_length'],

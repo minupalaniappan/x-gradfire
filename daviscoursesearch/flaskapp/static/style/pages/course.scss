@@ -19,3 +19,16 @@
 .course_meta_row > div {
   display: table-cell;
 }
+
+.update_added_courses {
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.add_course_btn {
+}
+
+#add_course_template, #del_course_template {
+  display: none
+}

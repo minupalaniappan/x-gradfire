@@ -1,3 +1,4 @@
+{% set page = 'course' %}
 {% include 'header.html' %}
 <section id="course_summary">
   <div id="course_title">
@@ -15,6 +16,15 @@
   </div>
 </section>
 <section id="course_sections">
-todo show all my sections
+<ul>
+  {% for section in course['sections'] %}
+
+    {{ section['section'] ~ ': ' ~ section['instructor'] }}
+    {% if section['id'] in added_courses %}
+      <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
+    {% else %}
+      <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
+    {% endif %}
+  {% endfor %}
 </section>
 {% include 'footer.html' %}
