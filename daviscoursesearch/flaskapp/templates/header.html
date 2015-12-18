@@ -49,6 +49,8 @@
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
+      <img id="added_courses_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
+
       {% if is_admin %}
       <a href="/admin">Admin</a>
       <span>|</span>

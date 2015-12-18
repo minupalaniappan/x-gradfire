@@ -85,13 +85,19 @@ header {
   font-size: 24px; }
 
 #search {
-  width: 50%;
+  width: 33.33333%;
   float: left; }
 
 #user_actions {
-  width: 16.66667%;
+  width: 33.33333%;
   float: left;
   text-align: right; }
+
+#added_courses_icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle; }
 
 #main {
   overflow: auto;

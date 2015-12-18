@@ -19,14 +19,21 @@ header {
 }
 
 #search {
-  @include col(6);
+  @include col(4);
   float: left
 }
 
 #user_actions {
-  @include col(2);
+  @include col(4);
   float: left;
   text-align: right
+}
+
+#added_courses_icon {
+  width: 20px;
+  height: 20px;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 // Body
