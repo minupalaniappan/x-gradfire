@@ -55,7 +55,7 @@ def correct_available_seats(available_seats, waitlist_length):
 
   return available_seats
 
-def course_query(query, *args, **kwargs):
+def sections_for_query(query, *args, **kwargs):
   cur = db_conn.cursor()
   try:
     cur.execute(query, *args, **kwargs)
@@ -64,10 +64,14 @@ def course_query(query, *args, **kwargs):
     cur.execute(query, *args, **kwargs)
 
   columns = [column[0] for column in cur.description]
+  sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
 
-  records = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
+  return sections
 
-  sections_by_course = groupby(records, lambda section: (section['subject'], section['number'], section['title']))
+def course_query(query, *args, **kwargs):
+  sections = sections_for_query(query, *args, **kwargs)
+
+  sections_by_course = groupby(sections, lambda section: (section['subject'], section['number'], section['title']))
   courses = list()
   for course, sections in sections_by_course:
     course = {
@@ -86,6 +90,7 @@ def course_query(query, *args, **kwargs):
 
     for section in chain((first_section,), sections):
       section_detail = {
+        'title': section['title'],
         'instructor': get_instructor_by_id(section['instructor_id']),
         'available_seats': correct_available_seats(section['available_seats'], section['waitlist_length']),
         'waitlist_length': section['waitlist_length'],
@@ -94,9 +99,12 @@ def course_query(query, *args, **kwargs):
       # TODO cache this to reduce # queries
       course['sections'].append(section_detail)
 
-    course['total_available_seats'] = correct_available_seats(
-      course['total_available_seats'],
-      course['total_waitlist_length'])
+    try:
+      course['total_available_seats'] = correct_available_seats(
+        course['total_available_seats'],
+        course['total_waitlist_length'])
+    except KeyError:
+      pass
 
     courses.append(course)
 

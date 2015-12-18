@@ -10,6 +10,13 @@ CREATE TABLE students (
 	major_id int REFERENCES majors,
 	password text);
 
+CREATE TABLE students_added_courses (
+	student_id int REFERENCES students,
+	term_year smallint,
+	term_month smallint,
+	course_id REFERENCES courses
+);
+
 CREATE TABLE student_prereq_satisfaction(
 	student_id REFERENCES students,
 	course_id REFERENCES courses);
