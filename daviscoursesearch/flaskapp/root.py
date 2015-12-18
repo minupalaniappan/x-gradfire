@@ -23,21 +23,23 @@ def url_toggle_filter(filter_name):
 
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
-def render_with_context(template, **kwargs):
+def render_with_context(template, user_meta=None, **kwargs):
     if 'term_year' in request.args:
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
     else:
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
 
-    is_logged_in = session.get('user_id', 0)
+    user_id = session.get('user_id', 0)
     added_courses = None
-    if is_logged_in:
+    if user_id:
         is_logged_in = 1
         added_courses = added_courses_for_student(1, session['term_year'], session['term_month'])
+        if not user_meta:
+            user_meta = user_meta_by_id(user_id)
 
     return render_template(template,
         added_courses=added_courses,
-        is_logged_in=is_logged_in,
+        user_meta=user_meta,
         sessions=const.VALID_SESSIONS,
         is_admin=user_is_admin(session.get('user_id')),
         url_toggle_filter=url_toggle_filter,

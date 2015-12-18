@@ -22,12 +22,19 @@ def add_course_for_student(user_id, course_id):
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT email, major_id from STUDENTS WHERE id = %s", (user_id,))
+  cur.execute("""SELECT students.name, email, is_admin, major_id, majors.name, majors.variant FROM students
+    JOIN majors ON major_id = majors.id
+    WHERE students.id = %s""", (user_id,))
   row = cur.fetchone()
   try:
     return { 'id': user_id,
-             'email': row[0],
-             'major_id': row[1] }
+             'name': row[0],
+             'email': row[1],
+             'is_admin': row[2],
+             'major_id': row[3],
+             'major_name': row[4],
+             'major_variant': row[5],
+            }
   except TypeError:
     return None
 

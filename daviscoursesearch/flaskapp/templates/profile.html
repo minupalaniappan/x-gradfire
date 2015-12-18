@@ -1,8 +1,7 @@
-{% include 'header.html' %}
+l{% include 'header.html' %}
   <section id="student_summary">
-    <p id="student_name">John Smith</p>
-    <p id="major">Computer Science, B.S. (L&amp;S)</p>
-    <p id="standing">Sophomore Standing</p>
+    <p id="student_name">{{ user_meta['name'] }}</p>
+    <p id="major">{{ user_meta['major_name'] }}, {{ user_meta['major_variant'] }}</p>
     <p><a href="/transcript_upload">Upload Transcript</a></p>
   </section>
   <section id="content">
@@ -21,6 +20,9 @@
     </div>
     <div id="added_courses">
       <p class="profile_heading">Added Courses</p>
+      {% for section in added_courses %}
+        {{ section['subject'] ~ ' ' ~ section['number'] }}
+      {% endfor %}
     </div>
   </section>
 {% include 'footer.html' %}

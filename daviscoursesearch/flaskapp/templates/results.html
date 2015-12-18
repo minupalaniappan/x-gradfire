@@ -1,31 +1,31 @@
 {% include 'header.html' %}
 	<section id="filters">
-		{% if is_logged_in %}
-		<p>{{ courses | length }} courses</p>
-		<p>Personal Filters</p>
-		<div>
-			<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
-			<a href="{{ url_toggle_filter('pslz_major') }}">Only courses required for major</a>
+		{% if user_meta %}
+			<p>{{ courses | length }} courses</p>
+			<p>Personal Filters</p>
+			<div>
+				<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
+				<a href="{{ url_toggle_filter('pslz_major') }}">Only courses required for major</a>
 
-		</div>
-		<div>
-			<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
-			<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
-		</div>
-		<div>
-			<img class="filter_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
-			<a href="{{ url_toggle_filter('pslz_schedule') }}">Courses that fits my schedule</a>
-		</div>
-		<div>
-			<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
-			<a href="{{ url_toggle_filter('pslz_ge') }}">Only courses I need for GE</a>
-		</div>
-		<div>
-			<a href="{{ url_toggle_filter('pslz_prereq') }}">Only courses I have prerequisites for</a>
-		</div>
-		<div>
-			<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
-		</div>
+			</div>
+			<div>
+				<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
+				<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
+			</div>
+			<div>
+				<img class="filter_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
+				<a href="{{ url_toggle_filter('pslz_schedule') }}">Courses that fits my schedule</a>
+			</div>
+			<div>
+				<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
+				<a href="{{ url_toggle_filter('pslz_ge') }}">Only courses I need for GE</a>
+			</div>
+			<div>
+				<a href="{{ url_toggle_filter('pslz_prereq') }}">Only courses I have prerequisites for</a>
+			</div>
+			<div>
+				<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
+			</div>
 		{% endif %}
 		<p>General Filters</p>
 		<div>
