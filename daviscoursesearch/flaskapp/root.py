@@ -1,6 +1,6 @@
 from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
-from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin
+from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, added_courses_for_student
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key
@@ -24,14 +24,19 @@ def url_toggle_filter(filter_name):
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
 def render_with_context(template, **kwargs):
-    is_logged_in = session.get('user_id', 0)
-    if is_logged_in:
-        is_logged_in = 1
     if 'term_year' in request.args:
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
     else:
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
+
+    is_logged_in = session.get('user_id', 0)
+    added_courses = None
+    if is_logged_in:
+        is_logged_in = 1
+        added_courses = added_courses_for_student(1, session['term_year'], session['term_month'])
+
     return render_template(template,
+        added_courses=added_courses,
         is_logged_in=is_logged_in,
         sessions=const.VALID_SESSIONS,
         is_admin=user_is_admin(session.get('user_id')),
@@ -132,6 +137,12 @@ def course(term_year=None, session=None, subject=None, number=None):
     except StopIteration:
         # TODO return 404
         pass
+
+@app.route('/api/add_course', methods=['POST'])
+def add_course():
+    course_id = request.form['course_id']
+    user_id = session['user_id']
+    add_course_for_student(user_id, course_id)
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 def transcript_upload():

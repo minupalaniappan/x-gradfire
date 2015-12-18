@@ -3,10 +3,22 @@ import re
 import psycopg2
 from ...common import constants as const
 from davislib import Term
+from ..models.models import CourseQuery
 from .db_utils import query_and_commit, conn as db_conn
-from .course_utils import get_courses
+from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
+
+def added_courses_for_student(user_id, term_year, term_month):
+  query = CourseQuery(joins=(("students_added_courses sac ON sac.course_id = courses.id",),),
+    where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
+
+  return sections_for_query(*query.sql_and_values())
+
+def add_course_for_student(user_id, course_id):
+  cur = db_conn.cursor()
+  cur.execute("INSERT INTO students_added_courses (student_id, course_id) VALUES (%s, %s)",
+    (user_id, course_id))
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
