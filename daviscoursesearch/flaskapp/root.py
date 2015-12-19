@@ -1,10 +1,12 @@
 from collections import OrderedDict
-from flask import Flask, abort, render_template, request, redirect, session, url_for
+from datetime import datetime
+from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
+from .utils.auth_utils import secure_cookie
 from .utils.student_utils import verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
-from ..common.config import secret_key
+from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
 import urllib.parse
 import math
@@ -18,9 +20,13 @@ app.secret_key = secret_key
 def auth_required(func):
     @wraps(func)
     def verify_auth(*args, **kwargs):
+        if request.cookies.get('token') and request.cookies.get('user_id'):
+            session['token'] = request.cookies['token']
+            session['user_id'] = request.cookies['user_id']
+
         if not verify_session(session.get('user_id'), session.get('token')):
-           session.clear()
-           return redirect(url_for('login'))
+            session.clear()
+            return redirect(url_for('login'))
 
         return func(*args, **kwargs)
 
@@ -109,10 +115,19 @@ def admin_major_reqs():
     else:
         abort(404)
 
+def clear_session():
+    session.clear()
+
+    response = make_response(redirect(url_for('home')))
+    response.set_cookie('token', value='', expires=0)
+
 @app.route('/logout')
 def logout():
     session.clear()
-    return redirect(url_for('home'))
+
+    response = make_response(redirect(url_for('home')))
+    response.set_cookie('token', value='', expires=0)
+    return response
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -120,13 +135,32 @@ def login():
         if 'user_id' not in session:
             return render_with_context('login.html')
     else:
+        session.clear()
         email = request.form['email']
         password = request.form['password']
         if verify_login(email, password):
             session['user_id'] = user_id_by_email(email)
             session['token'] = update_session_token(session['user_id'])
-
-            return redirect(url_for('profile'))
+            response = make_response(redirect(url_for('profile')))
+            if request.form['remember_me']:
+                response.set_cookie('token',
+                    value=session['token'],
+                    max_age=remember_me_expiration.total_seconds(),
+                    expires=datetime.now() + remember_me_expiration)
+                response.set_cookie('user_id',
+                    value=str(session['user_id']),
+                    max_age=remember_me_expiration.total_seconds(),
+                    expires=datetime.now() + remember_me_expiration)
+            else:
+                response.set_cookie('token',
+                    value='',
+                    max_age=0,
+                    expires=0)
+                response.set_cookie('user_id',
+                    value='',
+                    max_age=0,
+                    expires=0)
+            return response
         else:
             return render_with_context('login.html')
 
