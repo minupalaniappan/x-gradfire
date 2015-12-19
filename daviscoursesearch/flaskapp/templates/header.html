@@ -49,19 +49,19 @@
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
-      <img id="added_courses_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
+        <img id="added_courses_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
 
-      {% if is_admin %}
-      <a href="/admin">Admin</a>
-      <span>|</span>
-      {% endif %}
-      <a href="/profile">Profile</a>
-      <span>|</span>
-      <a href="/logout">Logout</a>
-      {% else %}
-      <a id="login" href="/login">Login</a>
-      <span>|</span>
-      <a id="join" href="/join">Join</a>
+        {% if is_admin %}
+        <a href="/admin">Admin</a>
+        <span>|</span>
+        {% endif %}
+        <a href="/profile">Profile</a>
+        <span>|</span>
+        <a href="/logout">Logout</a>
+        {% else %}
+        <a id="login" href="/login">Login</a>
+        <span>|</span>
+        <a id="join" href="/join">Join</a>
       {% endif %}
     </div>
   </header>
