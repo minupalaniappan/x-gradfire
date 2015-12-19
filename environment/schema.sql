@@ -7,8 +7,9 @@ CREATE TABLE students (
 	id SERIAL PRIMARY KEY,
 	name text,
 	email text,
-	major_id int REFERENCES majors,
-	password text);
+	password text,
+	salt text,
+	major_id int REFERENCES majors);
 
 CREATE TABLE students_added_courses (
 	student_id int REFERENCES students,

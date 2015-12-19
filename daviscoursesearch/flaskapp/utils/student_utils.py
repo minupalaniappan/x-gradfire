@@ -1,13 +1,33 @@
+import base64
 import json
 import re
 import psycopg2
 from ...common import constants as const
 from davislib import Term
 from ..models.models import CourseQuery
+from .auth_utils import salt_and_checksum_text
 from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
+
+def salt_and_checksum_for_user(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT salt, password FROM students WHERE id = %s", (user_id,))
+  return cur.fetchone()
+
+def verify_login(email, password):
+  user_id = user_id_by_email(email)
+  if not user_id:
+    return False
+
+  stored_salt, stored_checksum = salt_and_checksum_for_user(user_id)
+  _, checksum = salt_and_checksum_text(password, salt_text=stored_salt)
+
+  if checksum == stored_checksum:
+    return True
+  else:
+    return False
 
 def added_courses_for_student(user_id, term_year, term_month):
   query = CourseQuery(joins=(("students_added_courses sac ON sac.course_id = courses.id",),),

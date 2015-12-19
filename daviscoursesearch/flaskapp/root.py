@@ -1,6 +1,6 @@
 from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
-from .utils.student_utils import user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student
+from .utils.student_utils import verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key
@@ -104,11 +104,12 @@ def login():
             return render_with_context('login.html')
     else:
         email = request.form['email']
-        user_id = user_id_by_email(email)
-        # TODO handle when user_id is None
-        session['user_id'] = user_id
-
-    return redirect(url_for('profile'))
+        password = request.form['password']
+        if verify_login(email, password):
+            session['user_id'] = user_id_by_email(email)
+            return redirect(url_for('profile'))
+        else:
+            return render_with_context('login.html')
 
 @app.route("/search")
 def search():
