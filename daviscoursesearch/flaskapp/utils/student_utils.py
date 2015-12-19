@@ -1,19 +1,44 @@
 import base64
 import json
+import os
 import re
 import psycopg2
 from ...common import constants as const
 from davislib import Term
 from ..models.models import CourseQuery
-from .auth_utils import salt_and_checksum_text
+from .auth_utils import salt_and_checksum_text, session_token_checksum
 from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 
+def verify_session(user_id, token):
+  stored_token_checksum = session_token_checksum_for_user(user_id)
+
+  if not token or session_token_checksum(token) != stored_token_checksum:
+    return False
+  else:
+    return True
+
+def update_session_token(user_id):
+  new_token = base64.b64encode(os.urandom(8))
+  token_checksum = session_token_checksum(new_token)
+  cur = db_conn.cursor()
+  cur.execute("UPDATE students SET session_token_checksum = %s WHERE id = %s", (token_checksum, user_id))
+
+  return new_token
+
+def session_token_checksum_for_user(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT session_token_checksum FROM students WHERE id = %s", (user_id,))
+  try:
+    return cur.fetchone()[0]
+  except TypeError:
+    return None
+
 def salt_and_checksum_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT salt, password FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT salt, password_checksum FROM students WHERE id = %s", (user_id,))
   return cur.fetchone()
 
 def verify_login(email, password):

@@ -1,5 +1,4 @@
-import os
-from passlib.hash import pbkdf2_sha512
+from passlib.hash import pbkdf2_sha512, sha256_crypt
 from passlib.utils import ab64_decode
 from ...common.config import remember_me_expiration
 
@@ -11,3 +10,8 @@ def salt_and_checksum_text(text, salt_text=None):
   hash_ = pbkdf2_sha512.encrypt(text, salt=salt)
   digest, rounds, salt, checksum = hash_[1:].split('$')
   return (salt, checksum)
+
+def session_token_checksum(token):
+  hash_ = sha256_crypt.encrypt(token, rounds=15000, salt='')
+  digest, rounds, salt, checksum = hash_[1:].split('$')
+  return checksum

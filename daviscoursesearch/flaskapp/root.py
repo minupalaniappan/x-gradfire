@@ -1,6 +1,7 @@
 from collections import OrderedDict
 from flask import Flask, abort, render_template, request, redirect, session, url_for
-from .utils.student_utils import verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student
+from functools import wraps
+from .utils.student_utils import verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key
@@ -13,6 +14,17 @@ app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+
+def auth_required(func):
+    @wraps(func)
+    def verify_auth(*args, **kwargs):
+        if not verify_session(session.get('user_id'), session.get('token')):
+           session.clear()
+           return redirect(url_for('login'))
+
+        return func(*args, **kwargs)
+
+    return verify_auth
 
 def url_toggle_filter(filter_name):
     args = request.args.to_dict()
@@ -50,22 +62,26 @@ def home():
     return render_with_context('index.html', )
 
 @app.route("/admin/api/major_reqs_by_id")
+@auth_required
 def api_major_reqs_by_id():
     if user_is_admin(session.get('user_id')):
         return get_major_req_json(request.args.get('major_id'))
 
 @app.route("/admin/api/store_major_reqs", methods=['POST'])
+@auth_required
 def api_store_major_reqs():
     if user_is_admin(session.get('user_id')):
         store_major_reqs(request.form['major_id'], request.form['major_req_json'])
         return 'success'
 
 @app.route("/admin/")
+@auth_required
 def admin_home():
     if user_is_admin(session.get('user_id')):
         return render_with_context('admin/index.html')
 
 @app.route("/admin/add_major", methods=['GET', 'POST'])
+@auth_required
 def admin_add_major():
     if user_is_admin(session.get('user_id')):
         if request.method == 'POST':
@@ -84,6 +100,7 @@ def admin_add_major():
             majors_by_id=majors_by_id())
 
 @app.route("/admin/update_major_reqs")
+@auth_required
 def admin_major_reqs():
     if user_is_admin(session.get('user_id')):
         return render_with_context('admin/major_reqs.html',
@@ -94,7 +111,7 @@ def admin_major_reqs():
 
 @app.route('/logout')
 def logout():
-    session.pop('user_id')
+    session.clear()
     return redirect(url_for('home'))
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -107,6 +124,8 @@ def login():
         password = request.form['password']
         if verify_login(email, password):
             session['user_id'] = user_id_by_email(email)
+            session['token'] = update_session_token(session['user_id'])
+
             return redirect(url_for('profile'))
         else:
             return render_with_context('login.html')
@@ -142,6 +161,7 @@ def course(term_year=None, session=None, subject=None, number=None):
         pass
 
 @app.route('/api/add_course', methods=['POST'])
+@auth_required
 def add_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
@@ -149,6 +169,7 @@ def add_course():
     return '1'
 
 @app.route('/api/del_course', methods=['POST'])
+@auth_required
 def del_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
@@ -156,6 +177,7 @@ def del_course():
     return '1'
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
+@auth_required
 def transcript_upload():
     if request.method == 'GET':
         return render_with_context('transcript_upload.html')
@@ -179,10 +201,8 @@ def _progress_color(completion):
     return color
 
 @app.route("/profile")
+@auth_required
 def profile():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-
     ge_req_progress = units_completed_by_ge_area(session['user_id'])
 
     for area, units in ge_req_progress.items():

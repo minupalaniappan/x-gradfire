@@ -7,8 +7,9 @@ CREATE TABLE students (
 	id SERIAL PRIMARY KEY,
 	name text,
 	email text,
-	password text,
+	password_checksum text,
 	salt text,
+	session_token_checksum text,
 	major_id int REFERENCES majors);
 
 CREATE TABLE students_added_courses (
