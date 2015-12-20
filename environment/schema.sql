@@ -9,8 +9,17 @@ CREATE TABLE students (
 	email text,
 	password_checksum text,
 	salt text,
-	session_token_checksum text,
-	major_id int REFERENCES majors);
+	major_ids int[],
+	verified boolean DEFAULT false,
+	verification_code text,
+	CONSTRAINT unique_student UNIQUE (email)
+);
+
+CREATE TABLE sessions (
+	student_id int REFERENCES students,
+	token_checksum text,
+	expires timestamp
+);
 
 CREATE TABLE students_added_courses (
 	student_id int REFERENCES students,

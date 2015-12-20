@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.student_utils import add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session
+from .utils.student_utils import set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
@@ -134,9 +134,24 @@ def signup_form():
 
 @app.route('/signup', methods=['POST'])
 def handle_signup():
-    form_trimmed = {k: v.trim() for k, v in request.form.items()}
-    major_ids = [v for k, v in form_trimmed.items() if k.startswith('major_')]
-    add_user(form_trimmed['email'], form_trimmed['password'], form_trimmed['name'], major_ids)
+    form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
+    major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
+    try:
+        add_user(form_stripped['email'], form_stripped['password'], form_stripped['name'], major_ids)
+    except SignupError:
+        return redirect(url_for('signup_form'))
+
+    return redirect(url_for('login'))
+
+@app.route('/verify_email', methods=['GET'])
+def verify_email():
+    user_id = request.args.get('user_id')
+    stored_code = verification_code_for_user(user_id)
+    if stored_code == request.args.get('code'):
+        set_user_is_verified(user_id)
+        return redirect(url_for('profile'))
+    else:
+        return redirect(url_for('login'))
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():

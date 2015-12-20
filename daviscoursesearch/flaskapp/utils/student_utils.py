@@ -2,9 +2,10 @@ import base64
 from email.utils import parseaddr
 import json
 import os
-import re
 import psycopg2
-from ...common import constants as const
+import re
+import sendgrid
+from ...common import config, constants as const
 from davislib import Term
 from ..models.models import CourseQuery
 from .auth_utils import salt_and_checksum_text, session_token_checksum
@@ -13,28 +14,66 @@ from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 
-class InvalidEmailException(Exception):
+class SignupError(Exception):
   pass
 
-class InvalidPasswordException(Exception):
+class InvalidEmailError(SignupError):
   pass
 
-class InvalidNameException(Exception):
+class InvalidPasswordError(SignupError):
   pass
+
+class InvalidNameError(SignupError):
+  pass
+
+class DuplicateUserError(SignupError):
+  pass
+
+def set_user_is_verified(user_id):
+  cur = db_conn.cursor()
+  cur.execute("UPDATE students SET verified = true WHERE id = %s", (user_id,))
+
+def verification_code_for_user(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT verification_code FROM students WHERE id = %s", (user_id,))
+  return cur.fetchone()[0]
+
+def send_verification_email(email, name, user_id, code):
+  sg = sendgrid.SendGridClient(config.sendgrid_api_key)
+  message = sendgrid.Mail()
+  message.add_to('{} <{}>'.format(name, email))
+  message.set_subject('Verify your account')
+  message.set_html(
+    """
+    <a href="http://127.0.0.1:5000/verify_email?user_id={}&code={}">Verify email</a>
+    """.format(user_id, code))
+  message.set_from(config.from_header)
+  status, msg = sg.send(message)
 
 def add_user(email, password, name, major_ids):
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
-    raise InvalidEmailException()
+    raise InvalidEmailError()
 
   if len(password) < 8:
-    raise InvalidPasswordException('Password length must be at least 8 characters')
+    raise InvalidPasswordError('Password length must be at least 8 characters')
 
   if len(password) > 128:
-    raise InvalidPasswordException('Password length must be less than 128 characters')
+    raise InvalidPasswordError('Password length must be less than 128 characters')
 
   if not name:
-    raise InvalidNameException('Name field is required')
+    raise InvalidNameError('Name field is required')
+
+  salt, checksum = salt_and_checksum_text(password)
+  verification_code = session_token_checksum(str(os.urandom(8)))
+  cur = db_conn.cursor()
+  cur.execute("""INSERT INTO students
+    (name, salt, password_checksum, email, major_ids, verification_code)
+    VALUES (%s, %s, %s, %s, %s, %s)
+    RETURNING id""", (name, salt, checksum, email, major_ids, verification_code))
+
+  user_id = cur.fetchone()[0]
+  send_verification_email(email, name, user_id, verification_code)
 
 def verify_session(user_id, token):
   stored_token_checksum = session_token_checksum_for_user(user_id)
