@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_summary:after {
+.clearfix:after, header:after, #course_summary:after, #signup_form div:after {
   content: "";
   display: table;
   clear: both; }
@@ -103,7 +103,7 @@ header {
   overflow: auto;
   display: table;
   table-layout: fixed;
-  padding: 30px;
+  padding: 25px;
   box-sizing: border-box;
   width: 100%; }
 
@@ -229,5 +229,36 @@ footer {
 #added_courses {
   width: 50%;
   float: left; }
+
+#signup_form {
+  width: 500px;
+  margin: 0 auto; }
+  #signup_form div {
+    margin-bottom: 5px;
+    width: 100%; }
+  #signup_form label {
+    display: inline-block;
+    float: left;
+    text-align: right;
+    padding-right: 15px;
+    box-sizing: border-box;
+    width: 33.33333%; }
+  #signup_form .input_container {
+    width: 66.66667%;
+    float: left;
+    display: inline-block;
+    margin-bottom: 0px; }
+    #signup_form .input_container select {
+      width: 100%; }
+  #signup_form #major_row {
+    position: relative; }
+  #signup_form #signup_submit {
+    width: 100%; }
+  #signup_form #add_major_container {
+    text-align: right; }
+  #signup_form #add_major {
+    font-size: 13px;
+    cursor: pointer;
+    color: #1295d8; }
 
 /*# sourceMappingURL=all.css.map */

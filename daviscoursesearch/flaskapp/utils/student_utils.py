@@ -1,4 +1,5 @@
 import base64
+from email.utils import parseaddr
 import json
 import os
 import re
@@ -11,6 +12,29 @@ from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
+
+class InvalidEmailException(Exception):
+  pass
+
+class InvalidPasswordException(Exception):
+  pass
+
+class InvalidNameException(Exception):
+  pass
+
+def add_user(email, password, name, major_ids):
+  parsed_email = parseaddr(email)
+  if not parsed_email[1].endswith('@ucdavis.edu'):
+    raise InvalidEmailException()
+
+  if len(password) < 8:
+    raise InvalidPasswordException('Password length must be at least 8 characters')
+
+  if len(password) > 128:
+    raise InvalidPasswordException('Password length must be less than 128 characters')
+
+  if not name:
+    raise InvalidNameException('Name field is required')
 
 def verify_session(user_id, token):
   stored_token_checksum = session_token_checksum_for_user(user_id)
@@ -73,7 +97,7 @@ def del_course_for_student(user_id, course_id):
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, major_id, majors.name, majors.variant FROM students
+  cur.execute("""SELECT students.name, email, is_admin, major_ids, majors.name, majors.variant FROM students
     JOIN majors ON major_id = majors.id
     WHERE students.id = %s""", (user_id,))
   row = cur.fetchone()
@@ -82,7 +106,7 @@ def user_meta_by_id(user_id):
              'name': row[0],
              'email': row[1],
              'is_admin': row[2],
-             'major_id': row[3],
+             'major_ids': row[3],
              'major_name': row[4],
              'major_variant': row[5],
             }

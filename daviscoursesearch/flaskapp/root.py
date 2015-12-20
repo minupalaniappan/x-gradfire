@@ -2,8 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.auth_utils import secure_cookie
-from .utils.student_utils import verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session
+from .utils.student_utils import add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
@@ -128,6 +127,16 @@ def logout():
     response = make_response(redirect(url_for('home')))
     response.set_cookie('token', value='', expires=0)
     return response
+
+@app.route('/signup', methods=['GET'])
+def signup_form():
+    return render_with_context('signup.html', majors=majors_by_id())
+
+@app.route('/signup', methods=['POST'])
+def handle_signup():
+    form_trimmed = {k: v.trim() for k, v in request.form.items()}
+    major_ids = [v for k, v in form_trimmed.items() if k.startswith('major_')]
+    add_user(form_trimmed['email'], form_trimmed['password'], form_trimmed['name'], major_ids)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():

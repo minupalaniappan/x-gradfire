@@ -1,0 +1,41 @@
+{% set page = 'signup' %}
+{% include 'header.html' %}
+<form action="" method="POST" id="signup_form">
+  <div>
+    <label for="email">Email (@ucdavis.edu): </label>
+    <div class="input_container">
+      <input type="text" name="email" />
+    </div>
+  </div>
+  <div>
+    <label for="password">Password: </label>
+    <div class="input_container">
+      <input type="password" name="password" />
+    </div>
+  </div>
+  <div>
+    <label for="name">Name: </label>
+    <div class="input_container">
+      <input type="text" name="name" />
+    </div>
+  </div>
+  <div id="major_row">
+    <label for="major">Major: </label>
+    <div class="input_container" id="major_input_container">
+      <select class="major_select" name="major_1">
+        <option value=""> -- </option>
+          {% for id, name, variant in majors %}
+            <option value="{{ id }}">{{ name }} ({{ variant }})</option>
+          {% endfor %}
+      </select>
+      <span class="remove_major" style="display: none">-</span>
+    </div>
+    <div id="add_major_container">
+      <span id="add_major">Add major</span>
+    </div>
+  </div>
+  <div>
+    <input id="signup_submit" type="submit" value="Create Account" />
+  </div>
+</form>
+{% include 'footer.html' %}
