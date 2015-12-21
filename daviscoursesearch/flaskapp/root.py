@@ -128,6 +128,31 @@ def logout():
     response.set_cookie('token', value='', expires=0)
     return response
 
+def establish_user_session(user_id, response, remember_me=False):
+    session.clear()
+    session['user_id'] = user_id
+    session['token'] = update_session_token(session['user_id'])
+
+    if remember_me:
+        response.set_cookie('token',
+            value=session['token'],
+            max_age=remember_me_expiration.total_seconds(),
+            expires=datetime.now() + remember_me_expiration)
+        response.set_cookie('user_id',
+            value=str(session['user_id']),
+            max_age=remember_me_expiration.total_seconds(),
+            expires=datetime.now() + remember_me_expiration)
+    else:
+        response.set_cookie('token',
+            value='',
+            max_age=0,
+            expires=0)
+        response.set_cookie('user_id',
+            value='',
+            max_age=0,
+            expires=0)
+    return response
+
 @app.route('/signup', methods=['GET'])
 def signup_form():
     return render_with_context('signup.html', majors=majors_by_id())
@@ -149,42 +174,27 @@ def verify_email():
     stored_code = verification_code_for_user(user_id)
     if stored_code == request.args.get('code'):
         set_user_is_verified(user_id)
-        return redirect(url_for('profile'))
+        return redirect(url_for('login', verified=1))
     else:
-        return redirect(url_for('login'))
+        return redirect(url_for('login', verified=0))
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'GET':
         if 'user_id' not in session:
             return render_with_context('login.html')
+        else:
+            if request.args.get('verified'):
+                return redirect(url_for('profile', verified=1))
+            else:
+                return redirect(url_for('profile'))
     else:
-        session.clear()
         email = request.form['email']
         password = request.form['password']
         if verify_login(email, password):
-            session['user_id'] = user_id_by_email(email)
-            session['token'] = update_session_token(session['user_id'])
             response = make_response(redirect(url_for('profile')))
-            if request.form['remember_me']:
-                response.set_cookie('token',
-                    value=session['token'],
-                    max_age=remember_me_expiration.total_seconds(),
-                    expires=datetime.now() + remember_me_expiration)
-                response.set_cookie('user_id',
-                    value=str(session['user_id']),
-                    max_age=remember_me_expiration.total_seconds(),
-                    expires=datetime.now() + remember_me_expiration)
-            else:
-                response.set_cookie('token',
-                    value='',
-                    max_age=0,
-                    expires=0)
-                response.set_cookie('user_id',
-                    value='',
-                    max_age=0,
-                    expires=0)
-            return response
+            return establish_user_session(user_id_by_email(email), response,
+                remember_me=request.form['remember_me'])
         else:
             return render_with_context('login.html')
 

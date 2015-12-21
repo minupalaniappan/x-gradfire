@@ -1,4 +1,7 @@
 {% include 'header.html' %}
+{% if request.args['verified'] %}
+    <section id="confirmation">Verified</section>
+{% endif %}
 <form action="/login" method="POST">
 <div>
   <label for="email">Email: </label><input type="text" name="email" value="Login" />

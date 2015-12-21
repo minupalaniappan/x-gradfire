@@ -1,4 +1,7 @@
-l{% include 'header.html' %}
+{% include 'header.html' %}
+{% if request.args['verified'] %}
+    <section id="confirmation">Verified</section>
+{% endif %}
   <section id="student_summary">
     <p id="student_name">{{ user_meta['name'] }}</p>
     <p id="major">{{ user_meta['major_name'] }}, {{ user_meta['major_variant'] }}</p>

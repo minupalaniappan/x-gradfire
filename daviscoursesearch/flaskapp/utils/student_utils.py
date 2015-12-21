@@ -65,7 +65,7 @@ def add_user(email, password, name, major_ids):
     raise InvalidNameError('Name field is required')
 
   salt, checksum = salt_and_checksum_text(password)
-  verification_code = session_token_checksum(str(os.urandom(8)))
+  verification_code = base64.b64encode(os.urandom(8))
   cur = db_conn.cursor()
   cur.execute("""INSERT INTO students
     (name, salt, password_checksum, email, major_ids, verification_code)
