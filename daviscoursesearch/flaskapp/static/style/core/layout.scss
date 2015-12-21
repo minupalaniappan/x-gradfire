@@ -1,11 +1,11 @@
 // Header
 header {
-  height: 50px;
-  line-height: 50px;
+  height: 60px;
+  line-height: 60px;
   padding: 0 30px;
-  background-color: rgba($uc-warm-gray-1, 0.5);
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid $uc-warm-gray-8;
   overflow: hidden;
+  background-color: rgba($uc-warm-gray-1, 0.2);
   @extend .clearfix;
 }
 
@@ -15,28 +15,68 @@ header {
   display: inline-block;
   vertical-align: middle;
   font-size: 2.4em;
-  font-size: 24px
+  font-size: 24px;
+  a {
+    color: $uc-blue-dark;
+  }
 }
 
 #search {
   @include col(4);
-  float: left
+  float: left;
+  #query_input_container {
+    position: relative;
+    float: left;
+    width: 150px;
+    margin-right: 10px;
+
+    #query_input {
+      border: 1px solid $uc-warm-gray-1;
+      border-radius: 4px;
+      height: 25px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #magnifying_glass {
+      width: 13px;
+      height: 13px;
+      cursor: pointer;
+      border: 0;
+      position: absolute;
+      background-size: cover;
+      background: no-repeat center center fixed;
+      padding: 0;
+      right: 5px;
+
+      top: calc(50% - 6px);
+    }
+  }
+
 }
+
 
 #user_actions {
   @include col(4);
   float: left;
-  text-align: right
+  text-align: right;
+  a {
+    color: $uc-blue-dark;
+  }
 }
 
 #added_courses_icon {
   width: 20px;
   height: 20px;
-    display: inline-block;
-    vertical-align: middle;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 // Body
+body {
+  background-color: rgba($uc-warm-gray-1, 0.2);
+}
+
 #main {
   overflow: auto;
   display: table;
@@ -50,4 +90,7 @@ header {
 footer {
   border-top: 1px solid $uc-warm-gray-8;
   padding: 10px;
+  p {
+    font-size: 14px;
+  }
 }
