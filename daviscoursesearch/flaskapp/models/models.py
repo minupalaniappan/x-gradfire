@@ -171,11 +171,12 @@ class PersonalizedFilters(object):
     @classmethod
     def major(cls, user_meta):
       return CourseQuery(
-        joins=((
-          """majors_required_courses mrc ON
-          mrc.major_id = %s AND
+        joins=(
+          ("""students ON students.id = %s""", user_meta['id']),
+          ("""majors_required_courses mrc ON
+          ARRAY[mrc.major_id] <@ students.major_ids AND
             courses.subject = mrc.subject AND
-            courses.number = mrc.number""", user_meta['major_id']),),
+            courses.number = mrc.number""",),),
         where_conditions=[(
           """NOT EXISTS (
           SELECT 1 FROM courses c

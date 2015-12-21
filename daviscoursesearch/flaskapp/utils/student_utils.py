@@ -136,21 +136,26 @@ def del_course_for_student(user_id, course_id):
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, major_ids, majors.name, majors.variant FROM students
-    JOIN majors ON major_id = majors.id
-    WHERE students.id = %s""", (user_id,))
+  cur.execute("""SELECT students.name, email, is_admin, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+    JOIN majors ON ARRAY[majors.id] <@ students.major_ids
+    WHERE students.id = %s
+    GROUP BY students.name, students.email, students.is_admin""", (user_id,))
+
   row = cur.fetchone()
   try:
-    return { 'id': user_id,
-             'name': row[0],
-             'email': row[1],
-             'is_admin': row[2],
-             'major_ids': row[3],
-             'major_name': row[4],
-             'major_variant': row[5],
-            }
+    name, email, is_admin, major_ids, major_names, major_variants = row
   except TypeError:
     return None
+
+  majors = [{'id': major_ids[idx], 'name': major_names[idx], 'variant': major_variants[idx]}
+    for idx in range(len(major_ids))]
+
+  return { 'id': user_id,
+           'name': name,
+           'email': email,
+           'is_admin': is_admin,
+           'majors': majors
+          }
 
 def user_is_admin(user_id):
   cur = db_conn.cursor()
