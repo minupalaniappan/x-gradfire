@@ -48,7 +48,7 @@ def units_for_course_range(subject, course_range):
   return tuple([float(units) for units in cur.fetchone()])
 
 def correct_available_seats(available_seats, waitlist_length):
-  if waitlist_length > 0 and available_seats > 0:
+  if waitlist_length and waitlist_length > 0 and available_seats > 0:
     available_seats = available_seats - waitlist_length
     if available_seats < 0:
       available_seats = 0
