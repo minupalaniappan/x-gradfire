@@ -30,6 +30,9 @@ class CourseQuery(object):
     self.limit = limit
     self.offset = offset
 
+  def __eq__(self, other):
+    return self.__dict__ == other.__dict__
+
   def count_query(self):
     query = deepcopy(self)
     query.fields = ('COUNT(DISTINCT (courses.term_year, courses.term_month, courses.subject, courses.number))',)
