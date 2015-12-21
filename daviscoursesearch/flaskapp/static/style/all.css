@@ -174,12 +174,15 @@ footer {
 
 /* Student summary */
 #student_summary {
-  border-bottom: 1px solid #8f8884; }
+  padding-bottom: 10px;
+  border-bottom: 1px solid #beb6af; }
 
 /* Requirement progress */
 #progress {
   width: 50%;
+  min-width: 450px;
   display: table;
+  border-collapse: collapse;
   float: left; }
 
 #progress_heading {
@@ -187,13 +190,17 @@ footer {
 
 .req_container {
   display: table-row;
-  position: relative; }
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid #dbd5cd; }
 
 .req_progress {
   width: 58.33333%;
-  height: 50px;
+  height: 30px;
   display: inline-block;
-  position: relative; }
+  vertical-align: middle;
+  position: relative;
+  margin: 15px 0 15px; }
 
 .progress_range {
   height: 100%;
@@ -201,17 +208,20 @@ footer {
   opacity: 0.3;
   position: absolute;
   display: inline-block;
-  background-color: #abcdff; }
+  background-color: #abcdff;
+  border-radius: 5px; }
 
 .visual_progress {
   height: 100%;
   position: absolute;
   display: inline-block;
-  background-color: #0042a6; }
+  background-color: #0042a6;
+  border-radius: 5px; }
 
 .unit_count {
   width: 25%;
-  display: table-cell; }
+  display: table-cell;
+  vertical-align: middle; }
 
 .ge_area_title {
   width: 16.66667%;

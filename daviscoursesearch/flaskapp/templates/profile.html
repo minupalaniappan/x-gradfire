@@ -4,15 +4,28 @@
 {% endif %}
   <section id="student_summary">
     <p id="student_name">{{ user_meta['name'] }}</p>
-    <p id="major">{{ user_meta['major_name'] }}, {{ user_meta['major_variant'] }}</p>
+
+    <!-- <p id="major">{{ user_meta['major_name'] }}, {{ user_meta['major_variant'] }}</p> -->
     <p><a href="/transcript_upload">Upload Transcript</a></p>
   </section>
   <section id="content">
     <div id="progress">
       <p class="profile_heading">Progress</p>
+      {% for major in user_meta['majors'] %}
+        <div class="req_container">
+          <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
+          <span class="ge_area_title">{{ major['name'] }} ({{ major['variant'] }})</span>
+          <div class="req_progress">
+            <div class="progress_range"></div>
+            <div class="visual_progress" style="width: {{ 0 ~ '%' }}"></div>
+          </div>
+          <span class="unit_count" style="color: {{ 'blue' }}">{{ 0 }} / {{ 0 }} units</span>
+        </div>
+      {% endfor %}
       {% for area, req in ge_req_progress.items() %}
       <div class="req_container">
-          <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a>
+          <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
+          <span class="ge_area_title">{{ area }}</span>
           <div class="req_progress">
             <div class="progress_range"></div>
             <div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div>
@@ -23,9 +36,12 @@
     </div>
     <div id="added_courses">
       <p class="profile_heading">Added Courses</p>
-      {% for section in added_courses %}
-        {{ section['subject'] ~ ' ' ~ section['number'] }}
-      {% endfor %}
+      <ul>
+        {% for section in added_courses.values() %}
+          <li>{{ section['subject'] ~ ' ' ~ section['number'] }}</li>
+        {% endfor %}
+
+      </ul>
     </div>
   </section>
 {% include 'footer.html' %}

@@ -19,12 +19,14 @@
 <ul>
   {% for section in course['sections'] %}
 
+    <li>
     {{ section['section'] ~ ': ' ~ section['instructor'] }}
-    {% if section['id'] in added_courses %}
+    {% if added_courses and section['id'] in added_courses %}
       <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
     {% else %}
       <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
     {% endif %}
+    </li>
   {% endfor %}
 </section>
 {% include 'footer.html' %}
