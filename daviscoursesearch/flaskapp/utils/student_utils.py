@@ -45,7 +45,7 @@ def send_verification_email(email, name, user_id, code):
   message.set_subject('Verify your account')
   message.set_html(
     """
-    <a href="http://127.0.0.1:5000/verify_email?user_id={}&code={}">Verify email</a>
+    <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">Verify email</a>
     """.format(user_id, code))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
