@@ -50,9 +50,12 @@
 				<p>{{ course['title'] }}</p>
 				{% if course['total_available_seats'] != None %}
 				<p>{{ course['total_available_seats'] ~ ' seats available' }}</p>
-				<p>{{ 'Major' if course['student_major_hard_req'] }}</p>
-				<p>{{ 'Major Option' if course['student_major_option'] }}</p>
-				<p>{{ 'GE' if course['student_unsatisfied_ge'] }}</p>
+				<ul class="badges">
+
+					{{ '<li>Major</li>'|safe if course['student_major_hard_req'] }}
+					{{ '<li>Major Option</li>'|safe if course['student_major_option'] }}
+					{{ '<li>GE</li>'|safe if course['student_unsatisfied_ge'] }}
+				</ul>
 				{% endif %}
 			</li>
 			{% endfor %}
