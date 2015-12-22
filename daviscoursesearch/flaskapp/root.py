@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.student_utils import resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
+from .utils.student_utils import student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
 from .utils.course_utils import courses_and_sections_for_search, get_courses
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
@@ -273,6 +273,7 @@ def _progress_color(completion):
 def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
+        return redirect(url_for('profile', resent_verification=1))
     ge_req_progress = units_completed_by_ge_area(session['user_id'])
 
     for area, units in ge_req_progress.items():
@@ -286,12 +287,19 @@ def profile():
             completion = 1
         ge_req_progress[area] = {'units': units, 'min': min_units, 'completion': completion, 'color': _progress_color(completion)}
 
+
+    major_progress_by_id = student_major_completion(session['user_id'])
+    for major_id, progress in major_progress_by_id.items():
+        completed, total = progress
+        completion = completed / total
+        if completion > 1:
+            completion = 1
+        major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion}
+
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
 
-    user_meta = user_meta_by_id(session['user_id'])
-    # add completiton ratio
-    return render_with_context('profile.html', user_meta=user_meta, ge_req_progress=sorted_progress)
+    return render_with_context('profile.html', major_progress=major_progress_by_id, ge_req_progress=sorted_progress)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

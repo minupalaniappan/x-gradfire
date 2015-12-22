@@ -437,6 +437,11 @@ def credited_courses_for_user(user_id):
   return cur.fetchall()
 
 def student_major_completion(user_id):
-  major_id = user_meta_by_id(user_id)['major_id']
-  major_reqs = json.loads(get_major_req_json(major_id))
-  return compute_major_progress(major_reqs, credited_courses_for_user(user_id))
+  majors = user_meta_by_id(user_id)['majors']
+  major_progress_by_id = dict()
+  for major in majors:
+    major_reqs = json.loads(get_major_req_json(major['id']))
+    progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
+    major_progress_by_id[major['id']] = progress
+
+  return major_progress_by_id

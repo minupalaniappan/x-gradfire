@@ -1,11 +1,12 @@
 {% include 'header.html' %}
-{% if not user_meta['verified'] and not request.args['resend_verification'] %}
-  <section id="verification">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
-{% elif request.args['resend_verification'] %}
-  <section id="vertification">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/settings">update your address</a>.</section>
-{% elif request.args['verified'] %}
-    <section id="confirmation">Verified</section>
-{% endif %}
+<div id="padded_content">
+  {% if not user_meta['verified'] and not request.args['resent_verification'] %}
+    <section id="verification">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
+  {% elif request.args['resent_verification'] %}
+    <section id="vertification">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/settings">update your address</a>.</section>
+  {% elif request.args['verified'] %}
+      <section id="confirmation">Verified</section>
+  {% endif %}
   <section id="student_summary">
     <p id="student_name">{{ user_meta['name'] }}</p>
 
@@ -21,9 +22,9 @@
           <span class="ge_area_title">{{ major['name'] }} ({{ major['variant'] }})</span>
           <div class="req_progress">
             <div class="progress_range"></div>
-            <div class="visual_progress" style="width: {{ 0 ~ '%' }}"></div>
+            <div class="visual_progress" style="width: {{ major_progress[major['id']]['completion'] * 100 ~ '%' }}"></div>
           </div>
-          <span class="unit_count" style="color: {{ 'blue' }}">{{ 0 }} / {{ 0 }} units</span>
+          <span class="unit_count" style="color: {{ 'blue' }}">{{ major_progress[major['id']]['completed'] }} / {{ major_progress[major['id']]['total'] }} units</span>
         </div>
       {% endfor %}
       {% for area, req in ge_req_progress.items() %}
@@ -48,4 +49,5 @@
       </ul>
     </div>
   </section>
+</div>
 {% include 'footer.html' %}
