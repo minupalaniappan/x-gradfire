@@ -132,7 +132,6 @@ body {
   overflow: auto;
   display: table;
   table-layout: fixed;
-  padding: 25px;
   box-sizing: border-box;
   width: 100%; }
 
@@ -144,10 +143,10 @@ footer {
 
 #filters {
   padding: 0 20px;
-  background-color: #dbd5cd;
+  background-color: rgba(219, 213, 205, 0.2);
   height: 100%;
   display: table-cell;
-  width: 200px;
+  width: 250px;
   box-sizing: border-box; }
   #filters div {
     padding: 5px; }
