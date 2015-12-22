@@ -211,6 +211,9 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
 
   filter_sql_conditions = _sql_conditions_for_filters(request_args)
   personalized_filter_query = _sql_query_for_personalized_filters(request_args, user_meta)
+  if not query_sql_conditions and not filter_sql_conditions and personalized_filter_query == CourseQuery():
+    return []
+
   filter_sql_query = (CourseQuery(where_conditions=filter_sql_conditions)
     .merge(personalized_filter_query))
   sql_query = filter_sql_query.merge(keyword_sql_query)
