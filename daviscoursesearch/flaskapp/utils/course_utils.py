@@ -218,7 +218,8 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
     .merge(personalized_filter_query))
   sql_query = filter_sql_query.merge(keyword_sql_query)
   sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
-  sql_query.joins += (("""(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
+  sql_query.joins += (
+    ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
@@ -227,6 +228,18 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
     AND course_agg.number = courses.number
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
+
+  if user_meta:
+    sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
+    sql_query.joins += (
+      ('JOIN', """students ON students.id = %s""", user_meta['id']),
+      ('LEFT JOIN', """majors_required_courses mrc ON
+        ARRAY[mrc.major_id] <@ students.major_ids AND
+        courses.subject = mrc.subject AND
+        courses.number = mrc.number""",),
+      ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
+        AND sgp.is_complete = false
+        AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
   return courses_and_sections

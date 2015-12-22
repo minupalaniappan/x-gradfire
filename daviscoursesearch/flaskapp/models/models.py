@@ -86,10 +86,10 @@ class CourseQuery(object):
       values += subquery_vals
       from_ = '({}) as {}'.format(subquery_sql, self.table_alias)
 
-    query = 'SELECT {} {} FROM {}'.format(self.condition, ','.join(self.fields), from_)
+    query = 'SELECT {} {} FROM {} '.format(self.condition, ','.join(self.fields), from_)
     if self.joins:
-      query += ' JOIN {}'.format(' JOIN '.join([join[0] for join in self.joins]))
-      values += chain(*[join[1:] for join in self.joins if len(join) > 1])
+      query += ' '.join([' '.join(join_type_and_sql[:2]) for join_type_and_sql in self.joins])
+      values += chain(*[join[2:] for join in self.joins if len(join) > 2])
 
     if self.where_conditions:
       sql_conditions = list()
@@ -174,25 +174,20 @@ class PersonalizedFilters(object):
     @classmethod
     def major(cls, user_meta):
       return CourseQuery(
-        joins=(
-          ("""students ON students.id = %s""", user_meta['id']),
-          ("""majors_required_courses mrc ON
-          ARRAY[mrc.major_id] <@ students.major_ids AND
-            courses.subject = mrc.subject AND
-            courses.number = mrc.number""",),),
-        where_conditions=[(
-          """NOT EXISTS (
-          SELECT 1 FROM courses c
-          JOIN students_completed_courses scc ON scc.course_id = c.id AND scc.student_id = %s
-          WHERE c.subject = courses.subject AND c.number = courses.number)""", user_meta['id'])])
+        where_conditions=[
+          ('mrc.major_id IS NOT NULL',),
+          (
+            """NOT EXISTS (
+            SELECT 1 FROM courses c
+            JOIN students_completed_courses scc ON scc.course_id = c.id AND scc.student_id = %s
+            WHERE c.subject = courses.subject AND c.number = courses.number)""", user_meta['id'])])
 
     @classmethod
     def general_ed(cls, user_meta):
         return CourseQuery(
-            fields=('sgp.ge_area', '*'),
-            joins=(("""students_ge_progress sgp ON sgp.student_id = %s
-                AND sgp.is_complete = false
-                AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),))
+            # fields=('sgp.ge_area', '*'),
+            where_conditions=(('sgp.ge_area IS NOT NULL',),)
+            )
 
     @classmethod
     def prerequisites(cls, user_meta):

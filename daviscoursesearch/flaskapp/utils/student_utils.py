@@ -126,7 +126,7 @@ def verify_login(email, password):
     return False
 
 def added_courses_for_student(user_id, term_year, term_month):
-  query = CourseQuery(joins=(("students_added_courses sac ON sac.course_id = courses.id",),),
+  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id",),),
     where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
 
   sections = sections_for_query(*query.sql_and_values())
