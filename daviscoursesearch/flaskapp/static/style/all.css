@@ -70,16 +70,20 @@ html {
 
 header {
   height: 60px;
+  min-width: 600px;
+  width: 100%;
   line-height: 60px;
   padding: 0 30px;
   border-bottom: 1px solid #8f8884;
   overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
   background-color: rgba(219, 213, 205, 0.2); }
 
 #branding {
-  width: 33.33333%;
+  width: 105px;
   float: left;
-  display: inline-block;
+  box-sizing: border-box;
   vertical-align: middle;
   font-size: 2.4em;
   font-size: 24px; }
@@ -88,7 +92,8 @@ header {
 
 #search {
   width: 33.33333%;
-  float: left; }
+  min-width: 300px;
+  margin: 0 auto; }
   #search #query_input_container {
     position: relative;
     float: left;
@@ -113,12 +118,12 @@ header {
       top: calc(50% - 6px); }
 
 #user_actions {
-  width: 33.33333%;
-  float: left;
-  text-align: right; }
+  text-align: right;
+  float: right;
+  width: 150px; }
 
 a {
-  color: rgba(0, 85, 129, 0.9); }
+  color: rgba(0, 85, 129, 0.8); }
 
 #added_courses_icon {
   width: 20px;
@@ -207,8 +212,11 @@ footer {
 
 /* Student summary */
 #student_summary {
-  padding-bottom: 10px;
+  padding: 10px;
   border-bottom: 1px solid #beb6af; }
+
+#content {
+  padding: 10px; }
 
 /* Requirement progress */
 #progress {

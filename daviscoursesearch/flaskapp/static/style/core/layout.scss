@@ -1,18 +1,22 @@
 // Header
 header {
   height: 60px;
+  min-width: 600px;
+  width: 100%;
   line-height: 60px;
   padding: 0 30px;
   border-bottom: 1px solid $uc-warm-gray-8;
   overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
   background-color: rgba($uc-warm-gray-1, 0.2);
   @extend .clearfix;
 }
 
 #branding {
-  @include col(4);
+  width: 105px;
   float: left;
-  display: inline-block;
+  box-sizing: border-box;
   vertical-align: middle;
   font-size: 2.4em;
   font-size: 24px;
@@ -23,7 +27,9 @@ header {
 
 #search {
   @include col(4);
-  float: left;
+  min-width: 300px;
+  margin: 0 auto;
+
   #query_input_container {
     position: relative;
     float: left;
@@ -57,9 +63,9 @@ header {
 
 
 #user_actions {
-  @include col(4);
-  float: left;
   text-align: right;
+  float: right;
+  width: 150px;
 }
 
 a {
