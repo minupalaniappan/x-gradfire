@@ -294,7 +294,7 @@ def profile():
         completion = completed / total
         if completion > 1:
             completion = 1
-        major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion}
+        major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
