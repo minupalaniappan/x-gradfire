@@ -5,8 +5,12 @@
 
 /* Student summary */
 #student_summary {
-  padding-bottom: 10px;
+  padding: 10px;
   border-bottom: 1px solid $uc-warm-gray-3;
+}
+
+#content {
+  padding: 10px;
 }
 
 /* Requirement progress */
