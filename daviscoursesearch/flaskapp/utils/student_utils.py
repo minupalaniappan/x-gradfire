@@ -8,7 +8,7 @@ import sendgrid
 from ...common import config, constants as const
 from davislib import Term
 from ..models.models import CourseQuery
-from .auth_utils import salt_and_checksum_text, session_token_checksum
+from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import query_and_commit, conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
@@ -50,6 +50,14 @@ def send_verification_email(email, name, user_id, code):
   message.set_from(config.from_header)
   status, msg = sg.send(message)
 
+def resend_verification_email(user_id):
+  user_meta = user_meta_by_id(user_id)
+  verification_code = random_base64_string()
+
+  cur = db_conn.cursor()
+  cur.execute("UPDATE students SET verification_code = %s WHERE id = %s", (verification_code, user_id))
+  send_verification_email(user_meta['email'], user_meta['name'], user_id, verification_code)
+
 def add_user(email, password, name, major_ids):
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
@@ -65,7 +73,7 @@ def add_user(email, password, name, major_ids):
     raise InvalidNameError('Name field is required')
 
   salt, checksum = salt_and_checksum_text(password)
-  verification_code = base64.b64encode(os.urandom(8))
+  verification_code = random_base64_string()
   cur = db_conn.cursor()
   cur.execute("""INSERT INTO students
     (name, salt, password_checksum, email, major_ids, verification_code)
@@ -84,7 +92,7 @@ def verify_session(user_id, token):
     return True
 
 def update_session_token(user_id):
-  new_token = base64.b64encode(os.urandom(8))
+  new_token = random_base64_string()
   token_checksum = session_token_checksum(new_token)
   cur = db_conn.cursor()
   cur.execute("UPDATE students SET session_token_checksum = %s WHERE id = %s", (token_checksum, user_id))
@@ -136,14 +144,14 @@ def del_course_for_student(user_id, course_id):
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur.execute("""SELECT students.name, email, is_admin, verified, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
     JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, students.email, students.is_admin""", (user_id,))
+    GROUP BY students.name, students.email, students.is_admin, students.verified""", (user_id,))
 
   row = cur.fetchone()
   try:
-    name, email, is_admin, major_ids, major_names, major_variants = row
+    name, email, is_admin, verified, major_ids, major_names, major_variants = row
   except TypeError:
     return None
 
@@ -154,6 +162,7 @@ def user_meta_by_id(user_id):
            'name': name,
            'email': email,
            'is_admin': is_admin,
+           'verified': verified,
            'majors': majors
           }
 

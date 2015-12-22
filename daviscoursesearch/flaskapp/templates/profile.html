@@ -1,5 +1,9 @@
 {% include 'header.html' %}
-{% if request.args['verified'] %}
+{% if not user_meta['verified'] and not request.args['resend_verification'] %}
+  <section id="verification">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
+{% elif request.args['resend_verification'] %}
+  <section id="vertification">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/settings">update your address</a>.</section>
+{% elif request.args['verified'] %}
     <section id="confirmation">Verified</section>
 {% endif %}
   <section id="student_summary">
