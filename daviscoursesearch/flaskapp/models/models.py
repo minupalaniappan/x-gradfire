@@ -105,7 +105,7 @@ class CourseQuery(object):
             condition_values += subquery_vals
           else:
             if isinstance(corresp_values, collections.Iterable) and not isinstance(corresp_values, str):
-              condition_values += corresp_values
+              condition_values += list(corresp_values)
             else:
               condition_values.append(corresp_values)
 
@@ -260,7 +260,7 @@ class QueryConditions(object):
 
     @classmethod
     def course_number(cls, token):
-        return ('left(courses.number, %s) = %s', (len(token.normalized_value), token.normalized_value))
+        return ('left(courses.number, %s) = %s', len(token.normalized_value), token.normalized_value)
 
     @classmethod
     def subject(cls, token):
