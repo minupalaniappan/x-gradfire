@@ -70,7 +70,7 @@ html {
 
 header {
   height: 60px;
-  min-width: 600px;
+  min-width: 650px;
   width: 100%;
   line-height: 60px;
   padding: 0 30px;
@@ -92,7 +92,7 @@ header {
 
 #search {
   width: 33.33333%;
-  min-width: 300px;
+  min-width: 350px;
   margin: 0 auto; }
   #search #query_input_container {
     position: relative;
