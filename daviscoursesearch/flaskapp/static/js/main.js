@@ -38,6 +38,22 @@ var DCS = {
       }
     }
   },
+  results: {
+    onFilterChange: function(e) {
+      var filter_link = e.target.parentNode.getElementsByTagName('a')[0];
+      if(!filter_link.click) {
+        window.location = filter_link.getAttribute('href');
+        return;
+      }
+      filter_link.click();
+    },
+    _init: function() {
+      var filter_checkboxes = document.getElementsByClassName('filter_checkbox');
+      for(var i = 0; i < filter_checkboxes.length; i++) {
+        filter_checkboxes[i].addEventListener('change', this.onFilterChange);
+      }
+    }
+  },
   signup: {
     addMajor: function(e) {
       var new_major_select = this.major_select.cloneNode(true);
