@@ -13,7 +13,7 @@
 <body data-page="{{ page }}">
   <header>
     <div id="branding">
-      <a href="/" id="home">Discourse</a>
+      <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}" id="home">Discourse</a>
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
