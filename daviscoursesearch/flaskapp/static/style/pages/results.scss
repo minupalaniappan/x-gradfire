@@ -1,5 +1,5 @@
 #filters {
-  padding: 0 20px;
+  padding: 10px 20px;
   background-color: rgba($uc-warm-gray-1, 0.2);
   height: 100%;
   display: table-cell;
@@ -32,8 +32,11 @@
   display: inline
 }
 
+#results_list li:first-child {
+  padding-top: 0px;
+}
+
 #results_list > li {
-  height: 60px;
   padding: 10px 0;
   border-bottom: 1px solid $uc-warm-gray-1;
   list-style-type: none

@@ -1,14 +1,16 @@
 {% include 'header.html' %}
-{% if request.args['verified'] == 1 %}
-    <section id="confirmation">Verified</section>
-{% endif %}
-<form action="/login" method="POST">
-<div>
-  <label for="email">Email: </label><input type="text" name="email" value="Login" />
+<div id="padded_content">
+  {% if request.args['verified'] == 1 %}
+      <section id="confirmation">Verified</section>
+  {% endif %}
+  <form action="/login" method="POST">
+  <div>
+    <label for="email">Email: </label><input type="text" name="email" value="Login" />
+  </div>
+  <div>
+    <label for="password">Password: </label><input type="password" name="password" />
+  </div>
+  <label for="remember_me">Remember me </label><input type="checkbox" name="remember_me" checked /><input type="submit" />
+  </form>
 </div>
-<div>
-  <label for="password">Password: </label><input type="password" name="password" />
-</div>
-<label for="remember_me">Remember me </label><input type="checkbox" name="remember_me" checked /><input type="submit" />
-</form>
 {% include 'footer.html' %}

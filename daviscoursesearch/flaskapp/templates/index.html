@@ -1,7 +1,9 @@
 {% include 'header.html' with context %}
+<div id="padded_content">
   {% if not user_meta %}
     <div style="width: 100%;"><p>Hey! You! Sign up already!</p></div>
   {% else %}
     <div style="width: 100%;"><p>Welcome, {{ user_meta['name'] }}. </p></div>
   {% endif %}
+</div>
 {% include 'footer.html' %}

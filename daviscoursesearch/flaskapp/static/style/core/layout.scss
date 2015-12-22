@@ -65,7 +65,6 @@ header {
 #user_actions {
   text-align: right;
   float: right;
-  width: 150px;
 }
 
 a {
@@ -89,6 +88,10 @@ body {
   table-layout: fixed;
   box-sizing: border-box;
   width: 100%;
+}
+
+#padded_content {
+  padding: 10px;
 }
 
 // Footer
