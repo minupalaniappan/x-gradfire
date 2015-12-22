@@ -43,7 +43,7 @@ def url_toggle_filter(filter_name):
 def render_with_context(template, user_meta=None, **kwargs):
     if 'term_year' in request.args:
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
-    else:
+    elif not session['term_year']:
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
 
     user_id = session.get('user_id', 0)
