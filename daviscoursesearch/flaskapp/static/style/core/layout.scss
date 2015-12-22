@@ -60,11 +60,11 @@ header {
   @include col(4);
   float: left;
   text-align: right;
-  a {
-    color: $uc-blue-dark;
-  }
 }
 
+a {
+  color: rgba($uc-blue-dark, 0.8);
+}
 #added_courses_icon {
   width: 20px;
   height: 20px;

@@ -116,8 +116,9 @@ header {
   width: 33.33333%;
   float: left;
   text-align: right; }
-  #user_actions a {
-    color: #005581; }
+
+a {
+  color: rgba(0, 85, 129, 0.9); }
 
 #added_courses_icon {
   width: 20px;
@@ -147,7 +148,8 @@ footer {
   height: 100%;
   display: table-cell;
   width: 250px;
-  box-sizing: border-box; }
+  box-sizing: border-box;
+  border-right: 1px solid #dbd5cd; }
   #filters div {
     padding: 5px; }
   #filters .filter_icon {
@@ -161,7 +163,8 @@ footer {
 #results {
   width: 75%;
   display: table-cell;
-  overflow: hidden; }
+  overflow: hidden;
+  padding: 5px 20px; }
 
 #pagination > li {
   list-style-type: none;
@@ -169,7 +172,7 @@ footer {
 
 #results_list > li {
   height: 60px;
-  padding: 10px;
+  padding: 10px 0;
   border-bottom: 1px solid #dbd5cd;
   list-style-type: none; }
 
