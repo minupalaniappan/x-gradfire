@@ -15,13 +15,16 @@ def split_word(word):
 		split = word.split(delimeter)
 		if len(split) > 1:
 			return split
-	
+
 	return [word]
 
 def add_synonyms(word):
-	synonym = SUBJECT_WORD_SYNONYMS.get(word, None)
-	if synonym:
-		return [word, synonym]
+	synonyms = SUBJECT_WORD_SYNONYMS.get(word, None)
+	if synonyms:
+		if isinstance(synonyms, str):
+			return [word, synonyms]
+		elif isinstance(synonyms, set):
+			return [word] + list(synonyms)
 	else:
 		return [word]
 
@@ -32,13 +35,13 @@ def flatten_keywords(subjects):
 
 SubjectKeywords = namedtuple('SubjectKeywords', ['keywords', 'code'])
 subject_keywords = map(
-	lambda subject: SubjectKeywords(keywords=subject[0].split(' '), code=subject[1]), 
+	lambda subject: SubjectKeywords(keywords=subject[0].split(' '), code=subject[1]),
 		common_constants.SUBJECT_CODES_BY_NAME.items()
 )
 
 # Remove unecessary special characters
 subject_keywords = map(
-	lambda subject: subject._replace(keywords=(map(lambda word: re.sub(r'^[^A-Za-z]|[^A-Za-z]$', '', word), subject.keywords))), 
+	lambda subject: subject._replace(keywords=(map(lambda word: re.sub(r'^[^A-Za-z]|[^A-Za-z]$', '', word), subject.keywords))),
 	subject_keywords)
 
 # Filter out empty keywords

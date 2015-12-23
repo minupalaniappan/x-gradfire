@@ -15,7 +15,7 @@ SUBJECT_WORD_SYNONYMS = {
     'physio': 'physiology',
     'prev': 'preventative',
     'immun': 'immunology',
-    'dev': 'developmental',
+    'dev': set(['developmental', 'development']),
     'biol': 'biology',
     'pharmacol': 'pharmacology',
     'std': 'studies',
@@ -58,5 +58,9 @@ SUBJECT_WORD_SYNONYMS = {
 
 # Include reverse synonyms as well
 for k, v in SUBJECT_WORD_SYNONYMS.copy().items():
-    SUBJECT_WORD_SYNONYMS[v] = k
+    if isinstance(v, str):
+        SUBJECT_WORD_SYNONYMS[v] = k
+    elif isinstance(v, set):
+        for word in v:
+            SUBJECT_WORD_SYNONYMS[word] = set(k) | (v - set(word))
 
