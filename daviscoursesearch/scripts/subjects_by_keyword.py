@@ -47,10 +47,14 @@ subject_keywords = map(
 # Filter out empty keywords
 subject_keywords = map(lambda subject: subject._replace(keywords=filter(lambda word: word, subject.keywords)), subject_keywords)
 
+
 # lower case
 subject_keywords = map(
 	lambda subject: subject._replace(keywords=map(lambda word: word.lower(), subject.keywords)), subject_keywords
 	)
+
+# Filter out conjunctions
+subject_keywords = map(lambda subject: subject._replace(keywords=filter(lambda word: word not in common_constants.CONJUNCTIONS, subject.keywords)), subject_keywords)
 
 # split by DELIMETERS constant
 subject_keywords = map(
