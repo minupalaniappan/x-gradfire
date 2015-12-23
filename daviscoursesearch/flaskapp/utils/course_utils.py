@@ -273,6 +273,9 @@ def courses_from_text(text):
       # Strip non-alphanumeric
       keyword = re.sub(r'[^\'A-Za-z0-9 ]', '', keyword)
       keyword = keyword.lower()
+      if matched_keywords and matched_keywords[-1] == keyword:
+        continue
+
       if keyword.upper() in const.SUBJECTS:
         exact_match_candidate = keyword
       try:
