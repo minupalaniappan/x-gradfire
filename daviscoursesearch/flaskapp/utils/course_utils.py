@@ -271,7 +271,7 @@ def courses_from_text(text):
     exact_match_candidate = None
     for keyword in text[:offset].split()[::-1]:
       # Strip non-alphanumeric
-      keyword = re.sub(r'[^A-Za-z0-9 ]', '', keyword)
+      keyword = re.sub(r'[^\'A-Za-z0-9 ]', '', keyword)
       keyword = keyword.lower()
       if keyword.upper() in const.SUBJECTS:
         exact_match_candidate = keyword
