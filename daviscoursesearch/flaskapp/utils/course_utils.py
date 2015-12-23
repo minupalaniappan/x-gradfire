@@ -249,13 +249,14 @@ def match_course_number(text):
 
   if matches:
       number, letters = matches.groups()
+
       if not letters:
           letters = ''
 
       if int(number) < 100 and len(number) < 3:
           number = ''.join(['0' for i in range(3 - len(number))]) + number
 
-      return (number + letters, matches.end(1))
+      return (number + letters, matches.end(matches.lastindex))
 
   return (None, -1)
 
