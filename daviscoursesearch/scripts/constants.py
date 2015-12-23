@@ -16,6 +16,7 @@ SUBJECT_WORD_SYNONYMS = {
     'prev': 'preventative',
     'immun': 'immunology',
     'dev': set(['developmental', 'development']),
+    'develpmnt': 'development',
     'biol': 'biology',
     'pharmacol': 'pharmacology',
     'std': 'studies',
