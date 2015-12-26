@@ -5,7 +5,7 @@ import collections
 
 class CourseQuery(object):
   def __init__(self, table_alias='courses', condition='', fields=('courses.*',), subquery=None, joins=tuple(),
-    where_conditions=(), order_by=(), limit=None, offset=None):
+    where_conditions=(), group_by=(), order_by=(), limit=None, offset=None):
     """
     Parameters:
       table_alias: string, SELECT * FROM courses table_alias
@@ -26,6 +26,7 @@ class CourseQuery(object):
     self.subquery = subquery
     self.joins = joins
     self.where_conditions = where_conditions
+    self.group_by = group_by
     self.order_by = order_by
     self.limit = limit
     self.offset = offset
@@ -73,6 +74,7 @@ class CourseQuery(object):
       joins=joins,
       where_conditions=tuple(self.where_conditions) + tuple(other.where_conditions),
       order_by=self.order_by + other.order_by,
+      group_by=self.group_by + other.group_by,
       limit=limit,
       offset=offset)
 
@@ -120,8 +122,12 @@ class CourseQuery(object):
       query += ' WHERE {}'.format(' AND '.join(sql_conditions))
       values += condition_values
 
+    if self.group_by:
+      query += ' GROUP BY {}'.format(','.join(self.group_by))
+
     if self.order_by:
       query += ' ORDER BY {}'.format(','.join(self.order_by))
+
 
     if self.limit:
       query += ' LIMIT {}'.format(self.limit)

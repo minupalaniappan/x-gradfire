@@ -89,17 +89,9 @@ def course_query(query, *args, **kwargs):
     del course['crn']
 
     for section in chain((first_section,), sections):
-      section_detail = {
-        'id': section['id'],
-        'title': section['title'],
-        'section': section['section'],
-        'instructor': get_instructor_by_id(section['instructor_id']),
-        'available_seats': correct_available_seats(section['available_seats'], section['waitlist_length']),
-        'waitlist_length': section['waitlist_length'],
-        'max_enrollment': section['max_enrollment']
-      }
-      # TODO cache this to reduce # queries
-      course['sections'].append(section_detail)
+      section['instructor'] = get_instructor_by_id(section['instructor_id'])
+      section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
+      course['sections'].append(section)
 
     try:
       course['total_available_seats'] = correct_available_seats(
@@ -113,13 +105,42 @@ def course_query(query, *args, **kwargs):
   return courses
 
 def get_instructor_by_id(id):
-
   cur = db_conn.cursor()
   cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
   try:
     return cur.fetchone()[0]
   except TypeError:
     return None
+
+def get_course_detail(term_year, term_month, subject, number, title=None):
+  detail_query = CourseQuery(where_conditions=[('term_year = %s', term_year),
+    ('term_month = %s', term_month),
+    ('subject = %s', subject),
+    ('number = %s', number)],
+    joins=[('JOIN', 'meetings ON meetings.course_id = courses.id')],
+    group_by=('courses.id',))
+
+  detail_query.fields += ("""array_to_json(array_agg(row(to_char(meetings.start_time, 'FMHH:MI AM'), to_char(meetings.end_time, 'FMHH:MI AM'), meetings.location,
+    meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
+    meetings.saturday))) meetings""",)
+
+  course = course_query(*detail_query.sql_and_values())[0]
+  days = ['M', 'T', 'W', 'R', 'F', 'S']
+  for section in course['sections']:
+    section['meetings'] = [
+      [value for key, value in sorted(meeting.items(), key=lambda tpl: tpl[0])]
+      for meeting in section['meetings']] # strips dummy column names ('f1', 'f2', ...) while preserving column order.
+
+    section['meetings'] = [
+      {'start_time': meeting[0],
+       'end_time': meeting[1],
+       'location': meeting[2],
+       'days': [days[idx] for idx in range(6) if meeting[idx + 3]]
+      }
+      for meeting in section['meetings']
+    ]
+
+  return course
 
 def get_courses(**filters):
   query = "SELECT * FROM courses"

@@ -3,7 +3,7 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.student_utils import student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
-from .utils.course_utils import courses_and_sections_for_search, get_courses
+from .utils.course_utils import courses_and_sections_for_search, get_course_detail
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
@@ -221,9 +221,9 @@ def course(term_year=None, session=None, subject=None, number=None):
         # TODO return 400 bad req
         pass
 
-    courses = get_courses(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
+    course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
     try:
-        return render_with_context('course.html', course=next(courses))
+        return render_with_context('course.html', course=course_detail)
     except StopIteration:
         # TODO return 404
         pass
