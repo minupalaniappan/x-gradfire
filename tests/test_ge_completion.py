@@ -11,7 +11,7 @@ class TestGeCompletion(unittest.TestCase):
     # Setup
     course_completion_records = list()
     for area in GE_AREAS:
-      record = (None, None, None, 4, [area])
+      record = (4, [area])
       course_completion_records.append(record)
 
     # Test
@@ -37,7 +37,7 @@ class TestGeCompletion(unittest.TestCase):
     # For each GE category, add a course that satisfies two areas within the category.
     # Each record contains a conflict
     for category, areas in GE_AREAS_BY_CATEGORY.items():
-      record = (None, None, None, 4, areas[:2])
+      record = (4, areas[:2])
       course_completion_records.append(record)
 
     # Test
@@ -52,11 +52,11 @@ class TestGeCompletion(unittest.TestCase):
     """
     # Setup
     dd_acgh_completion_records = [
-      (None, None, None, 4, ['Domestic Diversity', 'American Cultures, Governance & History'])
+      (4, ['Domestic Diversity', 'American Cultures, Governance & History'])
     ]
 
     dd_completion_records = [
-      (None, None, None, 4, ['Domestic Diversity'])
+      (4, ['Domestic Diversity'])
     ]
 
     # Test DD, ACGH

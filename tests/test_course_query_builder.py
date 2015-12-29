@@ -8,13 +8,13 @@ class TestCourseQuery(unittest.TestCase):
         ('subject = %s', 'ECS'),
         ('term_year = %s', '2015')
       ])
-    
+
     sql, values = cq.sql_and_values()
-  
+
     self.assertEqual(values, ['ECS', '2015'])
-  
+
   def test_join_should_propagate(self):
-    cq = CourseQuery(join=("""ON foo_table foo_column = %s AND bar_column = %s""", 'foo', 'bar'))
+    cq = CourseQuery(joins=[('JOIN', "ON foo_table foo_column = %s AND bar_column = %s", 'foo', 'bar')])
     sql, values = cq.sql_and_values()
     self.assertEqual(values, ['foo', 'bar'])
 
