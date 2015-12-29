@@ -1,32 +1,51 @@
 {% set page = 'course' %}
 {% include 'header.html' %}
 <section id="course_summary">
-  <div id="course_title">
-    <p>{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
-    <p>{{ course['title'] }}</p>
+  <div id="course_id">
+    <p>{{ course['subject'] }}</p>
+    <p>{{ course['number'] }}</p>
   </div>
-  <div id="course_meta">
-    <div class="course_meta_row">
-      <div>
-        <span>"{{ course['description'] }}"</span>
-      </div>
-      <div>
-      </div>
-    </div>
+  <div id="course_title_desc">
+      <p id="course_title">{{ course['title'] }}</p>
+      <span>"{{ course['description'] }}"</span>
   </div>
 </section>
+<section>
+  <ul id="course_meta">
+    <li>Fulfillments</li>
+    <li>Open seats</li>
+  </ul>
+</section>
 <section id="course_sections">
-<ul>
-  {% for section in course['sections'] %}
-
-    <li>
-    {{ section['section'] ~ ': ' ~ section['instructor'] }}
-    {% if added_courses and section['id'] in added_courses %}
-      <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
-    {% else %}
-      <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
-    {% endif %}
-    </li>
-  {% endfor %}
+  <div id="section_filters">
+  </div>
+  <div>
+    <ul id="section_list">
+      {% for section in course['sections'] %}
+        <li>
+          <div>
+            {% if added_courses and section['id'] in added_courses %}
+              <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
+            {% else %}
+              <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
+            {% endif %}
+          </div>
+          <div id="section_meta">
+            <p>{{ section['section'] ~ ' - ' ~ section['available_seats'] ~ ' open'}}</p>
+            <p>{{ section['instructor'] }}</p>
+          </div>
+          <div id="section_meetings">
+            <ul>
+            {% for meeting in section['meetings'] %}
+              <li>
+                {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
+              </li>
+            {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
 </section>
 {% include 'footer.html' %}
