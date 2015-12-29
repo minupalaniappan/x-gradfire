@@ -83,12 +83,16 @@ CREATE TABLE students_completed_courses(
 	course_id int REFERENCES courses,
 	units float,
 	letter_grading boolean,
+	ge_areas text[],
+	from_transcript boolean,
 	CONSTRAINT unique_completed_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_tentative_courses(
 	student_id int REFERENCES students,
 	course_id int REFERENCES courses,
 	units float,
+	ge_areas text[],
+	from_transcript boolean,
 	CONSTRAINT unique_tentative_course UNIQUE (student_id, course_id));
 
 CREATE TABLE students_course_equivalences(
@@ -101,6 +105,8 @@ CREATE TABLE students_course_equivalences(
 	term_month int,
 	units float,
 	grade text,
+	ge_areas text[],
+	from_transcript boolean,
 	CONSTRAINT unique_course_equivalence UNIQUE (student_id, subject, number, term_year, term_month));
 
 CREATE TABLE students_ge_progress(

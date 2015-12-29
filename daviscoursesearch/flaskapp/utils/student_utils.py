@@ -183,6 +183,7 @@ def units_completed_by_ge_area(user_id):
     area, total = record
     area_totals[area] = total
 
+
   return area_totals
 
 def _ge_completion_initial_sum(course_completion_records):
@@ -200,7 +201,7 @@ def _ge_completion_initial_sum(course_completion_records):
   area_totals = {area: 0 for area in const.GE_AREAS}
 
   for record in course_completion_records:
-    _, __, ___, units_hi, ge_areas = record
+    units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
     for area in ge_areas:
@@ -229,7 +230,7 @@ def _ge_completion_initial_sum(course_completion_records):
 
 def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
   for category_conflicts, record in conflicting_records:
-    _, __, ___, units_hi, ge_areas = record
+    units_hi, ge_areas = record
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
       min_area = min(conflicting_areas, key=lambda area: area_totals[area])
@@ -239,11 +240,15 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
 
 def store_ge_progress(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT id, title, units_low, units_hi, ge_areas FROM courses
+  cur.execute("""SELECT scc.units, courses.ge_areas FROM courses
       JOIN students_completed_courses scc ON courses.id = scc.course_id AND
-      scc.student_id = %s AND scc.letter_grading;""", (user_id,))
-
-  area_totals, conflicting_records = _ge_completion_initial_sum(cur.fetchall())
+      scc.student_id = %s AND scc.letter_grading WHERE courses.ge_areas IS NOT NULL ;""", (user_id,))
+  completed_course_units_areas = cur.fetchall()
+  cur.execute("""SELECT units, ge_areas FROM students_course_equivalences
+    WHERE student_id = %s AND ge_areas IS NOT NULL""", (user_id,))
+  course_equivalence_units_areas = cur.fetchall()
+  all_units_areas = completed_course_units_areas + course_equivalence_units_areas
+  area_totals, conflicting_records = _ge_completion_initial_sum(all_units_areas)
   # Resolve category conflicts by adding units into area with minimum units completed
   _ge_completion_resolve_conflicts(area_totals, conflicting_records)
   # completion is marked by individual area minimum + category minimum
@@ -266,8 +271,8 @@ def store_ge_progress(user_id):
         INSERT INTO students_ge_progress (student_id, ge_area, units, category, is_complete) VALUES (%s, %s, %s, %s, %s)
         """, (user_id, area, unit_total, category, is_complete))
     except psycopg2.IntegrityError as e:
-      # GE Progress already stored; continue...
-      continue
+      cur.execute("""UPDATE students_ge_progress SET units = %s, is_complete = %s
+        WHERE student_id = %s AND ge_area = %s""", (unit_total, is_complete, user_id, area))
 
 def user_id_by_email(email):
   cur = db_conn.cursor()
@@ -295,8 +300,18 @@ def _parse_transcript_line(line):
   if not line_split:
     return
 
-  if not re.match('[0-9]{6}$', line_split[0]):
-    return
+  if line_split[0] == 'GE3':
+    ge_areas_abbrv = line_split[1][1:-1].split(',') # '(AH,QE)'' -> ['AH', 'QE']
+    try:
+      ge_areas = [const.GE_AREAS_BY_OASIS_ABBRV[abbrv] for abbrv in ge_areas_abbrv]
+      return ('ge', ge_areas)
+    except KeyError:
+      # TODO log me to a proper location
+      print('GE area unknown in {}'.format(ge_areas_abbrv))
+      return None
+  elif not re.match('[0-9]{6}$', line_split[0]):
+    return None
+
   term = Term(line_split[0][:4], line_split[0][4:])
   equivalance = False
   if line_split[1].startswith('('):
@@ -314,7 +329,7 @@ def _parse_transcript_line(line):
     units = line_split[-1]
     grade = None
 
-  return (term, subject, number, title, units, grade, equivalance)
+  return ('course', term, subject, number, title, units, grade, equivalance)
 
 def parse_transcript(transcript_text):
   """
@@ -338,15 +353,24 @@ def parse_transcript(transcript_text):
   completed_courses = list()
   tentative_courses = list()
   course_equivalences = list()
+  previous_course_list = None # reference to one of the above 3 lists
+
   for line in transcript_text.split('\n'):
     parsed_line = _parse_transcript_line(line)
-    try:
-      term, subject, number, title, units, grade, is_equivalance = parsed_line
-    except TypeError:
-      # Not a completed course or equivalence
+    if not parsed_line:
+      continue
+
+    if parsed_line[0] == 'course':
+      term, subject, number, title, units, grade, is_equivalance = parsed_line[1:]
+    elif parsed_line[0] == 'ge' and previous_course_list:
+      ge_areas = parsed_line[1:]
+      previous_course = previous_course_list.pop()
+      previous_course['ge_areas'] = ge_areas
+      previous_course_list.append(previous_course)
       continue
 
     if grade == 'NP' or grade == 'F': # Don't store non-complete courses
+      previous_course_list = None # Ignore GEs for this course
       continue
 
     if is_equivalance:
@@ -357,7 +381,8 @@ def parse_transcript(transcript_text):
         'number': number,
         'description': title,
         'units': units,
-        'grade': grade
+        'grade': grade,
+        'ge_areas': None
       }
       try:
         course = next(get_courses(subject=subject, number=number))
@@ -366,6 +391,7 @@ def parse_transcript(transcript_text):
         equivalence['course_exists'] = False
 
       course_equivalences.append(equivalence)
+      previous_course_list = course_equivalences
     else:
       try:
         course = next(get_courses(term_year=int(term.year),
@@ -374,14 +400,21 @@ def parse_transcript(transcript_text):
           number=number,
           title=title))
         if not grade:
-          tentative_courses.append((course['id'], units))
+          tentative_courses.append({'id': course['id'],
+            'units': units,
+            'ge_areas': None})
+          previous_course_list = tentative_courses
         else:
           if grade == 'P' or grade == 'NP':
             letter_grading = False
           else:
             letter_grading = True
 
-          completed_courses.append((course['id'], units, letter_grading))
+          completed_courses.append({'id': course['id'],
+            'units': units,
+            'letter_grading': letter_grading,
+            'ge_areas': None})
+          previous_course_list = completed_courses
       except StopIteration as e:
         print('Completed course not found', subject, number, term, title)
         continue
@@ -391,19 +424,27 @@ def parse_transcript(transcript_text):
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
   cur = db_conn.cursor()
-  for course_id, units, is_letter_grading in completed_course_ids:
+  cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
+    DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;
+    DELETE FROM students_course_equivalences WHERE student_id = %(student_id)s AND from_transcript = true;
+    """, {'student_id': user_id})
+  for completed_course in completed_course_ids:
+    completed_course['student_id'] = user_id
+    completed_course['from_transcript'] = True
     try:
       cur.execute("""INSERT INTO students_completed_courses
-        (student_id, course_id, letter_grading, units)
-        VALUES (%s, %s, %s, %s)""", (user_id, course_id, is_letter_grading, units))
+        (student_id, course_id, letter_grading, units, ge_areas, from_transcript)
+        VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", completed_course)
     except psycopg2.IntegrityError:
       # Course completion already stored; move along
       pass
 
-  for course_id, units in tentative_course_ids:
+  for tentative_course in tentative_course_ids:
+    tentative_course['student_id'] = user_id
+    tentative_course['from_transcript'] = True
     try:
-      cur.execute("""INSERT INTO students_tentative_courses (student_id, course_id, units)
-        VALUES (%s, %s, %s)""", (user_id, course_id, units))
+      cur.execute("""INSERT INTO students_tentative_courses (student_id, course_id, units, ge_areas, from_transcript)
+        VALUES (%(student_id)s, %(id)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", tentative_course)
     except psycopg2.IntegrityError:
       # Duplicate; move on
       pass
@@ -412,10 +453,12 @@ def handle_transcript(user_id, transcript_text):
     try:
       cur = db_conn.cursor()
       equivalence['student_id'] = user_id
+      equivalence['from_transcript'] = True
       cur.execute("""INSERT INTO students_course_equivalences
-        (student_id, subject, number, course_exists, description, term_year, term_month, units, grade)
+        (student_id, subject, number, course_exists, description, term_year, term_month, units,
+          grade, ge_areas, from_transcript)
         VALUES (%(student_id)s, %(subject)s, %(number)s, %(course_exists)s, %(description)s, %(term_year)s,
-          %(term_month)s, %(units)s, %(grade)s)""", equivalence)
+          %(term_month)s, %(units)s, %(grade)s, %(ge_areas)s, %(from_transcript)s)""", equivalence)
     except psycopg2.IntegrityError:
       # Equivalence already stored
       pass

@@ -1640,3 +1640,17 @@ REQUIRED_MAJOR_COURSES = {
     ''
 }
 QUERY_TIMEOUT = 15
+
+GE_AREAS_BY_OASIS_ABBRV = {
+    'AH': 'Arts & Humanities',
+    'SE': 'Science & Engineering',
+    'SS': 'Social Sciences',
+    'WE': 'Writing Experience',
+    'OL': 'Oral Literacy',
+    'VL': 'Visual Literacy',
+    'ACGH': 'American Cultures, Governance & History',
+    'DD': 'Domestic Diversity',
+    'WC': 'World Cultures',
+    'QL': 'Quantitative Literacy',
+    'SL': 'Scientific Literacy'
+}
