@@ -9,7 +9,7 @@ from ...common import config, constants as const
 from davislib import Term
 from ..models.models import CourseQuery
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
-from .db_utils import query_and_commit, conn as db_conn
+from .db_utils import conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
@@ -267,7 +267,7 @@ def store_ge_progress(user_id):
       is_complete = False
 
     try:
-      query_and_commit("""
+      cur.execute("""
         INSERT INTO students_ge_progress (student_id, ge_area, units, category, is_complete) VALUES (%s, %s, %s, %s, %s)
         """, (user_id, area, unit_total, category, is_complete))
     except psycopg2.IntegrityError as e:
