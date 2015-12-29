@@ -43,6 +43,7 @@ def insert_meetings_for_course(course_id, meetings):
         meeting_values = dict()
 
         meeting_values['course_id'] = course_id
+        meeting_values['type'] = meeting['type']
         meeting_values['location'] = meeting['location']
         meeting_values['start_time'] = meeting_values['end_time'] = None
         try:
@@ -70,6 +71,7 @@ def insert_meetings_for_course(course_id, meetings):
 
         cur.execute("""INSERT INTO meetings
             (course_id,
+            type,
             start_time,
             end_time,
             location,
@@ -78,8 +80,10 @@ def insert_meetings_for_course(course_id, meetings):
             wednesday,
             thursday,
             friday,
-            saturday) VALUES
+            saturday
+            ) VALUES
             (%(course_id)s,
+            %(type)s,
             %(start_time)s,
             %(end_time)s,
             %(location)s,
