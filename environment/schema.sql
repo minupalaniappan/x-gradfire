@@ -67,7 +67,25 @@ CREATE TABLE courses (
  	ge_areas text[],
  	CONSTRAINT unique_course UNIQUE (term_year, term_month, crn)
 );
+
 CREATE INDEX course_subject_number ON courses(subject, number);
+
+CREATE TABLE courses_textbooks (
+	course_id int REFERENCES courses,
+	isbn text,
+	CONSTRAINT unique_book UNIQUE (course_id, isbn)
+);
+
+CREATE TABLE course_affiliate_offers (
+	isbn text REFERENCES courses_textbooks(isbn),
+	merchant_name text,
+	url text,
+	author text,
+	brand text,
+	edition text,
+	lowest_new_price text,
+	lowest_used_price text
+);
 
 CREATE TABLE courses_prerequisites(
 	id SERIAL PRIMARY KEY,
