@@ -422,28 +422,22 @@ def parse_transcript(transcript_text):
           order_by=['term_year DESC, term_month DESC'])
         completed_course = sections_for_query(*query.sql_and_values())[0]
 
-      if 'grade' not in course:
-        tentative_courses.append({'id': completed_course['id'],
-          'units': course['units'],
-          'ge_areas': None})
-        previous_course_list = tentative_courses
-      else:
-        if 'grade' in course and (course['grade'] == 'P' or course['grade'] == 'NP'):
-          letter_grading = False
-        else:
-          letter_grading = True
 
-        completed_courses.append({'id': completed_course['id'],
-          'units': course['units'],
-          'letter_grading': letter_grading,
-          'ge_areas': None})
-        previous_course_list = completed_courses
+      if 'grade' in course and (course['grade'] == 'P' or course['grade'] == 'NP'):
+        letter_grading = False
+      else:
+        letter_grading = True
+
+      completed_courses.append({'id': completed_course['id'],
+        'units': course['units'],
+        'letter_grading': letter_grading,
+        'ge_areas': None})
+      previous_course_list = completed_courses
 
   return (completed_courses, tentative_courses, course_equivalences)
 
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
-  print(completed_course_ids)
   cur = db_conn.cursor()
   cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;
