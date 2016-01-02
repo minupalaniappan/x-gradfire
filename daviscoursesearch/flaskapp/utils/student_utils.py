@@ -309,27 +309,43 @@ def _parse_transcript_line(line):
       # TODO log me to a proper location
       print('GE area unknown in {}'.format(ge_areas_abbrv))
       return None
-  elif not re.match('[0-9]{6}$', line_split[0]):
-    return None
 
-  term = Term(line_split[0][:4], line_split[0][4:])
-  equivalance = False
-  if line_split[1].startswith('('):
-    equivalance = True
-    # Equivalent credit; strip parentheses so common parsing logic works
-    line_split[1] = line_split[1][1:]
-    line_split[2] = line_split[2][:-1]
+  course_fields_and_re = [('term', '[0-9]{6}', True),
+    ('crn', '[0-9]{6}', False),
+    ('subject_code', '\(?[A-Z]{3}', True),
+    ('number', '(([0-9]{1,3})([A-Za-z]{1,2})?)|TR1\)?', True),
+    ('units', '[0-9]\.[0-9]{2}', True),
+    ('grade', '[A-Z]([A-Z]|\+|-)?', False)]
+  # TODO warning for user if missing grade field. it is not a hard requirement but they will need to remove noncompleted courses.
 
-  subject, number = line_split[1:3]
-  title = ' '.join(line_split[4:-2])
-  if re.match('[A-Z]', line_split[-1]):
-    units, grade = line_split[-2:]
+  parsed_line = dict()
+  token_indices = dict() # indices refer to line_split
+  token_idx = 0
+  for field, pattern, is_required in course_fields_and_re:
+    for idx in range(token_idx, len(line_split)):
+      field_candidate = line_split[idx]
+      if re.match(pattern, field_candidate):
+        parsed_line[field] = field_candidate
+        token_indices[field] = idx
+        break
+    if field in parsed_line:
+      token_idx = idx
+    elif is_required:
+      return None
+
+  parsed_line['term'] = Term(parsed_line['term'][:4], parsed_line['term'][4:])
+  if parsed_line['subject_code'].startswith('('):
+    parsed_line['subject_code'] = parsed_line['subject_code'][1:]
+    parsed_line['number'] = parsed_line['number'][:-1]
+    parsed_line['equivalence'] = True
   else:
-    title += ' {}'.format(line_split[-2])
-    units = line_split[-1]
-    grade = None
+    parsed_line['equivalence'] = False
 
-  return ('course', term, subject, number, title, units, grade, equivalance)
+  title_start_idx = token_indices['number'] + 2
+  title_end_idx = token_indices['units']
+  parsed_line['title'] = ' '.join(line_split[title_start_idx:title_end_idx])
+
+  return ('course', parsed_line)
 
 def parse_transcript(transcript_text):
   """
@@ -361,7 +377,7 @@ def parse_transcript(transcript_text):
       continue
 
     if parsed_line[0] == 'course':
-      term, subject, number, title, units, grade, is_equivalance = parsed_line[1:]
+      course = parsed_line[1]
     elif parsed_line[0] == 'ge' and previous_course_list:
       ge_areas = parsed_line[1:]
       previous_course = previous_course_list.pop()
@@ -369,23 +385,23 @@ def parse_transcript(transcript_text):
       previous_course_list.append(previous_course)
       continue
 
-    if grade == 'NP' or grade == 'F': # Don't store non-complete courses
+    if 'grade' in course and (course['grade'] == 'NP' or course['grade'] == 'F'): # Don't store non-complete courses
       previous_course_list = None # Ignore GEs for this course
       continue
 
-    if is_equivalance:
+    if course['equivalence']:
       equivalence = {
-        'term_year': term.year,
-        'term_month': term.session.value,
-        'subject': subject,
-        'number': number,
-        'description': title,
-        'units': units,
-        'grade': grade,
+        'term_year': course['term'].year,
+        'term_month': course['term'].session.value,
+        'subject': course['subject_code'],
+        'number': course['number'],
+        'description': course['title'],
+        'units': course['units'],
+        'grade': course.get('grade'),
         'ge_areas': None
       }
       try:
-        course = next(get_courses(subject=subject, number=number))
+        course = next(get_courses(subject=course['subject_code'], number=course['number']))
         equivalence['course_exists'] = True
       except StopIteration:
         equivalence['course_exists'] = False
@@ -394,35 +410,40 @@ def parse_transcript(transcript_text):
       previous_course_list = course_equivalences
     else:
       try:
-        course = next(get_courses(term_year=int(term.year),
-          term_month=int(term.session.value),
-          subject=subject,
-          number=number,
-          title=title))
-        if not grade:
-          tentative_courses.append({'id': course['id'],
-            'units': units,
-            'ge_areas': None})
-          previous_course_list = tentative_courses
-        else:
-          if grade == 'P' or grade == 'NP':
-            letter_grading = False
-          else:
-            letter_grading = True
-
-          completed_courses.append({'id': course['id'],
-            'units': units,
-            'letter_grading': letter_grading,
-            'ge_areas': None})
-          previous_course_list = completed_courses
+        completed_course = next(get_courses(term_year=int(course['term'].year),
+          term_month=int(course['term'].session.value),
+          subject=course['subject_code'],
+          number=course['number'],
+          title=course['title']))
       except StopIteration as e:
-        print('Completed course not found', subject, number, term, title)
-        continue
+        query = CourseQuery(where_conditions=[('subject = %s', course['subject_code']),
+          ('number = %s', course['number']),
+          ('title = %s', course['title'])],
+          order_by=['term_year DESC, term_month DESC'])
+        completed_course = sections_for_query(*query.sql_and_values())[0]
+
+      if 'grade' not in course:
+        tentative_courses.append({'id': completed_course['id'],
+          'units': course['units'],
+          'ge_areas': None})
+        previous_course_list = tentative_courses
+      else:
+        if 'grade' in course and (course['grade'] == 'P' or course['grade'] == 'NP'):
+          letter_grading = False
+        else:
+          letter_grading = True
+
+        completed_courses.append({'id': completed_course['id'],
+          'units': course['units'],
+          'letter_grading': letter_grading,
+          'ge_areas': None})
+        previous_course_list = completed_courses
 
   return (completed_courses, tentative_courses, course_equivalences)
 
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
+  print(completed_course_ids)
   cur = db_conn.cursor()
   cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;

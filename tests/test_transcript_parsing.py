@@ -8,9 +8,24 @@ transcript_lines = open(os.path.join(script_path, 'resources/sample_transcript.t
 transcript_text = '\n'.join(transcript_lines)
 
 AP_EQUIVALENCE_LINE = '  201310  (ECS TR1) - APCA - ADV PLAC Computer Science A (score: 5) 2.00  P '
-AP_EQUIVALENCE_EXPECTED = ('course', Term(2013, '10'), 'ECS', 'TR1', 'APCA - ADV PLAC Computer Science A (score: 5)', '2.00', 'P', True)
+AP_EQUIVALENCE_EXPECTED = ('course', {'crn': '201310',
+  'equivalence': True,
+  'grade': 'P',
+  'number': 'TR1',
+  'subject_code': 'ECS',
+  'term': Term(2013, '10'),
+  'title': 'APCA - ADV PLAC Computer Science A (score: 5)',
+  'units': '2.00'})
+
 COURSE_LINE = '  201410  MAT 021C - Calculus 4.00  B-  '
-COURSE_LINE_EXPECTED = ('course', Term(2014, '10'), 'MAT', '021C', 'Calculus', '4.00', 'B-', False)
+COURSE_LINE_EXPECTED = ('course', {'crn': '201410',
+  'equivalence': False,
+  'grade': 'B-',
+  'number': '021C',
+  'subject_code': 'MAT',
+  'term': Term(2014, '10'),
+  'title': 'Calculus',
+  'units': '4.00'})
 GE_LINE = 'GE3 (AH,VL,WC,WE)'
 GE_LINE_EXPECTED = ('ge', ['Arts & Humanities', 'Visual Literacy', 'World Cultures', 'Writing Experience'])
 
