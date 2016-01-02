@@ -44,8 +44,7 @@ class TranscriptParseTest(unittest.TestCase):
 
   def test_sample_transcript_parse(self):
     completed_course_ids, tentative_course_ids, equivalences = parse_transcript(transcript_text)
-    self.assertEqual(len(completed_course_ids), 14)
-    self.assertEqual(len(tentative_course_ids), 7)
+    self.assertEqual(len(completed_course_ids), 21)
     self.assertEqual(len(equivalences), 7)
     self.assertEqual(equivalences[0],
       {
