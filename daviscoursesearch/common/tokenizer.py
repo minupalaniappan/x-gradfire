@@ -5,24 +5,24 @@ from . import constants as const
 Normalized query token types:
     crn
         regex
-    
+
     course number
         regex
-    
+
     term year
         2 or 4 digit integer regex
         potential conflict w/ course number
             throw an exception, or return a special value
-    
+
     term month / session
         exact match of session name with term month
         'summer' - show all summer
-    
+
     "ge" - TODO until we have student personal data
-    
+
     units
         match integer before "unit" or "units" keywords
-    
+
     day(s) of week
 
     "after" "before" and "at"
@@ -42,6 +42,15 @@ def tokenize(keywords):
     tokens, unmatched_keywords = tokenize_keywords(keywords)
     tokens += tokenize_fulltext(keywords)
 
+    try:
+        unit_token = next(token for token in tokens if token.type == 'unit')
+        number_token = next(token for token in tokens if token.type == 'course_number')
+        if number_token.normalized_value[-1] == str(unit_token.normalized_value):
+            tokens.remove(number_token)
+    except StopIteration:
+        # no conflict
+        pass
+
     return tokens
 
 TOKEN_TYPES = ['crn', 'course_number', 'subject', 'term_year', 'term_month', 'unit']
@@ -56,7 +65,7 @@ class Token(object):
         self.normalized_value = normalized_value
 
     def __str__(self):
-        return '{} token with normalized value: {} from kw {}'.format(self.type, 
+        return '{} token with normalized value: {} from kw {}'.format(self.type,
             self.normalized_value, self.keywords)
 
 
@@ -66,8 +75,7 @@ def tokenize_keywords(keywords):
     for keyword in [w.lower() for w in keywords]:
         for matcher_method in KEYWORD_MATCHERS:
             token = matcher_method(keyword)
-            
-            # TODO keep track of conflicts
+
             if token:
                 tokens.append(token)
             else:
@@ -81,6 +89,7 @@ def tokenize_fulltext(keywords):
         token = matcher_method(keywords)
         if token:
             tokens.append(token)
+
 
     return tokens
 
@@ -105,7 +114,7 @@ def match_course_number(keyword):
             number = ''.join(['0' for i in range(3 - len(number))]) + number
 
         return Token(token_type='course_number', keywords=(keyword,), normalized_value=number + letters.upper())
-    
+
     return None
 
 def match_term_year(keyword):
@@ -147,13 +156,15 @@ def match_subject(keywords):
     for keyword in keywords:
         if keyword.upper() in const.SUBJECTS and keyword not in SUBJECT_IGNORE:
             return Token(token_type='subject', keywords=(keyword,), normalized_value=keyword.upper())
-        
+        elif keyword.title() in const.SUBJECT_CODES_BY_NAME.keys():
+            return Token(token_type='subject', keywords=(keyword,), normalized_value=const.SUBJECT_CODES_BY_NAME[keyword.title()])
+
         for subject_code in const.SUBJECTS_BY_KEYWORD.get(keyword, []):
             try:
                 keywords_by_subject[subject_code] += (keyword,)
             except KeyError:
                 keywords_by_subject[subject_code] = (keyword,)
-    
+
     try:
         top_match = max(keywords_by_subject.items(), key=lambda pair: len(pair[1]))
         return Token(token_type='subject', keywords=(keywords_by_subject,), normalized_value=top_match[0])

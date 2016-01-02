@@ -277,7 +277,7 @@ class QueryConditions(object):
 
     @classmethod
     def unit(cls, token):
-        return ('courses.term_year = %s', token.normalized_value)
+        return ('courses.units_low = %s', token.normalized_value)
 
 query_conditions_by_token_type = {
     'crn': QueryConditions.crn,
