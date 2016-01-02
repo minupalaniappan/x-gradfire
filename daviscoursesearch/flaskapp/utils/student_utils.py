@@ -145,13 +145,16 @@ def del_course_for_student(user_id, course_id):
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT students.name, email, is_admin, verified, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
-    JOIN majors ON ARRAY[majors.id] <@ students.major_ids
+    LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
     GROUP BY students.name, students.email, students.is_admin, students.verified""", (user_id,))
 
   row = cur.fetchone()
   try:
     name, email, is_admin, verified, major_ids, major_names, major_variants = row
+    major_ids = [mid for mid in major_ids if mid]
+    major_names = [name for name in major_names if name]
+    major_variants = [variant for variant in major_variants if variant]
   except TypeError:
     return None
 
@@ -495,9 +498,12 @@ def credited_courses_for_user(user_id):
   return cur.fetchall()
 
 def student_major_completion(user_id):
-  majors = user_meta_by_id(user_id)['majors']
+  user_meta = user_meta_by_id(user_id)
+  if not user_meta['majors']:
+    return dict()
+
   major_progress_by_id = dict()
-  for major in majors:
+  for major in user_meta['majors']:
     major_reqs = json.loads(get_major_req_json(major['id']))
     progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
     major_progress_by_id[major['id']] = progress
