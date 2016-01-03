@@ -53,7 +53,7 @@ def tokenize(keywords):
 
     return tokens
 
-TOKEN_TYPES = ['crn', 'course_number', 'subject', 'term_year', 'term_month', 'unit']
+TOKEN_TYPES = ['crn', 'course_number', 'subject_code', 'term_year', 'term_month', 'unit']
 SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
 class Token(object):
@@ -135,6 +135,10 @@ def match_term_month(keyword):
 
     return None
 
+def match_subject_code(keyword):
+    if keyword.upper() in const.SUBJECTS:
+        return Token(token_type='subject_code', keywords=(keyword,), normalized_value=keyword.upper())
+
 def match_units(keywords):
     keyword_itr = iter(keywords)
     for keyword in keyword_itr:
@@ -174,12 +178,12 @@ def match_subject(keywords):
 KEYWORD_MATCHERS = [
     match_crn,
     match_course_number,
+    match_subject_code,
     # match_term_month,
     # match_term_year,
     match_units
 ]
 
 FULLTEXT_MATCHERS = [
-    match_subject,
     match_units
 ]

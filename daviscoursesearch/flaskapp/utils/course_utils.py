@@ -1,6 +1,6 @@
 from .db_utils import conn as db_conn
 from ...common.tokenizer import tokenize
-from ..models.models import CourseQuery, PersonalizedFilters, QueryConditions, filter_conditions_by_name, personalized_filters_by_name
+from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from ...common import config
 from ...common import constants as const
 from datetime import datetime
@@ -157,33 +157,44 @@ def get_courses(**filters):
 
   yield from course_query(query, filters)
 
-def _sql_conditions_for_tokens(tokens):
+def _course_query_for_search_query(search_query, tokens):
   """
-  CRN and no other tokens, assume term year/month are latest available.
+  Returns CourseQuery object with conditions based on tokens
+  matched in query and fulltext matches (subject, instructor todo, title todo, description todo)
   """
-  conditions = []
+  query = CourseQuery()
 
   for token in tokens:
-    conditions.append(QueryConditions.condition_for_token(token))
+    query = query.merge(TokenQueries.query_for_token(token))
+  if not any(token.type == 'subject_code' for token in tokens):
+    subject_candidates = subject_candidates_for_query(search_query, tokens)
+    if subject_candidates:
+      subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
+      query = query.merge(CourseQuery(
+        joins=[('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values))],
+        order_by=['subjects.subject_rank']))
+    else:
+      query.order_by += ('subject',)
 
-  return conditions
+  query.order_by += ('number',)
+  print(query.sql_and_values())
+  return query
 
 def _sql_ordering_for_tokens(tokens):
   return ('courses.subject', 'courses.number')
 
-def _sql_conditions_for_filters(filters):
-  conditions = []
+def _course_query_for_filters(filters):
+  query = CourseQuery()
   for fltr, value in filters.items():
     try:
-      cnd = filter_conditions_by_name[fltr](value)
-      conditions.append(cnd)
+      query = query.merge(filter_queries_by_name[fltr](value))
     except KeyError:
       pass
-  return conditions
+  return query
 
 # def _requirement_filter/
 
-def _sql_query_for_personalized_filters(filters, user_meta):
+def _course_query_for_personalized_filters(filters, user_meta):
   query = CourseQuery()
   for fltr, value in filters.items():
     try:
@@ -218,26 +229,40 @@ def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur.execute(query, (subject, min_number, max_number))
   return [row[0] for row in cur.fetchall()]
 
+def subject_candidates_for_query(query, tokens):
+  matched_keywords = chain(*[token.keywords for token in tokens])
+  unmatched_keywords = [kw for kw in query.split() if kw not in matched_keywords]
+  cur = db_conn.cursor()
+  subject_candidate_sets = list()
+  candidate_tsquery = ' | '.join(unmatched_keywords)
+  for idx in range(0, len(unmatched_keywords)):
+    cur.execute("""SELECT code, ts_rank_cd(tsv, query, 1) rnk FROM subjects, to_tsquery('english', %s) query
+      ORDER BY rnk desc""", (candidate_tsquery,))
+
+    subject_rankings = cur.fetchall()
+    subject_candidates = [code for code, rank in subject_rankings if rank > 0]
+    subject_candidate_sets.append(subject_candidates)
+
+    candidate_tsquery = '{} & {}'.format(' | '.join(unmatched_keywords[:idx + 1]), ' | '.join(unmatched_keywords[idx + 1:]))
+  if subject_candidate_sets:
+    return min(subject_candidate_sets, key=lambda candidates: len(candidates))
+  else:
+    return []
+
 def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
+
   _log_search_query(query, tokens)
 
-  query_sql_conditions = _sql_conditions_for_tokens(tokens)
-  query_sql_ordering = _sql_ordering_for_tokens(tokens)
+  keyword_sql_query = _course_query_for_search_query(query, tokens)
 
-  keyword_sql_query = CourseQuery(where_conditions=query_sql_conditions,
-    order_by=query_sql_ordering)
-
-
-  filter_sql_conditions = _sql_conditions_for_filters(request_args)
-  personalized_filter_query = _sql_query_for_personalized_filters(request_args, user_meta)
-  if not query_sql_conditions and not filter_sql_conditions and personalized_filter_query == CourseQuery():
+  filter_sql_query = _course_query_for_filters(request_args)
+  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  if all(query == CourseQuery() for query in [keyword_sql_query, filter_sql_query, personalized_filter_query]):
     return []
 
-  filter_sql_query = (CourseQuery(where_conditions=filter_sql_conditions)
-    .merge(personalized_filter_query))
-  sql_query = filter_sql_query.merge(keyword_sql_query)
+  sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
   sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   sql_query.joins += (
     ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,

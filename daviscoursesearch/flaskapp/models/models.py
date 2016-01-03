@@ -4,8 +4,8 @@ from itertools import chain
 import collections
 
 class CourseQuery(object):
-  def __init__(self, table_alias='courses', condition='', fields=('courses.*',), subquery=None, joins=tuple(),
-    where_conditions=(), group_by=(), order_by=(), limit=None, offset=None):
+  def __init__(self, table_alias='courses', condition='', fields=('courses.*',), subquery=None, joins=list(),
+    where_conditions=(), group_by=(), order_by=list(), limit=None, offset=None):
     """
     Parameters:
       table_alias: string, SELECT * FROM courses table_alias
@@ -38,7 +38,7 @@ class CourseQuery(object):
     query = deepcopy(self)
     query.fields = ('COUNT(DISTINCT (courses.term_year, courses.term_month, courses.subject, courses.number))',)
     query.condition = ''
-    query.order_by = ()
+    query.order_by = list()
     query.offset =  None
     return query
 
@@ -140,27 +140,27 @@ class CourseQuery(object):
 class FilterConditions(object):
     @classmethod
     def ge_areas(cls, ge_areas):
-        """
-        Parameters:
-            ge_areas: Double-comma separated list of ge_area names to filter on
-        """
-        ge_area_seq = ge_areas.split(',,')
-        array_elements = ','.join(['%s' for a in ge_area_seq])
-        return ('ARRAY[{}]::text[] && courses.ge_areas'.format(array_elements), ge_area_seq)
+      """
+      Parameters:
+          ge_areas: Double-comma separated list of ge_area names to filter on
+      """
+      ge_area_seq = ge_areas.split(',,')
+      array_elements = ','.join(['%s' for a in ge_area_seq])
+      return CourseQuery(where_conditions=[('ARRAY[{}]::text[] && courses.ge_areas'.format(array_elements), ge_area_seq)])
 
     @classmethod
     def term_year(cls, year):
-        return ('term_year = %s', year)
+      return CourseQuery(where_conditions=[('term_year = %s', year)])
 
     @classmethod
     def term_month(cls, term_month):
-        return ('term_month = %s', term_month)
+      return CourseQuery(where_conditions=[('term_month = %s', term_month)])
 
     @classmethod
     def seats_available(cls, *args):
-      return ('(total_available_seats - total_waitlist_length) > 0',)
+      return CourseQuery(where_conditions=[('(total_available_seats - total_waitlist_length) > 0',)])
 
-filter_conditions_by_name = {
+filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
     'seats_avail': FilterConditions.seats_available
     # TODO return CourseQuery instead of tuple conditions
@@ -250,40 +250,40 @@ personalized_filters_by_name = {
     'pslz_no_cc': PersonalizedFilters.hide_completed_courses
 }
 
-class QueryConditions(object):
+class TokenQueries(object):
     @classmethod
-    def condition_for_token(cls, token):
-        return query_conditions_by_token_type[token.type](token)
+    def query_for_token(cls, token):
+        return query_by_token_type[token.type](token)
 
     @classmethod
     def crn(cls, token):
-        return ('courses.crn = %s', token.normalized_value)
+        return CourseQuery(where_conditions=[('courses.crn = %s', token.normalized_value)])
 
     @classmethod
     def course_number(cls, token):
-        return ('left(courses.number, %s) = %s', len(token.normalized_value), token.normalized_value)
+        return CourseQuery(where_conditions=[('left(courses.number, %s) = %s', len(token.normalized_value), token.normalized_value)])
 
     @classmethod
     def subject(cls, token):
-        return ('courses.subject = %s', token.normalized_value)
+        return CourseQuery(where_conditions=[('courses.subject = %s', token.normalized_value)])
 
     @classmethod
     def term_year(cls, token):
-        return ('courses.term_year = %s', token.normalized_value)
+        return CourseQuery(where_conditions=[('courses.term_year = %s', token.normalized_value)])
 
     @classmethod
     def term_month(cls, token):
-        return ('courses.term_month = %s', token.normalized_value)
+        return CourseQuery(where_conditions=[('courses.term_month = %s', token.normalized_value)])
 
     @classmethod
     def unit(cls, token):
-        return ('courses.units_low = %s', token.normalized_value)
+        return CourseQuery(where_conditions=[('courses.units_low = %s', token.normalized_value)])
 
-query_conditions_by_token_type = {
-    'crn': QueryConditions.crn,
-    'course_number': QueryConditions.course_number,
-    'subject': QueryConditions.subject,
-    'term_year': QueryConditions.term_year,
-    'term_month': QueryConditions.term_month,
-    'unit': QueryConditions.unit
+query_by_token_type = {
+    'crn': TokenQueries.crn,
+    'course_number': TokenQueries.course_number,
+    'subject_code': TokenQueries.subject,
+    'term_year': TokenQueries.term_year,
+    'term_month': TokenQueries.term_month,
+    'unit': TokenQueries.unit
 }
