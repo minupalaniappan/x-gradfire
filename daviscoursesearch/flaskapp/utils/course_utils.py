@@ -45,7 +45,10 @@ def units_for_course_range(subject, course_range):
   cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
     WHERE subject = %s and substring(number, 0, 4)::integer <@ int4range(%s, %s)""",
     (subject, *course_range))
-  return tuple([float(units) for units in cur.fetchone()])
+  try:
+    return tuple([float(units) for units in cur.fetchone()])
+  except TypeError:
+    return None
 
 def correct_available_seats(available_seats, waitlist_length):
   if waitlist_length and waitlist_length > 0 and available_seats > 0:
