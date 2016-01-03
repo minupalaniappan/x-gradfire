@@ -289,7 +289,6 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
-  print(sql_query.sql_and_values())
   return courses_and_sections
 
 def match_course_number(text):
