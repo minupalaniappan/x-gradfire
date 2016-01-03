@@ -230,7 +230,7 @@ def course_numbers_for_subject(subject, min_number=None, max_number=None):
   return [row[0] for row in cur.fetchall()]
 
 def subject_candidates_for_query(query, tokens):
-  matched_keywords = chain(*[token.keywords for token in tokens])
+  matched_keywords = list(chain(*[token.keywords for token in tokens]))
   unmatched_keywords = [kw for kw in query.split() if kw not in matched_keywords]
   cur = db_conn.cursor()
   subject_candidate_sets = list()
@@ -241,7 +241,8 @@ def subject_candidates_for_query(query, tokens):
 
     subject_rankings = cur.fetchall()
     subject_candidates = [code for code, rank in subject_rankings if rank > 0]
-    subject_candidate_sets.append(subject_candidates)
+    if subject_candidates:
+      subject_candidate_sets.append(subject_candidates)
 
     candidate_tsquery = '{} & {}'.format(' | '.join(unmatched_keywords[:idx + 1]), ' | '.join(unmatched_keywords[idx + 1:]))
   if subject_candidate_sets:
@@ -288,6 +289,7 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+  print(sql_query.sql_and_values())
   return courses_and_sections
 
 def match_course_number(text):
