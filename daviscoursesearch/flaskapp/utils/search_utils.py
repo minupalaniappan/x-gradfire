@@ -1,0 +1,139 @@
+from ...common.tokenizer import tokenize
+from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
+from .course_utils import course_query
+from .db_utils import conn as db_conn
+from ...common import config
+from itertools import chain
+import json
+import logging
+import os
+from datetime import datetime
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+log_file = os.path.join(config.logging_dir, 'query.log')
+log_handler = logging.FileHandler(log_file)
+logger.addHandler(log_handler)
+
+def _course_query_for_search_query(search_query, tokens):
+  """
+  Returns CourseQuery object with conditions based on tokens
+  matched in query and fulltext matches (subject, instructor todo, title todo, description todo)
+  """
+  query = CourseQuery()
+
+  for token in tokens:
+    query = query.merge(TokenQueries.query_for_token(token))
+  if not any(token.type == 'subject_code' for token in tokens):
+    subject_candidates = subject_candidates_for_query(search_query, tokens)
+    if subject_candidates:
+      subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
+      query = query.merge(CourseQuery(
+        joins=[('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values))],
+        order_by=['subjects.subject_rank']))
+    else:
+      query.order_by += ('subject',)
+
+  query.order_by += ('number',)
+
+  return query
+
+def _sql_ordering_for_tokens(tokens):
+  return ('courses.subject', 'courses.number')
+
+def _course_query_for_filters(filters):
+  query = CourseQuery()
+  for fltr, value in filters.items():
+    try:
+      query = query.merge(filter_queries_by_name[fltr](value))
+    except KeyError:
+      pass
+  return query
+
+# def _requirement_filter/
+
+def _course_query_for_personalized_filters(filters, user_meta):
+  query = CourseQuery()
+  for fltr, value in filters.items():
+    try:
+      query = query.merge(personalized_filters_by_name[fltr](user_meta))
+    except KeyError:
+      pass
+
+  return query
+
+def _log_search_query(query, tokens):
+  timestamp = datetime.now().strftime('%m/%d/%Y:%H:%M:%S')
+  log_info = {
+    'timestamp': timestamp,
+    'query': query,
+    'tokens': [
+      {'type': token.type,
+       'keywords': token.keywords,
+       'value': token.normalized_value
+      } for token in tokens
+    ]
+  }
+  logger.debug(json.dumps(log_info))
+
+def subject_candidates_for_query(query, tokens):
+  matched_keywords = list(chain(*[token.keywords for token in tokens]))
+  unmatched_keywords = [kw for kw in query.split() if kw not in matched_keywords]
+  cur = db_conn.cursor()
+  subject_candidate_sets = list()
+  candidate_tsquery = ' | '.join(unmatched_keywords)
+  for idx in range(0, len(unmatched_keywords)):
+    cur.execute("""SELECT code, ts_rank_cd(tsv, query, 1) rnk FROM subjects, to_tsquery('english', %s) query
+      ORDER BY rnk desc""", (candidate_tsquery,))
+
+    subject_rankings = cur.fetchall()
+    subject_candidates = [code for code, rank in subject_rankings if rank > 0]
+    if subject_candidates:
+      subject_candidate_sets.append(subject_candidates)
+
+    candidate_tsquery = '{} & {}'.format(' | '.join(unmatched_keywords[:idx + 1]), ' | '.join(unmatched_keywords[idx + 1:]))
+  if subject_candidate_sets:
+    return min(subject_candidate_sets, key=lambda candidates: len(candidates))
+  else:
+    return []
+def courses_and_sections_for_search(request_args, user_meta, page=1):
+  query = request_args.get('q', '')
+  tokens = tokenize(query)
+
+  _log_search_query(query, tokens)
+
+  keyword_sql_query = _course_query_for_search_query(query, tokens)
+
+  filter_sql_query = _course_query_for_filters(request_args)
+  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  if all(query == CourseQuery() for query in [keyword_sql_query, filter_sql_query, personalized_filter_query]):
+    return []
+
+  sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
+  sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  sql_query.joins += (
+    ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
+      SUM(max_enrollment) total_max_enrollment,
+      SUM(waitlist_length) total_waitlist_length,
+      SUM(available_seats) total_available_seats
+    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
+    ON course_agg.subject = courses.subject
+    AND course_agg.number = courses.number
+      AND course_agg.term_year = courses.term_year
+      AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
+
+  if user_meta:
+    sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
+    sql_query.joins += (
+      ('JOIN', """students ON students.id = %s""", user_meta['id']),
+      ('LEFT JOIN', """majors_required_courses mrc ON
+        ARRAY[mrc.major_id] <@ students.major_ids AND
+        courses.subject = mrc.subject AND
+        courses.number = mrc.number""",),
+      ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
+        AND sgp.is_complete = false
+        AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
+
+  courses_and_sections = course_query(*sql_query.sql_and_values())
+  return courses_and_sections
