@@ -97,6 +97,39 @@ def subject_candidates_for_query(query, tokens):
     return min(subject_candidate_sets, key=lambda candidates: len(candidates))
   else:
     return []
+
+def instructors_for_search(query):
+  """
+  Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
+  """
+  keywords = query.split()
+  cur = db_conn.cursor()
+  cur.execute("""SELECT id, name, COUNT(keywords.word) matched_kw_count
+    FROM
+      (SELECT id, name, regexp_split_to_array(lower(name), E'\\\s+') name_components FROM instructors)
+    AS instructors_split
+    JOIN unnest(%s) AS keywords(word)
+      ON ARRAY[keywords.word]::text[] <@ instructors_split.name_components
+    GROUP BY id, name
+    ORDER BY matched_kw_count DESC;""", (keywords,))
+
+  instructors_and_count = cur.fetchall()
+  if not instructors_and_count:
+    return []
+
+  max_count = instructors_and_count[0][2]
+  has_top_choice = False
+
+  for instr_id, name, count in instructors_and_count:
+    if count < max_count:
+      has_top_choice = True
+      break
+
+  if has_top_choice:
+    return instructors_and_count[0]
+  else:
+    return [(instr_id, name) for instr_id, name, count in instructors_and_count]
+
 def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   tokens = tokenize(query)
