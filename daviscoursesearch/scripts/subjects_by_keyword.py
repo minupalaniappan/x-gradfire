@@ -9,7 +9,7 @@ from .subject_word_synonyms import SUBJECT_WORD_SYNONYMS
 from itertools import combinations, chain
 from pprint import PrettyPrinter
 
-
+DB_KEYWORDS_IGNORE = ['program']
 DELIMETERS = ['-', '&', '/']
 infl = inflect.engine()
 
@@ -62,7 +62,6 @@ def add_synonyms(subject_keywords):
 def include_plural_and_nonplural(subject_keywords):
 	return map(
 		lambda subject: subject._replace(keywords=map(lambda word: (word, infl.plural(word)), subject.keywords)), subject_keywords)
-
 
 def generate_keywords():
 	SubjectKeywords = namedtuple('SubjectKeywords', ['keywords', 'code'])
@@ -117,4 +116,5 @@ if __name__ == '__main__':
 	cur.execute("TRUNCATE subjects")
 	for subject, keywords in keywords_by_subject.items():
 		keywords = list(keywords)
+		keywords = [kw for kw in keywords if not any(kw_to_ignore in kw for kw_to_ignore in DB_KEYWORDS_IGNORE)]
 		cur.execute("INSERT INTO subjects (code, tsv) VALUES (%s, to_tsvector(%s))", (subject, ' '.join(keywords)))
