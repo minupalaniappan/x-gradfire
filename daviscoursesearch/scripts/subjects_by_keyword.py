@@ -117,4 +117,5 @@ if __name__ == '__main__':
 	for subject, keywords in keywords_by_subject.items():
 		keywords = list(keywords)
 		keywords = [kw for kw in keywords if not any(kw_to_ignore in kw for kw_to_ignore in DB_KEYWORDS_IGNORE)]
-		cur.execute("INSERT INTO subjects (code, tsv) VALUES (%s, to_tsvector(%s))", (subject, ' '.join(keywords)))
+		kws_space_sep = ' '.join(keywords)
+		cur.execute("INSERT INTO subjects (code, tsv, keywords) VALUES (%s, to_tsvector(%s), %s)", (subject, kws_space_sep, kws_space_sep))
