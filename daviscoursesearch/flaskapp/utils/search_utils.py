@@ -4,10 +4,11 @@ from .course_utils import course_query
 from .db_utils import conn as db_conn
 from ...common import config
 from itertools import chain
+from datetime import datetime
 import json
 import logging
 import os
-from datetime import datetime
+import re
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
@@ -29,7 +30,8 @@ def _course_query_for_search(search_query, tokens):
     query = query.merge(TokenQueries.query_for_token(token))
 
   if not any(token.type == 'subject_code' for token in tokens):
-    subject_candidates = subject_candidates_for_query(search_query, tokens)
+    subject_candidates, subject_matched_keywords = subject_candidates_for_query(search_query, tokens)
+    unmatched_keywords = [kw for kw in unmatched_keywords if kw not in subject_matched_keywords]
     if subject_candidates:
       subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
       query = query.merge(CourseQuery(
@@ -37,6 +39,7 @@ def _course_query_for_search(search_query, tokens):
         order_by=['subjects.subject_rank']))
     else:
       query.order_by += ('subject',)
+
   if unmatched_keywords:
     query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
     query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
@@ -92,19 +95,23 @@ def subject_candidates_for_query(query, tokens):
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(unmatched_keywords)
   for idx in range(0, len(unmatched_keywords)):
-    cur.execute("""SELECT code, ts_rank_cd(tsv, query, 1) rnk FROM subjects, to_tsquery('english', %s) query
+    cur.execute("""SELECT code, ts_rank_cd(tsv, query, 1) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches FROM subjects, to_tsquery('english', %s) query
       ORDER BY rnk desc""", (candidate_tsquery,))
 
     subject_rankings = cur.fetchall()
-    subject_candidates = [code for code, rank in subject_rankings if rank > 0]
+    subject_candidates = [(code, re.findall('<(.+?)>', matches)) for code, rank, matches in subject_rankings if rank > 0]
     if subject_candidates:
       subject_candidate_sets.append(subject_candidates)
 
     candidate_tsquery = '{} & {}'.format(' | '.join(unmatched_keywords[:idx + 1]), ' | '.join(unmatched_keywords[idx + 1:]))
   if subject_candidate_sets:
-    return min(subject_candidate_sets, key=lambda candidates: len(candidates))
+    # Assumption: Best set of subject candidates will be that with the fewest matches
+    best_candidate_set = min(subject_candidate_sets, key=lambda candidates: len(candidates))
+    codes, matches = list(zip(*best_candidate_set))
+    matches = list(chain(*matches))
+    return codes, matches
   else:
-    return []
+    return [], []
 
 def instructors_for_query(query):
   """
@@ -177,4 +184,5 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+
   return courses_and_sections
