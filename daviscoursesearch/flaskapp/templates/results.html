@@ -53,8 +53,8 @@
 			{% for course in courses %}
 			<li>
 				<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a>
-				<p>{{ course['title'] }}</p>
-				<p style="width: 500px;">{{ course['description'] }}</p>
+				<p>{{ course['title_headline']|safe }}</p>
+				<p style="width: 500px;">{{ course['desc_headline']|safe }}</p>
 				{% if course['total_available_seats'] != None %}
 				<p>{{ course['total_available_seats'] ~ ' seats available' }}</p>
 				<ul class="badges">

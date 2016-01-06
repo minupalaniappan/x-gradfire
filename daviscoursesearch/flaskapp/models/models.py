@@ -4,7 +4,7 @@ from itertools import chain
 import collections
 
 class CourseQuery(object):
-  def __init__(self, table_alias=None, condition=None, fields=None, subquery=None, joins=None,
+  def __init__(self, table_alias=None, additonal_from=None, condition=None, fields=None, subquery=None, joins=None,
     where_conditions=None, group_by=None, order_by=None, limit=None, offset=None):
     """
     Parameters:
@@ -23,6 +23,10 @@ class CourseQuery(object):
     if not table_alias:
       table_alias = 'courses'
     self.table_alias = table_alias
+
+    if not additonal_from:
+      additonal_from = tuple()
+    self.additonal_from = additonal_from
 
     if not condition:
       condition = ''
@@ -90,6 +94,7 @@ class CourseQuery(object):
 
     return CourseQuery(
       table_alias=table_alias,
+      additonal_from=self.additonal_from + other.additonal_from,
       condition=condition,
       subquery=subquery,
       fields=tuple(set(self.fields + other.fields)),
@@ -100,6 +105,14 @@ class CourseQuery(object):
       limit=limit,
       offset=offset)
 
+  def _sql_and_values_tuple_or_str(self, query_component, delimeter=','):
+    sql_fields = ([field[0] for field in query_component if isinstance(field, tuple)] +
+      [field for field in query_component if not isinstance(field, tuple)])
+    sql = delimeter.join(sql_fields)
+    values = list(chain(*[field[1:] for field in query_component if isinstance(field, tuple)]))
+
+    return sql, values
+
   def sql_and_values(self):
     values = list()
 
@@ -109,16 +122,21 @@ class CourseQuery(object):
       subquery_sql, subquery_vals = self.subquery.sql_and_values()
       values += subquery_vals
       from_ = '({}) as {}'.format(subquery_sql, self.table_alias)
-    fields_sql = ([field[0] for field in self.fields if isinstance(field, tuple)] +
-      [field for field in self.fields if not isinstance(field, tuple)])
-    fields_values = list(chain(*[field[1:] for field in self.fields if isinstance(field, tuple)]))
+
+    fields_sql, fields_values = self._sql_and_values_tuple_or_str(self.fields)
     values += fields_values
 
-    query = 'SELECT {} {} FROM {} '.format(self.condition, ','.join(fields_sql), from_)
+    query = 'SELECT {} {} FROM {} '.format(self.condition, fields_sql, from_)
     if self.joins:
       query += ' '.join([' '.join(join_type_and_sql[:2]) for join_type_and_sql in self.joins])
       values += chain(*[join[2:] for join in self.joins if len(join) > 2])
 
+    add_from_sql, add_from_values = self._sql_and_values_tuple_or_str(self.additonal_from)
+    if add_from_sql:
+      add_from_sql = ' ,' + add_from_sql
+    values += add_from_values
+
+    query += add_from_sql
     if self.where_conditions:
       sql_conditions = list()
       condition_values = list()

@@ -38,7 +38,9 @@ def _course_query_for_search(search_query, tokens):
     else:
       query.order_by += ('subject',)
   if unmatched_keywords:
-    query.fields += (("ts_rank(title_desc_tsv, to_tsquery('english', %s)) rank", ' | '.join(unmatched_keywords)),)
+    query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
+    query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
+    query.fields += ("ts_headline('english', title, tsquery) title_headline", "ts_headline('english', description, tsquery) desc_headline")
     query.order_by = ['rank desc'] + query.order_by
 
   query.order_by += ('number',)
