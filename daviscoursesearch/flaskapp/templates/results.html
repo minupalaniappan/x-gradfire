@@ -5,7 +5,11 @@
 {% include 'header.html' %}
 	<section id="filters">
 		{% if user_meta %}
-			<p>{{ courses | length }} courses</p>
+			{% if instructors %}
+				<p>{{ instructors | length }} instructors</p>
+			{% endif %}
+			{% if courses %}
+				<p>{{ courses | length }} courses</p>
 			<p>Personal Filters</p>
 			<div>
 				{{ filter_checkbox('pslz_major') }}
@@ -32,21 +36,25 @@
 			</div>
 		{% endif %}
 		<p>General Filters</p>
-			<div>
-				{{ filter_checkbox('seats_avail') }}
-				<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
-				<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
-			</div>
 		<div>
-			<!-- TODO print ge areas -->
+			{{ filter_checkbox('seats_avail') }}
+			<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
+			<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
 		</div>
+		{% endif %}
 	</section>
 	<section id="results">
 		<ul id="results_list">
+			{% for id, name in instructors %}
+			<li>
+				<a href="">{{ name }}</a>
+			</li>
+			{% endfor %}
 			{% for course in courses %}
 			<li>
 				<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a>
 				<p>{{ course['title'] }}</p>
+				<p style="width: 500px;">{{ course['description'] }}</p>
 				{% if course['total_available_seats'] != None %}
 				<p>{{ course['total_available_seats'] ~ ' seats available' }}</p>
 				<ul class="badges">

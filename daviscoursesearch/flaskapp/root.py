@@ -4,7 +4,7 @@ from flask import Flask, abort, render_template, request, redirect, session, url
 from functools import wraps
 from .utils.student_utils import student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
 from .utils.course_utils import get_course_detail
-from .utils.search_utils import courses_and_sections_for_search
+from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
@@ -205,13 +205,14 @@ def search():
     request_args = request.args.to_dict()
 
     user_meta = user_meta_by_id(session.get('user_id'))
+    instructors = instructors_for_query(request.args.get('q'))
     courses = courses_and_sections_for_search(request_args, user_meta, page=int(page))
 
     term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
 
-    return render_with_context('results.html', request_args=request_args, courses=courses)
+    return render_with_context('results.html', request_args=request_args, instructors=instructors, courses=courses)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):
