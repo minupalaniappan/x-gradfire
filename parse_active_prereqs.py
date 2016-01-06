@@ -1,4 +1,4 @@
-import environment
+from daviscoursesearch.common.environment import config
 import json
 from daviscoursesearch.flaskapp.utils.db_utils import conn as db_conn
 from daviscoursesearch.common.constants import ACTIVE_TERM

@@ -1,5 +1,5 @@
 import argparse
-import environment
+from daviscoursesearch.common.environment import config
 import daviscoursesearch.scraper.storescraper as storescraper
 from davislib import Term
 

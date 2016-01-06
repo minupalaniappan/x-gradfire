@@ -1,5 +1,5 @@
 import argparse
-from environment import config
+from daviscoursesearch.common.environment import config
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--host')

@@ -2,8 +2,7 @@
 Populates courses.prerequisite_tree with json-serialized representation of courses.prerequisites
 Isolated to Winter 2016 courses numbered 0 < number < 200 (lower-div, upper-div)
 """
-from environment import config
-
+from daviscoursesearch.common.environment import config
 import json
 import psycopg2
 from daviscoursesearch.scripts.prereq_parser import parse_prereq_text

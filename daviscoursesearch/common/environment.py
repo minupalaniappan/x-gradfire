@@ -1,11 +1,11 @@
 import argparse
 import daviscoursesearch.common.config as config
-import os.path
+import os
 abs_root_path = os.path.abspath(__file__)
-config.project_root = os.path.dirname(abs_root_path)
+config.project_root = os.path.dirname(os.path.dirname(os.path.dirname(abs_root_path)))
 config.logging_dir = os.path.join(config.project_root, 'logs')
 config.secret_key = open(os.path.join(config.project_root, 'secret', 'secret_key'), 'rb').read()
-
+config.aws_access_key, config.aws_secret_key = open(os.path.join(config.project_root, 'secret', 'aws_creds'), 'r').read().split(',')
 parser = argparse.ArgumentParser()
 parser.add_argument('--env')
 args, _ = parser.parse_known_args()

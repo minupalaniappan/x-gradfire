@@ -3,7 +3,7 @@ import argparse
 import inflect
 import re
 from collections import namedtuple
-from ..common import constants
+from ..common import constants, environment
 from ..flaskapp.utils.db_utils import conn as db_conn
 from .subject_word_synonyms import SUBJECT_WORD_SYNONYMS
 from itertools import combinations, chain
