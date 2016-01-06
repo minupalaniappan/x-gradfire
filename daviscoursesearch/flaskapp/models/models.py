@@ -4,8 +4,8 @@ from itertools import chain
 import collections
 
 class CourseQuery(object):
-  def __init__(self, table_alias='courses', condition='', fields=('courses.*',), subquery=None, joins=list(),
-    where_conditions=(), group_by=(), order_by=list(), limit=None, offset=None):
+  def __init__(self, table_alias=None, condition=None, fields=None, subquery=None, joins=None,
+    where_conditions=None, group_by=None, order_by=None, limit=None, offset=None):
     """
     Parameters:
       table_alias: string, SELECT * FROM courses table_alias
@@ -20,14 +20,36 @@ class CourseQuery(object):
 
       everything is optional
     """
+    if not table_alias:
+      table_alias = 'courses'
     self.table_alias = table_alias
+
+    if not condition:
+      condition = ''
     self.condition = condition
+
+    if not fields:
+      fields = ('courses.*',)
     self.fields = fields
+
     self.subquery = subquery
+
+    if not joins:
+      joins = list()
     self.joins = joins
+
+    if not where_conditions:
+      where_conditions = tuple()
     self.where_conditions = where_conditions
+
+    if not group_by:
+      group_by = tuple()
     self.group_by = group_by
+
+    if not order_by:
+      order_by = list()
     self.order_by = order_by
+
     self.limit = limit
     self.offset = offset
 
@@ -39,7 +61,7 @@ class CourseQuery(object):
     query.fields = ('COUNT(DISTINCT (courses.term_year, courses.term_month, courses.subject, courses.number))',)
     query.condition = ''
     query.order_by = list()
-    query.offset =  None
+    query.offset = None
     return query
 
   def merge(self, other):
@@ -87,8 +109,12 @@ class CourseQuery(object):
       subquery_sql, subquery_vals = self.subquery.sql_and_values()
       values += subquery_vals
       from_ = '({}) as {}'.format(subquery_sql, self.table_alias)
+    fields_sql = ([field[0] for field in self.fields if isinstance(field, tuple)] +
+      [field for field in self.fields if not isinstance(field, tuple)])
+    fields_values = list(chain(*[field[1:] for field in self.fields if isinstance(field, tuple)]))
+    values += fields_values
 
-    query = 'SELECT {} {} FROM {} '.format(self.condition, ','.join(self.fields), from_)
+    query = 'SELECT {} {} FROM {} '.format(self.condition, ','.join(fields_sql), from_)
     if self.joins:
       query += ' '.join([' '.join(join_type_and_sql[:2]) for join_type_and_sql in self.joins])
       values += chain(*[join[2:] for join in self.joins if len(join) > 2])
