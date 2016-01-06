@@ -16,15 +16,18 @@ log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
 
-def _course_query_for_search_query(search_query, tokens):
+def _course_query_for_search(search_query, tokens):
   """
-  Returns CourseQuery object with conditions based on tokens
-  matched in query and fulltext matches (subject, instructor todo, title todo, description todo)
+  Returns CourseQuery object with conditions based on tokens matched in query,
+  as well as full-text matches for subject, title, and description
   """
+  matched_keywords = list(chain(*[token.keywords for token in tokens]))
+  unmatched_keywords = [kw for kw in search_query.split() if kw not in matched_keywords]
   query = CourseQuery()
 
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
+
   if not any(token.type == 'subject_code' for token in tokens):
     subject_candidates = subject_candidates_for_query(search_query, tokens)
     if subject_candidates:
@@ -34,9 +37,11 @@ def _course_query_for_search_query(search_query, tokens):
         order_by=['subjects.subject_rank']))
     else:
       query.order_by += ('subject',)
+  if unmatched_keywords:
+    query.fields += (("ts_rank(title_desc_tsv, to_tsquery('english', %s)) rank", ' | '.join(unmatched_keywords)),)
+    query.order_by = ['rank desc'] + query.order_by
 
   query.order_by += ('number',)
-
   return query
 
 def _sql_ordering_for_tokens(tokens):
@@ -55,6 +60,7 @@ def _course_query_for_filters(filters):
 
 def _course_query_for_personalized_filters(filters, user_meta):
   query = CourseQuery()
+
   for fltr, value in filters.items():
     try:
       query = query.merge(personalized_filters_by_name[fltr](user_meta))
@@ -98,7 +104,7 @@ def subject_candidates_for_query(query, tokens):
   else:
     return []
 
-def instructors_for_search(query):
+def instructors_for_query(query):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
@@ -126,7 +132,8 @@ def instructors_for_search(query):
       break
 
   if has_top_choice:
-    return instructors_and_count[0]
+    instr_id, name = instructors_and_count[0][:2]
+    return [(instr_id, name)]
   else:
     return [(instr_id, name) for instr_id, name, count in instructors_and_count]
 
@@ -136,8 +143,7 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
 
   _log_search_query(query, tokens)
 
-  keyword_sql_query = _course_query_for_search_query(query, tokens)
-
+  keyword_sql_query = _course_query_for_search(query, tokens)
   filter_sql_query = _course_query_for_filters(request_args)
   personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
   if all(query == CourseQuery() for query in [keyword_sql_query, filter_sql_query, personalized_filter_query]):
