@@ -51,7 +51,8 @@ def render_with_context(template, user_meta=None, **kwargs):
     added_courses = None
     if user_id:
         is_logged_in = 1
-        added_courses = added_courses_for_student(1, session['term_year'], session['term_month'])
+
+        added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
         if not user_meta:
             user_meta = user_meta_by_id(user_id)
 
@@ -163,11 +164,11 @@ def handle_signup():
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
     major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
     try:
-        add_user(form_stripped['email'], form_stripped['password'], form_stripped['name'], major_ids)
+        user_id = add_user(form_stripped['email'], form_stripped['password'], form_stripped['name'], major_ids)
     except SignupError:
         return redirect(url_for('signup_form'))
-
-    return redirect(url_for('login'))
+    resp = make_response(redirect(url_for('profile')))
+    return establish_user_session(user_id, resp)
 
 @app.route('/verify_email', methods=['GET'])
 def verify_email():

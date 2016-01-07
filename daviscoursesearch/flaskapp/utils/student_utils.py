@@ -82,6 +82,7 @@ def add_user(email, password, name, major_ids):
 
   user_id = cur.fetchone()[0]
   send_verification_email(email, name, user_id, verification_code)
+  return user_id
 
 def verify_session(user_id, token):
   stored_token_checksum = session_token_checksum_for_user(user_id)
@@ -126,7 +127,7 @@ def verify_login(email, password):
     return False
 
 def added_courses_for_student(user_id, term_year, term_month):
-  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id",),),
+  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
     where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
 
   sections = sections_for_query(*query.sql_and_values())
