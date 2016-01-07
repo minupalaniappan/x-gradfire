@@ -95,8 +95,9 @@ def subject_candidates_for_query(query, tokens):
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(unmatched_keywords)
   for idx in range(0, len(unmatched_keywords)):
-    cur.execute("""SELECT code, ts_rank_cd(tsv, query, 1) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches FROM subjects, to_tsquery('english', %s) query
-      ORDER BY rnk desc""", (candidate_tsquery,))
+    cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches FROM subjects, to_tsquery('english', %s) query
+      ORDER BY rnk DESC) AS tmp WHERE rnk > 1e-10""", (candidate_tsquery,)) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
+
 
     subject_rankings = cur.fetchall()
     subject_candidates = [(code, re.findall('<(.+?)>', matches)) for code, rank, matches in subject_rankings if rank > 0]
