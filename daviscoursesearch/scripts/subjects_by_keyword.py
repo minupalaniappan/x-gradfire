@@ -86,7 +86,7 @@ def generate_keywords():
 
 	subject_keywords = include_plural_and_nonplural(subject_keywords)
 	subject_keywords = list(flatten_keywords(subject_keywords))
-	subject_keywords = [subject._replace(keywords=list(subject.keywords)) for subject in subject_keywords]
+	subject_keywords = [subject._replace(keywords=set(subject.keywords)) for subject in subject_keywords]
 
 	keywords_by_subject = dict()
 	for subject in subject_keywords:
