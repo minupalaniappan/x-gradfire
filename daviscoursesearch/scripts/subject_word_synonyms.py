@@ -1,4 +1,5 @@
 SUBJECT_WORD_SYNONYMS = {
+
     'grad': 'graduate',
     'lvrmor': 'livermore',
     'aero': 'aerospace',
@@ -58,11 +59,11 @@ SUBJECT_WORD_SYNONYMS = {
     'neurology': 'neurobiology'
 }
 
-# Include reverse synonyms as well
-for k, v in SUBJECT_WORD_SYNONYMS.copy().items():
-    if isinstance(v, str):
-        SUBJECT_WORD_SYNONYMS[v] = k
-    elif isinstance(v, set):
-        for word in v:
-            SUBJECT_WORD_SYNONYMS[word] = set(k) | (v - set(word))
+for word, synonyms in SUBJECT_WORD_SYNONYMS.items():
+    if isinstance(synonyms, str):
+        SUBJECT_WORD_SYNONYMS[word] = set([synonyms])
 
+# Include reverse synonyms as well
+for word, synonyms in SUBJECT_WORD_SYNONYMS.copy().items():
+    for synonym in synonyms:
+        SUBJECT_WORD_SYNONYMS[synonym] = set([word]) | (synonyms - set(synonym))
