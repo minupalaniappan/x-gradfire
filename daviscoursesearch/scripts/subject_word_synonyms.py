@@ -67,3 +67,11 @@ for word, synonyms in SUBJECT_WORD_SYNONYMS.items():
 for word, synonyms in SUBJECT_WORD_SYNONYMS.copy().items():
     for synonym in synonyms:
         SUBJECT_WORD_SYNONYMS[synonym] = set([word]) | (synonyms - set(synonym))
+
+# Words sharing synonyms should reference each other
+for word, synonyms in SUBJECT_WORD_SYNONYMS.items():
+    for synonym in synonyms.copy():
+        for other_word, other_synonyms in SUBJECT_WORD_SYNONYMS.items():
+            if synonym in other_synonyms.copy():
+                SUBJECT_WORD_SYNONYMS[other_word].add(word)
+                SUBJECT_WORD_SYNONYMS[word].add(other_word)
