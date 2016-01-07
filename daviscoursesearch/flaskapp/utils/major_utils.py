@@ -183,7 +183,6 @@ def normalize_major_reqs(major_req_json):
         node['min_units'], node['max_units'] = unit_total
       else:
         unit_total = (node['min_units'], node['max_units'])
-
       return unit_total
     except KeyError:
       try:

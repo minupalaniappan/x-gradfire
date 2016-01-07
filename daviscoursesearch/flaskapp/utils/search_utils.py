@@ -98,7 +98,6 @@ def subject_candidates_for_query(query, tokens):
     cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches FROM subjects, to_tsquery('english', %s) query
       ORDER BY rnk DESC) AS tmp WHERE rnk > 1e-10""", (candidate_tsquery,)) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
 
-
     subject_rankings = cur.fetchall()
     subject_candidates = [(code, re.findall('<(.+?)>', matches)) for code, rank, matches in subject_rankings if rank > 0]
     if subject_candidates:
