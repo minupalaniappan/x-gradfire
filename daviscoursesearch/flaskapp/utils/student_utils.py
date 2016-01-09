@@ -113,11 +113,7 @@ def salt_and_checksum_for_user(user_id):
   cur.execute("SELECT salt, password_checksum FROM students WHERE id = %s", (user_id,))
   return cur.fetchone()
 
-def verify_login(email, password):
-  user_id = user_id_by_email(email)
-  if not user_id:
-    return False
-
+def verify_login_with_id(user_id, password):
   stored_salt, stored_checksum = salt_and_checksum_for_user(user_id)
   _, checksum = salt_and_checksum_text(password, salt_text=stored_salt)
 
@@ -125,6 +121,12 @@ def verify_login(email, password):
     return True
   else:
     return False
+
+def verify_login(email, password):
+  user_id = user_id_by_email(email)
+  if not user_id:
+    return False
+  return verify_login_with_id(user_id, password)
 
 def added_courses_for_student(user_id, term_year, term_month):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
@@ -142,6 +144,18 @@ def del_course_for_student(user_id, course_id):
   cur = db_conn.cursor()
   cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND course_id = %s",
     (user_id, course_id))
+
+def update_user(user_id, majors=None, current_password=None, new_password=None):
+  cur = db_conn.cursor()
+  if majors:
+    cur.execute("UPDATE students SET major_ids = %s", (majors,))
+
+  if new_password:
+    if verify_login_with_id(user_id, current_password):
+      salt, checksum = salt_and_checksum_text(new_password)
+      cur.execute("UPDATE students SET salt = %s, password_checksum = %s", (salt, checksum))
+    else:
+      raise InvalidPasswordError()
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()

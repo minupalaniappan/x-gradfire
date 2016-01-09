@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.student_utils import student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
+from .utils.student_utils import InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
 from .utils.course_utils import get_course_detail
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
@@ -154,6 +154,26 @@ def establish_user_session(user_id, response, remember_me=False):
             max_age=0,
             expires=0)
     return response
+
+@auth_required
+@app.route('/preferences', methods=['GET'])
+def preferences_form():
+    return render_with_context('user_settings.html', majors=majors_by_id())
+
+@auth_required
+@app.route('/preferences', methods=['POST'])
+def handle_preferences():
+    form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
+    major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
+    errors = None
+    try:
+        update_user(session.get('user_id'),
+            majors=major_ids,
+            current_password=form_stripped.get('current_password'),
+            new_password=form_stripped.get('new_password'))
+    except InvalidPasswordError:
+        errors = ['Incorrect current password.']
+    return render_with_context('user_settings.html', majors=majors_by_id(), errors=errors)
 
 @app.route('/signup', methods=['GET'])
 def signup_form():

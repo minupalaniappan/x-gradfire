@@ -58,6 +58,7 @@ def correct_available_seats(available_seats, waitlist_length):
 
 def sections_for_query(query, *args, **kwargs):
   cur = db_conn.cursor()
+  print(query)
   try:
     cur.execute(query, *args, **kwargs)
   except psycopg2.InternalError as e:
