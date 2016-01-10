@@ -1,4 +1,5 @@
 {% set page = 'course' %}
+{% set header_scripts = ['chart.min.js'] %}
 {% include 'header.html' %}
 <section id="course_summary">
   <div id="course_id">
@@ -48,4 +49,41 @@
     </ul>
   </div>
 </section>
+<script>
+  window.chart_data = [];
+  window.charts = [];
+  window.onload = function() {
+    for(var i = 0; i < window.chart_data.length; i++) {
+      var id = 'canvas_' + i;
+      var ctx = document.getElementById(id).getContext("2d");
+      window.charts[i] = new Chart(ctx).Bar(window.chart_data[i], {
+        responsive : true
+      });
+    }
+  }
+</script>
+{% for grade_samples in course['grades'] %}
+  <div style="width: 50%">
+      {{ grade_samples['term_year'] ~ ' - ' ~ grade_samples['term_month'] ~ ' - ' ~ grade_samples['instructor'] }}
+      <canvas id="canvas_{{ loop.index - 1 }}" height="450" width="600"></canvas>
+    </div>
+
+
+  <script>
+  var barChartData = {
+    labels : ['{{ "', '".join(grade_samples['letters'])|safe }}'],
+    datasets : [
+      {
+        fillColor : "rgba(220,220,220,0.5)",
+        strokeColor : "rgba(220,220,220,0.8)",
+        highlightFill: "rgba(220,220,220,0.75)",
+        highlightStroke: "rgba(220,220,220,1)",
+        data : [{{ ','.join(grade_samples['counts']) }}]
+      }
+    ]
+
+  }
+  window.chart_data.push(barChartData);
+  </script>
+{% endfor %}
 {% include 'footer.html' %}

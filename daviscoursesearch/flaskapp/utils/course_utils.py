@@ -1,3 +1,4 @@
+from collections import OrderedDict
 from .db_utils import conn as db_conn
 from ..models.models import CourseQuery
 from ...common import constants as const
@@ -114,6 +115,26 @@ def get_instructor_by_id(id):
   except TypeError:
     return None
 
+def grade_stats_for_course(subject, number, title):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT term_year, term_month, instructor, array_agg(letter ORDER BY letter), array_agg(count) FROM courses_grades
+    WHERE subject = %s AND number = %s AND title = %s
+    AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
+    GROUP BY term_year, term_month, instructor ORDER BY term_year, term_month""", (subject, number, title))
+
+  rows = cur.fetchall()
+  rows = [
+    OrderedDict([
+      ('term_year', row[0]),
+      ('term_month', row[1]),
+      ('instructor', row[2]),
+      ('letters', row[3]),
+      ('counts', [str(count) for count in row[4]])
+      ])
+    for row in rows]
+
+  return rows
+
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('term_year = %s', term_year),
     ('term_month = %s', term_month),
@@ -142,6 +163,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
       for meeting in section['meetings']
     ]
 
+  course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   return course
 
 def get_courses(**filters):
@@ -174,6 +196,7 @@ def match_course_number(text):
       return (number + letters, matches.end(matches.lastindex))
 
   return (None, -1)
+
 
 def courses_from_text(text):
   courses = list()
