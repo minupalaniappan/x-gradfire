@@ -117,12 +117,13 @@ def get_instructor_by_id(id):
 
 def grade_stats_for_course(subject, number, title):
   cur = db_conn.cursor()
-  cur.execute("""SELECT term_year, term_month, instructor, array_agg(letter ORDER BY letter), array_agg(count) FROM courses_grades
+  cur.execute("""SELECT term_year, term_month, instructor, array_agg(letter ORDER BY grade_order), array_agg(count ORDER BY grade_order) FROM courses_grades
     WHERE subject = %s AND number = %s AND title = %s
     AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
     GROUP BY term_year, term_month, instructor ORDER BY term_year, term_month""", (subject, number, title))
 
   rows = cur.fetchall()
+  print(rows[0][3])
   rows = [
     OrderedDict([
       ('term_year', row[0]),
