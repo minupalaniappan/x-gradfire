@@ -4,15 +4,34 @@ import sys
 import psycopg2
 import csv
 
+GRADE_ORDER_BY_LETTER = {
+  'A+': 1,
+  'A': 2,
+  'A-': 3,
+  'B+': 4,
+  'B': 5,
+  'B-': 6,
+  'C+': 7,
+  'C': 8,
+  'C-': 9,
+  'D+': 10,
+  'D': 11,
+  'D-': 12,
+  'F': 13,
+  'P': 14,
+  'NP': 15
+}
 def populate_grades(csv_rows):
   cur = db_conn.cursor()
   for row in csv_rows:
     season, _, year = row['TERM'].split()
     term = Term(int(year), season.lower())
+    grade_order = GRADE_ORDER_BY_LETTER.get(row['GRADE'])
+
     try:
-      cur.execute("""INSERT INTO courses_grades (term_year, term_month, subject, number, title, instructor, letter, count)
+      cur.execute("""INSERT INTO courses_grades (term_year, term_month, subject, number, title, instructor, letter, count, grade_order)
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
-        (term.year, term.session.value, row['SUBJECT'], row['COURSE NUMBER'], row['COURSE TITLE'], row['INSTRUCTOR'], row['GRADE'], row['COUNT']))
+        (term.year, term.session.value, row['SUBJECT'], row['COURSE NUMBER'], row['COURSE TITLE'], row['INSTRUCTOR'], row['GRADE'], row['COUNT'], grade_order))
     except psycopg2.IntegrityError:
       pass
 
