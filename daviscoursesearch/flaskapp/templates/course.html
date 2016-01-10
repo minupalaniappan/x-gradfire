@@ -57,7 +57,8 @@
       var id = 'canvas_' + i;
       var ctx = document.getElementById(id).getContext("2d");
       window.charts[i] = new Chart(ctx).Bar(window.chart_data[i], {
-        responsive : true
+        responsive : true,
+        scaleLabel: "<%=value%>%"
       });
     }
   }

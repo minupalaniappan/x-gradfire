@@ -129,7 +129,7 @@ def grade_stats_for_course(subject, number, title):
       ('term_month', row[1]),
       ('instructor', row[2]),
       ('letters', row[3]),
-      ('counts', [str(count) for count in row[4]])
+      ('counts', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]])
       ])
     for row in rows]
 
