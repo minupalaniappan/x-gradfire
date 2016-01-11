@@ -1,0 +1,33 @@
+{% set page = 'user_settings' %}
+{% import 'common/forms.html' as forms %}
+{% include 'header.html' %}
+<div id="padded_content">
+  <form action="" method="POST" id="main_form">
+    <div class="form_row">
+      <h2>Preferences</h2>
+    </div>
+    {% if errors %}
+      <div id="errors" class="form_row">
+        <p>{{ '<br />'.join(errors) }}</p>
+      </div>
+    {% endif %}
+    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
+    <div class="form_row">
+      <label class="label_leftalign" for="password">Password: </label>
+      <div id="password_update">
+        <div class="form_row">
+          <label for="current_password">Current</label>
+          <input type="password" name="current_password" />
+        </div>
+        <div class="form_row">
+          <label for="new_password">New</label>
+          <input type="password" name="new_password" />
+        </div>
+      </div>
+    </div>
+    <div class="form_row">
+      <input type="submit" value="Update" />
+    </div>
+  }
+</div>
+{% include 'footer.html' %}

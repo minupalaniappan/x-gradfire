@@ -1,0 +1,74 @@
+#main_form {
+  width: 500px;
+  margin: 0 auto;
+
+  .form_row {
+    @extend .clearfix;
+    margin-bottom: 5px;
+    @include col(12);
+  }
+
+  .label_leftalign {
+    display: inline-block;
+    float: left;
+    text-align: right;
+    padding-right: 15px;
+    box-sizing: border-box;
+
+    @include col(4);
+  }
+
+  .input_container {
+    @include col(8);
+    float: left;
+    display: inline-block;
+    margin-bottom: 0px;
+    select {
+      width: 90%;
+    }
+    .major_select_container:first-child .remove_major {
+      display: none;
+    }
+  }
+
+  #major_row {
+    position: relative
+  }
+
+  input[type="submit"] {
+    display: block;
+    @include col(6);
+    margin: 0 auto
+  }
+
+  #add_major_container {
+    text-align: right;
+  }
+
+  #add_major {
+    font-size: 13px;
+    cursor: pointer;
+    color: $uc-blue;
+  }
+
+  .remove_major {
+    cursor: pointer;
+    color: $uc-blue;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .major_select {
+    display: inline-block;
+  }
+
+  #errors {
+    text-align: center;
+    color: $uc-orange;
+  }
+
+  h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,33 @@
+{% macro majors_select(majors, user_majors=None) -%}
+  <div id="major_row" class="form_row">
+    <label class="label_leftalign" for="major">Major: </label>
+    <div class="input_container" id="major_input_container">
+      {% if user_majors %}
+          {% for user_major in user_majors %}
+            <div class="major_select_container">
+                <select class="major_select" name="major_{{ loop.index + 1 }}">
+                  <option value=""> -- </option>
+                  {% for id, name, variant in majors %}
+                    <option value="{{ id }}" {{- 'selected' if user_major['id'] == id }}>{{ name }} ({{ variant }})</option>
+                  {% endfor %}
+                </select>
+                <span class="remove_major">-</span>
+            </div>
+          {% endfor %}
+      {% else %}
+      <div class="major_select_container">
+          <select class="major_select" name="major_1">
+            <option value=""> -- </option>
+            {% for id, name, variant in majors %}
+              <option value="{{ id }}">{{ name }} ({{ variant }})</option>
+            {% endfor %}
+          </select>
+          <span class="remove_major" style="display: none">-</span>
+      </div>
+      {% endif %}
+    </div>
+    <div id="add_major_container">
+      <span id="add_major">Add major</span>
+    </div>
+  </div>
+  {%- endmacro %}

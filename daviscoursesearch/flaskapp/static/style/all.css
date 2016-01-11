@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_summary:after, #signup_form .form_row:after, #major_form .form_row:after {
+.clearfix:after, header:after, #course_summary:after, #main_form .form_row:after, #major_form #main_form .form_row:after {
   content: "";
   display: table;
   clear: both; }
@@ -148,6 +148,9 @@ footer {
   padding: 10px; }
   footer p {
     font-size: 14px; }
+
+.center_text {
+  text-align: center; }
 
 #filters {
   padding: 10px 20px;
@@ -311,104 +314,158 @@ footer {
   width: 50%;
   float: left; }
 
-#signup_form {
+#forgot_password {
+  text-align: center; }
+
+#main_form {
   width: 500px;
   margin: 0 auto; }
-  #signup_form .form_row {
+  #main_form .form_row {
     margin-bottom: 5px;
     width: 100%; }
-  #signup_form .label_leftalign, #signup_form #password_update label, #password_update #signup_form label {
+  #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
     float: left;
     text-align: right;
     padding-right: 15px;
     box-sizing: border-box;
     width: 33.33333%; }
-  #signup_form .input_container {
+  #main_form .input_container {
     width: 66.66667%;
     float: left;
     display: inline-block;
     margin-bottom: 0px; }
-    #signup_form .input_container select {
+    #main_form .input_container select {
       width: 90%; }
-    #signup_form .input_container .major_select_container:first-child .remove_major {
+    #main_form .input_container .major_select_container:first-child .remove_major {
       display: none; }
-  #signup_form #major_row {
+  #main_form #major_row {
     position: relative; }
-  #signup_form input[type="submit"] {
+  #main_form input[type="submit"] {
     display: block;
     width: 50%;
     margin: 0 auto; }
-  #signup_form #add_major_container {
+  #main_form #add_major_container {
     text-align: right; }
-  #signup_form #add_major {
+  #main_form #add_major {
     font-size: 13px;
     cursor: pointer;
     color: #1295d8; }
-  #signup_form .remove_major {
+  #main_form .remove_major {
     cursor: pointer;
     color: #1295d8;
     font-size: 18px;
     font-weight: bold; }
-  #signup_form .major_select {
+  #main_form .major_select {
     display: inline-block; }
-  #signup_form #errors {
+  #main_form #errors {
     text-align: center;
     color: #ff6e1b; }
-  #signup_form h2 {
+  #main_form h2 {
     font-size: 18px;
     text-align: center; }
 
 #major_form {
   width: 500px;
   margin: 0 auto; }
-  #major_form .form_row {
+  #major_form #main_form {
+    width: 500px;
+    margin: 0 auto; }
+    #major_form #main_form .form_row {
+      margin-bottom: 5px;
+      width: 100%; }
+    #major_form #main_form .label_leftalign, #major_form #main_form #password_update label, #password_update #major_form #main_form label {
+      display: inline-block;
+      float: left;
+      text-align: right;
+      padding-right: 15px;
+      box-sizing: border-box;
+      width: 33.33333%; }
+    #major_form #main_form .input_container {
+      width: 66.66667%;
+      float: left;
+      display: inline-block;
+      margin-bottom: 0px; }
+      #major_form #main_form .input_container select {
+        width: 90%; }
+      #major_form #main_form .input_container .major_select_container:first-child .remove_major {
+        display: none; }
+    #major_form #main_form #major_row {
+      position: relative; }
+    #major_form #main_form input[type="submit"] {
+      display: block;
+      width: 50%;
+      margin: 0 auto; }
+    #major_form #main_form #add_major_container {
+      text-align: right; }
+    #major_form #main_form #add_major {
+      font-size: 13px;
+      cursor: pointer;
+      color: #1295d8; }
+    #major_form #main_form .remove_major {
+      cursor: pointer;
+      color: #1295d8;
+      font-size: 18px;
+      font-weight: bold; }
+    #major_form #main_form .major_select {
+      display: inline-block; }
+    #major_form #main_form #errors {
+      text-align: center;
+      color: #ff6e1b; }
+    #major_form #main_form h2 {
+      font-size: 18px;
+      text-align: center; }
+
+#password_update {
+  width: 66.66667%;
+  float: left; }
+
+#main_form {
+  width: 500px;
+  margin: 0 auto; }
+  #main_form .form_row {
     margin-bottom: 5px;
     width: 100%; }
-  #major_form .label_leftalign, #major_form #password_update label, #password_update #major_form label {
+  #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
     float: left;
     text-align: right;
     padding-right: 15px;
     box-sizing: border-box;
     width: 33.33333%; }
-  #major_form .input_container {
+  #main_form .input_container {
     width: 66.66667%;
     float: left;
     display: inline-block;
     margin-bottom: 0px; }
-    #major_form .input_container select {
+    #main_form .input_container select {
       width: 90%; }
-    #major_form .input_container .major_select_container:first-child .remove_major {
+    #main_form .input_container .major_select_container:first-child .remove_major {
       display: none; }
-  #major_form #major_row {
+  #main_form #major_row {
     position: relative; }
-  #major_form input[type="submit"] {
+  #main_form input[type="submit"] {
     display: block;
     width: 50%;
     margin: 0 auto; }
-  #major_form #add_major_container {
+  #main_form #add_major_container {
     text-align: right; }
-  #major_form #add_major {
+  #main_form #add_major {
     font-size: 13px;
     cursor: pointer;
     color: #1295d8; }
-  #major_form .remove_major {
+  #main_form .remove_major {
     cursor: pointer;
     color: #1295d8;
     font-size: 18px;
     font-weight: bold; }
-  #major_form .major_select {
+  #main_form .major_select {
     display: inline-block; }
-  #major_form #errors {
+  #main_form #errors {
     text-align: center;
     color: #ff6e1b; }
-  #major_form h2 {
+  #main_form h2 {
     font-size: 18px;
     text-align: center; }
-
-#password_update {
-  width: 66.66667%;
-  float: left; }
 
 /*# sourceMappingURL=all.css.map */
