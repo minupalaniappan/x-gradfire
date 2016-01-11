@@ -207,7 +207,7 @@ def handle_send_password_reset():
     user_email = request.form.get('email').strip()
     send_reset_email(user_email)
 
-    return render_with_context('send_password_reset.html')
+    return render_with_context('send_password_reset.html', sent=True)
 
 @app.route('/signup', methods=['GET'])
 def signup_form():
