@@ -71,7 +71,7 @@ def reset_password(user_id, password, password_confirm):
     raise InvalidPasswordError('Passwords do not match.')
   verify_password(password)
   salt, checksum = salt_and_checksum_text(password)
-  cur.execute("UPDATE students SET password_reset_token = null AND salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
+  cur.execute("UPDATE students SET password_reset_token = null, salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
 
 def send_reset_email(email):
   user_id = user_id_by_email(email)
