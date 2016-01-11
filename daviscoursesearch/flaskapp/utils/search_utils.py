@@ -121,6 +121,8 @@ def instructors_for_query(query):
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
   keywords = query.split()
+  if not keywords:
+    return []
   cur = db_conn.cursor()
   cur.execute("""SELECT id, name, COUNT(keywords.word) matched_kw_count
     FROM
@@ -151,6 +153,8 @@ def instructors_for_query(query):
 
 def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
+  if not query:
+    return []
   tokens = tokenize(query)
 
   _log_search_query(query, tokens)
