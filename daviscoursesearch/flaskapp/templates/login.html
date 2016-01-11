@@ -3,14 +3,22 @@
   {% if request.args['verified'] == 1 %}
       <section id="confirmation">Verified</section>
   {% endif %}
-  <form action="/login" method="POST">
-  <div>
-    <label for="email">Email: </label><input type="text" name="email" value="Login" />
-  </div>
-  <div>
-    <label for="password">Password: </label><input type="password" name="password" />
-  </div>
-  <label for="remember_me">Remember me </label><input type="checkbox" name="remember_me" checked /><input type="submit" />
+  <form action="/login" method="POST" id="main_form">
+    <div class="form_row">
+      <label class="label_leftalign" for="email">Email: </label><input type="text" name="email" value="Login" />
+    </div>
+    <div class="form_row">
+      <label class="label_leftalign" for="password">Password: </label><input type="password" name="password" />
+    </div>
+    <div class="form_row">
+      <label class="label_leftalign"for="remember_me">Remember me: </label><input type="checkbox" name="remember_me" checked />
+    </div>
+    <div class="form_row">
+      <input type="submit" />
+    </div>
+    <div class="form_row" id="forgot_password">
+      <a href="/send_password_reset">Forgot your password?</a>
+    </div>
   </form>
 </div>
 {% include 'footer.html' %}

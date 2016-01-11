@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.student_utils import InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
 from .utils.course_utils import get_course_detail
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
@@ -174,6 +174,40 @@ def handle_preferences():
     except InvalidPasswordError:
         errors = ['Incorrect current password.']
     return render_with_context('user_settings.html', majors=majors_by_id(), errors=errors)
+
+@app.route('/reset_password', methods=['GET', 'POST'])
+def reset_password_form():
+    user_id = request.args.get('id')
+    reset_code = request.args.get('c')
+    if not verify_reset_code(user_id, reset_code):
+        return redirect(url_for('home'))
+
+    if request.method == 'POST':
+        return handle_reset_password(user_id)
+    else:
+        return render_with_context('reset_password.html')
+
+def handle_reset_password(user_id):
+    password = request.form.get('password')
+    password_confirm = request.form.get('password_confirm')
+
+    try:
+        reset_password(user_id, password, password_confirm)
+    except InvalidPasswordError as e:
+        return render_with_context('reset_password.html', error=e)
+
+    return redirect(url_for('login'))
+
+@app.route('/send_password_reset', methods=['GET'])
+def send_password_reset_form():
+    return render_with_context('send_password_reset.html')
+
+@app.route('/send_password_reset', methods=['POST'])
+def handle_send_password_reset():
+    user_email = request.form.get('email').strip()
+    send_reset_email(user_email)
+
+    return render_with_context('send_password_reset.html')
 
 @app.route('/signup', methods=['GET'])
 def signup_form():

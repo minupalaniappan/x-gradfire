@@ -13,6 +13,7 @@ from .db_utils import conn as db_conn
 from .course_utils import get_courses, sections_for_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
+from urllib.parse import quote_plus
 
 class SignupError(Exception):
   pass
@@ -46,7 +47,7 @@ def send_verification_email(email, name, user_id, code):
   message.set_html(
     """
     <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">Verify email</a>
-    """.format(user_id, code))
+    """.format(user_id, quote_plus(code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
 
@@ -58,16 +59,53 @@ def resend_verification_email(user_id):
   cur.execute("UPDATE students SET verification_code = %s WHERE id = %s", (verification_code, user_id))
   send_verification_email(user_meta['email'], user_meta['name'], user_id, verification_code)
 
-def add_user(email, password, name, major_ids):
-  parsed_email = parseaddr(email)
-  if not parsed_email[1].endswith('@ucdavis.edu'):
-    raise InvalidEmailError()
+def verify_reset_code(user_id, reset_code):
+  cur = db_conn.cursor()
+  cur.execute("SELECT password_reset_token FROM students WHERE id = %s AND password_reset_token IS NOT NULL", (user_id,))
 
+  return cur.fetchone()[0] == reset_code
+
+def reset_password(user_id, password, password_confirm):
+  cur = db_conn.cursor()
+  if password != password_confirm:
+    raise InvalidPasswordError('Passwords do not match.')
+  verify_password(password)
+  salt, checksum = salt_and_checksum_text(password)
+  cur.execute("UPDATE students SET password_reset_token = null AND salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
+
+def send_reset_email(email):
+  user_id = user_id_by_email(email)
+  user_meta = user_meta_by_id(user_id)
+  if not user_meta:
+    return
+
+  reset_code = random_base64_string()
+  cur = db_conn.cursor()
+  cur.execute("UPDATE students SET password_reset_token = %s WHERE id = %s", (reset_code, user_id))
+
+  sg = sendgrid.SendGridClient(config.sendgrid_api_key)
+  message = sendgrid.Mail()
+  message.add_to('{} <{}>'.format(user_meta['name'], email))
+  message.set_subject('Reset your password')
+  message.set_html("""
+    <a href="http://daviscourse.club:5000/reset_password?id={}&c={}">Reset your password</a>
+    """.format(user_id, quote_plus(reset_code)))
+  message.set_from(config.from_header)
+  status, msg = sg.send(message)
+
+def verify_password(password):
   if len(password) < 8:
     raise InvalidPasswordError('Password length must be at least 8 characters')
 
   if len(password) > 128:
     raise InvalidPasswordError('Password length must be less than 128 characters')
+
+def add_user(email, password, name, major_ids):
+  parsed_email = parseaddr(email)
+  if not parsed_email[1].endswith('@ucdavis.edu'):
+    raise InvalidEmailError()
+
+  verify_password(password)
 
   if not name:
     raise InvalidNameError('Name field is required')
