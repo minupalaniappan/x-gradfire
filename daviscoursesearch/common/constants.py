@@ -354,3 +354,21 @@ GE_AREAS_BY_OASIS_ABBRV = {
     'QL': 'Quantitative Literacy',
     'SL': 'Scientific Literacy'
 }
+
+GRADE_ORDER_BY_LETTER = {
+  'A+': 1,
+  'A': 2,
+  'A-': 3,
+  'B+': 4,
+  'B': 5,
+  'B-': 6,
+  'C+': 7,
+  'C': 8,
+  'C-': 9,
+  'D+': 10,
+  'D': 11,
+  'D-': 12,
+  'F': 13,
+  'P': 14,
+  'NP': 15
+}

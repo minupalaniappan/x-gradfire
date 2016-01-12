@@ -3,6 +3,7 @@ from .db_utils import conn as db_conn
 from ..models.models import CourseQuery
 from ...common import constants as const
 from itertools import groupby, chain
+from math import ceil
 import re
 import psycopg2
 
@@ -115,6 +116,16 @@ def get_instructor_by_id(id):
   except TypeError:
     return None
 
+def average_grade(letters, counts):
+  letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
+    for idx, letter in enumerate(letters)])
+  letter_orders = list(letter_orders)
+
+  order_mean = sum(letter_orders) / len(letter_orders)
+
+  return next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()
+    if order == ceil(order_mean))
+
 def grade_stats_for_course(subject, number, title):
   cur = db_conn.cursor()
   cur.execute("""SELECT term_year, term_month, instructor, array_agg(letter ORDER BY grade_order), array_agg(count ORDER BY grade_order) FROM courses_grades
@@ -123,14 +134,14 @@ def grade_stats_for_course(subject, number, title):
     GROUP BY term_year, term_month, instructor ORDER BY term_year, term_month""", (subject, number, title))
 
   rows = cur.fetchall()
-  print(rows[0][3])
   rows = [
     OrderedDict([
       ('term_year', row[0]),
       ('term_month', row[1]),
       ('instructor', row[2]),
       ('letters', row[3]),
-      ('counts', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]])
+      ('counts', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]]),
+      ('avg_letter_grade', average_grade(row[3], row[4]))
       ])
     for row in rows]
 
