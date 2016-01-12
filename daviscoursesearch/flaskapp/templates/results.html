@@ -40,12 +40,17 @@
 				<a href="{{ url_toggle_filter('ud', default=True) }}">Upper-division (100-199)</a>
 			</div>
 			<div>
+				{% if courses_ge_areas %}
+					<p>GE Areas</p>
+				{% endif %}
 				<ul>
 				{% for code, area in ge_areas_by_code.items() %}
-					<li>
-						{{ filter_checkbox(code) }}
-						<a href="{{ url_toggle_filter(code) }}">{{ area }}</a>
-					</li>
+					{% if area in courses_ge_areas %}
+						<li>
+							{{ filter_checkbox(code) }}
+							<a href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+						</li>
+					{% endif %}
 				{% endfor %}
 				</ul>
 			</div>

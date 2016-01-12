@@ -164,7 +164,7 @@ def instructors_for_query(query):
 def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   if not query:
-    return []
+    return [], []
   tokens = tokenize(query)
 
   _log_search_query(query, tokens)
@@ -201,5 +201,6 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+  aggregate_ge_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
 
-  return courses_and_sections
+  return courses_and_sections, aggregate_ge_areas

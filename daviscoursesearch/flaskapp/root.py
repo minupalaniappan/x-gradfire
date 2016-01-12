@@ -264,7 +264,7 @@ def search():
 
     user_meta = user_meta_by_id(session.get('user_id'))
     instructors = instructors_for_query(request.args.get('q'))
-    courses = courses_and_sections_for_search(request_args, user_meta, page=int(page))
+    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, page=int(page))
 
     term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
     for course in courses:
@@ -274,7 +274,8 @@ def search():
         request_args=request_args,
         instructors=instructors,
         courses=courses,
-        ge_areas_by_code=const.GE_AREAS_BY_OASIS_ABBRV)
+        ge_areas_by_code=const.GE_AREAS_BY_OASIS_ABBRV,
+        courses_ge_areas=courses_ge_areas)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):
