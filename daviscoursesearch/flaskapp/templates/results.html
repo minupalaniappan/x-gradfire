@@ -16,20 +16,11 @@
 						<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
 						<a href="{{ url_toggle_filter('pslz_major') }}">Only my major requirements</a>
 					</div>
-		<!-- 			<div>
-						{{ filter_checkbox('pslz_schedule') }}
-						<img class="filter_icon" src="{{ url_for('static',filename='svg/date.svg') }}" />
-						<a href="{{ url_toggle_filter('pslz_schedule') }}">Courses that fit my schedule</a>
-					</div> -->
 					<div>
 						{{ filter_checkbox('pslz_ge') }}
 						<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
 						<a href="{{ url_toggle_filter('pslz_ge') }}">Only my GE requirements</a>
 					</div>
-					<!-- <div>
-						<input type="checkbox" name="pslz_prereq" />
-						<a href="{{ url_toggle_filter('pslz_prereq') }}">Only courses I have prerequisites for</a>
-					</div> -->
 					<div>
 						{{ filter_checkbox('pslz_no_cc') }}
 						<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
@@ -41,7 +32,8 @@
 			<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
 			<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
 		</div>
-		{% endif %}
+		<p>
+	{% endif %}
 	</section>
 	<section id="results">
 		<ul id="results_list">
