@@ -270,7 +270,11 @@ def search():
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
 
-    return render_with_context('results.html', request_args=request_args, instructors=instructors, courses=courses)
+    return render_with_context('results.html',
+        request_args=request_args,
+        instructors=instructors,
+        courses=courses,
+        ge_areas_by_code=const.GE_AREAS_BY_OASIS_ABBRV)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):

@@ -39,6 +39,16 @@
 				{{ filter_checkbox('ud', default=True) }}
 				<a href="{{ url_toggle_filter('ud', default=True) }}">Upper-division (100-199)</a>
 			</div>
+			<div>
+				<ul>
+				{% for code, area in ge_areas_by_code.items() %}
+					<li>
+						{{ filter_checkbox(code) }}
+						<a href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+					</li>
+				{% endfor %}
+				</ul>
+			</div>
 	</section>
 	<section id="results">
 		<ul id="results_list">

@@ -1,3 +1,4 @@
+from ...common import constants as const
 from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query
@@ -65,6 +66,11 @@ def _course_query_for_filters(filters):
 
   if not ('ld' in filters or 'ud' in filters):
     query = query.merge(filter_queries_by_name['lower_and_upper'](value))
+
+  for code, area_name in const.GE_AREAS_BY_OASIS_ABBRV.items():
+    if code in filters:
+      area_query = CourseQuery(where_conditions=[('ARRAY[%s]::text[] <@ courses.ge_areas', area_name)])
+      query = query.merge(area_query)
 
   return query
 
