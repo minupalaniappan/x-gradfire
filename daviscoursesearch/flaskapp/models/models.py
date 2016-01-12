@@ -204,9 +204,24 @@ class FilterConditions(object):
     def seats_available(cls, *args):
       return CourseQuery(where_conditions=[('(total_available_seats - total_waitlist_length) > 0',)])
 
+    @classmethod
+    def lower_division(cls, *args):
+      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,99)',)])
+
+    @classmethod
+    def upper_division(cls, *args):
+      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(100,199)',)])
+
+    @classmethod
+    def lower_and_upper(cls, *args):
+      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,199)',)])
+
 filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
-    'seats_avail': FilterConditions.seats_available
+    'seats_avail': FilterConditions.seats_available,
+    'ld': FilterConditions.lower_division,
+    'ud': FilterConditions.upper_division,
+    'lower_and_upper': FilterConditions.lower_and_upper
     # TODO return CourseQuery instead of tuple conditions
     # 'term_year': FilterConditions.term_year,
     # 'term_month': FilterConditions.term_month

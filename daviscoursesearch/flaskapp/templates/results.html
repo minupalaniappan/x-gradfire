@@ -1,39 +1,44 @@
 {% set page = 'results' %}
-{% macro filter_checkbox(name) %}
-	<input class="filter_checkbox" type="checkbox" name="{{ name }}" {{ 'checked' if request.args.get(name) }} />
+{% macro filter_checkbox(name, default=False) %}
+	<input class="filter_checkbox" type="checkbox" name="{{ name }}" {{ 'checked' if request.args.get(name) == '1' or (request.args.get(name) != '0' and default) }} />
 {% endmacro %}
 {% include 'header.html' %}
 	<section id="filters">
 			{% if instructors %}
 				<p>{{ instructors | length }} instructors</p>
 			{% endif %}
-			{% if courses %}
-				<p>{{ courses | length }} courses</p>
-				{% if user_meta %}
-					<p>Personal Filters</p>
-					<div>
-						{{ filter_checkbox('pslz_major') }}
-						<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
-						<a href="{{ url_toggle_filter('pslz_major') }}">Only my major requirements</a>
-					</div>
-					<div>
-						{{ filter_checkbox('pslz_ge') }}
-						<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
-						<a href="{{ url_toggle_filter('pslz_ge') }}">Only my GE requirements</a>
-					</div>
-					<div>
-						{{ filter_checkbox('pslz_no_cc') }}
-						<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
-					</div>
-				{% endif %}
-		<p>General Filters</p>
-		<div>
-			{{ filter_checkbox('seats_avail') }}
-			<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
-			<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
-		</div>
-		<p>
-	{% endif %}
+			<p>{{ courses | length }} courses</p>
+			{% if user_meta %}
+				<p>Personal Filters</p>
+				<div>
+					{{ filter_checkbox('pslz_major') }}
+					<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
+					<a href="{{ url_toggle_filter('pslz_major') }}">Only my major requirements</a>
+				</div>
+				<div>
+					{{ filter_checkbox('pslz_ge') }}
+					<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
+					<a href="{{ url_toggle_filter('pslz_ge') }}">Only my GE requirements</a>
+				</div>
+				<div>
+					{{ filter_checkbox('pslz_no_cc') }}
+					<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide courses I've completed</a>
+				</div>
+			{% endif %}
+			<p>General Filters</p>
+			<div>
+				{{ filter_checkbox('seats_avail') }}
+				<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
+				<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
+			</div>
+			<div>
+				{{ filter_checkbox('ld', default=True) }}
+				<a href="{{ url_toggle_filter('ld', default=True) }}">Lower-division (0-99)</a>
+			</div>
+			<div>
+				{{ filter_checkbox('ud', default=True) }}
+				<a href="{{ url_toggle_filter('ud', default=True) }}">Upper-division (100-199)</a>
+			</div>
 	</section>
 	<section id="results">
 		<ul id="results_list">

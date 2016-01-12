@@ -32,12 +32,15 @@ def auth_required(func):
 
     return verify_auth
 
-def url_toggle_filter(filter_name):
+def url_toggle_filter(filter_name, default=False):
     args = request.args.to_dict()
     if filter_name in args:
         del args[filter_name]
     else:
-        args[filter_name] = '1'
+        if default:
+            args[filter_name] = '0'
+        else:
+            args[filter_name] = '1'
 
     return request.base_url + '?' + urllib.parse.urlencode(args)
 

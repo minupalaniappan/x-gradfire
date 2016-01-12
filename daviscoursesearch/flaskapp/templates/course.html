@@ -71,11 +71,12 @@
 
 
   <script>
+  var grade_letters = ['{{ "', '".join(grade_samples['letters'])|safe }}'];
   var barChartData = {
-    labels : ['{{ "', '".join(grade_samples['letters'])|safe }}'],
+    labels : grade_letters,
     datasets : [
       {
-        fillColor : "rgba(220,220,220,0.5)",
+        fillColor : "rgba(220,220,220,0.5)" ,
         strokeColor : "rgba(220,220,220,0.8)",
         highlightFill: "rgba(220,220,220,0.75)",
         highlightStroke: "rgba(220,220,220,1)",

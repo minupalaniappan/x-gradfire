@@ -62,6 +62,10 @@ def _course_query_for_filters(filters):
       query = query.merge(filter_queries_by_name[fltr](value))
     except KeyError:
       pass
+
+  if not ('ld' in filters or 'ud' in filters):
+    query = query.merge(filter_queries_by_name['lower_and_upper'](value))
+
   return query
 
 # def _requirement_filter/
