@@ -187,6 +187,10 @@ footer {
   padding: 10px 0;
   border-bottom: 1px solid #dbd5cd;
   list-style-type: none; }
+  #results_list > li .course_identifier {
+    font-size: 1.08em; }
+  #results_list > li .course_title {
+    margin-bottom: 5px; }
 
 .badges > li {
   background-color: rgba(18, 149, 216, 0.1);

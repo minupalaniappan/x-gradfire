@@ -64,12 +64,11 @@
 			{% endfor %}
 			{% for course in courses %}
 			<li>
-				<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}</a>
-				<p>{% if course['title_headline'] %}
+				<a class="course_identifier" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}: {% if course['title_headline'] %}
 						{{ course['title_headline']|safe }}
 					 {% else %}
 						{{ course['title'] }}
-					 {% endif %}</p>
+					 {% endif %}</a>
 				<p style="width: 500px;">
 					{% if course['desc_headline'] %}
 						{{ course['desc_headline']|safe }}

@@ -39,7 +39,14 @@
 #results_list > li {
   padding: 10px 0;
   border-bottom: 1px solid $uc-warm-gray-1;
-  list-style-type: none
+  list-style-type: none;
+  .course_identifier {
+    font-size: 1.08em;
+  }
+
+  .course_title {
+    margin-bottom: 5px;
+  }
 }
 
 .badges > li {
