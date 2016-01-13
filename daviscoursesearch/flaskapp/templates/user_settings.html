@@ -6,11 +6,7 @@
     <div class="form_row">
       <h2>Preferences</h2>
     </div>
-    {% if errors %}
-      <div id="errors" class="form_row">
-        <p>{{ '<br />'.join(errors) }}</p>
-      </div>
-    {% endif %}
+    {% include 'common/errors.html' %}
     {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
     <div class="form_row">
       <label class="label_leftalign" for="password">Password: </label>
