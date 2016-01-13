@@ -266,7 +266,7 @@ def search():
     user_meta = user_meta_by_id(session.get('user_id'))
     instructors = instructors_for_query(request.args.get('q'))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, page=int(page))
-
+    print(courses_ge_areas)
     term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])

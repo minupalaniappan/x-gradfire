@@ -4,6 +4,7 @@ from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filt
 from .course_utils import course_query
 from .db_utils import conn as db_conn
 from ...common import config
+from collections import OrderedDict
 from itertools import chain
 from datetime import datetime
 import json
@@ -50,6 +51,7 @@ def _course_query_for_search(search_query, tokens):
   if not tokens and not subject_candidates:
     query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
+  query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   query.order_by += ('number',)
   return query
 
@@ -161,6 +163,19 @@ def instructors_for_query(query):
   else:
     return [(instr_id, name) for instr_id, name, count in instructors_and_count]
 
+def ge_areas_for_query(courses_and_sections, user_meta):
+  aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
+  area_completion = OrderedDict([(area, False) for area in aggregate_areas])
+
+  if user_meta:
+    cur = db_conn.cursor()
+    cur.execute("SELECT ge_area FROM students_ge_progress WHERE student_id = %s AND is_complete", (user_meta['id'],))
+    relevant_completed_areas = [row[0] for row in cur.fetchall() if row[0] in area_completion]
+    for area in relevant_completed_areas:
+      area_completion[area] = True
+
+  return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
+
 def courses_and_sections_for_search(request_args, user_meta, page=1):
   query = request_args.get('q', '')
   if not query:
@@ -201,6 +216,5 @@ def courses_and_sections_for_search(request_args, user_meta, page=1):
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
-  aggregate_ge_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
 
-  return courses_and_sections, aggregate_ge_areas
+  return courses_and_sections, ge_areas_for_query(courses_and_sections, user_meta)
