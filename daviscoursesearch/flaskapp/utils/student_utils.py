@@ -103,7 +103,7 @@ def verify_password(password):
 def add_user(email, password, name, major_ids):
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
-    raise InvalidEmailError()
+    raise InvalidEmailError('Email must end with @ucdavis.edu')
 
   verify_password(password)
 
@@ -113,10 +113,13 @@ def add_user(email, password, name, major_ids):
   salt, checksum = salt_and_checksum_text(password)
   verification_code = random_base64_string()
   cur = db_conn.cursor()
-  cur.execute("""INSERT INTO students
-    (name, salt, password_checksum, email, major_ids, verification_code)
-    VALUES (%s, %s, %s, %s, %s, %s)
-    RETURNING id""", (name, salt, checksum, email, major_ids, verification_code))
+  try:
+    cur.execute("""INSERT INTO students
+      (name, salt, password_checksum, email, major_ids, verification_code)
+      VALUES (%s, %s, %s, %s, %s, %s)
+      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code))
+  except psycopg2.IntegrityError:
+    raise DuplicateUserError('{} is already registered'.format(email))
 
   user_id = cur.fetchone()[0]
   send_verification_email(email, name, user_id, verification_code)
