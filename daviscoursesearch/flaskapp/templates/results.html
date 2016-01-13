@@ -45,10 +45,11 @@
 				{% endif %}
 				<ul>
 				{% for area, completed in courses_ge_areas %}
-				<li>
-					{{ filter_checkbox(code) }}
-							<a {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
-				</li>
+					{% set code = ge_codes_by_area[area] %}
+					<li>
+						{{ filter_checkbox(code) }}
+								<a {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+					</li>
 				{% endfor %}
 				</ul>
 			</div>

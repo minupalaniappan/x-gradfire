@@ -275,7 +275,7 @@ def search():
         request_args=request_args,
         instructors=instructors,
         courses=courses,
-        ge_areas_by_code=const.GE_AREAS_BY_OASIS_ABBRV,
+        ge_codes_by_area={v:k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()},
         courses_ge_areas=courses_ge_areas)
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
