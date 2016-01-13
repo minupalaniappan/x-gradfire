@@ -205,16 +205,23 @@ class FilterConditions(object):
       return CourseQuery(where_conditions=[('(total_available_seats - total_waitlist_length) > 0',)])
 
     @classmethod
-    def lower_division(cls, *args):
-      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,99)',)])
+    def lower_division(cls, value):
+      base_condition = 'substring(courses.number, 0, 4)::integer <@ int4range(0,100)'
+      if value == '0':
+        base_condition = 'NOT ' + base_condition
+      return CourseQuery(where_conditions=[(base_condition,)])
 
     @classmethod
-    def upper_division(cls, *args):
-      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(100,199)',)])
+    def upper_division(cls, value):
+      base_condition = 'substring(courses.number, 0, 4)::integer <@ int4range(100,200)'
+      if value == '0':
+        base_condition = 'NOT ' + base_condition
+      return CourseQuery(where_conditions=[(base_condition,)])
 
     @classmethod
     def lower_and_upper(cls, *args):
       return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,199)',)])
+
 
 filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
