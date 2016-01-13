@@ -213,17 +213,18 @@ def handle_send_password_reset():
     return render_with_context('send_password_reset.html', sent=True)
 
 @app.route('/signup', methods=['GET'])
-def signup_form():
-    return render_with_context('signup.html', majors=majors_by_id())
+def signup_form(**kwargs):
+    return render_with_context('signup.html', majors=majors_by_id(), **kwargs)
 
 @app.route('/signup', methods=['POST'])
 def handle_signup():
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
     major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
     try:
-        user_id = add_user(form_stripped['email'], form_stripped['password'], form_stripped['name'], major_ids)
-    except SignupError:
-        return redirect(url_for('signup_form'))
+        user_id = add_user(form_stripped.get('email', ''), form_stripped.get('password', ''),
+            form_stripped.get('name', ''), major_ids)
+    except SignupError as e:
+        return signup_form(errors=[str(e)])
     resp = make_response(redirect(url_for('profile')))
     return establish_user_session(user_id, resp)
 
