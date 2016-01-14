@@ -256,7 +256,6 @@ def _ge_completion_initial_sum(course_completion_records):
     where one course satisfies two GE areas,
     both of which are of the same GE category.
   """
-  print(course_completion_records)
   conflicting_records = []
   area_totals = {area: 0 for area in const.GE_AREAS}
 
@@ -284,19 +283,16 @@ def _ge_completion_initial_sum(course_completion_records):
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
       for area in ge_areas:
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
-          print('initial sum {}'.format(area))
           area_totals[area] += units_hi
 
   return (area_totals, conflicting_records)
 
 def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
-  print(conflicting_records)
   for category_conflicts, record in conflicting_records:
     units_hi, ge_areas = record
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
       min_area = min(conflicting_areas, key=lambda area: area_totals[area])
-      print(min_area)
       area_totals[min_area] += units_hi
 
   return area_totals
