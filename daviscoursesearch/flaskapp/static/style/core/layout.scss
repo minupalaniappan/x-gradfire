@@ -1,27 +1,24 @@
 // Header
 header {
+
+
   height: 60px;
-  min-width: 650px;
-  width: 100%;
+  padding: 0px 40px 0px 40px; 
+  margin: 0 auto; 
   line-height: 60px;
-  padding: 0 30px;
-  border-bottom: 1px solid $uc-warm-gray-8;
   overflow: hidden;
-  box-sizing: border-box;
   position: relative;
-  background-color: rgba($uc-warm-gray-1, 0.2);
+  background-color: $discourse-gray-back;
   @extend .clearfix;
 }
 
 #branding {
-  width: 105px;
   float: left;
-  box-sizing: border-box;
   vertical-align: middle;
-  font-size: 2.4em;
   font-size: 24px;
+  font-family: $logo-font-family; 
   a {
-    color: $uc-blue-dark;
+    color: $alien-green-logo;
   }
 }
 
@@ -31,44 +28,69 @@ header {
   margin: 0 auto;
 
   #query_input_container {
-    position: relative;
-    float: left;
-    width: 150px;
-    margin-right: 10px;
+    width: 300px;
+    display: inline-block; 
 
     #query_input {
       border: 1px solid $uc-warm-gray-1;
-      border-radius: 4px;
-      height: 25px;
+      border-radius: 1px;
+      height: 32px;
       width: 100%;
       box-sizing: border-box;
+      font-size: 12px; 
+      padding-left: 10px; 
     }
 
-    #magnifying_glass {
-      width: 13px;
-      height: 13px;
-      cursor: pointer;
-      border: 0;
-      position: absolute;
-      background-size: cover;
-      background: no-repeat center center fixed;
-      padding: 0;
-      right: 5px;
-
-      top: calc(50% - 6px);
+    #query_input:focus
+    {
+      outline: none; 
     }
   }
 
 }
 
+#searchform {
+  width: 550px; 
+}
+
+#searchform > select {
+    background: #fafafa;
+    width: auto;
+    /* padding: 5px 35px 5px 5px; */
+    font-size: 12px;
+    height: 32px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 1px;
+    color: #a6a6a6;
+    border: none;
+    margin-left: -5px;
+    padding-left: 15px;
+    padding-right: 15px; 
+    border-left: 1px solid gray; 
+    /* border-left: 1px solid gray; */
+}
+
+#searchform > select:focus
+{
+  outline: none; 
+}
 
 #user_actions {
   text-align: right;
   float: right;
-}
 
-a {
-  color: rgba($uc-blue-dark, 0.8);
+  a {
+    color: white;
+    font-family: $logo-font-family; 
+    margin-right: 20px; 
+  }
+
+  a:hover {
+   color: $alien-green-logo;
+  }
+
 }
 
 #added_courses_icon {

@@ -13,7 +13,7 @@
 <body data-page="{{ page }}">
   <header>
     <div id="branding">
-      <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}" id="home">Discourse</a>
+      <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}" id="home">discourse</a>
     </div>
     <div id="user_actions">
       {% if 'user_id' in session %}
@@ -21,15 +21,12 @@
 
         {% if is_admin %}
         <a href="/admin">Admin</a>
-        <span>|</span>
         {% endif %}
         <a href="/profile">Profile</a>
-        <span>|</span>
         <a href="/logout">Logout</a>
         {% else %}
+        <a id="signup" href="/signup">Sign Up</a>
         <a id="login" href="/login">Login</a>
-        <span>|</span>
-        <a id="signup" href="/signup">Create Account</a>
       {% endif %}
     </div>
     <div id="search">
@@ -43,8 +40,7 @@
         {% endif %}
 
         <div id="query_input_container">
-          <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input">
-          <input type="submit" value="" style="background: url({{ url_for('static',filename='svg/magnifying-glass.svg') }}) no-repeat ; background-size: cover;" id="magnifying_glass" />
+          <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" placeholder = "Search classes or professors (enter)">
         </div>
         <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
           {% for year in range(2008, 2017) %}
