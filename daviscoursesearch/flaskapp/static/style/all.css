@@ -75,15 +75,13 @@ header {
   line-height: 60px;
   overflow: hidden;
   position: relative;
-  background-color: #2A2A2A; }
+  background-color: rgba(219, 213, 205, 0.5); }
 
 #branding {
   float: left;
   vertical-align: middle;
   font-size: 24px;
   font-family: "Proxima-SemiBold", sans-serif; }
-  #branding a {
-    color: #12E4B5; }
 
 #search {
   width: 33.33333%;
@@ -109,7 +107,6 @@ header {
 #searchform > select {
   background: #fafafa;
   width: auto;
-  /* padding: 5px 35px 5px 5px; */
   font-size: 12px;
   height: 32px;
   -webkit-appearance: none;
@@ -121,21 +118,23 @@ header {
   margin-left: -5px;
   padding-left: 15px;
   padding-right: 15px;
-  border-left: 1px solid gray;
-  /* border-left: 1px solid gray; */ }
+  border-left: 1px solid gray; }
 
 #searchform > select:focus {
   outline: none; }
+
+a {
+  color: #005581; }
+
+a:hover {
+  color: rgba(0, 85, 129, 0.8); }
 
 #user_actions {
   text-align: right;
   float: right; }
   #user_actions a {
-    color: white;
     font-family: "Proxima-SemiBold", sans-serif;
     margin-right: 20px; }
-  #user_actions a:hover {
-    color: #12E4B5; }
 
 #added_courses_icon {
   width: 20px;
@@ -182,6 +181,8 @@ footer {
   #filters a {
     font-size: 13px;
     vertical-align: middle; }
+  #filters .completed_area {
+    color: #dbd5cd; }
 
 #results {
   width: 75%;

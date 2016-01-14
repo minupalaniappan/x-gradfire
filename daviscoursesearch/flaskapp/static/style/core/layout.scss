@@ -1,14 +1,12 @@
 // Header
 header {
-
-
   height: 60px;
-  padding: 0px 40px 0px 40px; 
-  margin: 0 auto; 
+  padding: 0px 40px 0px 40px;
+  margin: 0 auto;
   line-height: 60px;
   overflow: hidden;
   position: relative;
-  background-color: $discourse-gray-back;
+  background-color: rgba($uc-warm-gray-1, 0.5);
   @extend .clearfix;
 }
 
@@ -16,10 +14,7 @@ header {
   float: left;
   vertical-align: middle;
   font-size: 24px;
-  font-family: $logo-font-family; 
-  a {
-    color: $alien-green-logo;
-  }
+  font-family: $logo-font-family;
 }
 
 #search {
@@ -29,7 +24,7 @@ header {
 
   #query_input_container {
     width: 300px;
-    display: inline-block; 
+    display: inline-block;
 
     #query_input {
       border: 1px solid $uc-warm-gray-1;
@@ -37,26 +32,24 @@ header {
       height: 32px;
       width: 100%;
       box-sizing: border-box;
-      font-size: 12px; 
-      padding-left: 10px; 
+      font-size: 12px;
+      padding-left: 10px;
     }
 
     #query_input:focus
     {
-      outline: none; 
+      outline: none;
     }
   }
-
 }
 
 #searchform {
-  width: 550px; 
+  width: 550px;
 }
 
 #searchform > select {
     background: #fafafa;
     width: auto;
-    /* padding: 5px 35px 5px 5px; */
     font-size: 12px;
     height: 32px;
     -webkit-appearance: none;
@@ -67,30 +60,30 @@ header {
     border: none;
     margin-left: -5px;
     padding-left: 15px;
-    padding-right: 15px; 
-    border-left: 1px solid gray; 
-    /* border-left: 1px solid gray; */
+    padding-right: 15px;
+    border-left: 1px solid gray;
 }
 
 #searchform > select:focus
 {
-  outline: none; 
+  outline: none;
+}
+
+a {
+  color: $uc-blue-dark;
+}
+
+a:hover {
+ color: rgba($uc-blue-dark, 0.8);
 }
 
 #user_actions {
   text-align: right;
   float: right;
-
   a {
-    color: white;
-    font-family: $logo-font-family; 
-    margin-right: 20px; 
+    font-family: $logo-font-family;
+    margin-right: 20px;
   }
-
-  a:hover {
-   color: $alien-green-logo;
-  }
-
 }
 
 #added_courses_icon {
