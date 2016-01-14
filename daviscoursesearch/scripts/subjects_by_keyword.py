@@ -9,7 +9,7 @@ from .subject_word_synonyms import SUBJECT_WORD_SYNONYMS
 from itertools import combinations, chain
 from pprint import PrettyPrinter
 
-DB_KEYWORDS_IGNORE = ['program']
+DB_KEYWORDS_IGNORE = ['program', 'davis', 'davi']
 DELIMETERS = ['-', '&', '/']
 infl = inflect.engine()
 
