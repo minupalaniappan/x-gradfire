@@ -3,7 +3,7 @@ from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 
 COURSES_PER_PAGE = 15
-ACTIVE_TERM = (2016, 1)
+ACTIVE_TERM = (2016, 3)
 VALID_SESSIONS = [
     (1, 'winter'),
     (3, 'spring'),
@@ -336,24 +336,22 @@ GE_AREAS_BY_CATEGORY = {
 }
 
 GE_AREAS = list(chain(*GE_AREAS_BY_CATEGORY.values()))
-REQUIRED_MAJOR_COURSES = {
-    ''
-}
+
 QUERY_TIMEOUT = 15
 
-GE_AREAS_BY_OASIS_ABBRV = {
-    'AH': 'Arts & Humanities',
-    'SE': 'Science & Engineering',
-    'SS': 'Social Sciences',
-    'WE': 'Writing Experience',
-    'OL': 'Oral Literacy',
-    'VL': 'Visual Literacy',
-    'ACGH': 'American Cultures, Governance & History',
-    'DD': 'Domestic Diversity',
-    'WC': 'World Cultures',
-    'QL': 'Quantitative Literacy',
-    'SL': 'Scientific Literacy'
-}
+GE_AREAS_BY_OASIS_ABBRV = OrderedDict([
+    ('AH', 'Arts & Humanities'),
+    ('SE', 'Science & Engineering'),
+    ('SS', 'Social Sciences'),
+    ('WE', 'Writing Experience'),
+    ('OL', 'Oral Literacy'),
+    ('VL', 'Visual Literacy'),
+    ('ACGH', 'American Cultures, Governance & History'),
+    ('DD', 'Domestic Diversity'),
+    ('WC', 'World Cultures'),
+    ('QL', 'Quantitative Literacy'),
+    ('SL', 'Scientific Literacy')
+])
 
 GRADE_ORDER_BY_LETTER = {
   'A+': 1,
