@@ -7,17 +7,15 @@
 			{% if instructors %}
 				<p>{{ instructors | length }} instructors</p>
 			{% endif %}
-			<p>{{ courses | length }} courses</p>
+			<p id = "course_total">{{ courses | length }} courses</p>
 			{% if user_meta %}
 				<p>Personal Filters</p>
 				<div>
 					{{ filter_checkbox('pslz_major') }}
-					<img class="filter_icon" src="{{ url_for('static',filename='svg/target.svg') }}" />
 					<a href="{{ url_toggle_filter('pslz_major') }}">Only my major requirements</a>
 				</div>
 				<div>
 					{{ filter_checkbox('pslz_ge') }}
-					<img class="filter_icon" src="{{ url_for('static',filename='svg/brush.svg') }}" />
 					<a href="{{ url_toggle_filter('pslz_ge') }}">Only my GE requirements</a>
 				</div>
 				<div>
@@ -28,16 +26,15 @@
 			<p>General Filters</p>
 			<div>
 				{{ filter_checkbox('seats_avail') }}
-				<img class="filter_icon" src="{{ url_for('static',filename='svg/funnel.svg') }}" />
-				<a href="{{ url_toggle_filter('seats_avail') }}">Only courses with seats available</a>
+				<a href="{{ url_toggle_filter('seats_avail') }}">Only open classes</a>
 			</div>
 			<div>
 				{{ filter_checkbox('ld', default=True) }}
-				<a href="{{ url_toggle_filter('ld', default=True) }}">Lower-division (0-99)</a>
+				<a href="{{ url_toggle_filter('ld', default=True) }}">Lower Division</a>
 			</div>
 			<div>
 				{{ filter_checkbox('ud', default=True) }}
-				<a href="{{ url_toggle_filter('ud', default=True) }}">Upper-division (100-199)</a>
+				<a href="{{ url_toggle_filter('ud', default=True) }}">Upper Division</a>
 			</div>
 			<div>
 				{% if courses_ge_areas %}

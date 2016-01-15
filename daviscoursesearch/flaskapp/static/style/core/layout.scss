@@ -6,7 +6,8 @@ header {
   line-height: 60px;
   overflow: hidden;
   position: relative;
-  background-color: rgba($uc-warm-gray-1, 0.5);
+  background-color: white;
+  border-bottom: 1px solid #CFCFCF; 
   @extend .clearfix;
 }
 
@@ -27,13 +28,14 @@ header {
     display: inline-block;
 
     #query_input {
-      border: 1px solid $uc-warm-gray-1;
+      border: none;
       border-radius: 1px;
       height: 32px;
       width: 100%;
       box-sizing: border-box;
       font-size: 12px;
       padding-left: 10px;
+      background-color: #E0E0E0; 
     }
 
     #query_input:focus
@@ -48,7 +50,7 @@ header {
 }
 
 #searchform > select {
-    background: #fafafa;
+    background: #E0E0E0;
     width: auto;
     font-size: 12px;
     height: 32px;
@@ -61,7 +63,6 @@ header {
     margin-left: -5px;
     padding-left: 15px;
     padding-right: 15px;
-    border-left: 1px solid gray;
 }
 
 #searchform > select:focus
