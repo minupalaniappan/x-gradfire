@@ -228,7 +228,9 @@ def courses_from_text(text):
         continue
 
       if keyword.upper() in const.SUBJECTS:
-        exact_match_candidate = keyword
+        subject = keyword.upper()
+        break
+
       try:
         matched_subjects = const.SUBJECTS_BY_KEYWORD[keyword]
         matched_keywords.insert(0, keyword)
