@@ -75,7 +75,11 @@
 				{% if course['total_available_seats'] != None %}
 				<p>{{ course['total_available_seats'] ~ ' seats available' }}</p>
 				<ul class="badges">
-
+					{% if course['units_low'] == course['units_hi'] %}
+						<li>{{ course['units_low'] }} units</li>
+					{% else %}
+						<li>{{ course['units_low'] }} - {{ course['units_hi'] }} units</li>
+					{% endif %}
 					{{ '<li>Major</li>'|safe if course['student_major_hard_req'] }}
 					{{ '<li>Major Option</li>'|safe if course['student_major_option'] }}
 					{{ '<li>GE</li>'|safe if course['student_unsatisfied_ge'] }}
