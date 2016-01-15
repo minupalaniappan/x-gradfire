@@ -75,7 +75,8 @@ header {
   line-height: 60px;
   overflow: hidden;
   position: relative;
-  background-color: rgba(219, 213, 205, 0.5); }
+  background-color: white;
+  border-bottom: 1px solid #CFCFCF; }
 
 #branding {
   float: left;
@@ -91,13 +92,14 @@ header {
     width: 300px;
     display: inline-block; }
     #search #query_input_container #query_input {
-      border: 1px solid #dbd5cd;
+      border: none;
       border-radius: 1px;
       height: 32px;
       width: 100%;
       box-sizing: border-box;
       font-size: 12px;
-      padding-left: 10px; }
+      padding-left: 10px;
+      background-color: #E0E0E0; }
     #search #query_input_container #query_input:focus {
       outline: none; }
 
@@ -105,7 +107,7 @@ header {
   width: 550px; }
 
 #searchform > select {
-  background: #fafafa;
+  background: #E0E0E0;
   width: auto;
   font-size: 12px;
   height: 32px;
@@ -117,8 +119,7 @@ header {
   border: none;
   margin-left: -5px;
   padding-left: 15px;
-  padding-right: 15px;
-  border-left: 1px solid gray; }
+  padding-right: 15px; }
 
 #searchform > select:focus {
   outline: none; }
@@ -169,20 +170,34 @@ footer {
   background-color: white;
   height: 100%;
   display: table-cell;
-  width: 250px;
+  width: 230px;
   box-sizing: border-box;
   border-right: 1px solid #dbd5cd; }
   #filters div {
-    padding: 5px; }
+    padding: 5px;
+    padding-top: 10px; }
   #filters .filter_icon {
     width: 18px;
     height: 18px;
     vertical-align: middle; }
   #filters a {
-    font-size: 13px;
-    vertical-align: middle; }
+    font-size: 15px;
+    vertical-align: middle;
+    color: #B3B3B3; }
   #filters .completed_area {
     color: #dbd5cd; }
+  #filters li {
+    margin-top: 20px;
+    font-family: "Proxima-Regular", sans-serif;
+    font-size: 15px; }
+  #filters p {
+    color: #4F4F4F;
+    font-family: "Proxima-SemiBold", sans-serif;
+    font-size: 18px;
+    border-bottom: 1px solid #E6E6E6;
+    padding-bottom: 10px; }
+  #filters #course_total {
+    border-bottom: none; }
 
 #results {
   width: 75%;
