@@ -13,7 +13,7 @@ def majors_by_id():
   cur.execute("SELECT id, name, variant FROM majors ORDER BY name ASC")
   return cur.fetchall()
 
-def expand_course_number_range(range_str):
+def expand_course_number_range(subject, range_str):
   number_split = range_str.split('-')
   if len(number_split) != 1:
     return range(int(number_split[0]), int(number_split[1]))
@@ -83,7 +83,7 @@ def compute_major_progress(major_reqs, completed_courses):
         else:
           children_by_completed_units.append(child_completion)
 
-      if req_node['rel'] == 'OR':
+      if req_node['rel'] == 'OR' and children_by_completed_units:
         node_completion = max(children_by_completed_units, key=lambda c: (c[1], c[2]))
 
       return node_completion
@@ -218,7 +218,7 @@ def store_major_req_courses(major_id, normalized_reqs):
         extract_courses(child, is_hard_requirement)
     except KeyError:
       # Course node
-      for number in expand_course_number_range(node['number']):
+      for number in expand_course_number_range(node['subject'], node['number']):
         course_req = (node['subject'], str(number), is_hard_requirement)
         course_requirements.add(course_req)
 
