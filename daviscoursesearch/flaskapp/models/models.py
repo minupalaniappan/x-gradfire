@@ -220,7 +220,7 @@ class FilterConditions(object):
 
     @classmethod
     def lower_and_upper(cls, *args):
-      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,199)',)])
+      return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,200)',)])
 
 
 filter_queries_by_name = {
