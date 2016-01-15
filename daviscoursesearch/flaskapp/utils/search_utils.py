@@ -19,7 +19,7 @@ log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
 
-def _course_query_for_search(search_query, tokens):
+def _course_query_for_search(search_query, tokens, instructors):
   """
   Returns CourseQuery object with conditions based on tokens matched in query,
   as well as full-text matches for subject, title, and description
@@ -48,8 +48,11 @@ def _course_query_for_search(search_query, tokens):
     query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
     query.order_by = ['rank desc'] + query.order_by
 
-  if not tokens and not subject_candidates:
+  if not tokens and not subject_candidates and not instructors:
     query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
+
+  if instructors:
+    query = query.merge(_course_query_for_instructors(instructors))
 
   query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   query.order_by += ('number',)
@@ -110,7 +113,8 @@ def subject_candidates_for_query(query, tokens):
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(unmatched_keywords)
   for idx in range(0, len(unmatched_keywords)):
-    cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches FROM subjects, to_tsquery('english', %s) query
+    cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
+      FROM subjects, to_tsquery('english', %s) query
       ORDER BY rnk DESC) AS tmp WHERE rnk > 1e-10""", (candidate_tsquery,)) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
 
     subject_rankings = cur.fetchall()
@@ -176,21 +180,29 @@ def ge_areas_for_query(courses_and_sections, user_meta):
 
   return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
 
-def courses_and_sections_for_search(request_args, user_meta, page=1):
+def _course_query_for_instructors(instructors):
+  instructor_ids = [instructor[0] for instructor in instructors]
+
+  return CourseQuery(joins=[('JOIN',
+    "instructors ON courses.instructor_id = instructors.id AND ARRAY[instructors.id]::integer[] <@ ARRAY[{}]".format(instructor_ids))]
+    )
+
+def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):
   query = request_args.get('q', '')
   if not query:
     return [], []
   tokens = tokenize(query)
 
   _log_search_query(query, tokens)
-
-  keyword_sql_query = _course_query_for_search(query, tokens)
+  keyword_sql_query = _course_query_for_search(query, tokens, instructors)
   filter_sql_query = _course_query_for_filters(request_args)
   personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
-  if all(query == CourseQuery() for query in [keyword_sql_query, filter_sql_query, personalized_filter_query]):
-    return []
 
   sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
+
+  if sql_query == CourseQuery():
+    return []
+
   sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   sql_query.joins += (
     ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
