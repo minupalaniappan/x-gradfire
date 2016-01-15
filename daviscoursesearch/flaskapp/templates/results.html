@@ -5,7 +5,7 @@
 {% include 'header.html' %}
 	<section id="filters">
 			{% if instructors %}
-				<p>{{ instructors | length }} instructors</p>
+				<p id = "instructor_total">{{ instructors | length }} instructors</p>
 			{% endif %}
 			<p id = "course_total">{{ courses | length }} courses</p>
 			{% if user_meta %}
@@ -65,15 +65,17 @@
 					 {% else %}
 						{{ course['title'] }}
 					 {% endif %}</a>
-				<p style="width: 500px;">
+				<p id = "results_text">
 					{% if course['desc_headline'] %}
 						{{ course['desc_headline']|safe }}
 					{% else %}
 						{{ course['description'] }}
 					{% endif %}
 					</p>
-				{% if course['total_available_seats'] != None %}
-				<p>{{ course['total_available_seats'] ~ ' seats available' }}</p>
+				{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
+				<p style = "color: #27DB7B; font-size: 1.1em">{{ course['total_available_seats'] ~ ' seats available' }}</p>
+				{% else %}
+				<p style = "color: #DE1F1F; font-size: 1.1em">No seats available</p>
 				<ul class="badges">
 					{% if course['units_low'] == course['units_hi'] %}
 						<li>{{ course['units_low'] }} units</li>
