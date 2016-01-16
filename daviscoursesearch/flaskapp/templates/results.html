@@ -76,6 +76,7 @@
 				<p style = "color: #27DB7B; font-size: 1.1em">{{ course['total_available_seats'] ~ ' seats available' }}</p>
 				{% else %}
 				<p style = "color: #DE1F1F; font-size: 1.1em">No seats available</p>
+				{% endif %}
 				<ul class="badges">
 					{% if course['units_low'] == course['units_hi'] %}
 						<li>{{ course['units_low'] }} units</li>
@@ -86,7 +87,6 @@
 					{{ '<li>Major Option</li>'|safe if course['student_major_option'] }}
 					{{ '<li>GE</li>'|safe if course['student_unsatisfied_ge'] }}
 				</ul>
-				{% endif %}
 			</li>
 			{% endfor %}
 		</ul>
