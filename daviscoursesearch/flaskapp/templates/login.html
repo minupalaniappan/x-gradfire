@@ -5,20 +5,24 @@
   {% endif %}
   <form action="/login" method="POST" id="main_form">
     <div class="form_row">
-      <label class="label_leftalign" for="email">Email: </label><input type="text" name="email" value="Login" />
+      <label class="label_leftalign" for="email"></label>
+      <input type="text" name="email" placeholder="Enter your email" />
     </div>
     <div class="form_row">
-      <label class="label_leftalign" for="password">Password: </label><input type="password" name="password" />
+      <label class="label_leftalign" for="password"></label>
+      <input type="password" name="password" placeholder = "Password"/>
     </div>
     <div class="form_row">
-      <label class="label_leftalign"for="remember_me">Remember me: </label><input type="checkbox" name="remember_me" checked />
+      <input type="checkbox" name="remember_me" checked />
+      <label class="label_leftalign"for="remember_me">Keep me logged in</label>
+    </div>
+     <div class="form_row" id="forgot_password">
+      <a href="/send_password_reset">Forgot your password?</a>
     </div>
     <div class="form_row">
       <input type="submit" />
     </div>
-    <div class="form_row" id="forgot_password">
-      <a href="/send_password_reset">Forgot your password?</a>
-    </div>
+   
   </form>
 </div>
 {% include 'footer.html' %}

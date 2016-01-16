@@ -6,12 +6,20 @@
     @extend .clearfix;
     margin-bottom: 5px;
     @include col(12);
+
+    input {
+      float: left; 
+    }
+
+  }
+
+  #forgot_password > a {
+    float: left; 
   }
 
   .label_leftalign {
     display: inline-block;
-    float: left;
-    text-align: right;
+    text-align: left;
     padding-right: 15px;
     box-sizing: border-box;
 
@@ -23,6 +31,7 @@
     float: left;
     display: inline-block;
     margin-bottom: 0px;
+    width: 300px; 
     select {
       width: 90%;
     }
@@ -38,7 +47,8 @@
   input[type="submit"] {
     display: block;
     @include col(6);
-    margin: 0 auto
+    margin: 0 auto; 
+    width: 50px; 
   }
 
   #add_major_container {

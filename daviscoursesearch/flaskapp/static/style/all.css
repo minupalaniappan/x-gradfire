@@ -399,10 +399,13 @@ footer {
   #main_form .form_row {
     margin-bottom: 5px;
     width: 100%; }
+    #main_form .form_row input {
+      float: left; }
+  #main_form #forgot_password > a {
+    float: left; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
-    float: left;
-    text-align: right;
+    text-align: left;
     padding-right: 15px;
     box-sizing: border-box;
     width: 33.33333%; }
@@ -410,7 +413,8 @@ footer {
     width: 66.66667%;
     float: left;
     display: inline-block;
-    margin-bottom: 0px; }
+    margin-bottom: 0px;
+    width: 300px; }
     #main_form .input_container select {
       width: 90%; }
     #main_form .input_container .major_select_container:first-child .remove_major {
@@ -420,7 +424,8 @@ footer {
   #main_form input[type="submit"] {
     display: block;
     width: 50%;
-    margin: 0 auto; }
+    margin: 0 auto;
+    width: 50px; }
   #main_form #add_major_container {
     text-align: right; }
   #main_form #add_major {
@@ -450,10 +455,13 @@ footer {
     #major_form #main_form .form_row {
       margin-bottom: 5px;
       width: 100%; }
+      #major_form #main_form .form_row input {
+        float: left; }
+    #major_form #main_form #forgot_password > a {
+      float: left; }
     #major_form #main_form .label_leftalign, #major_form #main_form #password_update label, #password_update #major_form #main_form label {
       display: inline-block;
-      float: left;
-      text-align: right;
+      text-align: left;
       padding-right: 15px;
       box-sizing: border-box;
       width: 33.33333%; }
@@ -461,7 +469,8 @@ footer {
       width: 66.66667%;
       float: left;
       display: inline-block;
-      margin-bottom: 0px; }
+      margin-bottom: 0px;
+      width: 300px; }
       #major_form #main_form .input_container select {
         width: 90%; }
       #major_form #main_form .input_container .major_select_container:first-child .remove_major {
@@ -471,7 +480,8 @@ footer {
     #major_form #main_form input[type="submit"] {
       display: block;
       width: 50%;
-      margin: 0 auto; }
+      margin: 0 auto;
+      width: 50px; }
     #major_form #main_form #add_major_container {
       text-align: right; }
     #major_form #main_form #add_major {
@@ -502,10 +512,13 @@ footer {
   #main_form .form_row {
     margin-bottom: 5px;
     width: 100%; }
+    #main_form .form_row input {
+      float: left; }
+  #main_form #forgot_password > a {
+    float: left; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
-    float: left;
-    text-align: right;
+    text-align: left;
     padding-right: 15px;
     box-sizing: border-box;
     width: 33.33333%; }
@@ -513,7 +526,8 @@ footer {
     width: 66.66667%;
     float: left;
     display: inline-block;
-    margin-bottom: 0px; }
+    margin-bottom: 0px;
+    width: 300px; }
     #main_form .input_container select {
       width: 90%; }
     #main_form .input_container .major_select_container:first-child .remove_major {
@@ -523,7 +537,8 @@ footer {
   #main_form input[type="submit"] {
     display: block;
     width: 50%;
-    margin: 0 auto; }
+    margin: 0 auto;
+    width: 50px; }
   #main_form #add_major_container {
     text-align: right; }
   #main_form #add_major {
