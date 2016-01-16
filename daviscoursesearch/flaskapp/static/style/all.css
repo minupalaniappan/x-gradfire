@@ -254,7 +254,8 @@ footer {
 #results_list > li {
   padding: 15px 0;
   border-bottom: 1px solid #D9D9D9;
-  list-style-type: none; }
+  list-style-type: none;
+  margin-bottom: 20px; }
   #results_list > li .course_identifier {
     font-size: 1.5em; }
   #results_list > li .course_title {
