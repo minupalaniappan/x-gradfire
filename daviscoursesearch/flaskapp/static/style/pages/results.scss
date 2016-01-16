@@ -1,18 +1,17 @@
 #filters {
-
   padding: 10px 20px;
   background-color: white;
-  height: auto; 
-  //display: table-cell;
-  display: inline-block; 
+  height: auto;
+  display: inline-block;
   width: 230px;
   box-sizing: border-box;
   border: 1px solid $uc-warm-gray-1;
-  margin-top: 20px; 
-  position: fixed; 
+  margin-top: 20px;
+  position: fixed;
+
   div {
     padding: 5px;
-    padding-top: 10px; 
+    padding-top: 10px;
   }
   .filter_icon {
     width: 18px;
@@ -22,53 +21,50 @@
   a {
     font-size: 15px;
     vertical-align: middle;
-    color: #B3B3B3; 
+    color: #B3B3B3;
   }
   .completed_area {
     color: $uc-warm-gray-1;
   }
 
   li {
-    margin-top: 10px; 
-    font-family: $main-font-family; 
-    font-size: 15px; 
+    margin-top: 10px;
+    font-family: $main-font-family;
+    font-size: 15px;
   }
 
   p {
-    color: #4F4F4F; 
-    font-family: $logo-font-family; 
-    font-size: 18px; 
-    border-bottom: 1px solid #E6E6E6; 
-    padding-bottom: 10px; 
+    color: #4F4F4F;
+    font-family: $logo-font-family;
+    font-size: 18px;
+    border-bottom: 1px solid #E6E6E6;
+    padding-bottom: 10px;
   }
 
   #course_total {
-    border-bottom: none; 
-    display: inline-block; 
-    font-family: $main-font-family; 
-    color: #A8A8A8; 
-    font-size: 16px; 
+    border-bottom: none;
+    display: inline-block;
+    font-family: $main-font-family;
+    color: #A8A8A8;
+    font-size: 16px;
   }
 
   #instructor_total {
     border-bottom: none;
-    display: inline-block; 
-    font-family: $main-font-family; 
+    display: inline-block;
+    font-family: $main-font-family;
     color: #A8A8A8;
-    font-size: 16px; 
- 
+    font-size: 16px;
   }
 }
 
 #results {
   @include col(9);
-  //display: table-cell;
-  display: inline-block; 
+  display: inline-block;
   overflow: hidden;
-  vertical-align: top; 
-  min-height: 800px; 
+  vertical-align: top;
+  min-height: 800px;
   width: 95%;
-
 }
 
 #pagination > li {
@@ -76,18 +72,17 @@
   display: inline
 }
 
-#results_text { 
-  line-height: 1.5em; 
-  color: #8F8F8F; 
-  font-size: 18px; 
-  padding-top: 15px; 
-  padding-bottom: 15px; 
-
+#results_text {
+  line-height: 1.5em;
+  color: #8F8F8F;
+  font-size: 18px;
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 
 #results_list {
-  margin-left: 250px; 
-  margin-top: 20px; 
+  margin-left: 250px;
+  margin-top: 20px;
 }
 
 #results_list > li:first-child {
@@ -113,7 +108,7 @@
   background-color: rgba($uc-blue, 0.1);
   padding: 5px;
   display: inline-block;
-  border-radius: 2px; 
-  margin-top: 10px; 
-  font-family: $logo-font-family; 
+  border-radius: 2px;
+  margin-top: 10px;
+  font-family: $logo-font-family;
 }

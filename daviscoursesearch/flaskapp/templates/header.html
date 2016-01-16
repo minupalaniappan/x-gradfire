@@ -1,8 +1,8 @@
 <!doctype html>
 <head>
-	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ time }}">
   {% for style in header_styles %}
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ time}}">
   {% endfor %}
 
   {% for script in header_scripts %}
