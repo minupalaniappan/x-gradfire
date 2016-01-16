@@ -189,12 +189,12 @@ def del_course_for_student(user_id, course_id):
 def update_user(user_id, majors=None, current_password=None, new_password=None):
   cur = db_conn.cursor()
   if majors:
-    cur.execute("UPDATE students SET major_ids = %s", (majors,))
+    cur.execute("UPDATE students SET major_ids = %s WHERE id = %s", (majors, user_id))
 
   if new_password:
     if verify_login_with_id(user_id, current_password):
       salt, checksum = salt_and_checksum_text(new_password)
-      cur.execute("UPDATE students SET salt = %s, password_checksum = %s", (salt, checksum))
+      cur.execute("UPDATE students SET salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
     else:
       raise InvalidPasswordError()
 
