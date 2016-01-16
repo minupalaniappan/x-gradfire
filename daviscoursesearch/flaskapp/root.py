@@ -10,6 +10,7 @@ from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
 import urllib.parse
 import math
+import time
 
 app = Flask(__name__)
 app.debug = True
@@ -65,6 +66,7 @@ def render_with_context(template, user_meta=None, **kwargs):
         sessions=const.VALID_SESSIONS,
         is_admin=user_is_admin(session.get('user_id')),
         url_toggle_filter=url_toggle_filter,
+        time=int(time.time()),
         **kwargs)
 
 @app.route("/")
