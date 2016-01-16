@@ -182,7 +182,7 @@ footer {
 #filters {
   padding: 10px 20px;
   background-color: white;
-  height: 490px;
+  height: auto;
   display: inline-block;
   width: 230px;
   box-sizing: border-box;
@@ -203,7 +203,7 @@ footer {
   #filters .completed_area {
     color: #dbd5cd; }
   #filters li {
-    margin-top: 20px;
+    margin-top: 10px;
     font-family: "Proxima-Regular", sans-serif;
     font-size: 15px; }
   #filters p {
@@ -230,7 +230,7 @@ footer {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  min-height: 550px;
+  min-height: 800px;
   width: 95%; }
 
 #pagination > li {
@@ -263,7 +263,10 @@ footer {
 .badges > li {
   background-color: rgba(18, 149, 216, 0.1);
   padding: 5px;
-  display: inline-block; }
+  display: inline-block;
+  border-radius: 2px;
+  margin-top: 10px;
+  font-family: "Proxima-SemiBold", sans-serif; }
 
 #course_content {
   max-width: 800px;
