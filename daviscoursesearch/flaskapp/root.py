@@ -3,11 +3,12 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
-from .utils.course_utils import get_course_detail
+from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
+import json
 import urllib.parse
 import math
 import time
@@ -45,7 +46,7 @@ def url_toggle_filter(filter_name, default=False):
 
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
-def render_with_context(template, user_meta=None, **kwargs):
+def template_context(user_meta=None):
     if 'term_year' in request.args:
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
     elif not session.get('term_year'):
@@ -60,18 +61,18 @@ def render_with_context(template, user_meta=None, **kwargs):
         if not user_meta:
             user_meta = user_meta_by_id(user_id)
 
-    return render_template(template,
-        added_courses=added_courses,
-        user_meta=user_meta,
-        sessions=const.VALID_SESSIONS,
-        is_admin=user_is_admin(session.get('user_id')),
-        url_toggle_filter=url_toggle_filter,
-        time=int(time.time()),
-        **kwargs)
+    return {
+            'added_courses': added_courses,
+            'user_meta': user_meta,
+            'sessions': const.VALID_SESSIONS,
+            'is_admin': user_is_admin(session.get('user_id')),
+            'url_toggle_filter': url_toggle_filter,
+            'time': int(time.time())
+        }
 
 @app.route("/")
 def home():
-    return render_with_context('index.html', )
+    return render_template('index.html', **template_context())
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
@@ -90,7 +91,7 @@ def api_store_major_reqs():
 @auth_required
 def admin_home():
     if user_is_admin(session.get('user_id')):
-        return render_with_context('admin/index.html')
+        return render_template('admin/index.html', **template_context())
 
 @app.route("/admin/add_major", methods=['GET', 'POST'])
 @auth_required
@@ -108,15 +109,15 @@ def admin_add_major():
             else:
                 # Remove
                 remove_major(request.form['major_id_to_remove'])
-        return render_with_context('admin/add_major.html',
-            majors_by_id=majors_by_id())
+        return render_template('admin/add_major.html',
+            **template_context(), majors_by_id=majors_by_id())
 
 @app.route("/admin/update_major_reqs")
 @auth_required
 def admin_major_reqs():
     if user_is_admin(session.get('user_id')):
-        return render_with_context('admin/major_reqs.html',
-            majors_by_id=majors_by_id(),
+        return render_template('admin/major_reqs.html',
+            **template_context(), majors_by_id=majors_by_id(),
             subjects=const.SUBJECTS)
     else:
         abort(404)
@@ -163,7 +164,7 @@ def establish_user_session(user_id, response, remember_me=False):
 @auth_required
 @app.route('/preferences', methods=['GET'])
 def preferences_form():
-    return render_with_context('user_settings.html', majors=majors_by_id())
+    return render_template('user_settings.html', **template_context(), majors=majors_by_id())
 
 @auth_required
 @app.route('/preferences', methods=['POST'])
@@ -178,7 +179,7 @@ def handle_preferences():
             new_password=form_stripped.get('new_password'))
     except InvalidPasswordError:
         errors = ['Incorrect current password.']
-    return render_with_context('user_settings.html', majors=majors_by_id(), errors=errors)
+    return render_template('user_settings.html', **template_context(), majors=majors_by_id(), errors=errors)
 
 @app.route('/reset_password', methods=['GET', 'POST'])
 def reset_password_form():
@@ -190,7 +191,7 @@ def reset_password_form():
     if request.method == 'POST':
         return handle_reset_password(user_id)
     else:
-        return render_with_context('reset_password.html')
+        return render_template('reset_password.html', **template_context())
 
 def handle_reset_password(user_id):
     password = request.form.get('password')
@@ -199,24 +200,24 @@ def handle_reset_password(user_id):
     try:
         reset_password(user_id, password, password_confirm)
     except InvalidPasswordError as e:
-        return render_with_context('reset_password.html', error=e)
+        return render_template('reset_password.html', error=e, **template_context())
 
     return redirect(url_for('login'))
 
 @app.route('/send_password_reset', methods=['GET'])
 def send_password_reset_form():
-    return render_with_context('send_password_reset.html')
+    return render_template('send_password_reset.html', **template_context())
 
 @app.route('/send_password_reset', methods=['POST'])
 def handle_send_password_reset():
     user_email = request.form.get('email').strip()
     send_reset_email(user_email)
 
-    return render_with_context('send_password_reset.html', sent=True)
+    return render_template('send_password_reset.html', sent=True, **template_context())
 
 @app.route('/signup', methods=['GET'])
 def signup_form(**kwargs):
-    return render_with_context('signup.html', majors=majors_by_id(), **kwargs)
+    return render_template('signup.html', **template_context(), majors=majors_by_id(), **kwargs)
 
 @app.route('/signup', methods=['POST'])
 def handle_signup():
@@ -244,7 +245,7 @@ def verify_email():
 def login():
     if request.method == 'GET':
         if 'user_id' not in session:
-            return render_with_context('login.html')
+            return render_template('login.html', **template_context())
         else:
             if request.args.get('verified'):
                 return redirect(url_for('profile', verified=1))
@@ -258,7 +259,7 @@ def login():
             return establish_user_session(user_id_by_email(email), response,
                 remember_me=request.form['remember_me'])
         else:
-            return render_with_context('login.html')
+             return render_template('login.html', **template_context())
 
 @app.route("/search")
 def search():
@@ -272,12 +273,13 @@ def search():
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
 
-    return render_with_context('results.html',
+    return render_template('results.html',
         request_args=request_args,
         instructors=instructors,
         courses=courses,
         ge_codes_by_area={v:k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()},
-        courses_ge_areas=courses_ge_areas)
+        courses_ge_areas=courses_ge_areas,
+        **template_context())
 
 @app.route('/course/<int:term_year>/<session>/<subject>/<number>')
 def course(term_year=None, session=None, subject=None, number=None):
@@ -290,7 +292,7 @@ def course(term_year=None, session=None, subject=None, number=None):
 
     course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
     try:
-        return render_with_context('course.html', course=course_detail)
+        return render_template('course.html', course=course_detail, **template_context())
     except StopIteration:
         # TODO return 404
         pass
@@ -315,7 +317,7 @@ def del_course():
 @auth_required
 def transcript_upload():
     if request.method == 'GET':
-        return render_with_context('transcript_upload.html')
+        return render_template('transcript_upload.html', **template_context())
     else:
         transcript = request.form['transcript']
         user_id = session['user_id']
@@ -366,7 +368,8 @@ def profile():
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
 
-    return render_with_context('profile.html', major_progress=major_progress_by_id, ge_req_progress=sorted_progress)
+    return render_template('profile.html', **template_context(),
+        major_progress=major_progress_by_id, ge_req_progress=sorted_progress)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
@@ -376,3 +379,17 @@ def paginate_link(page):
         return request.base_url + '?' + urllib.parse.urlencode(args)
     else:
         return request.url + '?page={}'.format(page)
+
+@app.route('/schedule')
+@auth_required
+def schedule():
+    context = template_context()
+    stringified_added_courses = {course_id: stringify_course_for_json(course)
+        for course_id, course in context['added_courses'].items()}
+
+    for course in stringified_added_courses.values():
+        alt_sections = alternative_sections_for_course(course)
+        alt_sections = [stringify_course_for_json(section) for section in alt_sections]
+        course['alt_sections'] = alt_sections
+    context['added_courses_json'] = json.dumps(stringified_added_courses)
+    return render_template('schedule.html', **context)

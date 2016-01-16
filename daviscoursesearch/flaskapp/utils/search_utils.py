@@ -37,7 +37,7 @@ def _course_query_for_search(search_query, tokens, instructors):
     if subject_candidates:
       subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
       query = query.merge(CourseQuery(
-        joins=[('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values))],
+        joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),
         order_by=['subjects.subject_rank']))
     else:
       query.order_by += ('subject',)
@@ -183,8 +183,8 @@ def ge_areas_for_query(courses_and_sections, user_meta):
 def _course_query_for_instructors(instructors):
   instructor_ids = [instructor[0] for instructor in instructors]
 
-  return CourseQuery(joins=[('JOIN',
-    "instructors ON courses.instructor_id = instructors.id AND ARRAY[instructors.id]::integer[] <@ ARRAY[{}]".format(instructor_ids))]
+  return CourseQuery(joins=(('JOIN',
+    "instructors ON courses.instructor_id = instructors.id AND ARRAY[instructors.id]::integer[] <@ ARRAY[{}]".format(instructor_ids)),)
     )
 
 def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):

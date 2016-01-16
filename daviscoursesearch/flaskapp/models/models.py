@@ -39,7 +39,7 @@ class CourseQuery(object):
     self.subquery = subquery
 
     if not joins:
-      joins = list()
+      joins = tuple()
     self.joins = joins
 
     if not where_conditions:

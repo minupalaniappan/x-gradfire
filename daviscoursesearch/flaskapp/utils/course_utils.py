@@ -2,10 +2,20 @@ from collections import OrderedDict
 from .db_utils import conn as db_conn
 from ..models.models import CourseQuery
 from ...common import constants as const
+from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
 import re
 import psycopg2
+
+def stringify_course_for_json(course):
+  # 2015-10-26T07:46:36.611Z
+  for key, value in course.items():
+    if isinstance(value, datetime):
+      date = value
+      course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+
+  return course
 
 def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur = db_conn.cursor()
@@ -58,6 +68,19 @@ def correct_available_seats(available_seats, waitlist_length):
 
   return available_seats
 
+def alternative_sections_for_course(course):
+  query = CourseQuery(where_conditions=(
+      ('term_year = %s', course['term_year']),
+      ('term_month = %s', course['term_month']),
+      ('subject = %s', course['subject']),
+      ('number = %s', course['number']),
+      ('title = %s', course['title']),
+      ('crn != %s', course['crn'])
+      ))
+  query = query.merge(meetings_course_query())
+  sections = sections_for_query(*query.sql_and_values())
+  return [normalize_section_meetings(section) for section in sections]
+
 def sections_for_query(query, *args, **kwargs):
   cur = db_conn.cursor()
   print(query)
@@ -69,6 +92,8 @@ def sections_for_query(query, *args, **kwargs):
 
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
+  for section in sections:
+    del section['title_desc_tsv']
 
   return sections
 
@@ -147,34 +172,40 @@ def grade_stats_for_course(subject, number, title):
 
   return rows
 
+def meetings_course_query():
+  meetings_query = CourseQuery(
+    joins=(('JOIN', 'meetings ON meetings.course_id = courses.id'),),
+    group_by=('courses.id',),
+    fields=("""array_to_json(array_agg(row(to_char(meetings.start_time, 'FMHH:MI AM'), to_char(meetings.end_time, 'FMHH:MI AM'), meetings.location,
+    meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
+    meetings.saturday))) meetings""",))
+
+  return meetings_query
+
+DAYS = ['M', 'T', 'W', 'R', 'F', 'S']
+def normalize_section_meetings(section):
+  section['meetings'] = [
+    [value for key, value in sorted(meeting.items(), key=lambda tpl: tpl[0])]
+    for meeting in section['meetings']] # strips dummy column names ('f1', 'f2', ...) while preserving column order.
+  section['meetings'] = [
+    {'start_time': meeting[0],
+     'end_time': meeting[1],
+     'location': meeting[2],
+     'days': [DAYS[idx] for idx in range(6) if meeting[idx + 3]] # days in result set are offset by 3 elements
+    }
+    for meeting in section['meetings']]
+
+  return section
+
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('term_year = %s', term_year),
     ('term_month = %s', term_month),
     ('subject = %s', subject),
-    ('number = %s', number)],
-    joins=[('JOIN', 'meetings ON meetings.course_id = courses.id')],
-    group_by=('courses.id',))
+    ('number = %s', number)])
 
-  detail_query.fields += ("""array_to_json(array_agg(row(to_char(meetings.start_time, 'FMHH:MI AM'), to_char(meetings.end_time, 'FMHH:MI AM'), meetings.location,
-    meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
-    meetings.saturday))) meetings""",)
-
+  detail_query = detail_query.merge(meetings_course_query())
   course = course_query(*detail_query.sql_and_values())[0]
-  days = ['M', 'T', 'W', 'R', 'F', 'S']
-  for section in course['sections']:
-    section['meetings'] = [
-      [value for key, value in sorted(meeting.items(), key=lambda tpl: tpl[0])]
-      for meeting in section['meetings']] # strips dummy column names ('f1', 'f2', ...) while preserving column order.
-
-    section['meetings'] = [
-      {'start_time': meeting[0],
-       'end_time': meeting[1],
-       'location': meeting[2],
-       'days': [days[idx] for idx in range(6) if meeting[idx + 3]]
-      }
-      for meeting in section['meetings']
-    ]
-
+  course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   return course
 
