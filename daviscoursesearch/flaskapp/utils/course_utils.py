@@ -117,6 +117,13 @@ def course_query(query, *args, **kwargs):
     del course['max_enrollment']
     del course['crn']
 
+    if int(course['number'][:3]) < 100:
+      course['lower_division'] = True
+      course['upper_division'] = False
+    else:
+      course['upper_division'] = True
+      course['lower_division'] = False
+
     for section in chain((first_section,), sections):
       section['instructor'] = get_instructor_by_id(section['instructor_id'])
       section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
