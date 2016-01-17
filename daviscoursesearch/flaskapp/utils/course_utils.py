@@ -117,10 +117,11 @@ def course_query(query, *args, **kwargs):
     del course['max_enrollment']
     del course['crn']
 
-    if int(course['number'][:3]) < 100:
+    number = int(course['number'][:3])
+    if number < 100:
       course['lower_division'] = True
       course['upper_division'] = False
-    else:
+    elif number < 200:
       course['upper_division'] = True
       course['lower_division'] = False
 
