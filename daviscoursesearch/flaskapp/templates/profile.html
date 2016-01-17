@@ -45,7 +45,7 @@
       <p class="profile_heading">Added Courses</p>
       <ul>
         {% for section in added_courses.values() %}
-          <li>{{ section['subject'] ~ ' ' ~ section['number'] }}</li>
+          <li><a href="{{ course_url_for_section(section) }}">{{ section['subject'] ~ ' ' ~ section['number'] }}</a></li>
         {% endfor %}
       </ul>
     </div>
