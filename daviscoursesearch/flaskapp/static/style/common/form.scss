@@ -1,6 +1,78 @@
+#padded_content {
+  background-color: #F7F7F7; 
+  padding-top: 50px; 
+  padding-bottom: 50px; 
+
+  p {
+    font-size: 21px; 
+    color: #404040; 
+    text-align: center; 
+    padding-top: 20px; 
+  }
+
+  #sub-description {
+    font-size: 18px; 
+    color: #B0B0B0; 
+    text-align: center; 
+    padding-bottom: 20px; 
+
+  }
+}
+
 #main_form {
   width: 500px;
   margin: 0 auto;
+  padding: 30px; 
+  background-color: white; 
+  border: 1px solid #DEDEDE; 
+  border-radius: 2px; 
+ 
+  #signup_submit {
+    width: auto; 
+    border: none; 
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff; 
+    border-radius: 2px; 
+    width: 300px; 
+    font-family: $logo-font-family; 
+    height: 50px; 
+    font-size: 16px; 
+    margin: 0 auto; 
+  }
+
+   .major_select_container {
+        padding: 0;
+        margin: 0;
+        border: 1px solid #ccc;
+        width: 120px;
+        border-radius: 3px;
+        overflow: hidden;
+        background-color: #fff;
+
+        background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%;
+    }
+
+    .major_select_container select {
+        padding: 5px 8px;
+        width: 130%;
+        border: none;
+        box-shadow: none;
+        background-color: transparent;
+        background-image: none;
+        -webkit-appearance: none;
+           -moz-appearance: none;
+                appearance: none;
+    }
+
+    .major_select_container select:focus {
+        outline: none;
+    }
+
+   #major_row {
+      padding-top: 20px; 
+      padding-bottom: 20px; 
+   }
 
   .form_row {
     @extend .clearfix;
@@ -22,7 +94,7 @@
     text-align: left;
     padding-right: 15px;
     box-sizing: border-box;
-
+    float: left; 
     @include col(4);
   }
 
@@ -31,12 +103,25 @@
     float: left;
     display: inline-block;
     margin-bottom: 0px;
-    width: 300px; 
     select {
       width: 90%;
     }
+
     .major_select_container:first-child .remove_major {
       display: none;
+    }
+
+    .major_select_container {
+      width: 300px; 
+    }
+
+    input {
+      width: 400px; 
+      padding: 10px; 
+      border-radius: 2px; 
+      border: 1px solid #DBDBDB; 
+      font-size: 15px; 
+      margin-top: 5px; 
     }
   }
 
@@ -52,13 +137,15 @@
   }
 
   #add_major_container {
-    text-align: right;
+    text-align: left;
+    margin-left: 165px; 
   }
 
   #add_major {
     font-size: 13px;
     cursor: pointer;
     color: $uc-blue;
+    font-family: $logo-font-family; 
   }
 
   .remove_major {
@@ -70,6 +157,7 @@
 
   .major_select {
     display: inline-block;
+    width: 500px;
   }
 
   #errors {

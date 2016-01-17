@@ -4,26 +4,25 @@
 <div id="padded_content">
   <form action="" method="POST" id="main_form">
     {% include 'common/errors.html' %}
+    <p>Create account</p>
+    <p id = "sub-description">Quick signup for course data</p>
     <div class="form_row">
-      <label class="label_leftalign" for="email">Email (@ucdavis.edu): </label>
       <div class="input_container">
-        <input type="text" name="email" />
+        <input type="text" name="email" placeholder = "Enter your email (@ucdavis.edu)" />
       </div>
     </div>
     <div class="form_row">
-      <label class="label_leftalign" for="password">Password: </label>
       <div class="input_container">
-        <input type="password" name="password" />
+        <input type="password" name="password" placeholder = "Enter 8+ character password"/>
       </div>
     </div>
     <div class="form_row">
-      <label class="label_leftalign" for="name">Name: </label>
-      <div class="input_container">
-        <input type="text" name="name" />
+      <div class="input_container" style = "padding-bottom: 20px">
+        <input type="text" name="name" placeholder = "Enter your name"/>
       </div>
     </div>
     {{ forms.majors_select(majors) }}
-    <div class="form_row">
+    <div class="form_row" style = "width: 300px; margin: 0 auto; margin-top: 30px">
       <input id="signup_submit" type="submit" value="Create Account" />
     </div>
   </form>

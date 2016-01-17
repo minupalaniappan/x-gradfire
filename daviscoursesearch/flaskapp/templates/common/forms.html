@@ -1,6 +1,9 @@
 {% macro majors_select(majors, user_majors=None) -%}
   <div id="major_row" class="form_row">
-    <label class="label_leftalign" for="major">Major: </label>
+    <label class="label_leftalign" for="major" style = "display: inline-block; font-size: 20px; color: #8F8F8F; padding-bottom: 15px">Select Major(s) </label>
+     <div id="add_major_container" style = "display: inline-block; padding-bottom: 15px">
+      <span id="add_major" style = "font-size: 20px;">Add major</span>
+    </div>
     <div class="input_container" id="major_input_container">
       {% if user_majors %}
           {% for user_major in user_majors %}
@@ -25,9 +28,6 @@
           <span class="remove_major" style="display: none">-</span>
       </div>
       {% endif %}
-    </div>
-    <div id="add_major_container">
-      <span id="add_major">Add major</span>
     </div>
   </div>
   {%- endmacro %}
