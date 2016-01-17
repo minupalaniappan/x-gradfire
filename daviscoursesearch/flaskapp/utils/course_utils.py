@@ -182,11 +182,23 @@ def meetings_course_query():
 
   return meetings_query
 
+def meeting_time_to_int(meeting_time):
+  hour, minutes_and_meridian = meeting_time.split(':')
+  minutes, meridian = minutes_and_meridian.split()
+  hour = int(hour)
+  minutes = int(minutes)
+
+  if meridian == 'PM' and hour != 12:
+    return (hour + 12) * 60 + minutes
+  else:
+    return hour * 60 + minutes
+
 DAYS = ['M', 'T', 'W', 'R', 'F', 'S']
 def normalize_section_meetings(section):
   section['meetings'] = [
     [value for key, value in sorted(meeting.items(), key=lambda tpl: tpl[0])]
     for meeting in section['meetings']] # strips dummy column names ('f1', 'f2', ...) while preserving column order.
+
   section['meetings'] = [
     {'start_time': meeting[0],
      'end_time': meeting[1],
@@ -194,6 +206,11 @@ def normalize_section_meetings(section):
      'days': [DAYS[idx] for idx in range(6) if meeting[idx + 3]] # days in result set are offset by 3 elements
     }
     for meeting in section['meetings']]
+
+  for meeting in section['meetings']:
+    if meeting['start_time'] and meeting['end_time']:
+      meeting['start_time_minutes'] = meeting_time_to_int(meeting['start_time'])
+      meeting['end_time_minutes'] = meeting_time_to_int(meeting['end_time'])
 
   return section
 

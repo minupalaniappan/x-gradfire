@@ -92,7 +92,52 @@ var DCS = {
       add_major_btn.addEventListener('click', this.addMajor.bind(this));
     }
   },
+  schedule: {
+    markMeetingConflict: function(meeting, other_meeting, other_meeting_course_id) {
+      for(var j = 0; j < other_meeting.days.length; j++) {
+          var day = other_meeting.days[j];
+          if(meeting.days.indexOf(day) != -1) {
+            // meeting either starts before other starts and ends before other ends
+            // or start while other in progress and ends after other finishes
+            // or has exact times
+            // or is inside another wow
+            if( (other_meeting.start_time_minutes <= meeting.end_time_minutes
+                  && other_meeting.start_time_minutes >= meeting.start_time_minutes)
+                ||
+                (meeting.end_time_minutes >= other_meeting.start_time_minutes
+                  && meeting.end_time_minutes <= other_meeting.end_time_minutes))
+            {
+              meeting['conflicts'].push({day: day, course_id: other_meeting_course_id});
+            }
+          }
+      }
+    },
+    markMeetingsConflicts: function(meeting, meeting_course_id) {
+      for(var course_id in added_courses) {
+        if(course_id == meeting_course_id) {
+          continue;
+        }
+        var course = added_courses[course_id];
+        for(var i = 0; i < course.meetings.length; i++){
+          var other_meeting = course.meetings[i];
+          this.markMeetingConflict(meeting, other_meeting, course_id);
+        }
+      }
+    },
+    markAddedCourseConflicts: function() {
+       for(var course_id in added_courses) {
+          var course = added_courses[course_id];
 
+          for (var i = 0; i < course.meetings.length; i++) {
+            var meeting = course.meetings[i];
+            this.markMeetingsConflicts(meeting, course_id);
+          }
+       }
+    },
+    _init: function() {
+      this.markAddedCourseConflicts();
+    }
+  },
   start: function() {
     var active_page = document.body.dataset.page;
     this[active_page]._init();
