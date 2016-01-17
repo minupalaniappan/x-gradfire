@@ -393,6 +393,21 @@ footer {
 #forgot_password {
   text-align: center; }
 
+form p {
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
+  padding-top: 20px; }
+
+.login-input {
+  width: 400px;
+  padding: 10px;
+  border-radius: 2px;
+  border: 1px solid #DBDBDB;
+  font-size: 15px;
+  margin-top: 5px;
+  padding-bottom: 5px; }
+
 #padded_content, #course_content {
   background-color: #F7F7F7;
   padding-top: 50px;
@@ -415,7 +430,24 @@ footer {
   background-color: white;
   border: 1px solid #DEDEDE;
   border-radius: 2px; }
+  #main_form #remember {
+    font-size: 18px;
+    padding-bottom: 5px;
+    color: #8C8C8C;
+    vertical-align: top; }
   #main_form #signup_submit {
+    width: auto;
+    border: none;
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff;
+    border-radius: 2px;
+    width: 300px;
+    font-family: "Proxima-SemiBold", sans-serif;
+    height: 50px;
+    font-size: 16px;
+    margin: 0 auto; }
+  #main_form #submit-login {
     width: auto;
     border: none;
     border-bottom: 2px solid #004f58;
@@ -456,8 +488,12 @@ footer {
     width: 100%; }
     #main_form .form_row input {
       float: left; }
+  #main_form #forgot_password {
+    padding-bottom: 5px; }
   #main_form #forgot_password > a {
-    float: left; }
+    float: left;
+    font-family: "Proxima-SemiBold", sans-serif;
+    font-size: 17px; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
     text-align: left;
@@ -516,6 +552,19 @@ footer {
 #major_form {
   width: 500px;
   margin: 0 auto; }
+  #major_form form p {
+    font-size: 21px;
+    color: #404040;
+    text-align: center;
+    padding-top: 20px; }
+  #major_form .login-input {
+    width: 400px;
+    padding: 10px;
+    border-radius: 2px;
+    border: 1px solid #DBDBDB;
+    font-size: 15px;
+    margin-top: 5px;
+    padding-bottom: 5px; }
   #major_form #padded_content, #major_form #course_content {
     background-color: #F7F7F7;
     padding-top: 50px;
@@ -537,7 +586,24 @@ footer {
     background-color: white;
     border: 1px solid #DEDEDE;
     border-radius: 2px; }
+    #major_form #main_form #remember {
+      font-size: 18px;
+      padding-bottom: 5px;
+      color: #8C8C8C;
+      vertical-align: top; }
     #major_form #main_form #signup_submit {
+      width: auto;
+      border: none;
+      border-bottom: 2px solid #004f58;
+      background-color: #007a87;
+      color: #fff;
+      border-radius: 2px;
+      width: 300px;
+      font-family: "Proxima-SemiBold", sans-serif;
+      height: 50px;
+      font-size: 16px;
+      margin: 0 auto; }
+    #major_form #main_form #submit-login {
       width: auto;
       border: none;
       border-bottom: 2px solid #004f58;
@@ -578,8 +644,12 @@ footer {
       width: 100%; }
       #major_form #main_form .form_row input {
         float: left; }
+    #major_form #main_form #forgot_password {
+      padding-bottom: 5px; }
     #major_form #main_form #forgot_password > a {
-      float: left; }
+      float: left;
+      font-family: "Proxima-SemiBold", sans-serif;
+      font-size: 17px; }
     #major_form #main_form .label_leftalign, #major_form #main_form #password_update label, #password_update #major_form #main_form label {
       display: inline-block;
       text-align: left;
@@ -639,6 +709,21 @@ footer {
   width: 66.66667%;
   float: left; }
 
+form p {
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
+  padding-top: 20px; }
+
+.login-input {
+  width: 400px;
+  padding: 10px;
+  border-radius: 2px;
+  border: 1px solid #DBDBDB;
+  font-size: 15px;
+  margin-top: 5px;
+  padding-bottom: 5px; }
+
 #padded_content, #course_content {
   background-color: #F7F7F7;
   padding-top: 50px;
@@ -661,7 +746,24 @@ footer {
   background-color: white;
   border: 1px solid #DEDEDE;
   border-radius: 2px; }
+  #main_form #remember {
+    font-size: 18px;
+    padding-bottom: 5px;
+    color: #8C8C8C;
+    vertical-align: top; }
   #main_form #signup_submit {
+    width: auto;
+    border: none;
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff;
+    border-radius: 2px;
+    width: 300px;
+    font-family: "Proxima-SemiBold", sans-serif;
+    height: 50px;
+    font-size: 16px;
+    margin: 0 auto; }
+  #main_form #submit-login {
     width: auto;
     border: none;
     border-bottom: 2px solid #004f58;
@@ -702,8 +804,12 @@ footer {
     width: 100%; }
     #main_form .form_row input {
       float: left; }
+  #main_form #forgot_password {
+    padding-bottom: 5px; }
   #main_form #forgot_password > a {
-    float: left; }
+    float: left;
+    font-family: "Proxima-SemiBold", sans-serif;
+    font-size: 17px; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
     text-align: left;

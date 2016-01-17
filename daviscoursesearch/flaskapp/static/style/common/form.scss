@@ -1,3 +1,22 @@
+form {
+  p {
+    font-size: 21px; 
+    color: #404040; 
+    text-align: center; 
+    padding-top: 20px; 
+  }
+}
+
+.login-input {
+      width: 400px; 
+      padding: 10px; 
+      border-radius: 2px; 
+      border: 1px solid #DBDBDB; 
+      font-size: 15px; 
+      margin-top: 5px; 
+      padding-bottom: 5px; 
+}
+
 #padded_content {
   background-color: #F7F7F7; 
   padding-top: 50px; 
@@ -20,6 +39,15 @@
 }
 
 #main_form {
+
+  #remember {
+    font-size: 18px; 
+    padding-bottom: 5px; 
+    color: #8C8C8C; 
+    vertical-align: top; 
+  }
+
+
   width: 500px;
   margin: 0 auto;
   padding: 30px; 
@@ -28,6 +56,21 @@
   border-radius: 2px; 
  
   #signup_submit {
+    width: auto; 
+    border: none; 
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff; 
+    border-radius: 2px; 
+    width: 300px; 
+    font-family: $logo-font-family; 
+    height: 50px; 
+    font-size: 16px; 
+    margin: 0 auto; 
+  }
+
+
+  #submit-login {
     width: auto; 
     border: none; 
     border-bottom: 2px solid #004f58;
@@ -85,8 +128,14 @@
 
   }
 
+  #forgot_password {
+    padding-bottom: 5px; 
+  }
+
   #forgot_password > a {
     float: left; 
+    font-family: $logo-font-family; 
+    font-size: 17px; 
   }
 
   .label_leftalign {

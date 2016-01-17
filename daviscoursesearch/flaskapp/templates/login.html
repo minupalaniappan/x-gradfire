@@ -4,23 +4,25 @@
       <section id="confirmation">Verified</section>
   {% endif %}
   <form action="/login" method="POST" id="main_form">
+    <p>Sign in</p>
+    <p id = "sub-description">Welcome back to Discourse</p>
     <div class="form_row">
       <label class="label_leftalign" for="email"></label>
-      <input type="text" name="email" placeholder="Enter your email" />
+      <input type="text" name="email" placeholder="Enter your email" class = "login-input"/>
     </div>
     <div class="form_row">
       <label class="label_leftalign" for="password"></label>
-      <input type="password" name="password" placeholder = "Password"/>
+      <input type="password" name="password" placeholder = "Password" class = "login-input"/>
     </div>
-    <div class="form_row">
+    <div class="form_row" style = "padding-top: 10px;">
       <input type="checkbox" name="remember_me" checked />
-      <label class="label_leftalign"for="remember_me">Keep me logged in</label>
+      <label class="label_leftalign"for="remember_me" id = "remember">Keep me logged in</label>
     </div>
      <div class="form_row" id="forgot_password">
-      <a href="/send_password_reset">Forgot your password?</a>
+      <a href="/send_password_reset">Forgot password</a>
     </div>
-    <div class="form_row">
-      <input type="submit" />
+    <div class="form_row" style = "width: 300px">
+      <input type="submit" id = "submit-login" value = "Login"/>
     </div>
    
   </form>
