@@ -8,9 +8,10 @@ import sendgrid
 from ...common import config, constants as const
 from davislib import Term
 from ..models.models import CourseQuery
+from .utils import window
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
-from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings
+from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
@@ -342,7 +343,15 @@ def user_id_by_email(email):
   if row:
     return row[0]
 
-def _parse_transcript_line(line):
+course_fields_and_re = [('term', '^[0-9]{6}$', True),
+  ('crn', '^[0-9]{5}$', False),
+  ('subject_code', '\(?[A-Z]{3}', True),
+  ('number', '(([0-9]{1,3})([A-Za-z]{1,2})?)|TR1\)?', True),
+  ('units', '[0-9]\.[0-9]{2}', True),
+  ('grade', '[A-Z]([A-Z]|\+|-)?', False)]
+# TODO warning for user if missing grade field. it is not a hard requirement but they will need to remove noncompleted courses.
+
+def _parse_transcript_lines(lines):
   """
   Parses provided line and returns either:
     Term object parsed from a quarter header line
@@ -357,56 +366,47 @@ def _parse_transcript_line(line):
              equivalence (bool))
     parsed from a course completion line.
   """
-  line_split = line.split()
-  if not line_split:
-    return
-
-  if line_split[0] == 'GE3':
-    ge_areas_abbrv = line_split[1][1:-1].split(',') # '(AH,QE)'' -> ['AH', 'QE']
-    try:
-      ge_areas = [const.GE_AREAS_BY_OASIS_ABBRV[abbrv] for abbrv in ge_areas_abbrv]
-      return ('ge', ge_areas)
-    except KeyError:
-      # TODO log me to a proper location
-      print('GE area unknown in {}'.format(ge_areas_abbrv))
-      return None
-
-  course_fields_and_re = [('term', '[0-9]{6}', True),
-    ('crn', '[0-9]{6}', False),
-    ('subject_code', '\(?[A-Z]{3}', True),
-    ('number', '(([0-9]{1,3})([A-Za-z]{1,2})?)|TR1\)?', True),
-    ('units', '[0-9]\.[0-9]{2}', True),
-    ('grade', '[A-Z]([A-Z]|\+|-)?', False)]
-  # TODO warning for user if missing grade field. it is not a hard requirement but they will need to remove noncompleted courses.
-
-  parsed_line = dict()
+  course = dict()
   token_indices = dict() # indices refer to line_split
   token_idx = 0
+  line_split = lines[0].split()
+
   for field, pattern, is_required in course_fields_and_re:
     for idx in range(token_idx, len(line_split)):
       field_candidate = line_split[idx]
       if re.match(pattern, field_candidate):
-        parsed_line[field] = field_candidate
+        course[field] = field_candidate
         token_indices[field] = idx
         break
-    if field in parsed_line:
+    if field in course:
       token_idx = idx
-    elif is_required:
-      return None
+  try:
+    course['term'] = Term(course['term'][:4], course['term'][4:])
 
-  parsed_line['term'] = Term(parsed_line['term'][:4], parsed_line['term'][4:])
-  if parsed_line['subject_code'].startswith('('):
-    parsed_line['subject_code'] = parsed_line['subject_code'][1:]
-    parsed_line['number'] = parsed_line['number'][:-1]
-    parsed_line['equivalence'] = True
-  else:
-    parsed_line['equivalence'] = False
+    if course['subject_code'].startswith('('):
+      course['subject_code'] = course['subject_code'][1:]
+      course['number'] = course['number'][:-1]
+      course['equivalence'] = True
+    else:
+      course['equivalence'] = False
 
-  title_start_idx = token_indices['number'] + 2
-  title_end_idx = token_indices['units']
-  parsed_line['title'] = ' '.join(line_split[title_start_idx:title_end_idx])
+    title_start_idx = token_indices['number'] + 2
+    title_end_idx = token_indices['units']
+    course['title'] = ' '.join(line_split[title_start_idx:title_end_idx])
+  except KeyError as e:
+    return
 
-  return ('course', parsed_line)
+  for line in lines[1:]:
+    line_split = line.split()
+
+    if course and line_split[0] == 'GE3':
+      ge_areas_abbrv = line_split[1][1:-1].split(',') # '(AH,QE)'' -> ['AH', 'QE']
+      try:
+        course['ge_areas'] = [const.GE_AREAS_BY_OASIS_ABBRV[abbrv] for abbrv in ge_areas_abbrv]
+      except KeyError:
+        print('GE area unknown in {}'.format(ge_areas_abbrv))
+
+  return course
 
 def parse_transcript(transcript_text):
   """
@@ -430,20 +430,10 @@ def parse_transcript(transcript_text):
   completed_courses = list()
   tentative_courses = list()
   course_equivalences = list()
-  previous_course_list = None # reference to one of the above 3 lists
-
-  for line in transcript_text.split('\n'):
-    parsed_line = _parse_transcript_line(line)
-    if not parsed_line:
-      continue
-
-    if parsed_line[0] == 'course':
-      course = parsed_line[1]
-    elif parsed_line[0] == 'ge' and previous_course_list:
-      ge_areas = parsed_line[1:]
-      previous_course = previous_course_list.pop()
-      previous_course['ge_areas'] = ge_areas
-      previous_course_list.append(previous_course)
+  transcript_lines = [line.strip() for line in transcript_text.split('\n') if line.strip()]
+  for lines in window(transcript_lines, n=3):
+    course = _parse_transcript_lines(lines)
+    if not course:
       continue
 
     if 'grade' in course and (course['grade'] == 'NP' or course['grade'] == 'F'): # Don't store non-complete courses
@@ -468,32 +458,39 @@ def parse_transcript(transcript_text):
         equivalence['course_exists'] = False
 
       course_equivalences.append(equivalence)
-      previous_course_list = course_equivalences
     else:
       try:
-        completed_course = next(get_courses(term_year=int(course['term'].year),
+        course_detail = next(get_courses(term_year=int(course['term'].year),
           term_month=int(course['term'].session.value),
           subject=course['subject_code'],
           number=course['number'],
           title=course['title']))
       except StopIteration as e:
-        query = CourseQuery(where_conditions=[('subject = %s', course['subject_code']),
-          ('number = %s', course['number']),
-          ('title = %s', course['title'])],
-          order_by=['term_year DESC, term_month DESC'])
-        completed_course = sections_for_query(*query.sql_and_values())[0]
-
+        try:
+          query = CourseQuery(where_conditions=[('subject = %s', course['subject_code']),
+            ('number = %s', course['number']),
+            ('title = %s', course['title'])],
+            order_by=['term_year DESC, term_month DESC'])
+          course_detail = sections_for_query(*query.sql_and_values())[0]
+        except IndexError:
+          add_course_from_transcript()
+          # TODO add course to db and mark as from transcript; ensure GEs are in there
+          pass
 
       if 'grade' in course and (course['grade'] == 'P' or course['grade'] == 'NP'):
         letter_grading = False
       else:
         letter_grading = True
 
-      completed_courses.append({'id': completed_course['id'],
+      record = {'id': course_detail['id'],
         'units': course['units'],
         'letter_grading': letter_grading,
-        'ge_areas': None})
-      previous_course_list = completed_courses
+        'ge_areas': course.get('ge_areas')}
+
+      if (course['term'].year, int(course['term'].session.value)) >= const.CURRENT_TERM:
+        tentative_courses.append(record)
+      else:
+        completed_courses.append(record)
 
   return (completed_courses, tentative_courses, course_equivalences)
 

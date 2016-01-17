@@ -3,7 +3,8 @@ from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 
 COURSES_PER_PAGE = 15
-ACTIVE_TERM = (2016, 3)
+ACTIVE_TERM = (2016, 3) # default term for search
+CURRENT_TERM = (2016, 1) # term for courses currently being taught
 VALID_SESSIONS = [
     (1, 'winter'),
     (3, 'spring'),
