@@ -49,6 +49,7 @@
   </div>
 </section>
 <section id="course_sections">
+  <p class = "section-title">{{ course['sections']|length }} sections</p>
   <div id="section_filters">
   </div>
   <div>
@@ -63,8 +64,9 @@
             {% endif %}
           </div>
           <div id="section_meta">
-            <p>{{ section['section'] ~ ' - ' ~ section['available_seats'] ~ ' open'}}</p>
-            <p>{{ section['instructor'] }}</p>
+            <p>Section: {{ section['section'] }}</p>
+            <p>Seats open: {{ section['available_seats'] }}</p>
+            <p>Proffessor: {{ section['instructor'] }}</p>
           </div>
           <div id="section_meetings">
             <ul>

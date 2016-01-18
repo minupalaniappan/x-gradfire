@@ -1,3 +1,16 @@
+#course_sections {
+  padding-top: 20px; 
+  padding-bottom: 20px; 
+  padding-left: 50px; 
+  .section-title {
+    padding-top: 10px; 
+    padding-bottom: 10px; 
+    font-size: 19px; 
+    color: #4F4F4F; 
+    font-family: $logo-font-family; 
+  }
+}
+
 #course-division {
   background-color: #F0F0F0; 
   padding-left: 40px; 
@@ -97,11 +110,22 @@
 }
 
 #section_list {
-  width: 500px;
+  width: auto;
+
+  #section_meetings {
+    margin-left: 20px;
+  }
+
 }
 
 #section_list > li {
+  width: 200px; 
+  height: 100px; 
+  border-radius: 2px; 
+  border: 1px solid #CCCCCC; 
   display: inline-block;
+  padding: 10px; 
+  margin-right: 10px; 
 }
 
 #section_list > li > div {
