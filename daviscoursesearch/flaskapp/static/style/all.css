@@ -281,7 +281,8 @@ footer {
 
 #course_stats {
   padding-top: 20px;
-  padding-bottom: 20px; }
+  padding-bottom: 20px;
+  padding-left: 40px; }
   #course_stats div {
     width: auto;
     display: inline-block;
@@ -294,8 +295,6 @@ footer {
       display: inline-block; }
     #course_stats div p {
       display: inline-block; }
-  #course_stats div:first-child {
-    margin-left: 40px; }
 
 #course_content {
   padding: 0px; }

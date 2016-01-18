@@ -12,7 +12,8 @@
 
 #course_stats {
   padding-top: 20px; 
-  padding-bottom: 20px; 
+  padding-bottom: 20px;
+  padding-left: 40px;  
   div {
     width: auto; 
     display: inline-block; 
@@ -28,9 +29,7 @@
       display: inline-block; 
     }
   }
-  div:first-child {
-    margin-left: 40px; 
-  }
+  
 }
 
 #course_content {
