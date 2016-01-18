@@ -26,7 +26,7 @@ def add_course_from_transcript(parsed_course):
   fields = (parsed_course['term'].year,
     parsed_course['term'].session.value,
     parsed_course.get('crn'),
-    parsed_course.get('subject'),
+    parsed_course.get('subject_code'),
     parsed_course.get('number'),
     parsed_course.get('title'),
     units,
@@ -36,7 +36,8 @@ def add_course_from_transcript(parsed_course):
   cur.execute("""INSERT INTO courses
     (term_year, term_month, crn, subject, number, title, units_low, units_hi, ge_areas)
     VALUES
-    (%s, %s, %s, %s, %s, %s, %s, %s, %s)""", fields)
+    (%s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""", fields)
+  return cur.fetchone()[0]
 
 def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur = db_conn.cursor()
@@ -104,7 +105,6 @@ def alternative_sections_for_course(course):
 
 def sections_for_query(query, *args, **kwargs):
   cur = db_conn.cursor()
-  print(query)
   try:
     cur.execute(query, *args, **kwargs)
   except psycopg2.InternalError as e:

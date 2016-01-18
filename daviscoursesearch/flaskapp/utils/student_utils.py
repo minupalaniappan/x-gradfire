@@ -456,6 +456,7 @@ def parse_transcript(transcript_text):
           subject=course['subject_code'],
           number=course['number'],
           title=course['title']))
+        course_id = course_detail['id']
       except StopIteration as e:
         try:
           query = CourseQuery(where_conditions=[('subject = %s', course['subject_code']),
@@ -463,17 +464,16 @@ def parse_transcript(transcript_text):
             ('title = %s', course['title'])],
             order_by=['term_year DESC, term_month DESC'])
           course_detail = sections_for_query(*query.sql_and_values())[0]
+          course_id = course_detail['id']
         except IndexError:
-          add_course_from_transcript(course)
-          # TODO add course to db and mark as from transcript; ensure GEs are in there
-          pass
+          course_id = add_course_from_transcript(course)
 
       if 'grade' in course and (course['grade'] == 'P' or course['grade'] == 'NP'):
         letter_grading = False
       else:
         letter_grading = True
 
-      record = {'id': course_detail['id'],
+      record = {'id': course_id,
         'units': course['units'],
         'letter_grading': letter_grading,
         'ge_areas': course.get('ge_areas')}
@@ -499,7 +499,7 @@ def handle_transcript(user_id, transcript_text):
       cur.execute("""INSERT INTO students_completed_courses
         (student_id, course_id, letter_grading, units, ge_areas, from_transcript)
         VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", completed_course)
-    except psycopg2.IntegrityError:
+    except psycopg2.IntegrityError as e:
       # Course completion already stored; move along
       pass
 
