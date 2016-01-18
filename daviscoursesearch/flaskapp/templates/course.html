@@ -1,21 +1,22 @@
 {% set page = 'course' %}
 {% set header_scripts = ['chart.min.js'] %}
 {% include 'header.html' %}
+<section>
+  <div id = "course-division">
+     <p>Upper Division</p>
+  </div>
+</section>
 <section id="course_summary">
   <div id="course_id">
     <p>{{ course['subject'] }}</p>
-    <p>{{ course['number'] }}</p>
+    <p id = "boldedp">{{ course['number'] }}</p>
   </div>
   <div id="course_title_desc">
       <p id="course_title">{{ course['title'] }}</p>
-      <span>"{{ course['description'] }}"</span>
+      <p id = "subdescription">"{{ course['description'] }}"</p>
   </div>
 </section>
 <section>
-  <ul id="course_meta">
-    <li>Fulfillments</li>
-    <li>Open seats</li>
-  </ul>
 </section>
 <section id="course_sections">
   <div id="section_filters">

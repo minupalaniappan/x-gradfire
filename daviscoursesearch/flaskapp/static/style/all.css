@@ -159,7 +159,7 @@ body {
   box-sizing: border-box;
   width: 100%; }
 
-#padded_content, #course_content {
+#padded_content {
   padding: 10px; }
 
 footer {
@@ -269,30 +269,62 @@ footer {
   margin-top: 10px;
   font-family: "Proxima-SemiBold", sans-serif; }
 
+#course-division {
+  background-color: #F0F0F0;
+  padding-left: 40px;
+  padding-top: 20px;
+  padding-bottom: 20px; }
+  #course-division p {
+    font-family: "Proxima-SemiBold", sans-serif;
+    font-size: 20px;
+    color: #404040; }
+
 #course_content {
-  max-width: 800px;
-  padding-left: 30px;
-  padding-right: 30px; }
-  #course_content section:first-child {
-    padding: 10px 0 20px 0; }
+  padding: 0px; }
   #course_content section, #course_content #user_meta {
-    border-bottom: 1px solid #8f8884;
-    padding: 20px 0; }
+    border-bottom: 1px solid #BFBFBF; }
 
 #course_summary {
-  border-bottom: 1px solid #8f8884; }
+  border-bottom: 1px solid #8f8884;
+  padding-top: 30px;
+  padding-bottom: 20px; }
 
 #course_title_desc {
-  max-width: 550px;
+  max-width: 900px;
   float: left; }
 
 #course_id {
   width: 16.66667%;
   float: left;
-  font-weight: bold; }
+  font-weight: bold;
+  height: 50px;
+  width: 50px;
+  padding: 20px;
+  margin-left: 40px;
+  border-radius: 50px;
+  background-color: #40DCB9; }
+  #course_id p {
+    font-size: 25px;
+    color: white;
+    text-align: center; }
+  #course_id #boldedp {
+    font-family: "Proxima-SemiBold", sans-serif;
+    text-align: center; }
 
 #course_title {
-  font-weight: bold; }
+  font-weight: bold;
+  font-size: 25px;
+  padding-bottom: 5px;
+  color: #4F4F4F;
+  margin-left: 70px; }
+
+#course_title_desc #subdescription {
+  font-size: 20px;
+  line-height: 1.5em;
+  color: #C2C2C2;
+  text-align: left;
+  padding-left: 70px;
+  width: auto; }
 
 #course_meta > li {
   display: inline; }
@@ -408,16 +440,16 @@ form p {
   margin-top: 5px;
   padding-bottom: 5px; }
 
-#padded_content, #course_content {
+#padded_content {
   background-color: #F7F7F7;
   padding-top: 50px;
   padding-bottom: 50px; }
-  #padded_content p, #course_content p {
+  #padded_content p {
     font-size: 21px;
     color: #404040;
     text-align: center;
     padding-top: 20px; }
-  #padded_content #sub-description, #course_content #sub-description {
+  #padded_content #sub-description {
     font-size: 18px;
     color: #B0B0B0;
     text-align: center;
@@ -565,16 +597,16 @@ form p {
     font-size: 15px;
     margin-top: 5px;
     padding-bottom: 5px; }
-  #major_form #padded_content, #major_form #course_content {
+  #major_form #padded_content {
     background-color: #F7F7F7;
     padding-top: 50px;
     padding-bottom: 50px; }
-    #major_form #padded_content p, #major_form #course_content p {
+    #major_form #padded_content p {
       font-size: 21px;
       color: #404040;
       text-align: center;
       padding-top: 20px; }
-    #major_form #padded_content #sub-description, #major_form #course_content #sub-description {
+    #major_form #padded_content #sub-description {
       font-size: 18px;
       color: #B0B0B0;
       text-align: center;
@@ -724,16 +756,16 @@ form p {
   margin-top: 5px;
   padding-bottom: 5px; }
 
-#padded_content, #course_content {
+#padded_content {
   background-color: #F7F7F7;
   padding-top: 50px;
   padding-bottom: 50px; }
-  #padded_content p, #course_content p {
+  #padded_content p {
     font-size: 21px;
     color: #404040;
     text-align: center;
     padding-top: 20px; }
-  #padded_content #sub-description, #course_content #sub-description {
+  #padded_content #sub-description {
     font-size: 18px;
     color: #B0B0B0;
     text-align: center;
