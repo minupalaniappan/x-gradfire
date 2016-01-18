@@ -353,18 +353,9 @@ course_fields_and_re = [('term', '^[0-9]{6}$', True),
 
 def _parse_transcript_lines(lines):
   """
-  Parses provided line and returns either:
-    Term object parsed from a quarter header line
-    or
-    7-tuple (
-             Term (term object),
-             subject_code (text),
-             number (text),
-             title (text),
-             units (float),
-             grade (text),
-             equivalence (bool))
-    parsed from a course completion line.
+  Parses provided lines and returns dictionary containing fields parsed from lines.
+
+  Course must be on first line, with an optional GE line provided afterward.
   """
   course = dict()
   token_indices = dict() # indices refer to line_split
@@ -473,7 +464,7 @@ def parse_transcript(transcript_text):
             order_by=['term_year DESC, term_month DESC'])
           course_detail = sections_for_query(*query.sql_and_values())[0]
         except IndexError:
-          add_course_from_transcript()
+          add_course_from_transcript(course)
           # TODO add course to db and mark as from transcript; ensure GEs are in there
           pass
 
