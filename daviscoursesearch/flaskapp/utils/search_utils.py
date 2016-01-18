@@ -1,7 +1,7 @@
 from ...common import constants as const
 from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
-from .course_utils import course_query
+from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
 from ...common import config
 from collections import OrderedDict
@@ -203,17 +203,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   if sql_query == CourseQuery():
     return []
 
-  sql_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
-  sql_query.joins += (
-    ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
-      SUM(max_enrollment) total_max_enrollment,
-      SUM(waitlist_length) total_waitlist_length,
-      SUM(available_seats) total_available_seats
-    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
-    ON course_agg.subject = courses.subject
-    AND course_agg.number = courses.number
-      AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""", request_args['term_year'], request_args['term_month']),)
+  add_enrollment_aggregates(sql_query, request_args['term_year'], request_args['term_month'])
 
   if user_meta:
     sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')

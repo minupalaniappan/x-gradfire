@@ -19,18 +19,24 @@ def stringify_course_for_json(course):
 
 def add_course_from_transcript(parsed_course):
   cur = db_conn.cursor()
+  units = parsed_course.get('units')
+  if units:
+    units = float(units)
+
   fields = (parsed_course['term'].year,
     parsed_course['term'].session.value,
     parsed_course.get('crn'),
     parsed_course.get('subject'),
     parsed_course.get('number'),
-    parsed_course.get('units'),
+    parsed_course.get('title'),
+    units,
+    units,
     parsed_course.get('ge_areas'))
 
   cur.execute("""INSERT INTO courses
-    (term_year, term_month, crn, subject, number, units, ge_areas)
+    (term_year, term_month, crn, subject, number, title, units_low, units_hi, ge_areas)
     VALUES
-    (%s, %s, %s, %s, %s, %s, %s)""", fields)
+    (%s, %s, %s, %s, %s, %s, %s, %s, %s)""", fields)
 
 def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur = db_conn.cursor()
@@ -156,6 +162,19 @@ def course_query(query, *args, **kwargs):
 
   return courses
 
+def add_enrollment_aggregates(course_query, term_year, term_month):
+  course_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  course_query.joins += (
+    ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
+      SUM(max_enrollment) total_max_enrollment,
+      SUM(waitlist_length) total_waitlist_length,
+      SUM(available_seats) total_available_seats
+    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
+    ON course_agg.subject = courses.subject
+    AND course_agg.number = courses.number
+      AND course_agg.term_year = courses.term_year
+      AND course_agg.term_month = courses.term_month""", term_year, term_month),)
+
 def get_instructor_by_id(id):
   cur = db_conn.cursor()
   cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
@@ -238,12 +257,14 @@ def normalize_section_meetings(section):
   return section
 
 def get_course_detail(term_year, term_month, subject, number, title=None):
-  detail_query = CourseQuery(where_conditions=[('term_year = %s', term_year),
-    ('term_month = %s', term_month),
-    ('subject = %s', subject),
-    ('number = %s', number)])
+  detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
+    ('courses.term_month = %s', term_month),
+    ('courses.subject = %s', subject),
+    ('courses.number = %s', number)])
 
   detail_query = detail_query.merge(meetings_course_query())
+  add_enrollment_aggregates(detail_query, term_year, term_month)
+  detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
   course = course_query(*detail_query.sql_and_values())[0]
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
