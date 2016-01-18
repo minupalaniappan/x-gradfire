@@ -279,15 +279,32 @@ footer {
     font-size: 20px;
     color: #404040; }
 
+#course_stats {
+  padding-top: 20px;
+  padding-bottom: 20px; }
+  #course_stats div {
+    width: auto;
+    display: inline-block;
+    padding: 10px;
+    height: auto;
+    font-size: 19px;
+    color: #808080; }
+    #course_stats div span {
+      font-family: "Proxima-SemiBold", sans-serif;
+      display: inline-block; }
+    #course_stats div p {
+      display: inline-block; }
+  #course_stats div:first-child {
+    margin-left: 40px; }
+
 #course_content {
   padding: 0px; }
   #course_content section, #course_content #user_meta {
     border-bottom: 1px solid #BFBFBF; }
 
 #course_summary {
-  border-bottom: 1px solid #8f8884;
   padding-top: 30px;
-  padding-bottom: 20px; }
+  padding-bottom: 30px; }
 
 #course_title_desc {
   max-width: 900px;
@@ -444,7 +461,7 @@ form p {
   background-color: #F7F7F7;
   padding-top: 50px;
   padding-bottom: 50px; }
-  #padded_content p {
+  #padded_content .upper-description {
     font-size: 21px;
     color: #404040;
     text-align: center;
@@ -601,7 +618,7 @@ form p {
     background-color: #F7F7F7;
     padding-top: 50px;
     padding-bottom: 50px; }
-    #major_form #padded_content p {
+    #major_form #padded_content .upper-description {
       font-size: 21px;
       color: #404040;
       text-align: center;
@@ -760,7 +777,7 @@ form p {
   background-color: #F7F7F7;
   padding-top: 50px;
   padding-bottom: 50px; }
-  #padded_content p {
+  #padded_content .upper-description {
     font-size: 21px;
     color: #404040;
     text-align: center;

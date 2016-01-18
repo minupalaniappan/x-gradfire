@@ -3,7 +3,11 @@
 {% include 'header.html' %}
 <section>
   <div id = "course-division">
-     <p>Upper Division</p>
+     {% if course['lower_division'] %}
+          <p>Lower Division</p>
+     {% else %}
+          <p>Upper Division</p>
+     {% endif %}
   </div>
 </section>
 <section id="course_summary">
@@ -16,7 +20,29 @@
       <p id = "subdescription">"{{ course['description'] }}"</p>
   </div>
 </section>
-<section>
+<section id = "course_stats">
+  <div>
+    <p>Max Enrollment: <span>{{ course['total_max_enrollment'] }}</span> students</p>
+  </div>
+  <div>
+    <p>Fullfillments: 
+    {% for fullfillment in course['ge_areas'] %}
+      {% if loop.index-1 < 2 %}
+        <span>
+            {{ course['ge_areas'][loop.index-1] }}
+            {% if loop.index-1 == 0 %}
+              <span>,</span>
+            {% endif %}
+        </span>
+      {% endif %}
+    {% endfor %}
+    {% if course['ge_areas']|length - 2 > 0 %}
+      <a style = "text-decoration: underline" title="3 more reqs">+{{ course['ge_areas']|length - 2 }}</a>      
+    {% endif %}
+    </p>
+  </div>
+  <div></div>
+  <div></div>
 </section>
 <section id="course_sections">
   <div id="section_filters">

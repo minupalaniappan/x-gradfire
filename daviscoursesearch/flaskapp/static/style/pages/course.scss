@@ -3,32 +3,46 @@
   padding-left: 40px; 
   padding-top: 20px; 
   padding-bottom: 20px;
-
   p {
     font-family: $logo-font-family; 
     font-size: 20px; 
     color: #404040; 
-
   }
 }
 
+#course_stats {
+  padding-top: 20px; 
+  padding-bottom: 20px; 
+  div {
+    width: auto; 
+    display: inline-block; 
+    padding: 10px; 
+    height: auto; 
+    font-size: 19px; 
+    color: #808080; 
+    span {
+      font-family: $logo-font-family; 
+      display: inline-block; 
+    }
+    p {
+      display: inline-block; 
+    }
+  }
+  div:first-child {
+    margin-left: 40px; 
+  }
+}
 
 #course_content {
   padding: 0px; 
-  //$section_padding: 20px;
-  //max-width: 800px;
   section:first-child {
-    //padding: $section_padding/2 0 $section_padding 0;
   }
   section, #user_meta {
     border-bottom: 1px solid #BFBFBF; 
-    //padding: $section_padding 0;
   }
-  //@extend #padded_content;
 }
 
 #course_summary {
-  border-bottom: 1px solid $uc-warm-gray-8;
   @extend .clearfix;
   padding-top: 30px; 
   padding-bottom: 30px; 
