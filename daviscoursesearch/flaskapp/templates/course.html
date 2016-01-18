@@ -37,7 +37,7 @@
       {% endif %}
     {% endfor %}
     {% if course['ge_areas']|length - 2 > 0 %}
-      <a style = "text-decoration: underline" title="3 more reqs">+{{ course['ge_areas']|length - 2 }}</a>      
+      <a style = "text-decoration: underline" title="{{ course['ge_areas']|length - 2 }} more reqs">+{{ course['ge_areas']|length - 2 }}</a>      
     {% endif %}
     </p>
   </div>
@@ -56,17 +56,10 @@
     <ul id="section_list">
       {% for section in course['sections'] %}
         <li>
-          <div>
-            {% if added_courses and section['id'] in added_courses %}
-              <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
-            {% else %}
-              <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
-            {% endif %}
-          </div>
           <div id="section_meta">
-            <p>Section: {{ section['section'] }}</p>
-            <p>Seats open: {{ section['available_seats'] }}</p>
-            <p>Proffessor: {{ section['instructor'] }}</p>
+            <p>Section: <span>{{ section['section'] }}</span></p>
+            <p>Seats open: <span>{{ section['available_seats'] }}</span></p>
+            <p>Proffessor: <span>{{ section['instructor'] }}</span></p>
           </div>
           <div id="section_meetings">
             <ul>
@@ -76,6 +69,17 @@
               </li>
             {% endfor %}
             </ul>
+          </div>
+          <div>
+            {% if added_courses and section['id'] in added_courses %}
+              <div class = "del_btn">
+                <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">DELETE</span>
+              </div>
+            {% else %}
+              <div class = "add_btn">
+                <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">ADD</span>
+              </div>
+            {% endif %}
           </div>
         </li>
       {% endfor %}

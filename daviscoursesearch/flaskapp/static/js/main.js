@@ -17,11 +17,13 @@ var DCS = {
         xhr.onreadystatechange = function() {
           if (xhr.readyState == XMLHttpRequest.DONE) {
             if(add_course) {
-              e.target.innerText = '-';
-              e.target.className = e.target.className.replace('add_course_btn', 'del_course_btn');
+              e.target.innerText = 'DELETE';
+              e.target.parentNode.className = e.target.parentNode.className.replace('add_btn', 'del_btn');
+              //e.target.className = e.target.className.replace('add_btn', 'del_btn');
             } else {
-              e.target.innerText = '+';
-              e.target.className = e.target.className.replace('del_course_btn', 'add_course_btn');
+              e.target.innerText = 'ADD';
+              e.target.parentNode.className = e.target.parentNode.className.replace('del_btn', 'add_btn'); 
+              //e.target.className = e.target.className.replace('del_btn', 'add_btn');
             }
           }
         };

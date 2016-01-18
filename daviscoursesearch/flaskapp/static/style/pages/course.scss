@@ -111,16 +111,27 @@
 
 #section_list {
   width: auto;
-
-  #section_meetings {
-    margin-left: 20px;
+  #section_meta {
+    p {
+      color: #A6A6A6; 
+      font-size: 18px; 
+      padding-bottom: 10px; 
+    }
+    span {
+      font-family: $logo-font-family; 
+    }
   }
-
+  #section_meetings { 
+    color: #4D4D4D; 
+    li {
+      margin-bottom: 5px; 
+    }
+  }
 }
 
 #section_list > li {
   width: 200px; 
-  height: 100px; 
+  height: 200px; 
   border-radius: 2px; 
   border: 1px solid #CCCCCC; 
   display: inline-block;
@@ -135,11 +146,29 @@
 
 .update_added_courses {
   font-weight: bold;
-  font-size: 18px;
+  font-size: 21px;
   cursor: pointer;
+  color: white; 
+  padding-left: 55px; 
 }
 
-.add_course_btn {
+.add_btn {
+    width: 160px;
+    height: 35px;
+    background-color: #40DCB9;
+    border-radius: 2px;
+    border-bottom: 2px solid #29A68A;
+    padding-top: 15px;
+}
+
+
+.del_btn {
+    width: 160px;
+    height: 35px;
+    background-color: #D42C3D;
+    border-radius: 2px;
+    border-bottom: 2px solid #8A1D28;
+    padding-top: 15px;
 }
 
 #add_course_template, #del_course_template {
