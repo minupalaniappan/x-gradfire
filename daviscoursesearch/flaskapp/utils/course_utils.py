@@ -17,6 +17,21 @@ def stringify_course_for_json(course):
 
   return course
 
+def add_course_from_transcript(parsed_course):
+  cur = db_conn.cursor()
+  fields = (parsed_course['term'].year,
+    parsed_course['term'].session.value,
+    parsed_course.get('crn'),
+    parsed_course.get('subject'),
+    parsed_course.get('number'),
+    parsed_course.get('units'),
+    parsed_course.get('ge_areas'))
+
+  cur.execute("""INSERT INTO courses
+    (term_year, term_month, crn, subject, number, units, ge_areas)
+    VALUES
+    (%s, %s, %s, %s, %s, %s, %s)""", fields)
+
 def course_numbers_for_subject(subject, min_number=None, max_number=None):
   cur = db_conn.cursor()
   query = "SELECT DISTINCT(number) FROM courses WHERE subject = %s"
