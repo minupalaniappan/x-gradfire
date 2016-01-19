@@ -49,7 +49,19 @@
   </div>
 </section>
 <section id="course_sections">
-  <p class = "section-title">{{ course['sections']|length }} sections</p>
+  <div id = "section_proffessor">
+    <p class = "section-title">{{ course['sections']|length }} sections</p>
+    <div class="instructor_select_container">
+      <select class="instructor_select" name="">
+          <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['sections'][0]['instructor'] }} </option>
+          {% for instructor in course['sections'] %}
+            {% if loop.index != 1 %}
+              <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ instructor['instructor'] }} </option>
+            {% endif %}
+          {% endfor %}
+      </select>
+    </div>
+  </div>
   <div id="section_filters">
   </div>
   <div>
