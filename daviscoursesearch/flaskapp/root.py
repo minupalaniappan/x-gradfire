@@ -298,6 +298,7 @@ def course(term_year=None, session=None, subject=None, number=None):
         pass
 
     course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
+    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail))
     try:
         return render_template('course.html', course=course_detail, **template_context())
     except StopIteration:
@@ -400,7 +401,6 @@ def schedule():
         alt_sections = alternative_sections_for_course(course)
         alt_sections = [stringify_course_for_json(section) for section in alt_sections]
         course['alt_sections'] = alt_sections
-
         for meeting in course['meetings']:
             meeting['conflicts'] = list() # For JS post-processing
 

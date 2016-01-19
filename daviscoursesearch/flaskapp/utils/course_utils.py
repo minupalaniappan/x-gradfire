@@ -14,6 +14,12 @@ def stringify_course_for_json(course):
     if isinstance(value, datetime):
       date = value
       course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+    elif isinstance(value, list):
+      for item in value:
+        if isinstance(item, dict):
+          stringify_course_for_json(item)
+    elif isinstance(value, dict):
+      course[key] = stringify_course_for_json(value)
 
   return course
 
@@ -34,9 +40,9 @@ def add_course_from_transcript(parsed_course):
     parsed_course.get('ge_areas'))
 
   cur.execute("""INSERT INTO courses
-    (term_year, term_month, crn, subject, number, title, units_low, units_hi, ge_areas)
+    (term_year, term_month, crn, subject, number, title, units_low, units_hi, ge_areas, from_transcript)
     VALUES
-    (%s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""", fields)
+    (%s, %s, %s, %s, %s, %s, %s, %s, %s, true) RETURNING id""", fields)
   return cur.fetchone()[0]
 
 def course_numbers_for_subject(subject, min_number=None, max_number=None):
@@ -267,7 +273,9 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
   course = course_query(*detail_query.sql_and_values())[0]
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
+  course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
+
   return course
 
 def get_courses(**filters):

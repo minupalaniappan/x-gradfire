@@ -1,6 +1,9 @@
 {% set page = 'course' %}
 {% set header_scripts = ['chart.min.js'] %}
 {% include 'header.html' %}
+<script type="text/javascript">
+  var COURSE = JSON.parse('{{ course['json'] | safe }}');
+</script>
 <section>
   <div id = "course-division">
      {% if course['lower_division'] %}
@@ -25,7 +28,7 @@
     <p>Max Enrollment: <span>{{ course['total_max_enrollment'] }}</span> students</p>
   </div>
   <div>
-    <p>Fullfillments: 
+    <p>Fullfillments:
     {% for fullfillment in course['ge_areas'] %}
       {% if loop.index-1 < 2 %}
         <span>
@@ -37,7 +40,7 @@
       {% endif %}
     {% endfor %}
     {% if course['ge_areas']|length - 2 > 0 %}
-      <a style = "text-decoration: underline" title="{{ course['ge_areas']|length - 2 }} more reqs">+{{ course['ge_areas']|length - 2 }}</a>      
+      <a style = "text-decoration: underline" title="{{ course['ge_areas']|length - 2 }} more reqs">+{{ course['ge_areas']|length - 2 }}</a>
     {% endif %}
     </p>
   </div>
