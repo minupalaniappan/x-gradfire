@@ -1,8 +1,24 @@
 {% set page = 'course' %}
-{% set header_scripts = ['chart.min.js'] %}
+{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
 <script type="text/javascript">
+  var ADDED_COURSE = ('{{ added_courses['json'] | safe }}');
   var COURSE = JSON.parse('{{ course['json'] | safe }}');
+  $( document ).ready(function() {
+    $(".instructor_select").change(function () {
+      $(".initial_instructor").each(function() {
+          $(this).hide();
+      });
+      var selected_teacher = $( ".instructor_select option:selected" ).text();
+      selected_teacher = selected_teacher.slice(1, selected_teacher.length-1); 
+      for (section in COURSE['sections']) {
+        if(selected_teacher === COURSE['sections'][section]['instructor']) {
+          $("#section_list").append("<li class = 'initial_instructor'><div id='section_meta'><p>Section: <span>" + COURSE['sections'][section]['number'] + "</span></p><p>Seats open:<span>" + COURSE['sections'][section]['available_seats'] + "</span></p><p>Proffessor: <span>"+ COURSE['sections'][section]['instructor'] +"</span></p></div><div id='section_meetings'></div><div id = 'add_del_button'></div></li>");
+        }
+      }
+    })
+  });
+
 </script>
 <section>
   <div id = "course-division">
@@ -56,10 +72,10 @@
     <p class = "section-title">{{ course['sections']|length }} sections</p>
     <div class="instructor_select_container">
       <select class="instructor_select" name="">
-          <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['sections'][0]['instructor'] }} </option>
-          {% for instructor in course['sections'] %}
+          <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['instructors'][0] }} </option>
+          {% for instructor in course['instructors'] %}
             {% if loop.index != 1 %}
-              <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ instructor['instructor'] }} </option>
+              <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ instructor }} </option>
             {% endif %}
           {% endfor %}
       </select>
@@ -70,7 +86,8 @@
   <div>
     <ul id="section_list">
       {% for section in course['sections'] %}
-        <li>
+        {% if section['instructor'] ==  course['instructors'][0] %}
+        <li class = "initial_instructor">
           <div id="section_meta">
             <p>Section: <span>{{ section['section'] }}</span></p>
             <p>Seats open: <span>{{ section['available_seats'] }}</span></p>
@@ -97,6 +114,7 @@
             {% endif %}
           </div>
         </li>
+        {% endif %}
       {% endfor %}
     </ul>
   </div>
