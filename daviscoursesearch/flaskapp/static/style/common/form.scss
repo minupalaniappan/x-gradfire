@@ -21,23 +21,57 @@ form {
   background-color: #F7F7F7; 
   padding-top: 50px; 
   padding-bottom: 50px; 
-
   .upper-description {
     font-size: 21px; 
     color: #404040; 
     text-align: center; 
     padding-top: 20px; 
+    padding-bottom: 20px; 
   }
-
-  #sub-description {
+  .sub-description {
     font-size: 18px; 
     color: #B0B0B0; 
     text-align: center; 
     padding-bottom: 20px; 
-
+  }
+  .upload_container {
+    width: 500px; 
+    margin: 0 auto; 
+    padding: 30px; 
+    background-color: white; 
+    border: 1px solid #C9C9C9; 
+    border-radius: 3px; 
+  }
+  #transcript_upload{
+    width: 540px;
+    height: 300px;
+    border-radius: 3px; 
+    border: 1px solid #DBDBDB; 
+    color: #8C8C8C; 
+  }
+  #transcript_upload:focus {
+    outline: none; 
+  }
+  #transcript_form{
+    width:540px; 
+    height:300px; 
+    margin: 0 auto; 
+    margin-top: 40px; 
   }
 }
-
+.signup_submit {
+    border: none; 
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff; 
+    border-radius: 2px; 
+    width: 100%; 
+    font-family: $logo-font-family; 
+    height: 50px; 
+    font-size: 16px; 
+    margin: 0 auto; 
+    margin-top: 10px; 
+}
 #main_form {
 
   #remember {
@@ -55,35 +89,6 @@ form {
   border: 1px solid #DEDEDE; 
   border-radius: 2px; 
  
-  #signup_submit {
-    width: auto; 
-    border: none; 
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff; 
-    border-radius: 2px; 
-    width: 300px; 
-    font-family: $logo-font-family; 
-    height: 50px; 
-    font-size: 16px; 
-    margin: 0 auto; 
-  }
-
-
-  #submit-login {
-    width: auto; 
-    border: none; 
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff; 
-    border-radius: 2px; 
-    width: 300px; 
-    font-family: $logo-font-family; 
-    height: 50px; 
-    font-size: 16px; 
-    margin: 0 auto; 
-  }
-
    .major_select_container {
         padding: 0;
         margin: 0;
@@ -182,7 +187,7 @@ form {
     display: block;
     @include col(6);
     margin: 0 auto; 
-    width: 50px; 
+    width: 300px; 
   }
 
   #add_major_container {

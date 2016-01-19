@@ -169,6 +169,7 @@ footer {
   left: 0;
   position: relative;
   width: 100%;
+  margin-top: 40px;
   bottom: 0px; }
   footer p {
     font-size: 14px;
@@ -538,12 +539,46 @@ form p {
     font-size: 21px;
     color: #404040;
     text-align: center;
-    padding-top: 20px; }
-  #padded_content #sub-description {
+    padding-top: 20px;
+    padding-bottom: 20px; }
+  #padded_content .sub-description {
     font-size: 18px;
     color: #B0B0B0;
     text-align: center;
     padding-bottom: 20px; }
+  #padded_content .upload_container {
+    width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #C9C9C9;
+    border-radius: 3px; }
+  #padded_content #transcript_upload {
+    width: 540px;
+    height: 300px;
+    border-radius: 3px;
+    border: 1px solid #DBDBDB;
+    color: #8C8C8C; }
+  #padded_content #transcript_upload:focus {
+    outline: none; }
+  #padded_content #transcript_form {
+    width: 540px;
+    height: 300px;
+    margin: 0 auto;
+    margin-top: 40px; }
+
+.signup_submit {
+  border: none;
+  border-bottom: 2px solid #004f58;
+  background-color: #007a87;
+  color: #fff;
+  border-radius: 2px;
+  width: 100%;
+  font-family: "Proxima-SemiBold", sans-serif;
+  height: 50px;
+  font-size: 16px;
+  margin: 0 auto;
+  margin-top: 10px; }
 
 #main_form {
   width: 500px;
@@ -557,30 +592,6 @@ form p {
     padding-bottom: 5px;
     color: #8C8C8C;
     vertical-align: top; }
-  #main_form #signup_submit {
-    width: auto;
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 300px;
-    font-family: "Proxima-SemiBold", sans-serif;
-    height: 50px;
-    font-size: 16px;
-    margin: 0 auto; }
-  #main_form #submit-login {
-    width: auto;
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 300px;
-    font-family: "Proxima-SemiBold", sans-serif;
-    height: 50px;
-    font-size: 16px;
-    margin: 0 auto; }
   #main_form .major_select_container {
     padding: 0;
     margin: 0;
@@ -647,7 +658,7 @@ form p {
     display: block;
     width: 50%;
     margin: 0 auto;
-    width: 50px; }
+    width: 300px; }
   #main_form #add_major_container {
     text-align: left;
     margin-left: 165px; }
@@ -695,12 +706,45 @@ form p {
       font-size: 21px;
       color: #404040;
       text-align: center;
-      padding-top: 20px; }
-    #major_form #padded_content #sub-description {
+      padding-top: 20px;
+      padding-bottom: 20px; }
+    #major_form #padded_content .sub-description {
       font-size: 18px;
       color: #B0B0B0;
       text-align: center;
       padding-bottom: 20px; }
+    #major_form #padded_content .upload_container {
+      width: 500px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: white;
+      border: 1px solid #C9C9C9;
+      border-radius: 3px; }
+    #major_form #padded_content #transcript_upload {
+      width: 540px;
+      height: 300px;
+      border-radius: 3px;
+      border: 1px solid #DBDBDB;
+      color: #8C8C8C; }
+    #major_form #padded_content #transcript_upload:focus {
+      outline: none; }
+    #major_form #padded_content #transcript_form {
+      width: 540px;
+      height: 300px;
+      margin: 0 auto;
+      margin-top: 40px; }
+  #major_form .signup_submit {
+    border: none;
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: #fff;
+    border-radius: 2px;
+    width: 100%;
+    font-family: "Proxima-SemiBold", sans-serif;
+    height: 50px;
+    font-size: 16px;
+    margin: 0 auto;
+    margin-top: 10px; }
   #major_form #main_form {
     width: 500px;
     margin: 0 auto;
@@ -713,30 +757,6 @@ form p {
       padding-bottom: 5px;
       color: #8C8C8C;
       vertical-align: top; }
-    #major_form #main_form #signup_submit {
-      width: auto;
-      border: none;
-      border-bottom: 2px solid #004f58;
-      background-color: #007a87;
-      color: #fff;
-      border-radius: 2px;
-      width: 300px;
-      font-family: "Proxima-SemiBold", sans-serif;
-      height: 50px;
-      font-size: 16px;
-      margin: 0 auto; }
-    #major_form #main_form #submit-login {
-      width: auto;
-      border: none;
-      border-bottom: 2px solid #004f58;
-      background-color: #007a87;
-      color: #fff;
-      border-radius: 2px;
-      width: 300px;
-      font-family: "Proxima-SemiBold", sans-serif;
-      height: 50px;
-      font-size: 16px;
-      margin: 0 auto; }
     #major_form #main_form .major_select_container {
       padding: 0;
       margin: 0;
@@ -803,7 +823,7 @@ form p {
       display: block;
       width: 50%;
       margin: 0 auto;
-      width: 50px; }
+      width: 300px; }
     #major_form #main_form #add_major_container {
       text-align: left;
       margin-left: 165px; }
@@ -854,12 +874,46 @@ form p {
     font-size: 21px;
     color: #404040;
     text-align: center;
-    padding-top: 20px; }
-  #padded_content #sub-description {
+    padding-top: 20px;
+    padding-bottom: 20px; }
+  #padded_content .sub-description {
     font-size: 18px;
     color: #B0B0B0;
     text-align: center;
     padding-bottom: 20px; }
+  #padded_content .upload_container {
+    width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #C9C9C9;
+    border-radius: 3px; }
+  #padded_content #transcript_upload {
+    width: 540px;
+    height: 300px;
+    border-radius: 3px;
+    border: 1px solid #DBDBDB;
+    color: #8C8C8C; }
+  #padded_content #transcript_upload:focus {
+    outline: none; }
+  #padded_content #transcript_form {
+    width: 540px;
+    height: 300px;
+    margin: 0 auto;
+    margin-top: 40px; }
+
+.signup_submit {
+  border: none;
+  border-bottom: 2px solid #004f58;
+  background-color: #007a87;
+  color: #fff;
+  border-radius: 2px;
+  width: 100%;
+  font-family: "Proxima-SemiBold", sans-serif;
+  height: 50px;
+  font-size: 16px;
+  margin: 0 auto;
+  margin-top: 10px; }
 
 #main_form {
   width: 500px;
@@ -873,30 +927,6 @@ form p {
     padding-bottom: 5px;
     color: #8C8C8C;
     vertical-align: top; }
-  #main_form #signup_submit {
-    width: auto;
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 300px;
-    font-family: "Proxima-SemiBold", sans-serif;
-    height: 50px;
-    font-size: 16px;
-    margin: 0 auto; }
-  #main_form #submit-login {
-    width: auto;
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 300px;
-    font-family: "Proxima-SemiBold", sans-serif;
-    height: 50px;
-    font-size: 16px;
-    margin: 0 auto; }
   #main_form .major_select_container {
     padding: 0;
     margin: 0;
@@ -963,7 +993,7 @@ form p {
     display: block;
     width: 50%;
     margin: 0 auto;
-    width: 50px; }
+    width: 300px; }
   #main_form #add_major_container {
     text-align: left;
     margin-left: 165px; }
