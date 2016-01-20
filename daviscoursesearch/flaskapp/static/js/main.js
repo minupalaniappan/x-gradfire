@@ -17,16 +17,17 @@ var DCS = {
         xhr.onreadystatechange = function() {
           if (xhr.readyState == XMLHttpRequest.DONE) {
             if(xhr.status != 200) {
+              console.log(xhr.response);
               return;
             }
 
             if(add_course) {
-              e.target.innerText = 'DELETE';
-              e.target.parentNode.className = e.target.parentNode.className.replace('add_btn', 'del_btn');
+              e.target.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
+              e.target.parentNode.style.display = 'none';
               //e.target.className = e.target.className.replace('add_btn', 'del_btn');
             } else {
-              e.target.innerText = 'ADD';
-              e.target.parentNode.className = e.target.parentNode.className.replace('del_btn', 'add_btn');
+              e.target.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
+              e.target.parentNode.style.display = 'none';
               //e.target.className = e.target.className.replace('del_btn', 'add_btn');
             }
           }
