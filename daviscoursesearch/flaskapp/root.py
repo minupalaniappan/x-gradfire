@@ -274,6 +274,9 @@ def search():
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
 
+    if len(courses) == 1 and not instructors:
+        return redirect(courses[0]['url'])
+
     return render_template('results.html',
         request_args=request_args,
         instructors=instructors,
