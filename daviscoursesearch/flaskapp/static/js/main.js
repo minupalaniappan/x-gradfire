@@ -24,11 +24,9 @@ var DCS = {
             if(add_course) {
               e.target.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
               e.target.parentNode.style.display = 'none';
-              //e.target.className = e.target.className.replace('add_btn', 'del_btn');
             } else {
               e.target.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
               e.target.parentNode.style.display = 'none';
-              //e.target.className = e.target.className.replace('del_btn', 'add_btn');
             }
           }
         };
@@ -43,6 +41,35 @@ var DCS = {
       ele_btn.dataset.courseid = section_id;
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick);
     },
+    build_section_card: function(section) {
+      var section_template = document.getElementById('section_card_template');
+      var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
+      section_card_item.style.display = '';
+
+      section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
+      section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'];
+      section_card_item.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
+
+      var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
+      for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
+        var meeting = section['meetings'][m_idx];
+        var meeting_item = document.createElement('li');
+        meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        meetings_list.appendChild(meeting_item);
+      }
+
+      var add_btn = section_card_item.getElementsByClassName('add_btn')[0];
+      var del_btn = section_card_item.getElementsByClassName('del_btn')[0];
+      this.wire_add_del_btn(add_btn, section['id']);
+      this.wire_add_del_btn(del_btn, section['id']);
+
+      if(section['id'] in window.ADDED_COURSES) {
+        add_btn.style.display = 'none';
+        del_btn.style.display = '';
+      }
+
+      return section_card_item;
+    },
     on_instructor_change: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -52,31 +79,7 @@ var DCS = {
       for (var i = 0; i < window.COURSE['sections'].length; i++) {
         var section = window.COURSE['sections'][i];
         if(selected_teacher === section['instructor']) {
-          var section_template = document.getElementById('section_card_template');
-          var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
-          section_card_item.style.display = '';
-
-          section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
-          section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'];
-          section_card_item.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
-
-          var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
-          for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
-            var meeting = section['meetings'][m_idx];
-            var meeting_item = document.createElement('li');
-            meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
-            meetings_list.appendChild(meeting_item);
-          }
-          var add_btn = section_card_item.getElementsByClassName('add_btn')[0];
-          var del_btn = section_card_item.getElementsByClassName('del_btn')[0];
-          this.wire_add_del_btn(add_btn, section['id']);
-          this.wire_add_del_btn(del_btn, section['id']);
-          if(section['id'] in window.ADDED_COURSES) {
-            add_btn.style.display = 'none';
-            del_btn.style.display = '';
-          }
-
-          $("#section_list").append(section_card_item);
+          $("#section_list").append(this.build_section_card(section));
         }
       }
     },
