@@ -12,7 +12,10 @@ def course_enrollments_per_run(directoryname):
 
   for idx, f in enumerate(files):
     print('{}/{} -- {}'.format(idx, dir_count, f), flush=True)
-    course_enrollments.append(course_enrollments_from_runfile(f))
+    try:
+      course_enrollments.append(course_enrollments_from_runfile(f))
+    except json.decoder.JSONDecodeError:
+      pass
 
   return course_enrollments
 
