@@ -1,9 +1,8 @@
 {% set page = 'schedule' %}
-{% include 'header.html' %}
+{%- include 'header.html' %}
+{% import 'common/schedule.html' as schedule with context %}
 <script type="text/javascript">
-  var added_courses = JSON.parse('{{ added_courses_json | safe }}');
+  var added_courses = JSON.parse('{{ added_courses['json'] | safe }}');
 </script>
-<table>
-  <tr></tr>
-</table>
+{{ schedule.schedule_for_sections(added_courses['sections']) }}
 {% include 'footer.html' %}

@@ -7,6 +7,7 @@ from itertools import groupby, chain
 from math import ceil
 import re
 import psycopg2
+import sys
 
 def stringify_course_for_json(course):
   # 2015-10-26T07:46:36.611Z
@@ -218,6 +219,12 @@ def grade_stats_for_course(subject, number, title):
       ])
     for row in rows]
 
+  for row in rows:
+    avg_idx = next(idx for idx in range(len(row['letters'])) if row['letters'][idx] == row['avg_letter_grade'])
+    row['letters_before_avg'], row['counts_before_avg'] = (row['letters'][:avg_idx], row['counts'][:avg_idx])
+    row['avg_count'] = row['counts'][avg_idx]
+    row['letters_after_avg'], row['counts_after_avg'] = (row['letters'][avg_idx:], row['counts'][avg_idx:])
+
   return rows
 
 def meetings_course_query():
@@ -253,13 +260,17 @@ def normalize_section_meetings(section):
      'location': meeting[2],
      'days': [DAYS[idx] for idx in range(6) if meeting[idx + 3]] # days in result set are offset by 3 elements
     }
+
     for meeting in section['meetings']]
 
   for meeting in section['meetings']:
     if meeting['start_time'] and meeting['end_time']:
       meeting['start_time_minutes'] = meeting_time_to_int(meeting['start_time'])
       meeting['end_time_minutes'] = meeting_time_to_int(meeting['end_time'])
+    else:
+      meeting['start_time_minutes'] = 1441 # 24 hours + 1 minute
 
+  section['meetings_sorted_time'] = sorted(section['meetings'], key=lambda meeting: meeting['start_time_minutes'])
   return section
 
 def get_course_detail(term_year, term_month, subject, number, title=None):
