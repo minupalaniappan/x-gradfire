@@ -115,7 +115,7 @@
   <p class="section-subtitle">Get class data broken down by teacher</p>
   {% for instructor in course['instructors']%} 
   <div class = "instructor_seperate">
-      <p class="instructor_header"></p>
+      <p class="instructor_header">{{ instructor }}</p>
   </div>
   {% endfor %}
 </section>

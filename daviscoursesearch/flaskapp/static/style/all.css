@@ -271,18 +271,42 @@ footer {
   margin-top: 10px;
   font-family: "Proxima-SemiBold", sans-serif; }
 
+.section-title {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 19px;
+  color: #4F4F4F;
+  font-family: "Proxima-SemiBold", sans-serif;
+  display: inline-block;
+  width: auto; }
+
+#instructor_analytics {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 50px;
+  padding-right: 50px; }
+  #instructor_analytics .instructor_seperate {
+    border-top: 1px solid #E0E0E0;
+    border-bottom: 1px solid #E0E0E0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px; }
+  #instructor_analytics .section-subtitle {
+    font-size: 18px;
+    color: #CCCCCC; }
+  #instructor_analytics .instructor_header {
+    font-size: 22px;
+    color: #575757;
+    font-family: "Proxima-SemiBold", sans-serif;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px; }
+
 #course_sections {
   padding-top: 20px;
   padding-bottom: 20px;
   padding-left: 50px; }
-  #course_sections .section-title {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    font-size: 19px;
-    color: #4F4F4F;
-    font-family: "Proxima-SemiBold", sans-serif;
-    display: inline-block;
-    width: auto; }
   #course_sections #section_professor {
     width: 100%;
     padding-bottom: 20px; }

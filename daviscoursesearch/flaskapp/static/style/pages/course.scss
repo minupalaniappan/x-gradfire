@@ -17,6 +17,20 @@
     border-bottom: 1px solid #E0E0E0; 
     padding-top: 10px; 
     padding-bottom: 10px; 
+    margin-top: 15px; 
+    margin-bottom: 15px; 
+  }
+  .section-subtitle {
+    font-size: 18px; 
+    color: #CCCCCC; 
+  }
+  .instructor_header {
+    font-size: 22px; 
+    color: #575757; 
+    font-family: $logo-font-family; 
+    text-align: center; 
+    margin-top: 10px; 
+    margin-bottom: 10px; 
   }
 }
 #course_sections {
