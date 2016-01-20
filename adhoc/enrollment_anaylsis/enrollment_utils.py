@@ -1,4 +1,3 @@
-
 import json
 import numpy
 import os
@@ -41,17 +40,20 @@ def course_enrollments_from_runfile(filename):
 			section_enrollments.append(enrollment)
 
 	#unique courses
-	course_enrollments = list()
+	course_enrollments_by_subject = dict()
 	for section in section_enrollments:
-		course_found = False
-		for course in course_enrollments: #
-			if course['number'] == section['number'] and course['subject'] == section['subject']:
+		enrlmnt_by_subject = course_enrollments_by_subject.get(section['subject'])
+		if enrlmnt_by_subject:
+			course = enrlmnt_by_subject.get(section['number'])
+			if course:
 				course['available_seats'] += section['available_seats']
-				course['max_enrollment'] += section['max_enrollment']
-				course_found = True
+				try:
+					course['max_enrollment'] += section['max_enrollment']
+				except TypeError:
+					pass
+			else:
+				enrlmnt_by_subject[section['number']] = section
+		else:
+			course_enrollments_by_subject[section['subject']] = {section['number']: section}
 
-		if not course_found:
-			# no matches -> add entire section to course_enrollments
-			course_enrollments.append(section)
-
-	return course_enrollments
+	return course_enrollments_by_subject
