@@ -110,6 +110,15 @@
     </ul>
   </div>
 </section>
+<section id="instructor_analytics">
+  <p class="section-title">Analytics</p>
+  <p class="section-subtitle">Get class data broken down by teacher</p>
+  {% for instructor in course['instructors']%} 
+  <div class = "instructor_seperate">
+      <p class="instructor_header"></p>
+  </div>
+  {% endfor %}
+</section>
 <script>
   window.chart_data = [];
   window.charts = [];
