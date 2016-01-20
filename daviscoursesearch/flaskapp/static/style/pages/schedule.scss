@@ -1,0 +1,52 @@
+$schedule-cell-padding: 10px;
+
+#schedule_table {
+  table-layout: fixed;
+  width: 700px;
+  th {
+    width: 16.67%;
+    padding: $schedule-cell-padding;
+  }
+
+  th, td {
+    height: 10px;
+    padding: $schedule-cell-padding;
+  }
+
+  .meeting_cell {
+    z-index: -1;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+
+    .meetings_container {
+      position: relative
+    }
+
+    .meeting:before { // For vertical alignment within cell
+      display: inline-block;
+      vertical-align: middle;
+      height: 100%;
+      content: "";
+    }
+
+    .meeting {
+      z-index: 2;
+      background-color: rgba($uc-blue, 0.1);
+      position: absolute;
+      width: 100%;
+      box-sizing: border-box;
+      .meeting_metadata {
+        display: inline-block;
+        text-align: center;
+        vertical-align: middle;
+        width: 95%;
+      }
+    }
+  }
+
+  td, th {
+    border: 1px solid black;
+  }
+}
