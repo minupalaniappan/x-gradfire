@@ -394,15 +394,13 @@ def paginate_link(page):
 @auth_required
 def schedule():
     context = template_context()
-    stringified_added_courses = {course_id: stringify_course_for_json(course)
-        for course_id, course in context['added_courses'].items()}
 
-    for course in stringified_added_courses.values():
+    for course in context['added_courses']['sections'].values():
         alt_sections = alternative_sections_for_course(course)
         alt_sections = [stringify_course_for_json(section) for section in alt_sections]
         course['alt_sections'] = alt_sections
         for meeting in course['meetings']:
             meeting['conflicts'] = list() # For JS post-processing
 
-    context['added_courses_json'] = json.dumps(stringified_added_courses)
+    context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
     return render_template('schedule.html', **context)

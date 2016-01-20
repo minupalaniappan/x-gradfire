@@ -283,10 +283,10 @@ footer {
     font-family: "Proxima-SemiBold", sans-serif;
     display: inline-block;
     width: auto; }
-  #course_sections #section_proffessor {
+  #course_sections #section_professor {
     width: 100%;
     padding-bottom: 20px; }
-  #course_sections .instructor_select_container {
+  #course_sections #instructor_select_container {
     padding: 10px;
     margin: 0;
     border: 1px solid #ccc;
@@ -297,7 +297,7 @@ footer {
     float: right;
     margin-right: 20px;
     background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
-  #course_sections .instructor_select_container select {
+  #course_sections #instructor_select_container select {
     padding: 5px 8px;
     width: 130%;
     border: none;
@@ -307,7 +307,7 @@ footer {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none; }
-  #course_sections .instructor_select_container select:focus {
+  #course_sections #instructor_select_container select:focus {
     outline: none; }
 
 #course-division {
@@ -388,16 +388,15 @@ footer {
 
 #section_list {
   width: auto; }
-  #section_list #section_meta p {
+  #section_list .section_meta p {
     color: #A6A6A6;
     font-size: 18px;
     padding-bottom: 10px; }
-  #section_list #section_meta span {
+  #section_list .section_meta span {
     font-family: "Proxima-SemiBold", sans-serif; }
-  #section_list #section_meetings {
-    color: #4D4D4D; }
-    #section_list #section_meetings li {
-      margin-bottom: 5px; }
+  #section_list .section_meetings li {
+    color: #4D4D4D;
+    margin-bottom: 5px; }
 
 #section_list > li {
   width: 200px;
@@ -850,6 +849,10 @@ form p {
 #password_update {
   width: 66.66667%;
   float: left; }
+
+#schedule_table th {
+  height: 50px;
+  padding: 10px; }
 
 form p {
   font-size: 21px;

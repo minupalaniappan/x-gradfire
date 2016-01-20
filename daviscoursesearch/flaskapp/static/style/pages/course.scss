@@ -1,21 +1,21 @@
 #course_sections {
-  padding-top: 20px; 
-  padding-bottom: 20px; 
-  padding-left: 50px; 
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 50px;
   .section-title {
-    padding-top: 10px; 
-    padding-bottom: 10px; 
-    font-size: 19px; 
-    color: #4F4F4F; 
-    font-family: $logo-font-family; 
-    display: inline-block; 
-    width: auto; 
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 19px;
+    color: #4F4F4F;
+    font-family: $logo-font-family;
+    display: inline-block;
+    width: auto;
   }
-  #section_proffessor{
-    width: 100%; 
-    padding-bottom: 20px; 
+  #section_professor{
+    width: 100%;
+    padding-bottom: 20px;
   }
-  .instructor_select_container {
+  #instructor_select_container {
         padding: 10px;
         margin: 0;
         border: 1px solid #ccc;
@@ -23,12 +23,12 @@
         border-radius: 3px;
         overflow: hidden;
         background-color: #fff;
-        float: right; 
-        margin-right: 20px; 
+        float: right;
+        margin-right: 20px;
         background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%;
     }
 
-    .instructor_select_container select {
+  #instructor_select_container select {
         padding: 5px 8px;
         width: 130%;
         border: none;
@@ -40,58 +40,58 @@
                 appearance: none;
     }
 
-    .instructor_select_container select:focus {
+    #instructor_select_container select:focus {
         outline: none;
     }
 }
 
 #course-division {
-  background-color: #F0F0F0; 
-  padding-left: 40px; 
-  padding-top: 20px; 
+  background-color: #F0F0F0;
+  padding-left: 40px;
+  padding-top: 20px;
   padding-bottom: 20px;
   p {
-    font-family: $logo-font-family; 
-    font-size: 20px; 
-    color: #404040; 
+    font-family: $logo-font-family;
+    font-size: 20px;
+    color: #404040;
   }
 }
 
 #course_stats {
-  padding-top: 20px; 
+  padding-top: 20px;
   padding-bottom: 20px;
-  padding-left: 40px;  
+  padding-left: 40px;
   div {
-    width: auto; 
-    display: inline-block; 
-    padding: 10px; 
-    height: auto; 
-    font-size: 19px; 
-    color: #808080; 
+    width: auto;
+    display: inline-block;
+    padding: 10px;
+    height: auto;
+    font-size: 19px;
+    color: #808080;
     span {
-      font-family: $logo-font-family; 
-      display: inline-block; 
+      font-family: $logo-font-family;
+      display: inline-block;
     }
     p {
-      display: inline-block; 
+      display: inline-block;
     }
   }
-  
+
 }
 
 #course_content {
-  padding: 0px; 
+  padding: 0px;
   section:first-child {
   }
   section, #user_meta {
-    border-bottom: 1px solid #BFBFBF; 
+    border-bottom: 1px solid #BFBFBF;
   }
 }
 
 #course_summary {
   @extend .clearfix;
-  padding-top: 30px; 
-  padding-bottom: 30px; 
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 #course_title_desc {
@@ -104,39 +104,39 @@
   float: left;
   font-weight: bold;
   p {
-    font-size: 25px; 
-    color: white; 
-    text-align: center; 
+    font-size: 25px;
+    color: white;
+    text-align: center;
   }
 
-  height: 50px; 
-  width: 50px; 
-  padding: 20px; 
-  margin-left: 40px; 
-  border-radius: 50px; 
-  background-color: #40DCB9; 
+  height: 50px;
+  width: 50px;
+  padding: 20px;
+  margin-left: 40px;
+  border-radius: 50px;
+  background-color: #40DCB9;
 
   #boldedp {
-    font-family: $logo-font-family; 
-    text-align: center; 
+    font-family: $logo-font-family;
+    text-align: center;
   }
 }
 
 #course_title {
   font-weight: bold;
-  font-size: 25px; 
-  padding-bottom: 5px; 
-  color: #4F4F4F; 
-  margin-left: 70px; 
+  font-size: 25px;
+  padding-bottom: 5px;
+  color: #4F4F4F;
+  margin-left: 70px;
 }
 #course_title_desc {
   #subdescription {
-    font-size: 20px; 
-    line-height: 1.5em; 
-    color: #C2C2C2; 
+    font-size: 20px;
+    line-height: 1.5em;
+    color: #C2C2C2;
     text-align: left;
-    padding-left: 70px; 
-    width: auto; 
+    padding-left: 70px;
+    width: auto;
   }
 }
 #course_meta > li {
@@ -145,32 +145,32 @@
 
 #section_list {
   width: auto;
-  #section_meta {
+  .section_meta {
     p {
-      color: #A6A6A6; 
-      font-size: 18px; 
-      padding-bottom: 10px; 
+      color: #A6A6A6;
+      font-size: 18px;
+      padding-bottom: 10px;
     }
     span {
-      font-family: $logo-font-family; 
+      font-family: $logo-font-family;
     }
   }
-  #section_meetings { 
-    color: #4D4D4D; 
+  .section_meetings {
     li {
-      margin-bottom: 5px; 
+      color: #4D4D4D;
+      margin-bottom: 5px;
     }
   }
 }
 
 #section_list > li {
-  width: 200px; 
-  height: 230px; 
-  border-radius: 2px; 
-  border: 1px solid #CCCCCC; 
+  width: 200px;
+  height: 230px;
+  border-radius: 2px;
+  border: 1px solid #CCCCCC;
   display: inline-block;
-  padding: 10px; 
-  margin-right: 10px; 
+  padding: 10px;
+  margin-right: 10px;
 }
 
 #section_list > li > div {
@@ -182,8 +182,8 @@
   font-weight: bold;
   font-size: 21px;
   cursor: pointer;
-  color: white; 
-  padding-left: 55px; 
+  color: white;
+  padding-left: 55px;
 }
 
 .add_btn {

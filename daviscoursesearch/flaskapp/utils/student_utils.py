@@ -11,7 +11,7 @@ from ..models.models import CourseQuery
 from .utils import window
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
-from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript
+from .course_utils import stringify_course_for_json, get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
@@ -177,7 +177,10 @@ def added_courses_for_student (user_id, term_year, term_month):
   query = query.merge(meetings_course_query())
 
   sections = sections_for_query(*query.sql_and_values())
-  return {section['id']: normalize_section_meetings(section) for section in sections}
+  sections_by_id = {section['id']: normalize_section_meetings(section) for section in sections}
+  sections_by_id_stringified = {sec_id: stringify_course_for_json(section) for sec_id, section in sections_by_id.items()}
+
+  return {'sections': sections_by_id, 'json': json.dumps(sections_by_id_stringified)}
 
 def add_course_for_student(user_id, course_id):
   cur = db_conn.cursor()
