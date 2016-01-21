@@ -13,7 +13,7 @@ header {
   overflow: hidden;
   position: relative;
   background-color: white;
-  border-bottom: 1px solid #CFCFCF; 
+  border-bottom: 1px solid #CFCFCF;
   @extend .clearfix;
 }
 
@@ -41,7 +41,7 @@ header {
       box-sizing: border-box;
       font-size: 12px;
       padding-left: 10px;
-      background-color: #E0E0E0; 
+      background-color: #E0E0E0;
     }
 
     #query_input:focus
@@ -111,7 +111,8 @@ body {
   display: table;
   table-layout: fixed;
   box-sizing: border-box;
-  width: 100%;
+  width: 1000px;
+  margin: 0 auto;
 }
 
 #padded_content {
@@ -127,13 +128,13 @@ footer {
   position: relative; //changed to relative from fixed also works if position is not there
   width:100%;
   margin-top: 40px;
-  bottom: 0px; 
+  bottom: 0px;
   p {
     font-size: 14px;
-    color: #999999; 
-    font-family: $main-font-family; 
-    padding: 15px; 
-    text-align: center; 
+    color: #999999;
+    font-family: $main-font-family;
+    padding: 15px;
+    text-align: center;
   }
 }
 

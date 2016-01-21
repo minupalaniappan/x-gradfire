@@ -5,8 +5,8 @@
     color: #4F4F4F;
     font-family: $logo-font-family;
     display: inline-block;
-    width: auto;
 }
+
 #instructor_analytics{
   padding-top: 20px;
   padding-bottom: 20px;
@@ -26,7 +26,7 @@
     margin-top: 10px;
     margin-bottom: 10px;
     max-width: 500px;
-    display: inline-block; 
+    display: inline-block;
   }
   .instructor_seperate {
     padding: 10px;
@@ -91,18 +91,6 @@
   #section_professor {
     width: 100%;
     padding-bottom: 20px;
-  }
-}
-
-#course-division {
-  background-color: #F0F0F0;
-  padding-left: 40px;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  p {
-    font-family: $logo-font-family;
-    font-size: 20px;
-    color: #404040;
   }
 }
 
@@ -187,6 +175,7 @@
     padding-left: 70px;
     width: auto;
   }
+  @include col(10);
 }
 
 #course_meta > li {

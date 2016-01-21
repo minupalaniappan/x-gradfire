@@ -158,7 +158,8 @@ body {
   display: table;
   table-layout: fixed;
   box-sizing: border-box;
-  width: 100%; }
+  width: 1000px;
+  margin: 0 auto; }
 
 #padded_content {
   padding: 10px; }
@@ -277,8 +278,7 @@ footer {
   font-size: 19px;
   color: #4F4F4F;
   font-family: "Proxima-SemiBold", sans-serif;
-  display: inline-block;
-  width: auto; }
+  display: inline-block; }
 
 #instructor_analytics {
   padding-top: 20px;
@@ -354,16 +354,6 @@ footer {
     width: 100%;
     padding-bottom: 20px; }
 
-#course-division {
-  background-color: #F0F0F0;
-  padding-left: 40px;
-  padding-top: 20px;
-  padding-bottom: 20px; }
-  #course-division p {
-    font-family: "Proxima-SemiBold", sans-serif;
-    font-size: 20px;
-    color: #404040; }
-
 #course_stats {
   padding-top: 20px;
   padding-bottom: 20px;
@@ -419,13 +409,15 @@ footer {
   color: #4F4F4F;
   margin-left: 70px; }
 
-#course_title_desc #subdescription {
-  font-size: 20px;
-  line-height: 1.5em;
-  color: #C2C2C2;
-  text-align: left;
-  padding-left: 70px;
-  width: auto; }
+#course_title_desc {
+  width: 83.33333%; }
+  #course_title_desc #subdescription {
+    font-size: 20px;
+    line-height: 1.5em;
+    color: #C2C2C2;
+    text-align: left;
+    padding-left: 70px;
+    width: auto; }
 
 #course_meta > li {
   display: inline; }
@@ -905,8 +897,7 @@ form p {
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
-    padding-left: 5px;
-    padding-right: 5px;
+    padding: 0 5px;
     font-size: 13px;
     box-sizing: border-box; }
     #schedule_table .meeting_cell .meetings_container {
