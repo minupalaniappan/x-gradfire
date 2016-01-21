@@ -75,6 +75,7 @@ body, html {
   padding: 0; }
 
 header {
+  min-width: 780px;
   height: 60px;
   padding: 0px 40px 0px 40px;
   margin: 0 auto;
@@ -92,8 +93,9 @@ header {
 
 #search {
   width: 33.33333%;
+  float: left;
   min-width: 350px;
-  margin: 0 auto; }
+  padding-left: 40px; }
   #search #query_input_container {
     width: 300px;
     display: inline-block; }
@@ -548,12 +550,6 @@ footer {
   width: 50%;
   float: left; }
 
-#privacy {
-  width: 600px; }
-  #privacy h2 {
-    font-size: 24px;
-    margin: 20px auto; }
-
 #forgot_password {
   text-align: center; }
 
@@ -894,12 +890,12 @@ form p {
   #schedule_table th {
     width: 16.67%;
     padding: 10px; }
-  #schedule_table th, #schedule_table td {
+  #schedule_table .time_cell {
     height: 10px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
-    padding: 0 5px;
+    padding: 0;
     font-size: 13px;
     box-sizing: border-box; }
     #schedule_table .meeting_cell .meetings_container {

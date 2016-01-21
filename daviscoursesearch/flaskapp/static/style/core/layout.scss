@@ -6,6 +6,7 @@ body, html{
 }
 
 header {
+  min-width: 780px;
   height: 60px;
   padding: 0px 40px 0px 40px;
   margin: 0 auto;
@@ -26,9 +27,9 @@ header {
 
 #search {
   @include col(4);
+  float: left;
   min-width: 350px;
-  margin: 0 auto;
-
+  padding-left: 40px;
   #query_input_container {
     width: 300px;
     display: inline-block;
