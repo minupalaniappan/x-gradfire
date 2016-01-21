@@ -1,0 +1,52 @@
+{% set period_minutes = 30 %}
+{% set row_height = period_minutes %}
+
+{% macro sections_on_day_and_time(sections, day, time) %}
+  {% for section in sections %}
+    {% for meeting in section['meetings'] %}
+      {% if day in meeting['days'] and meeting['start_time_minutes'] >= time and meeting['start_time_minutes'] < time + period_minutes %}
+        {% set meeting_duration = meeting['end_time_minutes'] - meeting['start_time_minutes'] %}
+        <div class="meeting" style="height: {{ row_height * (meeting_duration / period_minutes) }}px">
+          <div class="meeting_metadata">
+            <p class="meeting_section">
+              {{ section['subject'] ~ ' ' ~ section['number'] ~ ' ' ~ section['section']}}
+            </p>
+            <p class="meeting_location">
+              {{ meeting['location'] }}
+            </p>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro schedule_for_sections(sections) %}
+<table id="schedule_table">
+  <tr class="days_row">
+    <th></th>
+    <th>Monday</th>
+    <th>Tuesday</th>
+    <th>Wednesday</th>
+    <th>Thursday</th>
+    <th>Friday</th>
+  </tr>
+  {% for minutes, time_str in time_range_for_sections(sections.values(), period_minutes=period_minutes) %}
+    <tr>
+      <td class="time_cell">
+        {{ time_str }}
+      </td>
+      <!-- loop thru sections and print meetings that have day-->
+      {% for day in ['M', 'T', 'W', 'R', 'F'] %}
+        <td class="meeting_cell">
+            <div class="meetings_container">
+              {{ sections_on_day_and_time(sections.values(), day, minutes) }}
+            </div>
+        </td>
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  <tr>
+  </tr>
+</table>
+{% endmacro %}
