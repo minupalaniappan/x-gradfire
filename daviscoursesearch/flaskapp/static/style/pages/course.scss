@@ -7,7 +7,6 @@
     display: inline-block;
     width: auto;
 }
-
 #instructor_analytics{
   padding-top: 20px;
   padding-bottom: 20px;
@@ -32,22 +31,14 @@
     font-size: 22px;
     color: #575757;
     font-family: $logo-font-family;
-    text-align: center;
+    text-align: left;
     margin-top: 10px;
     margin-bottom: 10px;
+    max-width: 500px;
+    display: inline-block; 
   }
 }
-
-#course_sections {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 50px;
-  #section_professor {
-    width: 100%;
-    padding-bottom: 20px;
-  }
-
-  #instructor_select_container {
+.instructor_select_container {
     padding: 10px;
     margin: 0;
     border: 1px solid #ccc;
@@ -60,7 +51,7 @@
     background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%;
     }
 
-  #instructor_select_container select {
+  .instructor_select_container select {
     padding: 5px 8px;
     width: 130%;
     border: none;
@@ -72,8 +63,16 @@
             appearance: none;
   }
 
-  #instructor_select_container select:focus {
+  .instructor_select_container select:focus {
     outline: none;
+}
+#course_sections {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 50px;
+  #section_professor {
+    width: 100%;
+    padding-bottom: 20px;
   }
 }
 
