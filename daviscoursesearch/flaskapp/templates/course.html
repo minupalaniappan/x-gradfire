@@ -34,15 +34,6 @@
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
 </script>
-<section>
-  <div id = "course-division">
-     {% if course['lower_division'] %}
-          <p>Lower Division</p>
-     {% else %}
-          <p>Upper Division</p>
-     {% endif %}
-  </div>
-</section>
 <section id="course_summary">
   <div id="course_id">
     <p>{{ course['subject'] }}</p>
