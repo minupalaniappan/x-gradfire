@@ -33,7 +33,6 @@
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
-  console.log(window.COURSE); 
 </script>
 <section>
   <div id = "course-division">
@@ -157,7 +156,6 @@
         highlightStroke: "rgba(220,220,220,1)",
         data : [{{ ','.join(grade_samples['counts']) }}]
       }
-
     ]
   };
   window.chart_data.push(barChartData);
