@@ -84,6 +84,9 @@ header {
   position: relative;
   background-color: white;
   border-bottom: 1px solid #CFCFCF; }
+  header #header_frame {
+    width: 1000px;
+    margin: 0 auto; }
 
 #branding {
   float: left;
@@ -160,8 +163,8 @@ body {
   display: table;
   table-layout: fixed;
   box-sizing: border-box;
-  width: 1000px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  width: 1000px; }
 
 #padded_content {
   padding: 10px; }

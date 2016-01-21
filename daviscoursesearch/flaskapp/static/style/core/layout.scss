@@ -5,6 +5,8 @@ body, html{
     padding: 0;
 }
 
+$layout-width: 1000px;
+
 header {
   min-width: 780px;
   height: 60px;
@@ -16,6 +18,10 @@ header {
   background-color: white;
   border-bottom: 1px solid #CFCFCF;
   @extend .clearfix;
+  #header_frame {
+    width: $layout-width;
+    margin: 0 auto;
+  }
 }
 
 #branding {
@@ -112,8 +118,8 @@ body {
   display: table;
   table-layout: fixed;
   box-sizing: border-box;
-  width: 1000px;
   margin: 0 auto;
+  width: $layout-width;
 }
 
 #padded_content {
