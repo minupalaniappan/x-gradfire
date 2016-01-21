@@ -393,7 +393,7 @@ footer {
   padding: 20px;
   margin-left: 40px;
   border-radius: 50px;
-  background-color: #40DCB9; }
+  background-color: #72cdf4; }
   #course_id p {
     font-size: 25px;
     color: white;
@@ -414,7 +414,7 @@ footer {
   #course_title_desc #subdescription {
     font-size: 20px;
     line-height: 1.5em;
-    color: #C2C2C2;
+    color: #A7A7A7;
     text-align: left;
     padding-left: 70px;
     width: auto; }
@@ -548,6 +548,12 @@ footer {
   width: 50%;
   float: left; }
 
+#privacy {
+  width: 600px; }
+  #privacy h2 {
+    font-size: 24px;
+    margin: 20px auto; }
+
 #forgot_password {
   text-align: center; }
 
@@ -574,7 +580,6 @@ form p {
     font-size: 21px;
     color: #404040;
     text-align: center;
-    padding-top: 20px;
     padding-bottom: 20px; }
   #padded_content .sub-description {
     font-size: 18px;
@@ -590,7 +595,7 @@ form p {
     border-radius: 3px; }
   #padded_content #transcript_upload {
     width: 540px;
-    height: 300px;
+    height: 50px;
     border-radius: 3px;
     border: 1px solid #DBDBDB;
     color: #8C8C8C; }
@@ -598,7 +603,6 @@ form p {
     outline: none; }
   #padded_content #transcript_form {
     width: 540px;
-    height: 300px;
     margin: 0 auto;
     margin-top: 40px; }
 
@@ -741,7 +745,6 @@ form p {
       font-size: 21px;
       color: #404040;
       text-align: center;
-      padding-top: 20px;
       padding-bottom: 20px; }
     #major_form #padded_content .sub-description {
       font-size: 18px;
@@ -757,7 +760,7 @@ form p {
       border-radius: 3px; }
     #major_form #padded_content #transcript_upload {
       width: 540px;
-      height: 300px;
+      height: 50px;
       border-radius: 3px;
       border: 1px solid #DBDBDB;
       color: #8C8C8C; }
@@ -765,7 +768,6 @@ form p {
       outline: none; }
     #major_form #padded_content #transcript_form {
       width: 540px;
-      height: 300px;
       margin: 0 auto;
       margin-top: 40px; }
   #major_form .signup_submit {
@@ -944,7 +946,6 @@ form p {
     font-size: 21px;
     color: #404040;
     text-align: center;
-    padding-top: 20px;
     padding-bottom: 20px; }
   #padded_content .sub-description {
     font-size: 18px;
@@ -960,7 +961,7 @@ form p {
     border-radius: 3px; }
   #padded_content #transcript_upload {
     width: 540px;
-    height: 300px;
+    height: 50px;
     border-radius: 3px;
     border: 1px solid #DBDBDB;
     color: #8C8C8C; }
@@ -968,7 +969,6 @@ form p {
     outline: none; }
   #padded_content #transcript_form {
     width: 540px;
-    height: 300px;
     margin: 0 auto;
     margin-top: 40px; }
 

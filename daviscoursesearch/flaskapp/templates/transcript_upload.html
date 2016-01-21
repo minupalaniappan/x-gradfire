@@ -1,19 +1,18 @@
 {% include 'header.html' %}
 <div id="padded_content">
   <p class = "upper-description">Upload your transcript</p>
-  <p class = "sub-description">We promise, we don't store any of your data anywhere</p>
+  <!-- <p class = "sub-description">See your graduation progress</p> -->
   <div class = "upload_container" style = "width: 500px; margin: 0 auto; padding-top: 20px; padding-bottom: 20px">
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 1: Go to <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">OASIS</a></p>
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 2: Login</p>
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 3: Copy the whole page with CMD(Apple)-A.</p>
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 4: Paste in the field below.</p>
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 5: Submit.</p>
-	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 5: Read our statement on privacy.</p>
+	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 1: Click to visit <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">OASIS</a></p>
+	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 2: Copy the whole page with Command (&#8984;)-A, Command(&#8984;)-C.</p>
+	  <p class = "sub-description"style="color:#4A4A4A; font-size: 20px;text-align: left;">Step 3: Paste in the field below.</p>
   </div>
 
   <form action="" method="post" id = "transcript_form">
-  <textarea id = "transcript_upload" name="transcript">
+  <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();">
+    {{- 'Paste transcript here' -}}
   </textarea>
+  <p>We store only your completed courses, and then discard your transcript. We do not store your grades or GPA.</p>
   <input type="submit" class="signup_submit" value = "Submit"/>
   </form>
 </div>

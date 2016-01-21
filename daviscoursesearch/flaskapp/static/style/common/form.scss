@@ -1,94 +1,92 @@
 form {
   p {
-    font-size: 21px; 
-    color: #404040; 
-    text-align: center; 
-    padding-top: 20px; 
+    font-size: 21px;
+    color: #404040;
+    text-align: center;
+    padding-top: 20px;
   }
 }
 
 .login-input {
-      width: 400px; 
-      padding: 10px; 
-      border-radius: 2px; 
-      border: 1px solid #DBDBDB; 
-      font-size: 15px; 
-      margin-top: 5px; 
-      padding-bottom: 5px; 
+      width: 400px;
+      padding: 10px;
+      border-radius: 2px;
+      border: 1px solid #DBDBDB;
+      font-size: 15px;
+      margin-top: 5px;
+      padding-bottom: 5px;
 }
 
 #padded_content {
-  background-color: #F7F7F7; 
-  padding-top: 50px; 
-  padding-bottom: 50px; 
+  background-color: #F7F7F7;
+  padding-top: 50px;
+  padding-bottom: 50px;
   .upper-description {
-    font-size: 21px; 
-    color: #404040; 
-    text-align: center; 
-    padding-top: 20px; 
-    padding-bottom: 20px; 
+    font-size: 21px;
+    color: #404040;
+    text-align: center;
+    padding-bottom: 20px;
   }
   .sub-description {
-    font-size: 18px; 
-    color: #B0B0B0; 
-    text-align: center; 
-    padding-bottom: 20px; 
+    font-size: 18px;
+    color: #B0B0B0;
+    text-align: center;
+    padding-bottom: 20px;
   }
   .upload_container {
-    width: 500px; 
-    margin: 0 auto; 
-    padding: 30px; 
-    background-color: white; 
-    border: 1px solid #C9C9C9; 
-    border-radius: 3px; 
+    width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #C9C9C9;
+    border-radius: 3px;
   }
   #transcript_upload{
     width: 540px;
-    height: 300px;
-    border-radius: 3px; 
-    border: 1px solid #DBDBDB; 
-    color: #8C8C8C; 
+    height: 50px;
+    border-radius: 3px;
+    border: 1px solid #DBDBDB;
+    color: #8C8C8C;
   }
   #transcript_upload:focus {
-    outline: none; 
+    outline: none;
   }
   #transcript_form{
-    width:540px; 
-    height:300px; 
-    margin: 0 auto; 
-    margin-top: 40px; 
+    width:540px;
+    margin: 0 auto;
+    margin-top: 40px;
   }
 }
 .signup_submit {
-    border: none; 
+    border: none;
     border-bottom: 2px solid #004f58;
     background-color: #007a87;
-    color: #fff; 
-    border-radius: 2px; 
-    width: 100%; 
-    font-family: $logo-font-family; 
-    height: 50px; 
-    font-size: 16px; 
-    margin: 0 auto; 
-    margin-top: 10px; 
+    color: #fff;
+    border-radius: 2px;
+    width: 100%;
+    font-family: $logo-font-family;
+    height: 50px;
+    font-size: 16px;
+    margin: 0 auto;
+    margin-top: 10px;
 }
 #main_form {
 
   #remember {
-    font-size: 18px; 
-    padding-bottom: 5px; 
-    color: #8C8C8C; 
-    vertical-align: top; 
+    font-size: 18px;
+    padding-bottom: 5px;
+    color: #8C8C8C;
+    vertical-align: top;
   }
 
 
   width: 500px;
   margin: 0 auto;
-  padding: 30px; 
-  background-color: white; 
-  border: 1px solid #DEDEDE; 
-  border-radius: 2px; 
- 
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #DEDEDE;
+  border-radius: 2px;
+
    .major_select_container {
         padding: 0;
         margin: 0;
@@ -118,8 +116,8 @@ form {
     }
 
    #major_row {
-      padding-top: 20px; 
-      padding-bottom: 20px; 
+      padding-top: 20px;
+      padding-bottom: 20px;
    }
 
   .form_row {
@@ -128,19 +126,19 @@ form {
     @include col(12);
 
     input {
-      float: left; 
+      float: left;
     }
 
   }
 
   #forgot_password {
-    padding-bottom: 5px; 
+    padding-bottom: 5px;
   }
 
   #forgot_password > a {
-    float: left; 
-    font-family: $logo-font-family; 
-    font-size: 17px; 
+    float: left;
+    font-family: $logo-font-family;
+    font-size: 17px;
   }
 
   .label_leftalign {
@@ -148,7 +146,7 @@ form {
     text-align: left;
     padding-right: 15px;
     box-sizing: border-box;
-    float: left; 
+    float: left;
     @include col(4);
   }
 
@@ -166,16 +164,16 @@ form {
     }
 
     .major_select_container {
-      width: 300px; 
+      width: 300px;
     }
 
     input {
-      width: 400px; 
-      padding: 10px; 
-      border-radius: 2px; 
-      border: 1px solid #DBDBDB; 
-      font-size: 15px; 
-      margin-top: 5px; 
+      width: 400px;
+      padding: 10px;
+      border-radius: 2px;
+      border: 1px solid #DBDBDB;
+      font-size: 15px;
+      margin-top: 5px;
     }
   }
 
@@ -186,20 +184,20 @@ form {
   input[type="submit"] {
     display: block;
     @include col(6);
-    margin: 0 auto; 
-    width: 300px; 
+    margin: 0 auto;
+    width: 300px;
   }
 
   #add_major_container {
     text-align: left;
-    margin-left: 165px; 
+    margin-left: 165px;
   }
 
   #add_major {
     font-size: 13px;
     cursor: pointer;
     color: $uc-blue;
-    font-family: $logo-font-family; 
+    font-family: $logo-font-family;
   }
 
   .remove_major {
