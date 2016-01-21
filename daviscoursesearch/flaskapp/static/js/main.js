@@ -89,10 +89,15 @@ var DCS = {
         update_btns[i].addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
       }
     },
+    fetch_instructor: function() {
+      var instructor = $("select[name='historical_data_seperate'").find('option:selected').text(); 
+    }, 
     _init: function() {
       this.wire_initial_cardset();
       $("#instructor_select").change(this.on_instructor_change.bind(this));
-    }
+      this.fetch_instructor(); 
+    }, 
+
   },
   results: {
     onFilterChange: function(e) {

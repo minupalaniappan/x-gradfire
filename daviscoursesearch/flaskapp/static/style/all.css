@@ -285,13 +285,6 @@ footer {
   padding-bottom: 20px;
   padding-left: 50px;
   padding-right: 50px; }
-  #instructor_analytics .instructor_seperate {
-    border-top: 1px solid #E0E0E0;
-    border-bottom: 1px solid #E0E0E0;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    margin-top: 15px;
-    margin-bottom: 15px; }
   #instructor_analytics .section-subtitle {
     font-size: 18px;
     color: #CCCCCC; }
@@ -304,6 +297,28 @@ footer {
     margin-bottom: 10px;
     max-width: 500px;
     display: inline-block; }
+  #instructor_analytics .instructor_seperate {
+    padding: 10px;
+    margin: 0;
+    border: 1px solid #ccc;
+    width: 200px;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: #fff;
+    margin-right: 20px;
+    background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+  #instructor_analytics .instructor_seperate select {
+    padding: 5px 8px;
+    width: 130%;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    background-image: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; }
+  #instructor_analytics .instructor_seperate select:focus {
+    outline: none; }
 
 .instructor_select_container {
   padding: 10px;

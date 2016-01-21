@@ -33,6 +33,7 @@
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+  console.log(window.COURSE); 
 </script>
 <section>
   <div id = "course-division">
@@ -111,39 +112,16 @@
 <section id="instructor_analytics">
   <p class="section-title">Analytics</p>
   <p class="section-subtitle">Get class data broken down by teacher</p>
-  {% for instructor in course['instructors']%} 
   <div class = "instructor_seperate">
-      <p class="instructor_header">{{ instructor }}</p>
-      <div class="instructor_select_container">
-        <select class="instructor_select" name="">
-          {% for index in course['grades'] %}
-            {% if index['instructor'] ==  instructor %}
-              {% if index['term_month'] == 1 %}
-                <option value="{{ index }}"> Fall, {{ index['term_year'] }} </option>
-              {% endif %}
-              {% if index['term_month'] == 2 %}
-                <option value="{{ index }}"> Winter, {{ index['term_year'] }} </option>
-              {% endif %}
-              {% if index['term_month'] == 3 %}
-                <option value="{{ index }}"> Spring, {{ index['term_year'] }} </option>
-              {% endif %}
-            {% endif %}
-          {% endfor %}
-        </select>
-        <div id = "grade_analytics_template" style = "display: none">
-          {{ teacher_card({}) }}
-        </div>
-        <div id = "grade_analytics_template_initial">
-          {% for grade in course['grades'] %}
-            {% if instructor == grade['instructor'] %}
-              {{ teacher_card(instructor) }}
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-
+    <select class="" name="historical_data_seperate">
+      {% for instructor in course['instructors'] %}
+        <option value="{{ instructor }}"> {{ instructor }} </option>
+      {% endfor %}
+    </select>
   </div>
-  {% endfor %}
+  <div class = "instructor_seperate">
+      <select name = "per_term_data"></select>
+  </div>
 </section>
 <script>
   window.chart_data = [];
