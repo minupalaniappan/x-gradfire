@@ -74,7 +74,7 @@ var DCS = {
       $("#section_list li").each(function() {
           $(this).remove();
       });
-      var selected_teacher = $( "#instructor_select option:selected" ).text();
+      var selected_teacher = $( "#section_instructor_select option:selected" ).text();
       selected_teacher = selected_teacher.slice(1, selected_teacher.length-1);
       for (var i = 0; i < window.COURSE['sections'].length; i++) {
         var section = window.COURSE['sections'][i];
@@ -90,13 +90,13 @@ var DCS = {
       }
     },
     fetch_instructor: function() {
-      var instructor = $("select[name='historical_data_seperate'").find('option:selected').text(); 
-    }, 
+      var instructor = $("select[name='historical_data_seperate'").find('option:selected').text();
+    },
     _init: function() {
       this.wire_initial_cardset();
-      $("#instructor_select").change(this.on_instructor_change.bind(this));
-      this.fetch_instructor(); 
-    }, 
+      $("#section_instructor_select").change(this.on_instructor_change.bind(this));
+      this.fetch_instructor();
+    },
 
   },
   results: {

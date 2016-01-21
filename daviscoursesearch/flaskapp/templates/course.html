@@ -85,7 +85,7 @@
   <div id="section_professor">
     <p class = "section-title">{{ course['sections']|length }} sections</p>
     <div class="instructor_select_container">
-      <select class="instructor_select" name="">
+      <select id="section_instructor_select" class="instructor_select" name="">
           <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['instructors'][0] }} </option>
           {% for instructor in course['instructors'] %}
             {% if loop.index != 1 %}
