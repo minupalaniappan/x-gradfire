@@ -76,8 +76,6 @@
   line-height: 1.5em;
   color: #8F8F8F;
   font-size: 18px;
-  padding-top: 15px;
-  padding-bottom: 15px;
 }
 
 #results_list {
@@ -90,11 +88,9 @@
 }
 
 #results_list > li {
-  padding: 15px 0;
   border-bottom: 1px solid #D9D9D9;
   list-style-type: none;
-  margin-bottom: 20px; 
-
+  padding: 15px 0;
   .course_identifier {
     font-size: 1.5em;
   }
