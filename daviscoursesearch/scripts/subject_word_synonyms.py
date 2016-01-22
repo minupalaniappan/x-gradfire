@@ -1,5 +1,5 @@
 SUBJECT_WORD_SYNONYMS = {
-
+    'engineer': 'engineering',
     'grad': 'graduate',
     'lvrmor': 'livermore',
     'aero': 'aerospace',
@@ -56,7 +56,8 @@ SUBJECT_WORD_SYNONYMS = {
     'grp': 'group',
     'vm': 'veterinary medicine',
     'math': 'mathematics',
-    'neurology': 'neurobiology'
+    'neurology': 'neurobiology',
+    'chicano': set(['chicana/o', 'chicana'])
 }
 
 for word, synonyms in SUBJECT_WORD_SYNONYMS.items():
