@@ -48,7 +48,7 @@ header {
       box-sizing: border-box;
       font-size: 12px;
       padding-left: 10px;
-      background-color: #E0E0E0;
+      background-color: rgba($uc-gray, 0.1)
     }
 
     #query_input:focus
@@ -63,7 +63,7 @@ header {
 }
 
 #searchform > select {
-    background: #E0E0E0;
+    background: rgba($uc-gray, 0.1);
     width: auto;
     font-size: 12px;
     height: 32px;

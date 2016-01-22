@@ -110,7 +110,7 @@ header {
       box-sizing: border-box;
       font-size: 12px;
       padding-left: 10px;
-      background-color: #E0E0E0; }
+      background-color: rgba(124, 126, 127, 0.1); }
     #search #query_input_container #query_input:focus {
       outline: none; }
 
@@ -118,7 +118,7 @@ header {
   width: 550px; }
 
 #searchform > select {
-  background: #E0E0E0;
+  background: rgba(124, 126, 127, 0.1);
   width: auto;
   font-size: 12px;
   height: 32px;
@@ -447,25 +447,7 @@ footer {
 .update_added_courses {
   font-weight: bold;
   font-size: 21px;
-  cursor: pointer;
-  color: white;
-  padding-left: 55px; }
-
-.add_btn {
-  width: 160px;
-  height: 35px;
-  background-color: #40DCB9;
-  border-radius: 2px;
-  border-bottom: 2px solid #29A68A;
-  padding-top: 15px; }
-
-.del_btn {
-  width: 160px;
-  height: 35px;
-  background-color: #D42C3D;
-  border-radius: 2px;
-  border-bottom: 2px solid #8A1D28;
-  padding-top: 15px; }
+  cursor: pointer; }
 
 #add_course_template, #del_course_template {
   display: none; }
