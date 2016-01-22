@@ -307,8 +307,7 @@ footer {
     border-radius: 3px;
     overflow: hidden;
     background-color: #fff;
-    margin-right: 20px;
-    background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+    margin-right: 20px; }
   #instructor_analytics .instructor_seperate select {
     padding: 5px 8px;
     width: 130%;
@@ -331,8 +330,7 @@ footer {
   overflow: hidden;
   background-color: #fff;
   float: right;
-  margin-right: 20px;
-  background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+  margin-right: 20px; }
 
 .instructor_select_container select {
   padding: 5px 8px;
@@ -625,8 +623,7 @@ form p {
     width: 120px;
     border-radius: 3px;
     overflow: hidden;
-    background-color: #fff;
-    background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+    background-color: #fff; }
   #main_form .major_select_container select {
     padding: 5px 8px;
     width: 130%;
@@ -784,8 +781,7 @@ form p {
       width: 120px;
       border-radius: 3px;
       overflow: hidden;
-      background-color: #fff;
-      background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+      background-color: #fff; }
     #major_form #main_form .major_select_container select {
       padding: 5px 8px;
       width: 130%;
@@ -988,8 +984,7 @@ form p {
     width: 120px;
     border-radius: 3px;
     overflow: hidden;
-    background-color: #fff;
-    background: #fff url("http://www.scottgood.com/jsg/blog.nsf/images/arrowdown.gif") no-repeat 90% 50%; }
+    background-color: #fff; }
   #main_form .major_select_container select {
     padding: 5px 8px;
     width: 130%;
