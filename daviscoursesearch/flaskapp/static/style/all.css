@@ -289,7 +289,8 @@ footer {
   padding-right: 50px; }
   #instructor_analytics .select_container {
     display: inline-block;
-    vertical-align: middle; }
+    vertical-align: middle;
+    float: right; }
   #instructor_analytics .title_container {
     display: inline-block;
     max-width: 500px;
@@ -307,16 +308,17 @@ footer {
     max-width: 500px;
     display: inline-block; }
   #instructor_analytics .instructor_seperate {
-    padding: 10px;
+    padding: 4px;
     margin: 0;
     border: 1px solid #ccc;
     width: 200px;
     border-radius: 3px;
     overflow: hidden;
     background-color: #fff;
-    margin-right: 20px; }
+    margin-right: 20px;
+    margin-bottom: 5px; }
   #instructor_analytics .instructor_seperate select {
-    padding: 5px 8px;
+    padding: 5px 5px;
     width: 130%;
     border: none;
     box-shadow: none;
