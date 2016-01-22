@@ -98,11 +98,11 @@
   </div>
 </section>
 <section id="instructor_analytics">
-  <div class = "title_container"> 
+  <div class = "title_container">
     <p class="section-title">Analytics</p>
     <p class="section-subtitle">Get class data broken down by teacher</p>
   </div>
-  <div class = "select_container"> 
+  <div class = "select_container">
     <div class = "instructor_seperate">
       <select id = "select_teacher_per_term_data" name="historical_data_seperate">
         {% for instructor in course['instructors'] %}
@@ -113,11 +113,11 @@
     <div class = "instructor_seperate">
         <select id = "per_term_data" name = "fetch_per_term_data"></select>
     </div>
-  </div> 
+  </div>
   <div class = "analytics_container">
-    <div class = "data_section" id = "grade_spread">     
+    <div class = "data_section" id = "grade_spread">
     </div>
-    <div class = "data_section" id = "enrollment">  
+    <div class = "data_section" id = "enrollment">
     </div>
   </div>
 </section>
@@ -144,7 +144,7 @@
   {% for grade_samples in course['grades'] %}
     {{ grade_samples['avg_letter_grade'] }}
     <div style="width: 50%">
-      {{ grade_samples['term_year'] ~ ' - ' ~ grade_samples['term_month'] ~ ' - ' ~ grade_samples['instructor'] }}
+      {{ grade_samples['instructor'] }}
       <canvas id="canvas_{{ loop.index - 1 }}" height="450" width="600"></canvas>
     </div>
 
