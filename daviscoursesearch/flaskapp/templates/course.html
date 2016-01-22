@@ -33,6 +33,7 @@
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+  console.log(window.COURSE);
 </script>
 <section id="course_summary">
   <div id="course_id">
@@ -110,11 +111,14 @@
       </select>
     </div>
     <div class = "instructor_seperate">
-        <select id = "per_term_data"></select>
+        <select id = "per_term_data" name = "fetch_per_term_data"></select>
     </div>
   </div> 
-  <div>
-    
+  <div class = "analytics_container">
+    <div class = "data_section" id = "grade_spread">     
+    </div>
+    <div class = "data_section" id = "enrollment">  
+    </div>
   </div>
 </section>
 <section id="grades">

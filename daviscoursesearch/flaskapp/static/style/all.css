@@ -295,6 +295,9 @@ footer {
     display: inline-block;
     max-width: 500px;
     vertical-align: text-bottom; }
+  #instructor_analytics .analytics_container .data_section {
+    display: inline-block;
+    padding: 5px; }
   #instructor_analytics .section-subtitle {
     font-size: 18px;
     color: #CCCCCC; }
