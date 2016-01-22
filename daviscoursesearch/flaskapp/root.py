@@ -47,8 +47,10 @@ def url_toggle_filter(filter_name, default=False):
 
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
-def template_context(user_meta=None):
-    if 'term_year' in request.args:
+def template_context(user_meta=None, term_year=None, term_month=None):
+    if term_year and term_month:
+        session['term_year'], session['term_month'] = (term_year, term_month)
+    elif 'term_year' in request.args and 'term_month' in request.args:
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
     elif not session.get('term_year'):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
@@ -303,7 +305,9 @@ def course(term_year=None, session=None, subject=None, number=None):
     course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
     course_detail['json'] = json.dumps(stringify_course_for_json(course_detail))
     try:
-        return render_template('course.html', course=course_detail, **template_context())
+        return render_template('course.html',
+            course=course_detail,
+            **template_context(term_year=term_year, term_month=term_month))
     except StopIteration:
         # TODO return 404
         pass
@@ -408,3 +412,7 @@ def schedule():
     context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
     context['time_range_for_sections'] = time_range_for_sections
     return render_template('schedule.html', **context)
+
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html', **template_context())
