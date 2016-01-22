@@ -47,8 +47,9 @@ def send_verification_email(email, name, user_id, code):
   message.set_subject('Verify your account')
   message.set_html(
     """
-    <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">Verify email</a>
-    """.format(user_id, quote_plus(code)))
+    {},
+    Thank you for signing up for Discourse. Please <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">click here to verify your email</a>.
+    """.format(name, user_id, quote_plus(code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
 
@@ -89,8 +90,10 @@ def send_reset_email(email):
   message.add_to('{} <{}>'.format(user_meta['name'], email))
   message.set_subject('Reset your password')
   message.set_html("""
-    <a href="http://daviscourse.club:5000/reset_password?id={}&c={}">Reset your password</a>
-    """.format(user_id, quote_plus(reset_code)))
+    Someone has requested a password reset on Discourse for {}. If you did not do so, please ignore this email.
+
+    <a href="http://daviscourse.club:5000/reset_password?id={}&c={}">Click here to reset your password</a>
+    """.format(user_id, quote_plus(email, reset_code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
 
