@@ -17,46 +17,45 @@ form {
       padding-bottom: 5px;
 }
 
-#padded_content {
-  background-color: #F7F7F7;
-  padding-top: 50px;
-  padding-bottom: 50px;
-  .upper-description {
-    font-size: 21px;
-    color: #404040;
-    text-align: center;
-    padding-bottom: 20px;
-  }
-  .sub-description {
-    font-size: 18px;
-    color: #B0B0B0;
-    text-align: center;
-    padding-bottom: 20px;
-  }
-  .upload_container {
-    width: 500px;
-    margin: 0 auto;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #C9C9C9;
-    border-radius: 3px;
-  }
-  #transcript_upload{
-    width: 540px;
-    height: 50px;
-    border-radius: 3px;
-    border: 1px solid #DBDBDB;
-    color: #8C8C8C;
-  }
-  #transcript_upload:focus {
-    outline: none;
-  }
-  #transcript_form{
-    width:540px;
-    margin: 0 auto;
-    margin-top: 40px;
-  }
+.upper-description {
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
+  padding-bottom: 20px;
 }
+
+.sub-description {
+  font-size: 18px;
+  color: #B0B0B0;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.upload_container {
+  width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #C9C9C9;
+  border-radius: 3px;
+}
+
+#transcript_upload{
+  width: 540px;
+  height: 50px;
+  border-radius: 3px;
+  border: 1px solid #DBDBDB;
+  color: #8C8C8C;
+}
+#transcript_upload:focus {
+  outline: none;
+}
+#transcript_form{
+  width:540px;
+  margin: 0 auto;
+  margin-top: 40px;
+}
+
 .signup_submit {
     border: none;
     border-bottom: 2px solid #004f58;
@@ -71,7 +70,6 @@ form {
     margin-top: 10px;
 }
 #main_form {
-
   #remember {
     font-size: 18px;
     padding-bottom: 5px;

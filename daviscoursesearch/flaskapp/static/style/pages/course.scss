@@ -85,25 +85,19 @@
     outline: none;
 }
 #course_sections {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 50px;
   #section_professor {
     width: 100%;
     padding-bottom: 20px;
   }
 }
 
-#course_stats {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 40px;
-  div {
-    width: auto;
+#course_meta {
+  .course_meta_item {
+    @include col(4);
+    float: left;
+    text-align: center;
     display: inline-block;
-    padding: 10px;
-    height: auto;
-    font-size: 19px;
+    font-size: 18px;
     color: #808080;
     span {
       font-family: $logo-font-family;
@@ -113,12 +107,15 @@
       display: inline-block;
     }
   }
+  @extend .clearfix;
 }
 
 #course_content {
   padding: 0px;
-  section:first-child {
+  section {
+    padding: 20px 20px;
   }
+
   section, #user_meta {
     border-bottom: 1px solid #BFBFBF;
   }
@@ -126,8 +123,6 @@
 
 #course_summary {
   @extend .clearfix;
-  padding-top: 30px;
-  padding-bottom: 30px;
 }
 
 #course_title_desc {
@@ -168,8 +163,8 @@
 
 #course_title_desc {
   #subdescription {
-    font-size: 20px;
-    line-height: 1.5em;
+    font-size: 16px;
+    line-height: 1.2em;
     color: #A7A7A7;
     text-align: left;
     padding-left: 70px;

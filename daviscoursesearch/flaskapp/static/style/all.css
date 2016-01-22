@@ -49,7 +49,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_summary:after, #main_form .form_row:after, #major_form #main_form .form_row:after {
+.clearfix:after, header:after, #course_meta:after, #course_summary:after, #main_form .form_row:after, #major_form #main_form .form_row:after {
   content: "";
   display: table;
   clear: both; }
@@ -348,39 +348,29 @@ footer {
 .instructor_select_container select:focus {
   outline: none; }
 
-#course_sections {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 50px; }
-  #course_sections #section_professor {
-    width: 100%;
-    padding-bottom: 20px; }
+#course_sections #section_professor {
+  width: 100%;
+  padding-bottom: 20px; }
 
-#course_stats {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 40px; }
-  #course_stats div {
-    width: auto;
-    display: inline-block;
-    padding: 10px;
-    height: auto;
-    font-size: 19px;
-    color: #808080; }
-    #course_stats div span {
-      font-family: "Proxima-SemiBold", sans-serif;
-      display: inline-block; }
-    #course_stats div p {
-      display: inline-block; }
+#course_meta .course_meta_item {
+  width: 33.33333%;
+  float: left;
+  text-align: center;
+  display: inline-block;
+  font-size: 18px;
+  color: #808080; }
+  #course_meta .course_meta_item span {
+    font-family: "Proxima-SemiBold", sans-serif;
+    display: inline-block; }
+  #course_meta .course_meta_item p {
+    display: inline-block; }
 
 #course_content {
   padding: 0px; }
+  #course_content section {
+    padding: 20px 20px; }
   #course_content section, #course_content #user_meta {
     border-bottom: 1px solid #BFBFBF; }
-
-#course_summary {
-  padding-top: 30px;
-  padding-bottom: 30px; }
 
 #course_title_desc {
   max-width: 900px;
@@ -414,8 +404,8 @@ footer {
 #course_title_desc {
   width: 83.33333%; }
   #course_title_desc #subdescription {
-    font-size: 20px;
-    line-height: 1.5em;
+    font-size: 16px;
+    line-height: 1.2em;
     color: #A7A7A7;
     text-align: left;
     padding-left: 70px;
@@ -568,39 +558,40 @@ form p {
   margin-top: 5px;
   padding-bottom: 5px; }
 
-#padded_content {
-  background-color: #F7F7F7;
-  padding-top: 50px;
-  padding-bottom: 50px; }
-  #padded_content .upper-description {
-    font-size: 21px;
-    color: #404040;
-    text-align: center;
-    padding-bottom: 20px; }
-  #padded_content .sub-description {
-    font-size: 18px;
-    color: #B0B0B0;
-    text-align: center;
-    padding-bottom: 20px; }
-  #padded_content .upload_container {
-    width: 500px;
-    margin: 0 auto;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #C9C9C9;
-    border-radius: 3px; }
-  #padded_content #transcript_upload {
-    width: 540px;
-    height: 50px;
-    border-radius: 3px;
-    border: 1px solid #DBDBDB;
-    color: #8C8C8C; }
-  #padded_content #transcript_upload:focus {
-    outline: none; }
-  #padded_content #transcript_form {
-    width: 540px;
-    margin: 0 auto;
-    margin-top: 40px; }
+.upper-description {
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
+  padding-bottom: 20px; }
+
+.sub-description {
+  font-size: 18px;
+  color: #B0B0B0;
+  text-align: center;
+  padding-bottom: 20px; }
+
+.upload_container {
+  width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #C9C9C9;
+  border-radius: 3px; }
+
+#transcript_upload {
+  width: 540px;
+  height: 50px;
+  border-radius: 3px;
+  border: 1px solid #DBDBDB;
+  color: #8C8C8C; }
+
+#transcript_upload:focus {
+  outline: none; }
+
+#transcript_form {
+  width: 540px;
+  margin: 0 auto;
+  margin-top: 40px; }
 
 .signup_submit {
   border: none;
@@ -733,39 +724,35 @@ form p {
     font-size: 15px;
     margin-top: 5px;
     padding-bottom: 5px; }
-  #major_form #padded_content {
-    background-color: #F7F7F7;
-    padding-top: 50px;
-    padding-bottom: 50px; }
-    #major_form #padded_content .upper-description {
-      font-size: 21px;
-      color: #404040;
-      text-align: center;
-      padding-bottom: 20px; }
-    #major_form #padded_content .sub-description {
-      font-size: 18px;
-      color: #B0B0B0;
-      text-align: center;
-      padding-bottom: 20px; }
-    #major_form #padded_content .upload_container {
-      width: 500px;
-      margin: 0 auto;
-      padding: 30px;
-      background-color: white;
-      border: 1px solid #C9C9C9;
-      border-radius: 3px; }
-    #major_form #padded_content #transcript_upload {
-      width: 540px;
-      height: 50px;
-      border-radius: 3px;
-      border: 1px solid #DBDBDB;
-      color: #8C8C8C; }
-    #major_form #padded_content #transcript_upload:focus {
-      outline: none; }
-    #major_form #padded_content #transcript_form {
-      width: 540px;
-      margin: 0 auto;
-      margin-top: 40px; }
+  #major_form .upper-description {
+    font-size: 21px;
+    color: #404040;
+    text-align: center;
+    padding-bottom: 20px; }
+  #major_form .sub-description {
+    font-size: 18px;
+    color: #B0B0B0;
+    text-align: center;
+    padding-bottom: 20px; }
+  #major_form .upload_container {
+    width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #C9C9C9;
+    border-radius: 3px; }
+  #major_form #transcript_upload {
+    width: 540px;
+    height: 50px;
+    border-radius: 3px;
+    border: 1px solid #DBDBDB;
+    color: #8C8C8C; }
+  #major_form #transcript_upload:focus {
+    outline: none; }
+  #major_form #transcript_form {
+    width: 540px;
+    margin: 0 auto;
+    margin-top: 40px; }
   #major_form .signup_submit {
     border: none;
     border-bottom: 2px solid #004f58;
@@ -934,39 +921,40 @@ form p {
   margin-top: 5px;
   padding-bottom: 5px; }
 
-#padded_content {
-  background-color: #F7F7F7;
-  padding-top: 50px;
-  padding-bottom: 50px; }
-  #padded_content .upper-description {
-    font-size: 21px;
-    color: #404040;
-    text-align: center;
-    padding-bottom: 20px; }
-  #padded_content .sub-description {
-    font-size: 18px;
-    color: #B0B0B0;
-    text-align: center;
-    padding-bottom: 20px; }
-  #padded_content .upload_container {
-    width: 500px;
-    margin: 0 auto;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #C9C9C9;
-    border-radius: 3px; }
-  #padded_content #transcript_upload {
-    width: 540px;
-    height: 50px;
-    border-radius: 3px;
-    border: 1px solid #DBDBDB;
-    color: #8C8C8C; }
-  #padded_content #transcript_upload:focus {
-    outline: none; }
-  #padded_content #transcript_form {
-    width: 540px;
-    margin: 0 auto;
-    margin-top: 40px; }
+.upper-description {
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
+  padding-bottom: 20px; }
+
+.sub-description {
+  font-size: 18px;
+  color: #B0B0B0;
+  text-align: center;
+  padding-bottom: 20px; }
+
+.upload_container {
+  width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #C9C9C9;
+  border-radius: 3px; }
+
+#transcript_upload {
+  width: 540px;
+  height: 50px;
+  border-radius: 3px;
+  border: 1px solid #DBDBDB;
+  color: #8C8C8C; }
+
+#transcript_upload:focus {
+  outline: none; }
+
+#transcript_form {
+  width: 540px;
+  margin: 0 auto;
+  margin-top: 40px; }
 
 .signup_submit {
   border: none;
