@@ -20,13 +20,19 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
+@app.before_request
+def ensure_verified_session():
+    if request.cookies.get('token') and request.cookies.get('user_id'):
+        session['token'] = request.cookies['token']
+        session['user_id'] = request.cookies['user_id']
+
+    if not verify_session(session.get('user_id'), session.get('token')):
+        del session['token']
+        del session['user_id']
+
 def auth_required(func):
     @wraps(func)
     def verify_auth(*args, **kwargs):
-        if request.cookies.get('token') and request.cookies.get('user_id'):
-            session['token'] = request.cookies['token']
-            session['user_id'] = request.cookies['user_id']
-
         if not verify_session(session.get('user_id'), session.get('token')):
             session.clear()
             return redirect(url_for('login'))
