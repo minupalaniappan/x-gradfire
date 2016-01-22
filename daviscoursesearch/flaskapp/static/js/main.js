@@ -138,16 +138,6 @@ var DCS = {
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
         for (section_grade in window.COURSE['grades']){
-          
-
-          console.log(instructor.substring(1, instructor.length-1)); 
-          console.log(window.COURSE['grades'][section_grade]['instructor']); 
-          console.log(term.val()); 
-          console.log(window.COURSE['grades'][section_grade]['term_month']); 
-          console.log(term.text().substring(term.text().length-4, term.text().length)); 
-          console.log(window.COURSE['grades'][section_grade]['term_year']); 
-
-
           if(flag && instructor.substring(1, instructor.length-1) === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
               $('#grade_spread').append("<p>Average grade: " + window.COURSE['grades'][section_grade]['avg_letter_grade'] + "</p>");
               flag = false; 
@@ -155,7 +145,6 @@ var DCS = {
           }
         }
       }
-
     },
     _init: function() {
       this.wire_initial_cardset();
