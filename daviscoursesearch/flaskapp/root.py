@@ -27,8 +27,7 @@ def ensure_verified_session():
         session['user_id'] = request.cookies['user_id']
 
     if not verify_session(session.get('user_id'), session.get('token')):
-        del session['token']
-        del session['user_id']
+        session.clear()
 
 def auth_required(func):
     @wraps(func)
