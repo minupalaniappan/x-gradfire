@@ -12,12 +12,19 @@
   padding-bottom: 20px;
   padding-left: 50px;
   padding-right: 50px;
-
+  .select_container {
+    display: inline-block; 
+    vertical-align: middle; 
+  }
+  .title_container {
+    display: inline-block; 
+    max-width: 500px; 
+    vertical-align: text-bottom; 
+  }
   .section-subtitle {
     font-size: 18px;
     color: #CCCCCC;
   }
-
   .instructor_header {
     font-size: 22px;
     color: #575757;

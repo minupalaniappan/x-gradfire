@@ -287,6 +287,13 @@ footer {
   padding-bottom: 20px;
   padding-left: 50px;
   padding-right: 50px; }
+  #instructor_analytics .select_container {
+    display: inline-block;
+    vertical-align: middle; }
+  #instructor_analytics .title_container {
+    display: inline-block;
+    max-width: 500px;
+    vertical-align: text-bottom; }
   #instructor_analytics .section-subtitle {
     font-size: 18px;
     color: #CCCCCC; }

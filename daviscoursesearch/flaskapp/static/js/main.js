@@ -89,13 +89,38 @@ var DCS = {
         update_btns[i].addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
       }
     },
-    fetch_instructor: function() {
+    populateTerm: function() {
+      $('#per_term_data').find('option').remove().end();
       var instructor = $("select[name='historical_data_seperate'").find('option:selected').text();
+      for (grade in window.COURSE['grades']) {
+        if(window.COURSE['grades'][grade]['instructor'] === instructor.substring(1, instructor.length-1)){
+          var quarter_grade = window.COURSE['grades'][grade]; 
+          switch(quarter_grade['term_month']) {
+            case 10: 
+              quarter_grade['term_month'] = "Fall"; 
+              break; 
+            case 1: 
+              quarter_grade['term_month'] = "Winter";
+              break; 
+            case 3: 
+              quarter_grade['term_month'] = "Spring";
+              break; 
+            default: 
+              quarter_grade['term_month'] = null;
+              break; 
+          }
+          $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_year']).text(quarter_grade['term_month'] + ", " + quarter_grade['term_year'])); 
+        }
+      }
+      if (!$("#per_term_data option").length) {
+        $('#per_term_data').append($("<option></option>").attr("value", null).text("NO DATA")); 
+      }
     },
     _init: function() {
       this.wire_initial_cardset();
+      this.populateTerm(); 
       $("#section_instructor_select").change(this.on_instructor_change.bind(this));
-      this.fetch_instructor();
+      $("#select_teacher_per_term_data").change(this.populateTerm.bind(this));
     },
 
   },
