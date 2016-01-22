@@ -1,12 +1,14 @@
 {% set period_minutes = 30 %}
-{% set row_height = period_minutes %}
+{% set row_height = 37 %}
 
 {% macro sections_on_day_and_time(sections, day, time) %}
   {% for section in sections %}
     {% for meeting in section['meetings'] %}
       {% if day in meeting['days'] and meeting['start_time_minutes'] >= time and meeting['start_time_minutes'] < time + period_minutes %}
         {% set meeting_duration = meeting['end_time_minutes'] - meeting['start_time_minutes'] %}
-        <div class="meeting" style="height: {{ row_height * (meeting_duration / period_minutes) }}px">
+        {% set meeting_offset = meeting['start_time_minutes'] - time %}
+        <div class="meeting" style="height: {{ row_height * (meeting_duration / period_minutes) }}px;
+          margin-top: {{ row_height * (meeting_offset / period_minutes) }}px">
           <div class="meeting_metadata">
             <p class="meeting_section">
               {{ section['subject'] ~ ' ' ~ section['number'] ~ ' ' ~ section['section']}}
