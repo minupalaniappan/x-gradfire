@@ -5,6 +5,7 @@
   {% endif %}
   <form action="/login" method="POST" id="main_form">
     <p class = "upper-description">Sign in</p>
+    {% include 'common/errors.html' %}
     <p class = "sub-description">Welcome back to Discourse</p>
     <div class="form_row">
       <label class="label_leftalign" for="email"></label>
@@ -14,17 +15,17 @@
       <label class="label_leftalign" for="password"></label>
       <input type="password" name="password" placeholder = "Password" class = "login-input"/>
     </div>
-    <div class="form_row" style = "padding-top: 10px;">
+    <div class="form_row">
       <input type="checkbox" name="remember_me" checked />
       <label class="label_leftalign"for="remember_me" id = "remember">Keep me logged in</label>
     </div>
      <div class="form_row" id="forgot_password">
       <a href="/send_password_reset">Forgot password</a>
     </div>
-    <div class="form_row" style = "width: 300px">
+    <div class="form_row">
       <input type="submit" class = "signup_submit" value = "Login"/>
     </div>
-   
+
   </form>
 </div>
 {% include 'footer.html' %}

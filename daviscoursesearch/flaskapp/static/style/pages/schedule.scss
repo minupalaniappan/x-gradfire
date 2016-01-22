@@ -23,24 +23,15 @@ $schedule-cell-padding: 10px;
       position: relative
     }
 
-    .meeting:before { // For vertical alignment within cell
-      display: inline-block;
-      vertical-align: middle;
-      height: 100%;
-      content: "";
-    }
-
     .meeting {
       z-index: 2;
       background-color: rgba($uc-blue, 0.1);
       position: absolute;
-      width: 100%;
+      width: 33%;
       box-sizing: border-box;
+      padding-top: 10px;
       .meeting_metadata {
-        display: inline-block;
         text-align: center;
-        vertical-align: middle;
-        width: 95%;
       }
     }
   }

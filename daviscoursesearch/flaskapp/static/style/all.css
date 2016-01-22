@@ -535,11 +535,10 @@ footer {
 #forgot_password {
   text-align: center; }
 
-form p {
+form {
   font-size: 21px;
   color: #404040;
-  text-align: center;
-  padding-top: 20px; }
+  text-align: center; }
 
 .login-input {
   width: 400px;
@@ -554,7 +553,7 @@ form p {
   font-size: 21px;
   color: #404040;
   text-align: center;
-  padding-bottom: 20px; }
+  padding-bottom: 10px; }
 
 .sub-description {
   font-size: 18px;
@@ -638,6 +637,8 @@ form p {
     width: 100%; }
     #main_form .form_row input {
       float: left; }
+    #main_form .form_row input[type=submit] {
+      float: none; }
   #main_form #forgot_password {
     padding-bottom: 5px; }
   #main_form #forgot_password > a {
@@ -702,11 +703,10 @@ form p {
 #major_form {
   width: 500px;
   margin: 0 auto; }
-  #major_form form p {
+  #major_form form {
     font-size: 21px;
     color: #404040;
-    text-align: center;
-    padding-top: 20px; }
+    text-align: center; }
   #major_form .login-input {
     width: 400px;
     padding: 10px;
@@ -719,7 +719,7 @@ form p {
     font-size: 21px;
     color: #404040;
     text-align: center;
-    padding-bottom: 20px; }
+    padding-bottom: 10px; }
   #major_form .sub-description {
     font-size: 18px;
     color: #B0B0B0;
@@ -796,6 +796,8 @@ form p {
       width: 100%; }
       #major_form #main_form .form_row input {
         float: left; }
+      #major_form #main_form .form_row input[type=submit] {
+        float: none; }
     #major_form #main_form #forgot_password {
       padding-bottom: 5px; }
     #major_form #main_form #forgot_password > a {
@@ -877,30 +879,22 @@ form p {
     box-sizing: border-box; }
     #schedule_table .meeting_cell .meetings_container {
       position: relative; }
-    #schedule_table .meeting_cell .meeting:before {
-      display: inline-block;
-      vertical-align: middle;
-      height: 100%;
-      content: ""; }
     #schedule_table .meeting_cell .meeting {
       z-index: 2;
       background-color: rgba(18, 149, 216, 0.1);
       position: absolute;
-      width: 100%;
-      box-sizing: border-box; }
+      width: 33%;
+      box-sizing: border-box;
+      padding-top: 10px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata {
-        display: inline-block;
-        text-align: center;
-        vertical-align: middle;
-        width: 95%; }
+        text-align: center; }
   #schedule_table td, #schedule_table th {
     border: 1px solid black; }
 
-form p {
+form {
   font-size: 21px;
   color: #404040;
-  text-align: center;
-  padding-top: 20px; }
+  text-align: center; }
 
 .login-input {
   width: 400px;
@@ -915,7 +909,7 @@ form p {
   font-size: 21px;
   color: #404040;
   text-align: center;
-  padding-bottom: 20px; }
+  padding-bottom: 10px; }
 
 .sub-description {
   font-size: 18px;
@@ -999,6 +993,8 @@ form p {
     width: 100%; }
     #main_form .form_row input {
       float: left; }
+    #main_form .form_row input[type=submit] {
+      float: none; }
   #main_form #forgot_password {
     padding-bottom: 5px; }
   #main_form #forgot_password > a {

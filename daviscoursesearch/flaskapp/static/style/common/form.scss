@@ -1,10 +1,7 @@
 form {
-  p {
-    font-size: 21px;
-    color: #404040;
-    text-align: center;
-    padding-top: 20px;
-  }
+  font-size: 21px;
+  color: #404040;
+  text-align: center;
 }
 
 .login-input {
@@ -21,7 +18,7 @@ form {
   font-size: 21px;
   color: #404040;
   text-align: center;
-  padding-bottom: 20px;
+  padding-bottom: 10px;
 }
 
 .sub-description {
@@ -123,6 +120,9 @@ form {
 
     input {
       float: left;
+    }
+    input[type=submit] {
+      float: none;
     }
 
   }
