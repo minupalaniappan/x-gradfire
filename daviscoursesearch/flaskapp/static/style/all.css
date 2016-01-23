@@ -883,7 +883,7 @@ form {
       z-index: 2;
       background-color: rgba(18, 149, 216, 0.1);
       position: absolute;
-      width: 33%;
+      width: 100%;
       box-sizing: border-box;
       padding-top: 10px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata {
