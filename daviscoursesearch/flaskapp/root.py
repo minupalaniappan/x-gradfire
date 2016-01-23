@@ -6,7 +6,7 @@ from .utils.student_utils import reset_password, verify_reset_code, send_reset_e
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
-from .utils.template_utils import time_range_for_sections
+from .utils.template_utils import sections_by_time_and_day
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
 import json
@@ -266,7 +266,7 @@ def login():
             return establish_user_session(user_id_by_email(email), response,
                 remember_me=request.form['remember_me'])
         else:
-             return render_template('login.html', **template_context())
+             return render_template('login.html', errors=['Incorrect email or password'], **template_context())
 
 @app.route("/search")
 def search():
@@ -415,8 +415,7 @@ def schedule():
             meeting['conflicts'] = list() # For JS post-processing
 
     context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
-    context['time_range_for_sections'] = time_range_for_sections
-    return render_template('schedule.html', **context)
+    return render_template('schedule.html', sections_by_time_and_day=sections_by_time_and_day, **context)
 
 @app.route('/privacy')
 def privacy():
