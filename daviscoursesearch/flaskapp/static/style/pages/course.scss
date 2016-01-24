@@ -13,19 +13,19 @@
   padding-left: 50px;
   padding-right: 50px;
   .select_container {
-    display: inline-block; 
-    vertical-align: middle; 
-    float: right; 
+    display: inline-block;
+    vertical-align: middle;
+    float: right;
   }
   .title_container {
-    display: inline-block; 
-    max-width: 500px; 
-    vertical-align: text-bottom; 
+    display: inline-block;
+    max-width: 500px;
+    vertical-align: text-bottom;
   }
   .analytics_container{
     .data_section {
-      display: inline-block; 
-      padding: 5px; 
+      display: inline-block;
+      padding: 5px;
     }
   }
   .section-subtitle {
@@ -51,7 +51,7 @@
     overflow: hidden;
     background-color: #fff;
     margin-right: 20px;
-    margin-bottom: 5px; 
+    margin-bottom: 5px;
   }
 
     .instructor_seperate select {
@@ -241,4 +241,11 @@
 
 #add_course_template, #del_course_template {
   display: none
+}
+
+#enrollment_canvas {
+  display: block;
+  @include col(6);
+  height: 300px;
+  margin: 0 auto;
 }

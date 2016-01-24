@@ -457,6 +457,12 @@ footer {
 #add_course_template, #del_course_template {
   display: none; }
 
+#enrollment_canvas {
+  display: block;
+  width: 50%;
+  height: 300px;
+  margin: 0 auto; }
+
 /* Common */
 .profile_heading {
   font-family: 'Proxima-SemiBold'; }
@@ -870,7 +876,7 @@ form {
     width: 16.67%;
     padding: 10px; }
   #schedule_table .time_cell {
-    height: 10px;
+    height: 20px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;

@@ -274,6 +274,16 @@ def normalize_section_meetings(section):
   section['meetings_sorted_time'] = sorted(section['meetings'], key=lambda meeting: meeting['start_time_minutes'])
   return section
 
+def live_enrollment_samples_for_course(term_year, term_month, subject, number):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT timestamp, available_seats, enrolled_seats FROM courses_enrollment
+    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s""",
+    (term_year, term_month, subject, number))
+
+  return [{'timestamp': row[0],
+    'available_seats': row[1],
+    'enrolled_seats': row[2]} for row in cur.fetchall()]
+
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
@@ -287,7 +297,10 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
-
+  course['live_enrollment'] = live_enrollment_samples_for_course(course['term_year'],
+    course['term_month'],
+    course['subject'],
+    course['number'])
   return course
 
 def get_courses(**filters):

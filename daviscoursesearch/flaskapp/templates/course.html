@@ -30,10 +30,6 @@
   </li>
 {% endmacro %}
 
-<script type="text/javascript">
-  window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
-  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
-</script>
 <section id="course_summary">
   <div id="course_id">
     <p>{{ course['subject'] }}</p>
@@ -96,6 +92,10 @@
     </ul>
   </div>
 </section>
+<section id="enrollment">
+  <p class="section-title">Live Enrollment</p>
+  <canvas id="enrollment_canvas"></canvas>
+</section>
 <section id="instructor_analytics">
   <div class = "title_container">
     <p class="section-title">Analytics</p>
@@ -122,4 +122,8 @@
     </div>
   </div>
 </section>
+<script type="text/javascript">
+  window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+</script>
 {% include 'footer.html' %}
