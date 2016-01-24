@@ -116,7 +116,7 @@ var DCS = {
           $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year'])); 
           for (section_grade in window.COURSE['grades']){
             if(flag && instructor.substring(1, instructor.length-1) === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
-              $('#grade_spread').append("<p>Average grade: " + window.COURSE['grades'][section_grade]['avg_letter_grade'] + "</p>");
+              this.populateTerm(); 
               flag = false;  
               //$('#enrollment').append($("<option></option>").attr("value", null).text("NO DATA"));
             }
@@ -126,6 +126,7 @@ var DCS = {
       if (!$("#per_term_data option").length) {
         $('#per_term_data').append($("<option></option>").attr("value", null).text("NO DATA")); 
         $('#grade_spread').append("<p>No data, sorry!</p>");
+        $('#display_grade_spread').remove();
       }
     },
     populateTerm: function() {
@@ -145,10 +146,47 @@ var DCS = {
           }
         }
       }
+      this.loadGraph(); 
     },
+    loadGraph: function() {
+        $('#display_grade_spread').remove();
+        $('.canvas_map').append('<canvas id="display_grade_spread" height="450" width="600"></canvas>'); 
+        var instructor = $("#select_teacher_per_term_data option:selected").text();
+        instructor = instructor.substring(1, instructor.length-1);  
+        var term_spec = $("select[name='fetch_per_term_data'").find('option:selected'); 
+        var term = term_spec.val();
+        var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length); 
+        for (grade_spread in window.COURSE['grades']){
+          if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
+              var grade_letters = window.COURSE['grades'][grade_spread]['letters'];
+              var barChartData = {
+                labels : grade_letters,
+                datasets : [
+                  {
+                    fillColor : "rgba(18, 149, 216, 0.1)" ,
+                    strokeColor : "rgba(220,220,220,0.8)",
+                    highlightFill: "rgba(220,220,220,0.75)",
+                    highlightStroke: "rgba(220,220,220,1)",
+                    data : window.COURSE['grades'][grade_spread]['counts']
+                  },
+                ],
+                highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
+              };
+              var ctx = $("#display_grade_spread").get(0).getContext("2d");
+              var finalspread = new Chart(ctx).Bar(barChartData, {
+                responsive : true,
+                scaleLabel: "<%=value%>%",
+                barStrokeWidth: 1
+              });
+              var avg_bar_idx = barChartData['highlightLetterIdx'];
+              finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
+              finalspread.update();
+          }
+        }
+    }, 
     _init: function() {
       this.wire_initial_cardset();
-      this.populateTeacher(); 
+      this.populateTeacher();
       $("#section_instructor_select").change(this.on_instructor_change.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));

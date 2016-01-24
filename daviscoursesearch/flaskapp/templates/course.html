@@ -33,7 +33,6 @@
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
-  console.log(window.COURSE);
 </script>
 <section id="course_summary">
   <div id="course_id">
@@ -119,52 +118,8 @@
     </div>
     <div class = "data_section" id = "enrollment">
     </div>
-  </div>
-</section>
-<section id="grades">
-  <script>
-    window.chart_data = [];
-    window.charts = [];
-    window.onload = function() {
-      for(var i = 0; i < window.chart_data.length; i++) {
-        var id = 'canvas_' + i;
-        var ctx = document.getElementById(id).getContext("2d");
-        var chart_data = window.chart_data[i];
-        window.charts[i] = new Chart(ctx).Bar(chart_data, {
-          responsive : true,
-          scaleLabel: "<%=value%>%",
-          barStrokeWidth: 1
-        });
-        var avg_bar_idx = chart_data['highlightLetterIdx'];
-        window.charts[i].datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
-        window.charts[i].update();
-      }
-    }
-  </script>
-  {% for grade_samples in course['grades'] %}
-    {{ grade_samples['avg_letter_grade'] }}
-    <div style="width: 50%">
-      {{ grade_samples['instructor'] }}
-      <canvas id="canvas_{{ loop.index - 1 }}" height="450" width="600"></canvas>
+    <div style="width: 50%" class = "canvas_map">
     </div>
-
-    <script>
-    var grade_letters = ['{{ "', '".join(grade_samples["letters"])|safe }}'];
-    var barChartData = {
-      labels : grade_letters,
-      datasets : [
-        {
-          fillColor : "rgba(18, 149, 216, 0.1)" ,
-          strokeColor : "rgba(220,220,220,0.8)",
-          highlightFill: "rgba(220,220,220,0.75)",
-          highlightStroke: "rgba(220,220,220,1)",
-          data : [{{ ','.join(grade_samples['counts']) }}]
-        },
-      ],
-      highlightLetterIdx: {{ grade_samples['letters'].index(grade_samples['avg_letter_grade']) }}
-    };
-    window.chart_data.push(barChartData);
-    </script>
-  {% endfor %}
+  </div>
 </section>
 {% include 'footer.html' %}
