@@ -18,7 +18,7 @@ def get_course_metadata(crn, term_year, term_month):
 
 def collect_enrollment_samples(sb, term):
   run_timestamp = int(time.time())
-  for subject in SUBJECTS[:1]:
+  for subject in SUBJECTS:
     courses = sb.course_query(term, subject=subject)
     for course in courses:
       enrollment_data = {
