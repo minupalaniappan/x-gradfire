@@ -205,7 +205,6 @@ var DCS = {
       var last_sample = window.COURSE['live_enrollment'].pop();
       var max_enrollment = last_sample['available_seats'] + last_sample['enrolled_seats'];
 
-
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
@@ -223,11 +222,11 @@ var DCS = {
 
       window.enrollment_chart = new Chart(ctx).Line(line_chart_data, {
         responsive: false,
+        showTooltips: false,
         pointDot: false,
         animation: false,
         datasetStroke: false
       });
-      console.log(window.enrollment_chart);
     },
     _init: function() {
       this.NUM_TICKS = 10;
