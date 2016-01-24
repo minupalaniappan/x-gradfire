@@ -277,7 +277,8 @@ def normalize_section_meetings(section):
 def live_enrollment_samples_for_course(term_year, term_month, subject, number):
   cur = db_conn.cursor()
   cur.execute("""SELECT timestamp, available_seats, enrolled_seats FROM courses_enrollment
-    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s""",
+    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
+    ORDER BY timestamp ASC""",
     (term_year, term_month, subject, number))
 
   return [{'timestamp': row[0],
