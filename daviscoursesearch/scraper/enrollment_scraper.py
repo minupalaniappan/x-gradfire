@@ -18,7 +18,7 @@ def get_course_metadata(crn, term_year, term_month):
 
 def collect_enrollment_samples(sb, term):
   run_timestamp = int(time.time())
-  for subject in SUBJECTS[1:]:
+  for subject in SUBJECTS[:1]:
     courses = sb.course_query(term, subject=subject)
     for course in courses:
       enrollment_data = {
@@ -65,10 +65,32 @@ def aggregate_enrollment_samples(samples):
 
   return course_enrollments_by_subject
 
+def last_enrollment_for_course(course, cur):
+  cur.execute("""SELECT enrolled_seats, available_seats, waitlist_length
+    FROM courses_enrollment
+    WHERE term_year = %(term_year)s AND term_month = %(term_month)s AND crn = %(crn)s
+    ORDER BY timestamp DESC
+    LIMIT 1""", course)
+  try:
+    enrolled_seats, available_seats, wl_length = cur.fetchone()
+    return {
+      'enrolled_seats': enrolled_seats,
+      'available_seats': available_seats,
+      'wl_length': wl_length
+    }
+  except TypeError:
+    pass
+
 def store_agg_enrollment(enrollment):
   cur = db_conn.cursor()
   for subject, courses_by_number in enrollment.items():
     for number, course in courses_by_number.items():
+      last_enrollment = last_enrollment_for_course(course, cur)
+      if (last_enrollment and last_enrollment['enrolled_seats'] == course['enrolled_seats']
+        and last_enrollment['available_seats'] == course['available_seats']
+        and last_enrollment['wl_length'] == course['wl_length']):
+        continue
+
       cur.execute("""INSERT INTO courses_enrollment
         (term_year, term_month, crn, subject, number, timestamp, run_timestamp, enrolled_seats,
           available_seats, waitlist_length)
