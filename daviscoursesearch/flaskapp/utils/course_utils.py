@@ -303,7 +303,7 @@ def get_courses(**filters):
 
     query += ' AND '.join(comparisons) + ';'
 
-  yield from course_query(query, filters)
+  yield from sections_for_query(query, filters)
 
 def match_course_number(text):
   matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?', text)
