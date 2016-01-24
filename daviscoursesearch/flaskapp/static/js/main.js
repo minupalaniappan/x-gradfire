@@ -181,6 +181,10 @@ var DCS = {
         }
     },
     setupEnrollment: function() {
+      if(window.COURSE['live_enrollment'].length == 0) {
+        return;
+      }
+
       var times_formatted = window.COURSE['live_enrollment'].map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
         return date.toLocaleDateString();
