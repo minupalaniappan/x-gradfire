@@ -85,12 +85,6 @@ def store_agg_enrollment(enrollment):
   cur = db_conn.cursor()
   for subject, courses_by_number in enrollment.items():
     for number, course in courses_by_number.items():
-      last_enrollment = last_enrollment_for_course(course, cur)
-      if (last_enrollment and last_enrollment['enrolled_seats'] == course['enrolled_seats']
-        and last_enrollment['available_seats'] == course['available_seats']
-        and last_enrollment['wl_length'] == course['wl_length']):
-        continue
-
       cur.execute("""INSERT INTO courses_enrollment
         (term_year, term_month, crn, subject, number, timestamp, run_timestamp, enrolled_seats,
           available_seats, waitlist_length)
