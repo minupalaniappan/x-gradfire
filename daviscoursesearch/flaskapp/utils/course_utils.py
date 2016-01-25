@@ -326,7 +326,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
       'session': const.VALID_SESSIONS[previous_month],
       'samples': previous_enrollment_samples}
   else:
-    course['historical_enrollment'] = None
+    course['historical_enrollment'] = {}
 
   return course
 
