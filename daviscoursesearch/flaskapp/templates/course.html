@@ -92,9 +92,9 @@
     </ul>
   </div>
 </section>
-{% if course['live_enrollment'] %}
+{% if course['live_enrollment'] or course['historical_enrollment'] %}
 <section id="enrollment">
-  <p class="section-title">Live Enrollment</p>
+  <p class="section-title">{{ 'Live' if course['live_enrollment'] else 'Historical' }} Enrollment</p>
   <canvas id="enrollment_canvas"></canvas>
 </section>
 {% endif %}

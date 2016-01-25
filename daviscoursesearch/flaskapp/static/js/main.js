@@ -181,11 +181,17 @@ var DCS = {
         }
     },
     setupEnrollment: function() {
+      var enrollment_type = 'live_enrollment';
       if(window.COURSE['live_enrollment'].length == 0) {
-        return;
+        if(window.COURSE['historical_enrollment'].length == 0){
+          return;
+        }
+        else {
+          enrollment_type = 'historical_enrollment';
+        }
       }
 
-      var times_formatted = window.COURSE['live_enrollment'].map(function(enrollment) {
+      var times_formatted = window.COURSE[enrollment_type].map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
         return date.toLocaleDateString();
       });
@@ -199,10 +205,10 @@ var DCS = {
         }
       }
 
-      var enrollment_counts = window.COURSE['live_enrollment'].map(function(enrollment) {
+      var enrollment_counts = window.COURSE[enrollment_type].map(function(enrollment) {
         return enrollment['enrolled_seats'];
       });
-      var last_sample = window.COURSE['live_enrollment'].pop();
+      var last_sample = window.COURSE[enrollment_type].pop();
       var max_enrollment = last_sample['available_seats'] + last_sample['enrolled_seats'];
 
       var line_chart_data = {
