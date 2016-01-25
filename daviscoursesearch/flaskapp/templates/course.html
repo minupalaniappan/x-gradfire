@@ -92,10 +92,12 @@
     </ul>
   </div>
 </section>
+{% if course['live_enrollment'] %}
 <section id="enrollment">
   <p class="section-title">Live Enrollment</p>
   <canvas id="enrollment_canvas"></canvas>
 </section>
+{% endif %}
 <section id="instructor_analytics">
   <div class = "title_container">
     <p class="section-title">Analytics</p>
