@@ -6,7 +6,7 @@
   {% endfor %}
 
   {% for script in header_scripts %}
-    <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) }}"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ time }}"></script>
   {% endfor %}
 	<title>Discourse - Davis</title>
 </head>
