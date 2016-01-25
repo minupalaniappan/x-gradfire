@@ -7,10 +7,93 @@
 @font-face {font-family: Proxima-Light; src: url(../fonts/PNLIGHT.otf);}
 @font-face {font-family: Proxima-Regular; src: url(../fonts/PNREGULAR.otf);}
 @font-face {font-family: Proxima-SemiBold; src: url(../fonts/PNSEMIBOLD.otf);}
+@font-face {font-family: Helvetic-Neue; src: url(../fonts/HelveticaNeue.ttf);}
 
-$main-font-family: 'Proxima-Regular', sans-serif !default;
-$logo-font-family: 'Proxima-SemiBold', sans-serif !default;
 
-html {
-  font-family: $main-font-family
+$common-font-family: 'Helvetic-Neue', Helvetica, Arial, sans-serif !default;
+$branding-color: #4DBF99; 
+h1 {
+	font-family: Helvetic-Neue;
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	line-height: 26.4px;
+}
+h2 {
+	font-family: Helvetic-Neue;
+	font-size: 21px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 800;
+	line-height: 26.4px;
+}
+h3 {
+	font-family: $common-font-family;
+	font-size: 18px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 700;
+	line-height: 15.4px;
+}
+h4 {
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 600;
+	line-height: 15.4px;
+}
+h5 {
+	font-family: $common-font-family;
+	font-size: 13px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 500;
+	line-height: 15.4px;
+}
+h6 {
+	font-family: $common-font-family;
+	font-size: 11px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 500;
+	line-height: 15.4px;
+}
+input {
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 300;
+	line-height: 15.4px;
+}
+p {
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style:normal;
+	font-variant: normal;
+	font-weight: 400;
+	line-height: 20px;
+}
+blockquote {
+	font-family: $common-font-family;
+	font-size: 21px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 400;
+	line-height: 30px;
+}
+pre {
+	font-family: $common-font-family;
+	font-size: 13px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 400;
+	line-height: 18.5714px;
+}
+a {
+	font-family: $common-font-family;
+	font-weight: 600;
+	font-size: 15px; 
 }

@@ -60,7 +60,7 @@ form {
     color: #fff;
     border-radius: 2px;
     width: 100%;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     height: 50px;
     font-size: 16px;
     margin: 0 auto;
@@ -132,7 +132,7 @@ form {
 
   #forgot_password > a {
     float: left;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     font-size: 17px;
   }
 
@@ -192,7 +192,7 @@ form {
     font-size: 13px;
     cursor: pointer;
     color: $uc-blue;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
   }
 
   .remove_major {

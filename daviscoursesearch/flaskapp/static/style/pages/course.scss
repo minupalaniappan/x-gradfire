@@ -3,7 +3,7 @@
     padding-bottom: 10px;
     font-size: 19px;
     color: #4F4F4F;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     display: inline-block;
 }
 
@@ -35,7 +35,7 @@
   .instructor_header {
     font-size: 22px;
     color: #575757;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     text-align: left;
     margin-top: 10px;
     margin-bottom: 10px;
@@ -113,7 +113,7 @@
     font-size: 18px;
     color: #808080;
     span {
-      font-family: $logo-font-family;
+      font-family: $common-font-family;
       display: inline-block;
     }
     p {
@@ -161,7 +161,7 @@
   background-color: $uc-blue-light;
 
   #boldedp {
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     text-align: center;
   }
 }
@@ -199,7 +199,7 @@
       padding-bottom: 10px;
     }
     span {
-      font-family: $logo-font-family;
+      font-family: $common-font-family;
     }
   }
   .section_meetings {

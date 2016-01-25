@@ -66,8 +66,93 @@ a {
 @font-face {
   font-family: Proxima-SemiBold;
   src: url(../fonts/PNSEMIBOLD.otf); }
-html {
-  font-family: "Proxima-Regular", sans-serif; }
+@font-face {
+  font-family: Helvetic-Neue;
+  src: url(../fonts/HelveticaNeue.ttf); }
+h1 {
+  font-family: Helvetic-Neue;
+  font-size: 24px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 900;
+  line-height: 26.4px; }
+
+h2 {
+  font-family: Helvetic-Neue;
+  font-size: 21px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 800;
+  line-height: 26.4px; }
+
+h3 {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 700;
+  line-height: 15.4px; }
+
+h4 {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 600;
+  line-height: 15.4px; }
+
+h5 {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 500;
+  line-height: 15.4px; }
+
+h6 {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 500;
+  line-height: 15.4px; }
+
+input {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 300;
+  line-height: 15.4px; }
+
+p {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+  line-height: 20px; }
+
+blockquote {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 21px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+  line-height: 30px; }
+
+pre {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+  line-height: 18.5714px; }
+
+a {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 15px; }
 
 body, html {
   height: 100%;
@@ -75,32 +160,33 @@ body, html {
   padding: 0; }
 
 header {
-  min-width: 780px;
-  height: 60px;
-  padding: 0px 40px 0px 40px;
-  margin: 0 auto;
   line-height: 60px;
-  overflow: hidden;
-  position: relative;
   background-color: white;
-  border-bottom: 1px solid #CFCFCF; }
+  border-bottom: 1px solid #CFCFCF;
+  padding: 0px 20px 5px 20px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
+  border-top: 3px solid #4DBF99;
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden; }
   header #header_frame {
+    line-height: 60px;
     width: 1000px;
     margin: 0 auto; }
 
 #branding {
   float: left;
   vertical-align: middle;
-  font-size: 24px;
-  font-family: "Proxima-SemiBold", sans-serif; }
+  padding-top: 17px;
+  color: #4DBF99; }
 
 #search {
-  width: 33.33333%;
   float: left;
-  min-width: 350px;
-  padding-left: 40px; }
+  padding-left: 20px; }
   #search #query_input_container {
-    width: 300px;
+    width: 500px;
     display: inline-block; }
     #search #query_input_container #query_input {
       border: none;
@@ -108,29 +194,29 @@ header {
       height: 32px;
       width: 100%;
       box-sizing: border-box;
-      font-size: 12px;
+      font-size: 14px;
       padding-left: 10px;
-      background-color: rgba(124, 126, 127, 0.1); }
+      background-color: #f4f4f4;
+      border: 1px solid #e2e2e2;
+      box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
+      padding-top: 0px; }
     #search #query_input_container #query_input:focus {
       outline: none; }
 
-#searchform {
-  width: 550px; }
-
 #searchform > select {
-  background: rgba(124, 126, 127, 0.1);
-  width: auto;
+  background: white;
   font-size: 12px;
   height: 32px;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   border-radius: 1px;
-  color: #a6a6a6;
-  border: none;
-  margin-left: -5px;
+  margin-left: -6px;
   padding-left: 15px;
-  padding-right: 15px; }
+  padding-right: 15px;
+  color: #515359;
+  border: 1px solid #DEDEDE;
+  font-weight: 600; }
 
 #searchform > select:focus {
   outline: none; }
@@ -143,10 +229,11 @@ a:hover {
 
 #user_actions {
   text-align: right;
-  float: right; }
+  margin-top: 3px; }
   #user_actions a {
-    font-family: "Proxima-SemiBold", sans-serif;
-    margin-right: 20px; }
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+    color: #4DBF99;
+    margin-right: 15px; }
 
 #added_courses_icon {
   width: 20px;
@@ -164,7 +251,7 @@ body {
   table-layout: fixed;
   box-sizing: border-box;
   margin: 0 auto;
-  width: 1000px; }
+  max-width: 1000px; }
 
 #padded_content {
   padding: 10px; }
@@ -180,7 +267,7 @@ footer {
   footer p {
     font-size: 14px;
     color: #999999;
-    font-family: "Proxima-Regular", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     padding: 15px;
     text-align: center; }
 
@@ -212,24 +299,24 @@ footer {
     color: #dbd5cd; }
   #filters li {
     margin-top: 10px;
-    font-family: "Proxima-Regular", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-size: 15px; }
   #filters p {
     color: #4F4F4F;
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-size: 18px;
     border-bottom: 1px solid #E6E6E6;
     padding-bottom: 10px; }
   #filters #course_total {
     border-bottom: none;
     display: inline-block;
-    font-family: "Proxima-Regular", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     color: #A8A8A8;
     font-size: 16px; }
   #filters #instructor_total {
     border-bottom: none;
     display: inline-block;
-    font-family: "Proxima-Regular", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     color: #A8A8A8;
     font-size: 16px; }
 
@@ -272,14 +359,14 @@ footer {
   display: inline-block;
   border-radius: 2px;
   margin-top: 10px;
-  font-family: "Proxima-SemiBold", sans-serif; }
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
 
 .section-title {
   padding-top: 10px;
   padding-bottom: 10px;
   font-size: 19px;
   color: #4F4F4F;
-  font-family: "Proxima-SemiBold", sans-serif;
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   display: inline-block; }
 
 #instructor_analytics {
@@ -304,7 +391,7 @@ footer {
   #instructor_analytics .instructor_header {
     font-size: 22px;
     color: #575757;
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     text-align: left;
     margin-top: 10px;
     margin-bottom: 10px;
@@ -370,7 +457,7 @@ footer {
   font-size: 18px;
   color: #808080; }
   #course_meta .course_meta_item span {
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     display: inline-block; }
   #course_meta .course_meta_item p {
     display: inline-block; }
@@ -401,7 +488,7 @@ footer {
     color: white;
     text-align: center; }
   #course_id #boldedp {
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     text-align: center; }
 
 #course_title {
@@ -431,7 +518,7 @@ footer {
     font-size: 18px;
     padding-bottom: 10px; }
   #section_list .section_meta span {
-    font-family: "Proxima-SemiBold", sans-serif; }
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
   #section_list .section_meetings li {
     color: #4D4D4D;
     margin-bottom: 5px; }
@@ -597,7 +684,7 @@ form {
   color: #fff;
   border-radius: 2px;
   width: 100%;
-  font-family: "Proxima-SemiBold", sans-serif;
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   height: 50px;
   font-size: 16px;
   margin: 0 auto;
@@ -649,7 +736,7 @@ form {
     padding-bottom: 5px; }
   #main_form #forgot_password > a {
     float: left;
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-size: 17px; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
@@ -690,7 +777,7 @@ form {
     font-size: 13px;
     cursor: pointer;
     color: #1295d8;
-    font-family: "Proxima-SemiBold", sans-serif; }
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
   #main_form .remove_major {
     cursor: pointer;
     color: #1295d8;
@@ -757,7 +844,7 @@ form {
     color: #fff;
     border-radius: 2px;
     width: 100%;
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     height: 50px;
     font-size: 16px;
     margin: 0 auto;
@@ -808,7 +895,7 @@ form {
       padding-bottom: 5px; }
     #major_form #main_form #forgot_password > a {
       float: left;
-      font-family: "Proxima-SemiBold", sans-serif;
+      font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
       font-size: 17px; }
     #major_form #main_form .label_leftalign, #major_form #main_form #password_update label, #password_update #major_form #main_form label {
       display: inline-block;
@@ -849,7 +936,7 @@ form {
       font-size: 13px;
       cursor: pointer;
       color: #1295d8;
-      font-family: "Proxima-SemiBold", sans-serif; }
+      font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
     #major_form #main_form .remove_major {
       cursor: pointer;
       color: #1295d8;
@@ -876,7 +963,7 @@ form {
     width: 16.67%;
     padding: 10px; }
   #schedule_table .time_cell {
-    height: 20px;
+    height: 10px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
@@ -953,7 +1040,7 @@ form {
   color: #fff;
   border-radius: 2px;
   width: 100%;
-  font-family: "Proxima-SemiBold", sans-serif;
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   height: 50px;
   font-size: 16px;
   margin: 0 auto;
@@ -1005,7 +1092,7 @@ form {
     padding-bottom: 5px; }
   #main_form #forgot_password > a {
     float: left;
-    font-family: "Proxima-SemiBold", sans-serif;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-size: 17px; }
   #main_form .label_leftalign, #main_form #password_update label, #password_update #main_form label {
     display: inline-block;
@@ -1046,7 +1133,7 @@ form {
     font-size: 13px;
     cursor: pointer;
     color: #1295d8;
-    font-family: "Proxima-SemiBold", sans-serif; }
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
   #main_form .remove_major {
     cursor: pointer;
     color: #1295d8;

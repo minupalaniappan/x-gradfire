@@ -29,13 +29,13 @@
 
   li {
     margin-top: 10px;
-    font-family: $main-font-family;
+    font-family: $common-font-family;
     font-size: 15px;
   }
 
   p {
     color: #4F4F4F;
-    font-family: $logo-font-family;
+    font-family: $common-font-family;
     font-size: 18px;
     border-bottom: 1px solid #E6E6E6;
     padding-bottom: 10px;
@@ -44,7 +44,7 @@
   #course_total {
     border-bottom: none;
     display: inline-block;
-    font-family: $main-font-family;
+    font-family: $common-font-family;
     color: #A8A8A8;
     font-size: 16px;
   }
@@ -52,7 +52,7 @@
   #instructor_total {
     border-bottom: none;
     display: inline-block;
-    font-family: $main-font-family;
+    font-family: $common-font-family;
     color: #A8A8A8;
     font-size: 16px;
   }
@@ -106,5 +106,5 @@
   display: inline-block;
   border-radius: 2px;
   margin-top: 10px;
-  font-family: $logo-font-family;
+  font-family: $common-font-family;
 }
