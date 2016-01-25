@@ -5,22 +5,24 @@ body, html{
     margin: 0;
     padding: 0;
 }
+
+$header-height: 65px;
+$total-header-height: $header-height + 4;
 header {
-  line-height: 60px;
+  line-height:  $header-height;
   background-color: white;
-  border-bottom: 1px solid #CFCFCF;
-  padding: 0px 20px 5px 20px;
+  padding: 0px 20px 0px 20px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
-  border-top: 3px solid $branding-color; 
-  position: absolute; 
-  left: 0; 
-  right: 0; 
+  border-top: 3px solid $branding-color;
+  position: absolute;
+  left: 0;
+  right: 0;
   @extend .clearfix;
   #header_frame {
-    line-height: 60px;
-    width: 1000px; 
-    margin: 0 auto; 
+    line-height: $header-height;
+    width: 1000px;
+    margin: 0 auto;
   }
   overflow: hidden;
 }
@@ -28,13 +30,13 @@ header {
 #branding {
   float: left;
   vertical-align: middle;
-  padding-top: 17px; 
-  color: #4DBF99; 
+  color: #4DBF99;
+  line-height: $header-height;
 }
 
 #search {
   float: left;
-  padding-left: 20px; 
+  padding-left: 20px;
   #query_input_container {
     width: 500px;
     display: inline-block;
@@ -46,10 +48,10 @@ header {
       box-sizing: border-box;
       font-size: 14px;
       padding-left: 10px;
-      background-color: #f4f4f4; 
+      background-color: #f4f4f4;
       border: 1px solid #e2e2e2;
       box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
-      padding-top: 0px; 
+      padding-top: 0px;
     }
 
     #query_input:focus
@@ -71,7 +73,7 @@ header {
     padding-right: 15px;
     color: #515359;
     border: 1px solid #DEDEDE;
-    font-weight: 600; 
+    font-weight: 600;
 }
 #searchform > select:focus
 {
@@ -88,10 +90,9 @@ a:hover {
 
 #user_actions {
   text-align: right;
-  margin-top: 3px;
   a {
     font-family: $common-font-family;
-    color: $branding-color; 
+    color: $branding-color;
     margin-right: 15px;
   }
 }
@@ -115,6 +116,7 @@ body {
   table-layout: fixed;
   box-sizing: border-box;
   margin: 0 auto;
+  padding-top: $total-header-height;
   max-width: $layout-width;
 }
 

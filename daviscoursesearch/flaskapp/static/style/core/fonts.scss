@@ -11,14 +11,13 @@
 
 
 $common-font-family: 'Helvetic-Neue', Helvetica, Arial, sans-serif !default;
-$branding-color: #4DBF99; 
+$branding-color: #4DBF99;
 h1 {
 	font-family: Helvetic-Neue;
 	font-size: 24px;
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 900;
-	line-height: 26.4px;
 }
 h2 {
 	font-family: Helvetic-Neue;
@@ -95,5 +94,5 @@ pre {
 a {
 	font-family: $common-font-family;
 	font-weight: 600;
-	font-size: 15px; 
+	font-size: 15px;
 }
