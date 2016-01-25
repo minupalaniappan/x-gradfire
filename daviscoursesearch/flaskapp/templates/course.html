@@ -124,6 +124,6 @@
 </section>
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
-  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+  window.COURSE = {{ course['json'] | safe }};
 </script>
 {% include 'footer.html' %}
