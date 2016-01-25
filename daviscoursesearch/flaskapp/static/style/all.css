@@ -171,20 +171,23 @@ header {
   overflow: hidden; }
   header #header_frame {
     line-height: 65px;
-    width: 1000px;
+    min-width: 943px;
+    max-width: 1000px;
     margin: 0 auto; }
 
 #branding {
   float: left;
+  width: 10.83333%;
   vertical-align: middle;
   color: #4DBF99;
   line-height: 65px; }
 
 #search {
-  float: left;
-  padding-left: 20px; }
+  width: 64.16667%;
+  float: left; }
   #search #query_input_container {
-    width: 500px;
+    width: 75%;
+    padding-left: 10px;
     display: inline-block; }
     #search #query_input_container #query_input {
       border: none;
@@ -202,6 +205,7 @@ header {
       outline: none; }
 
 #searchform > select {
+  width: 11.66667%;
   background: white;
   font-size: 12px;
   height: 32px;
@@ -226,6 +230,9 @@ a:hover {
   color: rgba(0, 85, 129, 0.8); }
 
 #user_actions {
+  width: 25%;
+  min-width: 235px;
+  float: left;
   text-align: right; }
   #user_actions a {
     font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
