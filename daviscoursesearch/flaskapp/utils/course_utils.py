@@ -316,10 +316,14 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
     course['number'])
 
   previous_year, previous_month = previous_term(term_year, term_month)
-  course['historical_enrollment'] = enrollment_samples_for_course(previous_year,
+  course['historical_enrollment'] = {
+    'term_year': previous_year,
+    'session': const.VALID_SESSIONS[previous_month],
+    'samples': enrollment_samples_for_course(previous_year,
     previous_month,
     course['subject'],
-    course['number'])
+    course['number'])}
+
   return course
 
 def get_courses(**filters):

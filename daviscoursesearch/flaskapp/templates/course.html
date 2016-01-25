@@ -93,10 +93,10 @@
   </div>
 </section>
 {% if course['live_enrollment'] or course['historical_enrollment'] %}
-<section id="enrollment">
-  <p class="section-title">{{ 'Live' if course['live_enrollment'] else 'Historical' }} Enrollment</p>
-  <canvas id="enrollment_canvas"></canvas>
-</section>
+  <section id="enrollment">
+    <p class="section-title">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
+    <canvas id="enrollment_canvas"></canvas>
+  </section>
 {% endif %}
 <section id="instructor_analytics">
   <div class = "title_container">

@@ -181,22 +181,22 @@ var DCS = {
         }
     },
     setupEnrollment: function() {
-      var enrollment_type = 'live_enrollment';
+      var enrollment_samples = window.COURSE['live_enrollment'];
       if(window.COURSE['live_enrollment'].length == 0) {
         if(window.COURSE['historical_enrollment'].length == 0){
           return;
         }
         else {
-          enrollment_type = 'historical_enrollment';
+          enrollment_samples = window.COURSE['historical_enrollment']['samples'];
         }
       }
 
-      var times_formatted = window.COURSE[enrollment_type].map(function(enrollment) {
+      var times_formatted = enrollment_samples.map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
         return date.toLocaleDateString();
       });
 
-      var step = Math.floor(times_formatted.length / this.NUM_TICKS);
+      var step = Math.floor(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
       if (step > 1) {
         for(var i = 0; i < times_formatted.length; i++) {
           if(i % step != 0) {
@@ -205,10 +205,10 @@ var DCS = {
         }
       }
 
-      var enrollment_counts = window.COURSE[enrollment_type].map(function(enrollment) {
+      var enrollment_counts = enrollment_samples.map(function(enrollment) {
         return enrollment['enrolled_seats'];
       });
-      var last_sample = window.COURSE[enrollment_type].pop();
+      var last_sample = enrollment_samples.pop();
       var max_enrollment = last_sample['available_seats'] + last_sample['enrolled_seats'];
 
       var line_chart_data = {
@@ -235,9 +235,11 @@ var DCS = {
       });
     },
     _init: function() {
-      this.NUM_TICKS = 10;
       this.wireInitialCardset();
+
+      this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
+
       this.populateTeacher();
       $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
