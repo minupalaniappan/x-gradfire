@@ -179,8 +179,10 @@ header {
   float: left;
   width: 10.83333%;
   vertical-align: middle;
-  color: #4DBF99;
   line-height: 65px; }
+  #branding a {
+    color: #4DBF99;
+    font-size: inherit; }
 
 #search {
   width: 64.16667%;
@@ -256,6 +258,7 @@ body {
   box-sizing: border-box;
   margin: 0 auto;
   padding-top: 69px;
+  min-width: 943px;
   max-width: 1000px; }
 
 #padded_content {
