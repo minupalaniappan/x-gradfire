@@ -56,9 +56,12 @@ def sections_by_time_and_day(sections, days, period_minutes):
     for day in days:
       sections_by_day = (day, list(sections_on_day_and_time(sections, day, minutes, z_index, period_minutes)))
       local_sections.append(sections_by_day)
+
       if sections_by_day[1]:
+        # mark_hard_conflicts(sections_by_day[1])
         z_index = sections_by_day[1][-1][2]
-    sections_by_time = (time_str, OrderedDict(local_sections))
+
+    sections_by_time = (time_str, local_sections)
     sections_time_day.append(sections_by_time)
 
-  return OrderedDict(sections_time_day)
+  return sections_time_day

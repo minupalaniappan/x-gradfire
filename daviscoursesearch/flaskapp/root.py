@@ -412,7 +412,7 @@ def schedule():
         alt_sections = [stringify_course_for_json(section) for section in alt_sections]
         course['alt_sections'] = alt_sections
         for meeting in course['meetings']:
-            meeting['conflicts'] = list() # For JS post-processing
+            meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
     context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
     context['period_minutes'] = 30
