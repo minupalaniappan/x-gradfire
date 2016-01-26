@@ -1,17 +1,32 @@
-$filter_width: 142px; 
-$results_width: 572px; 
-$results-container: 714px;
-#results_content{
-  display: block; 
-  width: $results-container; 
-  margin: 0 auto;
+$results_content_width: 142px + 572px; 
+#results_content {
+  width: $results_content_width; 
+  margin: 0 auto; 
 }
 #filters {
   background-color: white;
-  width: $filter_width;
-  box-sizing: border-box;
+  height: auto;
+  display: inline-block;
+  width: 142px;
   clear: left; 
   float: left; 
+  .filter_icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+  }
+  a {
+    font-size: 15px;
+    vertical-align: middle;
+    color: #B3B3B3;
+  }
+  p {
+    color: #4F4F4F;
+    font-family: $common-font-family;
+    font-size: 18px;
+    border-bottom: 1px solid #E6E6E6;
+    padding-bottom: 10px;
+  }
   #course_total {
     border-bottom: none;
     display: inline-block;
@@ -28,10 +43,9 @@ $results-container: 714px;
   }
 }
 #results {
+  float: left;
   vertical-align: top;
-  min-height: 800px;
-  width: $results_width;
-  float: left; 
+  width: 572px; 
 }
 
 #pagination > li {
@@ -55,7 +69,6 @@ $results-container: 714px;
 #results_list > li {
   border-bottom: 1px solid #D9D9D9;
   list-style-type: none;
-  padding: 15px 0;
   .course_identifier {
     font-size: 1.5em;
   }
