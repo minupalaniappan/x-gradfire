@@ -14,7 +14,7 @@
   <header>
     <div id="header_frame">
         <div id="branding">
-          <h1 id="home"><a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">discourse</a></h1>
+          <h1 id="home" class = "brand"><a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">discourse</a></h1>
         </div>
         <div id="search">
           <form id="searchform" action="/search">
@@ -27,7 +27,7 @@
             {% endif %}
 
             <div id="query_input_container">
-              <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" placeholder = "Search classes or professors">
+              <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
             </div>
             <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
               {% for year in range(2008, 2017) %}
@@ -54,13 +54,13 @@
           {% if 'user_id' in session %}
             <a href="/schedule"><img id="added_courses_icon" src="{{ url_for('static',filename='svg/date.svg') }}" /></a>
             {% if is_admin %}
-              <a href="/admin">Admin</a>
+              <a href="/admin" class = "link-brand">Admin</a>
             {% endif %}
-              <a href="/profile">Profile</a>
-              <a href="/logout">Logout</a>
+              <a href="/profile" class = "link-brand">Profile</a>
+              <a href="/logout" class = "link-brand">Logout</a>
             {% else %}
-              <a id="signup" href="/signup">Sign Up</a>
-              <a id="login" href="/login">Login</a>
+              <a id="signup" href="/signup" class = "link-brand">Sign Up</a>
+              <a id="login" href="/login" class = "link-brand">Login</a>
           {% endif %}
         </div>
     </div>

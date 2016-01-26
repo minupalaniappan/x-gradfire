@@ -5,88 +5,93 @@
 {% include 'header.html' %}
 	<section id="filters">
 				{% if instructors %}
-					<p id = "instructor_total">{{ instructors | length }} instructors</p>
+					<p id = "instructor_total" class = "text-small">{{ instructors | length }} instructors</p>
 				{% endif %}
-				<p id = "course_total">{{ courses | length }} courses</p>
+					<p id = "course_total" class = "text-small">{{ courses | length }} courses</p>
 				{% if user_meta %}
-					<p>Personal Filters</p>
+					<p class = "text-medium">Personal Filters</p>
 					<div>
 						{{ filter_checkbox('pslz_major') }}
-						<a href="{{ url_toggle_filter('pslz_major') }}">My Major Reqs</a>
+						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-small">My Major Reqs</a>
 					</div>
 					<div>
 						{{ filter_checkbox('pslz_ge') }}
-						<a href="{{ url_toggle_filter('pslz_ge') }}">My GE Reqs</a>
+						<a href="{{ url_toggle_filter('pslz_ge') }}" class = "text-small">My GE Reqs</a>
 					</div>
 					<div>
 						{{ filter_checkbox('pslz_no_cc') }}
-						<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide completed</a>
+						<a href="{{ url_toggle_filter('pslz_no_cc') }}" class = "text-small">Hide completed</a>
 					</div>
 				{% endif %}
-				<p>General Filters</p>
+				<p class = "header-small">General Filters</p>
 				<div>
 					{{ filter_checkbox('seats_avail') }}
-					<a href="{{ url_toggle_filter('seats_avail') }}">Only open classes</a>
+					<a href="{{ url_toggle_filter('seats_avail') }}" class = "text-small">Only open classes</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ld', default=True) }}
-					<a href="{{ url_toggle_filter('ld', default=True) }}">Lower Division</a>
+					<a href="{{ url_toggle_filter('ld', default=True) }}" class = "text-small">Lower Division</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ud', default=True) }}
-					<a href="{{ url_toggle_filter('ud', default=True) }}">Upper Division</a>
+					<a href="{{ url_toggle_filter('ud', default=True) }}" class = "text-small">Upper Division</a>
 				</div>
 				<div>
 					{% if courses_ge_areas %}
-						<p>GE Areas</p>
+						<p class = "header-small">GE Areas</p>
 					{% endif %}
 					<ul>
 					{% for area, completed in courses_ge_areas %}
 						{% set code = ge_codes_by_area[area] %}
 						<li>
 							{{ filter_checkbox(code) }}
-									<a {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+									<a class = "text-small" {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
 						</li>
 					{% endfor %}
 					</ul>
 				</div>
 	</section>
 	<section id="results">
+			<ul>
+				Results for 
+			</ul>
 			<ul id="results_list">
 				{% for id, name in instructors %}
 				<li>
-					<a href="">{{ name }}</a>
+					<a href="" class = "text-large">{{ name }}</a>
 				</li>
 				{% endfor %}
 				{% for course in courses %}
 				<li>
-					<a class="course_identifier" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}: {% if course['title_headline'] %}
+					<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}: {% if course['title_headline'] %}
 							{{ course['title_headline']|safe }}
 						 {% else %}
 							{{ course['title'] }}
 						 {% endif %}</a>
-					<p id = "results_text">
+					<p class = "text-small">
+						{% if course['units_low'] == course['units_hi'] %}
+							{{ course['units_low'] }} units
+						{% else %}
+							{{ course['units_low'] }} - {{ course['units_hi'] }} units
+						{% endif %}
+						{{ 'Major'|safe if course['student_major_hard_req'] }}
+						{{ 'Major Option'|safe if course['student_major_option'] }}
+						{{ 'GE'|safe if course['student_unsatisfied_ge'] }}
+					</p>
+					<a href="{{ course['url'] }}">
+						<p class = "text-medium">
 						{% if course['desc_headline'] %}
 							{{ course['desc_headline']|safe }}
 						{% else %}
 							{{ course['description'] }}
 						{% endif %}
 						</p>
+					</a>
 					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
-					<p style = "color: #27DB7B; font-size: 1.1em">{{ course['total_available_seats'] ~ ' seats available' }}</p>
+					<p class = "text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
 					{% else %}
-					<p style = "color: #DE1F1F; font-size: 1.1em">No seats available</p>
+					<p class = "text-small"style = "color: #DE1F1F">No seats available</p>
 					{% endif %}
-					<ul class="badges">
-						{% if course['units_low'] == course['units_hi'] %}
-							<li>{{ course['units_low'] }} units</li>
-						{% else %}
-							<li>{{ course['units_low'] }} - {{ course['units_hi'] }} units</li>
-						{% endif %}
-						{{ '<li>Major</li>'|safe if course['student_major_hard_req'] }}
-						{{ '<li>Major Option</li>'|safe if course['student_major_option'] }}
-						{{ '<li>GE</li>'|safe if course['student_unsatisfied_ge'] }}
-					</ul>
 				</li>
 				{% endfor %}
 			</ul>

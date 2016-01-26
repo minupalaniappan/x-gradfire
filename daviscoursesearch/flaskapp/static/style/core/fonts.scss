@@ -6,7 +6,7 @@
 $common-font-family: 'Helvetic-Neue', Helvetica, Arial, sans-serif !default;
 $links: #2b6dad;
 $text-small: #999;
-$text-medium: #2b6dad;
+$text-medium: #818181;
 $text-large: #333;
 $text-header: #2B2B2B;
 $text-med-header: #454545;
@@ -15,3 +15,92 @@ $text-general: #C4C4C4;
 $branding-color: #4DBF99;
 $border-low: 1px solid #ddd;
 $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
+.brand{
+	font-family: $common-font-family; 
+	color: $branding-color; 
+	font-size: 25px; 
+	font-weight: 900; 
+}
+.header-large{
+	font-family: $common-font-family;
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	color: $text-large-header; 
+    line-height: 1.4;
+}
+.header-medium{
+	font-family: $common-font-family;
+	font-size: 21px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 700;
+	color: $text-med-header; 
+    line-height: 1.4;
+}
+.header-small{
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 700;
+	color: $text-header; 
+    line-height: 1.4;
+}
+.link-large{
+	font-family: $common-font-family;
+	font-size: 17px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 800;
+	color: $links; 
+	line-height: 1.4;
+}
+.link-brand{
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 600;
+	color: $branding-color; 
+	margin-right: 15px; 
+}
+.text-large{
+	font-family: $common-font-family;
+	font-size: 17px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 600;
+	color: $text-large; 
+	line-height: 1.4;
+}
+.text-medium{
+	font-family: $common-font-family;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 500;
+	color: $text-medium; 
+	line-height: 1.4;
+}
+.text-small{
+	font-family: $common-font-family;
+	font-size: 14px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 200;
+	color: $text-small; 
+	line-height: 1.4;
+}
+.input-box{
+	border-radius: 1px;
+    box-sizing: border-box;
+    padding-left: 10px;
+    background-color: #f4f4f4;
+    border: 1px solid #e2e2e2;
+    box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
+    padding-top: 0px;
+    font-family: $common-font-family; 
+    font-size: 14px; 
+}
