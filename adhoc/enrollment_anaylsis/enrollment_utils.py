@@ -8,6 +8,7 @@ def course_enrollments_per_run(directoryname):
   course_enrollments = list()
   os.chdir(directoryname)
   files = list(filter(lambda f: f.startswith('run-') and not f.endswith('.err'), os.listdir('.')))
+  files = sorted(files)
   dir_count = len(files)
 
   for idx, f in enumerate(files):
