@@ -1,83 +1,7 @@
-/*
-Error: Invalid CSS after "... $header-height": expected "{", was ";"
-        on line 39 of daviscoursesearch/flaskapp/static/style/core/layout.scss
-        from line 6 of daviscoursesearch/flaskapp/static/style/all.scss
-
-34:     color: #4DBF99;
-35:     font-size: inherit;
-36:   }
-37: =======
-38: >>>>>>> Stashed changes
-39:   line-height: $header-height;
-40: }
-41: #search {
-42:   @include col(7.7);
-43:   float: left;
-44:   #query_input_container {
-
-Backtrace:
-daviscoursesearch/flaskapp/static/style/core/layout.scss:39
-daviscoursesearch/flaskapp/static/style/all.scss:6
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:1179:in `expected'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:1115:in `expected'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:1110:in `tok!'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:655:in `block'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:725:in `declaration_or_ruleset'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:675:in `block_child'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:667:in `block_contents'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:656:in `block'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:649:in `ruleset'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:674:in `block_child'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:667:in `block_contents'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:126:in `stylesheet'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/scss/parser.rb:42:in `parse'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/engine.rb:403:in `_to_tree'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/engine.rb:309:in `to_tree'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:324:in `block in visit_import'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:88:in `block in with_import'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:115:in `with_frame'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:88:in `with_import'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:323:in `visit_import'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:36:in `visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:158:in `block in visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:79:in `block in with_base'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:115:in `with_frame'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/stack.rb:79:in `with_base'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:158:in `visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:52:in `block in visit_children'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:52:in `map'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:52:in `visit_children'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:167:in `block in visit_children'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:179:in `with_environment'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:166:in `visit_children'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:36:in `block in visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:186:in `visit_root'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/base.rb:36:in `visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:157:in `visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/visitors/perform.rb:8:in `visit'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/root_node.rb:36:in `css_tree'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/tree/root_node.rb:29:in `render_with_sourcemap'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/engine.rb:378:in `_render_with_sourcemap'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/engine.rb:295:in `render_with_sourcemap'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:490:in `update_stylesheet'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:215:in `block in update_stylesheets'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:209:in `each'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:209:in `update_stylesheets'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:470:in `on_file_changed'
-/Library/Ruby/Gems/2.0.0/gems/sass-3.4.20/lib/sass/plugin/compiler.rb:328:in `block in watch'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:305:in `call'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:305:in `_process_changes'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:269:in `block in _wait_for_changes'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:252:in `loop'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:252:in `_wait_for_changes'
-/Library/Ruby/Gems/2.0.0/gems/listen-2.10.1/lib/listen/listener.rb:341:in `block in _start_wait_thread'
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
 */
-<<<<<<< Updated upstream
-body:before {
-  white-space: pre;
-  font-family: monospace;
-  content: "Error: Invalid CSS after \"... $header-height\": expected \"{\", was \";\"\A         on line 39 of daviscoursesearch/flaskapp/static/style/core/layout.scss\A         from line 6 of daviscoursesearch/flaskapp/static/style/all.scss\A \A 34:     color: #4DBF99;\A 35:     font-size: inherit;\A 36:   }\A 37: =======\A 38: >>>>>>> Stashed changes\A 39:   line-height: $header-height;\A 40: }\A 41: #search {\A 42:   @include col(7.7);\A 43:   float: left;\A 44:   #query_input_container {"; }
-=======
 @import url(common/jquery.bxslider.css);
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
@@ -131,18 +55,6 @@ a {
   clear: both; }
 
 @font-face {
-  font-family: Proxima-Bold;
-  src: url(../fonts/PNBOLD.otf); }
-@font-face {
-  font-family: Proxima-Light;
-  src: url(../fonts/PNLIGHT.otf); }
-@font-face {
-  font-family: Proxima-Regular;
-  src: url(../fonts/PNREGULAR.otf); }
-@font-face {
-  font-family: Proxima-SemiBold;
-  src: url(../fonts/PNSEMIBOLD.otf); }
-@font-face {
   font-family: Helvetic-Neue;
   src: url(../fonts/HelveticaNeue.ttf); }
 h1 {
@@ -150,7 +62,8 @@ h1 {
   font-size: 24px;
   font-style: normal;
   font-variant: normal;
-  font-weight: 900; }
+  font-weight: 900;
+  color: #616161; }
 
 h2 {
   font-family: Helvetic-Neue;
@@ -158,7 +71,8 @@ h2 {
   font-style: normal;
   font-variant: normal;
   font-weight: 800;
-  line-height: 26.4px; }
+  line-height: 26.4px;
+  color: #454545; }
 
 h3 {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -166,7 +80,8 @@ h3 {
   font-style: normal;
   font-variant: normal;
   font-weight: 700;
-  line-height: 15.4px; }
+  line-height: 15.4px;
+  color: #2B2B2B; }
 
 h4 {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -174,7 +89,8 @@ h4 {
   font-style: normal;
   font-variant: normal;
   font-weight: 600;
-  line-height: 15.4px; }
+  line-height: 15.4px;
+  color: #333; }
 
 h5 {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -182,7 +98,8 @@ h5 {
   font-style: normal;
   font-variant: normal;
   font-weight: 500;
-  line-height: 15.4px; }
+  line-height: 15.4px;
+  color: #2b6dad; }
 
 h6 {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -190,15 +107,15 @@ h6 {
   font-style: normal;
   font-variant: normal;
   font-weight: 500;
-  line-height: 15.4px; }
+  line-height: 15.4px;
+  color: #999; }
 
 input {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   font-size: 15px;
   font-style: normal;
   font-variant: normal;
-  font-weight: 300;
-  line-height: 15.4px; }
+  font-weight: 300; }
 
 p {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -206,7 +123,8 @@ p {
   font-style: normal;
   font-variant: normal;
   font-weight: 400;
-  line-height: 20px; }
+  line-height: 20px;
+  color: #C4C4C4; }
 
 blockquote {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -227,7 +145,8 @@ pre {
 a {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   font-weight: 600;
-  font-size: 15px; }
+  font-size: 15px;
+  color: #2b6dad; }
 
 body, html {
   height: 100%;
@@ -247,8 +166,7 @@ header {
   overflow: hidden; }
   header #header_frame {
     line-height: 65px;
-    min-width: 943px;
-    max-width: 1000px;
+    width: 1000px;
     margin: 0 auto; }
 
 #branding {
@@ -256,9 +174,11 @@ header {
   width: 10.83333%;
   vertical-align: middle;
   line-height: 65px; }
-  #branding a {
-    color: #4DBF99;
-    font-size: inherit; }
+  #branding h1 {
+    margin: 0; }
+    #branding h1 a {
+      font-size: inherit;
+      color: #4DBF99; }
 
 #search {
   width: 64.16667%;
@@ -301,12 +221,6 @@ header {
 #searchform > select:focus {
   outline: none; }
 
-a {
-  color: #005581; }
-
-a:hover {
-  color: rgba(0, 85, 129, 0.8); }
-
 #user_actions {
   width: 25%;
   min-width: 235px;
@@ -333,9 +247,6 @@ body {
   padding-top: 70px;
   max-width: 1000px; }
 
-#padded_content {
-  padding: 10px; }
-
 footer {
   border-top: 1px solid #CFCFCF;
   height: 2em;
@@ -345,10 +256,6 @@ footer {
   margin-top: 40px;
   bottom: 0px; }
   footer p {
-    font-size: 14px;
-    color: #999999;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-    padding: 15px;
     text-align: center; }
 
 .center_text {
@@ -1214,4 +1121,3 @@ form {
     text-align: center; }
 
 /*# sourceMappingURL=all.css.map */
->>>>>>> Stashed changes

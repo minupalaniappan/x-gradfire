@@ -29,6 +29,13 @@ header {
   @include col(1.3);
   vertical-align: middle;
   line-height: $header-height;
+  h1 {
+    margin: 0;
+    a {
+      font-size: inherit;
+      color: $branding-color;
+    }
+  }
 }
 #search {
   @include col(7.7);
