@@ -1,8 +1,18 @@
 {% set page = 'schedule' %}
+{% set header_scripts = ['jquery-2.2.0.min.js'] %}
 {%- include 'header.html' %}
 {% import 'common/schedule.html' as schedule with context %}
 <script type="text/javascript">
-  var added_courses = JSON.parse('{{ added_courses['json'] | safe }}');
+  window.ADDED_COURSES = {{ added_courses['json'] | safe }};
+  window.SECTIONS_BY_DAY_TIME = {{ sections_day_time_json | safe }};
+  window.PERIOD_MINUTES = {{ period_minutes }};
 </script>
-{{ schedule.schedule_for_sections(added_courses['sections']) }}
+<table id="schedule_table">
+  <tr class="days_row">
+    <th></th>
+    {% for day in schedule_days %}
+      <th>{{ day }}</th>
+    {% endfor %}
+  </tr>
+</table>
 {% include 'footer.html' %}

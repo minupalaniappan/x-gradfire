@@ -372,3 +372,5 @@ GRADE_ORDER_BY_LETTER = {
   'P': 14,
   'NP': 15
 }
+
+SCHEDULE_DAYS = ['M', 'T', 'W', 'R', 'F']

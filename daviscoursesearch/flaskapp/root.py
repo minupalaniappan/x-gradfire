@@ -415,6 +415,13 @@ def schedule():
             meeting['conflicts'] = list() # For JS post-processing
 
     context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
+    context['period_minutes'] = 30
+    context['schedule_days'] = const.SCHEDULE_DAYS
+    section_list = context['added_courses']['sections'].values()
+    context['sections_day_time_json'] = json.dumps(sections_by_time_and_day(section_list,
+        const.SCHEDULE_DAYS,
+        period_minutes=context['period_minutes']))
+
     return render_template('schedule.html', sections_by_time_and_day=sections_by_time_and_day, **context)
 
 @app.route('/privacy')
