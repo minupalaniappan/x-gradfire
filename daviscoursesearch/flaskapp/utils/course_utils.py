@@ -220,12 +220,6 @@ def grade_stats_for_course(subject, number, title):
       ])
     for row in rows]
 
-  for row in rows:
-    avg_idx = next(idx for idx in range(len(row['letters'])) if row['letters'][idx] == row['avg_letter_grade'])
-    row['letters_before_avg'], row['counts_before_avg'] = (row['letters'][:avg_idx], row['counts'][:avg_idx])
-    row['avg_count'] = row['counts'][avg_idx]
-    row['letters_after_avg'], row['counts_after_avg'] = (row['letters'][avg_idx:], row['counts'][avg_idx:])
-
   return rows
 
 def meetings_course_query():
