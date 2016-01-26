@@ -17,16 +17,16 @@ logger.setLevel(logging.DEBUG)
 
 cur = conn.cursor()
 
-def get_instructor_id(instructor_name):
+def get_instructor_id(instructor_name, instructor_email):
     if not instructor_name:
         return None
 
-    cur.execute("""INSERT INTO instructors (name)
-        SELECT %(name)s
+    cur.execute("""INSERT INTO instructors (name, email)
+        SELECT %(name)s, %(email)s
         WHERE
         NOT EXISTS (
             SELECT name FROM instructors WHERE name = %(name)s
-        ) RETURNING id; """, {'name': instructor_name})
+        ) RETURNING id; """, {'name': instructor_name, 'email': instructor_email})
 
     inserted_instructor_row = cur.fetchone()
     if not inserted_instructor_row:
@@ -119,7 +119,7 @@ def _course_fields_from_obj(course):
     else:
         course_fields['units_low'] = course_fields['units_hi'] = course.units
 
-    course_fields['instructor_id'] = get_instructor_id(course.instructor)
+    course_fields['instructor_id'] = get_instructor_id(course.instructor, course.instructor_email)
 
     return course_fields
 
