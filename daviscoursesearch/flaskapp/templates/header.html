@@ -14,7 +14,7 @@
   <header>
     <div id="header_frame">
         <div id="branding">
-          <h1 href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}" id="home">discourse</h1>
+          <h1 id="home"><a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">discourse</a></h1>
         </div>
         <div id="search">
           <form id="searchform" action="/search">
