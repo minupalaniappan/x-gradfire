@@ -217,23 +217,48 @@ var DCS = {
         labels: times_formatted,
         datasets: [
           {
-            fillColor: "rgba(151,187,205,0.5)",
-            scaleGridLineColor : "rgba(110,120,203,.05)",
+            fillColor: "rgba(220,220,220,0.15)",
+            strokeColor: "#63a2c3",
+            pointColor: "rgba(220,220,220,1)",
+            pointStrokeColor: "#fff",
+            pointHighlightFill: "#fff",
+            pointHighlightStroke: "rgba(220,220,220,1)",
             data: enrollment_counts,
-            scaleLabel: "<%= ' ' + value%>"
           }
         ]
       };
 
       var enrollment_canvas = document.getElementById('enrollment_canvas');
       var ctx = enrollment_canvas.getContext("2d");
-
-      window.enrollment_chart = new Chart(ctx).Line(line_chart_data, {
+      Chart.types.Line.extend({
+        name: "EnrollmentLine",
+        draw: function() {
+          Chart.types.Line.prototype.draw.apply(this, arguments);
+          var x_0 = this.scale.xScalePaddingLeft;
+          var text_x_0 = this.scale.width - 10;
+          var y_0 = this.scale.calculateY(this.options.max_enrollment);
+          this.chart.ctx.fillStyle = '#3f5464';
+          this.chart.ctx.font = this.scale.font;
+          this.chart.ctx.textAlign = 'right';
+          this.chart.ctx.textBaseline = 'bottom';
+          this.chart.ctx.fillText('Max', text_x_0, y_0 );
+          this.chart.ctx.lineWidth = this.scale.gridLineWidth;
+          this.chart.ctx.strokeStyle = 'rgba(18, 149, 216, 0.5)';
+          this.chart.ctx.beginPath();
+          this.chart.ctx.moveTo(x_0, y_0);
+          this.chart.ctx.lineTo(this.scale.width, y_0);
+          this.chart.ctx.stroke()
+          this.chart.ctx.closePath();
+        }
+      });
+      window.enrollment_chart = new Chart(ctx).EnrollmentLine(line_chart_data, {
+        max_enrollment: window.COURSE['total_max_enrollment'],
         responsive: false,
         showTooltips: false,
         pointDot: false,
         animation: false,
-        datasetStroke: false
+        datasetStroke: false,
+        scaleShowGridLines: false,
       });
     },
     _init: function() {
@@ -384,7 +409,9 @@ var DCS = {
 
         var meeting_location = document.createElement('p');
         meeting_location.className = 'meeting_location';
-        meeting_location.textContent = meeting['location'];
+        if(meeting['location'] != 'None') {
+          meeting_location.textContent = meeting['location'];
+        }
         meeting_meta.appendChild(meeting_location);
 
         meetings_container.appendChild(meeting_div);
