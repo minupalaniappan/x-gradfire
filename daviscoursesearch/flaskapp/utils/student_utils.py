@@ -331,8 +331,7 @@ def store_ge_progress(user_id):
         # So topical breadth does not have an 'exact minimum', and its areas should only be
         # marked as complete if the entire category is complete.
         is_complete = True
-    else:
-      is_complete = False
+    is_complete = False
 
     try:
       cur.execute("""
