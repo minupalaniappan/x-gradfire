@@ -122,6 +122,8 @@ def sections_for_query(query, *args, **kwargs):
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
     del section['title_desc_tsv']
+    if section.get('prerequisite_tree'):
+      del section['prerequisite_tree']
 
   return sections
 
