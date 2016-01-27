@@ -52,8 +52,8 @@
 				</div>
 	</section>
 	<section id="results">
-			<ul>
-				Results for 
+			<ul class="text-medium">
+				Results for <span class="text-large">{{ request.args.get('q') }}</span>
 			</ul>
 			<ul id="results_list">
 				{% for id, name in instructors %}

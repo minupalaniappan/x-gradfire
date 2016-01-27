@@ -276,9 +276,13 @@ footer {
   width: 572px; }
   #results .text-large:hover {
     text-decoration: underline; }
+  #results ul:first-child {
+    margin: 25px 0px 2px 0px;
+    padding: 0px 0px 10px 0px;
+    border-bottom: 1px solid #ddd; }
 
 #results_list > li:first-child {
-  margin-top: 30px; }
+  margin-top: 10px; }
 
 #results_list > li {
   border-bottom: 1px solid #ddd;
