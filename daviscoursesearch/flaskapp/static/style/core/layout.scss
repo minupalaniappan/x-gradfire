@@ -96,7 +96,8 @@ body {
   height: 100%;
 }
 #main {
-  overflow: auto;
+  overflow-y: hidden;
+  overflow-x: auto;
   margin: 0 auto;
   padding-top: $total-header-height;
   max-width: $layout-width;

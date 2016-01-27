@@ -231,7 +231,8 @@ body {
   height: 100%; }
 
 #main {
-  overflow: auto;
+  overflow-y: hidden;
+  overflow-x: auto;
   margin: 0 auto;
   padding-top: 70px;
   max-width: 1000px; }
@@ -752,7 +753,8 @@ footer {
     width: 16.67%;
     padding: 10px; }
   #schedule_table .time_cell {
-    height: 20px;
+    height: 30px;
+    line-height: 30px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
