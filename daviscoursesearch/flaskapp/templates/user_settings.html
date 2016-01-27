@@ -9,8 +9,9 @@
     {% include 'common/errors.html' %}
     {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
     <div class="form_row">
-      <label class="label_leftalign" for="password">Password: </label>
-      <div id="password_update">
+      <label id="password_heading" class="text-medium" for="password">Password: </label>
+    </div>
+    <div id="password_update" class="form_row">
         <div class="form_row">
           <label for="current_password">Current</label>
           <input type="password" name="current_password" />
@@ -19,7 +20,6 @@
           <label for="new_password">New</label>
           <input type="password" name="new_password" />
         </div>
-      </div>
     </div>
     <div class="form_row">
       <input type="submit" value="Update" />

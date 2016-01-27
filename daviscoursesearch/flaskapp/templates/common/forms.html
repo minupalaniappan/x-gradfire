@@ -2,11 +2,12 @@
   <div id="major_row" class="form_row">
     <label for="major" class = "text-medium">Select Major(s) </label>
      <div id="add_major_container" style = "display: inline-block; padding-bottom: 15px">
-      <span id="add_major" class = "text-large">Add major</span>
+      <span id="add_major">Add major</span>
     </div>
     <div class="input_container" id="major_input_container">
       {% if user_majors %}
           {% for user_major in user_majors %}
+          <div class="major_select_and_remove">
             <div class="major_select_container">
                 <select class="major_select" name="major_{{ loop.index + 1 }}">
                   <option value=""> -- </option>
@@ -14,18 +15,21 @@
                     <option value="{{ id }}" {{- 'selected' if user_major['id'] == id }}>{{ name }} ({{ variant }})</option>
                   {% endfor %}
                 </select>
-                <span class="remove_major">-</span>
             </div>
+            <span class="remove_major">-</span>
+          </div>
           {% endfor %}
       {% else %}
-      <div class="major_select_container">
+      <div class="major_select_and_remove">
+        <div class="major_select_container">
           <select class="major_select" name="major_1">
             <option value=""> -- </option>
             {% for id, name, variant in majors %}
               <option value="{{ id }}">{{ name }} ({{ variant }})</option>
             {% endfor %}
           </select>
-          <span class="remove_major" style="display: none">-</span>
+        </div>
+        <span class="remove_major" style="display: none">-</span>
       </div>
       {% endif %}
     </div>

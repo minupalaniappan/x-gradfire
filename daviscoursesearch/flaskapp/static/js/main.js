@@ -322,7 +322,7 @@ var DCS = {
     },
     _init: function() {
       this.major_input_container = document.getElementById('major_input_container');
-      this.major_select_container = document.getElementsByClassName('major_select_container')[0];
+      this.major_select_container = document.getElementsByClassName('major_select_and_remove')[0];
 
       var add_major_btn = document.getElementById('add_major');
       add_major_btn.addEventListener('click', this.addMajor.bind(this));
@@ -381,6 +381,118 @@ var DCS = {
         }
       }
     },
+    formatScheduleTime: function(minutes_since_midnight) {
+      var hours = Math.floor(minutes_since_midnight / 60);
+      var minutes = minutes_since_midnight % 60;
+      var meridian = 'AM';
+
+      if(hours >= 12) {
+        meridian = 'PM';
+        if(hours > 12) {
+          hours = hours - 12;
+        }
+      }
+
+      if(hours < 10) {
+        hours = '0' + hours;
+      }
+
+      if(minutes < 10) {
+        minutes = '0' + minutes;
+      }
+
+      return hours.toString() + ':' + minutes.toString() + ' ' + meridian;
+    },
+    timeRangeForMeetings: function(meetings, period_minutes) {
+      var min_start_time = 1441; // one more minute than a full day
+      var max_end_time = 0;
+
+      for(var i = 0; i < meetings.length; i++) {
+        var meeting = meetings[i];
+        if(meeting['start_time_minutes'] < min_start_time) {
+          min_start_time = meeting['start_time_minutes'];
+        }
+        if(meeting['end_time_minutes'] > max_end_time) {
+          max_end_time = meeting['end_time_minutes'];
+        }
+      }
+      if(min_start_time % period_minutes != 0) {
+        // nearest 30 min increment before start time
+        min_time = 30 * Math.floor(min_time / 30);
+      }
+      if(max_end_time % period_minutes != 0) {
+        max_end_time = 30 * Math.floor(max_end_time / 30);
+      }
+
+      var time_range = [];
+      for(var minutes = min_start_time; minutes <= max_end_time; minutes += period_minutes) {
+        time_range.push({
+          minutes: minutes,
+          minutes_formatted: this.formatScheduleTime(minutes)
+        });
+      }
+      return time_range;
+    },
+    timeRangeForSections: function(sections, period_minutes) {
+      if(period_minutes === undefined) {
+        period_minutes = 30;
+      }
+
+      var all_meetings = sections.map(function(section){
+        return section['meetings'];
+      }).reduce(function(previousValue, currentValue) {
+        return previousValue.concat(currentValue);
+      });
+
+      return this.timeRangeForMeetings(all_meetings, period_minutes);
+    },
+    onMeetingClick: function(e) {
+      var section_id = parseInt(e.target.parentNode.dataset.section_id);
+
+      var alt_sections = window.ADDED_COURSES['sections'][section_id]['alt_sections'];
+      var alt_section_time_range = this.timeRangeForSections(alt_sections);
+
+      // deep copy sections
+      // expand time range if necessary
+      var earliest_alt_meeting_mins = alt_section_time_range[0]['minutes'];
+      var earliest_section_meeting_mins = window.SECTIONS_BY_DAY_TIME[0][0];
+      var sections_by_day_time_alts = $.extend(true, {}, window.SECTIONS_BY_DAY_TIME);
+
+      if(earliest_alt_meeting_mins < earliest_section_meeting_mins) {
+        var earlier_times = alt_section_time_range.filter(function(time_range) {
+          return time_range['minutes'] < sections_by_day_time_alts[0][0];
+        });
+
+        // time range is list of object w/ minutes, minutes_formatted
+        // need to translate into
+        sections_by_day_time_alts = sections_by_day_time_alts.splice(0, 0, earlier_times);
+      }
+
+      var last_alt_meeting_mins = alt_section_time_range.slice(-1)[0]['minutes'];
+      var last_section_meeting_mins =  window.SECTIONS_BY_DAY_TIME.slice(-1)[0][0];
+      if(last_alt_meeting_mins > last_section_meeting_mins) {
+        var later_times = alt_section_time_range.filter(function(time_range) {
+          return time_range['minutes'] > last_section_meeting_mins['minutes'];
+        });
+
+        sections_by_day_time = sections_by_day_time_alts.concat();
+      }
+
+      var sections_by_day_time_alts = $.extend(true, {}, window.SECTIONS_BY_DAY_TIME);
+      // copy sections_by_day_time and insert alternative sections in according spot
+      // will need move python sections_by_day_time grouping here to take
+      // redraw whole table for simplicity (updating all cases means dupe code)
+      // so essentially translate sections_by_time_and_day here
+
+
+      for(var i = 0; i < alt_sections.length; i++) {
+        var alt_section = alt_sections[i];
+        for(var j = 0; j < alt_section.meetings.length; j++) {
+          //
+          // Find row, col in table to work in
+        }
+      }
+    },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
         var section = sections[i][0];
@@ -391,14 +503,17 @@ var DCS = {
         var meeting_div = document.createElement('div');
         meeting_div.className = 'meeting';
         meeting_div.style.height = row_height * (meeting_duration / this.PERIOD_MINUTES) + 'px';
-        var width_pct = 100 / (meeting['conflicts_by_day'][day].length + 1);
-        meeting_div.style.width = width_pct + '%';
-        meeting_div.style.left = width_pct * i + '%';
+        var num_cols = meeting['conflicts_by_day'][day].length + 1;
+        meeting_div.style.overflow = 'hidden';
+        meeting_div.style.width = 100/num_cols + '%';
+        meeting_div.style.left = (100/num_cols) * i + '%';
         meeting_div.style.marginTop = row_height * meeting['offset'] + 'px';
         meeting_div.style.zIndex = z_index;
 
         var meeting_meta = document.createElement('div');
         meeting_meta.className = 'meeting_metadata';
+        meeting_meta.dataset.section_id = section['id'];
+        meeting_meta.addEventListener('click', this.onMeetingClick.bind(this));
         meeting_div.appendChild(meeting_meta);
 
 
@@ -433,7 +548,7 @@ var DCS = {
 
         for(var j = 0; j < sections_by_day.length; j++) {
           var day = sections_by_day[j][0];
-          var local_sections = sections_by_day[j][1];
+          var local_sections = sections_by_day[j][2];
           var meeting_cell = document.createElement('td');
           meeting_cell.className = 'meeting_cell';
           var meetings_container = document.createElement('div');

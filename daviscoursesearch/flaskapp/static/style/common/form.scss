@@ -1,23 +1,23 @@
 #main_form {
   width: 500px;
   margin: 0 auto;
-  margin-top: 20px; 
+  margin-top: 20px;
   border: 1px solid #DEDEDE;
   border-radius: 2px;
-  padding: 10px 0px 10px 0px; 
+  padding: 10px 0px 10px 0px;
   text-align: center;
    .major_select_container {
         padding: 0;
         margin: 0;
-        border: 1px solid #ccc;
-        width: 120px;
+        float: left;
+        box-sizing: border-box;
         border-radius: 3px;
         overflow: hidden;
         background-color: #fff;
+        border: 1px solid #ccc;
     }
     .major_select_container select {
         padding: 5px 8px;
-        width: 130%;
         border: none;
         box-shadow: none;
         background-color: transparent;
@@ -30,22 +30,28 @@
         outline: none;
     }
   .form_row {
-    padding: 5px 0px 5px 0px; 
+    padding: 5px 0px 5px 0px;
     .input-box {
-      width: 300px; 
-      padding: 10px; 
+      @include col(8);
+      padding: 10px;
     }
     input[type=submit] {
       float: none;
     }
+    @extend .clearfix;
   }
   .input_container {
+    .major_select_and_remove {
+      margin: 0 auto;
+      @include col(8);
+    }
     .major_select_container:first-child .remove_major {
       display: none;
     }
     .major_select_container {
-      width: 300px;
+      @include col(8);
     }
+
   }
 
   #major_row {
@@ -55,12 +61,21 @@
     text-align: left;
     margin-left: 165px;
   }
+  #add_major {
+    color: $branding-color;
+    cursor: pointer;
+  }
   .remove_major {
     cursor: pointer;
     color: $uc-blue;
     font-size: 18px;
     font-weight: bold;
-    float: right; 
+    display: inline-block;
+    box-sizing: border-box;
+    padding-left: 10px;
+    text-align: left;
+    @include col(1);
+    float: left;
   }
   .major_select {
     display: inline-block;
@@ -74,15 +89,15 @@
 
 }
 .transcript_wrapper {
-  text-align: center; 
+  text-align: center;
 }
 .upload_container {
-  width: 300px;
+  @include col(8);
   margin: 0 auto;
   padding: 30px;
   border: 1px solid #C9C9C9;
   border-radius: 3px;
-  margin-top: 10px; 
+  margin-top: 10px;
 }
 #transcript_upload{
   width: 540px;
@@ -109,5 +124,7 @@
     font-family: $common-font-family;
     height: 50px;
     font-size: 16px;
-    width: 200px; 
+    width: 200px;
+    margin: 0 auto;
+    margin-top: 20px;
 }
