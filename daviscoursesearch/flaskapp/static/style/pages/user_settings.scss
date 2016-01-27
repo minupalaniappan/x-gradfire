@@ -7,7 +7,4 @@
 #password_update {
   @include col(8);
   float: left;
-  label {
-    @extend .label_leftalign;
-  }
 }

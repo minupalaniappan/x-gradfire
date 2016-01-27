@@ -4,24 +4,22 @@
       <section id="confirmation">Verified</section>
   {% endif %}
   <form action="/login" method="POST" id="main_form">
-    <p class = "upper-description">Sign in</p>
+    <p class = "header-medium">Sign in</p>
     {% include 'common/errors.html' %}
-    <p class = "sub-description">Welcome back to Discourse</p>
+    <p class = "header-small">Welcome back to Discourse</p>
     <div class="form_row">
-      <label class="label_leftalign" for="email"></label>
-      <input type="text" name="email" placeholder="Enter your email" class = "login-input"/>
+      <label for="email"></label>
+      <input type="text" name="email" placeholder="Enter your email" class = "input-box"/>
     </div>
     <div class="form_row">
-      <label class="label_leftalign" for="password"></label>
-      <input type="password" name="password" placeholder = "Password" class = "login-input"/>
+      <label for="password"></label>
+      <input type="password" name="password" placeholder = "Password" class = "input-box"/>
     </div>
     <div class="form_row">
       <input type="checkbox" name="remember_me" checked />
-      <label class="label_leftalign"for="remember_me" id = "remember">Keep me logged in</label>
+      <label for="remember_me" class = "text-small">Keep me logged in</label>
     </div>
-     <div class="form_row" id="forgot_password">
-      <a href="/send_password_reset">Forgot password</a>
-    </div>
+    <a href="/send_password_reset" class="text-small">Forgot password</a>
     <div class="form_row">
       <input type="submit" class = "signup_submit" value = "Login"/>
     </div>
