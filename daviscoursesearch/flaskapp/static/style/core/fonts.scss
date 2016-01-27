@@ -4,22 +4,16 @@
 }
 @font-face {font-family: Helvetic-Neue; src: url(../fonts/HelveticaNeue.ttf);}
 $common-font-family: 'Helvetic-Neue', Helvetica, Arial, sans-serif !default;
-$links: #2b6dad;
-$text-small: #999;
-$text-medium: #818181;
-$text-large: #333;
-$text-header: #2B2B2B;
-$text-med-header: #454545;
-$text-large-header: #616161;
-$text-general: #C4C4C4;
-$branding-color: #4DBF99;
+body {
+	font-family: $common-font-family;
+}
 $border-low: 1px solid #ddd;
 $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 .brand{
-	font-family: $common-font-family; 
-	color: $branding-color; 
-	font-size: 25px; 
-	font-weight: 900; 
+	font-family: $common-font-family;
+	color: $branding-color;
+	font-size: 25px;
+	font-weight: 900;
 }
 .header-large{
 	font-family: $common-font-family;
@@ -27,7 +21,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 900;
-	color: $text-large-header; 
+	color: $text-large-header;
     line-height: 1.4;
 }
 .header-medium{
@@ -36,7 +30,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 700;
-	color: $text-med-header; 
+	color: $text-med-header;
     line-height: 1.4;
 }
 .header-small{
@@ -45,7 +39,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 700;
-	color: $text-header; 
+	color: $text-header;
     line-height: 1.4;
 }
 .link-large{
@@ -54,7 +48,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 800;
-	color: $links; 
+	color: $links;
 	line-height: 1.4;
 }
 .link-brand{
@@ -63,8 +57,8 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 600;
-	color: $branding-color; 
-	margin-right: 15px; 
+	color: $branding-color;
+	margin-right: 15px;
 }
 .text-large{
 	font-family: $common-font-family;
@@ -72,7 +66,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 600;
-	color: $text-large; 
+	color: $text-large;
 	line-height: 1.4;
 }
 .text-medium{
@@ -81,7 +75,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 500;
-	color: $text-medium; 
+	color: $text-medium;
 	line-height: 1.4;
 }
 .text-small{
@@ -90,7 +84,7 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
 	font-style: normal;
 	font-variant: normal;
 	font-weight: 200;
-	color: $text-small; 
+	color: $text-small;
 	line-height: 1.4;
 }
 .input-box{
@@ -101,6 +95,6 @@ $border-low-shadow: 0 3px 2px -2px rgba(200,200,200,0.2);
     border: 1px solid #e2e2e2;
     box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
     padding-top: 0px;
-    font-family: $common-font-family; 
-    font-size: 14px; 
+    font-family: $common-font-family;
+    font-size: 14px;
 }

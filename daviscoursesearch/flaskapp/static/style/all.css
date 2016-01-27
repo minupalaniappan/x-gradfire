@@ -57,9 +57,12 @@ a {
 @font-face {
   font-family: Helvetic-Neue;
   src: url(../fonts/HelveticaNeue.ttf); }
+body {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
+
 .brand {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-  color: #4DBF99;
+  color: #0075B1;
   font-size: 25px;
   font-weight: 900; }
 
@@ -105,7 +108,7 @@ a {
   font-style: normal;
   font-variant: normal;
   font-weight: 600;
-  color: #4DBF99;
+  color: #0075B1;
   margin-right: 15px; }
 
 .text-large {
@@ -156,7 +159,7 @@ header {
   padding: 0px 20px 0px 20px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
-  border-top: 3px solid #4DBF99;
+  border-top: 3px solid #0075B1;
   position: absolute;
   left: 0;
   right: 0;
@@ -175,7 +178,7 @@ header {
     margin: 0; }
     #branding h1 a {
       font-size: inherit;
-      color: #4DBF99; }
+      color: #0075B1; }
 
 #search {
   width: 64.16667%;
@@ -217,7 +220,7 @@ header {
   text-align: right; }
   #user_actions a {
     font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-    color: #4DBF99;
+    color: #0075B1;
     margin-right: 15px; }
 
 #added_courses_icon {
