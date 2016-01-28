@@ -556,14 +556,10 @@ var DCS = {
     },
     populateSchedule: function(sections_by_day_time) {
       var schedule_table = document.getElementById('schedule_table');
-      var rows = schedule_table.getElementsByTagName('tr');
-      for(var i = 0; i < rows.length; i++) {
-        var row = rows[i];
-        if(row.className != 'days_row') {
-          row.remove();
-        }
+      var row_count = schedule_table['rows'].length;
+      for(var i = 1; i < row_count; i++) {
+        schedule_table.deleteRow(1);
       }
-
       Object.keys(sections_by_day_time).sort(this.numericalSort).forEach(function(time) {
         var sections_by_day = sections_by_day_time[time]['sections_by_day'];
         var time_str = sections_by_day_time[time]['time_frmt'];
