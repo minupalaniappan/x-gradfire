@@ -49,7 +49,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_meta:after, #course_summary:after, #main_form .form_row:after, #major_form #main_form .form_row:after, #password_update:after {
+.clearfix:after, header:after, #course_meta:after, #course_summary:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -62,6 +62,15 @@ body {
 
 a {
   color: #0075B1; }
+
+input:focus {
+  outline: none; }
+
+select:focus {
+  outline: none; }
+
+input[type="submit"] {
+  border: none; }
 
 .brand {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -95,6 +104,11 @@ a {
   font-weight: 700;
   color: #2B2B2B;
   line-height: 1.4; }
+
+.form-header-small {
+  font-size: 17px;
+  color: #E3E3E3;
+  font-weight: 100; }
 
 .link-large {
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
@@ -148,7 +162,7 @@ a {
   background-color: #f4f4f4;
   border: 1px solid #e2e2e2;
   box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
-  padding-top: 0px;
+  padding: 10px;
   font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   font-size: 14px; }
 
@@ -554,8 +568,16 @@ footer {
   width: 50%;
   float: left; }
 
-#forgot_password {
-  text-align: center; }
+.submit {
+  border-bottom: 2px solid #004f58;
+  background-color: #007a87;
+  color: white;
+  border-radius: 2px;
+  font-family: #999;
+  font-size: 16px;
+  margin: 0 auto;
+  padding: 8px 50px 8px 50px;
+  margin-top: 10px; }
 
 #main_form {
   width: 500px;
@@ -565,109 +587,80 @@ footer {
   border-radius: 2px;
   padding: 10px 0px 10px 0px;
   text-align: center; }
+  #main_form .header-medium, #main_form .form-header-small {
+    margin: 10px 0px 10px 0px; }
   #main_form .major_select_container {
-    padding: 0;
-    margin: 0;
-    float: left;
-    box-sizing: border-box;
     border-radius: 3px;
-    overflow: hidden;
-    background-color: #fff;
     border: 1px solid #ccc; }
   #main_form .major_select_container select {
     padding: 5px 8px;
     border: none;
-    box-shadow: none;
     background-color: transparent;
-    background-image: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none; }
-  #main_form .major_select_container select:focus {
-    outline: none; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row .input-box {
-      width: 66.66667%;
-      padding: 10px; }
-    #main_form .form_row input[type=submit] {
-      float: none; }
+      width: 66.66667%; }
+    #main_form .form_row #form_wrap {
+      width: 200px;
+      margin-left: 50px; }
+    #main_form .form_row a {
+      display: block;
+      width: 170px; }
   #main_form .input_container .major_select_and_remove {
-    margin: 0 auto;
-    width: 66.66667%; }
+    width: 100%; }
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
-    width: 66.66667%; }
-  #main_form #major_row {
-    position: relative; }
-  #main_form #add_major_container {
-    text-align: left;
-    margin-left: 165px; }
-  #main_form #add_major {
-    color: #0075B1;
-    cursor: pointer; }
-  #main_form .remove_major {
-    cursor: pointer;
-    color: #1295d8;
-    font-size: 18px;
-    font-weight: bold;
+    width: 300px;
     display: inline-block;
-    box-sizing: border-box;
-    padding-left: 10px;
-    text-align: left;
-    width: 8.33333%;
-    float: left; }
+    float: left;
+    margin: 5px 0px 5px 80px; }
+  #main_form #add_major_container {
+    margin-left: 165px; }
+    #main_form #add_major_container #add_major {
+      color: #0075B1;
+      cursor: pointer; }
+  #main_form .remove_major {
+    width: 20px;
+    display: inline-block;
+    float: right;
+    margin: 10px 70px 5px 0px;
+    cursor: pointer; }
   #main_form .major_select {
     display: inline-block;
     width: 500px; }
   #main_form #errors {
     text-align: center;
-    color: #ff6e1b; }
+    color: #d8433d; }
 
 .transcript_wrapper {
-  text-align: center; }
-
-.upload_container {
-  width: 66.66667%;
-  margin: 0 auto;
-  padding: 30px;
-  border: 1px solid #C9C9C9;
-  border-radius: 3px;
-  margin-top: 10px; }
-
-#transcript_upload {
-  width: 540px;
-  height: 50px;
-  border-radius: 3px;
-  border: 1px solid #DBDBDB;
-  color: #8C8C8C; }
-
-#transcript_upload:focus {
-  outline: none; }
-
-#transcript_form {
-  width: 540px;
-  margin: 0 auto;
-  margin-top: 40px; }
-
-.signup_submit {
-  border: none;
-  border-bottom: 2px solid #004f58;
-  background-color: #007a87;
-  color: #fff;
-  border-radius: 2px;
-  width: 100%;
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-  height: 50px;
-  font-size: 16px;
-  width: 200px;
-  margin: 0 auto;
-  margin-top: 20px; }
+  width: 700px;
+  margin: 0 auto; }
+  .transcript_wrapper p {
+    margin: 0 auto; }
+  .transcript_wrapper div {
+    float: left;
+    width: 350px;
+    height: 150px; }
+  .transcript_wrapper p {
+    width: 300px; }
 
 #major_form {
   width: 500px;
   margin: 0 auto; }
+  #major_form .submit {
+    border-bottom: 2px solid #004f58;
+    background-color: #007a87;
+    color: white;
+    border-radius: 2px;
+    font-family: #999;
+    font-size: 16px;
+    margin: 0 auto;
+    padding: 8px 50px 8px 50px;
+    margin-top: 10px; }
   #major_form #main_form {
     width: 500px;
     margin: 0 auto;
@@ -676,99 +669,65 @@ footer {
     border-radius: 2px;
     padding: 10px 0px 10px 0px;
     text-align: center; }
+    #major_form #main_form .header-medium, #major_form #main_form .form-header-small {
+      margin: 10px 0px 10px 0px; }
     #major_form #main_form .major_select_container {
-      padding: 0;
-      margin: 0;
-      float: left;
-      box-sizing: border-box;
       border-radius: 3px;
-      overflow: hidden;
-      background-color: #fff;
       border: 1px solid #ccc; }
     #major_form #main_form .major_select_container select {
       padding: 5px 8px;
       border: none;
-      box-shadow: none;
       background-color: transparent;
-      background-image: none;
       -webkit-appearance: none;
       -moz-appearance: none;
       appearance: none; }
-    #major_form #main_form .major_select_container select:focus {
-      outline: none; }
     #major_form #main_form .form_row {
       padding: 5px 0px 5px 0px; }
       #major_form #main_form .form_row .input-box {
-        width: 66.66667%;
-        padding: 10px; }
-      #major_form #main_form .form_row input[type=submit] {
-        float: none; }
+        width: 66.66667%; }
+      #major_form #main_form .form_row #form_wrap {
+        width: 200px;
+        margin-left: 50px; }
+      #major_form #main_form .form_row a {
+        display: block;
+        width: 170px; }
     #major_form #main_form .input_container .major_select_and_remove {
-      margin: 0 auto;
-      width: 66.66667%; }
+      width: 100%; }
     #major_form #main_form .input_container .major_select_container:first-child .remove_major {
       display: none; }
     #major_form #main_form .input_container .major_select_container {
-      width: 66.66667%; }
-    #major_form #main_form #major_row {
-      position: relative; }
-    #major_form #main_form #add_major_container {
-      text-align: left;
-      margin-left: 165px; }
-    #major_form #main_form #add_major {
-      color: #0075B1;
-      cursor: pointer; }
-    #major_form #main_form .remove_major {
-      cursor: pointer;
-      color: #1295d8;
-      font-size: 18px;
-      font-weight: bold;
+      width: 300px;
       display: inline-block;
-      box-sizing: border-box;
-      padding-left: 10px;
-      text-align: left;
-      width: 8.33333%;
-      float: left; }
+      float: left;
+      margin: 5px 0px 5px 80px; }
+    #major_form #main_form #add_major_container {
+      margin-left: 165px; }
+      #major_form #main_form #add_major_container #add_major {
+        color: #0075B1;
+        cursor: pointer; }
+    #major_form #main_form .remove_major {
+      width: 20px;
+      display: inline-block;
+      float: right;
+      margin: 10px 70px 5px 0px;
+      cursor: pointer; }
     #major_form #main_form .major_select {
       display: inline-block;
       width: 500px; }
     #major_form #main_form #errors {
       text-align: center;
-      color: #ff6e1b; }
+      color: #d8433d; }
   #major_form .transcript_wrapper {
-    text-align: center; }
-  #major_form .upload_container {
-    width: 66.66667%;
-    margin: 0 auto;
-    padding: 30px;
-    border: 1px solid #C9C9C9;
-    border-radius: 3px;
-    margin-top: 10px; }
-  #major_form #transcript_upload {
-    width: 540px;
-    height: 50px;
-    border-radius: 3px;
-    border: 1px solid #DBDBDB;
-    color: #8C8C8C; }
-  #major_form #transcript_upload:focus {
-    outline: none; }
-  #major_form #transcript_form {
-    width: 540px;
-    margin: 0 auto;
-    margin-top: 40px; }
-  #major_form .signup_submit {
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 100%;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-    height: 50px;
-    font-size: 16px;
-    width: 200px;
-    margin: 0 auto;
-    margin-top: 20px; }
+    width: 700px;
+    margin: 0 auto; }
+    #major_form .transcript_wrapper p {
+      margin: 0 auto; }
+    #major_form .transcript_wrapper div {
+      float: left;
+      width: 350px;
+      height: 150px; }
+    #major_form .transcript_wrapper p {
+      width: 300px; }
 
 #password_update {
   width: 66.66667%;
@@ -790,7 +749,8 @@ footer {
     width: 16.67%;
     padding: 10px; }
   #schedule_table .time_cell {
-    height: 20px;
+    height: 30px;
+    line-height: 30px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
@@ -811,6 +771,17 @@ footer {
   #schedule_table td, #schedule_table th {
     border: 1px solid black; }
 
+.submit {
+  border-bottom: 2px solid #004f58;
+  background-color: #007a87;
+  color: white;
+  border-radius: 2px;
+  font-family: #999;
+  font-size: 16px;
+  margin: 0 auto;
+  padding: 8px 50px 8px 50px;
+  margin-top: 10px; }
+
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -819,104 +790,65 @@ footer {
   border-radius: 2px;
   padding: 10px 0px 10px 0px;
   text-align: center; }
+  #main_form .header-medium, #main_form .form-header-small {
+    margin: 10px 0px 10px 0px; }
   #main_form .major_select_container {
-    padding: 0;
-    margin: 0;
-    float: left;
-    box-sizing: border-box;
     border-radius: 3px;
-    overflow: hidden;
-    background-color: #fff;
     border: 1px solid #ccc; }
   #main_form .major_select_container select {
     padding: 5px 8px;
     border: none;
-    box-shadow: none;
     background-color: transparent;
-    background-image: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none; }
-  #main_form .major_select_container select:focus {
-    outline: none; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row .input-box {
-      width: 66.66667%;
-      padding: 10px; }
-    #main_form .form_row input[type=submit] {
-      float: none; }
+      width: 66.66667%; }
+    #main_form .form_row #form_wrap {
+      width: 200px;
+      margin-left: 50px; }
+    #main_form .form_row a {
+      display: block;
+      width: 170px; }
   #main_form .input_container .major_select_and_remove {
-    margin: 0 auto;
-    width: 66.66667%; }
+    width: 100%; }
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
-    width: 66.66667%; }
-  #main_form #major_row {
-    position: relative; }
-  #main_form #add_major_container {
-    text-align: left;
-    margin-left: 165px; }
-  #main_form #add_major {
-    color: #0075B1;
-    cursor: pointer; }
-  #main_form .remove_major {
-    cursor: pointer;
-    color: #1295d8;
-    font-size: 18px;
-    font-weight: bold;
+    width: 300px;
     display: inline-block;
-    box-sizing: border-box;
-    padding-left: 10px;
-    text-align: left;
-    width: 8.33333%;
-    float: left; }
+    float: left;
+    margin: 5px 0px 5px 80px; }
+  #main_form #add_major_container {
+    margin-left: 165px; }
+    #main_form #add_major_container #add_major {
+      color: #0075B1;
+      cursor: pointer; }
+  #main_form .remove_major {
+    width: 20px;
+    display: inline-block;
+    float: right;
+    margin: 10px 70px 5px 0px;
+    cursor: pointer; }
   #main_form .major_select {
     display: inline-block;
     width: 500px; }
   #main_form #errors {
     text-align: center;
-    color: #ff6e1b; }
+    color: #d8433d; }
 
 .transcript_wrapper {
-  text-align: center; }
-
-.upload_container {
-  width: 66.66667%;
-  margin: 0 auto;
-  padding: 30px;
-  border: 1px solid #C9C9C9;
-  border-radius: 3px;
-  margin-top: 10px; }
-
-#transcript_upload {
-  width: 540px;
-  height: 50px;
-  border-radius: 3px;
-  border: 1px solid #DBDBDB;
-  color: #8C8C8C; }
-
-#transcript_upload:focus {
-  outline: none; }
-
-#transcript_form {
-  width: 540px;
-  margin: 0 auto;
-  margin-top: 40px; }
-
-.signup_submit {
-  border: none;
-  border-bottom: 2px solid #004f58;
-  background-color: #007a87;
-  color: #fff;
-  border-radius: 2px;
-  width: 100%;
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-  height: 50px;
-  font-size: 16px;
-  width: 200px;
-  margin: 0 auto;
-  margin-top: 20px; }
+  width: 700px;
+  margin: 0 auto; }
+  .transcript_wrapper p {
+    margin: 0 auto; }
+  .transcript_wrapper div {
+    float: left;
+    width: 350px;
+    height: 150px; }
+  .transcript_wrapper p {
+    width: 300px; }
 
 /*# sourceMappingURL=all.css.map */

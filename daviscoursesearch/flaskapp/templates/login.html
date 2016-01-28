@@ -6,7 +6,7 @@
   <form action="/login" method="POST" id="main_form">
     <p class = "header-medium">Sign in</p>
     {% include 'common/errors.html' %}
-    <p class = "header-small">Welcome back to Discourse</p>
+    <p class = "form-header-small">Welcome back</p>
     <div class="form_row">
       <label for="email"></label>
       <input type="text" name="email" placeholder="Enter your email" class = "input-box"/>
@@ -16,12 +16,14 @@
       <input type="password" name="password" placeholder = "Password" class = "input-box"/>
     </div>
     <div class="form_row">
-      <input type="checkbox" name="remember_me" checked />
-      <label for="remember_me" class = "text-small">Keep me logged in</label>
+      <div id="form_wrap">
+         <input type="checkbox" name="remember_me" checked />
+         <label for="remember_me" class = "text-small">Keep me logged in</label>
+         <a href="/send_password_reset" class="text-small">Forgot password</a>
+      </div>
     </div>
-    <a href="/send_password_reset" class="text-small">Forgot password</a>
     <div class="form_row">
-      <input type="submit" class = "signup_submit" value = "Login"/>
+      <input type="submit" class = "submit" value = "Login"/>
     </div>
 
   </form>

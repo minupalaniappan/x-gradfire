@@ -16,7 +16,7 @@
                   {% endfor %}
                 </select>
             </div>
-            <span class="remove_major">-</span>
+              <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" style="display: none">
           </div>
           {% endfor %}
       {% else %}
@@ -29,7 +29,7 @@
             {% endfor %}
           </select>
         </div>
-        <span class="remove_major" style="display: none">-</span>
+        <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" style="display: none">
       </div>
       {% endif %}
     </div>

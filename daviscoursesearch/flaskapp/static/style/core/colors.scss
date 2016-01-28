@@ -15,18 +15,8 @@ $uc-teal: rgb(0, 119, 139);
 $uc-teal-light: rgb(0, 163, 173);
 $uc-pink: rgb(228, 76, 154);
 $uc-pink-light: rgb(255, 178, 224);
-$uc-orange: rgb(255, 110, 27);
 $uc-orange-light: rgb(255, 143, 40);
-
-$links: #2b6dad;
-$text-small: #999;
-$text-medium: #818181;
-$text-large: #333;
-$text-header: #2B2B2B;
-$text-med-header: #454545;
-$text-large-header: #616161;
-$text-general: #C4C4C4;
-$branding-color: #4DBF99;
+$uc-orange: #d8433d;
 
 // From fonts.scss
 $links: #2b6dad;
@@ -36,5 +26,13 @@ $text-large: #333;
 $text-header: #2B2B2B;
 $text-med-header: #454545;
 $text-large-header: #616161;
+$text-form-small-header: #2a2a2a; 
 $text-general: #C4C4C4;
+$text-general-light: #E3E3E3; 
 $branding-color: #0075B1;
+//Components from fonts.scss
+$form-button-background: #007a87; 
+$form-button-border-low:#004f58; 
+$form-border: #ccc; 
+$form-border-shadow: rgba(200,200,200,0.2); 
+$header-border-low: #ddd; 

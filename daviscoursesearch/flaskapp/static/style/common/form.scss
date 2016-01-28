@@ -1,3 +1,14 @@
+.submit {
+    border-bottom: $border-button-low; 
+    background-color: $form-button-background;
+    color: white;
+    border-radius: 2px;
+    font-family: $text-small;
+    font-size: 16px;
+    margin: 0 auto;
+    padding: 8px 50px 8px 50px; 
+    margin-top: 10px; 
+}
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -6,125 +17,83 @@
   border-radius: 2px;
   padding: 10px 0px 10px 0px;
   text-align: center;
-   .major_select_container {
-        padding: 0;
-        margin: 0;
-        float: left;
-        box-sizing: border-box;
+  .header-medium, .form-header-small {
+    margin: 10px 0px 10px 0px; 
+  }
+  .major_select_container {
         border-radius: 3px;
-        overflow: hidden;
-        background-color: #fff;
-        border: 1px solid #ccc;
-    }
-    .major_select_container select {
+        border: $border-form; 
+  }
+  .major_select_container select {
         padding: 5px 8px;
         border: none;
-        box-shadow: none;
         background-color: transparent;
-        background-image: none;
         -webkit-appearance: none;
            -moz-appearance: none;
                 appearance: none;
-    }
-    .major_select_container select:focus {
-        outline: none;
-    }
+  }
   .form_row {
     padding: 5px 0px 5px 0px;
     .input-box {
       @include col(8);
-      padding: 10px;
     }
-    input[type=submit] {
-      float: none;
+    #form_wrap{
+      width: 200px; 
+      margin-left: 50px; 
+      
     }
-    @extend .clearfix;
+    a{
+      display: block;
+      width: 170px; 
+    }
   }
   .input_container {
     .major_select_and_remove {
-      margin: 0 auto;
-      @include col(8);
+      width: 100%; 
     }
     .major_select_container:first-child .remove_major {
       display: none;
     }
     .major_select_container {
-      @include col(8);
+      width: 300px;
+      display: inline-block;
+      float: left;
+      margin: 5px 0px 5px 80px;
     }
-
-  }
-
-  #major_row {
-    position: relative
   }
   #add_major_container {
-    text-align: left;
     margin-left: 165px;
-  }
-  #add_major {
-    color: $branding-color;
-    cursor: pointer;
+    #add_major {
+      color: $branding-color;
+      cursor: pointer;
+    }
   }
   .remove_major {
-    cursor: pointer;
-    color: $uc-blue;
-    font-size: 18px;
-    font-weight: bold;
+    width: 20px; 
     display: inline-block;
-    box-sizing: border-box;
-    padding-left: 10px;
-    text-align: left;
-    @include col(1);
-    float: left;
+    float: right; 
+    margin: 10px 70px 5px 0px;
+    cursor: pointer; 
   }
   .major_select {
     display: inline-block;
     width: 500px;
   }
-
   #errors {
     text-align: center;
     color: $uc-orange;
   }
-
 }
 .transcript_wrapper {
-  text-align: center;
-}
-.upload_container {
-  @include col(8);
-  margin: 0 auto;
-  padding: 30px;
-  border: 1px solid #C9C9C9;
-  border-radius: 3px;
-  margin-top: 10px;
-}
-#transcript_upload{
-  width: 540px;
-  height: 50px;
-  border-radius: 3px;
-  border: 1px solid #DBDBDB;
-  color: #8C8C8C;
-}
-#transcript_upload:focus {
-  outline: none;
-}
-#transcript_form{
-  width:540px;
-  margin: 0 auto;
-  margin-top: 40px;
-}
-.signup_submit {
-    border: none;
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: #fff;
-    border-radius: 2px;
-    width: 100%;
-    font-family: $common-font-family;
-    height: 50px;
-    font-size: 16px;
-    width: 200px;
-    margin: 0 auto;
-    margin-top: 20px;
+  width: 700px; 
+  margin: 0 auto; 
+  p { margin: 0 auto;  }
+  div {
+    float: left; 
+    width: 350px; 
+    height: 150px;
+  }
+  p {
+    width: 300px; 
+  }
 }
