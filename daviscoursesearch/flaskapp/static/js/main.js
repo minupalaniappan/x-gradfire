@@ -458,6 +458,10 @@ var DCS = {
             && meeting['start_time_minutes'] < minutes_since_midnight + this.PERIOD_MINUTES) {
             z_index += 1;
             meeting['offset'] = (meeting['start_time_minutes'] - minutes_since_midnight) / window.PERIOD_MINUTES;
+            meeting['conflicts_by_day'] = {};
+            for(var k in window.DAYS) {
+              meeting['conflicts_by_day'][window.DAYS[k]] = []
+            }
             local_sections.push({
               'section': section,
               'meeting': meeting,
@@ -501,12 +505,12 @@ var DCS = {
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
 
       var alt_sections = window.ADDED_COURSES['sections'][section_id]['alt_sections'];
-      var added_sections = window.ADDED_COURSES['sections'].map(function(section_id) {
+      var added_sections = Object.keys(window.ADDED_COURSES['sections']).map(function(section_id) {
         return window.ADDED_COURSES['sections'][section_id];
       });
       var all_sections = alt_sections.concat(added_sections)
-      var sections_by_time_and_day = organizeSectionsByTimeAndDay(all_sections);
-      populateSchedule(sections_by_time_and_day);
+      var sections_by_time_and_day = this.organizeSectionsByTimeAndDay(all_sections);
+      this.populateSchedule(sections_by_time_and_day);
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
