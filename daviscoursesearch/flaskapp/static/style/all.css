@@ -790,8 +790,7 @@ footer {
     width: 16.67%;
     padding: 10px; }
   #schedule_table .time_cell {
-    height: 30px;
-    line-height: 30px;
+    height: 20px;
     padding: 10px; }
   #schedule_table .meeting_cell {
     z-index: -1;
