@@ -6,7 +6,6 @@ from .utils.student_utils import reset_password, verify_reset_code, send_reset_e
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
-from .utils.template_utils import sections_by_time_and_day
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
 import json
@@ -418,11 +417,8 @@ def schedule():
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
     section_list = context['added_courses']['sections'].values()
-    context['sections_day_time_json'] = json.dumps(sections_by_time_and_day(section_list,
-        const.SCHEDULE_DAYS,
-        period_minutes=context['period_minutes']))
 
-    return render_template('schedule.html', sections_by_time_and_day=sections_by_time_and_day, **context)
+    return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), **context)
 
 @app.route('/privacy')
 def privacy():

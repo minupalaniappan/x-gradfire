@@ -4,15 +4,22 @@
 {% import 'common/schedule.html' as schedule with context %}
 <script type="text/javascript">
   window.ADDED_COURSES = {{ added_courses['json'] | safe }};
-  window.SECTIONS_BY_DAY_TIME = {{ sections_day_time_json | safe }};
   window.PERIOD_MINUTES = {{ period_minutes }};
+  window.DAYS = {{ days | safe }};
 </script>
-<table id="schedule_table">
-  <tr class="days_row">
-    <th></th>
-    {% for day in schedule_days %}
-      <th>{{ day }}</th>
+<div id="padded_content">
+  <ul id="added_courses">
+    {% for course in added_courses['sections'].values() %}
+      <li>{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['section']}}</li>
     {% endfor %}
-  </tr>
-</table>
+  </ul>
+  <table id="schedule_table">
+    <tr class="days_row">
+      <th></th>
+      {% for day in schedule_days %}
+        <th>{{ day }}</th>
+      {% endfor %}
+    </tr>
+  </table>
+</div>
 {% include 'footer.html' %}

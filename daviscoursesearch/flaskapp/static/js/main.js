@@ -352,31 +352,31 @@ var DCS = {
       }
       return meeting;
     },
-    markMeetingsConflicts: function(meeting, meeting_course_id) {
-      for(var i = 0; i < window.SECTIONS_BY_DAY_TIME.length; i++) {
-        var sections_by_day = window.SECTIONS_BY_DAY_TIME[i][1];
-        for(var j = 0; j < sections_by_day.length; j++) {
-          var sections_at_dt = sections_by_day[j][1];
-          for(var k = 0; k < sections_at_dt.length; k++) {
-            var section = sections_at_dt[k][0];
+    markMeetingsConflicts: function(sections_by_time_day, meeting, meeting_course_id) {
+      for(var time in sections_by_time_day){
+        var sections_by_day = sections_by_time_day[time]['sections_by_day'];
+        for(var day in sections_by_day) {
+          var sections = sections_by_day[day]['sections'];
+          for(var i in sections) {
+            var section = sections[i]['section'];
             if(section['id'] == meeting_course_id) {
               continue;
             }
-            var other_meeting = sections_at_dt[k][1];
+            var other_meeting = sections[i]['meeting'];
             this.markMeetingConflict(meeting, other_meeting, section['id']);
           }
         }
       }
     },
-    markAddedCourseConflicts: function() {
-      for(var i = 0; i < window.SECTIONS_BY_DAY_TIME.length; i++) {
-        var sections_by_day = window.SECTIONS_BY_DAY_TIME[i][1];
-        for(var j = 0; j < sections_by_day.length; j++) {
-          var sections_at_dt = sections_by_day[j][1];
-          for(var k = 0; k < sections_at_dt.length; k++) {
-            var section = sections_at_dt[k][0];
-            var meeting = sections_at_dt[k][1];
-            this.markMeetingsConflicts(meeting, section['id']);
+    annotateConflicts: function(sections_by_time_day) {
+      for(var time in sections_by_time_day){
+        var sections_by_day = sections_by_time_day[time]['sections_by_day'];
+        for(var day in sections_by_day) {
+          var sections = sections_by_day[day]['sections'];
+          for(var i in sections) {
+            var meeting = sections[i]['meeting'];
+            var section = sections[i]['section'];
+            this.markMeetingsConflicts(sections_by_time_day, meeting, section['id']);
           }
         }
       }
@@ -446,58 +446,73 @@ var DCS = {
 
       return this.timeRangeForMeetings(all_meetings, period_minutes);
     },
+    sectionsOnDayAndTime: function(sections, day, minutes_since_midnight, z_index) {
+      var local_sections = [];
+      for(var i = 0; i < sections.length; i++) {
+        var section = sections[i];
+
+        for(var j = 0; j < section.meetings.length; j++) {
+          var meeting = section['meetings'][j];
+          if(meeting['days'].indexOf(day) != -1
+            && meeting['start_time_minutes'] >= minutes_since_midnight
+            && meeting['start_time_minutes'] < minutes_since_midnight + this.PERIOD_MINUTES) {
+            z_index += 1;
+            meeting['offset'] = (meeting['start_time_minutes'] - minutes_since_midnight) / window.PERIOD_MINUTES;
+            local_sections.push({
+              'section': section,
+              'meeting': meeting,
+              'z_index': z_index
+            });
+          }
+        }
+      }
+      return local_sections;
+    },
+    organizeSectionsByTimeAndDay: function(sections) {
+      var sections_by_time_and_day = {};
+      var time_range = this.timeRangeForSections(sections);
+      var z_index = 1;
+      for(var i = 0; i < time_range.length; i++) {
+        var time = time_range[i];
+        var minutes = time['minutes'];
+        var time_frmt = time['minutes_formatted'];
+
+        var sections_by_day = {};
+
+        for(var j = 0; j < window.DAYS.length; j++) {
+          var day = window.DAYS[j];
+          sections_by_day[day] = {
+            'sections': this.sectionsOnDayAndTime(sections, day, minutes, z_index)
+          };
+          if(sections_by_day[day]['sections'].length > 0) {
+            z_index = sections_by_day[day]['sections'][0]['z_index'];
+          }
+        }
+
+        sections_by_time_and_day[minutes] = {
+          'time_frmt': time['minutes_formatted'],
+          'sections_by_day': sections_by_day
+        };
+      }
+      this.annotateConflicts(sections_by_time_and_day)
+      return sections_by_time_and_day;
+    },
     onMeetingClick: function(e) {
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
 
       var alt_sections = window.ADDED_COURSES['sections'][section_id]['alt_sections'];
-      var alt_section_time_range = this.timeRangeForSections(alt_sections);
-
-      // deep copy sections
-      // expand time range if necessary
-      var earliest_alt_meeting_mins = alt_section_time_range[0]['minutes'];
-      var earliest_section_meeting_mins = window.SECTIONS_BY_DAY_TIME[0][0];
-      var sections_by_day_time_alts = $.extend(true, {}, window.SECTIONS_BY_DAY_TIME);
-
-      if(earliest_alt_meeting_mins < earliest_section_meeting_mins) {
-        var earlier_times = alt_section_time_range.filter(function(time_range) {
-          return time_range['minutes'] < sections_by_day_time_alts[0][0];
-        });
-
-        // time range is list of object w/ minutes, minutes_formatted
-        // need to translate into
-        sections_by_day_time_alts = sections_by_day_time_alts.splice(0, 0, earlier_times);
-      }
-
-      var last_alt_meeting_mins = alt_section_time_range.slice(-1)[0]['minutes'];
-      var last_section_meeting_mins =  window.SECTIONS_BY_DAY_TIME.slice(-1)[0][0];
-      if(last_alt_meeting_mins > last_section_meeting_mins) {
-        var later_times = alt_section_time_range.filter(function(time_range) {
-          return time_range['minutes'] > last_section_meeting_mins['minutes'];
-        });
-
-        sections_by_day_time = sections_by_day_time_alts.concat();
-      }
-
-      var sections_by_day_time_alts = $.extend(true, {}, window.SECTIONS_BY_DAY_TIME);
-      // copy sections_by_day_time and insert alternative sections in according spot
-      // will need move python sections_by_day_time grouping here to take
-      // redraw whole table for simplicity (updating all cases means dupe code)
-      // so essentially translate sections_by_time_and_day here
-
-
-      for(var i = 0; i < alt_sections.length; i++) {
-        var alt_section = alt_sections[i];
-        for(var j = 0; j < alt_section.meetings.length; j++) {
-          //
-          // Find row, col in table to work in
-        }
-      }
+      var added_sections = window.ADDED_COURSES['sections'].map(function(section_id) {
+        return window.ADDED_COURSES['sections'][section_id];
+      });
+      var all_sections = alt_sections.concat(added_sections)
+      var sections_by_time_and_day = organizeSectionsByTimeAndDay(all_sections);
+      populateSchedule(sections_by_time_and_day);
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
-        var section = sections[i][0];
-        var meeting = sections[i][1];
-        var z_index = sections[i][2];
+        var section = sections[i]['section'];
+        var meeting = sections[i]['meeting'];
+        var z_index = sections[i]['z_index'];
         var meeting_duration = meeting['end_time_minutes'] - meeting['start_time_minutes'];
 
         var meeting_div = document.createElement('div');
@@ -532,23 +547,34 @@ var DCS = {
         meetings_container.appendChild(meeting_div);
       }
     },
+    numericalSort: function(a, b) {
+      return a - b;
+    },
     populateSchedule: function(sections_by_day_time) {
       var schedule_table = document.getElementById('schedule_table');
-      for(var i = 0; i < sections_by_day_time.length; i++) {
-        var time = sections_by_day_time[i][0];
-        var sections_by_day = sections_by_day_time[i][1];
+      var rows = schedule_table.getElementsByTagName('tr');
+      for(var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if(row.className != 'days_row') {
+          row.remove();
+        }
+      }
+
+      Object.keys(sections_by_day_time).sort(this.numericalSort).forEach(function(time) {
+        var sections_by_day = sections_by_day_time[time]['sections_by_day'];
+        var time_str = sections_by_day_time[time]['time_frmt'];
         var row = document.createElement('tr');
         schedule_table.appendChild(row);
 
         var time_cell = document.createElement('td');
         time_cell.className = 'time_cell';
-        time_cell.textContent = time;
+        time_cell.textContent = time_str;
         row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();
 
-        for(var j = 0; j < sections_by_day.length; j++) {
-          var day = sections_by_day[j][0];
-          var local_sections = sections_by_day[j][2];
+        for(var j = 0; j < window.DAYS.length; j++) {
+          var day = window.DAYS[j];
+          var local_sections = sections_by_day[day]['sections'];
           var meeting_cell = document.createElement('td');
           meeting_cell.className = 'meeting_cell';
           var meetings_container = document.createElement('div');
@@ -557,12 +583,16 @@ var DCS = {
           row.appendChild(meeting_cell);
           this.addMeetingsToContainer(meetings_container, day, local_sections, row_height);
         }
-      }
+      }.bind(this));
     },
     _init: function() {
-      this.markAddedCourseConflicts();
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
-      this.populateSchedule(window.SECTIONS_BY_DAY_TIME);
+      this.added_sections = [];
+      for(var section_id in window.ADDED_COURSES['sections']) {
+        this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
+      }
+      this.sections_by_day_time = this.organizeSectionsByTimeAndDay(this.added_sections);
+      this.populateSchedule(this.sections_by_day_time);
     }
   },
   start: function() {
