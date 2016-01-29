@@ -691,7 +691,9 @@ var DCS = {
   },
   start: function() {
     var active_page = document.body.dataset.page;
-    this[active_page]._init();
+    if(active_page in this) {
+      this[active_page]._init();
+    }
   }
 };
 
