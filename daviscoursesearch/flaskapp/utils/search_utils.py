@@ -51,7 +51,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   if not tokens and not subject_candidates and not instructors:
     query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
-  if instructors:
+  if len(instructors) == 1:
     query = query.merge(_course_query_for_instructors(instructors))
 
   query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
@@ -192,7 +192,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   if not query:
     return [], []
   tokens = tokenize(query)
-
   _log_search_query(query, tokens)
   keyword_sql_query = _course_query_for_search(query, tokens, instructors)
   filter_sql_query = _course_query_for_filters(request_args)
@@ -218,5 +217,4 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
-
   return courses_and_sections, ge_areas_for_query(courses_and_sections, user_meta)
