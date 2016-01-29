@@ -16,39 +16,42 @@
   </section>
   <section id="content">
     <div id="progress">
-      <p class="profile_heading">Progress</p>
-      {% for major in user_meta['majors'] %}
-        {% set progress = major_progress[major['id']] %}
-        <div class="req_container">
-          <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
-          <span class="ge_area_title">{{ major['name'] }} ({{ major['variant'] }})</span>
-          <div class="req_progress">
-            <div class="progress_range"></div>
-            <div class="visual_progress" style="width: {{ progress['completion'] * 100 ~ '%' }}"></div>
-          </div>
-          <span class="unit_count" style="color: {{ progress['color'] }}">{{ progress['completed'] }} / {{ progress['total'] }} units</span>
+      <p class="profile_heading">Progress <span class="text-small">(beta)</span></p>
+      <p class="text-small">Always consult with your adviser to verify progress.</p>
+      <div id="progress_bars">
+        {% for major in user_meta['majors'] %}
+          {% set progress = major_progress[major['id']] %}
+          <div class="req_container">
+            <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
+            <span class="ge_area_title">{{ major['name'] }} ({{ major['variant'] }})</span>
+            <div class="req_progress">
+              <div class="progress_range"></div>
+              <div class="visual_progress" style="width: {{ progress['completion'] * 100 ~ '%' }}"></div>
+            </div>
+            <span class="unit_count" style="color: {{ progress['color'] }}">{{ progress['completed'] }} / {{ progress['total'] }} units</span>
         </div>
-      {% endfor %}
-      {% for area, req in ge_req_progress.items() %}
-      <div class="req_container">
-          <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
-          <span class="ge_area_title">{{ area }}</span>
-          <div class="req_progress">
-            <div class="progress_range"></div>
-            <div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div>
-          </div>
-          <span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span>
+        {% endfor %}
+        {% for area, req in ge_req_progress.items() %}
+        <div class="req_container">
+            <!-- <a class="ge_area_title" href="/search?ge_areas={{ (area | e).replace('&','%26') }}">{{ area }}</a> -->
+            <span class="ge_area_title">{{ area }}</span>
+            <div class="req_progress">
+              <div class="progress_range"></div>
+              <div class="visual_progress" style="width: {{ req['completion'] * 100 ~ '%' }}"></div>
+            </div>
+            <span class="unit_count" style="color: {{ req['color'] }}">{{ req['units'] }} / {{ req['min'] }} units</span>
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
     <div id="added_courses">
-      <p class="profile_heading">Added Courses</p>
-      <ul>
-        {% for section in added_courses['sections'].values() %}
-          <li><a href="{{ course_url_for_section(section) }}">{{ section['subject'] ~ ' ' ~ section['number'] }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
+    <p class="profile_heading">Added Courses</p>
+    <ul>
+      {% for section in added_courses['sections'].values() %}
+        <li><a href="{{ course_url_for_section(section) }}">{{ section['subject'] ~ ' ' ~ section['number'] }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
   </section>
 </div>
 {% include 'footer.html' %}
