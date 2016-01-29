@@ -1,40 +1,56 @@
+
 var DCS = {
+  common: {
+    addCourse: function(course_id, callback) {
+      endpoint = '/api/add_course';
+
+      var form_data = new FormData();
+      form_data.append('course_id', course_id);
+      this.requestWithCallback(endpoint, form_data, callback);
+    },
+    delCourse: function(course_id, callback) {
+      endpoint = '/api/del_course';
+
+      var form_data = new FormData();
+      form_data.append('course_id', course_id);
+      this.requestWithCallback(endpoint, form_data, callback);
+    },
+    requestWithCallback: function(endpoint, form_data, callback) {
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState == XMLHttpRequest.DONE) {
+          if(xhr.status != 200) {
+            console.log(xhr.response);
+            return;
+          }
+          if(callback)
+            callback();
+        }
+      };
+
+      xhr.open('POST', endpoint);
+      xhr.send(form_data);
+    }
+  },
   course: {
+    handleAddCourse: function() {
+      this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
+      this.parentNode.style.display = 'none';
+    },
+    handleDelCourse: function() {
+      this.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
+      this.parentNode.style.display = 'none';
+    },
     updateAddedCoursesOnClick: function(e) {
         var add_course = e.target.className.indexOf('add_course_btn') != -1;
         var del_course = !add_course;
 
-        var endpoint = '';
         if(add_course) {
-          endpoint = '/api/add_course';
+          DCS.common.addCourse(e.target.dataset.courseid, this.handleAddCourse.bind(e.target));
         }
         else {
-          endpoint = '/api/del_course';
+          DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
         }
-
-        var xhr = new XMLHttpRequest();
-
-        xhr.onreadystatechange = function() {
-          if (xhr.readyState == XMLHttpRequest.DONE) {
-            if(xhr.status != 200) {
-              console.log(xhr.response);
-              return;
-            }
-
-            if(add_course) {
-              e.target.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
-              e.target.parentNode.style.display = 'none';
-            } else {
-              e.target.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
-              e.target.parentNode.style.display = 'none';
-            }
-          }
-        };
-
-        xhr.open('POST', endpoint);
-        var formData = new FormData();
-        formData.append('course_id', e.target.dataset.courseid);
-        xhr.send(formData);
     },
     wire_add_del_btn: function(ele, section_id) {
       var ele_btn = ele.getElementsByTagName('span')[0];
@@ -547,22 +563,28 @@ var DCS = {
 
       return sections;
     },
+    replaceSectionRemote: function(old_section_id, new_section_id) {
+      DCS.common.addCourse(new_section_id);
+      DCS.common.delCourse(old_section_id);
+    },
     selectAltSection: function(alt_section_id) {
       for(var section_id in window.ADDED_COURSES['sections']) {
-          var section = window.ADDED_COURSES['sections'][section_id];
-          if(section['alt_sections'].some(function(alt_section) {
-            return alt_section['id'] == alt_section_id;
-          }))
-          {
-            delete window.ADDED_COURSES['sections'][section_id];
-          }
+        var section = window.ADDED_COURSES['sections'][section_id];
+        var existing_section = section['alt_sections'].find(function(alt_section) {
+          return alt_section['id'] == alt_section_id;
+        });
+        if(existing_section)
+        {
+          this.replaceSectionRemote(existing_section['id'], alt_section_id);
+          delete window.ADDED_COURSES['sections'][existing_section['id']];
+        }
       }
 
       var sections_flat = this.sectionArrayFromSectionsTimeDay(this.sections_by_time_and_day);
       var chosen_alt_section = sections_flat.find(function(section) {
         return section['id'] == alt_section_id;
       });
-      delete chosen_alt_section['alt_section']
+      delete chosen_alt_section['alt_section'];
       window.ADDED_COURSES['sections'][chosen_alt_section['id']] = chosen_alt_section;
       var added_sections = Object.keys(window.ADDED_COURSES['sections']).map(function(section_id) {
         return window.ADDED_COURSES['sections'][section_id];
