@@ -85,15 +85,17 @@
   }
 }
 .transcript_wrapper {
-  width: 700px; 
+  width: 900px; 
   margin: 0 auto; 
-  p { margin: 0 auto;  }
+  padding: 30px 0px 30px 0px; 
+  p { margin: 0 auto; margin-bottom: 10px; width: 400px; }
   div {
     float: left; 
-    width: 350px; 
-    height: 150px;
-  }
-  p {
-    width: 300px; 
+    width: 450px; 
+    text-align: left; 
+    textarea {
+      width: 400px; 
+      height: 200px; 
+    }
   }
 }

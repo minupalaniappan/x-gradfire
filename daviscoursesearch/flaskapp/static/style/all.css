@@ -637,16 +637,20 @@ footer {
     color: #d8433d; }
 
 .transcript_wrapper {
-  width: 700px;
-  margin: 0 auto; }
+  width: 900px;
+  margin: 0 auto;
+  padding: 30px 0px 30px 0px; }
   .transcript_wrapper p {
-    margin: 0 auto; }
+    margin: 0 auto;
+    margin-bottom: 10px;
+    width: 400px; }
   .transcript_wrapper div {
     float: left;
-    width: 350px;
-    height: 150px; }
-  .transcript_wrapper p {
-    width: 300px; }
+    width: 450px;
+    text-align: left; }
+    .transcript_wrapper div textarea {
+      width: 400px;
+      height: 200px; }
 
 #major_form {
   width: 500px;
@@ -718,16 +722,20 @@ footer {
       text-align: center;
       color: #d8433d; }
   #major_form .transcript_wrapper {
-    width: 700px;
-    margin: 0 auto; }
+    width: 900px;
+    margin: 0 auto;
+    padding: 30px 0px 30px 0px; }
     #major_form .transcript_wrapper p {
-      margin: 0 auto; }
+      margin: 0 auto;
+      margin-bottom: 10px;
+      width: 400px; }
     #major_form .transcript_wrapper div {
       float: left;
-      width: 350px;
-      height: 150px; }
-    #major_form .transcript_wrapper p {
-      width: 300px; }
+      width: 450px;
+      text-align: left; }
+      #major_form .transcript_wrapper div textarea {
+        width: 400px;
+        height: 200px; }
 
 #password_update {
   width: 66.66667%;
@@ -840,15 +848,19 @@ footer {
     color: #d8433d; }
 
 .transcript_wrapper {
-  width: 700px;
-  margin: 0 auto; }
+  width: 900px;
+  margin: 0 auto;
+  padding: 30px 0px 30px 0px; }
   .transcript_wrapper p {
-    margin: 0 auto; }
+    margin: 0 auto;
+    margin-bottom: 10px;
+    width: 400px; }
   .transcript_wrapper div {
     float: left;
-    width: 350px;
-    height: 150px; }
-  .transcript_wrapper p {
-    width: 300px; }
+    width: 450px;
+    text-align: left; }
+    .transcript_wrapper div textarea {
+      width: 400px;
+      height: 200px; }
 
 /*# sourceMappingURL=all.css.map */

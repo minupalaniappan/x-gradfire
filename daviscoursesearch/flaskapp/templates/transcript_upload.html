@@ -1,19 +1,19 @@
 {% include 'header.html' %}
 <div class = "transcript_wrapper">
-  <p class = "header-large">Upload your transcript</p>
   <div>
+    <p class = "header-large">Upload your transcript</p>
 	  <p class = "header-small">Step 1: Click to visit <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">OASIS</a></p>
 	  <p class = "header-small">Step 2: Copy the whole page with Command (&#8984;)-A, Command(&#8984;)-C.</p>
 	  <p class = "header-small">Step 3: Paste in the field below.</p>
+    <p class = "text-medium">We store only your completed courses, and then discard your transcript. We do not store your grades or GPA.</p>
   </div>
   <div>
     <form action="" method="post">
-      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();">
+      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" style="display:block" class="input-box">
         {{- 'Paste transcript here' -}}
       </textarea>
-      <input type="submit" class="signup_submit" value = "Submit"/>
+      <input type="submit" class = "submit" value = "Submit"/>
     </form>
   </div>
-  <p class = "text-medium">We store only your completed courses, and then discard your transcript. We do not store your grades or GPA.</p>
 </div>
 {% include 'footer.html' %}
