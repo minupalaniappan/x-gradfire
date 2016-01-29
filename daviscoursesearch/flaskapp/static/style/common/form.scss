@@ -1,13 +1,13 @@
 .submit {
-    border-bottom: $border-button-low; 
+    border-bottom: $border-button-low;
     background-color: $form-button-background;
     color: white;
     border-radius: 2px;
     font-family: $text-small;
     font-size: 16px;
     margin: 0 auto;
-    padding: 8px 50px 8px 50px; 
-    margin-top: 10px; 
+    padding: 8px 50px 8px 50px;
+    margin-top: 10px;
 }
 #main_form {
   width: 500px;
@@ -18,7 +18,7 @@
   padding: 10px 0px 10px 0px;
   text-align: center;
   .header-medium, .form-header-small {
-    margin: 10px 0px 10px 0px; 
+    margin: 10px 0px 10px 0px;
   }
   .form_row {
     padding: 5px 0px 5px 0px;
@@ -26,18 +26,18 @@
       @include col(8);
     }
     #form_wrap{
-      width: 200px; 
-      margin-left: 50px; 
-      
+      width: 200px;
+      margin-left: 50px;
+
     }
     a{
       display: block;
-      width: 170px; 
+      width: 170px;
     }
   }
   .input_container {
     .major_select_and_remove {
-      width: 100%; 
+      width: 100%;
     }
     .major_select_container:first-child .remove_major {
       display: none;
@@ -57,11 +57,11 @@
     }
   }
   .remove_major {
-    width: 20px; 
+    width: 20px;
     display: inline-block;
-    float: right; 
+    float: right;
     margin: 10px 70px 5px 0px;
-    cursor: pointer; 
+    cursor: pointer;
   }
   .major_select {
     display: inline-block;
@@ -73,17 +73,17 @@
   }
 }
 .transcript_wrapper {
-  width: 900px; 
-  margin: 0 auto; 
-  padding: 30px 0px 30px 0px; 
+  width: 900px;
+  margin: 0 auto;
+  padding: 30px 0px 30px 0px;
   p { margin: 0 auto; margin-bottom: 10px; width: 400px; }
   div {
-    float: left; 
-    width: 450px; 
-    text-align: left; 
+    float: left;
+    width: 450px;
+    text-align: left;
     textarea {
-      width: 400px; 
-      height: 200px; 
+      width: 400px;
+      height: 200px;
     }
   }
 }

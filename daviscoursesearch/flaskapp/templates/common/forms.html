@@ -8,7 +8,7 @@
       {% if user_majors %}
           {% for user_major in user_majors %}
           <div class="major_select_and_remove">
-            <div class="selectform"style="width: 300px;margin: 0 auto;">
+            <div class="major_select_container selectform">
                 <select class="major_select" name="major_{{ loop.index + 1 }}">
                   <option value=""> -- </option>
                   {% for id, name, variant in majors %}
@@ -16,13 +16,13 @@
                   {% endfor %}
                 </select>
             </div>
-              <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" style="display: none">
+            <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" {{ 'style="display: none"' | safe if loop.index == 1 }}>
           </div>
           {% endfor %}
       {% else %}
       <div class="major_select_and_remove">
-        <div class="selectform"style="width: 300px;margin: 0 auto;">
-          <select class="major_select"name="major_1">
+        <div class="selectform major_select_container">
+          <select class="major_select" name="major_1">
             <option value=""> -- </option>
             {% for id, name, variant in majors %}
               <option value="{{ id }}">{{ name }} ({{ variant }})</option>
