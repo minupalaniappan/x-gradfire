@@ -60,7 +60,6 @@ var DCS = {
     build_section_card: function(section) {
       var section_template = document.getElementById('section_card_template');
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
-      section_card_item.style.display = '';
 
       section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
       section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'];
@@ -70,6 +69,7 @@ var DCS = {
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
         var meeting_item = document.createElement('li');
+        meeting_item.className = 'text-small';
         meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meetings_list.appendChild(meeting_item);
       }

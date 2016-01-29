@@ -4,10 +4,10 @@
 
 {% macro section_card(section) %}
   <li class = "sec_ctr">
-      <p class = "text-medium">Section: {{ section['section'] }}</p>
-      <p class = "text-small">{{ section['instructor'] }}</p>
-      <p class = "text-small">{{ section['available_seats'] }} open seats</p>
-      <ul>
+      <p class = "text-medium section_code">Section: {{ section['section'] }}</p>
+      <p class = "text-small section_instructor">{{ section['instructor'] }}</p>
+      <p class = "text-small section_available_seats">{{ section['available_seats'] }} open seats</p>
+      <ul class="section_meetings">
       {% for meeting in section['meetings'] %}
         <li class = "text-small">
           {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
@@ -39,7 +39,7 @@
 </section>
 <section id="course_sections">
   <div class="selectform">
-      <select name="" class = "select_form_container">
+      <select id="section_instructor_select" class = "select_form_container">
           <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['instructors'][0] }} </option>
           {% for instructor in course['instructors'] %}
             {% if loop.index != 1 %}
