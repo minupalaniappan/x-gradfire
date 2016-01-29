@@ -109,3 +109,19 @@ input[type="submit"] { border: none; }
     font-family: $common-font-family;
     font-size: 14px;
 }
+.selectform {
+    border-radius: 3px;
+    border: $border-form;
+    width: 200px; 
+}
+.selectform select {
+        padding: 5px 8px;
+        border: none;
+        background-color: transparent;
+        -webkit-appearance: none;
+           -moz-appearance: none;
+                appearance: none;
+}
+.select_form_container {
+      width: 208px;
+}

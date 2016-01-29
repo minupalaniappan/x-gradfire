@@ -1,250 +1,56 @@
-.section-title {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    font-size: 19px;
-    color: #4F4F4F;
-    font-family: $common-font-family;
+#course_summary{
+  .header-medium, .form-header-small{
     display: inline-block;
+  }
+  padding: 10px 0px 5px 0px; 
 }
-
-#instructor_analytics{
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 50px;
-  padding-right: 50px;
-  .select_container {
+#course_meta{
+  .text-small {
     display: inline-block;
-    vertical-align: middle;
-    float: right;
+    margin-right: 5px; 
   }
-  .title_container {
-    display: inline-block;
-    max-width: 500px;
-    vertical-align: text-bottom;
-  }
-  .analytics_container{
-    .data_section {
+  padding: 0px 0px 5px 0px; 
+  border-bottom: $border-low; 
+}
+#course_sections{
+  padding: 8px 0px 8px 0px; 
+  .sec_ctr {
+    width: 49%; 
+    border-bottom: $border-low; 
+    padding: 5px 0px 5px 0px; 
+    .text-small {
       display: inline-block;
-      padding: 5px;
+      margin-right: 5px; 
+      font-size: 13px; 
     }
   }
-  .section-subtitle {
-    font-size: 18px;
-    color: #CCCCCC;
-  }
-  .instructor_header {
-    font-size: 22px;
-    color: #575757;
-    font-family: $common-font-family;
-    text-align: left;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    max-width: 500px;
-    display: inline-block;
-  }
-  .instructor_seperate {
-    padding: 4px;
-    margin: 0;
-    border: 1px solid #ccc;
-    width: 200px;
-    border-radius: 3px;
-    overflow: hidden;
-    background-color: #fff;
-    margin-right: 20px;
-    margin-bottom: 5px;
-  }
-
-    .instructor_seperate select {
-      padding: 5px 5px;
-      width: 130%;
-      border: none;
-      box-shadow: none;
-      background-color: transparent;
-      background-image: none;
-      -webkit-appearance: none;
-         -moz-appearance: none;
-              appearance: none;
-    }
-
-    .instructor_seperate select:focus {
-      outline: none;
+  ul > li {
+    width: 180px; 
+    display: inline-block; 
   }
 }
-.instructor_select_container {
-    padding: 10px;
-    margin: 0;
-    border: 1px solid #ccc;
-    width: 200px;
-    border-radius: 3px;
-    overflow: hidden;
-    background-color: #fff;
-    float: right;
-    margin-right: 20px;
-    }
+#enrollment{
 
-  .instructor_select_container select {
-    padding: 5px 8px;
-    width: 130%;
-    border: none;
-    box-shadow: none;
-    background-color: transparent;
-    background-image: none;
-    -webkit-appearance: none;
-       -moz-appearance: none;
-            appearance: none;
+}
+#instructor_analytics{
+
+}
+#instructor_analytics{
+  .selectform{
+    width: 300px; 
   }
-
-  .instructor_select_container select:focus {
-    outline: none;
 }
 #course_sections {
-  #section_professor {
-    width: 100%;
-    padding-bottom: 20px;
-  }
 }
-
-#course_meta {
-  .course_meta_item {
-    @include col(4);
-    float: left;
-    text-align: center;
-    display: inline-block;
-    font-size: 18px;
-    color: #808080;
-    span {
-      font-family: $common-font-family;
-      display: inline-block;
-    }
-    p {
-      display: inline-block;
-    }
-  }
-  @extend .clearfix;
-}
-
-#course_content {
-  padding: 0px;
-  section {
-    padding: 20px 20px;
-  }
-
-  section, #user_meta {
-    border-bottom: 1px solid #BFBFBF;
-  }
-}
-
-#course_summary {
-  @extend .clearfix;
-}
-
-#course_title_desc {
-  max-width: 900px;
-  float: left;
-}
-
-#course_id {
-  @include col(2);
-  float: left;
-  font-weight: bold;
-  p {
-    font-size: 25px;
-    color: white;
-    text-align: center;
-  }
-
-  height: 50px;
-  width: 50px;
-  padding: 20px;
-  margin-left: 40px;
-  border-radius: 50px;
-  background-color: $uc-blue-light;
-
-  #boldedp {
-    font-family: $common-font-family;
-    text-align: center;
-  }
-}
-
-#course_title {
-  font-weight: bold;
-  font-size: 25px;
-  padding-bottom: 5px;
-  color: #4F4F4F;
-  margin-left: 70px;
-}
-
-#course_title_desc {
-  #subdescription {
-    font-size: 16px;
-    line-height: 1.2em;
-    color: #A7A7A7;
-    text-align: left;
-    padding-left: 70px;
-    width: auto;
-  }
-  @include col(10);
-}
-
-#course_meta > li {
-  display: inline;
-}
-
-#section_list {
-  width: auto;
-  .section_meta {
-    p {
-      color: #A6A6A6;
-      font-size: 18px;
-      padding-bottom: 10px;
-    }
-    span {
-      font-family: $common-font-family;
-    }
-  }
-  .section_meetings {
-    li {
-      color: #4D4D4D;
-      margin-bottom: 5px;
-    }
-  }
-}
-
-#section_list > li {
-  width: 200px;
-  height: 230px;
-  border-radius: 2px;
-  border: 1px solid #CCCCCC;
-  display: inline-block;
-  padding: 10px;
-  margin-right: 10px;
-}
-
-#section_list > li > div {
-  float: left;
-  padding: 5px;
-}
-
 .update_added_courses {
   font-weight: bold;
   font-size: 21px;
   cursor: pointer;
 }
-
-.add_btn {
-
-}
-
-.del_btn {
-
-}
-
 #add_course_template, #del_course_template {
   display: none
 }
-
 #enrollment_canvas {
-  display: block;
   @include col(6);
   height: 300px;
   margin: 0 auto;

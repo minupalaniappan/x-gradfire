@@ -3,73 +3,43 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li>
-    <div class="section_meta">
-      <p>Section: <span class="section_code">{{ section['section'] }}</span></p>
-      <p>Seats open: <span class="section_available_seats">{{ section['available_seats'] }}</span></p>
-      <p>Professor: <span class="section_instructor">{{ section['instructor'] }}</span></p>
-    </div>
-    <div>
-      <ul class="section_meetings">
+  <li class = "sec_ctr">
+      <p class = "text-medium">Section: {{ section['section'] }}</p>
+      <p class = "text-small">{{ section['instructor'] }}</p>
+      <p class = "text-small">{{ section['available_seats'] }} open seats</p>
+      <ul>
       {% for meeting in section['meetings'] %}
-        <li>
+        <li class = "text-small">
           {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
         </li>
       {% endfor %}
       </ul>
-    </div>
-    <div class="section_add_delete">
-      {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
-      <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-        <span class="update_added_courses del_course_btn" data-courseid="{{ section['id'] }}">-</span>
+      <div class="section_add_delete">
+        {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
+        <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
+          <span class="update_added_courses del_course_btn text-small"style="color:#CC301F" data-courseid="{{ section['id'] }}">Remove</span>
+        </div>
+        <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
+          <span class="update_added_courses add_course_btn text-small"style="color:#50CC1F" data-courseid="{{ section['id'] }}">Add</span>
+        </div>
       </div>
-      <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
-        <span class="update_added_courses add_course_btn" data-courseid="{{ section['id'] }}">+</span>
-      </div>
-    </div>
   </li>
 {% endmacro %}
 
 <section id="course_summary">
-  <div id="course_id">
-    <p>{{ course['subject'] }}</p>
-    <p id="boldedp">{{ course['number'] }}</p>
-  </div>
-  <div id="course_title_desc">
-      <p id="course_title">{{ course['title'] }}</p>
-      <p id="subdescription">"{{ course['description'] }}"</p>
-  </div>
+  <p class = "header-medium">{{ course['subject'] }} {{ course['number'] }}</p>
+  <p class = "form-header-small">({{ course['title'] }})</p>
+  <p class = "text-medium">{{ course['description'] }}</p>
 </section>
 <section id="course_meta">
-  <div class="course_meta_item">
-    <p>Max Enrollment: <span>{{ course['total_max_enrollment'] }}</span> students</p>
-  </div>
-  <div class="course_meta_item">
-    <p>Fullfillments:
-    {% for fullfillment in course['ge_areas'] %}
-      {% if loop.index-1 < 2 %}
-        <span>
-            {{ course['ge_areas'][loop.index-1] }}
-            {% if loop.index-1 == 0 %}
-              <span>,</span>
-            {% endif %}
-        </span>
-      {% endif %}
-    {% endfor %}
-    {% if course['ge_areas']|length - 2 > 0 %}
-      <a style="text-decoration: underline" title="{{ course['ge_areas']|length - 2 }} more reqs">+{{ course['ge_areas']|length - 2 }}</a>
-    {% endif %}
-    </p>
-  </div>
-  <div class="course_meta_item">
-      <p>Units: <span>{{ course['units_low'] }}</span></p>
-  </div>
+  <p class = "text-small">{{ course['total_max_enrollment'] }} total students</p>
+  <p class = "text-small">{{ course['units_low'] }} units</p>
+  <a class = "text-small">{{ course['ge_areas']|length }} fulfillment(s)</a>
+  <p class = "text-small">{{ course['sections']|length }} sections</p>
 </section>
 <section id="course_sections">
-  <div id="section_professor">
-    <p class = "section-title">{{ course['sections']|length }} sections</p>
-    <div class="instructor_select_container">
-      <select id="section_instructor_select" class="instructor_select" name="">
+  <div class="selectform">
+      <select name="" class = "select_form_container">
           <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['instructors'][0] }} </option>
           {% for instructor in course['instructors'] %}
             {% if loop.index != 1 %}
@@ -77,7 +47,6 @@
             {% endif %}
           {% endfor %}
       </select>
-    </div>
   </div>
   <div id="section_card_template" style="display: none">
     {{ section_card({}) }}
@@ -104,14 +73,14 @@
     <p class="section-subtitle">Get class data broken down by teacher</p>
   </div>
   <div class = "select_container">
-    <div class = "instructor_seperate">
+    <div class = "selectform">
       <select id = "select_teacher_per_term_data" name="historical_data_seperate">
         {% for instructor in course['instructors'] %}
           <option value="{{ instructor }}"> {{ instructor }} </option>
         {% endfor %}
       </select>
     </div>
-    <div class = "instructor_seperate">
+    <div class = "selectform">
         <select id = "per_term_data" name = "fetch_per_term_data"></select>
     </div>
   </div>
