@@ -127,6 +127,22 @@ def sections_for_query(query, *args, **kwargs):
 
   return sections
 
+def honors_equivalents(subject, number):
+  number, letters = (number[:3], number[3:])
+  equivalences = list()
+  cur = db_conn.cursor()
+  query = """SELECT DISTINCT(number) FROM courses WHERE subject = %(subject)s AND substring(number, 0, 4) = %(number)s
+    AND (
+      (substring(number, 4, 1) = 'H' AND substring(number, 5) = %(letters)s) -- PHY 009HA
+      OR -- OR conditions: the sign of complexity
+      (substring(number, 5) = 'H' and substring(number, 4, 1) = %(letters)s)) -- CHE 002AH
+    """
+  cur.execute(query, {'subject': subject, 'number': number, 'letters': letters})
+
+  equivalences = [{'subject': subject, 'number': row[0]} for row in cur.fetchall()]
+
+  return equivalences
+
 def course_query(query, *args, **kwargs):
   sections = sections_for_query(query, *args, **kwargs)
 

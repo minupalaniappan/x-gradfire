@@ -1,7 +1,7 @@
 import json
 import psycopg2
 from .db_utils import conn as db_conn
-from .course_utils import courses_from_text, courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range
+from .course_utils import courses_from_text, courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range, honors_equivalents
 from ...common.tokenizer import match_course_number
 from operator import add
 
@@ -134,10 +134,8 @@ def normalize_major_reqs(major_req_json):
 
   def expand_course_options(node, parent):
     try:
-      nrml_children = list()
       for child in node['children'].copy():
         expand_course_options(child, node)
-          # nrml_children.append(child)
     except KeyError:
       if node.get('course_options', None):
         courses = courses_from_text(node['course_options'])
@@ -148,6 +146,24 @@ def normalize_major_reqs(major_req_json):
           }
           parent['children'].append(course_obj)
         parent['children'].remove(node) # Remove course options
+
+      if node.get('subject'):
+        honors_eq = honors_equivalents(node['subject'], node['number'].upper())
+        print(node, honors_eq)
+        if honors_eq:
+          # import ipdb; ipdb.set_trace()
+          if parent['rel'] == 'OR':
+            parent['children'] += [course for course in honors_eq if course not in parent['children']]
+          else:
+            honors_equiv_or_group = dict.fromkeys(req_tree.keys())
+            for key, value in req_tree.items():
+              if key != 'children':
+                honors_equiv_or_group[key] = value
+            honors_equiv_or_group['name'] = '__honors__'
+            honors_equiv_or_group['rel'] = 'OR'
+            honors_equiv_or_group['children'] = [node] + honors_eq
+            parent['children'] += [honors_equiv_or_group]
+            parent['children'].remove(node)
 
     # return True
   expand_course_options(req_tree, None)
@@ -225,7 +241,7 @@ def store_major_req_courses(major_id, normalized_reqs):
   extract_courses(json.loads(normalized_reqs), True)
 
   cur = db_conn.cursor()
-  cur.execute("DELETE FROM majors_required_courses WHERE major_id = %s;", (major_id,))
+  cur.execute("DELETE FROM majors_required_courses WHERE major_id = %s", (major_id,))
 
   for course in course_requirements:
     subject, number, is_hard_req = course
@@ -236,5 +252,5 @@ def store_major_req_courses(major_id, normalized_reqs):
 def store_major_reqs(major_id, req_json):
   cur = db_conn.cursor()
   req_json_nrml = normalize_major_reqs(req_json)
-  cur.execute("UPDATE majors SET requirements_json=%s WHERE id=%s", (req_json_nrml, major_id))
+  cur.execute("UPDATE majors SET requirements_json = %s WHERE id = %s", (req_json_nrml, major_id))
   store_major_req_courses(major_id, req_json_nrml)
