@@ -37,6 +37,10 @@ $schedule-cell-padding: 10px;
     }
   }
 
+  .alt_section {
+    background-color: $uc-blue !important;
+  }
+
   td, th {
     border: 1px solid black;
   }

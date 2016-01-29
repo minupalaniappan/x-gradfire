@@ -776,6 +776,8 @@ footer {
       padding-top: 10px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata {
         text-align: center; }
+  #schedule_table .alt_section {
+    background-color: #1295d8 !important; }
   #schedule_table td, #schedule_table th {
     border: 1px solid black; }
 
