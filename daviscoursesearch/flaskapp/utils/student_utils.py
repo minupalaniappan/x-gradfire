@@ -431,7 +431,6 @@ def parse_transcript(transcript_text):
     course = _parse_transcript_lines(lines)
     if not course:
       continue
-
     if 'grade' in course and (course['grade'] == 'NP' or course['grade'] == 'F'): # Don't store non-complete courses
       previous_course_list = None # Ignore GEs for this course
       continue
@@ -445,7 +444,7 @@ def parse_transcript(transcript_text):
         'description': course['title'],
         'units': course['units'],
         'grade': course.get('grade'),
-        'ge_areas': None
+        'ge_areas': course.get('ge_areas')
       }
       try:
         course = next(get_courses(subject=course['subject_code'], number=course['number']))
