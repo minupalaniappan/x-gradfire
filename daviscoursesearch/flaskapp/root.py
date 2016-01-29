@@ -167,13 +167,13 @@ def establish_user_session(user_id, response, remember_me=False):
             expires=0)
     return response
 
-@auth_required
 @app.route('/preferences', methods=['GET'])
+@auth_required
 def preferences_form():
     return render_template('user_settings.html', **template_context(), majors=majors_by_id())
 
-@auth_required
 @app.route('/preferences', methods=['POST'])
+@auth_required
 def handle_preferences():
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
     major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
