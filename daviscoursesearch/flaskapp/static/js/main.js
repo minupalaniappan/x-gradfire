@@ -83,7 +83,6 @@ var DCS = {
         add_btn.style.display = 'none';
         del_btn.style.display = '';
       }
-
       return section_card_item;
     },
     onInstructorChange: function() {
@@ -105,43 +104,64 @@ var DCS = {
         update_btns[i].addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
       }
     },
+    initialpopulateTeacher: function() {
+      for (var i = 0; i < window.COURSE['instructors'].length; i++){
+        for(var p = 0; p < window.COURSE['grades'].length; p++){
+          if((window.COURSE['grades'][p]['instructor'] === window.COURSE['instructors'][i])) {
+            if (!$('#select_teacher_per_term_data').children('option').length){
+              $('#select_teacher_per_term_data').append($("<option></option>").attr("value", window.COURSE['instructors'][i]).text(window.COURSE['instructors'][i]));
+            } else {
+                for(var z = 0; z < $('#select_teacher_per_term_data').children('option').length; z++){
+                  if(window.COURSE['instructors'][i] !== $('#select_teacher_per_term_data').children('option')[z].text){
+                    $('#select_teacher_per_term_data').append($("<option></option>").attr("value", window.COURSE['instructors'][i]).text(window.COURSE['instructors'][i]));
+                  }
+                } 
+            }
+          } 
+        }
+      }
+      if(!$('#select_teacher_per_term_data').children('option').length){
+        $("#instructor_analytics").hide(); 
+      }
+    }, 
     populateTeacher: function() {
       var flag = true;
       $('#grade_spread').empty();
       $('#per_term_data').find('option').remove().end();
-      var instructor = $("select[name='historical_data_seperate'").find('option:selected').text();
-      for (grade in window.COURSE['grades']) {
-        if(window.COURSE['grades'][grade]['instructor'] === instructor.substring(1, instructor.length-1)){
-          var quarter_grade = window.COURSE['grades'][grade];
-          var term_name = "";
-          switch(quarter_grade['term_month']) {
-            case 10:
-              term_name = "Fall";
-              break;
-            case 1:
-              term_name = "Winter";
-              break;
-            case 3:
-              term_name ="Spring";
-              break;
-            default:
-              term_name = null;
-              break;
-          }
-          $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
-          for (section_grade in window.COURSE['grades']){
-            if(flag && instructor.substring(1, instructor.length-1) === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
-              this.populateTerm();
-              flag = false;
+        var instructor = $("#select_teacher_per_term_data").find('option:selected').text();
+        for (grade in window.COURSE['grades']) {
+          if(window.COURSE['grades'][grade]['instructor'] === instructor){
+            var quarter_grade = window.COURSE['grades'][grade];
+            var term_name = "";
+            switch(quarter_grade['term_month']) {
+              case 10:
+                term_name = "Fall";
+                break;
+              case 1:
+                term_name = "Winter";
+                break;
+              case 3:
+                term_name ="Spring";
+                break;
+              default:
+                term_name = null;
+                break;
+            }
+            $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
+            for (section_grade in window.COURSE['grades']){
+              if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
+                this.populateTerm();
+                flag = false;
+              }
             }
           }
         }
-      }
-      if (!$("#per_term_data option").length) {
-        $('#per_term_data').append($("<option></option>").attr("value", null).text("NO DATA"));
-        $('#grade_spread').append("<p>No data, sorry!</p>");
-        $('#display_grade_spread').remove();
-      }
+        if (!$("#per_term_data option").length) {
+          $('#per_term_data').append($("<option></option>").attr("value", null).text("NO DATA"));
+          $('#grade_spread').append("<p>No data, sorry!</p>");
+          $('#display_grade_spread').remove();
+        }
+
     },
     populateTerm: function() {
       var flag = true;
@@ -152,8 +172,7 @@ var DCS = {
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
         for (section_grade in window.COURSE['grades']){
-          if(flag && instructor.substring(1, instructor.length-1) === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
-              $('#grade_spread').append("<p>Average grade: " + window.COURSE['grades'][section_grade]['avg_letter_grade'] + "</p>");
+          if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
               flag = false;
           }
         }
@@ -162,9 +181,9 @@ var DCS = {
     },
     loadGraph: function() {
         $('#display_grade_spread').remove();
-        $('.canvas_map').append('<canvas id="display_grade_spread" height="450" width="600"></canvas>');
+        $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
-        instructor = instructor.substring(1, instructor.length-1);
+        instructor = instructor;
         var term_spec = $("select[name='fetch_per_term_data'").find('option:selected');
         var term = term_spec.val();
         var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
@@ -196,6 +215,10 @@ var DCS = {
               if(avg_bar_idx in finalspread.datasets[0].bars) {
                 finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
                 finalspread.update();
+              }
+              $(".canvas_map_2").empty(); 
+              for (count in window.COURSE['grades'][grade_spread]['counts']) {
+                $(".canvas_map_2").append("<p class = 'text-medium'>" + parseInt((window.COURSE['grades'][grade_spread]['counts'][count]/100)*window.COURSE['total_max_enrollment']) + " students got an " + window.COURSE['grades'][grade_spread]['letters'][count] + "</p>")
               }
           }
         }
@@ -278,14 +301,22 @@ var DCS = {
         datasetStroke: false,
         scaleShowGridLines: false,
       });
-    },
+    }, 
+    patch_css: function() {
+      $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
+      if(!(window.COURSE['sections'].length%2)) { 
+        $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
+      } 
+    }, 
     _init: function() {
       this.wireInitialCardset();
-
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
-
-      this.populateTeacher();
+      this.initialpopulateTeacher(); 
+      if($("#instructor_analytics").css('display') != 'none') {
+        this.populateTeacher();
+      }
+      this.patch_css(); 
       $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));

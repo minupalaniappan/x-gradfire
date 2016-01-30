@@ -51,8 +51,8 @@
   <div id="section_card_template" style="display: none">
     {{ section_card({}) }}
   </div>
-  <div>
-    <ul id="section_list">
+  <div id = "section_list">
+    <ul>
       {% for section in course['sections'] %}
         {% if section['instructor'] ==  course['instructors'][0] %}
           {{ section_card(section) }}
@@ -63,21 +63,17 @@
 </section>
 {% if course['live_enrollment'] or course['historical_enrollment'] %}
   <section id="enrollment">
-    <p class="section-title">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
+    <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
     <canvas id="enrollment_canvas"></canvas>
   </section>
 {% endif %}
 <section id="instructor_analytics">
   <div class = "title_container">
-    <p class="section-title">Analytics</p>
-    <p class="section-subtitle">Get class data broken down by teacher</p>
+    <p class="header-medium">Historical Grades</p>
   </div>
   <div class = "select_container">
     <div class = "selectform">
       <select id = "select_teacher_per_term_data" name="historical_data_seperate">
-        {% for instructor in course['instructors'] %}
-          <option value="{{ instructor }}"> {{ instructor }} </option>
-        {% endfor %}
       </select>
     </div>
     <div class = "selectform">
@@ -87,9 +83,9 @@
   <div class = "analytics_container">
     <div class = "data_section" id = "grade_spread">
     </div>
-    <div class = "data_section" id = "enrollment">
+    <div class = "canvas_map">
     </div>
-    <div style="width: 50%" class = "canvas_map">
+    <div class = "canvas_map_2">
     </div>
   </div>
 </section>

@@ -340,7 +340,8 @@ footer {
     margin-right: 5px; }
 
 #course_sections {
-  padding: 8px 0px 8px 0px; }
+  padding: 8px 0px 12px 0px;
+  border-bottom: 1px solid #ddd; }
   #course_sections .sec_ctr {
     width: 49%;
     border-bottom: 1px solid #ddd;
@@ -353,21 +354,41 @@ footer {
     width: 180px;
     display: inline-block; }
 
-#instructor_analytics .selectform {
-  width: 300px; }
+#enrollment {
+  padding: 8px 0px 8px 0px;
+  border-bottom: 1px solid #ddd;
+  text-align: center; }
+
+#instructor_analytics {
+  padding: 8px 0px 12px 0px; }
+  #instructor_analytics .selectform, #instructor_analytics #select_teacher_per_term_data, #instructor_analytics #per_term_data {
+    width: 150px; }
+  #instructor_analytics p {
+    text-align: center; }
+  #instructor_analytics .canvas_map, #instructor_analytics .canvas_map_2 {
+    padding: 5px 0px 5px 0px;
+    width: 45%;
+    display: inline-block;
+    vertical-align: middle; }
+    #instructor_analytics .canvas_map p, #instructor_analytics .canvas_map_2 p {
+      text-align: left;
+      display: inline-block;
+      width: 45%;
+      margin-bottom: 10px; }
+  #instructor_analytics .canvas_map_2 {
+    padding: 5px 0px 5px 80px; }
+  #instructor_analytics .select_container {
+    width: 350px;
+    margin: 0 auto;
+    padding: 5px 0px 5px 0px; }
+  #instructor_analytics .selectform {
+    display: inline-block; }
 
 .update_added_courses {
-  font-weight: bold;
-  font-size: 21px;
   cursor: pointer; }
 
-#add_course_template, #del_course_template {
-  display: none; }
-
 #enrollment_canvas {
-  width: 50%;
-  height: 300px;
-  margin: 0 auto; }
+  width: 100%; }
 
 /* Student summary */
 #student_summary {
