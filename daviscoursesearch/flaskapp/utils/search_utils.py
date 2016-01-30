@@ -48,11 +48,11 @@ def _course_query_for_search(search_query, tokens, instructors):
     query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
     query.order_by = ['rank desc'] + query.order_by
 
-  if not tokens and not subject_candidates and not instructors:
-    query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
   if len(instructors) == 1:
     query = query.merge(_course_query_for_instructors(instructors))
+  elif not tokens and not subject_candidates:
+    query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
   query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   query.order_by += ('number',)
