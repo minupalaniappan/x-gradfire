@@ -73,7 +73,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'sessions': const.VALID_SESSIONS,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
-            'time': int(time.time())
+            'time': int(time.time()),
+            'term_session': const.TERM_SESSION_BY_MONTH[session['term_month']].title()
         }
 
 @app.route("/")

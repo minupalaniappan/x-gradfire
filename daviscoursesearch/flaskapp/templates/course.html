@@ -1,5 +1,6 @@
 {% set page = 'course' %}
 {% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js'] %}
+{% set title = course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 
 {% macro section_card(section) %}

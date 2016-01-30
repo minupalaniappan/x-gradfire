@@ -1,3 +1,4 @@
+{% set title = user_meta['name'] %}
 {% include 'header.html' %}
 <div id="padded_content">
   {% if not user_meta['verified'] and not request.args['resent_verification'] %}

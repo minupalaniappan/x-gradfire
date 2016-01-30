@@ -1,7 +1,9 @@
-{% set page = 'results' %}
 {% macro filter_checkbox(name, default=False) %}
 	<input class="filter_checkbox" type="checkbox" name="{{ name }}" {{ 'checked' if request.args.get(name) == '1' or (request.args.get(name) != '0' and default) }} />
 {% endmacro %}
+
+{% set page = 'results' %}
+{% set title = request.args.get('q') %}
 {% include 'header.html' %}
 	<section id="filters">
 				{% if instructors %}
