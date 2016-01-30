@@ -58,6 +58,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
     elif not session.get('term_year'):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
+    elif len(session.get('term_month')) == 2: # Patch 1/30/16
+        session['term_month'] = str(int(session.get('term_month')))
 
     user_id = session.get('user_id', 0)
     added_courses = None
