@@ -149,7 +149,6 @@ def normalize_major_reqs(major_req_json):
 
       if node.get('subject'):
         honors_eq = honors_equivalents(node['subject'], node['number'].upper())
-        print(node, honors_eq)
         if honors_eq:
           # import ipdb; ipdb.set_trace()
           if parent['rel'] == 'OR':
