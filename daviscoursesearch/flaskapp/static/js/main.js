@@ -292,6 +292,7 @@ var DCS = {
           this.chart.ctx.closePath();
         }
       });
+      var steps = 10;
       window.enrollment_chart = new Chart(ctx).EnrollmentLine(line_chart_data, {
         max_enrollment: window.COURSE['total_max_enrollment'],
         responsive: false,
@@ -300,6 +301,10 @@ var DCS = {
         animation: false,
         datasetStroke: false,
         scaleShowGridLines: false,
+        scaleOverride: true,
+        scaleSteps: steps,
+        scaleStepWidth: Math.ceil(max_enrollment / steps),
+        scaleStartValue: 0
       });
     }, 
     patch_css: function() {
