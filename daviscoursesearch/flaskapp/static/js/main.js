@@ -193,8 +193,10 @@ var DCS = {
                 barStrokeWidth: 1
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
-              finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
-              finalspread.update();
+              if(avg_bar_idx in finalspread.datasets[0].bars) {
+                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
+                finalspread.update();
+              }
           }
         }
     },
