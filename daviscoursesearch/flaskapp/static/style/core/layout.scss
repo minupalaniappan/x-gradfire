@@ -1,6 +1,20 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
+#schedule_container, #settings_container {
+  display: none; 
+  z-index: 999; 
+  position: absolute; 
+  .text-large{
+    text-align: left; 
+  } 
+}
+#schedule_container {
+  left: 125px; 
+}
+#settings_container {
+  left: 223px; 
+}
 .dropdown {
   width: 200px;
   height: auto;
@@ -37,6 +51,8 @@ body, html{
     height: 100%;
     margin: 0;
     padding: 0;
+    overflow-x: hidden; 
+    overflow-y: scroll; 
 }
 header {
   line-height:  $header-height;
@@ -44,10 +60,9 @@ header {
   border-bottom: $border-low;
   box-shadow: $border-low-shadow;
   border-top: 3px solid $branding-color;
-  position: absolute;
-  left: 0;
-  right: 0;
-  overflow: hidden;
+  z-index: 1; 
+  width: 100%; 
+  //overflow: hidden;
   @extend .clearfix;
   #header_frame {
     line-height: $header-height;
@@ -110,8 +125,9 @@ header {
   @include col(4);
   min-width: 235px;
   float: left;
+  position: relative; 
   text-align: right;
-  a {
+  .nav_bar {
     margin-right: 25px;
     cursor: pointer;
   }
@@ -120,6 +136,9 @@ header {
     height: 20px;
     display: inline-block;
     vertical-align: middle;
+  }
+  a {
+    text-align: left; 
   }
 }
 
@@ -131,7 +150,6 @@ body {
   overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
-  padding-top: $total-header-height;
   max-width: $layout-width;
 }
 // Footer

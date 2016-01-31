@@ -181,6 +181,19 @@ input[type="submit"] {
 .select_form_container {
   width: 208px; }
 
+#schedule_container, #settings_container {
+  display: none;
+  z-index: 999;
+  position: absolute; }
+  #schedule_container .text-large, #settings_container .text-large {
+    text-align: left; }
+
+#schedule_container {
+  left: 125px; }
+
+#settings_container {
+  left: 223px; }
+
 .dropdown {
   width: 200px;
   height: auto;
@@ -213,7 +226,9 @@ input[type="submit"] {
 body, html {
   height: 100%;
   margin: 0;
-  padding: 0; }
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: scroll; }
 
 header {
   line-height: 65px;
@@ -221,10 +236,8 @@ header {
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
   border-top: 3px solid #0075B1;
-  position: absolute;
-  left: 0;
-  right: 0;
-  overflow: hidden; }
+  z-index: 1;
+  width: 100%; }
   header #header_frame {
     line-height: 65px;
     width: 1000px;
@@ -278,8 +291,9 @@ header {
   width: 33.33333%;
   min-width: 235px;
   float: left;
+  position: relative;
   text-align: right; }
-  #user_actions a {
+  #user_actions .nav_bar {
     margin-right: 25px;
     cursor: pointer; }
   #user_actions img {
@@ -287,6 +301,8 @@ header {
     height: 20px;
     display: inline-block;
     vertical-align: middle; }
+  #user_actions a {
+    text-align: left; }
 
 body {
   background-color: white;
@@ -296,7 +312,6 @@ body {
   overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
-  padding-top: 70px;
   max-width: 1000px; }
 
 footer {
