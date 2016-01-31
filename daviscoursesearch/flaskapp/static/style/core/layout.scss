@@ -1,6 +1,38 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
+.dropdown {
+  width: 200px;
+  height: auto; 
+  background-color: white;
+  border: 1px solid $form-border;
+  border-radius: 3px; 
+  padding: 10px;
+  a {
+    width: 130px; 
+  }
+  .text-medium{
+    display: block; 
+    margin: 10px 0px 10px 0px; 
+  }
+  .text-medium:hover{
+    text-decoration: underline; 
+  }
+}
+.dropdown:after {
+content: '';
+display: block;
+position: absolute;
+width: 20px;
+height: 20px; 
+top: -10px; 
+left: 16px; 
+    background: #FFFFFF;
+    border-right:1px solid #CAD5E0;
+    border-bottom:1px solid #CAD5E0;
+ -moz-transform:rotate(-135deg);
+  -webkit-transform:rotate(-135deg);
+}
 body, html{
     height: 100%;
     margin: 0;
@@ -80,16 +112,14 @@ header {
   float: left;
   text-align: right;
   a {
-    font-family: $common-font-family;
-    color: $branding-color;
-    margin-right: 15px;
+    margin-right: 25px;
   }
-}
-#added_courses_icon {
-  width: 20px;
-  height: 20px;
-  display: inline-block;
-  vertical-align: middle;
+  img {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+  }
 }
 body {
   background-color: white;

@@ -2,7 +2,6 @@
    v2.0 | 20110126
    License: none (public domain)
 */
-@import url(common/jquery.bxslider.css);
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -182,6 +181,35 @@ input[type="submit"] {
 .select_form_container {
   width: 208px; }
 
+.dropdown {
+  width: 200px;
+  height: auto;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 10px; }
+  .dropdown a {
+    width: 130px; }
+  .dropdown .text-medium {
+    display: block;
+    margin: 10px 0px 10px 0px; }
+  .dropdown .text-medium:hover {
+    text-decoration: underline; }
+
+.dropdown:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: -10px;
+  left: 16px;
+  background: #FFFFFF;
+  border-right: 1px solid #CAD5E0;
+  border-bottom: 1px solid #CAD5E0;
+  -moz-transform: rotate(-135deg);
+  -webkit-transform: rotate(-135deg); }
+
 body, html {
   height: 100%;
   margin: 0;
@@ -252,15 +280,12 @@ header {
   float: left;
   text-align: right; }
   #user_actions a {
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-    color: #0075B1;
-    margin-right: 15px; }
-
-#added_courses_icon {
-  width: 20px;
-  height: 20px;
-  display: inline-block;
-  vertical-align: middle; }
+    margin-right: 25px; }
+  #user_actions img {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle; }
 
 body {
   background-color: white;
@@ -390,76 +415,21 @@ footer {
 #enrollment_canvas {
   width: 100%; }
 
-/* Student summary */
 #student_summary {
-  padding: 10px;
-  border-bottom: 1px solid #beb6af; }
-
-#content {
-  padding: 10px; }
-
-/* Requirement progress */
-#progress {
-  width: 50%;
-  min-width: 450px;
-  display: table;
-  border-collapse: collapse;
-  float: left; }
-
-.profile_disclaimer {
-  width: 100%; }
-
-.req_container {
-  display: table-row;
-  position: relative;
-  height: 30px;
-  border-bottom: 1px solid #dbd5cd; }
-
-.req_progress {
-  width: 58.33333%;
-  height: 30px;
-  display: inline-block;
-  vertical-align: middle;
-  position: relative;
-  margin: 15px 0 15px; }
-
-.progress_range {
-  height: 100%;
-  width: 100%;
-  opacity: 0.3;
-  position: absolute;
-  display: inline-block;
-  background-color: #abcdff;
-  border-radius: 5px; }
-
-.visual_progress {
-  height: 100%;
-  position: absolute;
-  display: inline-block;
-  background-color: #0042a6;
-  border-radius: 5px; }
-
-.unit_count {
-  width: 25%;
-  display: table-cell;
-  vertical-align: middle; }
-
-.ge_area_title {
-  width: 16.66667%;
-  display: table-cell;
-  z-index: 10;
-  font-size: 14px;
-  text-decoration: none;
-  vertical-align: middle; }
-
-.ge_area_title a {
-  text-decoration: none;
-  vertical-align: middle; }
-
-/* Added courses */
-#added_courses {
-  width: 50%;
-  float: left; }
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid #ccc; }
+  #student_summary .text-large {
+    font-size: 25px; }
+  #student_summary .text-medium {
+    display: inline-block;
+    padding-right: 5px; }
+  #student_summary .verification_block {
+    padding: 5px 0px 5px 0px;
+    vertical-align: middle;
+    display: block; }
+    #student_summary .verification_block img {
+      width: 20px;
+      vertical-align: middle; }
 
 .submit {
   border-bottom: 2px solid #004f58;

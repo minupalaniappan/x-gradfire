@@ -1,6 +1,38 @@
 
 var DCS = {
   common: {
+    headerDropdown: function() {
+      $('#calendar_dropdown').click(function(e) {
+          e.stopPropagation();
+          return false;
+      });
+      $('#settings_dropdown').click(function(e) {
+          e.stopPropagation();
+          return false;
+      });
+      $(document).click(function() {
+          $('#schedule_container').fadeOut();
+          $('#settings_container').fadeOut();
+      });
+
+
+      $( "#calendar_dropdown" ).click(function() {
+        $( "#schedule_container" ).toggle();
+        if($( "#settings_container" ).is(":visible")) {
+          $( "#settings_container" ).fadeOut( "fast", function() {
+            // Animation complete.
+          });
+        }
+      });
+      $( "#settings_dropdown" ).click(function() {
+        $( "#settings_container" ).toggle();
+        if($( "#schedule_container" ).is(":visible")) {
+          $( "#schedule_container" ).fadeOut( "fast", function() {
+            // Animation complete.
+          });
+        }
+      });
+    }, 
     addCourse: function(course_id, callback) {
       endpoint = '/api/add_course';
 
@@ -51,6 +83,7 @@ var DCS = {
         else {
           DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
         }
+        location.reload();
     },
     wire_add_del_btn: function(ele, section_id) {
       var ele_btn = ele.getElementsByTagName('span')[0];
@@ -326,7 +359,6 @@ var DCS = {
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));
     },
-
   },
   results: {
     onFilterChange: function(e) {
@@ -727,9 +759,18 @@ var DCS = {
       this.populateSchedule(this.sections_by_time_and_day);
     }
   },
+  profile: {
+    _init: function() {
+    }
+  },
+  transcript_upload: {
+    _init: function() {
+    }
+  }, 
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
+      this.common.headerDropdown(); 
       this[active_page]._init();
     }
   }
