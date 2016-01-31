@@ -277,15 +277,20 @@ header {
 #user_actions {
   width: 25%;
   min-width: 235px;
+  position: relative;
   float: left;
   text-align: right; }
   #user_actions a {
-    margin-right: 25px; }
+    margin-right: 25px;
+    cursor: pointer; }
   #user_actions img {
     width: 20px;
     height: 20px;
     display: inline-block;
     vertical-align: middle; }
+  #user_actions #admin_link {
+    position: absolute;
+    left: 0; }
 
 body {
   background-color: white;

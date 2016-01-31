@@ -3,20 +3,20 @@ $header-height: 65px;
 $total-header-height: $header-height + 5;
 .dropdown {
   width: 200px;
-  height: auto; 
+  height: auto;
   background-color: white;
   border: 1px solid $form-border;
-  border-radius: 3px; 
+  border-radius: 3px;
   padding: 10px;
   a {
-    width: 130px; 
+    width: 130px;
   }
   .text-medium{
-    display: block; 
-    margin: 10px 0px 10px 0px; 
+    display: block;
+    margin: 10px 0px 10px 0px;
   }
   .text-medium:hover{
-    text-decoration: underline; 
+    text-decoration: underline;
   }
 }
 .dropdown:after {
@@ -24,9 +24,9 @@ content: '';
 display: block;
 position: absolute;
 width: 20px;
-height: 20px; 
-top: -10px; 
-left: 16px; 
+height: 20px;
+top: -10px;
+left: 16px;
     background: #FFFFFF;
     border-right:1px solid #CAD5E0;
     border-bottom:1px solid #CAD5E0;
@@ -109,10 +109,12 @@ header {
 #user_actions {
   @include col(3);
   min-width: 235px;
+  position: relative;
   float: left;
   text-align: right;
   a {
     margin-right: 25px;
+    cursor: pointer
   }
   img {
     width: 20px;
@@ -120,7 +122,12 @@ header {
     display: inline-block;
     vertical-align: middle;
   }
+  #admin_link {
+    position: absolute;
+    left: 0
+  }
 }
+
 body {
   background-color: white;
   height: 100%;

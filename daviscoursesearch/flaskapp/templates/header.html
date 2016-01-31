@@ -52,13 +52,13 @@
         </div>
         <div id="user_actions">
           {% if 'user_id' in session %}
-            <!-- /schedule --> 
+            <!-- /schedule -->
             <a id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /></a>
             {% if is_admin %}
-              <a href="/admin" class = "link-brand">Admin</a>
+              <a href="/admin" class="link-brand" id="admin_link">Admin</a>
             {% endif %}
               <a href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /></a>
-              <!-- href="/preferences" --> 
+              <!-- href="/preferences" -->
               <a id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /></a>
               <a href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /></a>
             {% else %}
