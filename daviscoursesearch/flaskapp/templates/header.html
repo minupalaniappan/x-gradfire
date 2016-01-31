@@ -29,7 +29,7 @@
             <div id="query_input_container">
               <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
             </div>
-            <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
+            <!-- <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
               {% for year in range(2008, 2017) %}
                 <option
                   {% if session['term_year'] | int == year %}
@@ -47,7 +47,7 @@
                 {% endif %}
                 value="{{ month }}">{{ term_session.title() }}</option>
               {% endfor %}
-            </select>
+            </select> -->
           </form>
         </div>
         <div id="user_actions">

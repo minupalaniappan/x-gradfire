@@ -242,7 +242,7 @@ header {
       color: #0075B1; }
 
 #search {
-  width: 64.16667%;
+  width: 50%;
   float: left; }
   #search #query_input_container {
     width: 75%;
@@ -275,9 +275,8 @@ header {
   outline: none; }
 
 #user_actions {
-  width: 25%;
+  width: 33.33333%;
   min-width: 235px;
-  position: relative;
   float: left;
   text-align: right; }
   #user_actions a {
@@ -288,9 +287,6 @@ header {
     height: 20px;
     display: inline-block;
     vertical-align: middle; }
-  #user_actions #admin_link {
-    position: absolute;
-    left: 0; }
 
 body {
   background-color: white;

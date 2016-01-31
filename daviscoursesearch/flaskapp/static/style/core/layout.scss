@@ -69,7 +69,7 @@ header {
   }
 }
 #search {
-  @include col(7.7);
+  @include col(6);
   float: left;
   #query_input_container {
     @include col(9);
@@ -107,24 +107,19 @@ header {
   outline: none;
 }
 #user_actions {
-  @include col(3);
+  @include col(4);
   min-width: 235px;
-  position: relative;
   float: left;
   text-align: right;
   a {
     margin-right: 25px;
-    cursor: pointer
+    cursor: pointer;
   }
   img {
     width: 20px;
     height: 20px;
     display: inline-block;
     vertical-align: middle;
-  }
-  #admin_link {
-    position: absolute;
-    left: 0
   }
 }
 
