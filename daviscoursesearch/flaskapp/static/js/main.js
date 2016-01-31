@@ -138,21 +138,20 @@ var DCS = {
       }
     },
     initialpopulateTeacher: function() {
-      for (var i = 0; i < window.COURSE['instructors'].length; i++){
-        for(var p = 0; p < window.COURSE['grades'].length; p++){
-          if((window.COURSE['grades'][p]['instructor'] === window.COURSE['instructors'][i])) {
-            if (!$('#select_teacher_per_term_data').children('option').length){
-              $('#select_teacher_per_term_data').append($("<option></option>").attr("value", window.COURSE['instructors'][i]).text(window.COURSE['instructors'][i]));
-            } else {
-                for(var z = 0; z < $('#select_teacher_per_term_data').children('option').length; z++){
-                  if(window.COURSE['instructors'][i] !== $('#select_teacher_per_term_data').children('option')[z].text){
-                    $('#select_teacher_per_term_data').append($("<option></option>").attr("value", window.COURSE['instructors'][i]).text(window.COURSE['instructors'][i]));
-                  }
-                } 
+      var selection_list = []; 
+      for(var p = 0; p < window.COURSE['grades'].length; p++){
+        if (!selection_list.length){
+          selection_list.push(window.COURSE['grades'][p]['instructor']); 
+        } else {
+            if (!selection_list.includes(window.COURSE['grades'][p]['instructor'])) {
+              selection_list.push(window.COURSE['grades'][p]['instructor']); 
             }
-          } 
-        }
+        }         
       }
+      for (teacher in selection_list) {
+        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", selection_list[teacher]).text(selection_list[teacher]));
+      }
+      selection_list = []; 
       if(!$('#select_teacher_per_term_data').children('option').length){
         $("#instructor_analytics").hide(); 
       }
@@ -760,6 +759,7 @@ var DCS = {
     }
   },
   profile: {
+
     _init: function() {
     }
   },

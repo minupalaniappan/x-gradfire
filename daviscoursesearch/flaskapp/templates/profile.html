@@ -11,16 +11,16 @@
     {% endfor %}
     </p>
     <p class = "text-medium"> {{ user_meta['email'] }}</p>
-    <div class = "verification_block">
-      {% if not user_meta['verified'] and not request.args['resent_verification'] %}
-        <img src="{{ url_for('static',filename='imgs/warning.png') }}">
-        <section class = "text-medium">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
-      {% elif request.args['resent_verification'] %}
-        <section class = "text-medium">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
-      {% elif request.args['verified'] %}
-        <img src="{{ url_for('static',filename='imgs/verified.png') }}">
-        <section class = "text-medium">Verified</section>
-      {% endif %}
+      <div class = "verification_block">
+        {% if not user_meta['verified'] and not request.args['resent_verification'] %}
+          <img src="{{ url_for('static',filename='imgs/warning.png') }}">
+          <section class = "text-medium">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
+        {% elif request.args['resent_verification'] %}
+          <section class = "text-medium">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
+        {% elif request.args['verified'] %}
+          <img src="{{ url_for('static',filename='imgs/verified.png') }}">
+          <section class = "text-medium">Verified</section>
+        {% endif %}
     </div>
   </section>
   <p>{{ user_meta }}</p>
