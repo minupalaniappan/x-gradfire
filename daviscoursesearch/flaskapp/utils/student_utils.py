@@ -173,7 +173,7 @@ def verify_login(email, password):
     return False
   return verify_login_with_id(user_id, password)
 
-def added_courses_for_student (user_id, term_year, term_month):
+def added_courses_for_student(user_id, term_year, term_month):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
     where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
 

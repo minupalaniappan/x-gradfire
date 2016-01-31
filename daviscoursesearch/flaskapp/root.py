@@ -62,13 +62,9 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_month'] = int(session.get('term_month'))
 
     user_id = session.get('user_id', 0)
-    added_courses = None
-    if user_id:
-        added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
-        if not user_meta:
-            user_meta = user_meta_by_id(user_id)
-    else:
-        added_courses = {'json': dict()}
+    added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
+    if not user_meta:
+        user_meta = user_meta_by_id(user_id)
     return {
             'added_courses': added_courses,
             'user_meta': user_meta,
