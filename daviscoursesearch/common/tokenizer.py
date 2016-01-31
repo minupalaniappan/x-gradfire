@@ -131,7 +131,7 @@ def match_term_year(keyword):
 def match_term_month(keyword):
     for month, session_number in const.TERM_MONTH_BY_SESSION.items():
         if keyword == month:
-            return Token(token_type='term_month', keywords=(keyword,), normalized_value=int(session_number))
+            return Token(token_type='term_month', keywords=(keyword,), normalized_value=session_number)
 
     return None
 

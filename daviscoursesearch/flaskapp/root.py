@@ -53,13 +53,13 @@ def url_toggle_filter(filter_name, default=False):
 
 def template_context(user_meta=None, term_year=None, term_month=None):
     if term_year and term_month:
-        session['term_year'], session['term_month'] = (term_year, term_month)
+        session['term_year'], session['term_month'] = (term_year, int(term_month))
     elif 'term_year' in request.args and 'term_month' in request.args:
-        session['term_year'], session['term_month'] = (request.args['term_year'], request.args['term_month'])
+        session['term_year'], session['term_month'] = (request.args['term_year'], int(request.args['term_month']))
     elif not session.get('term_year'):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
-    elif str(session.get('term_month'))[0] == '0' or isinstance(session.get('term_month'), int): # Patch 1/30/16
-        session['term_month'] = str(int(session.get('term_month')))
+    elif isinstance(session.get('term_month'), str): # Patch 1/30/16
+        session['term_month'] = int(session.get('term_month'))
 
     user_id = session.get('user_id', 0)
     added_courses = None
@@ -289,7 +289,7 @@ def search():
     user_meta = user_meta_by_id(session.get('user_id'))
     instructors = instructors_for_query(request.args.get('q'))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, page=int(page))
-    term_session = const.TERM_SESSION_BY_MONTH[str(request_args['term_month'])]
+    term_session = const.TERM_SESSION_BY_MONTH[int(request_args['term_month'])]
     for course in courses:
         course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
 

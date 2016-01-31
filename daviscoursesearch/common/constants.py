@@ -267,19 +267,19 @@ SUBJECT_CODES_BY_NAME = {
 CONJUNCTIONS = ['and']
 
 TERM_MONTH_BY_SESSION = {
-    'fall': '10',
-    'summer': ('5', '6', '7'),
-    'spring': '3',
-    'winter': '1'
+    'fall': 10,
+    'summer': (5, 6, 7),
+    'spring': 3,
+    'winter': 1
 }
 
 TERM_SESSION_BY_MONTH = {
-    '1': 'winter',
-    '3': 'spring',
-    '5': 'summer',
-    '6': 'summer',
-    '7': 'summer',
-    '10': 'fall'
+    1: 'winter',
+    3: 'spring',
+    5: 'summer',
+    6: 'summer',
+    7: 'summer',
+    10: 'fall'
 }
 
 MEETING_DAYS_BY_CHAR = {
