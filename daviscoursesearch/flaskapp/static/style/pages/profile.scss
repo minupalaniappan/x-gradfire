@@ -18,3 +18,30 @@
     }
   }
 }
+#progress_card {
+  width: 960px; 
+  .subject_card{
+    width: 450px; 
+    display: inline-block;
+    padding: 20px 0px 20px 0px;
+    margin: 0px 20px 0px 0px;  
+    border-bottom: 1px solid $form-border;  
+    canvas, .data_section {
+      display:inline-block;
+      vertical-align: middle; 
+      p {
+        display: block; 
+      }
+    }
+    .complete {
+        color: #3FBF41; 
+      }
+    .not_complete {
+        color: #CC2543; 
+    }
+    canvas {
+      width: 200px; 
+    }
+    
+  }
+}

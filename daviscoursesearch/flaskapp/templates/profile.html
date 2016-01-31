@@ -1,6 +1,6 @@
 {% set title = user_meta['name'] %}
 {% set page = 'profile' %}
-{% set header_scripts = ['jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
 <div id="padded_content">
   <section id="student_summary">
@@ -11,7 +11,7 @@
     {% endfor %}
     </p>
     <p class = "text-medium"> {{ user_meta['email'] }}</p>
-      <div class = "verification_block">
+    <div class = "verification_block">
         {% if not user_meta['verified'] and not request.args['resent_verification'] %}
           <img src="{{ url_for('static',filename='imgs/warning.png') }}">
           <section class = "text-medium">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
@@ -23,15 +23,8 @@
         {% endif %}
     </div>
   </section>
-  <p>{{ user_meta }}</p>
-  {% for major in user_meta['majors'] %}
-          {% set progress = major_progress[major['id']] %}
-            <p>{{ progress }}</p>
-  {% endfor %}
-  {% for area, req in ge_req_progress.items() %}
-    <p>{{ req['completion'] * 100 }}</p>
-    <p>{{ req['units'] }} / {{ req['min'] }}</p>
-  {% endfor %}
+  <section id = "progress_card">
+  </section>
 </div>
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');

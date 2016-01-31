@@ -432,6 +432,26 @@ footer {
       width: 20px;
       vertical-align: middle; }
 
+#progress_card {
+  width: 960px; }
+  #progress_card .subject_card {
+    width: 450px;
+    display: inline-block;
+    padding: 20px 0px 20px 0px;
+    margin: 0px 20px 0px 0px;
+    border-bottom: 1px solid #ccc; }
+    #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
+      display: inline-block;
+      vertical-align: middle; }
+      #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
+        display: block; }
+    #progress_card .subject_card .complete {
+      color: #3FBF41; }
+    #progress_card .subject_card .not_complete {
+      color: #CC2543; }
+    #progress_card .subject_card canvas {
+      width: 200px; }
+
 .submit {
   border-bottom: 2px solid #004f58;
   background-color: #007a87;

@@ -215,7 +215,6 @@ var DCS = {
         $('#display_grade_spread').remove();
         $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
-        instructor = instructor;
         var term_spec = $("select[name='fetch_per_term_data'").find('option:selected');
         var term = term_spec.val();
         var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
@@ -759,8 +758,74 @@ var DCS = {
     }
   },
   profile: {
+    getData: function () {
+      this.buildProgressCard(window.MAJOR_PROGRESS[9]['total'], window.MAJOR_PROGRESS[9]['completed'], 0, "Core", parseInt(window.MAJOR_PROGRESS[9]['completion']*100)); 
+      for (var i = 0; i < window.GE_PROGRESS.length; i++) {
+        this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+1, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100)); 
+      }
+    },
+    buildProgressCard: function(units_min, units_completed, id, name, completion) {
+      //push major card
+      var options = {
+          //Boolean - Whether we should show a stroke on each segment
+          segmentShowStroke : true,
 
+          //String - The colour of each segment stroke
+          segmentStrokeColor : "#fff",
+
+          //Number - The width of each segment stroke
+          segmentStrokeWidth : 2,
+
+          //Number - The percentage of the chart that we cut out of the middle
+          percentageInnerCutout : 50, // This is 0 for Pie charts
+
+          //Number - Amount of animation steps
+          animationSteps : 100,
+
+          //String - Animation easing effect
+          animationEasing : "easeOutBounce",
+
+          //Boolean - Whether we animate the rotation of the Doughnut
+          animateRotate : true,
+
+          //Boolean - Whether we animate scaling the Doughnut from the centre
+          animateScale : false,
+
+          //String - A legend template
+          legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
+
+      }
+      var data = [
+          {
+              value: units_completed,
+              color:"#389897",
+              highlight: "#469393",
+              label: "Units finished"
+          }
+      ]; 
+      if (units_min-units_completed > 0) {
+          data.push({
+              value: units_min-units_completed,
+              color: "#7dd2d0",
+              highlight: "#A4DFDE",
+              label: "Units left"
+          }); 
+      }
+      if(name === "American Cultures, Governance & History") {
+        name = "ACG&H"; 
+      }
+      $("#progress_card").append("<div class = 'subject_card'><canvas id = "+ id + "></canvas><div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p><p class = 'text-medium'>You are "+ completion +"% done</p></div></div>"); 
+      console.log('.data_section#' + id); 
+      if(completion === 100) {
+        $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>"); 
+      } else {
+        $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>"); 
+      }
+      var ctx = $("#" + String(id)).get(0).getContext("2d");
+      var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
+    }, 
     _init: function() {
+      this.getData(); 
     }
   },
   transcript_upload: {
