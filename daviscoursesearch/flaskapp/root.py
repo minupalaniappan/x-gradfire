@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
@@ -101,6 +101,17 @@ def api_store_major_reqs():
 def admin_home():
     if user_is_admin(session.get('user_id')):
         return render_template('admin/index.html', **template_context())
+
+@app.route('/admin/users')
+@auth_required
+def admin_users():
+    users = get_all_users()
+    return render_template('admin/users.html', users=users, **template_context())
+
+@app.route('/admin/user/<id>')
+@auth_required
+def admin_user_detail():
+    return render_template('admin/user_detail.html')
 
 @app.route("/admin/add_major", methods=['GET', 'POST'])
 @auth_required
@@ -393,6 +404,8 @@ def profile():
     return render_template('profile.html', **template_context(),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
+        major_progress_json=json.dumps(major_progress_by_id),
+        ge_progress_json=json.dumps(ge_req_progress),
         course_url_for_section=course_url_for_section)
 
 def paginate_link(page):

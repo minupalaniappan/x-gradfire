@@ -207,6 +207,13 @@ def update_user(user_id, majors=None, current_password=None, new_password=None):
     else:
       raise InvalidPasswordError()
 
+def get_all_users():
+  cur = db_conn.cursor()
+  cur.execute("SELECT id FROM students")
+  student_ids = cur.fetchall()
+  # TODO use  single query...
+  return [user_meta_by_id(uid) for uid in student_ids]
+
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT students.name, email, is_admin, verified, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
