@@ -55,9 +55,6 @@
           {% if 'user_id' in session %}
             <!-- /schedule -->
             <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
-            {% if is_admin %}
-              <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a>
-            {% endif %}
               <a class = "nav_bar" href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /><p class = "text-medium">Me</p></a>
               <!-- href="/preferences" -->
               <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
