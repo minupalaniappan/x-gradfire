@@ -118,7 +118,7 @@ def match_course_number(keyword):
     return None
 
 def match_term_year(keyword):
-    matches = re.match(r'([0-9]{2}|[0-9]{4})$', keyword)
+    matches = re.match(r'([0-9]{4})$', keyword)
     if matches:
         year = matches.group(1)
         if len(year) == 2:
