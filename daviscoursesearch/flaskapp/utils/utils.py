@@ -31,6 +31,6 @@ def previous_term(term_year, term_month):
 
 def term_range(start_term, end_term):
     term = start_term
-    while term <= end_term:
+    while term < end_term:
         term = next_term(*term)
         yield term
