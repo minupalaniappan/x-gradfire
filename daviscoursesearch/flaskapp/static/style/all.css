@@ -232,7 +232,6 @@ body, html {
 
 header {
   line-height: 65px;
-  padding: 0px 20px 0px 20px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
   border-top: 3px solid #0075B1;
@@ -255,28 +254,36 @@ header {
       color: #0075B1; }
 
 #search {
-  width: 50%;
+  width: 45%;
   float: left; }
   #search #query_input_container {
-    width: 75%;
     padding-left: 10px;
-    display: inline-block; }
+    display: inline-block;
+    width: 100%; }
     #search #query_input_container #query_input {
       height: 32px;
-      width: 100%;
+      width: 70%;
       border: none; }
+    #search #query_input_container input[type="submit"] {
+      border: 1px solid #e2e2e2;
+      border-radius: 3px;
+      background-color: white;
+      padding: 4.8px 21px 4.6px 21px;
+      margin-left: -5px;
+      font-size: 15px; }
     #search #query_input_container #query_input:focus {
       outline: none; }
 
 #user_actions {
-  width: 33.33333%;
-  min-width: 235px;
-  float: left;
-  position: relative;
-  text-align: right; }
+  float: right; }
   #user_actions .nav_bar {
     margin-right: 25px;
     cursor: pointer; }
+    #user_actions .nav_bar p {
+      display: inline-block;
+      padding-left: 10px;
+      font-weight: bold;
+      color: #0075B1; }
   #user_actions img {
     width: 20px;
     height: 20px;

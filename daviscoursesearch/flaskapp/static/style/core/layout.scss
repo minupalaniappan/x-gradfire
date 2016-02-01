@@ -56,7 +56,6 @@ body, html{
 }
 header {
   line-height:  $header-height;
-  padding: 0px 20px 0px 20px;
   border-bottom: $border-low;
   box-shadow: $border-low-shadow;
   border-top: 3px solid $branding-color;
@@ -84,16 +83,24 @@ header {
   }
 }
 #search {
-  @include col(6);
+  width: 45%;
   float: left;
   #query_input_container {
-    @include col(9);
     padding-left: 10px;
     display: inline-block;
+    width: 100%; 
     #query_input {
       height: 32px;
-      width: 100%;
+      width: 70%;
       border: none;
+    }
+    input[type="submit"] {
+      border: 1px solid $form-color-border; 
+      border-radius: 3px; 
+      background-color: white; 
+      padding: 4.8px 21px 4.6px 21px; 
+      margin-left: -5px; 
+      font-size: 15px; 
     }
     #query_input:focus
     {
@@ -101,16 +108,17 @@ header {
     }
   }
 }
-
 #user_actions {
-  @include col(4);
-  min-width: 235px;
-  float: left;
-  position: relative; 
-  text-align: right;
+  float: right;
   .nav_bar {
     margin-right: 25px;
     cursor: pointer;
+    p {
+      display: inline-block;
+      padding-left: 10px; 
+      font-weight: bold; 
+      color: $branding-color; 
+    }
   }
   img {
     width: 20px;

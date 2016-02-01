@@ -28,6 +28,7 @@
 
             <div id="query_input_container">
               <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
+              <input type = "submit" value = "Submit" class = "text-medium">
             </div>
             <!-- <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
               {% for year in range(2008, 2017) %}
@@ -53,14 +54,14 @@
         <div id="user_actions">
           {% if 'user_id' in session %}
             <!-- /schedule -->
-            <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /></a>
+            <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
             {% if is_admin %}
               <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a>
             {% endif %}
-              <a class = "nav_bar" href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /></a>
+              <a class = "nav_bar" href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /><p class = "text-medium">Me</p></a>
               <!-- href="/preferences" -->
-              <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /></a>
-              <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /></a>
+              <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
+              <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}
               <a class = "nav_bar" id="signup" href="/signup" class = "link-brand">Sign Up</a>
               <a class = "nav_bar" id="login" href="/login" class = "link-brand">Login</a>
