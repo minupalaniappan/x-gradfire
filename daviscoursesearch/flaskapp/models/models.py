@@ -222,6 +222,10 @@ class FilterConditions(object):
     def lower_and_upper(cls, *args):
       return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,200)',)])
 
+    @classmethod
+    def has_grade_data(cls, *args):
+      return CourseQuery(where_conditions=[('EXISTS (SELECT 1 FROM courses_grades cg WHERE cg.subject = courses.subject AND cg.number = courses.number AND cg.title = courses.title)',)])
+
 filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
     'seats_avail': FilterConditions.seats_available,
@@ -229,7 +233,8 @@ filter_queries_by_name = {
     'ud': FilterConditions.upper_division,
     'lower_and_upper': FilterConditions.lower_and_upper,
     'term_year': FilterConditions.term_year,
-    'term_month': FilterConditions.term_month
+    'term_month': FilterConditions.term_month,
+    'grades': FilterConditions.has_grade_data
 }
 
 """
