@@ -399,11 +399,11 @@ var DCS = {
   },
   user_settings: {
     del_searchbar: function() {
-      $('#search').hide(); 
+      $('#search').hide();
     },
     _init: function() {
       DCS['signup']._init();
-      this.del_searchbar(); 
+      // this.del_searchbar();
       var remove_major_btns = document.getElementsByClassName('remove_major');
       for(var i = 0; i < remove_major_btns.length; i++) {
         var btn = remove_major_btns[i];
@@ -413,7 +413,7 @@ var DCS = {
   },
   signup: {
     del_searchbar: function() {
-      $('#search').hide(); 
+      $('#search').hide();
     },
     removeMajor: function(e) {
       e.target.parentNode.remove();
@@ -435,7 +435,7 @@ var DCS = {
       this.major_input_container.appendChild(new_major_select_container);
     },
     _init: function() {
-      this.del_searchbar(); 
+      // this.del_searchbar();
       this.major_input_container = document.getElementById('major_input_container');
       this.major_select_container = document.getElementsByClassName('major_select_and_remove')[0];
 
@@ -790,15 +790,15 @@ var DCS = {
   },
   profile: {
     getData: function () {
-      var p = 0; 
+      var p = 0;
       for (key in window.MAJOR_PROGRESS){
-        var major = window.USER_META['majors'].filter(function(major_option) { 
-          return major_option['id'] == key; 
+        var major = window.USER_META['majors'].filter(function(major_option) {
+          return major_option['id'] == key;
         })[0];
-          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100)); 
+          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100)); 
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100));
       }
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion) {
@@ -839,59 +839,59 @@ var DCS = {
               highlight: "#469393",
               label: "Units finished"
           }
-      ]; 
+      ];
       if (units_min-units_completed > 0) {
           data.push({
               value: units_min-units_completed,
               color: "#7dd2d0",
               highlight: "#A4DFDE",
               label: "Units left"
-          }); 
+          });
       }
       if(name === "American Cultures, Governance & History") {
-        name = "ACG&H"; 
+        name = "ACG&H";
       }
-      $("#progress_card").append("<div class = 'subject_card'><canvas id = "+ id + "></canvas><div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p><p class = 'text-medium'>You are "+ completion +"% done</p></div></div>"); 
-      console.log('.data_section#' + id); 
+      $("#progress_card").append("<div class = 'subject_card'><canvas id = "+ id + "></canvas><div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p><p class = 'text-medium'>You are "+ completion +"% done</p></div></div>");
+      console.log('.data_section#' + id);
       if(completion === 100) {
-        $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>"); 
+        $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>");
       } else {
-        $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>"); 
+        $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>");
       }
       var ctx = $("#" + String(id)).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
-    }, 
+    },
     _init: function() {
-      this.getData(); 
+      this.getData();
     }
   },
   transcript_upload: {
     del_searchbar: function() {
-      $('#search').hide(); 
+      $('#search').hide();
     },
     _init: function() {
-      console.log("hit"); 
-      this.del_searchbar(); 
+      console.log("hit");
+      // this.del_searchbar();
     }
   },
   index: {
     del_searchbar: function() {
-      $('#search').hide(); 
+      $('#search').hide();
     },
     _init: function() {
-      console.log("hit"); 
-      this.del_searchbar(); 
+      console.log("hit");
+      // this.del_searchbar();
     }
   },
   login: {
     del_searchbar: function() {
-      $('#search').hide(); 
+      $('#search').hide();
     },
     _init: function() {
-      console.log("hit"); 
-      this.del_searchbar(); 
+      console.log("hit");
+      // this.del_searchbar();
     }
-  }, 
+  },
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
