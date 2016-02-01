@@ -92,7 +92,6 @@ var DCS = {
         else {
           DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
         }
-        location.reload();
     },
     wire_add_del_btn: function(ele, section_id) {
       var ele_btn = ele.getElementsByTagName('span')[0];
