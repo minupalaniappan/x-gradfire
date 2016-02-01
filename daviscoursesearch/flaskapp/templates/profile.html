@@ -11,6 +11,7 @@
     {% endfor %}
     </p>
     <p class = "text-medium"> {{ user_meta['email'] }}</p>
+
     <div class = "verification_block">
         {% if not user_meta['verified'] and not request.args['resent_verification'] %}
           <img src="{{ url_for('static',filename='imgs/warning.png') }}">
@@ -22,7 +23,10 @@
           <section class = "text-medium">Verified</section>
         {% endif %}
     </div>
+    <p class="text-small">Progress is in beta and should be considered as an estimate.</span></p>
+    <p class="text-small">Always consult with your adviser to verify progress.</p>
   </section>
+
   <section id = "progress_card">
   </section>
 </div>
