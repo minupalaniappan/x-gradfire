@@ -496,8 +496,14 @@ def parse_transcript(transcript_text):
 
   return (completed_courses, tentative_courses, course_equivalences)
 
+class InvalidTranscriptError(Exception):
+  pass
+
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
+  if not (completed_course_ids or tentative_course_ids or course_equivalences):
+    raise InvalidTranscriptError()
+
   cur = db_conn.cursor()
   cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;

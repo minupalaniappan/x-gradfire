@@ -154,6 +154,9 @@ input[type="submit"] {
   color: #999;
   line-height: 1.4; }
 
+.text-errors {
+  color: #d8433d; }
+
 .input-box {
   border-radius: 1px;
   box-sizing: border-box;
@@ -514,9 +517,6 @@ footer {
   #main_form .major_select {
     display: inline-block;
     width: 500px; }
-  #main_form #errors {
-    text-align: center;
-    color: #d8433d; }
 
 .transcript_wrapper {
   width: 900px;
@@ -590,9 +590,6 @@ footer {
     #major_form #main_form .major_select {
       display: inline-block;
       width: 500px; }
-    #major_form #main_form #errors {
-      text-align: center;
-      color: #d8433d; }
   #major_form .transcript_wrapper {
     width: 900px;
     margin: 0 auto;
@@ -707,9 +704,6 @@ footer {
   #main_form .major_select {
     display: inline-block;
     width: 500px; }
-  #main_form #errors {
-    text-align: center;
-    color: #d8433d; }
 
 .transcript_wrapper {
   width: 900px;

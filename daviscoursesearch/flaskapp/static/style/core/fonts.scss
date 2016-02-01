@@ -9,7 +9,7 @@ body {
 }
 $border-low: 1px solid $header-border-low;
 $border-low-shadow: 0 3px 2px -2px $form-border-shadow;
-$border-form: 1px solid $form-border; 
+$border-form: 1px solid $form-border;
 $border-button-low: 2px solid $form-button-border-low;
 a { color: $branding-color; }
 input:focus { outline: none; }
@@ -49,9 +49,9 @@ input[type="submit"] { border: none; }
     line-height: 1.4;
 }
 .form-header-small {
-	font-size: 17px; 
-   	color: $text-general-light; 
-   	font-weight: 100; 
+	font-size: 17px;
+   	color: $text-general-light;
+   	font-weight: 100;
 }
 .link-large{
 	font-family: $common-font-family;
@@ -98,6 +98,9 @@ input[type="submit"] { border: none; }
 	color: $text-small;
 	line-height: 1.4;
 }
+.text-errors {
+  color: $uc-orange;
+}
 .input-box{
 	border-radius: 1px;
     box-sizing: border-box;
@@ -112,7 +115,7 @@ input[type="submit"] { border: none; }
 .selectform {
     border-radius: 3px;
     border: $border-form;
-    width: 200px; 
+    width: 200px;
 }
 .selectform select {
         padding: 5px 8px;
