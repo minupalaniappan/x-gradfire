@@ -96,7 +96,7 @@ var DCS = {
     wire_add_del_btn: function(ele, section_id) {
       var ele_btn = ele.getElementsByTagName('span')[0];
       ele_btn.dataset.courseid = section_id;
-      ele_btn.addEventListener('click', this.updateAddedCoursesOnClick);
+      ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
     build_section_card: function(section) {
       var section_template = document.getElementById('section_card_template');
@@ -135,7 +135,7 @@ var DCS = {
       for (var i = 0; i < window.COURSE['sections'].length; i++) {
         var section = window.COURSE['sections'][i];
         if(selected_teacher === section['instructor']) {
-          $("#section_list").append(this.build_section_card(section));
+          $("#section_list > ul").append(this.build_section_card(section));
         }
       }
     },
