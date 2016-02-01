@@ -869,7 +869,6 @@ var DCS = {
       $('#search').hide();
     },
     _init: function() {
-      console.log("hit");
       // this.del_searchbar();
     }
   },
@@ -878,7 +877,6 @@ var DCS = {
       $('#search').hide();
     },
     _init: function() {
-      console.log("hit");
       // this.del_searchbar();
     }
   },
@@ -887,7 +885,6 @@ var DCS = {
       $('#search').hide();
     },
     _init: function() {
-      console.log("hit");
       // this.del_searchbar();
     }
   },
