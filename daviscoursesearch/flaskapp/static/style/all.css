@@ -189,10 +189,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  right: 440px; }
+  right: 315px; }
 
 #settings_container {
-  right: 240px; }
+  right: 110px; }
 
 .dropdown {
   width: 200px;
@@ -227,8 +227,7 @@ body, html {
   height: 100%;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
-  overflow-y: scroll; }
+  overflow-x: hidden; }
 
 header {
   line-height: 65px;
@@ -271,7 +270,7 @@ header {
       border-radius: 3px;
       background-color: white;
       padding: 4.8px 21px 4.6px 21px;
-      margin-left: -5px;
+      margin-left: -8px;
       font-size: 15px; }
     #search #query_input_container #query_input:focus {
       outline: none; }
@@ -299,7 +298,6 @@ body {
   height: 100%; }
 
 #main {
-  overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
   z-index: 50;
@@ -313,7 +311,8 @@ footer {
   position: relative;
   width: 100%;
   margin-top: 40px;
-  bottom: 0px; }
+  bottom: 0px;
+  padding-top: 10px; }
   footer p {
     text-align: center; }
 

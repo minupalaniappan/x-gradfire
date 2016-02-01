@@ -10,10 +10,10 @@ $total-header-height: $header-height + 5;
   } 
 }
 #schedule_container {
-  right: 440px; 
+  right: 315px; 
 }
 #settings_container {
-  right: 240px; 
+  right: 110px; 
 }
 .dropdown {
   width: 200px;
@@ -52,7 +52,6 @@ body, html{
     margin: 0;
     padding: 0;
     overflow-x: hidden; 
-    overflow-y: scroll; 
 }
 header {
   line-height:  $header-height;
@@ -100,7 +99,7 @@ header {
       border-radius: 3px; 
       background-color: white; 
       padding: 4.8px 21px 4.6px 21px; 
-      margin-left: -5px; 
+      margin-left: -8px; 
       font-size: 15px; 
     }
     #query_input:focus
@@ -137,7 +136,6 @@ body {
   height: 100%;
 }
 #main {
-  overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
   z-index: 50; 
@@ -153,6 +151,7 @@ footer {
   width:100%;
   margin-top: 40px;
   bottom: 0px;
+  padding-top: 10px; 
   p {
     text-align: center;
   }

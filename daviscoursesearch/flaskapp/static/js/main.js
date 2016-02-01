@@ -861,6 +861,10 @@ var DCS = {
     _init: function() {
     }
   },
+  index: {
+    _init: function() {
+    }
+  },
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
