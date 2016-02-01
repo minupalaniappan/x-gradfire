@@ -2,6 +2,7 @@ from davislib import ScheduleBuilder, Term
 from ..flaskapp.utils.course_utils import get_courses
 from ..flaskapp.utils.db_utils import conn as db_conn
 from ..common.constants import SUBJECTS
+from .coursescraper import insert_course
 import json
 import os.path
 import sys
@@ -9,6 +10,8 @@ import time
 
 def get_course_metadata(crn, term_year, term_month):
   course = next(get_courses(crn=crn, term_year=term_year, term_month=term_month))
+  if not course['max_enrollment']:
+    raise ValueError()
 
   return {
     'subject': course['subject'],
@@ -17,6 +20,7 @@ def get_course_metadata(crn, term_year, term_month):
   }
 
 def collect_enrollment_samples(sb, term):
+  enrollment_samples = []
   run_timestamp = int(time.time())
   for subject in SUBJECTS:
     courses = sb.course_query(term, subject=subject)
@@ -32,13 +36,11 @@ def collect_enrollment_samples(sb, term):
       }
       try:
         course_meta = get_course_metadata(course.crn, term.year, int(term.session.value))
-        if not course_meta['max_enrollment']:
-          continue
-
-        yield {**enrollment_data, **course_meta}
-      except TypeError as e:
-        # TODO log me
+        enrollment_samples.append({**enrollment_data, **course_meta})
+      except (StopIteration, ValueError): # course does not exist yet. likely a new section. wait for sync.py to run
         pass
+
+  return enrollment_samples
 
 def aggregate_enrollment_samples(samples):
   course_enrollments_by_subject = dict()
@@ -52,8 +54,8 @@ def aggregate_enrollment_samples(samples):
         try:
           course['max_enrollment'] += section['max_enrollment']
           course['enrolled_seats'] += section['max_enrollment'] - section['available_seats']
-        except TypeError:
-          pass
+        except TypeError as e:
+          print(e)
       else:
         section_copy = section.copy()
         section_copy.update(enrolled_seats=section['max_enrollment'] - section['available_seats'])
@@ -78,8 +80,8 @@ def last_enrollment_for_course(course, cur):
       'available_seats': available_seats,
       'wl_length': wl_length
     }
-  except TypeError:
-    pass
+  except TypeError as e:
+    print(e)
 
 def store_agg_enrollment(enrollment):
   cur = db_conn.cursor()
