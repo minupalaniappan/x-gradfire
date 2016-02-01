@@ -174,11 +174,13 @@ def establish_user_session(user_id, response, remember_me=False):
         response.set_cookie('token',
             value=session['token'],
             max_age=remember_me_expiration.total_seconds(),
-            expires=datetime.now() + remember_me_expiration)
+            expires=datetime.now() + remember_me_expiration,
+            secure=True)
         response.set_cookie('user_id',
             value=str(session['user_id']),
             max_age=remember_me_expiration.total_seconds(),
-            expires=datetime.now() + remember_me_expiration)
+            expires=datetime.now() + remember_me_expiration,
+            secure=True)
     else:
         response.set_cookie('token',
             value='',
