@@ -851,7 +851,6 @@ var DCS = {
         name = "ACG&H";
       }
       $("#progress_card").append("<div class = 'subject_card'><canvas id = "+ id + "></canvas><div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p><p class = 'text-medium'>You are "+ completion +"% done</p></div></div>");
-      console.log('.data_section#' + id);
       if(completion === 100) {
         $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>");
       } else {
