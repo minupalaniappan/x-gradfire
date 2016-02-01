@@ -28,3 +28,9 @@ def previous_term(term_year, term_month):
         return (term_year, prev_month)
     except StopIteration:
         return (term_year - 1, max(const.VALID_SESSIONS.keys()))
+
+def term_range(start_term, end_term):
+    term = start_term
+    while term <= end_term:
+        term = next_term(*term)
+        yield term

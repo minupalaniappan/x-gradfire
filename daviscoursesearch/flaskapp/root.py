@@ -465,6 +465,17 @@ def schedule():
 
     return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), **context)
 
-@app.route('/privacy')
-def privacy():
-    return render_template('privacy.html', **template_context())
+@app.route('/sitemap')
+def sitemap():
+    return render_template('sitemap.html',
+        terms=utils.term_range(const.LOWEST_TERM, const.ACTIVE_TERM),
+        term_sessions_by_month=const.TERM_SESSION_BY_MONTH,
+        **template_context())
+
+@app.route('/subjects/<int:term_year>/<term_session>')
+def subjects_for_term(term_year, term_session):
+    return render_template('subjects_for_term.html',
+        subjects=const.SUBJECT_CODES_BY_NAME,
+        subject_term_year=term_year,
+        subject_term_session=term_session,
+        **template_context())
