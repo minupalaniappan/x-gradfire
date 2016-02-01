@@ -1,36 +1,36 @@
-$results_content_width: 242px + 572px; 
+$results_content_width: 242px + 572px;
 #results_content {
-  width: $results_content_width; 
+  width: $results_content_width;
 }
 #filters {
-  margin-top: 20px; 
+  margin-top: 20px;
   display: inline-block;
   width: 242px;
-  clear: left; 
-  float: left; 
+  clear: left;
+  float: left;
   #course_total, #instructor_total {
     border-bottom: none;
     display: inline-block;
   }
   .header-small {
-    border-bottom: $border-low; 
-    width: 180px; 
-    padding: 10px 0px 10px 0px; 
+    border-bottom: $border-low;
+    width: 180px;
+    padding: 10px 0px 10px 0px;
   }
   li, div {
-    margin: 10px 0px 10px 0px; 
+    margin: 10px 0px 10px 0px;
   }
 }
 #results {
   float: left;
   vertical-align: top;
-  width: 572px; 
+  width: 572px;
   .text-large:hover{
-    text-decoration: underline; 
+    text-decoration: underline;
   }
   ul:first-child {
-    margin: 25px 0px 2px 0px; 
-    padding: 0px 0px 10px 0px; 
+    margin: 25px 0px 2px 0px;
+    padding: 0px 0px 10px 0px;
     border-bottom: $border-low;
   }
 }
@@ -39,5 +39,5 @@ $results_content_width: 242px + 572px;
 }
 #results_list > li {
   border-bottom: $border-low;
-  padding: 8px 0px 8px 0px; 
+  padding: 8px 0px 8px 0px;
 }

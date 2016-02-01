@@ -6,6 +6,7 @@ from .utils.student_utils import reset_password, verify_reset_code, send_reset_e
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
+from .utils import utils
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
 import json
@@ -38,6 +39,12 @@ def auth_required(func):
         return func(*args, **kwargs)
 
     return verify_auth
+
+def url_modify_keys(*kv_pairs):
+    args = request.args.to_dict()
+    for key, value in kv_pairs:
+        args[key] = value
+    return request.base_url + '?' + urllib.parse.urlencode(args)
 
 def url_toggle_filter(filter_name, default=False):
     args = request.args.to_dict()
@@ -288,20 +295,38 @@ def search():
     user_meta = user_meta_by_id(session.get('user_id'))
     instructors = instructors_for_query(request.args.get('q'))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, page=int(page))
-    term_session = const.TERM_SESSION_BY_MONTH[int(request_args['term_month'])]
+    term_year, term_month = (None, None)
+
+    if courses:
+        term_year = courses[0]['term_year']
+        term_month = courses[0]['term_month']
+
     for course in courses:
-        course['url'] = url_for('course', term_year=course['term_year'], session=term_session, subject=course['subject'], number=course['number'])
+        course['url'] = url_for('course', term_year=course['term_year'], session=const.TERM_SESSION_BY_MONTH[int(course['term_month'])], subject=course['subject'], number=course['number'])
 
     if len(courses) == 1 and not instructors:
         return redirect(courses[0]['url'])
+
+    context = template_context()
+    context['term_year'] = term_year
+    if not context.get('term_session'):
+        context['term_session'] = const.TERM_SESSION_BY_MONTH.get(term_month)
+
+    if term_year and term_month:
+        if (term_year, term_month) != const.ACTIVE_TERM:
+            next_term_year, next_term_month = utils.next_term(term_year, term_month)
+            context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
+        if (term_year, term_month) != const.LOWEST_TERM:
+            prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
+            context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
 
     return render_template('results.html',
         request_args=request_args,
         instructors=instructors,
         courses=courses,
-        ge_codes_by_area={v:k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()},
+        ge_codes_by_area={v: k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()},
         courses_ge_areas=courses_ge_areas,
-        **template_context())
+        **context)
 
 def course_url_for_section(section):
     return url_for('course',

@@ -1,6 +1,15 @@
-
 var DCS = {
   common: {
+    getUrlParameters: function() {
+      var vars = {}, hash;
+      var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+      for(var i = 0; i < hashes.length; i++)
+      {
+          hash = hashes[i].split('=');
+          vars[hash[0]] = decodeURIComponent(hash[1]).replace('+', ' ');
+      }
+      return vars;
+    },
     headerDropdown: function() {
       $('#calendar_dropdown').click(function(e) {
           e.stopPropagation();
@@ -32,7 +41,7 @@ var DCS = {
           });
         }
       });
-    }, 
+    },
     addCourse: function(course_id, callback) {
       endpoint = '/api/add_course';
 
@@ -138,24 +147,24 @@ var DCS = {
       }
     },
     initialpopulateTeacher: function() {
-      var selection_list = []; 
+      var selection_list = [];
       for(var p = 0; p < window.COURSE['grades'].length; p++){
         if (!selection_list.length){
-          selection_list.push(window.COURSE['grades'][p]['instructor']); 
+          selection_list.push(window.COURSE['grades'][p]['instructor']);
         } else {
             if (!selection_list.includes(window.COURSE['grades'][p]['instructor'])) {
-              selection_list.push(window.COURSE['grades'][p]['instructor']); 
+              selection_list.push(window.COURSE['grades'][p]['instructor']);
             }
-        }         
+        }
       }
       for (teacher in selection_list) {
         $('#select_teacher_per_term_data').append($("<option></option>").attr("value", selection_list[teacher]).text(selection_list[teacher]));
       }
-      selection_list = []; 
+      selection_list = [];
       if(!$('#select_teacher_per_term_data').children('option').length){
-        $("#instructor_analytics").hide(); 
+        $("#instructor_analytics").hide();
       }
-    }, 
+    },
     populateTeacher: function() {
       var flag = true;
       $('#grade_spread').empty();
@@ -247,7 +256,7 @@ var DCS = {
                 finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
                 finalspread.update();
               }
-              $(".canvas_map_2").empty(); 
+              $(".canvas_map_2").empty();
               for (count in window.COURSE['grades'][grade_spread]['counts']) {
                 $(".canvas_map_2").append("<p class = 'text-medium'>" + parseInt((window.COURSE['grades'][grade_spread]['counts'][count]/100)*window.COURSE['total_max_enrollment']) + " students got an " + window.COURSE['grades'][grade_spread]['letters'][count] + "</p>")
               }
@@ -337,22 +346,22 @@ var DCS = {
         scaleStepWidth: Math.ceil(max_enrollment / steps),
         scaleStartValue: 0
       });
-    }, 
+    },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
-      if(!(window.COURSE['sections'].length%2)) { 
+      if(!(window.COURSE['sections'].length%2)) {
         $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
-      } 
-    }, 
+      }
+    },
     _init: function() {
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
-      this.initialpopulateTeacher(); 
+      this.initialpopulateTeacher();
       if($("#instructor_analytics").css('display') != 'none') {
         this.populateTeacher();
       }
-      this.patch_css(); 
+      this.patch_css();
       $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));
@@ -367,10 +376,24 @@ var DCS = {
       }
       filter_link.click();
     },
+    onTermChange: function(e) {
+      var key = e.target.name;
+      var value = e.target.selectedOptions[0].value;
+
+      var params = DCS.common.getUrlParameters();
+      params[key] = value;
+      var current_url = [location.protocol, '//', location.host, location.pathname].join('');
+      window.location = current_url + '?' + $.param(params);
+    },
     _init: function() {
       var filter_checkboxes = document.getElementsByClassName('filter_checkbox');
       for(var i = 0; i < filter_checkboxes.length; i++) {
         filter_checkboxes[i].addEventListener('change', this.onFilterChange);
+      }
+
+      var term_selects = document.getElementsByClassName('term_select');
+      for(var i = 0; i < term_selects.length; i++) {
+        term_selects[i].addEventListener('change', this.onTermChange);
       }
     }
   },
@@ -837,11 +860,11 @@ var DCS = {
   transcript_upload: {
     _init: function() {
     }
-  }, 
+  },
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
-      this.common.headerDropdown(); 
+      this.common.headerDropdown();
       this[active_page]._init();
     }
   }

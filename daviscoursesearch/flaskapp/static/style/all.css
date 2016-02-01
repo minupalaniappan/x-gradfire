@@ -268,25 +268,6 @@ header {
     #search #query_input_container #query_input:focus {
       outline: none; }
 
-#searchform > select {
-  width: 11.66667%;
-  background: white;
-  font-size: 12px;
-  height: 32px;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  border-radius: 1px;
-  margin-left: -6px;
-  padding-left: 15px;
-  padding-right: 15px;
-  color: #515359;
-  border: 1px solid #DEDEDE;
-  font-weight: 600; }
-
-#searchform > select:focus {
-  outline: none; }
-
 #user_actions {
   width: 33.33333%;
   min-width: 235px;

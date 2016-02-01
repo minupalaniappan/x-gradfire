@@ -1,4 +1,5 @@
 from itertools import islice
+from ...common import constants as const
 
 def window(seq, n=2):
     "Returns a sliding window (of width n) over data from the iterable"
@@ -11,3 +12,19 @@ def window(seq, n=2):
     for elem in it:
         result = result[1:] + (elem,)
         yield result
+
+def next_term(term_year, term_month):
+    try:
+        next_month = next(key for key in const.VALID_SESSIONS.keys() if key > term_month)
+        return (term_year, next_month)
+    except StopIteration:
+        return (term_year + 1, min(const.VALID_SESSIONS.keys()))
+
+def previous_term(term_year, term_month):
+    try:
+        months_desc = list(const.VALID_SESSIONS.keys())
+        months_desc.reverse()
+        prev_month = next(key for key in months_desc if key < term_month)
+        return (term_year, prev_month)
+    except StopIteration:
+        return (term_year - 1, max(const.VALID_SESSIONS.keys()))

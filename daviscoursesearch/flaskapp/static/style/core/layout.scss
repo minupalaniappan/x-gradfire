@@ -101,26 +101,7 @@ header {
     }
   }
 }
-#searchform > select {
-    @include col(1.4);
-    background: white;
-    font-size: 12px;
-    height: 32px;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    border-radius: 1px;
-    margin-left: -6px;
-    padding-left: 15px;
-    padding-right: 15px;
-    color: #515359;
-    border: 1px solid #DEDEDE;
-    font-weight: 600;
-}
-#searchform > select:focus
-{
-  outline: none;
-}
+
 #user_actions {
   @include col(4);
   min-width: 235px;

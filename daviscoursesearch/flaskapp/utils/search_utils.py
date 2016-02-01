@@ -48,7 +48,6 @@ def _course_query_for_search(search_query, tokens, instructors):
     query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
     query.order_by = ['rank desc'] + query.order_by
 
-
   if len(instructors) == 1:
     query = query.merge(_course_query_for_instructors(instructors))
   elif not tokens and not subject_candidates:
@@ -187,6 +186,19 @@ def _course_query_for_instructors(instructors):
     "instructors ON courses.instructor_id = instructors.id AND ARRAY[instructors.id]::integer[] <@ ARRAY[{}]".format(instructor_ids)),)
     )
 
+def term_for_search(tokens, request_args):
+  try:
+    year = next(token.normalized_value for token in tokens if token['type'] == 'term_year')
+    month = next(token.normalized_value for token in tokens if token['type'] == 'term_month')
+    return (year, month)
+  except StopIteration:
+    pass
+
+  if 'term_year' in request_args and 'term_month' in request_args:
+    return (request_args['term_year'], request_args['term_month'])
+
+  return const.ACTIVE_TERM
+
 def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):
   query = request_args.get('q', '')
   if not query:
@@ -201,8 +213,8 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
 
   if sql_query == CourseQuery():
     return []
-
-  add_enrollment_aggregates(sql_query, request_args['term_year'], request_args['term_month'])
+  term = term_for_search(tokens, request_args)
+  add_enrollment_aggregates(sql_query, *term)
 
   if user_meta:
     sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')

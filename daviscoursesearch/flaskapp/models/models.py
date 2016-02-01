@@ -194,11 +194,11 @@ class FilterConditions(object):
 
     @classmethod
     def term_year(cls, year):
-      return CourseQuery(where_conditions=[('term_year = %s', year)])
+      return CourseQuery(where_conditions=[('courses.term_year = %s', year)])
 
     @classmethod
     def term_month(cls, term_month):
-      return CourseQuery(where_conditions=[('term_month = %s', term_month)])
+      return CourseQuery(where_conditions=[('courses.term_month = %s', term_month)])
 
     @classmethod
     def seats_available(cls, *args):
@@ -222,16 +222,14 @@ class FilterConditions(object):
     def lower_and_upper(cls, *args):
       return CourseQuery(where_conditions=[('substring(courses.number, 0, 4)::integer <@ int4range(0,200)',)])
 
-
 filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
     'seats_avail': FilterConditions.seats_available,
     'ld': FilterConditions.lower_division,
     'ud': FilterConditions.upper_division,
-    'lower_and_upper': FilterConditions.lower_and_upper
-    # TODO return CourseQuery instead of tuple conditions
-    # 'term_year': FilterConditions.term_year,
-    # 'term_month': FilterConditions.term_month
+    'lower_and_upper': FilterConditions.lower_and_upper,
+    'term_year': FilterConditions.term_year,
+    'term_month': FilterConditions.term_month
 }
 
 """

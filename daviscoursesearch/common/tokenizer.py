@@ -179,8 +179,8 @@ KEYWORD_MATCHERS = [
     match_crn,
     match_course_number,
     match_subject_code,
-    # match_term_month,
-    # match_term_year,
+    match_term_month,
+    match_term_year,
     match_units
 ]
 
