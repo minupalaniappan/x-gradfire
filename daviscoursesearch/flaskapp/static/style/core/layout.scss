@@ -10,10 +10,10 @@ $total-header-height: $header-height + 5;
   } 
 }
 #schedule_container {
-  left: 125px; 
+  right: 440px; 
 }
 #settings_container {
-  left: 223px; 
+  right: 240px; 
 }
 .dropdown {
   width: 200px;
@@ -60,8 +60,9 @@ header {
   box-shadow: $border-low-shadow;
   border-top: 3px solid $branding-color;
   z-index: 1; 
+  position: fixed; 
   width: 100%; 
-  //overflow: hidden;
+  background-color: white; 
   @extend .clearfix;
   #header_frame {
     line-height: $header-height;
@@ -139,7 +140,9 @@ body {
   overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
+  z-index: 50; 
   max-width: $layout-width;
+  padding-top: $header-height; 
 }
 // Footer
 footer {

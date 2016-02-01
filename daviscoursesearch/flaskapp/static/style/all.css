@@ -189,10 +189,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  left: 125px; }
+  right: 440px; }
 
 #settings_container {
-  left: 223px; }
+  right: 240px; }
 
 .dropdown {
   width: 200px;
@@ -236,7 +236,9 @@ header {
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
   border-top: 3px solid #0075B1;
   z-index: 1;
-  width: 100%; }
+  position: fixed;
+  width: 100%;
+  background-color: white; }
   header #header_frame {
     line-height: 65px;
     width: 1000px;
@@ -300,7 +302,9 @@ body {
   overflow-y: hidden;
   overflow-x: auto;
   margin: 0 auto;
-  max-width: 1000px; }
+  z-index: 50;
+  max-width: 1000px;
+  padding-top: 65px; }
 
 footer {
   border-top: 1px solid #CFCFCF;
