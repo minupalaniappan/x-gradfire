@@ -65,6 +65,9 @@ def template_context(user_meta=None, term_year=None, term_month=None):
     added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
     if not user_meta:
         user_meta = user_meta_by_id(user_id)
+    
+    user_meta['json'] = json.dumps(user_meta)
+
     return {
             'added_courses': added_courses,
             'user_meta': user_meta,

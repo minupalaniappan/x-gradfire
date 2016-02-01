@@ -759,9 +759,15 @@ var DCS = {
   },
   profile: {
     getData: function () {
-      this.buildProgressCard(window.MAJOR_PROGRESS[9]['total'], window.MAJOR_PROGRESS[9]['completed'], 0, "Core", parseInt(window.MAJOR_PROGRESS[9]['completion']*100)); 
+      var p = 0; 
+      for (key in window.MAJOR_PROGRESS){
+        var major = window.USER_META['majors'].filter(function(major_option) { 
+          return major_option['id'] == key; 
+        })[0];
+          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100)); 
+      }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-        this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+1, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100)); 
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100)); 
       }
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion) {

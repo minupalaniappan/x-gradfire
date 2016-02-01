@@ -455,6 +455,8 @@ footer {
     padding: 20px 0px 20px 0px;
     margin: 0px 20px 0px 0px;
     border-bottom: 1px solid #ccc; }
+    #progress_card .subject_card .header-medium {
+      font-size: 15px; }
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
       display: inline-block;
       vertical-align: middle; }
