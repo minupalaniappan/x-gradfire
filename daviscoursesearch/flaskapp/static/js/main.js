@@ -207,8 +207,8 @@ var DCS = {
     populateTerm: function() {
       var flag = true;
       $('#grade_spread').empty();
-      var instructor = $("select[name='historical_data_seperate'").find('option:selected').text();
-      var term = $("select[name='fetch_per_term_data'").find('option:selected');
+      var instructor = $("select[name='historical_data_seperate']").find('option:selected').text();
+      var term = $("select[name='fetch_per_term_data']").find('option:selected');
       if(term === "NO DATA"){
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
@@ -224,7 +224,7 @@ var DCS = {
         $('#display_grade_spread').remove();
         $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
-        var term_spec = $("select[name='fetch_per_term_data'").find('option:selected');
+        var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
         var term = term_spec.val();
         var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
         for (grade_spread in window.COURSE['grades']){
