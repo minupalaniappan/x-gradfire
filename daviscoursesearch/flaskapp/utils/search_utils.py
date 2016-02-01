@@ -188,8 +188,8 @@ def _course_query_for_instructors(instructors):
 
 def term_for_search(tokens, request_args):
   try:
-    year = next(token.normalized_value for token in tokens if token['type'] == 'term_year')
-    month = next(token.normalized_value for token in tokens if token['type'] == 'term_month')
+    year = next(token.normalized_value for token in tokens if token.type == 'term_year')
+    month = next(token.normalized_value for token in tokens if token.type == 'term_month')
     return (year, month)
   except StopIteration:
     pass
