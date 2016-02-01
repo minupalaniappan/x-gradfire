@@ -214,9 +214,28 @@ def average_grade(letters, counts):
   letter_orders = list(letter_orders)
 
   order_mean = sum(letter_orders) / len(letter_orders)
-
-  return next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()
+  avg_letter, avg_order = next((letter, order) for letter, order in const.GRADE_ORDER_BY_LETTER.items()
     if order == ceil(order_mean))
+
+  if avg_letter not in letters:
+    counts_by_letter = {letters[i]: counts[i] for i in range(len(counts))}
+    left_sum = sum([count for letter, count in counts_by_letter.items()
+      if const.GRADE_ORDER_BY_LETTER[letter] < avg_order])
+    right_sum = sum([count for letter, count in counts_by_letter.items()
+      if const.GRADE_ORDER_BY_LETTER[letter] > avg_order])
+
+    if left_sum >= right_sum:
+      order_by_letter_desc = list(const.GRADE_ORDER_BY_LETTER.items())
+      order_by_letter_desc.reverse()
+      order_by_letter_desc = OrderedDict(order_by_letter_desc)
+
+      avg_letter = next(letter for letter, order in order_by_letter_desc
+        if order < avg_order)
+    else:
+      avg_letter = next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()
+        if order > avg_order)
+
+  return avg_letter
 
 def grade_stats_for_course(subject, number, title):
   cur = db_conn.cursor()
