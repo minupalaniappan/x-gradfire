@@ -68,7 +68,7 @@
                   <div class = "dropdown">
                     <p class = "text-large"><a href = "/schedule">View</a> <span class = "text-small"> {{ added_courses['sections']|length }} added classes</span></p>
                     {% for section in added_courses['sections'].values() %}
-                      <a href = "" class = "text-medium">{{ section['subject'] ~ ' ' ~ section['number'] }}</a>
+                      <a href = "{{ section['url'] }}" class = "text-medium">{{ section['subject'] ~ ' ' ~ section['number'] }}</a>
                     {% endfor %}
                   </div>
           </div>

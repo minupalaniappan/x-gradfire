@@ -70,6 +70,9 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 
     user_id = session.get('user_id', 0)
     added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
+    for _, section in added_courses['sections'].items():
+        section['url'] = url_for('course', term_year=section['term_year'], session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
+
     if not user_meta:
         user_meta = user_meta_by_id(user_id)
 
