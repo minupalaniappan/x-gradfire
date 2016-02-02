@@ -91,7 +91,7 @@
   </div>
 </section>
 <script type="text/javascript">
-  window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
-  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+  window.ADDED_COURSES = JSON.parse('{{ added_courses['json'].replace("'", "\\'") | safe }}');
+  window.COURSE = JSON.parse('{{ course['json'].replace("'", "\\'") | safe }}');
 </script>
 {% include 'footer.html' %}
