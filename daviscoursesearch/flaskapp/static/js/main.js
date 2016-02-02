@@ -240,7 +240,7 @@ var DCS = {
                     strokeColor : "rgba(220,220,220,0.8)",
                     highlightFill: "rgba(220,220,220,0.75)",
                     highlightStroke: "rgba(220,220,220,1)",
-                    data : window.COURSE['grades'][grade_spread]['counts']
+                    data : window.COURSE['grades'][grade_spread]['distributions']
                   },
                 ],
                 highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
@@ -259,8 +259,8 @@ var DCS = {
                 finalspread.update();
               }
               $(".canvas_map_2").empty();
-              for (count in window.COURSE['grades'][grade_spread]['counts']) {
-                $(".canvas_map_2").append("<p class = 'text-medium'>" + parseInt((window.COURSE['grades'][grade_spread]['counts'][count]/100)*window.COURSE['total_max_enrollment']) + " students got an " + window.COURSE['grades'][grade_spread]['letters'][count] + "</p>")
+              for (distrib_idx in window.COURSE['grades'][grade_spread]['distributions']) {
+                $(".canvas_map_2").append("<p class = 'text-medium'>" + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx]) + " students got an " + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
               }
           }
         }
@@ -874,15 +874,15 @@ var DCS = {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
       switch(active_page) {
-        case 'index': 
+        case 'index':
         case 'login':
-        case 'signup': 
+        case 'signup':
         case 'transcript_upload':
         case 'user_settings':
-          DCS.common.del_searchbar();  
-          break;  
+          DCS.common.del_searchbar();
+          break;
         default:
-          break; 
+          break;
       }
       this.common.headerDropdown();
       this[active_page]._init();

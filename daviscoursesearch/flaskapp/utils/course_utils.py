@@ -229,7 +229,7 @@ def average_grade(letters, counts):
       order_by_letter_desc.reverse()
       order_by_letter_desc = OrderedDict(order_by_letter_desc)
 
-      avg_letter = next(letter for letter, order in order_by_letter_desc
+      avg_letter = next(letter for letter, order in order_by_letter_desc.items()
         if order < avg_order)
     else:
       avg_letter = next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()
@@ -252,7 +252,8 @@ def grade_stats_for_course(subject, number, title):
       ('term_month', row[1]),
       ('instructor', row[2]),
       ('letters', row[3]),
-      ('counts', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]]),
+      ('counts', row[4]),
+      ('distributions', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]]),
       ('avg_letter_grade', average_grade(row[3], row[4]))
       ])
     for row in rows]
