@@ -186,22 +186,36 @@ input[type="submit"] {
 
 .herobanner {
   position: relative;
-  min-height: 500px;
+  min-height: 400px;
   overflow: hidden;
   border-top: 4px solid #f50;
   background-color: #666;
-  background-position: center center; }
+  background-position: center center;
+  text-align: center; }
   .herobanner .pbanner {
     margin: 0 auto;
     padding: 10px;
-    margin-top: 80px;
-    text-align: center; }
+    margin-top: 80px; }
     .herobanner .pbanner .header-large {
       font-size: 45px;
       color: white; }
-    .herobanner .pbanner .header-medium {
-      color: #808080;
-      font-weight: normal; }
+  .herobanner .searchterm {
+    width: 700px;
+    margin: 0 auto;
+    border-radius: 3px;
+    padding: 10px 0px 10px 0px;
+    background-color: rgba(0, 0, 0, 0.6);
+    margin-top: 30px; }
+  .herobanner .header-medium {
+    color: #eaeaea;
+    font-weight: normal; }
+  .herobanner input[type="text"] {
+    width: 75%; }
+  .herobanner .submit {
+    margin-top: 0px; }
+  .herobanner .colorshift {
+    background-color: #F04152;
+    margin-top: 30px; }
 
 #schedule_container, #settings_container {
   display: none;
