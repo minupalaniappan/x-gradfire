@@ -2,22 +2,18 @@
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' with context %}
 <style>
-	.herobanner {
-		position: relative;
-	    min-height: 500px;
-	    overflow: hidden;
-	    border-top: 4px solid #f50;
-	    background-color: #666;
-	    background-position: center center;
-	    background-size: 500px 100%;
-	}
 	#main {
-		overflow-x: auto;
-	    margin: 0px;
-	    z-index: 50;
-	    max-width: none;
-	    padding-top: 65px;
+	  overflow-x: auto;
+	  margin: 0px;
+	  z-index: 50;
+	  max-width: none;
+	  padding-top: 65px;
 	}
 </style>
-<div class = "herobanner" style = "background-image: url({{ url_for('static',filename='imgs/demo_splash.jpg') }})"></div>
+<div class = "herobanner" style = "background-image: url({{ url_for('static',filename='imgs/demo_splash.jpg') }})">
+	<div class = "pbanner">
+		<p class = "header-large">Get the latest on UC Davis classes</p>
+		<p class = "header-medium">Average grades, enrollment, section times, graduation progress all in one.</p>
+	</div>
+</div>
 {% include 'footer.html' %}

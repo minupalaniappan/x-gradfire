@@ -184,9 +184,24 @@ input[type="submit"] {
 .select_form_container {
   width: 208px; }
 
-.splash {
+.herobanner {
   position: relative;
-  min-height: 400px; }
+  min-height: 500px;
+  overflow: hidden;
+  border-top: 4px solid #f50;
+  background-color: #666;
+  background-position: center center; }
+  .herobanner .pbanner {
+    margin: 0 auto;
+    padding: 10px;
+    margin-top: 80px;
+    text-align: center; }
+    .herobanner .pbanner .header-large {
+      font-size: 45px;
+      color: white; }
+    .herobanner .pbanner .header-medium {
+      color: #808080;
+      font-weight: normal; }
 
 #schedule_container, #settings_container {
   display: none;
@@ -196,10 +211,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  right: 330px; }
+  right: 300px; }
 
 #settings_container {
-  right: 130px; }
+  right: 100px; }
 
 .dropdown {
   width: 200px;
@@ -317,7 +332,6 @@ footer {
   left: 0;
   position: relative;
   width: 100%;
-  margin-top: 40px;
   bottom: 0px;
   padding-top: 10px; }
   footer p {

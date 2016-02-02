@@ -1,9 +1,27 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
-.splash {
-  position: relative; 
-  min-height: 400px; 
+.herobanner {
+    position: relative;
+      min-height: 500px;
+      overflow: hidden;
+      border-top: 4px solid #f50;
+      background-color: #666;
+      background-position: center center;
+  .pbanner {
+    margin: 0 auto; 
+    padding: 10px; 
+    margin-top: 80px;
+    text-align: center;
+    .header-large {
+      font-size: 45px; 
+      color: white; 
+    }
+    .header-medium {
+      color: $title-light; 
+      font-weight: normal;
+    }
+  }
 }
 #schedule_container, #settings_container {
   display: none; 
@@ -14,10 +32,10 @@ $total-header-height: $header-height + 5;
   } 
 }
 #schedule_container {
-  right: 330px; 
+  right: 300px; 
 }
 #settings_container {
-  right: 130px; 
+  right: 100px; 
 }
 .dropdown {
   width: 200px;
@@ -153,7 +171,6 @@ footer {
   left: 0;
   position: relative; //changed to relative from fixed also works if position is not there
   width:100%;
-  margin-top: 40px;
   bottom: 0px;
   padding-top: 10px; 
   p {
