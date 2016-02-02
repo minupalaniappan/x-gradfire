@@ -262,7 +262,7 @@ def handle_signup():
             form_stripped.get('name', ''), major_ids)
     except SignupError as e:
         return signup_form(errors=[str(e)])
-    resp = make_response(redirect(url_for('profile')))
+    resp = make_response(redirect(url_for('transcript_upload')))
     return establish_user_session(user_id, resp)
 
 @app.route('/verify_email', methods=['GET'])

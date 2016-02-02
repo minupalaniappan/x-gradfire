@@ -60,7 +60,8 @@
               <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}
-              <a class = "nav_bar" id="login" href="/login"><p class = "text-medium">LOGIN</p></a>
+              <a class = "nav_bar" id="login" href="/login"><p class = "text-medium">Login</p></a>
+              <a class = "nav_bar" id="signup" href="/signup"><p class = "text-medium">Create Account</p></a>
           {% endif %}
           <div id = "schedule_container">
               <div class = "arrow-up"></div>
