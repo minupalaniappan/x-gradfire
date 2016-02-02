@@ -184,6 +184,39 @@ input[type="submit"] {
 .select_form_container {
   width: 208px; }
 
+.herobanner {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+  border-top: 4px solid #f50;
+  background-color: #666;
+  background-position: center center;
+  text-align: center; }
+  .herobanner .pbanner {
+    margin: 0 auto;
+    padding: 10px;
+    margin-top: 80px; }
+    .herobanner .pbanner .header-large {
+      font-size: 45px;
+      color: white; }
+  .herobanner .searchterm {
+    width: 700px;
+    margin: 0 auto;
+    border-radius: 3px;
+    padding: 10px 0px 10px 0px;
+    background-color: rgba(0, 0, 0, 0.6);
+    margin-top: 30px; }
+  .herobanner .header-medium {
+    color: #eaeaea;
+    font-weight: normal; }
+  .herobanner input[type="text"] {
+    width: 75%; }
+  .herobanner .submit {
+    margin-top: 0px; }
+  .herobanner .colorshift {
+    background-color: #F04152;
+    margin-top: 30px; }
+
 #schedule_container, #settings_container {
   display: none;
   z-index: 999;
@@ -192,10 +225,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  right: 280px; }
+  right: 300px; }
 
 #settings_container {
-  right: 80px; }
+  right: 100px; }
 
 .dropdown {
   width: 200px;
@@ -313,7 +346,6 @@ footer {
   left: 0;
   position: relative;
   width: 100%;
-  margin-top: 40px;
   bottom: 0px;
   padding-top: 10px; }
   footer p {

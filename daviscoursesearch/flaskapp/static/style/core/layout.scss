@@ -1,6 +1,46 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
+.herobanner {
+    position: relative;
+      min-height: 400px;
+      overflow: hidden;
+      border-top: 4px solid #f50;
+      background-color: #666;
+      background-position: center center;
+      text-align: center;
+  .pbanner {
+    margin: 0 auto; 
+    padding: 10px; 
+    margin-top: 80px;
+    .header-large {
+      font-size: 45px; 
+      color: white; 
+    }
+  }
+  .searchterm {
+    width: 700px; 
+    margin: 0 auto; 
+    border-radius: 3px; 
+    padding: 10px 0px 10px 0px; 
+    background-color: rgba(0, 0, 0, 0.6);
+    margin-top: 30px; 
+  }
+  .header-medium {
+      color: $opacity; 
+      font-weight: normal;
+  }
+  input[type="text"] {
+    width: 75%;
+  }
+  .submit {
+    margin-top: 0px;
+  }
+  .colorshift {
+    background-color: #F04152; 
+    margin-top: 30px; 
+  }
+}
 #schedule_container, #settings_container {
   display: none; 
   z-index: 999; 
@@ -10,10 +50,10 @@ $total-header-height: $header-height + 5;
   } 
 }
 #schedule_container {
-  right: 280px; 
+  right: 300px; 
 }
 #settings_container {
-  right: 80px; 
+  right: 100px; 
 }
 .dropdown {
   width: 200px;
@@ -149,7 +189,6 @@ footer {
   left: 0;
   position: relative; //changed to relative from fixed also works if position is not there
   width:100%;
-  margin-top: 40px;
   bottom: 0px;
   padding-top: 10px; 
   p {

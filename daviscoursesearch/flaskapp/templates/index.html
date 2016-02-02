@@ -1,6 +1,28 @@
 {% set page = 'index' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' with context %}
-<div id="padded_content">
+<style>
+	#main {
+	  overflow-x: auto;
+	  margin: 0px;
+	  z-index: 50;
+	  max-width: none;
+	  padding-top: 65px;
+	}
+</style>
+<div class = "herobanner" style = "background-image: url({{ url_for('static',filename='imgs/demo_splash.jpg') }})">
+	<div class = "pbanner">
+		<p class = "header-large">Get the latest on UC Davis classes</p>
+		<p class = "header-medium">Average grades, enrollment, section times, graduation progress all in one.</p>
+	</div>
+	<form id="searchform" action="/search">
+		<div class = "searchterm">
+			 <div id="query_input_container">
+	            <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
+	            <input type = "submit" value = "Submit" class = "text-medium submit">
+	         </div>
+		</div>
+	</form>
+	<a href = "/signup"><input type = "submit" value = "Check your graduation progress" class = "text-medium submit colorshift" class = "submit"></a>
 </div>
 {% include 'footer.html' %}
