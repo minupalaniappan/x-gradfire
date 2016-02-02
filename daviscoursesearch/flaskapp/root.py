@@ -353,7 +353,7 @@ def course(term_year=None, session=None, subject=None, number=None):
         pass
 
     course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail))
+    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
     try:
         return render_template('course.html',
             course=course_detail,
@@ -441,8 +441,8 @@ def profile():
     return render_template('profile.html', **template_context(),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
-        major_progress_json=json.dumps(major_progress_by_id),
-        ge_progress_json=json.dumps(ge_req_progress),
+        major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
+        ge_progress_json=json.dumps(ge_req_progress).replace("'", "\\'"),
         course_url_for_section=course_url_for_section)
 
 def paginate_link(page):
@@ -466,7 +466,7 @@ def schedule():
         for meeting in course['meetings']:
             meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
-    context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses']))
+    context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses'])).replace("'", "\\'")
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
     section_list = context['added_courses']['sections'].values()

@@ -183,7 +183,7 @@ def added_courses_for_student(user_id, term_year, term_month):
   sections_by_id = {section['id']: normalize_section_meetings(section) for section in sections}
   sections_by_id_stringified = {sec_id: stringify_course_for_json(section) for sec_id, section in sections_by_id.items()}
 
-  return {'sections': sections_by_id, 'json': json.dumps(sections_by_id_stringified)}
+  return {'sections': sections_by_id, 'json': json.dumps(sections_by_id_stringified).replace("'", "\\'")}
 
 def add_course_for_student(user_id, course_id):
   cur = db_conn.cursor()
@@ -292,10 +292,10 @@ def _ge_completion_initial_sum(course_completion_records):
     if category_conflicts:
       conflicting_records.append((category_conflicts, record))
 
-    # Add units for non-conflicting categories
     if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' not in ge_areas:
       area_totals['American Cultures, Governance & History'] += units_hi
 
+    # Add units for non-conflicting categories
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
       for area in ge_areas:
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
@@ -509,6 +509,7 @@ def handle_transcript(user_id, transcript_text):
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_course_equivalences WHERE student_id = %(student_id)s AND from_transcript = true;
     """, {'student_id': user_id})
+
   for completed_course in completed_course_ids:
     completed_course['student_id'] = user_id
     completed_course['from_transcript'] = True
