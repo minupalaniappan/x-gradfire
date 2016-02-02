@@ -184,6 +184,10 @@ input[type="submit"] {
 .select_form_container {
   width: 208px; }
 
+.splash {
+  position: relative;
+  min-height: 400px; }
+
 #schedule_container, #settings_container {
   display: none;
   z-index: 999;
@@ -192,10 +196,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  right: 280px; }
+  right: 330px; }
 
 #settings_container {
-  right: 80px; }
+  right: 130px; }
 
 .dropdown {
   width: 200px;

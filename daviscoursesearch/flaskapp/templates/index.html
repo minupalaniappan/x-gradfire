@@ -1,6 +1,23 @@
 {% set page = 'index' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' with context %}
-<div id="padded_content">
-</div>
+<style>
+	.herobanner {
+		position: relative;
+	    min-height: 500px;
+	    overflow: hidden;
+	    border-top: 4px solid #f50;
+	    background-color: #666;
+	    background-position: center center;
+	    background-size: 500px 100%;
+	}
+	#main {
+		overflow-x: auto;
+	    margin: 0px;
+	    z-index: 50;
+	    max-width: none;
+	    padding-top: 65px;
+	}
+</style>
+<div class = "herobanner" style = "background-image: url({{ url_for('static',filename='imgs/demo_splash.jpg') }})"></div>
 {% include 'footer.html' %}

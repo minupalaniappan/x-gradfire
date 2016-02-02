@@ -1,6 +1,10 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
+.splash {
+  position: relative; 
+  min-height: 400px; 
+}
 #schedule_container, #settings_container {
   display: none; 
   z-index: 999; 
@@ -10,10 +14,10 @@ $total-header-height: $header-height + 5;
   } 
 }
 #schedule_container {
-  right: 280px; 
+  right: 330px; 
 }
 #settings_container {
-  right: 80px; 
+  right: 130px; 
 }
 .dropdown {
   width: 200px;

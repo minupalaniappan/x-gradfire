@@ -56,6 +56,9 @@ var DCS = {
       form_data.append('course_id', course_id);
       this.requestWithCallback(endpoint, form_data, callback);
     },
+    del_searchbar: function() {
+      $("#search").hide();
+    },
     requestWithCallback: function(endpoint, form_data, callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -397,12 +400,8 @@ var DCS = {
     }
   },
   user_settings: {
-    del_searchbar: function() {
-      $('#search').hide();
-    },
     _init: function() {
       DCS['signup']._init();
-      // this.del_searchbar();
       var remove_major_btns = document.getElementsByClassName('remove_major');
       for(var i = 0; i < remove_major_btns.length; i++) {
         var btn = remove_major_btns[i];
@@ -411,9 +410,6 @@ var DCS = {
     }
   },
   signup: {
-    del_searchbar: function() {
-      $('#search').hide();
-    },
     removeMajor: function(e) {
       e.target.parentNode.remove();
     },
@@ -434,7 +430,6 @@ var DCS = {
       this.major_input_container.appendChild(new_major_select_container);
     },
     _init: function() {
-      // this.del_searchbar();
       this.major_input_container = document.getElementById('major_input_container');
       this.major_select_container = document.getElementsByClassName('major_select_and_remove')[0];
 
@@ -864,32 +859,31 @@ var DCS = {
     }
   },
   transcript_upload: {
-    del_searchbar: function() {
-      $('#search').hide();
-    },
     _init: function() {
-      // this.del_searchbar();
     }
   },
   index: {
-    del_searchbar: function() {
-      $('#search').hide();
-    },
     _init: function() {
-      // this.del_searchbar();
     }
   },
   login: {
-    del_searchbar: function() {
-      $('#search').hide();
-    },
     _init: function() {
-      // this.del_searchbar();
     }
   },
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
+      switch(active_page) {
+        case 'index': 
+        case 'login':
+        case 'signup': 
+        case 'transcript_upload':
+        case 'user_settings':
+          DCS.common.del_searchbar();  
+          break;  
+        default:
+          break; 
+      }
       this.common.headerDropdown();
       this[active_page]._init();
     }
