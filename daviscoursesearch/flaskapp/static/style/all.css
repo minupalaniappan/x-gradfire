@@ -667,18 +667,12 @@ footer {
   display: inline-block;
   padding-left: 16%; }
 
-<<<<<<< Updated upstream
 #page_user_settings #search {
   display: none; }
 
 #page_transcript_upload #search {
   display: none; }
 
-#schedule_table {
-  table-layout: fixed;
-  width: 700px; }
-  #schedule_table th {
-=======
 #table-scroll {
   height: 500px;
   width: 500px;
@@ -688,7 +682,6 @@ footer {
 #schedule_table, #day_table {
   width: 500px; }
   #schedule_table th, #day_table th {
->>>>>>> Stashed changes
     width: 16.67%;
     padding: 5px 0px 5px 0px; }
   #schedule_table th:first-child, #day_table th:first-child {
