@@ -239,7 +239,11 @@ def average_grade(letters, counts):
 
 def grade_stats_for_course(subject, number, title):
   cur = db_conn.cursor()
-  cur.execute("""SELECT term_year, term_month, instructors.name, array_agg(letter ORDER BY grade_order), array_agg(count ORDER BY grade_order) FROM courses_grades
+  cur.execute("""SELECT term_year, term_month,
+    instructors.name,
+    array_agg(letter ORDER BY grade_order),
+    array_agg(count ORDER BY grade_order)
+    FROM courses_grades
     JOIN instructors ON instructors.id = courses_grades.instructor_id
     WHERE subject = %s AND number = %s AND title = %s
     AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
@@ -265,7 +269,7 @@ def meetings_course_query():
     joins=(('JOIN', 'meetings ON meetings.course_id = courses.id'),),
     group_by=('courses.id',),
     fields=("""array_to_json(array_agg(row(to_char(meetings.start_time, 'FMHH:MI AM'), to_char(meetings.end_time, 'FMHH:MI AM'), meetings.location,
-    meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
+    meetings.type, meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
     meetings.saturday))) meetings""",))
 
   return meetings_query
@@ -284,14 +288,14 @@ def meeting_time_to_int(meeting_time):
 DAYS = ['M', 'T', 'W', 'R', 'F', 'S']
 def normalize_section_meetings(section):
   section['meetings'] = [
-    [value for key, value in sorted(meeting.items(), key=lambda tpl: tpl[0])]
+    [value for key, value in sorted(meeting.items(), key=lambda tpl: int(tpl[0][1:]))]
     for meeting in section['meetings']] # strips dummy column names ('f1', 'f2', ...) while preserving column order.
-
   section['meetings'] = [
     {'start_time': meeting[0],
      'end_time': meeting[1],
      'location': meeting[2],
-     'days': [DAYS[idx] for idx in range(6) if meeting[idx + 3]] # days in result set are offset by 3 elements
+     'type': meeting[3],
+     'days': [DAYS[idx] for idx in range(6) if meeting[idx + 4]] # days in result set are offset by 3 elements
     }
 
     for meeting in section['meetings']]
