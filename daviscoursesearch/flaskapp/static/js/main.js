@@ -692,7 +692,11 @@ var DCS = {
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
+<<<<<<< Updated upstream
         console.log(sections[i]);
+=======
+        console.log(sections[i]); 
+>>>>>>> Stashed changes
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
@@ -754,7 +758,6 @@ var DCS = {
         if(time % (2*window.PERIOD_MINUTES) == 0) {
           time_cell.textContent = time_str;
         } else {
-          //time_cell.style.borderTop = "dotted";
         }
         row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();
