@@ -188,6 +188,9 @@ input[type="submit"] {
   float: left;
   vertical-align: middle; }
 
+#page_login #search, #page_signup #search {
+  display: none; }
+
 .herobanner {
   position: relative;
   min-height: 90vh;

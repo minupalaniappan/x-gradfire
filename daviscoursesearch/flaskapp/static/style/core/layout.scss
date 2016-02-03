@@ -1,7 +1,11 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
-
+#page_login, #page_signup {
+  #search {
+    display: none; 
+  }
+} 
 .herobanner {
     position: relative;
       min-height: 90vh;

@@ -9,7 +9,7 @@
   window.DAYS = {{ days | safe }};
 </script>
 <p class = "header-medium">Your schedule</p>
-<p class = "text-medium">Next quarter, your are planning to take {{added_courses|length}} two classes</p>
+<p class = "text-medium">Next quarter, your are planning to take {{added_courses['sections']|length}} classes</p>
 <div class = "document_wrapper">
   <table id="day_table">
       <tr class="days_row">
@@ -24,6 +24,6 @@
     </table>
   </div>
 </div>
-<div class = "document_wrapper" style = "">
+<div class = "document_wrapper" style = "" id = "coursedetail">
 </div>
 {% include 'footer.html' %}
