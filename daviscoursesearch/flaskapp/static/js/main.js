@@ -103,7 +103,7 @@ var DCS = {
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
       section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
-      section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'];
+      section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
       section_card_item.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
 
       var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
@@ -131,7 +131,6 @@ var DCS = {
           $(this).remove();
       });
       var selected_teacher = $( "#section_instructor_select option:selected" ).text();
-      selected_teacher = selected_teacher.slice(1, selected_teacher.length-1);
       for (var i = 0; i < window.COURSE['sections'].length; i++) {
         var section = window.COURSE['sections'][i];
         if(selected_teacher === section['instructor']) {
@@ -693,7 +692,7 @@ var DCS = {
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
-        console.log(sections[i]); 
+        console.log(sections[i]);
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
@@ -755,7 +754,7 @@ var DCS = {
         if(time % (2*window.PERIOD_MINUTES) == 0) {
           time_cell.textContent = time_str;
         } else {
-          //time_cell.style.borderTop = "dotted"; 
+          //time_cell.style.borderTop = "dotted";
         }
         row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();

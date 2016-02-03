@@ -41,10 +41,10 @@
 <section id="course_sections">
   <div class="selectform">
       <select id="section_instructor_select" class = "select_form_container">
-          <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ course['instructors'][0] }} </option>
+          <option value="{{ course['sections'][0]['instructor_id'] }}">{{ course['instructors'][0] }}</option>
           {% for instructor in course['instructors'] %}
             {% if loop.index != 1 %}
-              <option value="{{ course['sections'][0]['instructor_id'] }}"> {{ instructor }} </option>
+              <option value="{{ course['sections'][0]['instructor_id'] }}">{{ instructor }}</option>
             {% endif %}
           {% endfor %}
       </select>

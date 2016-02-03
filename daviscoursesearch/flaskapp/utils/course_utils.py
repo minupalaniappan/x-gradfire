@@ -206,7 +206,7 @@ def get_instructor_by_id(id):
   try:
     return cur.fetchone()[0]
   except TypeError:
-    return None
+    return 'TBA'
 
 def average_grade(letters, counts):
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
