@@ -56,9 +56,6 @@ var DCS = {
       form_data.append('course_id', course_id);
       this.requestWithCallback(endpoint, form_data, callback);
     },
-    del_searchbar: function() {
-      $("#search").hide();
-    },
     requestWithCallback: function(endpoint, form_data, callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -873,17 +870,6 @@ var DCS = {
   start: function() {
     var active_page = document.body.dataset.page;
     if(active_page in this) {
-      switch(active_page) {
-        case 'index':
-        case 'login':
-        case 'signup':
-        case 'transcript_upload':
-        case 'user_settings':
-          DCS.common.del_searchbar();
-          break;
-        default:
-          break;
-      }
       this.common.headerDropdown();
       this[active_page]._init();
     }

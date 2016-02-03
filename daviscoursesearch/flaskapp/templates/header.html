@@ -10,7 +10,7 @@
   {% endfor %}
 	<title>{{ title ~ ' - ' if title -}} discourse</title>
 </head>
-<body data-page="{{ page }}">
+<body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
   <header>
     <div id="header_frame">
         <div id="branding">
@@ -30,33 +30,12 @@
               <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
               <input type = "submit" value = "Submit" class = "text-medium">
             </div>
-            <!-- <select id="term_year" name="term_year" onchange="document.getElementById('search_form').submit()">
-              {% for year in range(2008, 2017) %}
-                <option
-                  {% if session['term_year'] | int == year %}
-                      selected
-                  {% endif %} value="{{ year }}">
-                  {{ year }}
-                </option>
-              {% endfor %}
-            </select>
-            <select name="term_month" onchange="document.getElementById('search_form').submit()">
-              {% for month, term_session in sessions.items() %}
-                <option
-                {% if session['term_month'] | int  == month %}
-                  selected
-                {% endif %}
-                value="{{ month }}">{{ term_session.title() }}</option>
-              {% endfor %}
-            </select> -->
           </form>
         </div>
         <div id="user_actions">
           {% if 'user_id' in session %}
-            <!-- /schedule -->
             <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
               <a class = "nav_bar" href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /><p class = "text-medium">Me</p></a>
-              <!-- href="/preferences" -->
               <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}

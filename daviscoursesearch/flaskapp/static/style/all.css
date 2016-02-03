@@ -357,6 +357,15 @@ footer {
 #padded_content {
   padding: 20px; }
 
+#page_index #main {
+  overflow-x: auto;
+  margin: 0px;
+  z-index: 50;
+  max-width: none;
+  padding-top: 65px; }
+#page_index #search {
+  display: none; }
+
 #results_content {
   width: 814px; }
 
@@ -650,6 +659,12 @@ footer {
   width: 100%;
   display: inline-block;
   padding-left: 16%; }
+
+#page_user_settings #search {
+  display: none; }
+
+#page_transcript_upload #search {
+  display: none; }
 
 #schedule_table {
   table-layout: fixed;

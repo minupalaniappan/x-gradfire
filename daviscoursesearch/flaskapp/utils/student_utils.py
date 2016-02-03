@@ -6,6 +6,7 @@ import psycopg2
 import re
 import sendgrid
 from ...common import config, constants as const
+from ...common.logging import exception_logger
 from davislib import Term
 from ..models.models import CourseQuery
 from .utils import window
@@ -435,7 +436,12 @@ def parse_transcript(transcript_text):
   course_equivalences = list()
   transcript_lines = [line.strip() for line in transcript_text.split('\n') if line.strip()]
   for lines in window(transcript_lines, n=3):
-    course = _parse_transcript_lines(lines)
+    try:
+      course = _parse_transcript_lines(lines)
+    except Exception as e:
+      exception_logger.exception('transcript_line_error')
+      continue
+
     if not course:
       continue
     if 'grade' in course and (course['grade'] == 'NP' or course['grade'] == 'F'): # Don't store non-complete courses

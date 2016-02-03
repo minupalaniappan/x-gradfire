@@ -9,6 +9,7 @@ from .utils.major_utils import majors_by_id, add_major, update_major, remove_maj
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration
 from ..common import constants as const
+from ..common.logging import exception_logger
 import json
 import urllib.parse
 import math
@@ -19,6 +20,11 @@ app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+
+@app.errorhandler(Exception)
+def handle_exception(error):
+    exception_logger.exception('{},{}'.format(request.url, session.get('user_id')))
+    return render_template('errors/500.html'), 500
 
 @app.before_request
 def ensure_verified_session():

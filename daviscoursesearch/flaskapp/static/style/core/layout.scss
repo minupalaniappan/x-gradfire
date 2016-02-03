@@ -1,6 +1,7 @@
 $layout-width: 1000px;
 $header-height: 65px;
 $total-header-height: $header-height + 5;
+
 .herobanner {
     position: relative;
       min-height: 400px;
@@ -10,24 +11,24 @@ $total-header-height: $header-height + 5;
       background-position: center center;
       text-align: center;
   .pbanner {
-    margin: 0 auto; 
-    padding: 10px; 
+    margin: 0 auto;
+    padding: 10px;
     margin-top: 80px;
     .header-large {
-      font-size: 45px; 
-      color: white; 
+      font-size: 45px;
+      color: white;
     }
   }
   .searchterm {
-    width: 700px; 
-    margin: 0 auto; 
-    border-radius: 3px; 
-    padding: 10px 0px 10px 0px; 
+    width: 700px;
+    margin: 0 auto;
+    border-radius: 3px;
+    padding: 10px 0px 10px 0px;
     background-color: rgba(0, 0, 0, 0.6);
-    margin-top: 30px; 
+    margin-top: 30px;
   }
   .header-medium {
-      color: $opacity; 
+      color: $opacity;
       font-weight: normal;
   }
   input[type="text"] {
@@ -37,23 +38,23 @@ $total-header-height: $header-height + 5;
     margin-top: 0px;
   }
   .colorshift {
-    background-color: #F04152; 
-    margin-top: 30px; 
+    background-color: #F04152;
+    margin-top: 30px;
   }
 }
 #schedule_container, #settings_container {
-  display: none; 
-  z-index: 999; 
-  position: absolute; 
+  display: none;
+  z-index: 999;
+  position: absolute;
   .text-large{
-    text-align: left; 
-  } 
+    text-align: left;
+  }
 }
 #schedule_container {
-  right: 300px; 
+  right: 300px;
 }
 #settings_container {
-  right: 100px; 
+  right: 100px;
 }
 .dropdown {
   width: 200px;
@@ -91,17 +92,17 @@ body, html{
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden; 
+    overflow-x: hidden;
 }
 header {
   line-height:  $header-height;
   border-bottom: $border-low;
   box-shadow: $border-low-shadow;
   border-top: 3px solid $branding-color;
-  z-index: 1; 
-  position: fixed; 
-  width: 100%; 
-  background-color: white; 
+  z-index: 1;
+  position: fixed;
+  width: 100%;
+  background-color: white;
   @extend .clearfix;
   #header_frame {
     line-height: $header-height;
@@ -122,25 +123,26 @@ header {
     }
   }
 }
+
 #search {
   width: 45%;
   float: left;
   #query_input_container {
     padding-left: 10px;
     display: inline-block;
-    width: 100%; 
+    width: 100%;
     #query_input {
       height: 32px;
       width: 70%;
       border: none;
     }
     input[type="submit"] {
-      border: 1px solid $form-color-border; 
-      border-radius: 3px; 
-      background-color: white; 
-      padding: 4.8px 21px 4.6px 21px; 
-      margin-left: -8px; 
-      font-size: 15px; 
+      border: 1px solid $form-color-border;
+      border-radius: 3px;
+      background-color: white;
+      padding: 4.8px 21px 4.6px 21px;
+      margin-left: -8px;
+      font-size: 15px;
     }
     #query_input:focus
     {
@@ -155,9 +157,9 @@ header {
     cursor: pointer;
     p {
       display: inline-block;
-      padding-left: 10px; 
-      font-weight: bold; 
-      color: $branding-color; 
+      padding-left: 10px;
+      font-weight: bold;
+      color: $branding-color;
     }
   }
   img {
@@ -167,7 +169,7 @@ header {
     vertical-align: middle;
   }
   a {
-    text-align: left; 
+    text-align: left;
   }
 }
 
@@ -178,10 +180,11 @@ body {
 #main {
   overflow-x: auto;
   margin: 0 auto;
-  z-index: 50; 
+  z-index: 50;
   max-width: $layout-width;
-  padding-top: $header-height; 
+  padding-top: $header-height;
 }
+
 // Footer
 footer {
   border-top: 1px solid #CFCFCF;
@@ -190,7 +193,7 @@ footer {
   position: relative; //changed to relative from fixed also works if position is not there
   width:100%;
   bottom: 0px;
-  padding-top: 10px; 
+  padding-top: 10px;
   p {
     text-align: center;
   }
@@ -201,3 +204,4 @@ footer {
 #padded_content {
   padding: 20px;
 }
+
