@@ -1,17 +1,27 @@
 $schedule-cell-padding: 10px;
-
-#schedule_table {
-  table-layout: fixed;
-  width: 700px;
+#table-scroll {
+  height:500px;
+  width: 500px;
+  overflow:auto;  
+  margin-top:1px;
+}
+#schedule_table, #day_table {
+  width: 500px;
   th {
     width: 16.67%;
-    padding: $schedule-cell-padding;
+    padding: 5px 0px 5px 0px; 
+  }
+  th:first-child {
+      width: 10%;
   }
 
   .time_cell {
     height: 30px;
-    line-height: 30px;
-    padding: $schedule-cell-padding;
+    font-family: $common-font-family; 
+    width: 10%;
+    text-align: right;
+    color: $title-light; 
+    font-size: 12px; 
   }
 
   .meeting_cell {
@@ -19,10 +29,11 @@ $schedule-cell-padding: 10px;
     padding: 0;
     font-size: 13px;
     box-sizing: border-box;
-
+    width: 16.7%;
     .meetings_container {
-      position: relative
+      position: relative;
     }
+
 
     .meeting {
       z-index: 2;
@@ -30,7 +41,8 @@ $schedule-cell-padding: 10px;
       position: absolute;
       width: 100%;
       box-sizing: border-box;
-      padding-top: 10px;
+      border: 2px solid $branding-color; 
+      border-radius: 1px; 
       .meeting_metadata {
         text-align: center;
       }
@@ -42,6 +54,9 @@ $schedule-cell-padding: 10px;
   }
 
   td, th {
-    border: 1px solid black;
+    border: 1px solid $title-light;
   }
+}
+#schedule_table tr:nth-child(2n+1) {
+    border-bottom: dotted $calendar-border;
 }

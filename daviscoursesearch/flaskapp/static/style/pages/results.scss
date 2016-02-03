@@ -33,6 +33,12 @@ $results_content_width: 242px + 572px;
     padding: 0px 0px 10px 0px;
     border-bottom: $border-low;
   }
+  a {
+    img {
+      width: 17px; 
+      float: right; 
+    }
+  }
 }
 #results_list > li:first-child {
   margin-top: 10px;

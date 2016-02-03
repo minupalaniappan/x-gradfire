@@ -8,19 +8,22 @@
   window.PERIOD_MINUTES = {{ period_minutes }};
   window.DAYS = {{ days | safe }};
 </script>
-<div id="padded_content">
-  <ul id="added_courses">
-    {% for course in added_courses['sections'].values() %}
-      <li>{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['section']}}</li>
-    {% endfor %}
-  </ul>
-  <table id="schedule_table">
-    <tr class="days_row">
-      <th></th>
-      {% for day in schedule_days %}
-        <th>{{ day }}</th>
-      {% endfor %}
-    </tr>
+<p class = "header-medium">Your schedule</p>
+<p class = "text-medium">Next quarter, your are planning to take {{added_courses|length}} two classes</p>
+<div class = "document_wrapper">
+  <table id="day_table">
+      <tr class="days_row">
+            <th></th>
+            {% for day in schedule_days %}
+              <th class = "text-small">{{ day }}</th>
+            {% endfor %}
+      </tr>
   </table>
+  <div id="table-scroll">
+    <table id="schedule_table">
+    </table>
+  </div>
+</div>
+<div class = "document_wrapper" style = "">
 </div>
 {% include 'footer.html' %}

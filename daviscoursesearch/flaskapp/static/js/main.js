@@ -605,7 +605,6 @@ var DCS = {
         var time_frmt = time['minutes_formatted'];
 
         var sections_by_day = {};
-
         for(var j = 0; j < window.DAYS.length; j++) {
           var day = window.DAYS[j];
           sections_by_day[day] = {
@@ -694,6 +693,7 @@ var DCS = {
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
+        console.log(sections[i]); 
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
@@ -752,7 +752,11 @@ var DCS = {
 
         var time_cell = document.createElement('td');
         time_cell.className = 'time_cell';
-        time_cell.textContent = time_str;
+        if(time % (2*window.PERIOD_MINUTES) == 0) {
+          time_cell.textContent = time_str;
+        } else {
+          //time_cell.style.borderTop = "dotted"; 
+        }
         row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();
 

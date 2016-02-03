@@ -61,13 +61,14 @@
 	</section>
 	<section id="results">
 			<ul class="text-medium">
+				Results for <span class="text-large">{{ request.args.get('q') }}</span>
 				{% if courses %}
 					<span class="text-medium"> ({{ term_session ~ ' ' ~ term_year }})</span>
-					{% if prev_term_link %}
-						<span class="text-medium"><a href="{{ prev_term_link }}">&larr;</a></span>
-					{% endif %}
 					{% if next_term_link %}
-						<span class="text-medium"><a href="{{ next_term_link }}">&rarr;</a></span>
+						<a href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
+					{% endif %}
+					{% if prev_term_link %}
+						<a href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
 					{% endif %}
 				{% endif %}
 			</ul>
