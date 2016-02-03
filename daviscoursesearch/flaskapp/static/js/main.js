@@ -692,11 +692,6 @@ var DCS = {
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
-<<<<<<< Updated upstream
-        console.log(sections[i]);
-=======
-        console.log(sections[i]); 
->>>>>>> Stashed changes
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
