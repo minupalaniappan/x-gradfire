@@ -92,7 +92,7 @@ input[type="submit"] {
   font-style: normal;
   font-variant: normal;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #454545;
   line-height: 1.4; }
 
 .header-small {
@@ -357,7 +357,8 @@ footer {
     background-color: rgba(0, 0, 0, 0.6);
     margin-top: 30px; }
   #page_index #herobanner .header-medium {
-    font-weight: normal; }
+    font-weight: normal;
+    color: #FFFFFF; }
   #page_index #herobanner input[type="text"] {
     width: 75%; }
   #page_index #herobanner .submit {
