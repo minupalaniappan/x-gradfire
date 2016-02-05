@@ -62,12 +62,6 @@
     </ul>
   </div>
 </section>
-{% if course['live_enrollment'] or course['historical_enrollment'] %}
-  <section id="enrollment">
-    <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
-    <canvas id="enrollment_canvas"></canvas>
-  </section>
-{% endif %}
 <section id="instructor_analytics">
   <div class = "title_container">
     <p class="header-medium">Historical Grades</p>
@@ -90,6 +84,12 @@
     </div>
   </div>
 </section>
+{% if course['live_enrollment'] or course['historical_enrollment'] %}
+  <section id="enrollment">
+    <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
+    <canvas id="enrollment_canvas"></canvas>
+  </section>
+{% endif %}
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
