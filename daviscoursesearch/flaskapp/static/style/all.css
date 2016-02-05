@@ -678,6 +678,34 @@ footer {
 #page_transcript_upload #search {
   display: none; }
 
+/* dynamic CSS for main.js */
+.main_header_container {
+  display: block; }
+  .main_header_container .sticky_header_font {
+    padding-bottom: 10px;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+    color: #4D4D4D;
+    font-size: 25px;
+    display: inline-block; }
+    .main_header_container .sticky_header_font .drop_span {
+      padding-left: 5px;
+      color: #D6D6D6;
+      font-size: 15px;
+      display: inline-block; }
+  .main_header_container .class_description {
+    line-height: 1.5em;
+    color: #C4C4C4; }
+
+.per_meeting {
+  padding: 5px 0px 5px 0px;
+  display: inline-block;
+  margin-right: 10px; }
+
+.per_meeting_location {
+  display: inline-block;
+  margin-right: 8px; }
+
+/* end of JS CSS files */
 #table-scroll {
   height: 500px;
   width: 500px;
