@@ -285,22 +285,20 @@ def _ge_completion_initial_sum(course_completion_records):
         if area in cat_areas:
           category_counts[category] += 1
 
-    # Domestic Diversity credit counts for both itself and ACGH...
-    if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' in ge_areas:
-      category_counts['Core Literacies'] -= 1
-
     category_conflicts = [cat for cat, count in category_counts.items() if count > 1]
     if category_conflicts:
       conflicting_records.append((category_conflicts, record))
 
-    if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' not in ge_areas:
-      area_totals['American Cultures, Governance & History'] += units_hi
+    # if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' not in ge_areas:
+    #   area_totals['American Cultures, Governance & History'] += units_hi
 
     # Add units for non-conflicting categories
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
       for area in ge_areas:
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
           area_totals[area] += units_hi
+          if area == 'Domestic Diversity' and 'American Cultures, Governance & History' not in ge_areas:
+            area_totals['American Cultures, Governance & History'] += units_hi
 
   return (area_totals, conflicting_records)
 
@@ -310,6 +308,11 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
       min_area = min(conflicting_areas, key=lambda area: area_totals[area])
+      if min_area == 'Domestic Diversity':
+        area_totals['American Cultures, Governance & History'] += units_hi
+      elif min_area == 'American Cultures, Governance & History' and 'Domestic Diversity' in ge_areas:
+        area_totals['Domestic Diversity'] += units_hi
+
       area_totals[min_area] += units_hi
 
   return area_totals

@@ -61,12 +61,32 @@ class TestGeCompletion(unittest.TestCase):
 
     # Test DD, ACGH
     area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records)
-    self.assertEqual(len(conflicting_records), 0)
-    self.assertEqual(area_totals['Domestic Diversity'], 4)
-    self.assertEqual(area_totals['American Cultures, Governance & History'], 4)
+    self.assertEqual(len(conflicting_records), 1)
+
+    resolved_area_totals = _ge_completion_resolve_conflicts(area_totals, conflicting_records)
+    self.assertEqual(resolved_area_totals['Domestic Diversity'], 4)
+    self.assertEqual(resolved_area_totals['American Cultures, Governance & History'], 4)
 
     # Test DD only
     area_totals, conflicting_records = _ge_completion_initial_sum(dd_completion_records)
     self.assertEqual(len(conflicting_records), 0)
     self.assertEqual(area_totals['Domestic Diversity'], 4)
     self.assertEqual(area_totals['American Cultures, Governance & History'], 4)
+
+def test_domestic_diversity_with_conflict(self):
+  """
+  This test ensures that DD credit propagates when a real conflict occurs.
+  ACGH and DD credit should be bundled in the area optimization logic
+  """
+  dd_acgh_completion_records = [
+    (4, ['Visual Literacy']),
+    (4, ['Visual Literacy', 'Domestic Diversity', 'American Cultures, Governance & History']),
+  ]
+
+  area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records)
+  self.assertEqual(len(conflicting_records), 1)
+
+  resolved_area_totals = _ge_completion_resolve_conflicts(area_totals, conflicting_records)
+  self.assertEqual(resolved_area_totals['Domestic Diversity'], 4)
+  self.assertEqual(resolved_area_totals['American Cultures, Governance & History'], 4)
+  self.assertEqual(resolved_area_totals['Visual Literacy'], 4)
