@@ -438,10 +438,6 @@ var DCS = {
       for(var j = 0; j < other_meeting.days.length; j++) {
           var day = other_meeting.days[j];
           if(meeting.days.indexOf(day) != -1) {
-            // meeting either starts before other starts and ends before other ends
-            // or start while other in progress and ends after other finishes
-            // or has exact times
-            // or is inside another wow
             if( (other_meeting.start_time_minutes <= meeting.end_time_minutes
                   && other_meeting.start_time_minutes >= meeting.start_time_minutes)
                 ||
@@ -523,7 +519,7 @@ var DCS = {
       }
       if(min_start_time % period_minutes != 0) {
         // nearest 30 min increment before start time
-        min_time = 30 * Math.floor(min_time / 30);
+        min_start_time = 30 * Math.floor(min_start_time / 30);
       }
       if(max_end_time % period_minutes != 0) {
         max_end_time = 30 * Math.floor(max_end_time / 30);
@@ -706,7 +702,6 @@ var DCS = {
       class_code.style.fontSize = "25px"; 
       class_code.style.display = "inline-block"; 
       var drop_span = document.createElement('p'); 
-      console.log(section); 
       drop_span.textContent = "(" + section['drop_time'] + " drop)"; 
       drop_span.style.paddingLeft = "5px"; 
       drop_span.style.color = "#D6D6D6";
@@ -730,9 +725,9 @@ var DCS = {
         var per_meeting = document.createElement('p');
         per_meeting.style.paddingTop = "5px"; 
         per_meeting.style.paddingBottom = "5px"; 
-        per_meeting.textContent = ""; 
+        per_meeting.textContent = section['meetings_sorted_time'][meeting]['type']; 
         for (day in section['meetings_sorted_time'][meeting]['days']) {
-          per_meeting.textContent += section['meetings_sorted_time'][meeting]['days'][day] + " "; 
+          per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " "; 
         }
         per_meeting.style.display = "inline-block"; 
         per_meeting.style.marginRight = "10px"; 
@@ -753,14 +748,53 @@ var DCS = {
         meeting_containers[meeting].appendChild(per_meeting_end_time);  
         course_detail.appendChild(meeting_containers[meeting]);   
       }
-   
-       /* console.log(section['meetings_sorted_time'][obj]["conflicts_by_day"]); 
+
+      var conflictcontainer = document.createElement('div');
+      conflictcontainer.style.padding = "10px";
+      var conflictselections = document.createElement('select');
+      var initialoption = document.createElement('option'); 
+      initialoption.setAttribute("value", section['id']);
+      var optionfirst = document.createTextNode("Section: " + section['section']);
+      initialoption.appendChild(optionfirst); 
+      conflictselections.appendChild(initialoption); 
+      for (altsection in section['alt_sections']) {
+        var option = document.createElement('option'); 
+        option.setAttribute("value", section['alt_sections'][altsection]['id']);
+        var optiontext = document.createTextNode("Section: " + section['alt_sections'][altsection]['section']);
+        option.appendChild(optiontext); 
+        conflictselections.appendChild(option);
+      }
+      conflictcontainer.appendChild(conflictselections);
+      course_detail.appendChild(conflictcontainer);   
+       /* 
         for(day in section['meetings_sorted_time'][obj]["conflicts_by_day"]) {
           if (section['meetings_sorted_time'][obj]["conflicts_by_day"][day].length) {
             $(course_detail).append("<p>" + "Conflict @:" + section['meetings_sorted_time'][obj]["conflicts_by_day"][day] + "</p>");
           }
         } */ 
       course_container.appendChild(course_detail);
+      conflictselections.addEventListener("change", function(e) {
+        var alt_sections = window.ADDED_COURSES['sections'][initialoption.value]['alt_sections'];
+        var new_section_id = parseInt(conflictselections.options[conflictselections.selectedIndex].value); 
+        DCS.common.delCourse(parseInt(initialoption.value));
+        DCS.common.addCourse(new_section_id);  
+        var new_section = alt_sections.filter(function(section) {
+          return section['id'] == new_section_id;
+        })[0];
+        new_section['alt_sections'] = alt_sections.filter(function(section) {
+          return section['id'] != new_section_id;
+        });
+        new_section['alt_sections'].push(window.ADDED_COURSES['sections'][initialoption.value]); 
+        window.ADDED_COURSES['sections'][new_section['id']] = new_section; 
+        delete window.ADDED_COURSES['sections'][initialoption.value];
+        var sections = [];
+        for(var o in window.ADDED_COURSES['sections']) {
+            sections.push(window.ADDED_COURSES['sections'][o]);
+        }
+        var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(sections);
+        DCS.schedule.populateSchedule(sectionList);
+      });
+
       course_container.style.width = "400px"; 
       course_container.style.marginLeft = "20px";
       course_container.style.padding = "10px"; 
@@ -847,6 +881,7 @@ var DCS = {
         }
       }.bind(this));
     },
+    /*  COME HERE  */
     _init: function() {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
