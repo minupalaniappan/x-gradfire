@@ -142,7 +142,8 @@ def insert_course_row(course_fields):
         prerequisites,
         ge_areas,
         waitlist_length,
-        updated)
+        updated,
+        title_desc_tsv)
         VALUES (%(term_year)s,
         %(term_month)s,
         %(crn)s,
@@ -160,7 +161,8 @@ def insert_course_row(course_fields):
         %(prerequisites)s,
         %(ge_areas)s,
         %(waitlist_length)s,
-        %(updated)s)
+        %(updated)s,
+        setweight(to_tsvector(coalesce(%(title)s,'')), 'A') || setweight(to_tsvector(coalesce(%(description)s,'')), 'B'))
         RETURNING id""", course_fields)
 
 def update_existing_course(course_fields):
