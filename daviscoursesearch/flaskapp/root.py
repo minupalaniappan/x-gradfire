@@ -436,9 +436,12 @@ def profile():
     major_progress_by_id = student_major_completion(session['user_id'])
     for major_id, progress in major_progress_by_id.items():
         completed, total = progress
-        completion = completed / total
-        if completion > 1:
-            completion = 1
+        if total > 0:
+            completion = completed / total
+            if completion > 1:
+                completion = 1
+        else:
+            completion = 0
         major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]

@@ -577,8 +577,11 @@ def student_major_completion(user_id):
 
   major_progress_by_id = dict()
   for major in user_meta['majors']:
-    major_reqs = json.loads(get_major_req_json(major['id']))
-    progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
-    major_progress_by_id[major['id']] = progress
+    try:
+      major_reqs = json.loads(get_major_req_json(major['id']))
+      progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
+      major_progress_by_id[major['id']] = progress
+    except json.decoder.JSONDecodeError:
+      major_progress_by_id[major['id']] = (0,0)
 
   return major_progress_by_id

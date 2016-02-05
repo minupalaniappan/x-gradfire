@@ -944,6 +944,7 @@ var DCS = {
         var major = window.USER_META['majors'].filter(function(major_option) {
           return major_option['id'] == key;
         })[0];
+
           this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
@@ -1000,12 +1001,22 @@ var DCS = {
       if(name === "American Cultures, Governance & History") {
         name = "ACG&H";
       }
-      $("#progress_card").append("<div class = 'subject_card'><canvas id = "+ id + "></canvas><div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p><p class = 'text-medium'>You are "+ completion +"% done</p></div></div>");
-      if(completion === 100) {
-        $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>");
-      } else {
-        $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>");
+      var card_html = '';
+      card_html += "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
+      card_html += "<div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p>";
+      if(units_min != 0) {
+        card_html += "<p class = 'text-medium'>You are "+ completion +"% done</p>";
+        if(completion === 100) {
+          $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>");
+        } else {
+          $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>");
+        }
       }
+      else {
+        card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>"; 
+      }
+      card_html += "</div></div>";
+      $("#progress_card").append(card_html);
       var ctx = $("#" + String(id)).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
     },
