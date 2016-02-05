@@ -7,7 +7,8 @@
     <p class = "text-large">{{ user_meta['name'] }}</p>
     <p class = "text-medium"> Majoring in
     {% for major in user_meta['majors'] %}
-      {{major['name']}}
+      {{- major['name'] -}}
+      {{- ', ' if loop.index != (user_meta['majors'] | length) -}}
     {% endfor %}
     </p>
     <p class = "text-medium"> {{ user_meta['email'] }}</p>
