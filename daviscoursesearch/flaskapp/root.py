@@ -349,11 +349,11 @@ def course_url_for_section(section):
         subject=section['subject'],
         number=section['number'])
 
-@app.route('/course/<int:term_year>/<session>/<subject>/<number>')
-def course(term_year=None, session=None, subject=None, number=None):
+@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>')
+def course(term_year=None, term_session=None, subject=None, number=None):
     term_month=None
     try:
-        term_month = const.TERM_MONTH_BY_SESSION[session]
+        term_month = const.TERM_MONTH_BY_SESSION[term_session]
     except IndexError:
         # TODO return 400 bad req
         pass
