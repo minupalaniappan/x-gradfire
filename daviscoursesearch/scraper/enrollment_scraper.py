@@ -42,6 +42,13 @@ def collect_enrollment_samples(sb, term):
 
   return enrollment_samples
 
+def update_section_enrollment(samples):
+  cur = db_conn.cursor()
+  for section in samples:
+    cur.execute("""UPDATE courses SET available_seats = %s 
+      WHERE term_year = %s and term_month = %s and crn = %s""", 
+      (section['available_seats'], section['term_year'], section['term_month'], section['crn']))
+
 def aggregate_enrollment_samples(samples):
   course_enrollments_by_subject = dict()
   for section in samples:
@@ -97,5 +104,6 @@ def store_agg_enrollment(enrollment):
 def scrape_enrollment(term, credentials):
   sb = ScheduleBuilder(*credentials)
   enrollment_samples = collect_enrollment_samples(sb, term)
+  update_section_enrollment(enrollment_samples)
   enrollment_samples_agg = aggregate_enrollment_samples(enrollment_samples)
   store_agg_enrollment(enrollment_samples_agg)
