@@ -1,5 +1,14 @@
 var DCS = {
   common: {
+    indefiniteArticleByLetter: {
+      'A': 'an',
+      'B': 'a',
+      'C': 'a',
+      'D': 'a',
+      'F': 'an',
+      'P': 'a',
+      'N': 'a'
+    },
     getUrlParameters: function() {
       var vars = {}, hash;
       var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
@@ -256,7 +265,16 @@ var DCS = {
               }
               $(".canvas_map_2").empty();
               for (distrib_idx in window.COURSE['grades'][grade_spread]['distributions']) {
-                $(".canvas_map_2").append("<p class = 'text-medium'>" + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx]) + " students got an " + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
+                var letter = window.COURSE['grades'][grade_spread]['letters'][distrib_idx];
+                var indefinite_article = 'a';
+                if(letter.charAt(0) in DCS.common.indefiniteArticleByLetter) {
+                  indefinite_article = DCS.common.indefiniteArticleByLetter[letter.charAt(0)];
+                }
+
+                $(".canvas_map_2").append("<p class = 'text-medium'>" 
+                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx]) 
+                  + " students got " + indefinite_article + " "
+                  + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
               }
           }
         }
