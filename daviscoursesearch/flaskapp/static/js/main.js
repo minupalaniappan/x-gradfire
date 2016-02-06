@@ -868,7 +868,17 @@ var DCS = {
 
         var meeting_section = document.createElement('p');
         meeting_section.className = 'meeting_section';
-        meeting_section.textContent = section['subject'] + ' ' +  section['number'] + ' '; //section['section'];
+        meeting_section.textContent = section['subject'] + ' ' +  section['number'] + ' ' + section['section']; //section['section'];
+        if(section['type'] === 'LEC') {
+          meeting_div.style.backgroundColor = '#5FCFF5';
+          meeting_div.style.borderColor = '#43A0BF'; 
+        } else if (section['type'] === 'DIS') {
+          meeting_div.style.backgroundColor = '#E33673'; 
+          meeting_div.style.borderColor = '#A32753'; 
+        } else {
+          meeting_div.style.backgroundColor = '#6CD651'; 
+          meeting_div.style.borderColor = '#53A83E'; 
+        }
         meeting_meta.appendChild(meeting_section);
 
         var meeting_location = document.createElement('p');
