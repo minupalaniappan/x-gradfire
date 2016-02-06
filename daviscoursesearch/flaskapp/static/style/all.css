@@ -696,6 +696,14 @@ footer {
     line-height: 1.5em;
     color: #C4C4C4; }
 
+.overhead_container {
+  width: 400px;
+  margin-left: 20px;
+  padding: 10px;
+  border: 1px solid #EBEBEB;
+  border-radius: 3px;
+  margin-bottom: 10px; }
+
 .per_meeting {
   padding: 5px 0px 5px 0px;
   display: inline-block;
@@ -707,7 +715,7 @@ footer {
 
 /* end of JS CSS files */
 #table-scroll {
-  height: 500px;
+  height: 650px;
   width: 500px;
   overflow: auto;
   margin-top: 1px; }
@@ -743,7 +751,9 @@ footer {
       border: 2px solid #0075B1;
       border-radius: 1px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata, #day_table .meeting_cell .meeting .meeting_metadata {
-        text-align: center; }
+        text-align: center;
+        cursor: pointer;
+        cursor: hand; }
   #schedule_table .alt_section, #day_table .alt_section {
     background-color: #1295d8 !important; }
   #schedule_table td, #schedule_table th, #day_table td, #day_table th {

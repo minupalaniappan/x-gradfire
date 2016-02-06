@@ -19,6 +19,14 @@
     color: #C4C4C4;   
   }
 }
+.overhead_container {
+  width:400px;
+  margin-left:20px;
+  padding:10px;
+  border:1px solid #EBEBEB;
+  border-radius:3px; 
+  margin-bottom: 10px; 
+}
 .per_meeting {
   padding: 5px 0px 5px 0px; 
   display: inline-block; 
@@ -31,7 +39,7 @@
 /* end of JS CSS files */ 
 $schedule-cell-padding: 10px;
 #table-scroll {
-  height:500px;
+  height:650px;
   width: 500px;
   overflow:auto;  
   margin-top:1px;
@@ -76,6 +84,8 @@ $schedule-cell-padding: 10px;
       border-radius: 1px; 
       .meeting_metadata {
         text-align: center;
+        cursor: pointer; 
+        cursor: hand;
       }
     }
   }
