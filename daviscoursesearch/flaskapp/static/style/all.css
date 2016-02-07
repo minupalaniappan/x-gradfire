@@ -246,7 +246,7 @@ header {
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
   border-top: 3px solid #0075B1;
-  z-index: 1;
+  z-index: 99;
   position: fixed;
   width: 100%;
   background-color: white; }
@@ -686,6 +686,12 @@ footer {
   display: none; }
 
 /* dynamic CSS for main.js */
+.pad {
+  padding-top: 20px; }
+
+.padbottom {
+  padding-bottom: 20px; }
+
 .main_header_container {
   display: block; }
   .main_header_container .sticky_header_font {

@@ -1,4 +1,10 @@
 /* dynamic CSS for main.js */ 
+.pad {
+  padding-top: 20px; 
+}
+.padbottom {
+  padding-bottom: 20px; 
+}
 .main_header_container {
   display: block; 
   .sticky_header_font {
