@@ -199,10 +199,10 @@ input[type="submit"] {
     text-align: left; }
 
 #schedule_container {
-  right: 630px; }
+  left: 40px; }
 
 #settings_container {
-  right: 430px; }
+  left: 223px; }
 
 .dropdown {
   width: 200px;
@@ -237,10 +237,12 @@ body, html {
   height: 100%;
   margin: 0;
   padding: 0;
-  overflow-x: hidden; }
+  overflow-x: hidden;
+  overflow-y: scroll; }
 
 header {
   line-height: 65px;
+  padding: 0px 20px 0px 20px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
   border-top: 3px solid #0075B1;
@@ -265,15 +267,16 @@ header {
       color: #0075B1; }
 
 #search {
-  width: 45%;
+  width: 41.66667%;
   float: left; }
   #search #query_input_container {
+    width: 41.66667%;
     padding-left: 10px;
     display: inline-block;
     width: 100%; }
     #search #query_input_container #query_input {
       height: 32px;
-      width: 70%;
+      width: 75%;
       border: none; }
     #search #query_input_container input[type="submit"] {
       border: 1px solid #e2e2e2;
@@ -286,7 +289,10 @@ header {
       outline: none; }
 
 #user_actions {
-  float: right; }
+  min-width: 235px;
+  float: left;
+  position: relative;
+  text-align: right; }
   #user_actions .nav_bar {
     margin-right: 25px;
     cursor: pointer; }
@@ -309,6 +315,7 @@ body {
 
 #main {
   overflow-x: auto;
+  overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
   max-width: 1000px;

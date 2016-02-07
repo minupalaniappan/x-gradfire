@@ -15,10 +15,10 @@ $total-header-height: $header-height + 5;
   }
 }
 #schedule_container {
-  right: 630px;
+  left: 40px;
 }
 #settings_container {
-  right: 430px;
+  left: 223px; 
 }
 .dropdown {
   width: 200px;
@@ -57,9 +57,11 @@ body, html{
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    overflow-y: scroll; 
 }
 header {
   line-height:  $header-height;
+  padding: 0px 20px 0px 20px;
   border-bottom: $border-low;
   box-shadow: $border-low-shadow;
   border-top: 3px solid $branding-color;
@@ -89,15 +91,16 @@ header {
 }
 
 #search {
-  width: 45%;
+  @include col(5);
   float: left;
   #query_input_container {
+    @include col(5);
     padding-left: 10px;
     display: inline-block;
     width: 100%;
     #query_input {
       height: 32px;
-      width: 70%;
+      width: 75%;
       border: none;
     }
     input[type="submit"] {
@@ -115,7 +118,10 @@ header {
   }
 }
 #user_actions {
-  float: right;
+  min-width: 235px;   
+  float: left;    
+  position: relative;     
+  text-align: right;    
   .nav_bar {
     margin-right: 25px;
     cursor: pointer;
@@ -143,6 +149,7 @@ body {
 }
 #main {
   overflow-x: auto;
+  overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
   max-width: $layout-width;
