@@ -836,7 +836,6 @@ var DCS = {
       })();
       course_detail.className = "overhead_container"; 
       DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger")); 
-
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
@@ -897,8 +896,8 @@ var DCS = {
     populateSchedule: function(sections_by_time_and_day) {
       var schedule_table = document.getElementById('schedule_table');
       var row_count = schedule_table['rows'].length;
-      for(var i = 1; i < row_count; i++) {
-        schedule_table.deleteRow(1);
+      for(var i = 0; i < row_count; i++) {
+        schedule_table.deleteRow(0);
       }
       Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
         var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
