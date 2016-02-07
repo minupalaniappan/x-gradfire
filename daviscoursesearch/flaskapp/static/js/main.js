@@ -812,7 +812,6 @@ var DCS = {
           $(".taggedForprevious").click(function() {
               previous = this.value;          
           }).change(function() {
-              console.log(previous); 
               var alt_sections = window.ADDED_COURSES['sections'][previous]['alt_sections'];
               var new_section_id = parseInt(conflictselections.options[conflictselections.selectedIndex].value);
               DCS.common.delCourse(parseInt(previous));
@@ -846,7 +845,6 @@ var DCS = {
 
         var meeting_div = document.createElement('div');
         meeting_div.className = 'meeting';
-        console.log(meeting['type']);
         if(meeting['type'] === 'LEC') {
           meeting_div.style.backgroundColor = '#5FCFF5';
           meeting_div.style.borderColor = '#43A0BF'; 
@@ -930,11 +928,9 @@ var DCS = {
     },
     highlightClass: function(courseID, container) {
       for (var i = 1; i < container.childNodes.length; i++) {
-        console.log(container.childNodes[i]); 
         container.childNodes[i].style.backgroundColor = ""; 
       }
       var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
-      console.log(SelectedElement); 
       SelectedElement.style.backgroundColor = "#C4F0FF"; 
     }, 
     /*  COME HERE  */
