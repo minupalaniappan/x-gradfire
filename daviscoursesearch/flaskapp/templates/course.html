@@ -33,6 +33,7 @@
   <p class="text-medium">{{ course['description'] }}</p>
 </section>
 <section id="course_meta">
+  <p class="text-small">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
   <p class = "text-small">{{ course['total_max_enrollment'] }} total students</p>
   <p class = "text-small">{{ course['units_low'] }} units</p>
   <a class = "text-small">{{ course['ge_areas']|length }} fulfillment(s)</a>

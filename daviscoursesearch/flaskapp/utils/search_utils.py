@@ -3,6 +3,7 @@ from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
+from .utils import previous_term
 from ...common import config
 from collections import OrderedDict
 from itertools import chain
@@ -188,14 +189,14 @@ def _course_query_for_instructors(instructors):
 
 def term_for_search(tokens, request_args):
   try:
-    year = next(token.normalized_value for token in tokens if token.type == 'term_year')
-    month = next(token.normalized_value for token in tokens if token.type == 'term_month')
+    year = int(next(token.normalized_value for token in tokens if token.type == 'term_year'))
+    month = int(next(token.normalized_value for token in tokens if token.type == 'term_month'))
     return (year, month)
   except StopIteration:
     pass
 
   if 'term_year' in request_args and 'term_month' in request_args:
-    return (request_args['term_year'], request_args['term_month'])
+    return (int(request_args['term_year']), int(request_args['term_month']))
 
   return const.ACTIVE_TERM
 
@@ -229,4 +230,9 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+  # look up to two terms backwards if 0 results
+  if not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)): 
+    request_args['term_year'], request_args['term_month'] = previous_term(*term)
+    return courses_and_sections_for_search(request_args, user_meta, instructors)
+
   return courses_and_sections, ge_areas_for_query(courses_and_sections, user_meta)
