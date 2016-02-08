@@ -1,0 +1,18 @@
+{% set title = instructor %}
+{% set page = 'instructor' %}
+{% include 'header.html' %}
+<div id="padded_content">
+<h1>{{ instructor }}</h1>
+{% for term, courses in courses_by_term %}
+	{% set term_year = term[0] %}
+	{% set term_month = term[1] %}
+	{% set term_session = term_session_by_month[term_month] %}
+	<h2>{{ term_session.title() ~ ' ' ~ term_year }}</h2>
+	<ul class="courses_by_term">
+		{% for course in courses %}
+			<li><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}</a></li>
+		{% endfor %}
+	</ul>
+{% endfor %}
+</div>
+{% include 'footer.html' %}
