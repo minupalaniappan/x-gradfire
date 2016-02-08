@@ -670,19 +670,6 @@ var DCS = {
       this.annotateConflicts(sections_by_time_and_day)
       return sections_by_time_and_day;
     },
-    populateScheduleWithAlts: function(section_id) {
-      var alt_sections = window.ADDED_COURSES['sections'][section_id]['alt_sections'];
-      for(var idx in alt_sections) {
-        var section = alt_sections[idx];
-        section['alt_section'] = true
-      }
-      var added_sections = Object.keys(window.ADDED_COURSES['sections']).map(function(section_id) {
-        return window.ADDED_COURSES['sections'][section_id];
-      });
-      var all_sections = alt_sections.concat(added_sections)
-      this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(all_sections);
-      this.populateSchedule(this.sections_by_time_and_day);
-    },
     sectionArrayFromSectionsTimeDay: function(sections_by_time_day) {
       var sections = [];
 
@@ -702,31 +689,6 @@ var DCS = {
     replaceSectionRemote: function(old_section_id, new_section_id) {
       DCS.common.addCourse(new_section_id);
       DCS.common.delCourse(old_section_id);
-    },
-    selectAltSection: function(alt_section_id) {
-      for(var section_id in window.ADDED_COURSES['sections']) {
-        var section = window.ADDED_COURSES['sections'][section_id];
-        var existing_section = section['alt_sections'].find(function(alt_section) {
-          return alt_section['id'] == alt_section_id;
-        });
-        if(existing_section)
-        {
-          this.replaceSectionRemote(existing_section['id'], alt_section_id);
-          delete window.ADDED_COURSES['sections'][existing_section['id']];
-        }
-      }
-
-      var sections_flat = this.sectionArrayFromSectionsTimeDay(this.sections_by_time_and_day);
-      var chosen_alt_section = sections_flat.find(function(section) {
-        return section['id'] == alt_section_id;
-      });
-      delete chosen_alt_section['alt_section'];
-      window.ADDED_COURSES['sections'][chosen_alt_section['id']] = chosen_alt_section;
-      var added_sections = Object.keys(window.ADDED_COURSES['sections']).map(function(section_id) {
-        return window.ADDED_COURSES['sections'][section_id];
-      });
-
-      this.populateSchedule(this.organizeSectionsByTimeAndDay(added_sections));
     },
     onMeetingClick: function(e) {
       var section = ""; 
