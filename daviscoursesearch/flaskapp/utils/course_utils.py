@@ -1,7 +1,9 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
+from .instructor_utils import get_instructor_by_id
 from ..models.models import CourseQuery
 from ...common import constants as const
+from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
@@ -124,6 +126,7 @@ def sections_for_query(query, *args, **kwargs):
     del section['title_desc_tsv']
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
+    section['url'] = url_for('course', term_year=section['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
 
   return sections
 
@@ -146,7 +149,7 @@ def honors_equivalents(subject, number):
 def course_query(query, *args, **kwargs):
   sections = sections_for_query(query, *args, **kwargs)
 
-  sections_by_course = groupby(sections, lambda section: (section['subject'], section['number'], section['title']))
+  sections_by_course = groupby(sections, lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
   courses = list()
   for course, sections in sections_by_course:
     course = {
@@ -183,6 +186,7 @@ def course_query(query, *args, **kwargs):
     except KeyError:
       pass
 
+    course['url'] = url_for('course', term_year=course['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(course['term_month'])], subject=course['subject'], number=course['number'])
     courses.append(course)
 
   return courses
@@ -200,13 +204,10 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", term_year, term_month),)
 
-def get_instructor_by_id(id):
-  cur = db_conn.cursor()
-  cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
-  try:
-    return cur.fetchone()[0]
-  except TypeError:
-    return 'TBA'
+def get_courses_by_instructor_id(instr_id):
+  valid_term_months = ','.join([str(month) for month in const.VALID_SESSIONS.keys()])
+  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
+  return course_query(*cq.sql_and_values())
 
 def average_grade(letters, counts):
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]

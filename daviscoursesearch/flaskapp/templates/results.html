@@ -73,9 +73,9 @@
 				{% endif %}
 			</ul>
 			<ul id="results_list">
-				{% for id, name in instructors %}
+				{% for id, name, url in instructors %}
 				<li>
-					<a href="" class = "text-large">{{ name }}</a>
+					<a href="{{ url }}" class = "text-large">{{ name }}</a>
 				</li>
 				{% endfor %}
 				{% for course in courses %}

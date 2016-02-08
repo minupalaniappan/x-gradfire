@@ -2,6 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
+from .utils.instructor_utils import courses_taught_by_term, get_instructor_by_id
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
@@ -76,8 +77,6 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 
     user_id = session.get('user_id', 0)
     added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
-    for _, section in added_courses['sections'].items():
-        section['url'] = url_for('course', term_year=section['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
 
     if not user_meta:
         user_meta = user_meta_by_id(user_id)
@@ -308,15 +307,15 @@ def search():
 
     user_meta = user_meta_by_id(session.get('user_id'))
     instructors = instructors_for_query(request.args.get('q'))
+    for idx, instructor_detail in enumerate(instructors):
+        instr_id, name = instructor_detail
+        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, page=int(page))
     term_year, term_month = (None, None)
 
     if courses:
         term_year = courses[0]['term_year']
         term_month = courses[0]['term_month']
-
-    for course in courses:
-        course['url'] = url_for('course', term_year=course['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(course['term_month'])], subject=course['subject'], number=course['number'])
 
     if len(courses) == 1 and not instructors:
         return redirect(courses[0]['url'])
@@ -367,6 +366,13 @@ def course(term_year=None, term_session=None, subject=None, number=None):
     except StopIteration:
         # TODO return 404
         pass
+
+@app.route('/instructor/<int:instructor_id>')
+def instructor(instructor_id=None):
+    courses = courses_taught_by_term(instructor_id)
+    instructor = get_instructor_by_id(instructor_id)
+
+    return render_template('instructor.html', instructor=instructor, courses_by_term=courses, term_session_by_month=const.TERM_SESSION_BY_MONTH, **template_context())
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
