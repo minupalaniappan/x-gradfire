@@ -805,9 +805,10 @@ var DCS = {
       container.appendChild(conflictcontainer); 
       return (container);   
     },
-    onMeetingClick: function(e) {     
+    onMeetingClick: function(e) {   
       var section = this.onFilterArray(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id); 
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
+      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));   
       var course_container = document.getElementById("coursedetail");
       if(course_container.childNodes[2])
         course_container.removeChild(course_container.childNodes[2]);  
@@ -829,13 +830,13 @@ var DCS = {
               removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
               if(course_container.childNodes[2]) {
                 course_container.removeChild(course_container.childNodes[2]);
-                DCS.schedule.highlightClass(null, document.getElementById("uniqueFlagger")); 
+                DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger")); 
+                $("[courseID=" + previous + "]").attr("courseID", current);
               }
               var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);              
               DCS.schedule.populateSchedule(sectionList);
           });
       })();
-      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger")); 
     },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
@@ -932,9 +933,7 @@ var DCS = {
       if (courseID) {
         var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
         SelectedElement.style.backgroundColor = "#C4F0FF"; 
-      } else {
-         //edge case, dump. 
-      }    
+      }   
     }, 
     /*  COME HERE  */
     _init: function() {
@@ -945,7 +944,7 @@ var DCS = {
       }
       this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
       this.populateSchedule(this.sections_by_time_and_day);
-      this.buildListOfClasses(window.ADDED_COURSES['sections']); 
+      this.buildListOfClasses(this.added_sections); 
     }
   },
   profile: {
