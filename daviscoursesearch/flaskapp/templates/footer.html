@@ -9,7 +9,7 @@
         Discourse is a student-run website and is not affiliated with the University of California.</p>
     </footer>
     {% for script in footer_scripts|default([]) + ['main.js'] %}
-      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ time }}"></script>
+      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) }}"></script>
     {% endfor %}
   </div>
 <script>
