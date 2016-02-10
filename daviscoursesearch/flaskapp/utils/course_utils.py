@@ -1,6 +1,5 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
-from .instructor_utils import get_instructor_by_id
 from ..models.models import CourseQuery
 from ...common import constants as const
 from flask import url_for
@@ -10,6 +9,13 @@ from math import ceil
 import re
 import psycopg2
 import sys
+
+def get_courses_by_instructor_id(instr_id):
+  valid_term_months = ','.join([str(month) for month in const.VALID_SESSIONS.keys()])
+  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
+  return course_query(*cq.sql_and_values())
+
+from .instructor_utils import get_instructor_by_id
 
 def stringify_course_for_json(course):
   # 2015-10-26T07:46:36.611Z
@@ -204,11 +210,6 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", term_year, term_month),)
 
-def get_courses_by_instructor_id(instr_id):
-  valid_term_months = ','.join([str(month) for month in const.VALID_SESSIONS.keys()])
-  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
-  return course_query(*cq.sql_and_values())
-
 def average_grade(letters, counts):
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
     for idx, letter in enumerate(letters)])
@@ -383,21 +384,26 @@ def get_courses(**filters):
   yield from sections_for_query(query, filters)
 
 def match_course_number(text):
-  matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?', text)
+  matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?-?([0-9]{1,3})([A-Za-z]{1,2})?', text)
 
   if matches:
-      number, letters = matches.groups()
+      offset = matches.end(matches.lastindex)
+      number, letters, max_number, max_letters = matches.groups()
 
+      number = number.zfill(3)
       if not letters:
           letters = ''
 
-      if int(number) < 100 and len(number) < 3:
-          number = ''.join(['0' for i in range(3 - len(number))]) + number
+      if max_number:
+        max_number = max_number.zfill(3)
+        if not max_letters:
+          max_letters = ''
 
-      return (number + letters, matches.end(matches.lastindex))
-
+        return ('{}{}-{}{}'.format(number, letters, max_number, max_letters), offset)
+      else:
+        return (number + letters, matches.end(matches.lastindex), offset)
+      
   return (None, -1)
-
 
 def courses_from_text(text):
   courses = list()
@@ -405,7 +411,6 @@ def courses_from_text(text):
   subject = None
   while offset != -1:
     normalized_subject_codes_by_name = {k.lower(): v for k, v in const.SUBJECT_CODES_BY_NAME.items()}
-    text = text.replace('-', ' ')
     course_number, offset = match_course_number(text)
     matched_keywords = list()
     exact_match_candidate = None
