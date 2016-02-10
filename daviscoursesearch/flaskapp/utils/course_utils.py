@@ -384,7 +384,7 @@ def get_courses(**filters):
   yield from sections_for_query(query, filters)
 
 def match_course_number(text):
-  matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?-?([0-9]{1,3})([A-Za-z]{1,2})?', text)
+  matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?-?([0-9]{1,3})?([A-Za-z]{1,2})?', text)
 
   if matches:
       offset = matches.end(matches.lastindex)
@@ -401,7 +401,7 @@ def match_course_number(text):
 
         return ('{}{}-{}{}'.format(number, letters, max_number, max_letters), offset)
       else:
-        return (number + letters, matches.end(matches.lastindex), offset)
+        return (number + letters, offset)
       
   return (None, -1)
 
