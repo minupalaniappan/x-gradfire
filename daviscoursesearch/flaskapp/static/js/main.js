@@ -159,7 +159,7 @@ var DCS = {
         if (!selection_list.length){
           selection_list.push(window.COURSE['grades'][p]['instructor']);
         } else {
-            if (!selection_list.includes(window.COURSE['grades'][p]['instructor'])) {
+            if (selection_list.indexOf(window.COURSE['grades'][p]['instructor']) == -1) {
               selection_list.push(window.COURSE['grades'][p]['instructor']);
             }
         }
