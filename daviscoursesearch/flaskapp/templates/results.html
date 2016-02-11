@@ -80,7 +80,7 @@
 				{% endfor %}
 				{% for course in courses %}
 				<li>
-					<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] }}: {% if course['title_headline'] %}
+					<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
 							{{ course['title_headline']|safe }}
 						 {% else %}
 							{{ course['title'] }}
