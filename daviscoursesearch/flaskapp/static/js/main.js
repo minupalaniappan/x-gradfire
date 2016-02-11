@@ -452,23 +452,6 @@ var DCS = {
     }
   },
   schedule: {
-    diffArray: function (a1, a2) {
-      var a = [], diff = [];
-      for (var i = 0; i < a1.length; i++) {
-          a[a1[i]] = true;
-      }
-      for (var i = 0; i < a2.length; i++) {
-          if (a[a2[i]]) {
-              delete a[a2[i]];
-          } else {
-              a[a2[i]] = true;
-          }
-      }
-      for (var k in a) {
-          diff.push(k);
-      }
-      return diff;
-    },
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
         var meeting_2 = section['meetings'][idx];
@@ -482,13 +465,12 @@ var DCS = {
     },
     uniqueIdentifier: function(sectionID) {
       var current_section = this.findCourseById(DCS.schedule.added_sections, sectionID);
-      var altsections = this.findCourseById(DCS.schedule.added_sections, sectionID)['alt_sections'];
+      var altsections = current_section['alt_sections'];
       for(var idx in altsections) {
         var altsection = altsections[idx];
         var unique_meetings = [];
         for(var meeting_idx in altsection['meetings']) {
           var alt_meeting = altsection['meetings'][meeting_idx];
-          // compare 
           if(!this.sectionHasMeeting(current_section, alt_meeting)) {
             unique_meetings.push(alt_meeting);
           }
@@ -499,28 +481,6 @@ var DCS = {
 
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
-
-      // var meetingToCompare = []; 
-      // var totalDifferencesPerAlternateSection = []; 
-      // for (meeting in current_section['meetings']) {
-      //   var meetingSpec = current_section['meetings'][meeting]; 
-      //   meetingToCompare.push({'type': meetingSpec['type'], 'days': meetingSpec['days'], 'timeframe': [meetingSpec['start_time'], meetingSpec['end_time']], 'location': meetingSpec['location']});
-      // }
-      // for (altmeeting in altsections) {
-      //   for (uniquemeetings in altsections[altmeeting]['meetings']) {
-      //     var differencesPerAlternateSection = []; 
-      //     for(meetingType in meetingToCompare) {
-      //       if(this.diffArray(meetingToCompare[meetingType]['days'], altsections[altmeeting]['meetings'][uniquemeetings]['days']).length) //diff days
-      //         differencesPerAlternateSection.push({'days': this.diffArray(meetingToCompare[meetingType]['days'], altsections[altmeeting]['meetings'][uniquemeetings]['days'])}); 
-      //       if(this.diffArray(meetingToCompare[meetingType]['timeframe'], [altsections[altmeeting]['meetings'][uniquemeetings]['start_time'], altsections[altmeeting]['meetings'][uniquemeetings]['end_time']]).length) //diff time
-      //         differencesPerAlternateSection.push({'days': this.diffArray(meetingToCompare[meetingType]['days'], altsections[altmeeting]['meetings'][uniquemeetings]['days'])}); 
-      //       if(meetingToCompare[meetingType]['location'] !== altsections[altmeeting]['meetings'][uniquemeetings]['location']) //dif location
-      //         differencesPerAlternateSection.push({'location': altsections[altmeeting]['meetings'][uniquemeetings]['location']}); 
-      //     }
-      //   }
-      //   totalDifferencesPerAlternateSection.push(differencesPerAlternateSection);
-      // }
-      // console.log(totalDifferencesPerAlternateSection); 
     },
     buildListOfClasses: function(courses) {
       var courseOverviewContainer = document.getElementById("coursedetail"); 
@@ -826,12 +786,16 @@ var DCS = {
       var optionfirst = document.createTextNode("Section: " + section['section']);
       initialoption.appendChild(optionfirst); 
       conflictselections.appendChild(initialoption); 
-      for (altsection in section['alt_sections']) {
+      var filteredAltSections = section['alt_sections'].filter(function(alternatesection) {
+        return(alternatesection['section'][0] === section['section'][0]); 
+      }); 
+      console.log(filteredAltSections);
+      for (altsection in filteredAltSections) {
         var option = document.createElement('option'); 
-        option.setAttribute("value", section['alt_sections'][altsection]['id']);
-        var sectionText = "Section (" + section['alt_sections'][altsection]['section'] + ") "; 
-        for(unique_meeting_idx in section['alt_sections'][altsection]['unique_meetings']) {
-          var unique_meeting = section['alt_sections'][altsection]['unique_meetings'][unique_meeting_idx]; 
+        option.setAttribute("value", filteredAltSections[altsection]['id']);
+        var sectionText = "Section (" + filteredAltSections[altsection]['section'] + ") "; 
+        for(unique_meeting_idx in filteredAltSections[altsection]['unique_meetings']) {
+          var unique_meeting = filteredAltSections[altsection]['unique_meetings'][unique_meeting_idx]; 
           sectionText += unique_meeting['type'] + " changes to "; 
           for (dayidx in unique_meeting['days']) {
             sectionText += unique_meeting['days'][dayidx] + " "; 
