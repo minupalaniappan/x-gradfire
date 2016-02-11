@@ -233,7 +233,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
   # look up to two terms backwards if 0 results
-  if not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)): 
+  if not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)): 
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
 
