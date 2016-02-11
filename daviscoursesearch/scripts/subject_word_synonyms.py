@@ -57,7 +57,8 @@ SUBJECT_WORD_SYNONYMS = {
     'vm': 'veterinary medicine',
     'math': 'mathematics',
     'neurology': 'neurobiology',
-    'chicano': set(['chicana/o', 'chicana'])
+    'chicano': set(['chicana/o', 'chicana']),
+    'hydrologic': 'hydrology'
 }
 
 for word, synonyms in SUBJECT_WORD_SYNONYMS.items():
