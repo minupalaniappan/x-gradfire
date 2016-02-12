@@ -326,7 +326,7 @@ class TokenQueries(object):
 
     @classmethod
     def crn(cls, token):
-        return CourseQuery(where_conditions=[('courses.crn = %s', token.normalized_value)])
+        return CourseQuery(where_conditions=[('courses.crn = %s', str(token.normalized_value))])
 
     @classmethod
     def course_number(cls, token):
