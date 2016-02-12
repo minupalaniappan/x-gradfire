@@ -689,11 +689,19 @@ footer {
   display: none; }
 
 /* dynamic CSS for main.js */
-.pad {
-  padding-top: 20px; }
+.meeting_section {
+  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900; }
 
-.padbottom {
-  padding-bottom: 20px; }
+.all_document_wrapper {
+  width: 1000px;
+  margin: 0 auto; }
+
+.pad {
+  padding: 20px 0px 20px 20px; }
+
+.document_wrapper {
+  padding: 5px 0px 5px 20px; }
 
 .main_header_container {
   display: block; }
@@ -741,16 +749,30 @@ footer {
   #schedule_table th, #day_table th {
     width: 16.67%;
     padding: 5px 0px 5px 0px; }
+  #schedule_table .days_row th, #day_table .days_row th {
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+    font-weight: 900;
+    color: #4A4A4A; }
   #schedule_table th:first-child, #day_table th:first-child {
     width: 10%; }
+  #schedule_table th:nth-child(2), #day_table th:nth-child(2) {
+    width: 16.7%;
+    border-left: none; }
   #schedule_table .time_cell, #day_table .time_cell {
     height: 30px;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-    width: 10%;
+    width: 10.5%;
     text-align: right;
-    color: #808080;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
+    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+    font-weight: 900;
+    color: #4A4A4A;
     font-size: 12px; }
   #schedule_table .meeting_cell, #day_table .meeting_cell {
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
     z-index: -1;
     padding: 0;
     font-size: 13px;

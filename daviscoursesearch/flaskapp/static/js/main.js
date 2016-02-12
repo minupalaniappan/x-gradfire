@@ -789,7 +789,6 @@ var DCS = {
       var filteredAltSections = section['alt_sections'].filter(function(alternatesection) {
         return(alternatesection['section'][0] === section['section'][0]); 
       }); 
-      console.log(filteredAltSections);
       for (altsection in filteredAltSections) {
         var option = document.createElement('option'); 
         option.setAttribute("value", filteredAltSections[altsection]['id']);
@@ -800,7 +799,7 @@ var DCS = {
           for (dayidx in unique_meeting['days']) {
             sectionText += unique_meeting['days'][dayidx] + " "; 
           }
-          sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'];  
+          sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'] + " ";  
         }
         var optiontext = document.createTextNode(sectionText);
         option.appendChild(optiontext); 
@@ -815,10 +814,10 @@ var DCS = {
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
       DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));   
       var course_container = document.getElementById("coursedetail");
-      if(course_container.childNodes[2])
-        course_container.removeChild(course_container.childNodes[2]);  
+      if(course_container.childNodes[0] && course_container.childNodes[0].id !== 'uniqueFlagger')
+        course_container.removeChild(course_container.childNodes[0]);  
       var courseDetailContainer = this.constructDetailCard(section); 
-      course_container.appendChild(this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)); 
+      course_container.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), course_container.childNodes[0]); 
       (function () {
           var previous, current; 
           $(".taggedForprevious").click(function() {
@@ -833,8 +832,9 @@ var DCS = {
               DCS.schedule.added_sections.push(new_section); 
               var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
               removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
-              if(course_container.childNodes[2]) {
-                course_container.removeChild(course_container.childNodes[2]);
+              console.log(course_container); 
+              if(course_container.childNodes[0]) {
+                course_container.removeChild(course_container.childNodes[0]);
                 DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger")); 
                 $("[courseID=" + previous + "]").attr("courseID", current);
               }
@@ -853,14 +853,14 @@ var DCS = {
         var meeting_div = document.createElement('div');
         meeting_div.className = 'meeting';
         if(meeting['type'] === 'LEC') {
-          meeting_div.style.backgroundColor = '#5FCFF5';
-          meeting_div.style.borderColor = '#43A0BF'; 
+          meeting_div.style.backgroundColor = '#B0EBFF';
+          meeting_div.style.borderColor = '#A1D4E6'; 
         } else if (meeting['type'] === 'DIS') {
-          meeting_div.style.backgroundColor = '#E33673'; 
-          meeting_div.style.borderColor = '#A32753'; 
+          meeting_div.style.backgroundColor = '#F5B3CA'; 
+          meeting_div.style.borderColor = '#CF95A9'; 
         } else {
-          meeting_div.style.backgroundColor = '#6CD651'; 
-          meeting_div.style.borderColor = '#53A83E'; 
+          meeting_div.style.backgroundColor = '#C0FCB1'; 
+          meeting_div.style.borderColor = '#ABE09D'; 
         }
         if(section['alt_section']) {
           meeting_div.className += ' alt_section';
