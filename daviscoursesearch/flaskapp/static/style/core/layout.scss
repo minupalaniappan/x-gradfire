@@ -22,20 +22,22 @@ $total-header-height: $header-height + 5;
 }
 .dropdown {
   width: 200px;
-  height: auto;
   background-color: white;
   border: 1px solid $form-border;
   border-radius: 3px;
   padding: 10px;
-  a {
-    width: 130px;
-  }
   .text-medium{
-    display: block;
-    margin: 10px 0px 10px 0px;
+    font-size: 16px; 
+    padding-right: 10px; 
+  }
+  #dropdownchange {
+    font-size: 14px;
   }
   .text-medium:hover{
     text-decoration: underline;
+  }
+  .wrapper-block {
+    text-align: left; 
   }
 }
 .dropdown:after {
