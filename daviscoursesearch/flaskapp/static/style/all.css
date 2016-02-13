@@ -206,18 +206,19 @@ input[type="submit"] {
 
 .dropdown {
   width: 200px;
-  height: auto;
   background-color: white;
   border: 1px solid #ccc;
   border-radius: 3px;
   padding: 10px; }
-  .dropdown a {
-    width: 130px; }
   .dropdown .text-medium {
-    display: block;
-    margin: 10px 0px 10px 0px; }
+    font-size: 16px;
+    padding-right: 10px; }
+  .dropdown #dropdownchange {
+    font-size: 14px; }
   .dropdown .text-medium:hover {
     text-decoration: underline; }
+  .dropdown .wrapper-block {
+    text-align: left; }
 
 .dropdown:after {
   content: '';
