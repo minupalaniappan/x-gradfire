@@ -20,7 +20,9 @@ class RateMyProfessor(object):
 		'fl': 'pk_id+teacherfirstname_t+teacherlastname_t+total_number_of_ratings_i+averageratingscore_rf+schoolid_s',
 		'prefix': 'schoolname_t%3A%22University+of+California+Davis%22'}
 
-	INSTRUCTORS_DETAIL_ENDPOINT = 'http://www.ratemyprofessors.com/ShowRatings.jsp'
+	INSTRUCTOR_DETAIL_ENDPOINT = 'http://www.ratemyprofessors.com/ShowRatings.jsp'
+
+	INSTRUCTOR_RATINGS_ENDPOINT = 'http://www.ratemyprofessors.com/paginate/professors/ratings'
 
 	@classmethod
 	def get_instructors(cls, n=10):
@@ -78,7 +80,23 @@ class RateMyProfessor(object):
 
 	@classmethod
 	def get_instructor_detail(cls, instructor_id):
-		resp = requests.get(cls.INSTRUCTORS_DETAIL_ENDPOINT, params={'tid': instructor_id})
+		resp = requests.get(cls.INSTRUCTOR_DETAIL_ENDPOINT, params={'tid': instructor_id})
+		if 'AddRating' in resp.url:
+			return None
 		
 		return cls.parse_instructor_detail(instructor_id, resp.text)
 
+	@classmethod
+	def get_instructor_ratings(cls, instructor_id):
+		page = 1
+		ratings = list()
+		resp = requests.get(cls.INSTRUCTOR_RATINGS_ENDPOINT, params={'tid': instructor_id, 'page': page})
+		while resp.status_code == 200:
+			ratings_page = json.loads(resp.text)['ratings']
+			if not ratings_page:
+				break
+			ratings += ratings_page
+			page += 1
+			resp = requests.get(cls.INSTRUCTOR_RATINGS_ENDPOINT, params={'tid': instructor_id, 'page': page})
+
+		return ratings

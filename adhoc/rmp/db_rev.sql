@@ -5,7 +5,8 @@ CREATE TABLE rmp_instructors (
 	title text,
 	avg_grade text,
 	hotness text,
-	ratings text[],
+	rating_averages text[],
+        ratings json,
 	tags text[],
         CONSTRAINT unique_instructor UNIQUE (rmp_id)
 );
