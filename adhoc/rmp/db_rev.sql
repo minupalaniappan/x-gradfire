@@ -7,4 +7,5 @@ CREATE TABLE rmp_instructors (
 	hotness text,
 	ratings text[],
 	tags text[]
+        CONSTRAINT unique_instructor UNIQUE (rmp_id);
 );
