@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #password_update:after {
+.clearfix:after, header:after, #course_info_container:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -336,7 +336,7 @@ footer {
 .center_text {
   text-align: center; }
 
-#padded_content {
+#padded_content, #course_content {
   padding: 20px; }
 
 #page_index #herobanner {
@@ -423,17 +423,40 @@ footer {
   border-bottom: 1px solid #ddd;
   padding: 8px 0px 8px 0px; }
 
+#course_content {
+  padding-top: 10px; }
+
+#course_info_container {
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  display: table;
+  overflow: hidden;
+  padding-bottom: 5px; }
+
 #course_summary {
-  padding: 10px 0px 5px 0px; }
+  width: 50%;
+  box-sizing: border-box;
+  display: table-cell; }
   #course_summary .header-medium, #course_summary .form-header-small {
     display: inline-block; }
 
+#course_meta_container {
+  position: absolute;
+  bottom: 0;
+  right: 0; }
+
 #course_meta {
+  display: table-cell;
   padding: 0px 0px 5px 0px;
-  border-bottom: 1px solid #ddd; }
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative; }
   #course_meta .text-small {
     display: inline-block;
-    margin-right: 5px; }
+    margin-right: 5px;
+    vertical-align: bottom;
+    text-align: right; }
 
 #course_sections {
   padding: 8px 0px 12px 0px;
