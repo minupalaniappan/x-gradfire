@@ -11,14 +11,31 @@
 <p class = "header-medium pad">Your schedule</p>
 <div class = "all_document_wrapper">
   <div class = "document_wrapper">
-    <table id="day_table">
-        <tr class="days_row">
-              <th></th>
-              {% for day in schedule_days %}
-                <th class = "text-small">{{ day }}</th>
-              {% endfor %}
-        </tr>
-    </table>
+      <table id="day_table">
+          <tr class="days_row">
+                <th></th>
+                {% for day in schedule_days %}
+                  <th class = "text-small">{{ day }}</th>
+                {% endfor %}
+          </tr>
+      </table>
+    <script type="text/javascript">
+      if(window.ADDED_COURSES['json'] === '{}') {
+        $('#day_table').remove(); 
+        var textContainer = document.getElementById('schedule_content'); 
+        var scheduleText = document.getElementsByClassName('header-medium pad'); 
+        var scheduleTextDetail = document.createElement('p'); 
+        scheduleText[0].style.textAlign = 'center'; 
+        scheduleText[0].style.fontSize = '25px';
+        scheduleText[0].style.paddingTop = '50px';
+        scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
+        scheduleTextDetail.className = 'text-medium'; 
+        scheduleTextDetail.style.textAlign = 'center'; 
+        scheduleTextDetail.style.padding = '0px 0px 50px 0px';
+        textContainer.appendChild(scheduleTextDetail); 
+        $('.document_wrapper').remove();
+      }
+    </script>
     <div id="table-scroll">
       <table id="schedule_table">
       </table>
