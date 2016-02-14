@@ -57,12 +57,46 @@ var DCS = {
       totalClasses--; 
       textOfAddedClasses.textContent = totalClasses.toString(); 
       this.parentNode.style.display = 'none';
+      //courseObject Deletion
       var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
       for (var i = 0; i < arrayOfSections.length; i++) {
         if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
           DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i]));
         }
+      }
+      //scheduleObject Deletion
+      var scheduleArrayOfSections = document.getElementsByClassName('meeting'); 
+      for(var i = 0; i < scheduleArrayOfSections.length; i++) {
+        var metaDataOfSectionCourseID = scheduleArrayOfSections[i].childNodes[0].getAttribute("data-section_id"); 
+        if(this.getAttribute("data-courseid") == metaDataOfSectionCourseID) {
+            var previous = parseInt(metaDataOfSectionCourseID);  
+            var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
+            DCS.common.delCourse(previous);
+            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
+            removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
+            if(parseInt(DCS.schedule.added_sections.length) == 0) {
+              DCS.common.presentDefaultScreen(); 
+            } else {
+              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);              
+              DCS.schedule.populateSchedule(sectionList);
+            }
+        }
       } 
+    },
+    presentDefaultScreen: function () {
+      $('#day_table').remove(); 
+      var textContainer = document.getElementById('schedule_content'); 
+      var scheduleText = document.getElementsByClassName('header-medium pad'); 
+      var scheduleTextDetail = document.createElement('p'); 
+      scheduleText[0].style.textAlign = 'center'; 
+      scheduleText[0].style.fontSize = '25px';
+      scheduleText[0].style.paddingTop = '50px';
+      scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
+      scheduleTextDetail.className = 'text-medium'; 
+      scheduleTextDetail.style.textAlign = 'center'; 
+      scheduleTextDetail.style.padding = '0px 0px 50px 0px';
+      textContainer.appendChild(scheduleTextDetail); 
+      $('.document_wrapper').remove();
     },
     getUrlParameters: function() {
       var vars = {}, hash;
@@ -1003,11 +1037,11 @@ var DCS = {
     }, 
     /*  COME HERE  */
     _init: function() {
-      this.PERIOD_MINUTES = window.PERIOD_MINUTES;
-      this.added_sections = [];
-      for(var section_id in window.ADDED_COURSES['sections']) {
-        this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
-      }
+        this.PERIOD_MINUTES = window.PERIOD_MINUTES;
+        this.added_sections = [];
+        for(var section_id in window.ADDED_COURSES['sections']) {
+          this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
+        }
       if(this.added_sections.length) {
         this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
         this.populateSchedule(this.sections_by_time_and_day);
