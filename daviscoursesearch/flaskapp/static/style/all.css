@@ -218,7 +218,12 @@ input[type="submit"] {
   .dropdown .text-medium:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
-    text-align: left; }
+    text-align: left;
+    line-height: 30px; }
+  .dropdown .inner-wrapper-block {
+    display: block; }
+  .dropdown span {
+    cursor: pointer; }
 
 .dropdown:after {
   content: '';

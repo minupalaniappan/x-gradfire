@@ -15,19 +15,26 @@ var DCS = {
         totalClasses++; 
         textOfAddedClasses.textContent = totalClasses.toString();  
         var newDropDownCourse = document.createElement("div");
+        var newDropDownInnerCourse = document.createElement("div"); 
         var courseName = document.createElement("a"); 
+        var courseCRN = document.createElement("p"); 
         courseName.href = course['url'];
         var delbtn = document.createElement("span");
         delbtn.setAttribute("data-courseid", course['id']); 
-        newDropDownCourse.className = "wrapper-block";  
+        newDropDownCourse.className = "wrapper-block"; 
+        newDropDownInnerCourse.className = "inner-wrapper-block";  
         courseName.className = "text-medium"; 
         delbtn.className = "dropdownunique"; 
         delbtn.id = "dropdownchange"; 
         delbtn.style.color = "#CC301F"; 
         courseName.textContent = course['subject'] +  " " + course['number']; 
         delbtn.textContent = "Remove"; 
-        newDropDownCourse.appendChild(courseName); 
-        newDropDownCourse.appendChild(delbtn); 
+        newDropDownInnerCourse.appendChild(courseName); 
+        newDropDownInnerCourse.appendChild(delbtn); 
+        newDropDownCourse.appendChild(newDropDownInnerCourse); 
+        courseCRN.textContent = "CRN: " + course['crn']; 
+        courseCRN.className = "text-small"; 
+        newDropDownCourse.appendChild(courseCRN); 
         var dropdown = document.getElementById("schedule_dropdown"); 
         dropdown.appendChild(newDropDownCourse);
         var update_btns = document.getElementsByClassName('dropdownunique'); 
@@ -42,7 +49,8 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString(); 
       var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
       for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        var spanTagID = arrayOfWrapperBlocks[i].querySelector("#dropdownchange").getAttribute("data-courseid");
+        console.log(arrayOfWrapperBlocks[i]); 
+        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
         if(courseID == spanTagID) {
           document.getElementsByClassName('wrapper-block')[i].remove(); 
         } 
@@ -56,7 +64,7 @@ var DCS = {
       var totalClasses = parseInt(textOfAddedClasses.innerText); 
       totalClasses--; 
       textOfAddedClasses.textContent = totalClasses.toString(); 
-      this.parentNode.style.display = 'none';
+      this.parentNode.parentNode.style.display = 'none';
       //courseObject Deletion
       var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
       for (var i = 0; i < arrayOfSections.length; i++) {
@@ -179,6 +187,7 @@ var DCS = {
     handleDelCourse: function() {
       this.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
       this.parentNode.style.display = 'none';
+
     },
     updateAddedCoursesOnClick: function(e) {
         var add_course = e.target.className.indexOf('add_course_btn') != -1;
