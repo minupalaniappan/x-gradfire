@@ -47,10 +47,13 @@
                   <div class = "dropdown" id = "schedule_dropdown">
                     <p class = "text-large"><a href = "/schedule">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections']|length }}</span><span class = "text-small"> added classes</span></p>
                     {% for section in added_courses['sections'].values() %}
-                      <div class = "wrapper-block"> 
-                        <a href = "{{ section['url'] }}" class = "text-medium">{{ section['subject'] ~ ' ' ~ section['number'] }}
-                        </a>
-                        <span class="dropdownunique" id = "dropdownchange" style="color:#CC301F" data-courseid="{{ section['id'] }}">Remove</span>
+                      <div class = "wrapper-block">
+                        <div class = "inner-wrapper-block"> 
+                          <a href = "{{ section['url'] }}" class = "text-medium">{{ section['subject'] ~ ' ' ~ section['number'] }}
+                          </a>
+                          <span class="dropdownunique" id = "dropdownchange" style="color:#CC301F" data-courseid="{{ section['id'] }}">Remove</span>
+                        </div>
+                        <p class = "text-small">CRN: {{ section['crn'] }}</p>
                       </div>
                     {% endfor %}
                   </div>

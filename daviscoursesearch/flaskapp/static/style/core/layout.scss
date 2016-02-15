@@ -38,6 +38,13 @@ $total-header-height: $header-height + 5;
   }
   .wrapper-block {
     text-align: left; 
+    line-height: 30px;
+  }
+  .inner-wrapper-block {
+    display:block; 
+  }
+  span {
+    cursor: pointer; 
   }
 }
 .dropdown:after {
