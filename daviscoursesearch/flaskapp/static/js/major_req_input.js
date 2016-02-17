@@ -67,16 +67,6 @@ function initializeGroupNode() {
   var group_ele = nodeFromTemplate(requirement_group_template);
   var group_children = group_ele.getElementsByClassName('children_contents')[0];
 
-  var add_course_ele = group_ele.getElementsByClassName('add_course')[0];
-  add_course_ele.addEventListener('click', function(e) {
-    group_children.appendChild(nodeFromTemplate(requirement_course_template));
-    pushRequirements();
-    var input_elements = document.getElementsByTagName('input');
-    for(var i = 0 ; i < input_elements.length; i++) {
-      input_elements[i].addEventListener('keydown', pushOnEnter, false);
-    }
-  });
-
   var add_group_ele = group_ele.getElementsByClassName('add_group')[0];
   add_group_ele.addEventListener('click', function(e) {
     appendRequirementGroupToElement(group_children);

@@ -15,10 +15,21 @@ def majors_by_id():
 
 def expand_course_number_range(subject, range_str):
   number_split = range_str.split('-')
-  if len(number_split) != 1:
-    return range(int(number_split[0]), int(number_split[1]))
-  else:
-    return number_split
+  if len(number_split) == 1: # no split occurred
+    return range_str
+
+  cur = db_conn.cursor()
+  cur.execute("""SELECT DISTINCT(number) FROM courses 
+
+      WHERE 
+      subject = %s 
+      AND substring(number, 0, %s) >= %s
+      AND substring(number, 0, %s) <= %s 
+    ORDER BY number""", (subject, 
+      len(number_split[0]) + 1, number_split[0], 
+      len(number_split[1]) + 1, number_split[1]))
+
+  return [row[0] for row in cur.fetchall()]
 
 def expand_major_req_ranges(req_node, parent):
   new_children = list()
@@ -206,9 +217,17 @@ def normalize_major_reqs(major_req_json):
       except AttributeError:
         return None
       if len(nrml_components) == 2:
+
         # Select minimum units from valid courses
         node['number'] = '-'.join(nrml_components)
-        return units_for_course_range(node['subject'], nrml_components)
+        course_numbers = expand_course_number_range(node['subject'], node['number'])
+        parent['children'] += [{'subject': node['subject'], 'number': number} for number in course_numbers]
+        parent['children'].remove(node)
+        if parent['rel'] == 'AND':
+          units_for_courses = [units_for_course(node['subject'], number) for number in course_numbers]
+          return tuple([sum(units) for units in zip(*units_for_courses)]) # element-wise sum
+        else:
+          return units_for_course_range(node['subject'], nrml_components)
       else:
         node['number'] = ''.join(nrml_components)
         return units_for_course(node['subject'], node['number'])

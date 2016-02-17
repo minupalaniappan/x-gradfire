@@ -90,8 +90,8 @@ def courses_for_number_range(subject, number_range):
 def units_for_course_range(subject, course_range):
   cur = db_conn.cursor()
   cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
-    WHERE subject = %s and substring(number, 0, 4)::integer <@ int4range(%s, %s)""",
-    (subject, *course_range))
+    WHERE subject = %s and substring(number, 0, %s) >= %s AND substring(number, 0, %s) <= %s""",
+    (subject, len(course_range[0]) + 1, course_range[0], len(course_range[1]) + 1, course_range[1]))
   try:
     return tuple([float(units) for units in cur.fetchone()])
   except TypeError:
@@ -398,10 +398,14 @@ def match_course_number(text):
         max_number = max_number.zfill(3)
         if not max_letters:
           max_letters = ''
+      elif max_letters:
+        max_number = number
 
+      if max_number or max_letters:
         return ('{}{}-{}{}'.format(number, letters, max_number, max_letters), offset)
       else:
         return (number + letters, offset)
+
       
   return (None, -1)
 
