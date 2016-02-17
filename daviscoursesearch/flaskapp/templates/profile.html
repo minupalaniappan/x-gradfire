@@ -12,7 +12,6 @@
     {% endfor %}
     </p>
     <p class = "text-medium"> {{ user_meta['email'] }}</p>
-
     <div class = "verification_block">
         {% if not user_meta['verified'] and not request.args['resent_verification'] %}
           <img src="{{ url_for('static',filename='imgs/warning.png') }}">

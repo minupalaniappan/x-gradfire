@@ -35,7 +35,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   if not any(token.type == 'subject_code' for token in tokens):
     subject_candidates, subject_matched_keywords = subject_candidates_for_query(search_query, tokens)
     unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
-    unmatched_keywords = [kw for kw in unmatched_keywords if kw] 
+    unmatched_keywords = [kw for kw in unmatched_keywords if kw]
     if subject_candidates:
       subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
       query = query.merge(CourseQuery(
@@ -233,7 +233,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
   # look up to two terms backwards if 0 results
-  if not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)): 
+  if not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
 
