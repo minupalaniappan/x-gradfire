@@ -348,11 +348,16 @@ class TokenQueries(object):
     def unit(cls, token):
         return CourseQuery(where_conditions=[('courses.units_low = %s', token.normalized_value)])
 
+    @classmethod
+    def ge_area(cls, token):
+      return CourseQuery(where_conditions=[('courses.ge_areas @> ARRAY[%s]', token.normalized_value)])
+
 query_by_token_type = {
     'crn': TokenQueries.crn,
     'course_number': TokenQueries.course_number,
     'subject_code': TokenQueries.subject,
     'term_year': TokenQueries.term_year,
     'term_month': TokenQueries.term_month,
-    'unit': TokenQueries.unit
+    'unit': TokenQueries.unit,
+    'ge_area': TokenQueries.ge_area
 }

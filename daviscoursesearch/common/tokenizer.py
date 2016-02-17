@@ -53,7 +53,7 @@ def tokenize(keywords):
 
     return tokens
 
-TOKEN_TYPES = ['crn', 'course_number', 'subject_code', 'term_year', 'term_month', 'unit']
+TOKEN_TYPES = ['crn', 'course_number', 'subject_code', 'term_year', 'term_month', 'unit', 'ge_area']
 SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
 class Token(object):
@@ -139,6 +139,10 @@ def match_subject_code(keyword):
     if keyword.upper() in const.SUBJECTS:
         return Token(token_type='subject_code', keywords=(keyword,), normalized_value=keyword.upper())
 
+def match_ge_code(keyword):
+    if keyword.upper() in const.GE_AREAS_BY_OASIS_ABBRV.keys():
+        return Token(token_type='ge_area', keywords=(keyword,), normalized_value=const.GE_AREAS_BY_OASIS_ABBRV[keyword.upper()])
+
 def match_units(keywords):
     keyword_itr = iter(keywords)
     for keyword in keyword_itr:
@@ -151,6 +155,22 @@ def match_units(keywords):
                 pass
     return None
 
+def match_ge_area(keywords):
+    for area in const.GE_AREAS:
+        area_split = [word.lower() for word in area.split()]
+        area_split = [re.sub(r'[^A-Za-z]', '', word) for word in area_split]
+
+        offset = 0
+        matched_kws = []
+        for area_kw in area_split:
+            try:
+                offset = keywords[offset:].index(area_kw)
+                matched_kws.append(area_kw)
+            except ValueError:
+                pass
+
+        if matched_kws == area_split:
+            return Token(token_type='ge_area', keywords=matched_kws, normalized_value=area)
 
 def match_subject(keywords):
     """
@@ -181,9 +201,11 @@ KEYWORD_MATCHERS = [
     match_subject_code,
     match_term_month,
     match_term_year,
-    match_units
+    match_units,
+    match_ge_code
 ]
 
 FULLTEXT_MATCHERS = [
-    match_units
+    match_units,
+    match_ge_area
 ]
