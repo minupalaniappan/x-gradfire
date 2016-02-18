@@ -259,10 +259,26 @@ def units_completed_by_ge_area(user_id):
     area, total = record
     area_totals[area] = total
 
+  return area_totals
+
+def impacted_areas_for_course(user_id, course):
+  completed_units_areas = units_and_ge_areas_complete_for_user(user_id)
+  new_units_and_ge_areas = completed_units_areas + [(course['units_hi'], course['ge_areas'])]
+
+  completed_area_totals = calculate_ge_progress(completed_units_areas)
+  new_area_totals = calculate_ge_progress(new_units_and_ge_areas)
+  affected_area_totals = {area: new_area_total for area, new_area_total in new_area_totals.items()
+    if new_area_total != completed_area_totals[area]}
+
+  return affected_area_totals
+
+def calculate_ge_progress(units_and_ge_areas):
+  area_totals, conflicting_records = _ge_completion_initial_sum(units_and_ge_areas)
+  _ge_completion_resolve_conflicts(area_totals, conflicting_records)
 
   return area_totals
 
-def _ge_completion_initial_sum(course_completion_records):
+def _ge_completion_initial_sum(units_and_ge_areas):
   """
   Returns tuple (
     area_totals: {'area': count, ...},
@@ -272,11 +288,14 @@ def _ge_completion_initial_sum(course_completion_records):
   by summing GE completion by category and noting conflicts:
     where one course satisfies two GE areas,
     both of which are of the same GE category.
+
+  units_and_ge_areas: List of tuple (units, ge_areas)
+
   """
   conflicting_records = []
   area_totals = {area: 0 for area in const.GE_AREAS}
 
-  for record in course_completion_records:
+  for record in units_and_ge_areas:
     units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
@@ -317,7 +336,7 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
 
   return area_totals
 
-def store_ge_progress(user_id):
+def units_and_ge_areas_complete_for_user(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT scc.units, courses.ge_areas FROM courses
       JOIN students_completed_courses scc ON courses.id = scc.course_id AND
@@ -326,11 +345,13 @@ def store_ge_progress(user_id):
   cur.execute("""SELECT units, ge_areas FROM students_course_equivalences
     WHERE student_id = %s AND ge_areas IS NOT NULL""", (user_id,))
   course_equivalence_units_areas = cur.fetchall()
-  all_units_areas = completed_course_units_areas + course_equivalence_units_areas
-  area_totals, conflicting_records = _ge_completion_initial_sum(all_units_areas)
-  # Resolve category conflicts by adding units into area with minimum units completed
-  _ge_completion_resolve_conflicts(area_totals, conflicting_records)
-  # completion is marked by individual area minimum + category minimum
+  return completed_course_units_areas + course_equivalence_units_areas
+
+def store_ge_progress(user_id):
+  all_units_areas = units_and_ge_areas_complete_for_user(user_id)
+  area_totals = calculate_ge_progress(all_units_areas)
+
+  # completion is marked by individual area minimum met, as well as category minimum met
   cat_totals = {cat: sum(total for area, total in area_totals.items() if area in cat_areas)
     for cat, cat_areas in const.GE_AREAS_BY_CATEGORY.items()}
 
@@ -344,6 +365,7 @@ def store_ge_progress(user_id):
         is_complete = True
     is_complete = False
 
+    cur = db_conn.cursor()
     try:
       cur.execute("""
         INSERT INTO students_ge_progress (student_id, ge_area, units, category, is_complete) VALUES (%s, %s, %s, %s, %s)

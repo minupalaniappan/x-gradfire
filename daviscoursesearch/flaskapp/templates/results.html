@@ -30,19 +30,19 @@
 				<p class = "header-small">General Filters</p>
 				<div>
 					{{ filter_checkbox('grades') }}
-					<a href="{{ url_toggle_filter('grades') }}" class = "text-small">Has grade data</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "text-small">Has grade data</a>
 				</div>
 				<div>
 					{{ filter_checkbox('seats_avail') }}
-					<a href="{{ url_toggle_filter('seats_avail') }}" class = "text-small">Only open classes</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('seats_avail') }}" class = "text-small">Only open classes</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ld', default=True) }}
-					<a href="{{ url_toggle_filter('ld', default=True) }}" class = "text-small">Lower Division</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('ld', default=True) }}" class = "text-small">Lower Division</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ud', default=True) }}
-					<a href="{{ url_toggle_filter('ud', default=True) }}" class = "text-small">Upper Division</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('ud', default=True) }}" class = "text-small">Upper Division</a>
 				</div>
 				<div>
 					{% if courses_ge_areas %}
@@ -53,7 +53,7 @@
 						{% set code = ge_codes_by_area[area] %}
 						<li>
 							{{ filter_checkbox(code) }}
-									<a class = "text-small" {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+									<a rel="nofollow" class = "text-small" {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
 						</li>
 					{% endfor %}
 					</ul>
