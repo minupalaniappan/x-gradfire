@@ -10,60 +10,60 @@ var DCS = {
       'N': 'a'
     },
     addCourseToDropDown: function(course) {
-        var textOfAddedClasses = document.getElementById("addedClassesCounter"); 
-        var totalClasses = parseInt(textOfAddedClasses.innerText); 
-        totalClasses++; 
-        textOfAddedClasses.textContent = totalClasses.toString();  
+        var textOfAddedClasses = document.getElementById("addedClassesCounter");
+        var totalClasses = parseInt(textOfAddedClasses.innerText);
+        totalClasses++;
+        textOfAddedClasses.textContent = totalClasses.toString();
         var newDropDownCourse = document.createElement("div");
-        var newDropDownInnerCourse = document.createElement("div"); 
-        var courseName = document.createElement("a"); 
-        var courseCRN = document.createElement("p"); 
+        var newDropDownInnerCourse = document.createElement("div");
+        var courseName = document.createElement("a");
+        var courseCRN = document.createElement("p");
         courseName.href = course['url'];
         var delbtn = document.createElement("span");
-        delbtn.setAttribute("data-courseid", course['id']); 
-        newDropDownCourse.className = "wrapper-block"; 
-        newDropDownInnerCourse.className = "inner-wrapper-block";  
-        courseName.className = "text-medium"; 
-        delbtn.className = "dropdownunique"; 
-        delbtn.id = "dropdownchange"; 
-        delbtn.style.color = "#CC301F"; 
-        courseName.textContent = course['subject'] +  " " + course['number']; 
-        delbtn.textContent = "Remove"; 
-        newDropDownInnerCourse.appendChild(courseName); 
-        newDropDownInnerCourse.appendChild(delbtn); 
-        newDropDownCourse.appendChild(newDropDownInnerCourse); 
-        courseCRN.textContent = "CRN: " + course['crn']; 
-        courseCRN.className = "text-small"; 
-        newDropDownCourse.appendChild(courseCRN); 
-        var dropdown = document.getElementById("schedule_dropdown"); 
+        delbtn.setAttribute("data-courseid", course['id']);
+        newDropDownCourse.className = "wrapper-block";
+        newDropDownInnerCourse.className = "inner-wrapper-block";
+        courseName.className = "text-medium";
+        delbtn.className = "dropdownunique";
+        delbtn.id = "dropdownchange";
+        delbtn.style.color = "#CC301F";
+        courseName.textContent = course['subject'] +  " " + course['number'];
+        delbtn.textContent = "Remove";
+        newDropDownInnerCourse.appendChild(courseName);
+        newDropDownInnerCourse.appendChild(delbtn);
+        newDropDownCourse.appendChild(newDropDownInnerCourse);
+        courseCRN.textContent = "CRN: " + course['crn'];
+        courseCRN.className = "text-small";
+        newDropDownCourse.appendChild(courseCRN);
+        var dropdown = document.getElementById("schedule_dropdown");
         dropdown.appendChild(newDropDownCourse);
-        var update_btns = document.getElementsByClassName('dropdownunique'); 
+        var update_btns = document.getElementsByClassName('dropdownunique');
         for(var i = 0; i < update_btns.length; i++) {
           update_btns[i].addEventListener('click', DCS.common.updatedDelCourses.bind(this));
         }
     },
     delCourseToDropDown: function(courseID) {
-      var textOfAddedClasses = document.getElementById("addedClassesCounter"); 
-      var totalClasses = parseInt(textOfAddedClasses.innerText); 
-      totalClasses--; 
-      textOfAddedClasses.textContent = totalClasses.toString(); 
+      var textOfAddedClasses = document.getElementById("addedClassesCounter");
+      var totalClasses = parseInt(textOfAddedClasses.innerText);
+      totalClasses--;
+      textOfAddedClasses.textContent = totalClasses.toString();
       var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
       for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        console.log(arrayOfWrapperBlocks[i]); 
+        console.log(arrayOfWrapperBlocks[i]);
         var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
         if(courseID == spanTagID) {
-          document.getElementsByClassName('wrapper-block')[i].remove(); 
-        } 
+          document.getElementsByClassName('wrapper-block')[i].remove();
+        }
       }
-    }, 
+    },
     updatedDelCourses: function(e) {
       DCS.common.delCourse(e.target.dataset.courseid, DCS.common.delDropCourse.bind(e.target));
-    }, 
+    },
     delDropCourse: function() {
-      var textOfAddedClasses = document.getElementById("addedClassesCounter"); 
-      var totalClasses = parseInt(textOfAddedClasses.innerText); 
-      totalClasses--; 
-      textOfAddedClasses.textContent = totalClasses.toString(); 
+      var textOfAddedClasses = document.getElementById("addedClassesCounter");
+      var totalClasses = parseInt(textOfAddedClasses.innerText);
+      totalClasses--;
+      textOfAddedClasses.textContent = totalClasses.toString();
       this.parentNode.parentNode.style.display = 'none';
       //courseObject Deletion
       var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
@@ -73,37 +73,37 @@ var DCS = {
         }
       }
       //scheduleObject Deletion
-      var scheduleArrayOfSections = document.getElementsByClassName('meeting'); 
+      var scheduleArrayOfSections = document.getElementsByClassName('meeting');
       for(var i = 0; i < scheduleArrayOfSections.length; i++) {
-        var metaDataOfSectionCourseID = scheduleArrayOfSections[i].childNodes[0].getAttribute("data-section_id"); 
+        var metaDataOfSectionCourseID = scheduleArrayOfSections[i].childNodes[0].getAttribute("data-section_id");
         if(this.getAttribute("data-courseid") == metaDataOfSectionCourseID) {
-            var previous = parseInt(metaDataOfSectionCourseID);  
+            var previous = parseInt(metaDataOfSectionCourseID);
             var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
             DCS.common.delCourse(previous);
             var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
             removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
             if(parseInt(DCS.schedule.added_sections.length) == 0) {
-              DCS.common.presentDefaultScreen(); 
+              DCS.common.presentDefaultScreen();
             } else {
-              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);              
+              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
               DCS.schedule.populateSchedule(sectionList);
             }
         }
-      } 
+      }
     },
     presentDefaultScreen: function () {
-      $('#day_table').remove(); 
-      var textContainer = document.getElementById('schedule_content'); 
-      var scheduleText = document.getElementsByClassName('header-medium pad'); 
-      var scheduleTextDetail = document.createElement('p'); 
-      scheduleText[0].style.textAlign = 'center'; 
+      $('#day_table').remove();
+      var textContainer = document.getElementById('schedule_content');
+      var scheduleText = document.getElementsByClassName('header-medium pad');
+      var scheduleTextDetail = document.createElement('p');
+      scheduleText[0].style.textAlign = 'center';
       scheduleText[0].style.fontSize = '25px';
       scheduleText[0].style.paddingTop = '50px';
       scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
-      scheduleTextDetail.className = 'text-medium'; 
-      scheduleTextDetail.style.textAlign = 'center'; 
+      scheduleTextDetail.className = 'text-medium';
+      scheduleTextDetail.style.textAlign = 'center';
       scheduleTextDetail.style.padding = '0px 0px 50px 0px';
-      textContainer.appendChild(scheduleTextDetail); 
+      textContainer.appendChild(scheduleTextDetail);
       $('.document_wrapper').remove();
     },
     getUrlParameters: function() {
@@ -178,7 +178,7 @@ var DCS = {
       xhr.open('POST', endpoint);
       xhr.send(form_data);
     }
-  }, 
+  },
   course: {
     handleAddCourse: function() {
       this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
@@ -192,19 +192,19 @@ var DCS = {
     updateAddedCoursesOnClick: function(e) {
         var add_course = e.target.className.indexOf('add_course_btn') != -1;
         var del_course = !add_course;
-        var section; 
+        var section;
         if(add_course) {
           DCS.common.addCourse(e.target.dataset.courseid, this.handleAddCourse.bind(e.target));
           for (var i = 0; i < window.COURSE['sections'].length; i++) {
             if(window.COURSE['sections'][i]['id'] == parseInt(e.target.dataset.courseid)) {
-              section = window.COURSE['sections'][i]; 
+              section = window.COURSE['sections'][i];
             }
-          } 
-          DCS.common.addCourseToDropDown(section); 
+          }
+          DCS.common.addCourseToDropDown(section);
         }
         else {
           DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
-          DCS.common.delCourseToDropDown(e.target.dataset.courseid); 
+          DCS.common.delCourseToDropDown(e.target.dataset.courseid);
         }
     },
     wire_add_del_btn: function(ele, section_id) {
@@ -376,8 +376,8 @@ var DCS = {
                   indefinite_article = DCS.common.indefiniteArticleByLetter[letter.charAt(0)];
                 }
 
-                $(".canvas_map_2").append("<p class = 'text-medium'>" 
-                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx]) 
+                $(".canvas_map_2").append("<p class = 'text-medium'>"
+                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx])
                   + " students got " + indefinite_article + " "
                   + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
               }
@@ -563,7 +563,7 @@ var DCS = {
         delete meeting_2['conflicts_by_day'];
         delete meeting_2['offset'];
         if(JSON.stringify(alt_meeting) == JSON.stringify(meeting_2)) {
-          return true;          
+          return true;
         }
       }
       return false;
@@ -588,44 +588,44 @@ var DCS = {
       }
     },
     buildListOfClasses: function(courses) {
-      var courseOverviewContainer = document.getElementById("coursedetail"); 
-      var courseOverviewContainerInner = document.createElement('div'); 
+      var courseOverviewContainer = document.getElementById("coursedetail");
+      var courseOverviewContainerInner = document.createElement('div');
       courseOverviewContainerInner.className = "overhead_container";
-      var textTitle = document.createElement('p'); 
-      textTitle.textContent = "Your courses"; 
-      textTitle.style.color = "#C4C4C4"; 
-      textTitle.style.fontSize = "20px"; 
+      var textTitle = document.createElement('p');
+      textTitle.textContent = "Your courses";
+      textTitle.style.color = "#C4C4C4";
+      textTitle.style.fontSize = "20px";
       textTitle.style.borderBottom = "1px solid #DEDEDE";
-      textTitle.style.paddingTop = "10px"; 
-      textTitle.style.paddingBottom = "10px";  
-      courseOverviewContainerInner.appendChild(textTitle); 
+      textTitle.style.paddingTop = "10px";
+      textTitle.style.paddingBottom = "10px";
+      courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
         var courseSpec = document.createElement('div');
-        courseSpec.setAttribute("courseID", courses[course]['id']); 
-        var courseSpecText = document.createElement('p'); 
-        var courseSpecTextDetail = document.createElement('p'); 
-        var courseSpecTextCRN = document.createElement('p'); 
-        courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' '; 
-        courseSpecTextCRN.className = 'text-small'; 
-        courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];  
-        courseSpecText.style.color = "#4D4D4D"; 
-        courseSpecText.style.fontSize = "18px"; 
-        courseSpecText.style.paddingBottom = "5px"; 
-        courseSpecTextDetail.style.paddingBottom = "5px"; 
+        courseSpec.setAttribute("courseID", courses[course]['id']);
+        var courseSpecText = document.createElement('p');
+        var courseSpecTextDetail = document.createElement('p');
+        var courseSpecTextCRN = document.createElement('p');
+        courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' ';
+        courseSpecTextCRN.className = 'text-small';
+        courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];
+        courseSpecText.style.color = "#4D4D4D";
+        courseSpecText.style.fontSize = "18px";
+        courseSpecText.style.paddingBottom = "5px";
+        courseSpecTextDetail.style.paddingBottom = "5px";
         courseSpecTextDetail.textContent = " Section: " + courses[course]['section'] + " (" + courses[course]['title'] + ") ";
-        courseSpecTextDetail.style.color = "#C7C7C7"; 
-        courseSpecTextDetail.style.fontSize = "17px";  
-        courseSpecText.style.paddingTop = "10px"; 
-        courseSpec.appendChild(courseSpecText); 
-        courseSpec.appendChild(courseSpecTextDetail); 
-        courseSpec.appendChild(courseSpecTextCRN); 
-        courseSpec.style.paddingBottom = "10px"; 
-        courseSpec.style.borderRadius = "3px"; 
-        courseOverviewContainerInner.appendChild(courseSpec); 
-        courseOverviewContainerInner.id = "uniqueFlagger"; 
+        courseSpecTextDetail.style.color = "#C7C7C7";
+        courseSpecTextDetail.style.fontSize = "17px";
+        courseSpecText.style.paddingTop = "10px";
+        courseSpec.appendChild(courseSpecText);
+        courseSpec.appendChild(courseSpecTextDetail);
+        courseSpec.appendChild(courseSpecTextCRN);
+        courseSpec.style.paddingBottom = "10px";
+        courseSpec.style.borderRadius = "3px";
+        courseOverviewContainerInner.appendChild(courseSpec);
+        courseOverviewContainerInner.id = "uniqueFlagger";
       }
-      courseOverviewContainer.appendChild(courseOverviewContainerInner); 
-    }, 
+      courseOverviewContainer.appendChild(courseOverviewContainerInner);
+    },
     markMeetingConflict: function(meeting, other_meeting, other_meeting_course_id) {
       for(var j = 0; j < other_meeting.days.length; j++) {
           var day = other_meeting.days[j];
@@ -832,122 +832,122 @@ var DCS = {
     },
     findCourseById: function(array, id) {
       return($.grep(array, function(f){ return f.id == parseInt(id); })[0]);
-    }, 
+    },
     onFilterArrayNegate: function(array, id) {
       return($.grep(array, function(f){ return f.id != parseInt(id); }));
     },
     constructDetailCard: function(section) {
       var course_detail = document.createElement('div');
-      course_detail.id = 'coursewrapper'; 
-      var course_wrapper_div = document.createElement('div'); 
-      var title_code_container = document.createElement('div'); 
-      title_code_container.className = "main_header_container"; 
+      course_detail.id = 'coursewrapper';
+      var course_wrapper_div = document.createElement('div');
+      var title_code_container = document.createElement('div');
+      title_code_container.className = "main_header_container";
       var class_code = document.createElement('p');
       class_code.textContent = section['subject'] + " " + section['number'];
-      class_code.className = "sticky_header_font"; 
-      var drop_span = document.createElement('p'); 
-      drop_span.textContent = "(" + section['drop_time'] + " drop)"; 
-      drop_span.className = "drop_span"; 
-      class_code.appendChild(drop_span); 
-      var class_description = document.createElement('p');  
+      class_code.className = "sticky_header_font";
+      var drop_span = document.createElement('p');
+      drop_span.textContent = "(" + section['drop_time'] + " drop)";
+      drop_span.className = "drop_span";
+      class_code.appendChild(drop_span);
+      var class_description = document.createElement('p');
       class_description.textContent = section['description'];
       class_description.className = "class_description";
       title_code_container.appendChild(class_code);
-      title_code_container.appendChild(class_description); 
-      course_detail.appendChild(title_code_container);   
-      var meeting_containers = []; 
+      title_code_container.appendChild(class_description);
+      course_detail.appendChild(title_code_container);
+      var meeting_containers = [];
       for (obj in section['meetings_sorted_time']) {
         var single_meeting = document.createElement('div');
-        single_meeting.style.display = "block";  
-        meeting_containers.push(single_meeting); 
+        single_meeting.style.display = "block";
+        meeting_containers.push(single_meeting);
       }
       for (meeting in meeting_containers) {
         var per_meeting = document.createElement('p');
-        per_meeting.textContent = section['meetings_sorted_time'][meeting]['type']; 
+        per_meeting.textContent = section['meetings_sorted_time'][meeting]['type'];
         for (day in section['meetings_sorted_time'][meeting]['days']) {
-          per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " "; 
+          per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
-        per_meeting.className = "per_meeting"; 
-        var per_meeting_location = document.createElement('p'); 
-        per_meeting_location.textContent = section['meetings_sorted_time'][meeting]['location']; 
-        per_meeting_location.className = "per_meeting_location"; 
-        var per_meeting_start_time = document.createElement('p'); 
-        per_meeting_start_time.textContent = section['meetings_sorted_time'][meeting]['start_time']; 
-        per_meeting_start_time.className = "per_meeting_location"; 
-        var per_meeting_end_time = document.createElement('p'); 
+        per_meeting.className = "per_meeting";
+        var per_meeting_location = document.createElement('p');
+        per_meeting_location.textContent = section['meetings_sorted_time'][meeting]['location'];
+        per_meeting_location.className = "per_meeting_location";
+        var per_meeting_start_time = document.createElement('p');
+        per_meeting_start_time.textContent = section['meetings_sorted_time'][meeting]['start_time'];
+        per_meeting_start_time.className = "per_meeting_location";
+        var per_meeting_end_time = document.createElement('p');
         per_meeting_end_time.textContent = section['meetings_sorted_time'][meeting]['end_time'];
-        per_meeting_end_time.className = "per_meeting_location"; 
-        meeting_containers[meeting].appendChild(per_meeting);   
-        meeting_containers[meeting].appendChild(per_meeting_location);     
-        meeting_containers[meeting].appendChild(per_meeting_start_time);     
-        meeting_containers[meeting].appendChild(per_meeting_end_time);  
-        course_detail.appendChild(meeting_containers[meeting]);   
-        course_detail.className = "overhead_container"; 
+        per_meeting_end_time.className = "per_meeting_location";
+        meeting_containers[meeting].appendChild(per_meeting);
+        meeting_containers[meeting].appendChild(per_meeting_location);
+        meeting_containers[meeting].appendChild(per_meeting_start_time);
+        meeting_containers[meeting].appendChild(per_meeting_end_time);
+        course_detail.appendChild(meeting_containers[meeting]);
+        course_detail.className = "overhead_container";
       }
-      return (course_detail); 
+      return (course_detail);
     },
     constructConflictDropDownOnDetailCard: function(section, container) {
       var conflictcontainer = document.createElement('div');
       conflictcontainer.style.padding = "10px";
       var conflictselections = document.createElement('select');
       conflictselections.className = "taggedForprevious";
-      var initialoption = document.createElement('option'); 
+      var initialoption = document.createElement('option');
       initialoption.setAttribute("value", section['id']);
       var optionfirst = document.createTextNode("Section: " + section['section']);
-      initialoption.appendChild(optionfirst); 
-      conflictselections.appendChild(initialoption); 
+      initialoption.appendChild(optionfirst);
+      conflictselections.appendChild(initialoption);
       var filteredAltSections = section['alt_sections'].filter(function(alternatesection) {
-        return(alternatesection['section'][0] === section['section'][0]); 
-      }); 
+        return(alternatesection['section'][0] === section['section'][0]);
+      });
       for (altsection in filteredAltSections) {
-        var option = document.createElement('option'); 
+        var option = document.createElement('option');
         option.setAttribute("value", filteredAltSections[altsection]['id']);
-        var sectionText = "Section (" + filteredAltSections[altsection]['section'] + ") "; 
+        var sectionText = "Section (" + filteredAltSections[altsection]['section'] + ") ";
         for(unique_meeting_idx in filteredAltSections[altsection]['unique_meetings']) {
-          var unique_meeting = filteredAltSections[altsection]['unique_meetings'][unique_meeting_idx]; 
-          sectionText += unique_meeting['type'] + " changes to "; 
+          var unique_meeting = filteredAltSections[altsection]['unique_meetings'][unique_meeting_idx];
+          sectionText += unique_meeting['type'] + " changes to ";
           for (dayidx in unique_meeting['days']) {
-            sectionText += unique_meeting['days'][dayidx] + " "; 
+            sectionText += unique_meeting['days'][dayidx] + " ";
           }
-          sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'] + " ";  
+          sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'] + " ";
         }
         var optiontext = document.createTextNode(sectionText);
-        option.appendChild(optiontext); 
+        option.appendChild(optiontext);
         conflictselections.appendChild(option);
       }
       conflictcontainer.appendChild(conflictselections);
-      container.appendChild(conflictcontainer); 
-      return (container);   
+      container.appendChild(conflictcontainer);
+      return (container);
     },
-    onMeetingClick: function(e) {   
-      var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id); 
+    onMeetingClick: function(e) {
+      var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id);
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
-      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));   
+      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));
       var course_container = document.getElementById("coursedetail");
       if(course_container.childNodes[0] && course_container.childNodes[0].id !== 'uniqueFlagger')
-        course_container.removeChild(course_container.childNodes[0]);  
-      var courseDetailContainer = this.constructDetailCard(section); 
-      course_container.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), course_container.childNodes[0]); 
+        course_container.removeChild(course_container.childNodes[0]);
+      var courseDetailContainer = this.constructDetailCard(section);
+      course_container.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), course_container.childNodes[0]);
       (function () {
-          var previous, current; 
+          var previous, current;
           $(".taggedForprevious").click(function() {
-              previous = parseInt(this.value);     
+              previous = parseInt(this.value);
           }).change(function() {
               var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
               current = parseInt(this.value);
-              DCS.schedule.replaceSectionRemote(previous, current); 
-              var new_section = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current); 
-              new_section['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current); 
-              new_section['alt_sections'].push(sectionInitial); 
-              DCS.schedule.added_sections.push(new_section); 
+              DCS.schedule.replaceSectionRemote(previous, current);
+              var new_section = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current);
+              new_section['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
+              new_section['alt_sections'].push(sectionInitial);
+              DCS.schedule.added_sections.push(new_section);
               var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
               removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
               if(course_container.childNodes[0]) {
                 course_container.removeChild(course_container.childNodes[0]);
-                DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger")); 
+                DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger"));
                 $("[courseID=" + previous + "]").attr("courseID", current);
               }
-              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);              
+              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
               DCS.schedule.populateSchedule(sectionList);
           });
       })();
@@ -963,13 +963,13 @@ var DCS = {
         meeting_div.className = 'meeting';
         if(meeting['type'] === 'LEC') {
           meeting_div.style.backgroundColor = '#B0EBFF';
-          meeting_div.style.borderColor = '#A1D4E6'; 
+          meeting_div.style.borderColor = '#A1D4E6';
         } else if (meeting['type'] === 'DIS') {
-          meeting_div.style.backgroundColor = '#F5B3CA'; 
-          meeting_div.style.borderColor = '#CF95A9'; 
+          meeting_div.style.backgroundColor = '#F5B3CA';
+          meeting_div.style.borderColor = '#CF95A9';
         } else {
-          meeting_div.style.backgroundColor = '#C0FCB1'; 
-          meeting_div.style.borderColor = '#ABE09D'; 
+          meeting_div.style.backgroundColor = '#C0FCB1';
+          meeting_div.style.borderColor = '#ABE09D';
         }
         if(section['alt_section']) {
           meeting_div.className += ' alt_section';
@@ -1042,13 +1042,13 @@ var DCS = {
     },
     highlightClass: function(courseID, container) {
       for (var i = 1; i < container.childNodes.length; i++) {
-        container.childNodes[i].style.backgroundColor = ""; 
+        container.childNodes[i].style.backgroundColor = "";
       }
       if (courseID) {
         var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
-        SelectedElement.style.backgroundColor = "#C4F0FF"; 
-      }   
-    }, 
+        SelectedElement.style.backgroundColor = "#C4F0FF";
+      }
+    },
     /*  COME HERE  */
     _init: function() {
         this.PERIOD_MINUTES = window.PERIOD_MINUTES;
@@ -1059,7 +1059,7 @@ var DCS = {
       if(this.added_sections.length) {
         this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
         this.populateSchedule(this.sections_by_time_and_day);
-        this.buildListOfClasses(this.added_sections); 
+        this.buildListOfClasses(this.added_sections);
         for(var i = 0; i < this.added_sections.length; i++) {
           this.uniqueIdentifier(this.added_sections[i]['id'])
         }
@@ -1127,12 +1127,12 @@ var DCS = {
               label: "Units left"
           });
       }
+      var name_style = '';
       if(name === "American Cultures, Governance & History") {
-        name = "ACG&H";
+        name_style = 'font-size: 12px';
       }
-      var card_html = '';
-      card_html += "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
-      card_html += "<div class = 'data_section' id = "+ id + "><p class = 'header-medium'>"+ name +"</p>";
+      var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
+      card_html += "<div class = 'data_section'><p class = 'header-medium' style='" + name_style + "'>"+ name +"</p>";
       if(units_min != 0) {
         card_html += "<p class = 'text-medium'>You are "+ completion +"% done</p>";
         if(completion === 100) {
@@ -1142,7 +1142,7 @@ var DCS = {
         }
       }
       else {
-        card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>"; 
+        card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>";
       }
       card_html += "</div></div>";
       $("#progress_card").append(card_html);
@@ -1166,7 +1166,7 @@ var DCS = {
     }
   },
   start: function() {
-    var update_btns = document.getElementsByClassName('dropdownunique'); 
+    var update_btns = document.getElementsByClassName('dropdownunique');
     for(var i = 0; i < update_btns.length; i++) {
       update_btns[i].addEventListener('click', this.common.updatedDelCourses.bind(this));
     }
