@@ -19,16 +19,16 @@
   }
 }
 #progress_card {
-  width: 960px; 
+  width: 960px;
+  margin: 0 auto;  
   .subject_card{
     .header-medium {
       font-size: 15px; 
     }
     width: 450px; 
     display: inline-block;
-    padding: 20px 0px 20px 0px;
-    margin: 0px 20px 0px 0px;  
-    border-bottom: 1px solid $form-border;  
+    padding: 5px 0px 5px 0px;
+    margin: 5px; 
     canvas, .data_section {
       display:inline-block;
       vertical-align: middle; 
@@ -43,7 +43,7 @@
         color: #CC2543; 
     }
     canvas {
-      width: 200px; 
+      width: 150px; 
     }
     
   }

@@ -21,17 +21,17 @@ $total-header-height: $header-height + 5;
   left: 223px; 
 }
 .dropdown {
+  font-family: Regular;
   width: 200px;
   background-color: white;
   border: 1px solid $form-border;
   border-radius: 3px;
   padding: 10px;
-  .text-medium{
-    font-size: 16px; 
-    padding-right: 10px; 
-  }
   #dropdownchange {
-    font-size: 14px;
+    color: #CC301F; 
+  }
+  a {
+    color: $branding-color;
   }
   .text-medium:hover{
     text-decoration: underline;
@@ -198,11 +198,6 @@ footer {
     font-family: Regular;
   }
 }
-
-#sitemap {
-  color: $text-small;  
-}
-
 .center_text {
   text-align: center
 }

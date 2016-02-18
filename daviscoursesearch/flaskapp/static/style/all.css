@@ -210,16 +210,16 @@ input[type="submit"] {
   left: 223px; }
 
 .dropdown {
+  font-family: Regular;
   width: 200px;
   background-color: white;
   border: 1px solid #ccc;
   border-radius: 3px;
   padding: 10px; }
-  .dropdown .text-medium {
-    font-size: 16px;
-    padding-right: 10px; }
   .dropdown #dropdownchange {
-    font-size: 14px; }
+    color: #CC301F; }
+  .dropdown a {
+    color: #0075B1; }
   .dropdown .text-medium:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
@@ -359,9 +359,6 @@ footer {
     padding-bottom: 25px;
     font-family: Regular; }
 
-#sitemap {
-  color: #999; }
-
 .center_text {
   text-align: center; }
 
@@ -400,7 +397,7 @@ footer {
     font-family: Semibold;
     font-size: 14px;
     background-color: #F06576;
-    margin: 30px 0px 0px 30px; }
+    margin-top: 30px; }
 #page_index #main {
   overflow-x: auto;
   margin: 0px;
@@ -426,9 +423,9 @@ footer {
       background-color: white;
       padding: 10px;
       display: inline-block;
-      vertical-align: text-top; }
+      vertical-align: text-top;
+      text-align: center; }
       #page_index #featurebanner div .ftrcontainer .header-medium {
-        text-align: left;
         font-size: 15px;
         color: #737373;
         width: 195px; }
@@ -552,29 +549,29 @@ footer {
   border-bottom: 1px solid #ddd;
   text-align: center; }
 
-#instructor_analytics {
+#grades {
   padding: 8px 0px 12px 0px; }
-  #instructor_analytics .selectform, #instructor_analytics #select_teacher_per_term_data, #instructor_analytics #per_term_data {
+  #grades .selectform, #grades #select_teacher_per_term_data, #grades #per_term_data {
     width: 150px; }
-  #instructor_analytics p {
+  #grades p {
     text-align: center; }
-  #instructor_analytics .canvas_map, #instructor_analytics .canvas_map_2 {
+  #grades .canvas_map, #grades .canvas_map_2 {
     padding: 5px 0px 5px 0px;
     width: 45%;
     display: inline-block;
     vertical-align: middle; }
-    #instructor_analytics .canvas_map p, #instructor_analytics .canvas_map_2 p {
+    #grades .canvas_map p, #grades .canvas_map_2 p {
       text-align: left;
       display: inline-block;
       width: 45%;
       margin-bottom: 10px; }
-  #instructor_analytics .canvas_map_2 {
+  #grades .canvas_map_2 {
     padding: 5px 0px 5px 80px; }
-  #instructor_analytics .select_container {
+  #grades .select_container {
     width: 350px;
     margin: 0 auto;
     padding: 5px 0px 5px 0px; }
-  #instructor_analytics .selectform {
+  #grades .selectform {
     display: inline-block; }
 
 .update_added_courses {
@@ -603,13 +600,13 @@ footer {
       vertical-align: middle; }
 
 #progress_card {
-  width: 960px; }
+  width: 960px;
+  margin: 0 auto; }
   #progress_card .subject_card {
     width: 450px;
     display: inline-block;
-    padding: 20px 0px 20px 0px;
-    margin: 0px 20px 0px 0px;
-    border-bottom: 1px solid #ccc; }
+    padding: 5px 0px 5px 0px;
+    margin: 5px; }
     #progress_card .subject_card .header-medium {
       font-size: 15px; }
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
@@ -622,7 +619,7 @@ footer {
     #progress_card .subject_card .not_complete {
       color: #CC2543; }
     #progress_card .subject_card canvas {
-      width: 200px; }
+      width: 150px; }
 
 .submit {
   border-bottom: 2px solid #004f58;
@@ -787,15 +784,17 @@ footer {
   display: none; }
 
 /* dynamic CSS for main.js */
-.meeting_section {
-  font-weight: 900; }
-
 .all_document_wrapper {
   width: 1000px;
   margin: 0 auto; }
+  .all_document_wrapper .defaultText {
+    font-family: Regular;
+    text-align: center;
+    font-size: 25px;
+    padding-top: 50px; }
 
 .pad {
-  padding: 20px 0px 20px 20px; }
+  padding: 40px 0px 20px 20px; }
 
 .document_wrapper {
   padding: 5px 0px 5px 20px; }
@@ -823,6 +822,27 @@ footer {
   border: 1px solid #EBEBEB;
   border-radius: 3px;
   margin-bottom: 10px; }
+  .overhead_container #text_medium_for_course_detail {
+    text-align: center;
+    padding: 0px 0px 50px 0px; }
+  .overhead_container .courseSpecContainer {
+    padding: 10px 0px 10px 0px;
+    border-radius: 3px; }
+  .overhead_container .courseoverviewPill {
+    font-family: Bold;
+    color: #C4C4C4;
+    font-size: 20px;
+    border-bottom: 1px solid #DEDEDE;
+    padding: 10px 0px 10px 0px; }
+  .overhead_container .courseSpecText {
+    font-family: Semibold;
+    color: #4D4D4D;
+    font-size: 18px; }
+  .overhead_container .courseSpecTextDetail {
+    font-family: Regular;
+    color: #C7C7C7;
+    font-size: 17px;
+    padding-top: 10px; }
 
 .per_meeting {
   padding: 5px 0px 5px 0px;
@@ -856,6 +876,7 @@ footer {
     width: 16.7%;
     border-left: none; }
   #schedule_table .time_cell, #day_table .time_cell {
+    font-family: Regular;
     height: 30px;
     width: 10.5%;
     text-align: right;
@@ -865,6 +886,7 @@ footer {
     color: #4A4A4A;
     font-size: 12px; }
   #schedule_table .meeting_cell, #day_table .meeting_cell {
+    font-family: Semibold;
     background-color: #F7F7F7;
     border: 1px solid #D6D6D6;
     z-index: -1;
@@ -884,12 +906,7 @@ footer {
       border-radius: 1px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata, #day_table .meeting_cell .meeting .meeting_metadata {
         text-align: center;
-        cursor: pointer;
-        cursor: hand; }
-  #schedule_table .alt_section, #day_table .alt_section {
-    background-color: #1295d8 !important; }
-  #schedule_table td, #schedule_table th, #day_table td, #day_table th {
-    border: 1px solid #808080; }
+        cursor: pointer; }
 
 #schedule_table tr:nth-child(2n+1) {
   border-bottom: dotted #EBEBEB; }
