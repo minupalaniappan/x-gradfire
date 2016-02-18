@@ -29,7 +29,7 @@ def unique_everseen(iterable, key=None):
             if k not in seen:
                 seen_add(k)
                 yield element
-                
+
 def next_term(term_year, term_month):
     try:
         next_month = next(key for key in const.VALID_SESSIONS.keys() if key > term_month)
@@ -51,3 +51,14 @@ def term_range(start_term, end_term):
     while term < end_term:
         term = next_term(*term)
         yield term
+
+def format_units(units_low, units_hi):
+    if units_low.is_integer():
+        units_low = int(units_low)
+    if units_hi.is_integer():
+        units_hi = int(units_hi)
+
+    if units_low == units_hi:
+        return str(units_low)
+    else:
+        return '{}-{}'.format(units_low, units_hi)

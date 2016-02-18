@@ -354,12 +354,13 @@ def course(term_year=None, term_session=None, subject=None, number=None):
         # TODO return 400 bad req
         pass
 
-    course_detail = get_course_detail(term_year=term_year, term_month=term_month, subject=subject.upper(), number=number.upper())
+    context = template_context(term_year=term_year, term_month=term_month)
+    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper())
     course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
     try:
         return render_template('course.html',
             course=course_detail,
-            **template_context(term_year=term_year, term_month=term_month))
+            **context)
     except StopIteration:
         # TODO return 404
         pass

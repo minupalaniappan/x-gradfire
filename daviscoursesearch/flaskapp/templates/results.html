@@ -86,11 +86,7 @@
 							{{ course['title'] }}
 						 {% endif %}</a>
 					<p class = "text-small">
-						{% if course['units_low'] == course['units_hi'] %}
-							{{ course['units_low'] }} units
-						{% else %}
-							{{ course['units_low'] }} - {{ course['units_hi'] }} units
-						{% endif %}
+						{{ course['units_frmt'] }} units
 						{{ 'Major'|safe if course['student_major_hard_req'] }}
 						{{ 'Major Option'|safe if course['student_major_option'] }}
 						{{ 'GE'|safe if course['student_unsatisfied_ge'] }}

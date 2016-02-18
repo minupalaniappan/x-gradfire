@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
+from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
 from flask import url_for
@@ -195,6 +196,7 @@ def course_query(query, *args, **kwargs):
     except KeyError:
       pass
 
+    course['units_frmt'] = utils.format_units(course['units_low'], course['units_hi'])
     course['url'] = url_for('course', term_year=course['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(course['term_month'])], subject=course['subject'], number=course['number'])
     courses.append(course)
 
