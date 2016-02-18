@@ -28,66 +28,66 @@
   display: table-cell;
   .text-small {
     display: inline-block;
-    margin-right: 5px; 
+    margin-right: 5px;
     vertical-align: bottom;
     text-align: right;
   }
-  padding: 0px 0px 5px 0px; 
+  padding: 0px 0px 5px 0px;
   height: 100%;
   width: 100%;
   box-sizing: border-box;
   position: relative;
 }
 #course_sections{
-  padding: 8px 0px 12px 0px; 
-  border-bottom: $border-low; 
+  padding: 8px 0px 12px 0px;
+  border-bottom: $border-low;
   .sec_ctr {
-    width: 49%; 
-    border-bottom: $border-low; 
-    padding: 5px 0px 5px 0px; 
+    width: 49%;
+    border-bottom: $border-low;
+    padding: 5px 0px 5px 0px;
     .text-small {
       display: inline-block;
-      margin-right: 5px; 
-      font-size: 13px; 
+      margin-right: 5px;
+      font-size: 13px;
     }
   }
   ul > li {
-    width: 180px; 
-    display: inline-block; 
+    width: 180px;
+    display: inline-block;
   }
 }
 #enrollment{
-  padding: 8px 0px 8px 0px; 
+  padding: 8px 0px 8px 0px;
   border-bottom: $border-low;
-  text-align: center; 
+  text-align: center;
 }
-#instructor_analytics{
+#grades{
   padding: 8px 0px 12px 0px;
   .selectform, #select_teacher_per_term_data, #per_term_data{
-    width: 150px; 
+    width: 150px;
   }
   p {
-    text-align: center; 
+    text-align: center;
   }
   .canvas_map, .canvas_map_2 {
-    padding: 5px 0px 5px 0px; 
-    width: 45%; 
+    padding: 5px 0px 5px 0px;
+    width: 45%;
     display:inline-block;
-    vertical-align: middle; 
+    vertical-align: middle;
     p {
-      text-align: left; 
-      display: inline-block; 
+      text-align: left;
+      display: inline-block;
       width: 45%;
-      margin-bottom: 10px; 
+      margin-bottom: 10px;
     }
   }
   .canvas_map_2 {
-    padding: 5px 0px 5px 80px; 
+    padding: 5px 0px 5px 80px;
   }
   .select_container {
-    width: 350px; 
-    margin: 0 auto; 
-    padding: 5px 0px 5px 0px; 
+    width: 350px;
+    margin: 0 auto;
+    padding: 5px 0px 5px 0px;
   }
   .selectform {
     display: inline-block;
@@ -97,5 +97,5 @@
   cursor: pointer;
 }
 #enrollment_canvas {
-  width: 100%; 
+  width: 100%;
 }

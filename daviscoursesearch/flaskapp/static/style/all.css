@@ -403,7 +403,7 @@ footer {
     font-family: Semibold;
     font-size: 14px;
     background-color: #F06576;
-    margin: 30px 0px 0px 30px; }
+    margin-top: 30px; }
 #page_index #main {
   overflow-x: auto;
   margin: 0px;
@@ -429,9 +429,9 @@ footer {
       background-color: white;
       padding: 10px;
       display: inline-block;
-      vertical-align: text-top; }
+      vertical-align: text-top;
+      text-align: center; }
       #page_index #featurebanner div .ftrcontainer .header-medium {
-        text-align: left;
         font-size: 15px;
         color: #737373;
         width: 195px; }
@@ -555,29 +555,29 @@ footer {
   border-bottom: 1px solid #ddd;
   text-align: center; }
 
-#instructor_analytics {
+#grades {
   padding: 8px 0px 12px 0px; }
-  #instructor_analytics .selectform, #instructor_analytics #select_teacher_per_term_data, #instructor_analytics #per_term_data {
+  #grades .selectform, #grades #select_teacher_per_term_data, #grades #per_term_data {
     width: 150px; }
-  #instructor_analytics p {
+  #grades p {
     text-align: center; }
-  #instructor_analytics .canvas_map, #instructor_analytics .canvas_map_2 {
+  #grades .canvas_map, #grades .canvas_map_2 {
     padding: 5px 0px 5px 0px;
     width: 45%;
     display: inline-block;
     vertical-align: middle; }
-    #instructor_analytics .canvas_map p, #instructor_analytics .canvas_map_2 p {
+    #grades .canvas_map p, #grades .canvas_map_2 p {
       text-align: left;
       display: inline-block;
       width: 45%;
       margin-bottom: 10px; }
-  #instructor_analytics .canvas_map_2 {
+  #grades .canvas_map_2 {
     padding: 5px 0px 5px 80px; }
-  #instructor_analytics .select_container {
+  #grades .select_container {
     width: 350px;
     margin: 0 auto;
     padding: 5px 0px 5px 0px; }
-  #instructor_analytics .selectform {
+  #grades .selectform {
     display: inline-block; }
 
 .update_added_courses {

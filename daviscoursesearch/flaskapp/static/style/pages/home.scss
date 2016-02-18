@@ -2,11 +2,11 @@ $header-height: 45px;
 #page_index {
   #herobanner {
       position: relative;
-      background-color: #5EC0E0; 
-      padding: 60px 20px 60px 20px; 
+      background-color: #5EC0E0;
+      padding: 60px 20px 60px 20px;
       text-align: center;
     .pbanner {
-      padding-top: 50px; 
+      padding-top: 50px;
       margin: 0 auto;
       .header-large {
         font-size: 45px;
@@ -19,26 +19,26 @@ $header-height: 45px;
     }
     input[type="text"] {
       width: 400px;
-      border: none; 
-      padding: 10px 15px 10px 15px; 
-      font-family: Regular; 
-      font-size: 21px; 
+      border: none;
+      padding: 10px 15px 10px 15px;
+      font-family: Regular;
+      font-size: 21px;
 
     }
     input[type="submit"] {
-      font-family: Regular; 
-      font-size: 21px; 
-      padding: 10px 15px 10px 15px; 
-      margin-left: -10px; 
-      background-color: #50E3C2; 
-      border-radius: 2px; 
+      font-family: Regular;
+      font-size: 21px;
+      padding: 10px 15px 10px 15px;
+      margin-left: -10px;
+      background-color: #50E3C2;
+      border-radius: 2px;
     }
     #accountcreation {
-      color: white; 
-      font-family: Semibold; 
-      font-size: 14px; 
-      background-color: #F06576; 
-      margin: 30px 0px 0px 30px;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      background-color: #F06576;
+      margin-top: 30px;
     }
   }
   #main {
@@ -51,63 +51,63 @@ $header-height: 45px;
     display: none
   }
   #featurebanner {
-    background-color: #EFEFEF; 
+    background-color: #EFEFEF;
     text-align: center;
     div {
-      padding: 30px 0px 30px 0px; 
-      width: 1000px; 
-      margin: 0 auto; 
+      padding: 30px 0px 30px 0px;
+      width: 1000px;
+      margin: 0 auto;
       .header-small {
-        font-size: 25px; 
-        font-family: Regular; 
-        color: #989898; 
-        padding: 20px 0px 20px 0px; 
+        font-size: 25px;
+        font-family: Regular;
+        color: #989898;
+        padding: 20px 0px 20px 0px;
       }
       .ftrcontainer {
-        width: 210px; 
-        border: 1px solid #E1E1E1; 
-        background-color: white; 
-        padding: 10px; 
-        display: inline-block; 
-        vertical-align: text-top; 
+        width: 210px;
+        border: 1px solid #E1E1E1;
+        background-color: white;
+        padding: 10px;
+        display: inline-block;
+        vertical-align: text-top;
+        text-align: center;
         .header-medium {
-          text-align: left; 
-          font-size: 15px; 
-          color: #737373; 
-          width: 195px; 
+          font-size: 15px;
+          color: #737373;
+          width: 195px;
         }
         img {
-          padding: 10px 0px 10px 0px; 
+          padding: 10px 0px 10px 0px;
         }
         .btnViewMode {
           p {
-            color: #4A4A4A; 
+            color: #4A4A4A;
           }
-          font-family: Regular; 
+          font-family: Regular;
           background-color: #E9F3FF;
           border: 1px solid #62A0E8;
-          border-radius: 2px; 
-          margin: 20px 0px 10px 0px; 
+          border-radius: 2px;
+          margin: 20px 0px 10px 0px;
         }
       }
     }
     div:first-child {
-      border-bottom: 1px solid #DBDBDB; 
+      border-bottom: 1px solid #DBDBDB;
     }
   }
   #createaccountbanner {
-    padding: 25px 0px 25px 0px; 
-    text-align: center; 
+    padding: 25px 0px 25px 0px;
+    text-align: center;
     button {
-      border: none; 
-      background-color: #93E43B; 
-      padding: 15px; 
-      border-radius: 2px; 
+      border: none;
+      background-color: #93E43B;
+      padding: 15px;
+      border-radius: 2px;
       p {
-        color: white; 
+        color: white;
         font-family: Semibold;
-        font-size: 15px; 
-      } 
+        font-size: 15px;
+      }
     }
   }
 }
