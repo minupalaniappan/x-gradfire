@@ -513,14 +513,19 @@ footer {
 #course_summary {
   width: 50%;
   box-sizing: border-box;
-  display: table-cell; }
-  #course_summary .header-medium, #course_summary .form-header-small {
+  display: table-cell;
+  position: relative;
+  vertical-align: top; }
+  #course_summary #description {
     display: inline-block; }
 
 #course_meta_container {
-  position: absolute;
-  bottom: 0;
-  right: 0; }
+  height: 100%; }
+
+.course_meta {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: bottom; }
 
 #course_meta {
   display: table-cell;
@@ -530,10 +535,14 @@ footer {
   box-sizing: border-box;
   position: relative; }
   #course_meta #prerequisites {
-    margin-bottom: 5px; }
+    padding-bottom: 5px;
+    height: auto; }
+    #course_meta #prerequisites p {
+      display: inline-block;
+      height: auto; }
   #course_meta div {
     text-align: right; }
-  #course_meta .text-small {
+  #course_meta .course_meta {
     display: inline-block;
     margin-right: 5px;
     vertical-align: bottom; }
