@@ -10,13 +10,18 @@
 @font-face {font-family: SemiboldItalic; src: url(../fonts/OpenSans-SemiboldItalic.ttf);}
 @font-face {font-family: LogoRegular; src: url(../fonts/Montserrat-Regular.ttf);}
 @font-face {font-family: LogoBold; src: url(../fonts/Montserrat-Bold.ttf);}
+input:focus, select:focus, button:focus  { outline: none; }
+input[type="submit"] { border: none; }
+
 $border-low: 1px solid $header-border-low;
 $border-low-shadow: 0 3px 2px -2px $form-border-shadow;
 $border-form: 1px solid $form-border;
 $border-button-low: 2px solid $form-button-border-low;
-input:focus { outline: none; }
-select:focus { outline: none; }
-input[type="submit"] { border: none; }
+
+.logopt1, .logopt2 {
+	
+}
+
 
 .logopt1 {
 	font-family: LogoRegular; 
