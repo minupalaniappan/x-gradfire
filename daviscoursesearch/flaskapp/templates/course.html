@@ -26,19 +26,26 @@
       </div>
   </li>
 {% endmacro %}
+<div id="course_title">
+  <p class="header-medium">{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
+  <p class="form-header-small">({{ course['title'] }})</p>
+</div>
 <div id="course_info_container">
   <section id="course_summary">
-    <p class="header-medium">{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
-    <p class="form-header-small">({{ course['title'] }})</p>
     <p class="text-medium">{{ course['description'] }}</p>
   </section>
   <section id="course_meta">
     <div id="course_meta_container">
-      <p class="text-small">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
-      <p class = "text-small">{{ course['total_max_enrollment'] }} seats</p>
-      <p class = "text-small">{{ course['units_frmt'] }} units</p>
-      <a class = "text-small">{{ course['ge_areas']|length }} fulfillment(s)</a>
-      <p class = "text-small">{{ course['sections']|length }} sections</p>
+      <div id="prerequisites">
+        <p class="text-small">Prerequisites: {{ course['prerequisites'] }}</p>
+      </div>
+      <div>
+        <p class="text-small">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
+        <p class = "text-small">{{ course['total_max_enrollment'] }} seats</p>
+        <p class = "text-small">{{ course['units_frmt'] }} units</p>
+        <a class = "text-small">{{ course['ge_areas']|length }} fulfillment(s)</a>
+        <p class = "text-small">{{ course['sections']|length }} sections</p>
+      </div>
     </div>
   </section>
 </div>

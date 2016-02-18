@@ -129,7 +129,7 @@ input[type="submit"] {
 .form-header-small {
   font-family: Light;
   font-size: 17px;
-  color: #E3E3E3;
+  color: #AFAEAE;
   font-weight: 100; }
 
 .link-large {
@@ -507,6 +507,9 @@ footer {
   overflow: hidden;
   padding-bottom: 5px; }
 
+#course_title * {
+  display: inline-block; }
+
 #course_summary {
   width: 50%;
   box-sizing: border-box;
@@ -526,11 +529,14 @@ footer {
   width: 100%;
   box-sizing: border-box;
   position: relative; }
+  #course_meta #prerequisites {
+    margin-bottom: 5px; }
+  #course_meta div {
+    text-align: right; }
   #course_meta .text-small {
     display: inline-block;
     margin-right: 5px;
-    vertical-align: bottom;
-    text-align: right; }
+    vertical-align: bottom; }
 
 #course_sections {
   padding: 8px 0px 12px 0px;
