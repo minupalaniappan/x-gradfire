@@ -278,6 +278,49 @@ def calculate_ge_progress(units_and_ge_areas):
 
   return area_totals
 
+def _progress_color(completion):
+    if completion < 0.25:
+        color = '#bc0000'
+    elif completion < 0.5:
+        color = '#ffa800'
+    elif completion < 0.75:
+        color = '#ccff00'
+    elif completion < 1:
+        color = '#90ff00'
+    elif completion == 1:
+        color = '#00ab00'
+    return color
+
+def ge_completion_by_area(user_id):
+  ge_req_progress = units_completed_by_ge_area(user_id)
+
+  for area, units in ge_req_progress.items():
+    min_units = const.AREA_MINIMUMS[area]
+    try:
+        min_units = min_units[0]
+    except TypeError:
+        pass
+    completion = float(units) / float(min_units)
+    if completion > 1:
+        completion = 1
+    ge_req_progress[area] = {'units': units, 'min': min_units, 'completion': completion, 'color': _progress_color(completion)}
+
+  return ge_req_progress
+
+def major_completion_by_major_id(user_id):
+  major_progress_by_id = student_major_completion(user_id)
+  for major_id, progress in major_progress_by_id.items():
+      completed, total = progress
+      if total > 0:
+          completion = completed / total
+          if completion > 1:
+              completion = 1
+      else:
+          completion = 0
+      major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
+
+  return major_progress_by_id
+
 def _ge_completion_initial_sum(units_and_ge_areas):
   """
   Returns tuple (

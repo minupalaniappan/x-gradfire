@@ -3,7 +3,7 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, get_instructor_by_id
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
@@ -356,6 +356,11 @@ def course(term_year=None, term_session=None, subject=None, number=None):
 
     context = template_context(term_year=term_year, term_month=term_month)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper())
+    if context['user_meta']:
+        course_detail['impacted_areas'] = impacted_areas_for_course(context['user_meta']['id'], course_detail)
+        context['student_completion'] = ge_completion_by_area(session['user_id'])
+        context['student_completion']['json'] = json.dumps(context['student_completion'])
+
     course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
     try:
         return render_template('course.html',
@@ -404,49 +409,15 @@ def transcript_upload():
             # TODO log me + transcript text
         return redirect(url_for('profile', ))
 
-def _progress_color(completion):
-    if completion < 0.25:
-        color = '#bc0000'
-    elif completion < 0.5:
-        color = '#ffa800'
-    elif completion < 0.75:
-        color = '#ccff00'
-    elif completion < 1:
-        color = '#90ff00'
-    elif completion == 1:
-        color = '#00ab00'
-    return color
-
 @app.route("/profile")
 @auth_required
 def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
-    ge_req_progress = units_completed_by_ge_area(session['user_id'])
+    ge_req_progress = ge_completion_by_area(session['user_id'])
 
-    for area, units in ge_req_progress.items():
-        min_units = const.AREA_MINIMUMS[area]
-        try:
-            min_units = min_units[0]
-        except TypeError:
-            pass
-        completion = float(units) / float(min_units)
-        if completion > 1:
-            completion = 1
-        ge_req_progress[area] = {'units': units, 'min': min_units, 'completion': completion, 'color': _progress_color(completion)}
-
-
-    major_progress_by_id = student_major_completion(session['user_id'])
-    for major_id, progress in major_progress_by_id.items():
-        completed, total = progress
-        if total > 0:
-            completion = completed / total
-            if completion > 1:
-                completion = 1
-        else:
-            completion = 0
-        major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
+    major_progress_by_id = major_completion_by_major_id(session['user_id'])
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
