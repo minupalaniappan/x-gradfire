@@ -45,6 +45,10 @@
 					<a href="{{ url_toggle_filter('ud', default=True) }}" class = "text-small">Upper Division</a>
 				</div>
 				<div>
+					{{ filter_checkbox('pnp') }}
+					<a href="{{ url_toggle_filter('pnp') }}" class = "text-small">Pass / No Pass</a>
+				</div>
+				<div>
 					{% if courses_ge_areas %}
 						<p class = "header-small">GE Areas</p>
 					{% endif %}

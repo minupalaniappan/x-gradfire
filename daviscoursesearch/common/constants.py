@@ -1,6 +1,7 @@
 from collections import OrderedDict
 from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
+from enum import Enum
 
 COURSES_PER_PAGE = 15
 ACTIVE_TERM = (2016, 3) # default term for search
@@ -375,5 +376,12 @@ GRADE_ORDER_BY_LETTER = [
   ('NP', 15)
 ]
 GRADE_ORDER_BY_LETTER = OrderedDict(GRADE_ORDER_BY_LETTER)
+
+LETTER_GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F']
+PASS_NO_PASS = ['P', 'NP']
+
+class GradeModes(Enum):
+    PASS_NO_PASS = 'pnp'
+    LETTER_GRADING = 'ltr'
 
 SCHEDULE_DAYS = ['M', 'T', 'W', 'R', 'F']
