@@ -603,13 +603,13 @@ footer {
       vertical-align: middle; }
 
 #progress_card {
-  width: 960px; }
+  width: 960px;
+  margin: 0 auto; }
   #progress_card .subject_card {
     width: 450px;
     display: inline-block;
-    padding: 20px 0px 20px 0px;
-    margin: 0px 20px 0px 0px;
-    border-bottom: 1px solid #ccc; }
+    padding: 5px 0px 5px 0px;
+    margin: 5px; }
     #progress_card .subject_card .header-medium {
       font-size: 15px; }
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
@@ -622,7 +622,7 @@ footer {
     #progress_card .subject_card .not_complete {
       color: #CC2543; }
     #progress_card .subject_card canvas {
-      width: 200px; }
+      width: 150px; }
 
 .submit {
   border-bottom: 2px solid #004f58;
