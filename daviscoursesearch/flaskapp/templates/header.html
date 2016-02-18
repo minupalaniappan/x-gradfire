@@ -14,7 +14,7 @@
   <header>
     <div id="header_frame">
         <div id="branding">
-          <h1 id="home" class = "brand"><a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">discourse</a></h1>
+          <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}"><p class = "logopt1">dis<span class = "logopt2">course</span></p></a>
         </div>
         <div id="search">
           <form id="searchform" action="/search">
@@ -39,8 +39,8 @@
               <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}
-              <a class = "nav_bar" id="login" href="/login"><p class = "text-medium">Login</p></a>
-              <a class = "nav_bar" id="signup" href="/signup"><p class = "text-medium">Create Account</p></a>
+              <a class = "nav_bar" href="/login"><p id="login">Login</p></a>
+              <a class = "nav_bar" href="/signup"><p id="signup">Create Account</p></a>
           {% endif %}
           <div id = "schedule_container">
               <div class = "arrow-up"></div>

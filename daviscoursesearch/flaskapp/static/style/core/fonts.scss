@@ -2,99 +2,87 @@
   font-size: ($sizeValue * 10) + px;
   font-size: $sizeValue + rem;
 }
-@font-face {font-family: Helvetic-Neue; src: url(../fonts/HelveticaNeue.ttf);}
-$common-font-family: 'Helvetic-Neue', Helvetica, Arial, sans-serif !default;
-body {
-	font-family: $common-font-family;
-}
+@font-face {font-family: Bold; src: url(../fonts/OpenSans-Bold.ttf);}
+@font-face {font-family: BoldItalic; src: url(../fonts/OpenSans-BoldItalic.ttf);}
+@font-face {font-family: ExtraBold; src: url(../fonts/OpenSans-ExtraBold.ttf);}
+@font-face {font-family: ExtraBoldItalic; src: url(../fonts/OpenSans-ExtraBoldItalic.ttf);}
+@font-face {font-family: Italic; src: url(../fonts/OpenSans-Italic.ttf);}
+@font-face {font-family: Light; src: url(../fonts/OpenSans-Light.ttf);}
+@font-face {font-family: LightItalic; src: url(../fonts/OpenSans-LightItalic.ttf);}
+@font-face {font-family: Regular; src: url(../fonts/OpenSans-Regular.ttf);}
+@font-face {font-family: Semibold; src: url(../fonts/OpenSans-Semibold.ttf);}
+@font-face {font-family: SemiboldItalic; src: url(../fonts/OpenSans-SemiboldItalic.ttf);}
+@font-face {font-family: LogoRegular; src: url(../fonts/Montserrat-Regular.ttf);}
+@font-face {font-family: LogoBold; src: url(../fonts/Montserrat-Bold.ttf);}
 $border-low: 1px solid $header-border-low;
 $border-low-shadow: 0 3px 2px -2px $form-border-shadow;
 $border-form: 1px solid $form-border;
 $border-button-low: 2px solid $form-button-border-low;
-a { color: $branding-color; }
 input:focus { outline: none; }
 select:focus { outline: none; }
 input[type="submit"] { border: none; }
-.brand{
-	font-family: $common-font-family;
-	color: $branding-color;
-	font-size: 25px;
-	font-weight: 900;
+
+.logopt1 {
+	font-family: LogoRegular; 
+	font-size: 23px; 
+	color: #1F1F1F; 
+}
+.logopt2 {
+	font-family: LogoBold; 
+	font-size: 23px; 
+	color: #5AA3E8; 
 }
 .header-large{
-	font-family: $common-font-family;
+	font-family: Bold; 
 	font-size: 24px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 900;
 	color: $text-large-header;
     line-height: 1.4;
 }
 .header-medium{
-	font-family: $common-font-family;
+	font-family: Semibold; 
 	font-size: 21px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 700;
 	color: $text-med-header;
     line-height: 1.4;
 }
 .header-small{
-	font-family: $common-font-family;
+	font-family: Regular; 
 	font-size: 15px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 700;
 	color: $text-header;
     line-height: 1.4;
 }
 .form-header-small {
+	font-family: Light; 
 	font-size: 17px;
    	color: $text-general-light;
    	font-weight: 100;
 }
 .link-large{
-	font-family: $common-font-family;
+	font-family: Semibold; 
 	font-size: 17px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 800;
 	color: $links;
 	line-height: 1.4;
 }
 .link-brand{
-	font-family: $common-font-family;
-	font-size: 15px;
-	font-style: normal;
-	font-variant: normal;
+	font-family: Bold; 
 	font-weight: 600;
 	color: $branding-color;
 	margin-right: 15px;
 }
 .text-large{
-	font-family: $common-font-family;
+	font-family: Semibold; 
 	font-size: 17px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 600;
 	color: $text-large;
 	line-height: 1.4;
 }
 .text-medium{
-	font-family: $common-font-family;
+	font-family: Regular; 
 	font-size: 15px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 500;
 	color: $text-medium;
 	line-height: 1.4;
 }
 .text-small{
-	font-family: $common-font-family;
+	font-family: Light; 
 	font-size: 14px;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 200;
 	color: $text-small;
 	line-height: 1.4;
 }
@@ -109,7 +97,7 @@ input[type="submit"] { border: none; }
     border: 1px solid #e2e2e2;
     box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
     padding: 10px;
-    font-family: $common-font-family;
+    font-family: Regular;
     font-size: 14px;
 }
 .selectform {

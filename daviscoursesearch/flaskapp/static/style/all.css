@@ -54,14 +54,41 @@ a {
   clear: both; }
 
 @font-face {
-  font-family: Helvetic-Neue;
-  src: url(../fonts/HelveticaNeue.ttf); }
-body {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif; }
-
-a {
-  color: #0075B1; }
-
+  font-family: Bold;
+  src: url(../fonts/OpenSans-Bold.ttf); }
+@font-face {
+  font-family: BoldItalic;
+  src: url(../fonts/OpenSans-BoldItalic.ttf); }
+@font-face {
+  font-family: ExtraBold;
+  src: url(../fonts/OpenSans-ExtraBold.ttf); }
+@font-face {
+  font-family: ExtraBoldItalic;
+  src: url(../fonts/OpenSans-ExtraBoldItalic.ttf); }
+@font-face {
+  font-family: Italic;
+  src: url(../fonts/OpenSans-Italic.ttf); }
+@font-face {
+  font-family: Light;
+  src: url(../fonts/OpenSans-Light.ttf); }
+@font-face {
+  font-family: LightItalic;
+  src: url(../fonts/OpenSans-LightItalic.ttf); }
+@font-face {
+  font-family: Regular;
+  src: url(../fonts/OpenSans-Regular.ttf); }
+@font-face {
+  font-family: Semibold;
+  src: url(../fonts/OpenSans-Semibold.ttf); }
+@font-face {
+  font-family: SemiboldItalic;
+  src: url(../fonts/OpenSans-SemiboldItalic.ttf); }
+@font-face {
+  font-family: LogoRegular;
+  src: url(../fonts/Montserrat-Regular.ttf); }
+@font-face {
+  font-family: LogoBold;
+  src: url(../fonts/Montserrat-Bold.ttf); }
 input:focus {
   outline: none; }
 
@@ -71,86 +98,67 @@ select:focus {
 input[type="submit"] {
   border: none; }
 
-.brand {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-  color: #0075B1;
-  font-size: 25px;
-  font-weight: 900; }
+.logopt1 {
+  font-family: LogoRegular;
+  font-size: 23px;
+  color: #1F1F1F; }
+
+.logopt2 {
+  font-family: LogoBold;
+  font-size: 23px;
+  color: #5AA3E8; }
 
 .header-large {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Bold;
   font-size: 24px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 900;
   color: #616161;
   line-height: 1.4; }
 
 .header-medium {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Semibold;
   font-size: 21px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 700;
   color: #454545;
   line-height: 1.4; }
 
 .header-small {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Regular;
   font-size: 15px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 700;
   color: #2B2B2B;
   line-height: 1.4; }
 
 .form-header-small {
+  font-family: Light;
   font-size: 17px;
   color: #E3E3E3;
   font-weight: 100; }
 
 .link-large {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Semibold;
   font-size: 17px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 800;
   color: #2b6dad;
   line-height: 1.4; }
 
 .link-brand {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
-  font-size: 15px;
-  font-style: normal;
-  font-variant: normal;
+  font-family: Bold;
   font-weight: 600;
   color: #0075B1;
   margin-right: 15px; }
 
 .text-large {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Semibold;
   font-size: 17px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 600;
   color: #333;
   line-height: 1.4; }
 
 .text-medium {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Regular;
   font-size: 15px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 500;
   color: #818181;
   line-height: 1.4; }
 
 .text-small {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Light;
   font-size: 14px;
-  font-style: normal;
-  font-variant: normal;
-  font-weight: 200;
   color: #999;
   line-height: 1.4; }
 
@@ -165,7 +173,7 @@ input[type="submit"] {
   border: 1px solid #e2e2e2;
   box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
   padding: 10px;
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
+  font-family: Regular;
   font-size: 14px; }
 
 .selectform {
@@ -247,32 +255,34 @@ body, html {
   overflow-y: scroll; }
 
 header {
-  line-height: 65px;
-  padding: 0px 20px 0px 20px;
+  line-height: 45px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
-  border-top: 3px solid #0075B1;
   z-index: 99;
   position: fixed;
   width: 100%;
   background-color: white; }
   header #header_frame {
-    line-height: 65px;
+    line-height: 45px;
     width: 1000px;
     margin: 0 auto; }
 
 #branding {
+  padding: 5px 0px 5px 0px;
   float: left;
-  width: 10.83333%;
-  vertical-align: middle;
-  line-height: 65px; }
+  line-height: 45px;
+  width: 10.83333%; }
   #branding h1 {
     margin: 0; }
     #branding h1 a {
       font-size: inherit;
       color: #0075B1; }
+  #branding img {
+    width: 100px; }
 
 #search {
+  padding: 5px 0px 5px 0px;
+  margin-left: 20px;
   width: 41.66667%;
   float: left; }
   #search #query_input_container {
@@ -295,18 +305,30 @@ header {
       outline: none; }
 
 #user_actions {
+  padding: 5px 0px 5px 0px;
   min-width: 235px;
   float: right;
   position: relative;
   text-align: right; }
   #user_actions .nav_bar {
-    margin-right: 25px;
+    margin-right: 15px;
     cursor: pointer; }
     #user_actions .nav_bar p {
       display: inline-block;
       padding-left: 10px;
-      font-weight: bold;
-      color: #0075B1; }
+      color: #0075B1;
+      font-family: Semibold; }
+    #user_actions .nav_bar #login {
+      font-family: Regular;
+      font-size: 15px;
+      color: #5E5E5E; }
+    #user_actions .nav_bar #signup {
+      font-family: Semibold;
+      font-size: 15px;
+      color: white;
+      background-color: #50E3C2;
+      border-radius: 2px;
+      padding: 0px 13px 0px 13px; }
   #user_actions img {
     width: 20px;
     height: 20px;
@@ -324,8 +346,8 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  max-width: 1000px;
-  padding-top: 65px; }
+  padding-top: 45px;
+  max-width: 1000px; }
 
 footer {
   border-top: 1px solid #CFCFCF;
@@ -333,10 +355,12 @@ footer {
   left: 0;
   position: relative;
   width: 100%;
-  bottom: 0px;
-  padding-top: 10px; }
+  bottom: 0px; }
   footer p {
-    text-align: center; }
+    text-align: center;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    font-family: Regular; }
 
 #sitemap {
   color: #999; }
@@ -349,47 +373,92 @@ footer {
 
 #page_index #herobanner {
   position: relative;
-  min-height: 90vh;
-  overflow: hidden;
-  border-top: 4px solid #f50;
-  background-color: #666;
-  background-position: center center;
-  text-align: center;
-  background: url("/static/imgs/demo_splash.jpg") no-repeat;
-  background-size: cover;
-  background-position: center center; }
+  background-color: #5EC0E0;
+  padding: 60px 20px 60px 20px;
+  text-align: center; }
   #page_index #herobanner .pbanner {
-    margin: 0 auto;
-    padding: 10px;
-    margin-top: 80px; }
+    padding-top: 50px;
+    margin: 0 auto; }
     #page_index #herobanner .pbanner .header-large {
       font-size: 45px;
       color: white; }
-  #page_index #herobanner .searchterm {
-    width: 700px;
-    margin: 0 auto;
-    border-radius: 3px;
-    padding: 10px 0px 10px 0px;
-    background-color: rgba(0, 0, 0, 0.6);
-    margin-top: 30px; }
   #page_index #herobanner .header-medium {
     font-weight: normal;
     color: #FFFFFF; }
   #page_index #herobanner input[type="text"] {
-    width: 75%; }
-  #page_index #herobanner .submit {
-    margin-top: 0px; }
-  #page_index #herobanner .colorshift {
-    background-color: #F04152;
-    margin-top: 30px; }
+    width: 400px;
+    border: none;
+    padding: 10px 15px 10px 15px;
+    font-family: Regular;
+    font-size: 21px; }
+  #page_index #herobanner input[type="submit"] {
+    font-family: Regular;
+    font-size: 21px;
+    padding: 10px 15px 10px 15px;
+    margin-left: -10px;
+    background-color: #50E3C2;
+    border-radius: 2px; }
+  #page_index #herobanner #accountcreation {
+    color: white;
+    font-family: Semibold;
+    font-size: 14px;
+    background-color: #F06576;
+    margin: 30px 0px 0px 30px; }
 #page_index #main {
   overflow-x: auto;
   margin: 0px;
   z-index: 50;
-  max-width: none;
-  padding-top: 65px; }
+  max-width: none; }
 #page_index #search {
   display: none; }
+#page_index #featurebanner {
+  background-color: #EFEFEF;
+  text-align: center; }
+  #page_index #featurebanner div {
+    padding: 30px 0px 30px 0px;
+    width: 1000px;
+    margin: 0 auto; }
+    #page_index #featurebanner div .header-small {
+      font-size: 25px;
+      font-family: Regular;
+      color: #989898;
+      padding: 20px 0px 20px 0px; }
+    #page_index #featurebanner div .ftrcontainer {
+      width: 210px;
+      border: 1px solid #E1E1E1;
+      background-color: white;
+      padding: 10px;
+      display: inline-block;
+      vertical-align: text-top; }
+      #page_index #featurebanner div .ftrcontainer .header-medium {
+        text-align: left;
+        font-size: 15px;
+        color: #737373;
+        width: 195px; }
+      #page_index #featurebanner div .ftrcontainer img {
+        padding: 10px 0px 10px 0px; }
+      #page_index #featurebanner div .ftrcontainer .btnViewMode {
+        font-family: Regular;
+        background-color: #E9F3FF;
+        border: 1px solid #62A0E8;
+        border-radius: 2px;
+        margin: 20px 0px 10px 0px; }
+        #page_index #featurebanner div .ftrcontainer .btnViewMode p {
+          color: #4A4A4A; }
+  #page_index #featurebanner div:first-child {
+    border-bottom: 1px solid #DBDBDB; }
+#page_index #createaccountbanner {
+  padding: 25px 0px 25px 0px;
+  text-align: center; }
+  #page_index #createaccountbanner button {
+    border: none;
+    background-color: #93E43B;
+    padding: 15px;
+    border-radius: 2px; }
+    #page_index #createaccountbanner button p {
+      color: white;
+      font-family: Semibold;
+      font-size: 15px; }
 
 #results_content {
   width: 814px; }
@@ -722,7 +791,6 @@ footer {
 
 /* dynamic CSS for main.js */
 .meeting_section {
-  font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
   font-weight: 900; }
 
 .all_document_wrapper {
@@ -739,7 +807,6 @@ footer {
   display: block; }
   .main_header_container .sticky_header_font {
     padding-bottom: 10px;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     color: #4D4D4D;
     font-size: 25px;
     display: inline-block; }
@@ -784,7 +851,6 @@ footer {
   #schedule_table .days_row th, #day_table .days_row th {
     background-color: #F7F7F7;
     border: 1px solid #D6D6D6;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-weight: 900;
     color: #4A4A4A; }
   #schedule_table th:first-child, #day_table th:first-child {
@@ -798,7 +864,6 @@ footer {
     text-align: right;
     background-color: #F7F7F7;
     border: 1px solid #D6D6D6;
-    font-family: "Helvetic-Neue", Helvetica, Arial, sans-serif;
     font-weight: 900;
     color: #4A4A4A;
     font-size: 12px; }
