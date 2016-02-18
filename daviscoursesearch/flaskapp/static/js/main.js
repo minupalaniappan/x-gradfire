@@ -24,9 +24,9 @@ var DCS = {
         newDropDownCourse.className = "wrapper-block";
         newDropDownInnerCourse.className = "inner-wrapper-block";
         courseName.className = "text-medium";
+        courseName.id = "text_medium_for_course_detail"
         delbtn.className = "dropdownunique";
         delbtn.id = "dropdownchange";
-        delbtn.style.color = "#CC301F";
         courseName.textContent = course['subject'] +  " " + course['number'];
         delbtn.textContent = "Remove";
         newDropDownInnerCourse.appendChild(courseName);
@@ -96,13 +96,9 @@ var DCS = {
       var textContainer = document.getElementById('schedule_content');
       var scheduleText = document.getElementsByClassName('header-medium pad');
       var scheduleTextDetail = document.createElement('p');
-      scheduleText[0].style.textAlign = 'center';
-      scheduleText[0].style.fontSize = '25px';
-      scheduleText[0].style.paddingTop = '50px';
+      scheduleText[0].className = 'defaultText'; 
       scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
       scheduleTextDetail.className = 'text-medium';
-      scheduleTextDetail.style.textAlign = 'center';
-      scheduleTextDetail.style.padding = '0px 0px 50px 0px';
       textContainer.appendChild(scheduleTextDetail);
       $('.document_wrapper').remove();
     },
@@ -593,11 +589,7 @@ var DCS = {
       courseOverviewContainerInner.className = "overhead_container";
       var textTitle = document.createElement('p');
       textTitle.textContent = "Your courses";
-      textTitle.style.color = "#C4C4C4";
-      textTitle.style.fontSize = "20px";
-      textTitle.style.borderBottom = "1px solid #DEDEDE";
-      textTitle.style.paddingTop = "10px";
-      textTitle.style.paddingBottom = "10px";
+      textTitle.className = 'courseoverviewPill'; 
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
         var courseSpec = document.createElement('div');
@@ -608,19 +600,14 @@ var DCS = {
         courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' ';
         courseSpecTextCRN.className = 'text-small';
         courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];
-        courseSpecText.style.color = "#4D4D4D";
-        courseSpecText.style.fontSize = "18px";
-        courseSpecText.style.paddingBottom = "5px";
+        courseSpecText.className = "courseSpecText"; 
         courseSpecTextDetail.style.paddingBottom = "5px";
         courseSpecTextDetail.textContent = " Section: " + courses[course]['section'] + " (" + courses[course]['title'] + ") ";
-        courseSpecTextDetail.style.color = "#C7C7C7";
-        courseSpecTextDetail.style.fontSize = "17px";
-        courseSpecText.style.paddingTop = "10px";
+        courseSpecTextDetail.className = 'courseSpecTextDetail'; 
         courseSpec.appendChild(courseSpecText);
         courseSpec.appendChild(courseSpecTextDetail);
         courseSpec.appendChild(courseSpecTextCRN);
-        courseSpec.style.paddingBottom = "10px";
-        courseSpec.style.borderRadius = "3px";
+        courseSpec.className = "courseSpecContainer"; 
         courseOverviewContainerInner.appendChild(courseSpec);
         courseOverviewContainerInner.id = "uniqueFlagger";
       }

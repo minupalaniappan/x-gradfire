@@ -1,13 +1,16 @@
 /* dynamic CSS for main.js */ 
-.meeting_section {
-  font-weight: 900; 
-}
 .all_document_wrapper {
   width: 1000px; 
   margin: 0 auto; 
+  .defaultText {
+    font-family: Regular;
+    text-align: center; 
+    font-size: 25px; 
+    padding-top: 50px; 
+  }
 }
 .pad {
-  padding: 20px 0px 20px 20px; 
+  padding: 40px 0px 20px 20px; 
 }
 .document_wrapper{
   padding: 5px 0px 5px 20px; 
@@ -32,12 +35,38 @@
   }
 }
 .overhead_container {
+  #text_medium_for_course_detail {
+    text-align: center; 
+    padding: 0px 0px 50px 0px; 
+  }
   width:400px;
   margin-left:20px;
   padding:10px;
   border:1px solid #EBEBEB;
   border-radius:3px; 
   margin-bottom: 10px; 
+  .courseSpecContainer { 
+    padding: 10px 0px 10px 0px; 
+    border-radius:3px;
+  }
+  .courseoverviewPill {
+    font-family: Bold; 
+    color:#C4C4C4;
+    font-size:20px;
+    border-bottom:1px solid #DEDEDE;
+    padding:10px 0px 10px 0px;
+  }
+  .courseSpecText {
+    font-family: Semibold;
+    color: #4D4D4D;
+    font-size: 18px;
+  }
+  .courseSpecTextDetail {
+    font-family: Regular;
+    color:#C7C7C7;
+    font-size:17px;
+    padding-top:10px;
+  }
 }
 .per_meeting {
   padding: 5px 0px 5px 0px; 
@@ -79,6 +108,7 @@ $schedule-cell-padding: 10px;
   }
 
   .time_cell {
+    font-family: Regular; 
     height: 30px;
     width: 10.5%;
     text-align: right;
@@ -90,6 +120,7 @@ $schedule-cell-padding: 10px;
   }
 
   .meeting_cell {
+    font-family: Semibold; 
     background-color: #F7F7F7;
     border: 1px solid #D6D6D6;
     z-index: -1;
@@ -100,8 +131,6 @@ $schedule-cell-padding: 10px;
     .meetings_container {
       position: relative;
     }
-
-
     .meeting {
       z-index: 2;
       background-color: rgba($uc-blue, 0.1);
@@ -113,17 +142,8 @@ $schedule-cell-padding: 10px;
       .meeting_metadata {
         text-align: center;
         cursor: pointer; 
-        cursor: hand;
       }
     }
-  }
-
-  .alt_section {
-    background-color: $uc-blue !important;
-  }
-
-  td, th {
-    border: 1px solid $title-light;
   }
 }
 #schedule_table tr:nth-child(2n+1) {
