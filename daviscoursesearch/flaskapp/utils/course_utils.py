@@ -132,7 +132,10 @@ def sections_for_query(query, *args, **kwargs):
     del section['title_desc_tsv']
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
-    section['url'] = url_for('course', term_year=section['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
+    try:
+      section['url'] = url_for('course', term_year=section['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
+    except RuntimeError:
+      pass
 
   return sections
 
@@ -406,7 +409,7 @@ def match_course_number(text):
       else:
         return (number + letters, offset)
 
-      
+
   return (None, -1)
 
 def courses_from_text(text):
