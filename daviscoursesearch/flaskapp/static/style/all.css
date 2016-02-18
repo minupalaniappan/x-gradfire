@@ -95,6 +95,22 @@ input:focus, select:focus, button:focus {
 input[type="submit"] {
   border: none; }
 
+.large, .header-large, .text-large {
+  font-family: Semibold;
+  color: #616161; }
+
+.medium, .header-medium, .text-medium {
+  font-family: Regular;
+  color: #454545; }
+
+.small, .header-small, .form-header-small, .text-small {
+  font-family: Light;
+  color: #2B2B2B; }
+
+.light {
+  font-family: Light;
+  color: #E3E3E3; }
+
 .logopt1 {
   font-family: LogoRegular;
   font-size: 23px;
@@ -106,92 +122,25 @@ input[type="submit"] {
   color: #5AA3E8; }
 
 .header-large {
-  font-family: Bold;
-  font-size: 24px;
-  color: #616161;
-  line-height: 1.4; }
+  font-size: 24px; }
 
 .header-medium {
-  font-family: Semibold;
-  font-size: 21px;
-  color: #454545;
-  line-height: 1.4; }
+  font-size: 21px; }
 
 .header-small {
-  font-family: Regular;
-  font-size: 15px;
-  color: #2B2B2B;
-  line-height: 1.4; }
+  font-size: 15px; }
 
 .form-header-small {
-  font-family: Light;
-  font-size: 17px;
-  color: #E3E3E3;
-  font-weight: 100; }
-
-.link-large {
-  font-family: Semibold;
-  font-size: 17px;
-  color: #2b6dad;
-  line-height: 1.4; }
-
-.link-brand {
-  font-family: Bold;
-  font-weight: 600;
-  color: #0075B1;
-  margin-right: 15px; }
+  font-size: 17px; }
 
 .text-large {
-  font-family: Semibold;
-  font-size: 17px;
-  color: #333;
-  line-height: 1.4; }
+  font-size: 17px; }
 
 .text-medium {
-  font-family: Regular;
-  font-size: 15px;
-  color: #818181;
-  line-height: 1.4; }
+  font-size: 15px; }
 
 .text-small {
-  font-family: Light;
-  font-size: 14px;
-  color: #999;
-  line-height: 1.4; }
-
-.text-errors {
-  color: #d8433d; }
-
-.input-box {
-  border-radius: 1px;
-  box-sizing: border-box;
-  padding-left: 10px;
-  background-color: #f4f4f4;
-  border: 1px solid #e2e2e2;
-  box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
-  padding: 10px;
-  font-family: Regular;
   font-size: 14px; }
-
-.selectform {
-  border-radius: 3px;
-  border: 1px solid #ccc;
-  width: 200px; }
-
-.selectform select {
-  padding: 5px 8px;
-  border: none;
-  background-color: transparent;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none; }
-
-.select_form_container {
-  width: 208px; }
-
-.document_wrapper {
-  float: left;
-  vertical-align: middle; }
 
 #page_login #search, #page_signup #search {
   display: none; }
@@ -364,6 +313,33 @@ footer {
 
 #padded_content, #course_content {
   padding: 20px; }
+
+.input-box {
+  border-radius: 1px;
+  box-sizing: border-box;
+  padding-left: 10px;
+  background-color: #f4f4f4;
+  border: 1px solid #e2e2e2;
+  box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
+  padding: 10px;
+  font-family: Regular;
+  font-size: 14px; }
+
+.selectform {
+  border-radius: 3px;
+  border: 1px solid #ccc;
+  width: 200px; }
+
+.selectform select {
+  padding: 5px 8px;
+  border: none;
+  background-color: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+
+.select_form_container {
+  width: 208px; }
 
 #page_index #herobanner {
   position: relative;
@@ -910,6 +886,10 @@ footer {
 
 #schedule_table tr:nth-child(2n+1) {
   border-bottom: dotted #EBEBEB; }
+
+.document_wrapper {
+  float: left;
+  vertical-align: middle; }
 
 .submit {
   border-bottom: 2px solid #004f58;

@@ -12,17 +12,27 @@
 @font-face {font-family: LogoBold; src: url(../fonts/Montserrat-Bold.ttf);}
 input:focus, select:focus, button:focus  { outline: none; }
 input[type="submit"] { border: none; }
-
 $border-low: 1px solid $header-border-low;
 $border-low-shadow: 0 3px 2px -2px $form-border-shadow;
 $border-form: 1px solid $form-border;
 $border-button-low: 2px solid $form-button-border-low;
 
-.logopt1, .logopt2 {
-	
+.large {
+	font-family: Semibold;
+	color: $text-large-header;
 }
-
-
+.medium {
+	font-family: Regular;
+	color: $text-med-header;  
+}
+.small {
+	font-family: Light;
+	color: $text-header;
+}
+.light {
+	font-family: Light; 
+	color: $text-general-light; 
+}
 .logopt1 {
 	font-family: LogoRegular; 
 	font-size: 23px; 
@@ -34,90 +44,30 @@ $border-button-low: 2px solid $form-button-border-low;
 	color: #5AA3E8; 
 }
 .header-large{
-	font-family: Bold; 
+	@extend .large;
 	font-size: 24px;
-	color: $text-large-header;
-    line-height: 1.4;
 }
 .header-medium{
-	font-family: Semibold; 
+	@extend .medium;
 	font-size: 21px;
-	color: $text-med-header;
-    line-height: 1.4;
 }
 .header-small{
-	font-family: Regular; 
+	@extend .small;
 	font-size: 15px;
-	color: $text-header;
-    line-height: 1.4;
 }
 .form-header-small {
-	font-family: Light; 
+	@extend .small;
 	font-size: 17px;
-   	color: $text-general-light;
-   	font-weight: 100;
-}
-.link-large{
-	font-family: Semibold; 
-	font-size: 17px;
-	color: $links;
-	line-height: 1.4;
-}
-.link-brand{
-	font-family: Bold; 
-	font-weight: 600;
-	color: $branding-color;
-	margin-right: 15px;
 }
 .text-large{
-	font-family: Semibold; 
+	@extend .large;
 	font-size: 17px;
-	color: $text-large;
-	line-height: 1.4;
 }
 .text-medium{
-	font-family: Regular; 
+	@extend .medium;
 	font-size: 15px;
-	color: $text-medium;
-	line-height: 1.4;
 }
 .text-small{
-	font-family: Light; 
+	@extend .small;
 	font-size: 14px;
-	color: $text-small;
-	line-height: 1.4;
-}
-.text-errors {
-  color: $uc-orange;
-}
-.input-box{
-	border-radius: 1px;
-    box-sizing: border-box;
-    padding-left: 10px;
-    background-color: #f4f4f4;
-    border: 1px solid #e2e2e2;
-    box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
-    padding: 10px;
-    font-family: Regular;
-    font-size: 14px;
-}
-.selectform {
-    border-radius: 3px;
-    border: $border-form;
-    width: 200px;
-}
-.selectform select {
-        padding: 5px 8px;
-        border: none;
-        background-color: transparent;
-        -webkit-appearance: none;
-           -moz-appearance: none;
-                appearance: none;
-}
-.select_form_container {
-      width: 208px;
-}
-.document_wrapper {
-	float: left; 
-	vertical-align: middle;
 }

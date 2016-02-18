@@ -149,3 +149,7 @@ $schedule-cell-padding: 10px;
 #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted $calendar-border;
 }
+.document_wrapper {
+  float: left; 
+  vertical-align: middle;
+}
