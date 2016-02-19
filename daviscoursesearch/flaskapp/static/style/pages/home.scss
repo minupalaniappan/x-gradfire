@@ -1,4 +1,6 @@
 $header-height: 45px;
+$feature-table-width: 800px;
+
 #page_index {
   #herobanner {
       position: relative;
@@ -46,6 +48,7 @@ $header-height: 45px;
     margin: 0px;
     z-index: 50;
     max-width: none;
+    min-width: $feature-table-width;
   }
   #search {
     display: none

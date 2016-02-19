@@ -53,6 +53,9 @@ a {
   display: table;
   clear: both; }
 
+button {
+  -webkit-appearance: none; }
+
 @font-face {
   font-family: Bold;
   src: url(../fonts/OpenSans-Bold.ttf); }
@@ -267,7 +270,7 @@ header {
     margin: 0 auto; }
 
 @media screen and (max-width: 1010px) {
-  #header_frame, #main {
+  #header_frame {
     padding-left: 10px; } }
 #branding {
   padding: 5px 0px 5px 0px;
@@ -367,9 +370,9 @@ footer {
 .center_text {
   text-align: center; }
 
-#padded_content, #course_content {
-  padding: 20px; }
-
+@media screen and (max-width: 1010px) {
+  #padded_content, #course_content {
+    padding: 10px; } }
 #page_index #herobanner {
   position: relative;
   background-color: #5EC0E0;
@@ -407,7 +410,8 @@ footer {
   overflow-x: auto;
   margin: 0px;
   z-index: 50;
-  max-width: none; }
+  max-width: none;
+  min-width: 800px; }
 #page_index #search {
   display: none; }
 #page_index #featurebanner {

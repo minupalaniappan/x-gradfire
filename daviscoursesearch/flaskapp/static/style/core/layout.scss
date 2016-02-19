@@ -87,7 +87,7 @@ header {
 }
 
 @media screen and (max-width: $layout-width + $page-left-padding) {
-  #header_frame, #main {
+  #header_frame {
     padding-left: $page-left-padding;
   }
 }
@@ -209,7 +209,10 @@ footer {
 .center_text {
   text-align: center
 }
-#padded_content {
-  padding: 20px;
+
+@media screen and (max-width: $layout-width + $page-left-padding) {
+  #padded_content {
+    padding: $page-left-padding;
+  }
 }
 
