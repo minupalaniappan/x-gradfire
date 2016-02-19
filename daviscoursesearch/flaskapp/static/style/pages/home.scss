@@ -53,9 +53,13 @@ $header-height: 45px;
   #featurebanner {
     background-color: #EFEFEF;
     text-align: center;
+    .feature_table {
+      display: table;
+      table-layout: fixed;
+      width: 800px;
+    }
     div {
       padding: 30px 0px 30px 0px;
-      width: 1000px;
       margin: 0 auto;
       .header-small {
         font-size: 25px;
@@ -64,17 +68,25 @@ $header-height: 45px;
         padding: 20px 0px 20px 0px;
       }
       .ftrcontainer {
-        width: 210px;
         border: 1px solid #E1E1E1;
         background-color: white;
         padding: 10px;
-        display: inline-block;
+        display: table-cell;
         vertical-align: text-top;
         text-align: center;
+        width: 100%;
+        height: 90px;
+        position: relative;
         .header-medium {
           font-size: 15px;
           color: #737373;
-          width: 195px;
+        }
+        a {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          margin: auto;
         }
         img {
           padding: 10px 0px 10px 0px;
@@ -87,8 +99,13 @@ $header-height: 45px;
           background-color: #E9F3FF;
           border: 1px solid #62A0E8;
           border-radius: 2px;
+          cursor: pointer;
           margin: 20px 0px 10px 0px;
+          vertical-align: bottom
         }
+      }
+      .has_screenshot {
+        height: 190px;
       }
     }
     div:first-child {
