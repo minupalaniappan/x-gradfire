@@ -354,7 +354,7 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  padding-top: 45px;
+  padding-top: 55px;
   max-width: 1000px; }
 
 footer {
@@ -373,9 +373,12 @@ footer {
 .center_text {
   text-align: center; }
 
+#padded_content, #results_content, #course_content {
+  padding-top: 10px; }
+
 @media screen and (max-width: 1010px) {
-  #padded_content, #course_content {
-    padding: 10px; } }
+  #padded_content, #results_content, #course_content {
+    padding-left: 10px; } }
 #page_index #herobanner {
   position: relative;
   background-color: #5EC0E0;
@@ -480,11 +483,7 @@ footer {
       font-family: Semibold;
       font-size: 15px; }
 
-#results_content {
-  width: 814px; }
-
 #filters {
-  margin-top: 20px;
   display: inline-block;
   width: 242px;
   clear: left;
@@ -505,8 +504,8 @@ footer {
   width: 572px; }
   #results .text-large:hover {
     text-decoration: underline; }
-  #results ul:first-child {
-    margin: 25px 0px 2px 0px;
+  #results #results_header {
+    margin: 0 0px 2px 0px;
     padding: 0px 0px 10px 0px;
     border-bottom: 1px solid #ddd; }
   #results a img {
@@ -519,9 +518,6 @@ footer {
 #results_list > li {
   border-bottom: 1px solid #ddd;
   padding: 8px 0px 8px 0px; }
-
-#course_content {
-  padding-top: 10px; }
 
 #course_info_container {
   border-bottom: 1px solid #ddd;
@@ -625,7 +621,7 @@ footer {
   margin-bottom: 20px; }
 
 #student_summary {
-  padding: 10px 0px 10px 0px;
+  padding-bottom: 10px;
   border-bottom: 1px solid #ccc; }
   #student_summary .text-large {
     font-size: 25px; }
