@@ -49,6 +49,9 @@ $page-left-padding: 10px;
     cursor: pointer;
   }
 }
+#settings_dropdown a {
+  display: block;
+}
 .dropdown:after {
 content: '';
 display: block;

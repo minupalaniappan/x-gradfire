@@ -236,6 +236,9 @@ input[type="submit"] {
   .dropdown span {
     cursor: pointer; }
 
+#settings_dropdown a {
+  display: block; }
+
 .dropdown:after {
   content: '';
   display: block;
