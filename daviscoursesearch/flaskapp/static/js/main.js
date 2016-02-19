@@ -96,7 +96,7 @@ var DCS = {
       var textContainer = document.getElementById('schedule_content');
       var scheduleText = document.getElementsByClassName('header-medium pad');
       var scheduleTextDetail = document.createElement('p');
-      scheduleText[0].className = 'defaultText'; 
+      scheduleText[0].className = 'defaultText';
       scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
       scheduleTextDetail.className = 'text-medium';
       textContainer.appendChild(scheduleTextDetail);
@@ -121,9 +121,11 @@ var DCS = {
           e.stopPropagation();
           return false;
       });
-      $(document).click(function() {
-          $('#schedule_container').fadeOut();
-          $('#settings_container').fadeOut();
+      $(document).click(function(e) {
+          if(!$(e.target).parents('#schedule_container, #settings_container').length) {
+            $('#schedule_container').fadeOut();
+            $('#settings_container').fadeOut();
+          }
       });
 
 
@@ -589,7 +591,7 @@ var DCS = {
       courseOverviewContainerInner.className = "overhead_container";
       var textTitle = document.createElement('p');
       textTitle.textContent = "Your courses";
-      textTitle.className = 'courseoverviewPill'; 
+      textTitle.className = 'courseoverviewPill';
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
         var courseSpec = document.createElement('div');
@@ -600,14 +602,14 @@ var DCS = {
         courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' ';
         courseSpecTextCRN.className = 'text-small';
         courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];
-        courseSpecText.className = "courseSpecText"; 
+        courseSpecText.className = "courseSpecText";
         courseSpecTextDetail.style.paddingBottom = "5px";
         courseSpecTextDetail.textContent = " Section: " + courses[course]['section'] + " (" + courses[course]['title'] + ") ";
-        courseSpecTextDetail.className = 'courseSpecTextDetail'; 
+        courseSpecTextDetail.className = 'courseSpecTextDetail';
         courseSpec.appendChild(courseSpecText);
         courseSpec.appendChild(courseSpecTextDetail);
         courseSpec.appendChild(courseSpecTextCRN);
-        courseSpec.className = "courseSpecContainer"; 
+        courseSpec.className = "courseSpecContainer";
         courseOverviewContainerInner.appendChild(courseSpec);
         courseOverviewContainerInner.id = "uniqueFlagger";
       }

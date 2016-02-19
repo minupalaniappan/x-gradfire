@@ -11,26 +11,47 @@
   padding-bottom: 5px;
 }
 
+#course_title {
+  * {
+    display: inline-block
+  }
+}
 #course_summary{
-  .header-medium, .form-header-small{
+
+  #description {
     display: inline-block;
   }
   @include col(6);
   box-sizing: border-box;
   display: table-cell;
+  position: relative;
+  vertical-align: top;
 }
 #course_meta_container {
-  position: absolute;
-  bottom: 0;
-  right: 0;
+  height: 100%;
 }
-#course_meta{
-  display: table-cell;
-  .text-small {
+  .course_meta {
     display: inline-block;
     margin-right: 5px;
     vertical-align: bottom;
+  }
+#course_meta{
+  display: table-cell;
+  #prerequisites {
+    p {
+      display: inline-block;
+      height: auto;
+    }
+    padding-bottom: 5px;
+    height: auto;
+  }
+  div {
     text-align: right;
+  }
+  .course_meta {
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: bottom;
   }
   padding: 0px 0px 5px 0px;
   height: 100%;

@@ -53,6 +53,9 @@ a {
   display: table;
   clear: both; }
 
+button {
+  -webkit-appearance: none; }
+
 @font-face {
   font-family: Bold;
   src: url(../fonts/OpenSans-Bold.ttf); }
@@ -131,7 +134,22 @@ input[type="submit"] {
   font-size: 15px; }
 
 .form-header-small {
-  font-size: 17px; }
+  font-family: Light;
+  font-size: 17px;
+  color: #AFAEAE;
+  font-weight: 100; }
+
+.link-large {
+  font-family: Semibold;
+  font-size: 17px;
+  color: #2b6dad;
+  line-height: 1.4; }
+
+.link-brand {
+  font-family: Bold;
+  font-weight: 600;
+  color: #0075B1;
+  margin-right: 15px; }
 
 .text-large {
   font-size: 17px; }
@@ -179,6 +197,9 @@ input[type="submit"] {
   .dropdown span {
     cursor: pointer; }
 
+#settings_dropdown a {
+  display: block; }
+
 .dropdown:after {
   content: '';
   display: block;
@@ -196,7 +217,6 @@ input[type="submit"] {
 body, html {
   height: 100%;
   margin: 0;
-  padding: 0;
   overflow-x: hidden;
   overflow-y: scroll; }
 
@@ -213,6 +233,9 @@ header {
     width: 1000px;
     margin: 0 auto; }
 
+@media screen and (max-width: 1010px) {
+  #header_frame {
+    padding-left: 10px; } }
 #branding {
   padding: 5px 0px 5px 0px;
   float: left;
@@ -311,6 +334,7 @@ footer {
 .center_text {
   text-align: center; }
 
+<<<<<<< HEAD
 #padded_content, #course_content {
   padding: 20px; }
 
@@ -341,6 +365,11 @@ footer {
 .select_form_container {
   width: 208px; }
 
+=======
+@media screen and (max-width: 1010px) {
+  #padded_content, #course_content {
+    padding: 10px; } }
+>>>>>>> master
 #page_index #herobanner {
   position: relative;
   background-color: #5EC0E0;
@@ -378,15 +407,19 @@ footer {
   overflow-x: auto;
   margin: 0px;
   z-index: 50;
-  max-width: none; }
+  max-width: none;
+  min-width: 800px; }
 #page_index #search {
   display: none; }
 #page_index #featurebanner {
   background-color: #EFEFEF;
   text-align: center; }
+  #page_index #featurebanner .feature_table {
+    display: table;
+    table-layout: fixed;
+    width: 800px; }
   #page_index #featurebanner div {
     padding: 30px 0px 30px 0px;
-    width: 1000px;
     margin: 0 auto; }
     #page_index #featurebanner div .header-small {
       font-size: 25px;
@@ -394,17 +427,24 @@ footer {
       color: #989898;
       padding: 20px 0px 20px 0px; }
     #page_index #featurebanner div .ftrcontainer {
-      width: 210px;
       border: 1px solid #E1E1E1;
       background-color: white;
       padding: 10px;
-      display: inline-block;
+      display: table-cell;
       vertical-align: text-top;
-      text-align: center; }
+      text-align: center;
+      width: 100%;
+      height: 90px;
+      position: relative; }
       #page_index #featurebanner div .ftrcontainer .header-medium {
         font-size: 15px;
-        color: #737373;
-        width: 195px; }
+        color: #737373; }
+      #page_index #featurebanner div .ftrcontainer a {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: auto; }
       #page_index #featurebanner div .ftrcontainer img {
         padding: 10px 0px 10px 0px; }
       #page_index #featurebanner div .ftrcontainer .btnViewMode {
@@ -412,9 +452,13 @@ footer {
         background-color: #E9F3FF;
         border: 1px solid #62A0E8;
         border-radius: 2px;
-        margin: 20px 0px 10px 0px; }
+        cursor: pointer;
+        margin: 20px 0px 10px 0px;
+        vertical-align: bottom; }
         #page_index #featurebanner div .ftrcontainer .btnViewMode p {
           color: #4A4A4A; }
+    #page_index #featurebanner div .has_screenshot {
+      height: 190px; }
   #page_index #featurebanner div:first-child {
     border-bottom: 1px solid #DBDBDB; }
 #page_index #createaccountbanner {
@@ -480,17 +524,25 @@ footer {
   overflow: hidden;
   padding-bottom: 5px; }
 
+#course_title * {
+  display: inline-block; }
+
 #course_summary {
   width: 50%;
   box-sizing: border-box;
-  display: table-cell; }
-  #course_summary .header-medium, #course_summary .form-header-small {
+  display: table-cell;
+  position: relative;
+  vertical-align: top; }
+  #course_summary #description {
     display: inline-block; }
 
 #course_meta_container {
-  position: absolute;
-  bottom: 0;
-  right: 0; }
+  height: 100%; }
+
+.course_meta {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: bottom; }
 
 #course_meta {
   display: table-cell;
@@ -499,11 +551,18 @@ footer {
   width: 100%;
   box-sizing: border-box;
   position: relative; }
-  #course_meta .text-small {
+  #course_meta #prerequisites {
+    padding-bottom: 5px;
+    height: auto; }
+    #course_meta #prerequisites p {
+      display: inline-block;
+      height: auto; }
+  #course_meta div {
+    text-align: right; }
+  #course_meta .course_meta {
     display: inline-block;
     margin-right: 5px;
-    vertical-align: bottom;
-    text-align: right; }
+    vertical-align: bottom; }
 
 #course_sections {
   padding: 8px 0px 12px 0px;

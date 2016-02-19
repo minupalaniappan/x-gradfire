@@ -1,11 +1,13 @@
 $layout-width: 1000px;
 $header-height: 45px;
 $total-header-height: $header-height + 5;
+$page-left-padding: 10px;
+
 #page_login, #page_signup {
   #search {
-    display: none; 
+    display: none;
   }
-} 
+}
 #schedule_container, #settings_container {
   display: none;
   z-index: 999;
@@ -18,7 +20,7 @@ $total-header-height: $header-height + 5;
   left: 40px;
 }
 #settings_container {
-  left: 223px; 
+  left: 223px;
 }
 .dropdown {
   font-family: Regular;
@@ -28,7 +30,7 @@ $total-header-height: $header-height + 5;
   border-radius: 3px;
   padding: 10px;
   #dropdownchange {
-    color: #CC301F; 
+    color: #CC301F;
   }
   a {
     color: $branding-color;
@@ -37,15 +39,18 @@ $total-header-height: $header-height + 5;
     text-decoration: underline;
   }
   .wrapper-block {
-    text-align: left; 
+    text-align: left;
     line-height: 30px;
   }
   .inner-wrapper-block {
-    display:block; 
+    display:block;
   }
   span {
-    cursor: pointer; 
+    cursor: pointer;
   }
+}
+#settings_dropdown a {
+  display: block;
 }
 .dropdown:after {
 content: '';
@@ -64,12 +69,12 @@ left: 16px;
 body, html{
     height: 100%;
     margin: 0;
-    padding: 0;
     overflow-x: hidden;
-    overflow-y: scroll; 
+    overflow-y: scroll;
 }
+
 header {
-  line-height: $header-height; 
+  line-height: $header-height;
   border-bottom: $border-low;
   box-shadow: $border-low-shadow;
   z-index: 99;
@@ -78,15 +83,21 @@ header {
   background-color: white;
   @extend .clearfix;
   #header_frame {
-    line-height: $header-height; 
+    line-height: $header-height;
     width: 1000px;
     margin: 0 auto;
   }
 }
+
+@media screen and (max-width: $layout-width + $page-left-padding) {
+  #header_frame {
+    padding-left: $page-left-padding;
+  }
+}
 #branding {
-  padding: 5px 0px 5px 0px; 
+  padding: 5px 0px 5px 0px;
   float: left;
-  line-height: $header-height; 
+  line-height: $header-height;
   @include col(1.3);
   h1 {
     margin: 0;
@@ -101,8 +112,8 @@ header {
 }
 
 #search {
-  padding: 5px 0px 5px 0px; 
-  margin-left: 20px; 
+  padding: 5px 0px 5px 0px;
+  margin-left: 20px;
   @include col(5);
   float: left;
   #query_input_container {
@@ -130,11 +141,11 @@ header {
   }
 }
 #user_actions {
-  padding: 5px 0px 5px 0px; 
-  min-width: 235px;   
-  float: right;    
-  position: relative;     
-  text-align: right;    
+  padding: 5px 0px 5px 0px;
+  min-width: 235px;
+  float: right;
+  position: relative;
+  text-align: right;
   .nav_bar {
     margin-right: 15px;
     cursor: pointer;
@@ -142,20 +153,20 @@ header {
       display: inline-block;
       padding-left: 10px;
       color: $branding-color;
-      font-family: Semibold; 
+      font-family: Semibold;
     }
     #login {
-      font-family: Regular; 
-      font-size: 15px; 
-      color: #5E5E5E; 
+      font-family: Regular;
+      font-size: 15px;
+      color: #5E5E5E;
     }
     #signup {
-      font-family: Semibold; 
-      font-size: 15px; 
-      color: white; 
-      background-color: #50E3C2; 
-      border-radius: 2px; 
-      padding: 0px 13px 0px 13px; 
+      font-family: Semibold;
+      font-size: 15px;
+      color: white;
+      background-color: #50E3C2;
+      border-radius: 2px;
+      padding: 0px 13px 0px 13px;
 
     }
   }
@@ -201,7 +212,10 @@ footer {
 .center_text {
   text-align: center
 }
-#padded_content {
-  padding: 20px;
+
+@media screen and (max-width: $layout-width + $page-left-padding) {
+  #padded_content {
+    padding: $page-left-padding;
+  }
 }
 

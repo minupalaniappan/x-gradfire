@@ -19,39 +19,39 @@
 <div id = "featurebanner">
 	<div>
 		<p class = "header-small">What you can do with Discourse</p>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Five professors teach Math 17C in the Spring</p>
-			<a href = '/course/2016/spring/MAT/017C'><button class = 'btnViewMode'><p class = 'text-medium'>Compare professors</p></button></a>
-		</div>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Oral Literacy is one of the least completed GE areas</p>
-			<a href = '/search?q=oral+literacy'><button class = 'btnViewMode'><p class = 'text-medium'>Find a GE class</p></button></a>
-		</div>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">NPB 102 filled up in 3 days</p>
-			<a href = '/course/2016/spring/NPB/102'><button class = 'btnViewMode'><p class = 'text-medium'>View enrollment graph</p></button></a>
+		<div class="feature_table">
+			<div class = "ftrcontainer">
+				<p class = "header-medium">Five professors teach Math 17C in the Spring</p>
+				<a href = '/course/2016/spring/MAT/017C'><button class = 'btnViewMode'><p class = 'text-medium'>Compare professors</p></button></a>
+			</div>
+			<div class = "ftrcontainer">
+				<p class = "header-medium">Oral Literacy is one of the least completed GE areas</p>
+				<a href = '/search?q=oral+literacy'><button class = 'btnViewMode'><p class = 'text-medium'>Find a GE class</p></button></a>
+			</div>
+			<div class = "ftrcontainer">
+				<p class = "header-medium">NPB 102 filled up in 3 days</p>
+				<a href = '/course/2016/spring/NPB/102'><button class = 'btnViewMode'><p class = 'text-medium'>View enrollment graph</p></button></a>
+			</div>
 		</div>
 	</div>
 	<div>
 		<p class = "header-small" style = "color: #595959">What you can do with an account</p>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Estimate your progress towards graduation</p>
-			<img src="{{ url_for('static',filename='imgs/progress.png') }}">
-			<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>View grade distribution</p></button></a>
-		</div>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Save sections & view them later</p>
-			<img src="{{ url_for('static',filename='imgs/section.png') }}">
-			<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Save a section</p></button></a>
-		</div>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Build a schedule & manage conflicts</p>
-			<img src="{{ url_for('static',filename='imgs/schedule.png') }}">
-			<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Build your spring schedule</p></button></a>
-		</div>
-		<div class = "ftrcontainer">
-			<p class = "header-medium">Filter classes based on missing requirements</p>
-			<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Discover a class</p></button></a>
+		<div class="feature_table">
+			<div class = "ftrcontainer has_screenshot">
+				<p class = "header-medium">Estimate your progress towards graduation</p>
+				<img src="{{ url_for('static',filename='imgs/progress.png') }}">
+				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>View grade distribution</p></button></a>
+			</div>
+			<div class = "ftrcontainer has_screenshot">
+				<p class = "header-medium">Save sections & view them later</p>
+				<img src="{{ url_for('static',filename='imgs/section.png') }}">
+				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Save a section</p></button></a>
+			</div>
+			<div class = "ftrcontainer has_screenshot">
+				<p class = "header-medium">Build a schedule & manage conflicts</p>
+				<img src="{{ url_for('static',filename='imgs/schedule.png') }}">
+				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Build your spring schedule</p></button></a>
+			</div>
 		</div>
 	</div>
 </div>
