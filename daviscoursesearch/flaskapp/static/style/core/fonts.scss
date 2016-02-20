@@ -12,26 +12,14 @@
 @font-face {font-family: LogoBold; src: url(../fonts/Montserrat-Bold.ttf);}
 input:focus, select:focus, button:focus  { outline: none; }
 input[type="submit"] { border: none; }
-$border-low: 1px solid $header-border-low;
-$border-low-shadow: 0 3px 2px -2px $form-border-shadow;
-$border-form: 1px solid $form-border;
-$border-button-low: 2px solid $form-button-border-low;
-
 .large {
 	font-family: Semibold;
-	color: $text-large-header;
 }
 .medium {
 	font-family: Regular;
-	color: $text-med-header;  
 }
-.small {
+.small, .light {
 	font-family: Light;
-	color: $text-header;
-}
-.light {
-	font-family: Light; 
-	color: $text-general-light; 
 }
 .logopt1 {
 	font-family: LogoRegular; 

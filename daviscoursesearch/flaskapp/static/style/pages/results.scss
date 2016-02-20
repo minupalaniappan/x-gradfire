@@ -13,7 +13,6 @@ $results_content_width: 242px + 572px;
     display: inline-block;
   }
   .header-small {
-    border-bottom: $border-low;
     width: 180px;
     padding: 10px 0px 10px 0px;
   }
@@ -31,7 +30,6 @@ $results_content_width: 242px + 572px;
   ul:first-child {
     margin: 25px 0px 2px 0px;
     padding: 0px 0px 10px 0px;
-    border-bottom: $border-low;
   }
   a {
     img {
@@ -44,6 +42,5 @@ $results_content_width: 242px + 572px;
   margin-top: 10px;
 }
 #results_list > li {
-  border-bottom: $border-low;
   padding: 8px 0px 8px 0px;
 }

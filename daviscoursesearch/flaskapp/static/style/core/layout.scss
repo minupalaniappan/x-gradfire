@@ -22,73 +22,12 @@ $page-left-padding: 10px;
 #settings_container {
   left: 223px;
 }
-.dropdown {
-  font-family: Regular;
-  width: 200px;
-  background-color: white;
-  border: 1px solid $form-border;
-  border-radius: 3px;
-  padding: 10px;
-  #dropdownchange {
-    color: #CC301F;
-  }
-  a {
-    color: $branding-color;
-  }
-  .text-medium:hover{
-    text-decoration: underline;
-  }
-  .wrapper-block {
-    text-align: left;
-    line-height: 30px;
-  }
-  .inner-wrapper-block {
-    display:block;
-  }
-  span {
-    cursor: pointer;
-  }
-}
-#settings_dropdown a {
-  display: block;
-}
-.dropdown:after {
-content: '';
-display: block;
-position: absolute;
-width: 20px;
-height: 20px;
-top: -10px;
-left: 16px;
-    background: #FFFFFF;
-    border-right:1px solid #CAD5E0;
-    border-bottom:1px solid #CAD5E0;
- -moz-transform:rotate(-135deg);
-  -webkit-transform:rotate(-135deg);
-}
 body, html{
     height: 100%;
     margin: 0;
     overflow-x: hidden;
     overflow-y: scroll;
 }
-
-header {
-  line-height: $header-height;
-  border-bottom: $border-low;
-  box-shadow: $border-low-shadow;
-  z-index: 99;
-  position: fixed;
-  width: 100%;
-  background-color: white;
-  @extend .clearfix;
-  #header_frame {
-    line-height: $header-height;
-    width: 1000px;
-    margin: 0 auto;
-  }
-}
-
 @media screen and (max-width: $layout-width + $page-left-padding) {
   #header_frame {
     padding-left: $page-left-padding;
@@ -103,7 +42,6 @@ header {
     margin: 0;
     a {
       font-size: inherit;
-      color: $branding-color;
     }
   }
   img {
@@ -127,9 +65,7 @@ header {
       border: none;
     }
     input[type="submit"] {
-      border: 1px solid $form-color-border;
       border-radius: 3px;
-      background-color: white;
       padding: 4.8px 21px 4.6px 21px;
       margin-left: -8px;
       font-size: 15px;
@@ -152,19 +88,16 @@ header {
     p {
       display: inline-block;
       padding-left: 10px;
-      color: $branding-color;
       font-family: Semibold;
     }
     #login {
       font-family: Regular;
       font-size: 15px;
-      color: #5E5E5E;
     }
     #signup {
       font-family: Semibold;
       font-size: 15px;
       color: white;
-      background-color: #50E3C2;
       border-radius: 2px;
       padding: 0px 13px 0px 13px;
 
@@ -192,22 +125,6 @@ body {
   z-index: 50;
   padding-top: $header-height;
   max-width: 1000px;
-}
-
-// Footer
-footer {
-  border-top: 1px solid #CFCFCF;
-  height: 2em;
-  left: 0;
-  position: relative; //changed to relative from fixed also works if position is not there
-  width:100%;
-  bottom: 0px;
-  p {
-    text-align: center;
-    padding-top: 25px;
-    padding-bottom: 25px;
-    font-family: Regular;
-  }
 }
 .center_text {
   text-align: center

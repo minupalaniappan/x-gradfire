@@ -8,10 +8,6 @@
   @include col(8);
   display: inline-block;
   @extend .clearfix;
-  label {
-    display: inline-block;
-    @include col(4);
-  }
 }
 #password_heading {
   text-align: left;

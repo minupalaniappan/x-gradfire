@@ -18,16 +18,16 @@
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <span class="update_added_courses del_course_btn text-small"style="color:#CC301F" data-courseid="{{ section['id'] }}">Remove</span>
+          <span class="update_added_courses del_course_btn text-small" data-courseid="{{ section['id'] }}">Remove</span>
         </div>
         <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
-          <span class="update_added_courses add_course_btn text-small"style="color:#50CC1F" data-courseid="{{ section['id'] }}">Add</span>
+          <span class="update_added_courses add_course_btn text-small" data-courseid="{{ section['id'] }}">Add</span>
         </div>
       </div>
   </li>
 {% endmacro %}
 <div id="course_title">
-  <p class="header-medium">{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
+  <p class="header-large">{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
   <p class="form-header-small">({{ course['title'] }})</p>
 </div>
 <div id="course_info_container">

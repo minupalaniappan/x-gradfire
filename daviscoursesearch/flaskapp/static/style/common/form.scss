@@ -1,14 +1,3 @@
-.submit {
-    border-bottom: $border-button-low;
-    background-color: $form-button-background;
-    color: white;
-    border-radius: 2px;
-    font-family: $text-small;
-    font-size: 16px;
-    margin: 0 auto;
-    padding: 8px 50px 8px 50px;
-    margin-top: 10px;
-}
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -52,7 +41,6 @@
   #add_major_container {
     margin-left: 165px;
     #add_major {
-      color: $branding-color;
       cursor: pointer;
     }
   }

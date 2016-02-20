@@ -56,6 +56,175 @@ a {
 button {
   -webkit-appearance: none; }
 
+/* CORE PAGE COLORS */
+/* COURSE */
+#course_info_container {
+  border-bottom: 1px solid #7c7e7f; }
+
+#course_sections {
+  border-bottom: 1px solid #7c7e7f; }
+  #course_sections .sec_ctr .text-medium {
+    color: #7c7e7f; }
+  #course_sections .sec_ctr .text-small {
+    color: #8f8884; }
+
+.section_add_delete .del_btn .del_course_btn {
+  color: #e44c9a; }
+.section_add_delete .add_btn .add_course_btn {
+  color: #005581; }
+
+#course_title .header-large {
+  color: #beb6af; }
+#course_title .form-header-small {
+  color: #dbd5cd; }
+
+#description .text-medium {
+  color: #dbd5cd; }
+#description .text-small {
+  color: #beb6af; }
+
+#prerequisites .text-small {
+  color: #8f8884; }
+
+#grades .title_container .header-medium {
+  color: #8f8884; }
+
+#enrollment {
+  border-bottom: 1px solid #8f8884; }
+  #enrollment .header-medium {
+    color: #8f8884; }
+
+/* FOOTER */
+/* HEADER */
+/* INDEX */
+/* INSTRUCTOR */
+/* LOGIN */
+/* PROFILE */
+#student_summary {
+  border-bottom: 1px solid #8f8884; }
+  #student_summary .text-large {
+    color: #8f8884; }
+  #student_summary .text-medium {
+    color: #8f8884; }
+
+#progress_card .subject_card .header-medium {
+  color: #8f8884; }
+
+/* RESET */
+/* RESULTS */
+.header-small {
+  border-bottom: 1px solid #8f8884; }
+
+#results ul:first-child {
+  border-bottom: 1px solid #8f8884; }
+
+#results_list > li {
+  border-bottom: 1px solid #8f8884; }
+
+/* SCHEDULE */
+.main_header_container .sticky_header_font {
+  color: #4D4D4D; }
+  .main_header_container .sticky_header_font .drop_span {
+    color: #D6D6D6; }
+.main_header_container .class_description {
+  color: #C4C4C4; }
+
+.overhead_container {
+  border: 1px solid #EBEBEB; }
+  .overhead_container .courseoverviewPill {
+    color: #C4C4C4;
+    border-bottom: 1px solid #DEDEDE; }
+  .overhead_container .courseSpecText {
+    color: #4D4D4D; }
+  .overhead_container .courseSpecTextDetail {
+    color: #C7C7C7; }
+
+#schedule_table .days_row th, #day_table .days_row th {
+  background-color: #F7F7F7;
+  border: 1px solid #D6D6D6;
+  color: #4A4A4A; }
+#schedule_table .time_cell, #day_table .time_cell {
+  background-color: #F7F7F7;
+  border: 1px solid #D6D6D6;
+  color: #4A4A4A; }
+#schedule_table .meeting_cell, #day_table .meeting_cell {
+  background-color: #F7F7F7;
+  border: 1px solid #D6D6D6; }
+  #schedule_table .meeting_cell .meeting, #day_table .meeting_cell .meeting {
+    background-color: rgba(18, 149, 216, 0.1);
+    border: 2px solid #1295d8; }
+
+#schedule_table tr:nth-child(2n+1) {
+  border-bottom: dotted #dbd5cd; }
+
+/* SENDPASSWORD */
+/* SIGNUP */
+/* TRANSCRIPT UPLOAD */
+/* USER SETTINGS */
+/* COMPONENTS */
+.submit {
+  border-bottom: 1px solid #8f8884;
+  background-color: #dbd5cd;
+  color: white; }
+
+.input-box {
+  background-color: #f4f4f4;
+  border: 1px solid #e2e2e2;
+  box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3); }
+
+.selectform {
+  border: 1px solid gray; }
+
+.selectform select {
+  background-color: transparent; }
+
+header {
+  border-bottom: 1px solid #8f8884;
+  box-shadow: 0 3px 2px -2px #8f8884;
+  background-color: white; }
+
+footer {
+  border-top: 1px solid #8f8884; }
+
+.dropdown {
+  background-color: white;
+  border: 1px solid #8f8884; }
+  .dropdown #dropdownchange {
+    color: #CC301F; }
+  .dropdown a {
+    color: #1295d8; }
+
+.dropdown:after {
+  background: white;
+  border-right: 1px solid #005581;
+  border-bottom: 1px solid #005581; }
+
+/* LAYOUT */
+.nav_bar p {
+  color: #1295d8; }
+.nav_bar #login {
+  color: #005581; }
+.nav_bar #signup {
+  background-color: #005581; }
+
+#branding h1 a {
+  color: #005581; }
+
+#search #query_input_container input[type="submit"] {
+  border: 1px solid #8f8884;
+  background-color: white; }
+
+/* FORMS */
+.transcript_wrapper p {
+  color: #8f8884; }
+
+#main_form {
+  border: 1px solid #8f8884; }
+  #main_form .header-medium, #main_form .form-header-small {
+    color: #8f8884; }
+  #main_form #add_major_container #add_major {
+    color: #005581; }
+
 @font-face {
   font-family: Bold;
   src: url(../fonts/OpenSans-Bold.ttf); }
@@ -99,20 +268,13 @@ input[type="submit"] {
   border: none; }
 
 .large, .header-large, .text-large {
-  font-family: Semibold;
-  color: #616161; }
+  font-family: Semibold; }
 
 .medium, .header-medium, .text-medium {
-  font-family: Regular;
-  color: #454545; }
+  font-family: Regular; }
 
-.small, .header-small, .form-header-small, .text-small {
-  font-family: Light;
-  color: #2B2B2B; }
-
-.light {
-  font-family: Light;
-  color: #E3E3E3; }
+.small, .header-small, .form-header-small, .text-small, .light {
+  font-family: Light; }
 
 .logopt1 {
   font-family: LogoRegular;
@@ -134,22 +296,7 @@ input[type="submit"] {
   font-size: 15px; }
 
 .form-header-small {
-  font-family: Light;
-  font-size: 17px;
-  color: #AFAEAE;
-  font-weight: 100; }
-
-.link-large {
-  font-family: Semibold;
-  font-size: 17px;
-  color: #2b6dad;
-  line-height: 1.4; }
-
-.link-brand {
-  font-family: Bold;
-  font-weight: 600;
-  color: #0075B1;
-  margin-right: 15px; }
+  font-size: 17px; }
 
 .text-large {
   font-size: 17px; }
@@ -176,62 +323,11 @@ input[type="submit"] {
 #settings_container {
   left: 223px; }
 
-.dropdown {
-  font-family: Regular;
-  width: 200px;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 3px;
-  padding: 10px; }
-  .dropdown #dropdownchange {
-    color: #CC301F; }
-  .dropdown a {
-    color: #0075B1; }
-  .dropdown .text-medium:hover {
-    text-decoration: underline; }
-  .dropdown .wrapper-block {
-    text-align: left;
-    line-height: 30px; }
-  .dropdown .inner-wrapper-block {
-    display: block; }
-  .dropdown span {
-    cursor: pointer; }
-
-#settings_dropdown a {
-  display: block; }
-
-.dropdown:after {
-  content: '';
-  display: block;
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  top: -10px;
-  left: 16px;
-  background: #FFFFFF;
-  border-right: 1px solid #CAD5E0;
-  border-bottom: 1px solid #CAD5E0;
-  -moz-transform: rotate(-135deg);
-  -webkit-transform: rotate(-135deg); }
-
 body, html {
   height: 100%;
   margin: 0;
   overflow-x: hidden;
   overflow-y: scroll; }
-
-header {
-  line-height: 45px;
-  border-bottom: 1px solid #ddd;
-  box-shadow: 0 3px 2px -2px rgba(200, 200, 200, 0.2);
-  z-index: 99;
-  position: fixed;
-  width: 100%;
-  background-color: white; }
-  header #header_frame {
-    line-height: 45px;
-    width: 1000px;
-    margin: 0 auto; }
 
 @media screen and (max-width: 1010px) {
   #header_frame {
@@ -244,8 +340,7 @@ header {
   #branding h1 {
     margin: 0; }
     #branding h1 a {
-      font-size: inherit;
-      color: #0075B1; }
+      font-size: inherit; }
   #branding img {
     width: 100px; }
 
@@ -264,9 +359,7 @@ header {
       width: 75%;
       border: none; }
     #search #query_input_container input[type="submit"] {
-      border: 1px solid #e2e2e2;
       border-radius: 3px;
-      background-color: white;
       padding: 4.8px 21px 4.6px 21px;
       margin-left: -8px;
       font-size: 15px; }
@@ -285,17 +378,14 @@ header {
     #user_actions .nav_bar p {
       display: inline-block;
       padding-left: 10px;
-      color: #0075B1;
       font-family: Semibold; }
     #user_actions .nav_bar #login {
       font-family: Regular;
-      font-size: 15px;
-      color: #5E5E5E; }
+      font-size: 15px; }
     #user_actions .nav_bar #signup {
       font-family: Semibold;
       font-size: 15px;
       color: white;
-      background-color: #50E3C2;
       border-radius: 2px;
       padding: 0px 13px 0px 13px; }
   #user_actions img {
@@ -318,8 +408,53 @@ body {
   padding-top: 45px;
   max-width: 1000px; }
 
+.center_text {
+  text-align: center; }
+
+@media screen and (max-width: 1010px) {
+  #padded_content {
+    padding: 10px; } }
+.submit {
+  border-radius: 2px;
+  font-family: Regular;
+  font-size: 16px;
+  margin: 0 auto;
+  padding: 8px 50px 8px 50px;
+  margin-top: 10px; }
+
+.input-box {
+  border-radius: 1px;
+  box-sizing: border-box;
+  padding-left: 10px;
+  padding: 10px;
+  font-family: Regular;
+  font-size: 14px; }
+
+.selectform {
+  border-radius: 3px;
+  width: 200px; }
+
+.selectform select {
+  padding: 5px 8px;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+
+.select_form_container {
+  width: 208px; }
+
+header {
+  line-height: 45px;
+  z-index: 99;
+  position: fixed;
+  width: 100%; }
+  header #header_frame {
+    line-height: 45px;
+    width: 1000px;
+    margin: 0 auto; }
+
 footer {
-  border-top: 1px solid #CFCFCF;
   height: 2em;
   left: 0;
   position: relative;
@@ -331,45 +466,35 @@ footer {
     padding-bottom: 25px;
     font-family: Regular; }
 
-.center_text {
-  text-align: center; }
-
-<<<<<<< HEAD
-#padded_content, #course_content {
-  padding: 20px; }
-
-.input-box {
-  border-radius: 1px;
-  box-sizing: border-box;
-  padding-left: 10px;
-  background-color: #f4f4f4;
-  border: 1px solid #e2e2e2;
-  box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3);
-  padding: 10px;
+.dropdown {
   font-family: Regular;
-  font-size: 14px; }
-
-.selectform {
+  width: 200px;
   border-radius: 3px;
-  border: 1px solid #ccc;
-  width: 200px; }
+  padding: 10px; }
+  .dropdown .text-medium:hover {
+    text-decoration: underline; }
+  .dropdown .wrapper-block {
+    text-align: left;
+    line-height: 30px; }
+  .dropdown .inner-wrapper-block {
+    display: block; }
+  .dropdown span {
+    cursor: pointer; }
 
-.selectform select {
-  padding: 5px 8px;
-  border: none;
-  background-color: transparent;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none; }
+#settings_dropdown a {
+  display: block; }
 
-.select_form_container {
-  width: 208px; }
+.dropdown:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: -10px;
+  left: 16px;
+  -moz-transform: rotate(-135deg);
+  -webkit-transform: rotate(-135deg); }
 
-=======
-@media screen and (max-width: 1010px) {
-  #padded_content, #course_content {
-    padding: 10px; } }
->>>>>>> master
 #page_index #herobanner {
   position: relative;
   background-color: #5EC0E0;
@@ -487,7 +612,6 @@ footer {
     border-bottom: none;
     display: inline-block; }
   #filters .header-small {
-    border-bottom: 1px solid #ddd;
     width: 180px;
     padding: 10px 0px 10px 0px; }
   #filters li, #filters div {
@@ -501,8 +625,7 @@ footer {
     text-decoration: underline; }
   #results ul:first-child {
     margin: 25px 0px 2px 0px;
-    padding: 0px 0px 10px 0px;
-    border-bottom: 1px solid #ddd; }
+    padding: 0px 0px 10px 0px; }
   #results a img {
     width: 17px;
     float: right; }
@@ -511,14 +634,12 @@ footer {
   margin-top: 10px; }
 
 #results_list > li {
-  border-bottom: 1px solid #ddd;
   padding: 8px 0px 8px 0px; }
 
 #course_content {
-  padding-top: 10px; }
+  padding-top: 20px; }
 
 #course_info_container {
-  border-bottom: 1px solid #ddd;
   width: 100%;
   display: table;
   overflow: hidden;
@@ -565,11 +686,9 @@ footer {
     vertical-align: bottom; }
 
 #course_sections {
-  padding: 8px 0px 12px 0px;
-  border-bottom: 1px solid #ddd; }
+  padding: 8px 0px 12px 0px; }
   #course_sections .sec_ctr {
     width: 49%;
-    border-bottom: 1px solid #ddd;
     padding: 5px 0px 5px 0px; }
     #course_sections .sec_ctr .text-small {
       display: inline-block;
@@ -581,7 +700,6 @@ footer {
 
 #enrollment {
   padding: 8px 0px 8px 0px;
-  border-bottom: 1px solid #ddd;
   text-align: center; }
 
 #grades {
@@ -615,12 +733,8 @@ footer {
 #enrollment_canvas {
   width: 100%; }
 
-#page_instructor .courses_by_term {
-  margin-bottom: 20px; }
-
 #student_summary {
-  padding: 10px 0px 10px 0px;
-  border-bottom: 1px solid #ccc; }
+  padding: 10px 0px 10px 0px; }
   #student_summary .text-large {
     font-size: 25px; }
   #student_summary .text-medium {
@@ -656,17 +770,6 @@ footer {
     #progress_card .subject_card canvas {
       width: 150px; }
 
-.submit {
-  border-bottom: 2px solid #004f58;
-  background-color: #007a87;
-  color: white;
-  border-radius: 2px;
-  font-family: #999;
-  font-size: 16px;
-  margin: 0 auto;
-  padding: 8px 50px 8px 50px;
-  margin-top: 10px; }
-
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -699,7 +802,6 @@ footer {
   #main_form #add_major_container {
     margin-left: 165px; }
     #main_form #add_major_container #add_major {
-      color: #0075B1;
       cursor: pointer; }
   #main_form .remove_major {
     width: 20px;
@@ -730,16 +832,6 @@ footer {
 #major_form {
   width: 500px;
   margin: 0 auto; }
-  #major_form .submit {
-    border-bottom: 2px solid #004f58;
-    background-color: #007a87;
-    color: white;
-    border-radius: 2px;
-    font-family: #999;
-    font-size: 16px;
-    margin: 0 auto;
-    padding: 8px 50px 8px 50px;
-    margin-top: 10px; }
   #major_form #main_form {
     width: 500px;
     margin: 0 auto;
@@ -772,7 +864,6 @@ footer {
     #major_form #main_form #add_major_container {
       margin-left: 165px; }
       #major_form #main_form #add_major_container #add_major {
-        color: #0075B1;
         cursor: pointer; }
     #major_form #main_form .remove_major {
       width: 20px;
@@ -802,9 +893,6 @@ footer {
 #password_update {
   width: 66.66667%;
   display: inline-block; }
-  #password_update label {
-    display: inline-block;
-    width: 33.33333%; }
 
 #password_heading {
   text-align: left;
@@ -838,23 +926,19 @@ footer {
   display: block; }
   .main_header_container .sticky_header_font {
     padding-bottom: 10px;
-    color: #4D4D4D;
     font-size: 25px;
     display: inline-block; }
     .main_header_container .sticky_header_font .drop_span {
       padding-left: 5px;
-      color: #D6D6D6;
       font-size: 15px;
       display: inline-block; }
   .main_header_container .class_description {
-    line-height: 1.5em;
-    color: #C4C4C4; }
+    line-height: 1.5em; }
 
 .overhead_container {
   width: 400px;
   margin-left: 20px;
   padding: 10px;
-  border: 1px solid #EBEBEB;
   border-radius: 3px;
   margin-bottom: 10px; }
   .overhead_container #text_medium_for_course_detail {
@@ -865,17 +949,13 @@ footer {
     border-radius: 3px; }
   .overhead_container .courseoverviewPill {
     font-family: Bold;
-    color: #C4C4C4;
     font-size: 20px;
-    border-bottom: 1px solid #DEDEDE;
     padding: 10px 0px 10px 0px; }
   .overhead_container .courseSpecText {
     font-family: Semibold;
-    color: #4D4D4D;
     font-size: 18px; }
   .overhead_container .courseSpecTextDetail {
     font-family: Regular;
-    color: #C7C7C7;
     font-size: 17px;
     padding-top: 10px; }
 
@@ -901,10 +981,7 @@ footer {
     width: 16.67%;
     padding: 5px 0px 5px 0px; }
   #schedule_table .days_row th, #day_table .days_row th {
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    font-weight: 900;
-    color: #4A4A4A; }
+    font-weight: 900; }
   #schedule_table th:first-child, #day_table th:first-child {
     width: 10%; }
   #schedule_table th:nth-child(2), #day_table th:nth-child(2) {
@@ -915,15 +992,10 @@ footer {
     height: 30px;
     width: 10.5%;
     text-align: right;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
     font-weight: 900;
-    color: #4A4A4A;
     font-size: 12px; }
   #schedule_table .meeting_cell, #day_table .meeting_cell {
     font-family: Semibold;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
     z-index: -1;
     padding: 0;
     font-size: 13px;
@@ -933,33 +1005,17 @@ footer {
       position: relative; }
     #schedule_table .meeting_cell .meeting, #day_table .meeting_cell .meeting {
       z-index: 2;
-      background-color: rgba(18, 149, 216, 0.1);
       position: absolute;
       width: 100%;
       box-sizing: border-box;
-      border: 2px solid #0075B1;
       border-radius: 1px; }
       #schedule_table .meeting_cell .meeting .meeting_metadata, #day_table .meeting_cell .meeting .meeting_metadata {
         text-align: center;
         cursor: pointer; }
 
-#schedule_table tr:nth-child(2n+1) {
-  border-bottom: dotted #EBEBEB; }
-
 .document_wrapper {
   float: left;
   vertical-align: middle; }
-
-.submit {
-  border-bottom: 2px solid #004f58;
-  background-color: #007a87;
-  color: white;
-  border-radius: 2px;
-  font-family: #999;
-  font-size: 16px;
-  margin: 0 auto;
-  padding: 8px 50px 8px 50px;
-  margin-top: 10px; }
 
 #main_form {
   width: 500px;
@@ -993,7 +1049,6 @@ footer {
   #main_form #add_major_container {
     margin-left: 165px; }
     #main_form #add_major_container #add_major {
-      color: #0075B1;
       cursor: pointer; }
   #main_form .remove_major {
     width: 20px;

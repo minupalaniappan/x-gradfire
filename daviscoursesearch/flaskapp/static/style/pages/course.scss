@@ -1,9 +1,7 @@
 #course_content {
-  @extend #padded_content;
-  padding-top: 10px;
+  padding-top: 20px;
 }
 #course_info_container {
-  border-bottom: $border-low;
   width: 100%;
   display: table;
   @extend .clearfix;
@@ -17,7 +15,6 @@
   }
 }
 #course_summary{
-
   #description {
     display: inline-block;
   }
@@ -61,10 +58,8 @@
 }
 #course_sections{
   padding: 8px 0px 12px 0px;
-  border-bottom: $border-low;
   .sec_ctr {
     width: 49%;
-    border-bottom: $border-low;
     padding: 5px 0px 5px 0px;
     .text-small {
       display: inline-block;
@@ -79,7 +74,6 @@
 }
 #enrollment{
   padding: 8px 0px 8px 0px;
-  border-bottom: $border-low;
   text-align: center;
 }
 #grades{
