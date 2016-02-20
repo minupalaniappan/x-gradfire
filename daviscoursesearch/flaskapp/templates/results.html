@@ -60,7 +60,7 @@
 				</div>
 	</section>
 	<section id="results">
-			<ul class="text-medium">
+			<p id="results_header" class="text-medium">
 				Results for <span class="text-large">{{ request.args.get('q') }}</span>
 				{% if courses %}
 					<span class="text-medium"> ({{ term_session ~ ' ' ~ term_year }})</span>
@@ -71,7 +71,7 @@
 						<a href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
 					{% endif %}
 				{% endif %}
-			</ul>
+			</p>
 			<ul id="results_list">
 				{% for id, name, url in instructors %}
 				<li>
@@ -91,18 +91,16 @@
 						{{ 'Major Option'|safe if course['student_major_option'] }}
 						{{ 'GE'|safe if course['student_unsatisfied_ge'] }}
 					</p>
-					<a href="{{ course['url'] }}">
-						<p class = "text-medium">
-						{% if course['desc_headline'] %}
-							{{ course['desc_headline']|safe }}
-						{% else %}
-							{{ course['description'] }}
-						{% endif %}
-						</p>
-					</a>
+					<p class = "text-medium">
+					{% if course['desc_headline'] %}
+						{{ course['desc_headline']|safe }}
+					{% else %}
+						{{ course['description'] }}
+					{% endif %}
+					</p>
 					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
 					<p class = "text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
-					{% else %}
+					{% elif course['total_max_enrollment'] != None %}
 					<p class = "text-small"style = "color: #DE1F1F">No seats available</p>
 					{% endif %}
 				</li>

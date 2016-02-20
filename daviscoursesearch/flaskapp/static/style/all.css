@@ -405,15 +405,18 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  padding-top: 45px;
+  padding-top: 55px;
   max-width: 1000px; }
 
 .center_text {
   text-align: center; }
 
+#padded_content, #results_content, #course_content {
+  padding-top: 10px; }
+
 @media screen and (max-width: 1010px) {
-  #padded_content {
-    padding: 10px; } }
+  #padded_content, #results_content, #course_content {
+    padding-left: 10px; } }
 .submit {
   border-radius: 2px;
   font-family: Regular;
@@ -495,115 +498,121 @@ footer {
   -moz-transform: rotate(-135deg);
   -webkit-transform: rotate(-135deg); }
 
-#page_index #herobanner {
-  position: relative;
-  background-color: #5EC0E0;
-  padding: 60px 20px 60px 20px;
-  text-align: center; }
-  #page_index #herobanner .pbanner {
-    padding-top: 50px;
-    margin: 0 auto; }
-    #page_index #herobanner .pbanner .header-large {
-      font-size: 45px;
-      color: white; }
-  #page_index #herobanner .header-medium {
-    font-weight: normal;
-    color: #FFFFFF; }
-  #page_index #herobanner input[type="text"] {
-    width: 400px;
-    border: none;
-    padding: 10px 15px 10px 15px;
-    font-family: Regular;
-    font-size: 21px; }
-  #page_index #herobanner input[type="submit"] {
-    font-family: Regular;
-    font-size: 21px;
-    padding: 10px 15px 10px 15px;
-    margin-left: -10px;
-    background-color: #50E3C2;
-    border-radius: 2px; }
-  #page_index #herobanner #accountcreation {
-    color: white;
-    font-family: Semibold;
-    font-size: 14px;
-    background-color: #F06576;
-    margin-top: 30px; }
-#page_index #main {
-  overflow-x: auto;
-  margin: 0px;
-  z-index: 50;
-  max-width: none;
-  min-width: 800px; }
-#page_index #search {
-  display: none; }
-#page_index #featurebanner {
-  background-color: #EFEFEF;
-  text-align: center; }
-  #page_index #featurebanner .feature_table {
-    display: table;
-    table-layout: fixed;
-    width: 800px; }
-  #page_index #featurebanner div {
-    padding: 30px 0px 30px 0px;
-    margin: 0 auto; }
-    #page_index #featurebanner div .header-small {
-      font-size: 25px;
+#page_index {
+  background-color: #EFEFEF; }
+  #page_index #herobanner {
+    width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    padding: 60px 20px 60px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background: url("/static/imgs/demo_splash.jpg") no-repeat;
+    background-size: cover;
+    background-position: center center; }
+    #page_index #herobanner .pbanner {
+      padding-top: 50px;
+      margin: 0 auto; }
+      #page_index #herobanner .pbanner .header-large {
+        font-size: 45px;
+        color: white; }
+    #page_index #herobanner .header-medium {
+      font-weight: normal;
+      color: #FFFFFF; }
+    #page_index #herobanner input[type="text"] {
+      width: 400px;
+      border: none;
+      padding: 10px 15px 10px 15px;
       font-family: Regular;
-      color: #989898;
-      padding: 20px 0px 20px 0px; }
-    #page_index #featurebanner div .ftrcontainer {
-      border: 1px solid #E1E1E1;
-      background-color: white;
-      padding: 10px;
-      display: table-cell;
-      vertical-align: text-top;
-      text-align: center;
-      width: 100%;
-      height: 90px;
-      position: relative; }
-      #page_index #featurebanner div .ftrcontainer .header-medium {
-        font-size: 15px;
-        color: #737373; }
-      #page_index #featurebanner div .ftrcontainer a {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        margin: auto; }
-      #page_index #featurebanner div .ftrcontainer img {
-        padding: 10px 0px 10px 0px; }
-      #page_index #featurebanner div .ftrcontainer .btnViewMode {
-        font-family: Regular;
-        background-color: #E9F3FF;
-        border: 1px solid #62A0E8;
-        border-radius: 2px;
-        cursor: pointer;
-        margin: 20px 0px 10px 0px;
-        vertical-align: bottom; }
-        #page_index #featurebanner div .ftrcontainer .btnViewMode p {
-          color: #4A4A4A; }
-    #page_index #featurebanner div .has_screenshot {
-      height: 190px; }
-  #page_index #featurebanner div:first-child {
-    border-bottom: 1px solid #DBDBDB; }
-#page_index #createaccountbanner {
-  padding: 25px 0px 25px 0px;
-  text-align: center; }
-  #page_index #createaccountbanner button {
-    border: none;
-    background-color: #93E43B;
-    padding: 15px;
-    border-radius: 2px; }
-    #page_index #createaccountbanner button p {
+      font-size: 21px; }
+    #page_index #herobanner input[type="submit"] {
+      font-family: Regular;
+      font-size: 21px;
+      padding: 10px 15px 10px 15px;
+      margin-left: -10px;
+      background-color: #50E3C2;
+      border-radius: 2px;
+      cursor: pointer; }
+    #page_index #herobanner #accountcreation {
       color: white;
       font-family: Semibold;
-      font-size: 15px; }
-
-#results_content {
-  width: 814px; }
+      font-size: 14px;
+      background-color: #F06576;
+      margin-top: 30px; }
+  #page_index #main {
+    overflow-x: auto;
+    margin: 0px;
+    z-index: 50;
+    max-width: none;
+    min-width: 800px; }
+  #page_index #search {
+    display: none; }
+  #page_index #featurebanner {
+    text-align: center;
+    background-color: white;
+    width: 1000px;
+    margin: 0 auto; }
+    #page_index #featurebanner .feature_table {
+      display: table;
+      table-layout: fixed;
+      width: 800px; }
+    #page_index #featurebanner div {
+      padding: 30px 0px 30px 0px;
+      margin: 0 auto; }
+      #page_index #featurebanner div .header-small {
+        font-size: 25px;
+        font-family: Regular;
+        color: #989898;
+        padding: 20px 0px 20px 0px; }
+      #page_index #featurebanner div .ftrcontainer {
+        border: 1px solid #E1E1E1;
+        background-color: white;
+        padding: 10px;
+        display: table-cell;
+        vertical-align: text-top;
+        text-align: center;
+        width: 100%;
+        height: 90px;
+        position: relative; }
+        #page_index #featurebanner div .ftrcontainer .header-medium {
+          font-size: 15px;
+          color: #737373; }
+        #page_index #featurebanner div .ftrcontainer a {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          margin: auto; }
+        #page_index #featurebanner div .ftrcontainer img {
+          padding: 10px 0px 10px 0px; }
+        #page_index #featurebanner div .ftrcontainer .btnViewMode {
+          font-family: Regular;
+          background-color: #E9F3FF;
+          border: 1px solid #62A0E8;
+          border-radius: 2px;
+          cursor: pointer;
+          margin: 20px 0px 10px 0px;
+          vertical-align: bottom; }
+          #page_index #featurebanner div .ftrcontainer .btnViewMode p {
+            color: #4A4A4A; }
+      #page_index #featurebanner div .has_screenshot {
+        height: 190px; }
+    #page_index #featurebanner div:first-child {
+      border-bottom: 1px solid #DBDBDB; }
+  #page_index #createaccountbanner {
+    padding: 25px 0px 25px 0px;
+    text-align: center; }
+    #page_index #createaccountbanner button {
+      border: none;
+      background-color: #93E43B;
+      padding: 15px;
+      border-radius: 2px; }
+      #page_index #createaccountbanner button p {
+        color: white;
+        font-family: Semibold;
+        font-size: 15px; }
 
 #filters {
-  margin-top: 20px;
   display: inline-block;
   width: 242px;
   clear: left;
@@ -623,8 +632,8 @@ footer {
   width: 572px; }
   #results .text-large:hover {
     text-decoration: underline; }
-  #results ul:first-child {
-    margin: 25px 0px 2px 0px;
+  #results #results_header {
+    margin: 0 0px 2px 0px;
     padding: 0px 0px 10px 0px; }
   #results a img {
     width: 17px;
@@ -635,9 +644,6 @@ footer {
 
 #results_list > li {
   padding: 8px 0px 8px 0px; }
-
-#course_content {
-  padding-top: 20px; }
 
 #course_info_container {
   width: 100%;
@@ -734,7 +740,7 @@ footer {
   width: 100%; }
 
 #student_summary {
-  padding: 10px 0px 10px 0px; }
+  padding-bottom: 10px; }
   #student_summary .text-large {
     font-size: 25px; }
   #student_summary .text-medium {

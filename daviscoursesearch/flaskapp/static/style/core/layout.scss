@@ -1,6 +1,6 @@
 $layout-width: 1000px;
 $header-height: 45px;
-$total-header-height: $header-height + 5;
+$total-header-height: $header-height + 10;
 $page-left-padding: 10px;
 
 #page_login, #page_signup {
@@ -123,16 +123,20 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  padding-top: $header-height;
+  padding-top: $total-header-height;
   max-width: 1000px;
 }
 .center_text {
   text-align: center
 }
 
+#padded_content {
+  padding-top: 10px;
+}
+
 @media screen and (max-width: $layout-width + $page-left-padding) {
   #padded_content {
-    padding: $page-left-padding;
+    padding-left: $page-left-padding;
   }
 }
 

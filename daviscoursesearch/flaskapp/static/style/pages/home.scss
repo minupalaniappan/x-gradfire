@@ -2,19 +2,25 @@ $header-height: 45px;
 $feature-table-width: 800px;
 
 #page_index {
+  background-color: #EFEFEF;
   #herobanner {
-      position: relative;
-      background-color: #5EC0E0;
-      padding: 60px 20px 60px 20px;
-      text-align: center;
-    .pbanner {
-      padding-top: 50px;
+      width: $layout-width;
       margin: 0 auto;
-      .header-large {
-        font-size: 45px;
-        color: white;
+      position: relative;
+      padding: 60px 20px 60px 20px;
+      box-sizing: border-box;
+      text-align: center;
+      background: url('/static/imgs/demo_splash.jpg') no-repeat;
+      background-size: cover;
+      background-position: center center;
+      .pbanner {
+        padding-top: 50px;
+        margin: 0 auto;
+        .header-large {
+          font-size: 45px;
+          color: white;
+        }
       }
-    }
     .header-medium {
         font-weight: normal;
         color: #FFFFFF;
@@ -34,6 +40,7 @@ $feature-table-width: 800px;
       margin-left: -10px;
       background-color: #50E3C2;
       border-radius: 2px;
+      cursor: pointer;
     }
     #accountcreation {
       color: white;
@@ -54,8 +61,10 @@ $feature-table-width: 800px;
     display: none
   }
   #featurebanner {
-    background-color: #EFEFEF;
     text-align: center;
+    background-color: white;
+    width: $layout-width;
+    margin: 0 auto;
     .feature_table {
       display: table;
       table-layout: fixed;

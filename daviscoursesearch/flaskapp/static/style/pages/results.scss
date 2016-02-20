@@ -1,9 +1,7 @@
-$results_content_width: 242px + 572px;
 #results_content {
-  width: $results_content_width;
+  @extend #padded_content;
 }
 #filters {
-  margin-top: 20px;
   display: inline-block;
   width: 242px;
   clear: left;
@@ -27,8 +25,8 @@ $results_content_width: 242px + 572px;
   .text-large:hover{
     text-decoration: underline;
   }
-  ul:first-child {
-    margin: 25px 0px 2px 0px;
+  #results_header {
+    margin: 0 0px 2px 0px;
     padding: 0px 0px 10px 0px;
   }
   a {

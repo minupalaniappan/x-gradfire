@@ -1,49 +1,49 @@
 #student_summary{
-  padding: 10px 0px 10px 0px;
+  padding-bottom: 10px;
   .text-large {
-    font-size: 25px; 
+    font-size: 25px;
   }
   .text-medium{
-    display: inline-block; 
-    padding-right: 5px; 
+    display: inline-block;
+    padding-right: 5px;
   }
   .verification_block{
-    padding: 5px 0px 5px 0px; 
-    vertical-align: middle; 
-    display: block; 
+    padding: 5px 0px 5px 0px;
+    vertical-align: middle;
+    display: block;
     img {
-      width: 20px; 
-      vertical-align: middle; 
+      width: 20px;
+      vertical-align: middle;
     }
   }
 }
 #progress_card {
   width: 960px;
-  margin: 0 auto;  
+  margin: 0 auto;
   .subject_card{
     .header-medium {
-      font-size: 15px; 
+      font-size: 15px;
     }
-    width: 450px; 
+    width: 450px;
     display: inline-block;
     padding: 5px 0px 5px 0px;
-    margin: 5px; 
+    margin: 5px;
     canvas, .data_section {
       display:inline-block;
-      vertical-align: middle; 
+      vertical-align: middle;
       p {
-        display: block; 
+        display: block;
       }
     }
     .complete {
-        color: #3FBF41; 
+        color: #3FBF41;
       }
     .not_complete {
-        color: #CC2543; 
+        color: #CC2543;
     }
     canvas {
-      width: 150px; 
+      width: 150px;
     }
-    
+
   }
 }

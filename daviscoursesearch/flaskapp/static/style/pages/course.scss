@@ -1,5 +1,5 @@
 #course_content {
-  padding-top: 20px;
+  @extend #padded_content;
 }
 #course_info_container {
   width: 100%;
