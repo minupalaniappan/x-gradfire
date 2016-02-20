@@ -1,0 +1,92 @@
+$layout-width: 1000px;
+$header-height: 45px;
+$total-header-height: $header-height + 5;
+$page-left-padding: 10px;
+.submit {
+    border-radius: 2px;
+    font-family: Regular;
+    font-size: 16px;
+    margin: 0 auto;
+    padding: 8px 50px 8px 50px;
+    margin-top: 10px;
+}
+.input-box{
+	border-radius: 1px;
+    box-sizing: border-box;
+    padding-left: 10px;
+    padding: 10px;
+    font-family: Regular;
+    font-size: 14px;
+}
+.selectform {
+    border-radius: 3px;
+    width: 200px;
+}
+.selectform select {
+        padding: 5px 8px;
+        border: none;
+        -webkit-appearance: none;
+           -moz-appearance: none;
+                appearance: none;
+}
+.select_form_container {
+      width: 208px;
+}
+header {
+  line-height: $header-height;
+  z-index: 99;
+  position: fixed;
+  width: 100%;
+  @extend .clearfix;
+  #header_frame {
+    line-height: $header-height;
+    width: 1000px;
+    margin: 0 auto;
+  }
+}
+footer {
+  height: 2em;
+  left: 0;
+  position: relative; //changed to relative from fixed also works if position is not there
+  width:100%;
+  bottom: 0px;
+  p {
+    text-align: center;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    font-family: Regular;
+  }
+}
+.dropdown {
+  font-family: Regular;
+  width: 200px;
+  border-radius: 3px;
+  padding: 10px;
+  .text-medium:hover{
+    text-decoration: underline;
+  }
+  .wrapper-block {
+    text-align: left;
+    line-height: 30px;
+  }
+  .inner-wrapper-block {
+    display:block;
+  }
+  span {
+    cursor: pointer;
+  }
+}
+#settings_dropdown a {
+  display: block;
+}
+.dropdown:after {
+content: '';
+display: block;
+position: absolute;
+width: 20px;
+height: 20px;
+top: -10px;
+left: 16px;
+ -moz-transform:rotate(-135deg);
+  -webkit-transform:rotate(-135deg);
+}
