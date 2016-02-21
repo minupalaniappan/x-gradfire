@@ -203,7 +203,7 @@ def course_query(query, *args, **kwargs):
   return courses
 
 def add_enrollment_aggregates(course_query, term_year, term_month):
-  course_query.fields += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   course_query.joins += (
     ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
       SUM(max_enrollment) total_max_enrollment,

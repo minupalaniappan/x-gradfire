@@ -226,6 +226,14 @@ class FilterConditions(object):
     def has_grade_data(cls, *args):
       return CourseQuery(where_conditions=[('EXISTS (SELECT 1 FROM courses_grades cg WHERE cg.subject = courses.subject AND cg.number = courses.number AND cg.title = courses.title)',)])
 
+    SORT_FIELDS = ['seats']
+    @classmethod
+    def sort(cls, field):
+      if field not in cls.SORT_FIELDS:
+        return CourseQuery()
+
+      return CourseQuery(), [('total_max_enrollment', True)] # order_by=['total_max_enrollment desc nulls last']
+
 filter_queries_by_name = {
     'ge_areas': FilterConditions.ge_areas,
     'seats_avail': FilterConditions.seats_available,
@@ -234,7 +242,8 @@ filter_queries_by_name = {
     'lower_and_upper': FilterConditions.lower_and_upper,
     'term_year': FilterConditions.term_year,
     'term_month': FilterConditions.term_month,
-    'grades': FilterConditions.has_grade_data
+    'grades': FilterConditions.has_grade_data,
+    'sort': FilterConditions.sort
 }
 
 """

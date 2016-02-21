@@ -741,6 +741,9 @@ footer {
 #course_content .header-medium {
   font-size: 25px; }
 
+.seats {
+  display: inline-block; }
+
 #course_info_container {
   width: 100%;
   display: table;
