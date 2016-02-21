@@ -41,4 +41,11 @@
 }
 #results_list > li {
   padding: 8px 0px 8px 0px;
+  .text-large {
+    font-size: 22px;
+  }
+  .text-medium {
+    line-height: 1.5em; 
+    font-size: 17px; 
+  }
 }

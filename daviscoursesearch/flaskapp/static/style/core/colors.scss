@@ -1,10 +1,11 @@
-$uc-blue: #52BFE3;
+$uc-blue: #5AA3E8;
 $uc-green: #86DB5E;
 $uc-gray: #B5B5B5;
 $uc-red: #ED4561;  
 $uc-light-header: #B0B0B0;
 $uc-dark-header: #6E6E6E; 
-$uc-ultra-light: #fafafa; 
+$uc-ultra-light: #fafafa;
+$uc-sub-light: #D1D1D1; 
 /* CORE PAGE COLORS */ 
 /* COURSE */
 #course_info_container {
@@ -172,18 +173,55 @@ $uc-ultra-light: #fafafa;
 /* RESET */ 
 /* RESULTS */
 #page_results {
-	.header-small {
-	   border-bottom: 1px solid $uc-ultra-light;
+	#filters {
+		.header-medium {
+			color: $uc-dark-header; 
+		}
+		.text-medium {
+			color: $uc-light-header; 
+		}
 	}
 	#results {
-	  ul:first-child {
-	    border-bottom: 1px solid $uc-ultra-light;
-	  }
+		#results_list {
+			.unitlabel {
+				color: $uc-blue; 
+			}
+		}
+		.text-medium {
+			color: $uc-light-header; 
+		}
+		.text-large {
+			color: $uc-dark-header;
+		}
+		.header-small {
+		   border-bottom: 1px solid $uc-ultra-light;
+		}
+		li {
+			border-bottom: 1px solid $uc-ultra-light;
+		}
+		ul:first-child {
+	    	border-bottom: 1px solid $uc-ultra-light;
+	  	}
 	}
-	#results_list > li {
-		border-bottom: 1px solid $uc-ultra-light;
+}
+/* SENDPASSWORD */ 
+/* SIGNUP */ 
+#page_signup {
+	.header-medium {
+		color: $uc-dark-header; 
 	}
-	/* SCHEDULE */ 
+	.header-small {
+		color: $uc-light-header; 
+	}
+	#main_form {
+		#major_row {
+			.text-medium {
+				color: $uc-light-header; 
+			}
+		}
+	}
+}
+/* SCHEDULE */ 
 	.main_header_container {
 		.sticky_header_font {
 		    color: #4D4D4D; 
@@ -233,24 +271,8 @@ $uc-ultra-light: #fafafa;
 	#schedule_table tr:nth-child(2n+1) {
 	    border-bottom: dotted $uc-gray;
 	}
-}
-/* SENDPASSWORD */ 
-/* SIGNUP */ 
-#page_signup {
-	.header-medium {
-		color: $uc-dark-header; 
-	}
-	.header-small {
-		color: $uc-light-header; 
-	}
-	#main_form {
-		#major_row {
-			.text-medium {
-				color: $uc-light-header; 
-			}
-		}
-	}
-}
+/* END OF SCHEDULE */ 
+
 /* TRANSCRIPT UPLOAD */ 
 /* USER SETTINGS */ 
 /* COMPONENTS */ 
@@ -282,16 +304,13 @@ $uc-ultra-light: #fafafa;
 	background-color: transparent;
 }
 header {
-	border-bottom: 1px solid $uc-ultra-light;
+	border-bottom: 1px solid $uc-sub-light;
 	box-shadow: 0 3px 2px -2px $uc-ultra-light;
 	background-color: white;
 	#user_actions {
-		#login {
-		//	color: 
-	    }
-	    #signup {
-	    //	color: 
-	    }
+		p, a {
+			color: $uc-blue;
+		}
 	}
 }
 footer {
@@ -331,9 +350,11 @@ footer {
 #search {
 	#query_input_container {
 		input[type="submit"] {
-			border: 1px solid $uc-ultra-light;
+			border: 1px solid $uc-sub-light;
 			background-color: white;
+			color: $uc-dark-header; 
 		}
+
 	}
 }
 /* FORMS */

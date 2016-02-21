@@ -9,51 +9,51 @@
 {% include 'header.html' %}
 	<section id="filters">
 				{% if instructors %}
-					<p id = "instructor_total" class = "text-small">{{ instructors | length }} instructors</p>
+					<p id = "instructor_total" class = "text-large">{{ instructors | length }} instructors</p>
 				{% endif %}
-					<p id = "course_total" class = "text-small">{{ courses | length }} courses</p>
+					<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
 				{% if user_meta %}
-					<p class = "text-medium">Personal Filters</p>
+					<p class = "header-medium" id = "padded_content">Personal Filters</p>
 					<div>
 						{{ filter_checkbox('pslz_major') }}
-						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-small">My Major Reqs</a>
+						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-medium">My Major Reqs</a>
 					</div>
 					<div>
 						{{ filter_checkbox('pslz_ge') }}
-						<a href="{{ url_toggle_filter('pslz_ge') }}" class = "text-small">My GE Reqs</a>
+						<a href="{{ url_toggle_filter('pslz_ge') }}" class = "text-medium">My GE Reqs</a>
 					</div>
 					<div>
 						{{ filter_checkbox('pslz_no_cc') }}
-						<a href="{{ url_toggle_filter('pslz_no_cc') }}" class = "text-small">Hide completed</a>
+						<a href="{{ url_toggle_filter('pslz_no_cc') }}" class = "text-medium">Hide completed</a>
 					</div>
 				{% endif %}
-				<p class = "header-small">General Filters</p>
+				<p class = "header-medium" id = "padded_content">General Filters</p>
 				<div>
 					{{ filter_checkbox('grades') }}
-					<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "text-small">Has grade data</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "text-medium">Has grade data</a>
 				</div>
 				<div>
 					{{ filter_checkbox('seats_avail') }}
-					<a rel="nofollow" href="{{ url_toggle_filter('seats_avail') }}" class = "text-small">Only open classes</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('seats_avail') }}" class = "text-medium">Only open classes</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ld', default=True) }}
-					<a rel="nofollow" href="{{ url_toggle_filter('ld', default=True) }}" class = "text-small">Lower Division</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('ld', default=True) }}" class = "text-medium">Lower Division</a>
 				</div>
 				<div>
 					{{ filter_checkbox('ud', default=True) }}
-					<a rel="nofollow" href="{{ url_toggle_filter('ud', default=True) }}" class = "text-small">Upper Division</a>
+					<a rel="nofollow" href="{{ url_toggle_filter('ud', default=True) }}" class = "text-medium">Upper Division</a>
 				</div>
 				<div>
 					{% if courses_ge_areas %}
-						<p class = "header-small">GE Areas</p>
+						<p class = "header-medium" id = "padded_content">GE Areas</p>
 					{% endif %}
 					<ul>
 					{% for area, completed in courses_ge_areas %}
 						{% set code = ge_codes_by_area[area] %}
 						<li>
 							{{ filter_checkbox(code) }}
-									<a rel="nofollow" class = "text-small" {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+									<a rel="nofollow" class = "text-medium" {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
 						</li>
 					{% endfor %}
 					</ul>
@@ -85,7 +85,7 @@
 						 {% else %}
 							{{ course['title'] }}
 						 {% endif %}</a>
-					<p class = "text-small">
+					<p class = "text-medium unitlabel">
 						{{ course['units_frmt'] }} units
 						{{ 'Major'|safe if course['student_major_hard_req'] }}
 						{{ 'Major Option'|safe if course['student_major_option'] }}
