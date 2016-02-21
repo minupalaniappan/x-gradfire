@@ -37,11 +37,11 @@ input[type="submit"] { border: none; }
 }
 .header-medium{
 	@extend .medium;
-	font-size: 21px;
+	font-size: 25px;
 }
 .header-small{
 	@extend .small;
-	font-size: 15px;
+	font-size: 20px;
 }
 .form-header-small {
 	@extend .small;

@@ -3,7 +3,6 @@
   width: 1000px; 
   margin: 0 auto; 
   .defaultText {
-    font-family: Regular;
     text-align: center; 
     font-size: 25px; 
     padding-top: 50px; 
@@ -46,16 +45,13 @@
     border-radius:3px;
   }
   .courseoverviewPill {
-    font-family: Bold; 
     font-size:20px;
     padding:10px 0px 10px 0px;
   }
   .courseSpecText {
-    font-family: Semibold;
     font-size: 18px;
   }
   .courseSpecTextDetail {
-    font-family: Regular;
     font-size:17px;
     padding-top:10px;
   }
@@ -97,7 +93,6 @@ $schedule-cell-padding: 10px;
   }
 
   .time_cell {
-    font-family: Regular; 
     height: 30px;
     width: 10.5%;
     text-align: right;
@@ -106,7 +101,6 @@ $schedule-cell-padding: 10px;
   }
 
   .meeting_cell {
-    font-family: Semibold; 
     z-index: -1;
     padding: 0;
     font-size: 13px;

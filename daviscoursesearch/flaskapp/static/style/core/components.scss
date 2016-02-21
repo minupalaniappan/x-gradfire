@@ -2,6 +2,9 @@ $layout-width: 1000px;
 $header-height: 45px;
 $total-header-height: $header-height + 5;
 $page-left-padding: 10px;
+button {
+    cursor: pointer; 
+}
 .submit {
     border-radius: 2px;
     font-family: Regular;
@@ -89,4 +92,49 @@ top: -10px;
 left: 16px;
  -moz-transform:rotate(-135deg);
   -webkit-transform:rotate(-135deg);
+}
+#signuprightalign, #loginrightalign {
+    width: 100px; 
+    border-radius: 3px; 
+    padding: 6px 9px 6px 9px; 
+    font-family: Semibold; 
+    font-size: 13px; 
+}
+
+#page_index {
+    input[type="text"] {
+        width: 400px;
+        border: none;
+        padding: 10px 15px 10px 15px;
+        font-family: Semibold;
+        font-size: 16px;
+        border-radius: 3px;
+    }
+    input[type="submit"] {
+        font-family: Semibold;
+        font-size: 16px;
+        padding: 10px 15px 10px 15px;
+        margin-left: -10px;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+} 
+
+/*INDEX PAGE*/ 
+.btnViewMode {
+    width: 200px; 
+    height: 40px; 
+    border-radius: 3px; 
+    border: none; 
+}
+#createaccountbanner {
+    button {
+        width: 200px; 
+        padding: 10px 0px 10px 0px; 
+        border: none;
+        border-radius: 3px; 
+        p {
+            font-size: 20px; 
+        }
+    }
 }

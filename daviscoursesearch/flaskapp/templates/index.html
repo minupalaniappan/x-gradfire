@@ -3,8 +3,16 @@
 {% include 'header.html' with context %}
 <div id = "herobanner">
 	<div class = "pbanner">
-		<p class = "header-large">Get the latest on UC Davis classes</p>
-		<p class = "header-medium">Visualize grades, enrollment, and graduation progress</p>
+		<div id = "bannerctrleftalign">
+			<p class = "logopt1">dis<span class = "logopt2">course</span></p>
+		</div>
+		<div id = "useractionsctrrightalign">
+			<a href = '/signup'><button id = "signuprightalign">Sign Up</button></a>
+			<a href = '/login'><button id = "loginrightalign">Login</button></a>
+		</div>
+	</div>
+	<div class = "pbanner">
+		<p class = "header-medium">Get the latest on UC Davis courses. Visualize grades, enrollment, and graduation progress.</p>
 	</div>
 	<form id="searchform" action="/search">
 		<div class = "searchterm">
@@ -18,37 +26,39 @@
 </div>
 <div id = "featurebanner">
 	<div>
-		<p class = "header-small">What you can do with Discourse</p>
+		<p class = "header-medium">What you can do with Discourse</p>
+		<p class = "header-small">The #1 destination for course information at UC Davis, free.</p>
 		<div class="feature_table">
 			<div class = "ftrcontainer">
-				<p class = "header-medium">Five professors teach Math 17C in the Spring</p>
+				<p class = "text-large">Five professors teach Math 17C in the Spring</p>
 				<a href = '/course/2016/spring/MAT/017C'><button class = 'btnViewMode'><p class = 'text-medium'>Compare professors</p></button></a>
 			</div>
 			<div class = "ftrcontainer">
-				<p class = "header-medium">Oral Literacy is one of the least completed GE areas</p>
+				<p class = "text-large">Oral Literacy is one of the least completed GE areas</p>
 				<a href = '/search?q=oral+literacy'><button class = 'btnViewMode'><p class = 'text-medium'>Find a GE class</p></button></a>
 			</div>
 			<div class = "ftrcontainer">
-				<p class = "header-medium">NPB 102 filled up in 3 days</p>
+				<p class = "text-large">NPB 102 filled up in 3 days</p>
 				<a href = '/course/2016/spring/NPB/102'><button class = 'btnViewMode'><p class = 'text-medium'>View enrollment graph</p></button></a>
 			</div>
 		</div>
 	</div>
-	<div>
-		<p class = "header-small" style = "color: #595959">What you can do with an account</p>
+	<div id = "secondfeaturefolder">
+		<p class = "header-medium">What you can do with an account</p>
+		<p class = "header-small">Manage your own graduation progress, get curated content</p>
 		<div class="feature_table">
 			<div class = "ftrcontainer has_screenshot">
-				<p class = "header-medium">Estimate your progress towards graduation</p>
+				<p class = "text-large">Estimate your progress towards graduation</p>
 				<img src="{{ url_for('static',filename='imgs/progress.png') }}">
 				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>View grade distribution</p></button></a>
 			</div>
 			<div class = "ftrcontainer has_screenshot">
-				<p class = "header-medium">Save sections & view them later</p>
+				<p class = "text-large">Save sections & view them later</p>
 				<img src="{{ url_for('static',filename='imgs/section.png') }}">
 				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Save a section</p></button></a>
 			</div>
 			<div class = "ftrcontainer has_screenshot">
-				<p class = "header-medium">Build a schedule & manage conflicts</p>
+				<p class = "text-large">Build a schedule & manage conflicts</p>
 				<img src="{{ url_for('static',filename='imgs/schedule.png') }}">
 				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Build your spring schedule</p></button></a>
 			</div>

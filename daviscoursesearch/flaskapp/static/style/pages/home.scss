@@ -1,53 +1,53 @@
 $header-height: 45px;
-$feature-table-width: 800px;
-
+$feature-table-width: 1100px;
+$layout-width: 1180px;
+$banner-height: 500px; 
 #page_index {
-  background-color: #EFEFEF;
+  header {
+    display: none;
+  }
+  .logopt1 {
+    font-family: Light;
+  }
+  .logopt2 {
+    font-family: Semibold; 
+  }
   #herobanner {
-      width: $layout-width;
+      max-width: $layout-width;
       margin: 0 auto;
       position: relative;
-      padding: 60px 20px 60px 20px;
+      height: $banner-height; 
       box-sizing: border-box;
       text-align: center;
       background: url('/static/imgs/demo_splash.jpg') no-repeat;
       background-size: cover;
       background-position: center center;
       .pbanner {
-        padding-top: 50px;
         margin: 0 auto;
-        .header-large {
-          font-size: 45px;
-          color: white;
+        .header-medium {
+          font-size: 25px;
+          width: 700px;
+          line-height: 1.5em;
+          margin: 0 auto;
+        }
+        #bannerctrleftalign {
+          display: inline-block;
+          width: 300px; 
+          padding: 20px; 
+          float: left; 
+        }
+        #useractionsctrrightalign {
+          @extend #bannerctrleftalign; 
+          vertical-align: middle;
+          float: right;
         }
       }
-    .header-medium {
-        font-weight: normal;
-        color: #FFFFFF;
-    }
-    input[type="text"] {
-      width: 400px;
-      border: none;
-      padding: 10px 15px 10px 15px;
-      font-family: Regular;
-      font-size: 21px;
-
-    }
-    input[type="submit"] {
-      font-family: Regular;
-      font-size: 21px;
-      padding: 10px 15px 10px 15px;
-      margin-left: -10px;
-      background-color: #50E3C2;
-      border-radius: 2px;
-      cursor: pointer;
-    }
+      .pbanner:nth-child(2) {
+        padding-top: 150px;
+      }
     #accountcreation {
-      color: white;
-      font-family: Semibold;
       font-size: 14px;
-      background-color: #F06576;
-      margin-top: 30px;
+      margin-top: 100px;
     }
   }
   #main {
@@ -56,87 +56,61 @@ $feature-table-width: 800px;
     z-index: 50;
     max-width: none;
     min-width: $feature-table-width;
+    padding-top: 0px; 
   }
   #search {
     display: none
   }
   #featurebanner {
     text-align: center;
-    background-color: white;
-    width: $layout-width;
+    max-width: $layout-width;
     margin: 0 auto;
     .feature_table {
+      margin-top: 30px; 
+      border-radius: 2px;
+      padding: 0px; 
       display: table;
       table-layout: fixed;
-      width: 800px;
+      width: $feature-table-width;
     }
     div {
       padding: 30px 0px 30px 0px;
       margin: 0 auto;
       .header-small {
-        font-size: 25px;
-        font-family: Regular;
-        color: #989898;
-        padding: 20px 0px 20px 0px;
+        padding: 15px 0px 15px 0px;
       }
       .ftrcontainer {
-        border: 1px solid #E1E1E1;
-        background-color: white;
-        padding: 10px;
         display: table-cell;
         vertical-align: text-top;
         text-align: center;
         width: 100%;
         height: 90px;
         position: relative;
-        .header-medium {
-          font-size: 15px;
-          color: #737373;
-        }
+        padding: 30px; 
         a {
           position: absolute;
-          bottom: 0;
+          bottom: 20px;
           left: 0;
           right: 0;
           margin: auto;
         }
         img {
-          padding: 10px 0px 10px 0px;
-        }
-        .btnViewMode {
-          p {
-            color: #4A4A4A;
-          }
-          font-family: Regular;
-          background-color: #E9F3FF;
-          border: 1px solid #62A0E8;
-          border-radius: 2px;
-          cursor: pointer;
-          margin: 20px 0px 10px 0px;
-          vertical-align: bottom
+          position: absolute; 
+          bottom: 100px;
+          left: 0;
+          right: 0;
+          margin: auto;
         }
       }
       .has_screenshot {
         height: 190px;
       }
     }
-    div:first-child {
-      border-bottom: 1px solid #DBDBDB;
-    }
   }
   #createaccountbanner {
+    max-width: $layout-width;
+    margin: 0 auto; 
     padding: 25px 0px 25px 0px;
     text-align: center;
-    button {
-      border: none;
-      background-color: #93E43B;
-      padding: 15px;
-      border-radius: 2px;
-      p {
-        color: white;
-        font-family: Semibold;
-        font-size: 15px;
-      }
-    }
   }
 }

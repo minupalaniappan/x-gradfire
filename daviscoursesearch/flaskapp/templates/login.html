@@ -9,7 +9,7 @@
   <form action="/login" method="POST" id="main_form">
     <p class = "header-medium">Sign in</p>
     {% include 'common/errors.html' %}
-    <p class = "form-header-small">Welcome back</p>
+    <p class = "header-small">Welcome back</p>
     <div class="form_row">
       <label for="email"></label>
       <input type="text" name="email" placeholder="Enter your email" class = "input-box"/>
@@ -21,8 +21,8 @@
     <div class="form_row">
       <div id="form_wrap">
          <input type="checkbox" name="remember_me" checked />
-         <label for="remember_me" class = "text-small">Keep me logged in</label>
-         <a href="/send_password_reset" class="text-small">Forgot password</a>
+         <label for="remember_me" class = "text-medium">Keep me logged in</label>
+         <a href="/send_password_reset" class="text-medium">Forgot password</a>
       </div>
     </div>
     <div class="form_row">
