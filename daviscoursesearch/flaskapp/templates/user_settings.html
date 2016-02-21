@@ -6,7 +6,7 @@
 <div id="padded_content">
   <form action="" method="POST" id="main_form">
     <div class="form_row">
-      <h2>Preferences</h2>
+      <p class = "text-large">Preferences</p>
     </div>
     {% include 'common/errors.html' %}
     {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}

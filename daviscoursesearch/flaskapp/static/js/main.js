@@ -591,7 +591,7 @@ var DCS = {
       courseOverviewContainerInner.className = "overhead_container";
       var textTitle = document.createElement('p');
       textTitle.textContent = "Your courses";
-      textTitle.className = 'courseoverviewPill';
+      textTitle.className = 'courseoverviewPill text-large';
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
         var courseSpec = document.createElement('div');
@@ -600,12 +600,12 @@ var DCS = {
         var courseSpecTextDetail = document.createElement('p');
         var courseSpecTextCRN = document.createElement('p');
         courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' ';
-        courseSpecTextCRN.className = 'text-small';
+        courseSpecTextCRN.className = 'text-medium';
         courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];
-        courseSpecText.className = "courseSpecText";
+        courseSpecText.className = "courseSpecText text-medium";
         courseSpecTextDetail.style.paddingBottom = "5px";
         courseSpecTextDetail.textContent = " Section: " + courses[course]['section'] + " (" + courses[course]['title'] + ") ";
-        courseSpecTextDetail.className = 'courseSpecTextDetail';
+        courseSpecTextDetail.className = 'courseSpecTextDetail text-small';
         courseSpec.appendChild(courseSpecText);
         courseSpec.appendChild(courseSpecTextDetail);
         courseSpec.appendChild(courseSpecTextCRN);
@@ -833,14 +833,14 @@ var DCS = {
       title_code_container.className = "main_header_container";
       var class_code = document.createElement('p');
       class_code.textContent = section['subject'] + " " + section['number'];
-      class_code.className = "sticky_header_font";
+      class_code.className = "sticky_header_font text-large";
       var drop_span = document.createElement('p');
       drop_span.textContent = "(" + section['drop_time'] + " drop)";
-      drop_span.className = "drop_span";
+      drop_span.className = "drop_span text-medium";
       class_code.appendChild(drop_span);
       var class_description = document.createElement('p');
       class_description.textContent = section['description'];
-      class_description.className = "class_description";
+      class_description.className = "class_description text-medium";
       title_code_container.appendChild(class_code);
       title_code_container.appendChild(class_description);
       course_detail.appendChild(title_code_container);
@@ -856,16 +856,16 @@ var DCS = {
         for (day in section['meetings_sorted_time'][meeting]['days']) {
           per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
-        per_meeting.className = "per_meeting";
+        per_meeting.className = "per_meeting text-small";
         var per_meeting_location = document.createElement('p');
         per_meeting_location.textContent = section['meetings_sorted_time'][meeting]['location'];
-        per_meeting_location.className = "per_meeting_location";
+        per_meeting_location.className = "per_meeting_location text-small";
         var per_meeting_start_time = document.createElement('p');
         per_meeting_start_time.textContent = section['meetings_sorted_time'][meeting]['start_time'];
-        per_meeting_start_time.className = "per_meeting_location";
+        per_meeting_start_time.className = "per_meeting_location text-small";
         var per_meeting_end_time = document.createElement('p');
         per_meeting_end_time.textContent = section['meetings_sorted_time'][meeting]['end_time'];
-        per_meeting_end_time.className = "per_meeting_location";
+        per_meeting_end_time.className = "per_meeting_location text-small";
         meeting_containers[meeting].appendChild(per_meeting);
         meeting_containers[meeting].appendChild(per_meeting_location);
         meeting_containers[meeting].appendChild(per_meeting_start_time);

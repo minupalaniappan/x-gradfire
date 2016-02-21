@@ -58,40 +58,29 @@ button {
 
 /* CORE PAGE COLORS */
 /* COURSE */
-#course_info_container {
-  border-bottom: 1px solid #B5B5B5; }
-
-#course_sections {
-  border-bottom: 1px solid #B5B5B5; }
-  #course_sections .sec_ctr .text-medium {
-    color: #B5B5B5; }
-  #course_sections .sec_ctr .text-small {
-    color: #fafafa; }
-
-.section_add_delete .del_btn .del_course_btn {
+#page_course .sec_ctr .text-large {
+  color: #6E6E6E; }
+#page_course .sec_ctr .text-medium {
+  color: #B0B0B0; }
+#page_course .sec_ctr .text-small {
+  color: #86DB5E; }
+#page_course #course_info_container {
+  border-bottom: 1px solid #D1D1D1; }
+#page_course #course_sections {
+  border-bottom: 1px solid #D1D1D1; }
+#page_course .section_add_delete .del_btn .del_course_btn {
   color: #ED4561; }
-.section_add_delete .add_btn .add_course_btn {
+#page_course .section_add_delete .add_btn .add_course_btn {
   color: #5AA3E8; }
-
-#course_title .header-large {
-  color: #B5B5B5; }
-#course_title .form-header-small {
-  color: #B5B5B5; }
-
-#description .text-medium {
-  color: #B5B5B5; }
-#description .text-small {
-  color: #B5B5B5; }
-
-#prerequisites .text-small {
-  color: #fafafa; }
-
-#grades .title_container .header-medium {
-  color: #fafafa; }
-
-#enrollment {
+#page_course #course_title .header-large {
+  color: #6E6E6E; }
+#page_course #course_title .form-header-small {
+  color: #B0B0B0; }
+#page_course #grades .title_container .header-medium {
+  color: #6E6E6E; }
+#page_course #enrollment {
   border-bottom: 1px solid #fafafa; }
-  #enrollment .header-medium {
+  #page_course #enrollment .header-medium {
     color: #fafafa; }
 
 /* FOOTER */
@@ -148,15 +137,16 @@ button {
   color: #B0B0B0; }
 
 /* PROFILE */
-#student_summary {
+#page_profile #student_summary {
   border-bottom: 1px solid #fafafa; }
-  #student_summary .text-large {
-    color: #fafafa; }
-  #student_summary .text-medium {
-    color: #fafafa; }
-
-#progress_card .subject_card .header-medium {
-  color: #fafafa; }
+  #page_profile #student_summary .text-large {
+    color: #6E6E6E; }
+  #page_profile #student_summary .text-medium {
+    color: #B0B0B0; }
+#page_profile #progress_card .subject_card .header-medium {
+  color: #B0B0B0; }
+#page_profile #progress_card .subject_card .text-medium {
+  color: #6E6E6E; }
 
 /* RESET */
 /* RESULTS */
@@ -187,44 +177,49 @@ button {
   color: #B0B0B0; }
 
 /* SCHEDULE */
-.main_header_container .sticky_header_font {
+#page_schedule .main_header_container .sticky_header_font {
   color: #4D4D4D; }
-  .main_header_container .sticky_header_font .drop_span {
+  #page_schedule .main_header_container .sticky_header_font .drop_span {
     color: #D6D6D6; }
-.main_header_container .class_description {
+#page_schedule .main_header_container .class_description {
   color: #C4C4C4; }
-
-.overhead_container {
+#page_schedule .overhead_container {
   border: 1px solid #EBEBEB; }
-  .overhead_container .courseoverviewPill {
+  #page_schedule .overhead_container .courseoverviewPill {
     color: #C4C4C4;
     border-bottom: 1px solid #DEDEDE; }
-  .overhead_container .courseSpecText {
+  #page_schedule .overhead_container .courseSpecText {
     color: #4D4D4D; }
-  .overhead_container .courseSpecTextDetail {
+  #page_schedule .overhead_container .courseSpecTextDetail {
     color: #C7C7C7; }
-
-#schedule_table .days_row th, #day_table .days_row th {
+#page_schedule #schedule_table .days_row th, #page_schedule #day_table .days_row th {
   background-color: #F7F7F7;
   border: 1px solid #D6D6D6;
   color: #4A4A4A; }
-#schedule_table .time_cell, #day_table .time_cell {
+#page_schedule #schedule_table .time_cell, #page_schedule #day_table .time_cell {
   background-color: #F7F7F7;
   border: 1px solid #D6D6D6;
   color: #4A4A4A; }
-#schedule_table .meeting_cell, #day_table .meeting_cell {
+#page_schedule #schedule_table .meeting_cell, #page_schedule #day_table .meeting_cell {
   background-color: #F7F7F7;
   border: 1px solid #D6D6D6; }
-  #schedule_table .meeting_cell .meeting, #day_table .meeting_cell .meeting {
+  #page_schedule #schedule_table .meeting_cell .meeting, #page_schedule #day_table .meeting_cell .meeting {
     background-color: rgba(90, 163, 232, 0.1);
     border: 2px solid #5AA3E8; }
-
-#schedule_table tr:nth-child(2n+1) {
+#page_schedule #schedule_table tr:nth-child(2n+1) {
   border-bottom: dotted #B5B5B5; }
 
 /* END OF SCHEDULE */
 /* TRANSCRIPT UPLOAD */
+#page_transcript_upload .transcript_wrapper p {
+  color: #6E6E6E; }
+#page_transcript_upload .transcript_wrapper a {
+  color: #5AA3E8; }
+
 /* USER SETTINGS */
+#page_user_settings #major_row #add_major {
+  color: #5AA3E8; }
+
 /* COMPONENTS */
 #signuprightalign, #loginrightalign {
   color: white; }
@@ -257,7 +252,7 @@ header {
   border-bottom: 1px solid #D1D1D1;
   box-shadow: 0 3px 2px -2px #fafafa;
   background-color: white; }
-  header #user_actions p, header #user_actions a {
+  header .nav_bar p, header .nav_bar a {
     color: #5AA3E8; }
 
 footer {
@@ -265,7 +260,9 @@ footer {
 
 .dropdown {
   background-color: white;
-  border: 1px solid #fafafa; }
+  border: 1px solid #D1D1D1; }
+  .dropdown .wrapper-block .text-small {
+    color: #B5B5B5; }
   .dropdown #dropdownchange {
     color: #CC301F; }
   .dropdown a {
@@ -273,8 +270,8 @@ footer {
 
 .dropdown:after {
   background: white;
-  border-right: 1px solid #5AA3E8;
-  border-bottom: 1px solid #5AA3E8; }
+  border-right: 1px solid #D1D1D1;
+  border-bottom: 1px solid #D1D1D1; }
 
 /* LAYOUT */
 .nav_bar #login {
@@ -291,9 +288,6 @@ footer {
   color: #6E6E6E; }
 
 /* FORMS */
-.transcript_wrapper p {
-  color: #fafafa; }
-
 @font-face {
   font-family: Bold;
   src: url(../fonts/OpenSans-Bold.ttf); }
@@ -375,6 +369,9 @@ input[type="submit"] {
 
 .text-small {
   font-size: 14px; }
+
+#page_transcript_upload #main {
+  padding: 60px 0px 30px 0px; }
 
 #page_login #search, #page_signup #search {
   display: none; }
@@ -545,12 +542,12 @@ footer {
   font-family: Regular;
   width: 200px;
   border-radius: 3px;
-  padding: 10px; }
+  padding: 5px 10px 5px 10px; }
   .dropdown .text-medium:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
     text-align: left;
-    line-height: 30px; }
+    line-height: 25px; }
   .dropdown .inner-wrapper-block {
     display: block; }
   .dropdown span {
@@ -696,11 +693,16 @@ footer {
   padding: 25px 0px 25px 0px;
   text-align: center; }
 
+#results_content {
+  width: 1000px;
+  margin: 0 auto; }
+
 #filters {
   display: inline-block;
-  width: 242px;
-  clear: left;
-  float: left; }
+  width: 300px;
+  clear: left; }
+  #filters .text-medium {
+    font-size: 18px; }
   #filters #course_total, #filters #instructor_total {
     border-bottom: none;
     display: inline-block; }
@@ -711,9 +713,9 @@ footer {
     margin: 10px 0px 10px 0px; }
 
 #results {
-  float: left;
+  display: inline-block;
   vertical-align: top;
-  width: 572px; }
+  width: 695px; }
   #results .text-large:hover {
     text-decoration: underline; }
   #results #results_header {
@@ -734,14 +736,23 @@ footer {
     line-height: 1.5em;
     font-size: 17px; }
 
+#course_content .header-large {
+  font-size: 35px; }
+#course_content .header-medium {
+  font-size: 25px; }
+
 #course_info_container {
   width: 100%;
   display: table;
   overflow: hidden;
-  padding-bottom: 5px; }
+  padding: 5px 0px 10px 0px; }
+  #course_info_container #course-meta-details {
+    padding: 5px 0px 5px 0px; }
 
-#course_title * {
-  display: inline-block; }
+#course_title {
+  padding: 10px 0px 5px 0px; }
+  #course_title * {
+    display: inline-block; }
 
 #course_summary {
   width: 50%;
@@ -785,10 +796,8 @@ footer {
   #course_sections .sec_ctr {
     width: 49%;
     padding: 5px 0px 5px 0px; }
-    #course_sections .sec_ctr .text-small {
-      display: inline-block;
-      margin-right: 5px;
-      font-size: 13px; }
+    #course_sections .sec_ctr p, #course_sections .sec_ctr ul {
+      padding-top: 5px; }
   #course_sections ul > li {
     width: 180px;
     display: inline-block; }
@@ -818,7 +827,7 @@ footer {
   #grades .select_container {
     width: 350px;
     margin: 0 auto;
-    padding: 5px 0px 5px 0px; }
+    padding: 15px 0px 15px 0px; }
   #grades .selectform {
     display: inline-block; }
 

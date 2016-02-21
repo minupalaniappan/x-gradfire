@@ -30,7 +30,7 @@
   {% set sections_day_time = sections_by_time_and_day(sections_by_id.values(), days, period_minutes=period_minutes) %}
   {% for time, sections_by_day in sections_day_time.items() %}
     <tr>
-      <td class="time_cell">
+      <td class="time_cell text-medium">
         {{ time }}
       </td>
       {% for day, local_sections in sections_by_day.items() %}

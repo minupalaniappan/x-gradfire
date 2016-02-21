@@ -1,11 +1,15 @@
 #results_content {
   @extend #padded_content;
+  width: 1000px;
+  margin: 0 auto;
 }
 #filters {
   display: inline-block;
-  width: 242px;
+  width: 300px;
   clear: left;
-  float: left;
+  .text-medium {
+    font-size: 18px;
+  }
   #course_total, #instructor_total {
     border-bottom: none;
     display: inline-block;
@@ -19,9 +23,9 @@
   }
 }
 #results {
-  float: left;
+  display: inline-block;
   vertical-align: top;
-  width: 572px;
+  width: 695px;
   .text-large:hover{
     text-decoration: underline;
   }

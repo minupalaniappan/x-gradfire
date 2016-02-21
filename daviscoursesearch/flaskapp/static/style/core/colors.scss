@@ -8,65 +8,56 @@ $uc-ultra-light: #fafafa;
 $uc-sub-light: #D1D1D1; 
 /* CORE PAGE COLORS */ 
 /* COURSE */
-#course_info_container {
-	border-bottom: 1px solid $uc-gray;
-}
-#course_sections {
-	border-bottom: 1px solid $uc-gray;
+#page_course {
 	.sec_ctr {
+		.text-large {
+			color: $uc-dark-header; 
+		}
 		.text-medium {
-			color: $uc-gray; 
+			color: $uc-light-header; 
 		}
 		.text-small {
-			color: $uc-ultra-light; 
-		}
-	} 
-
-}
-.section_add_delete {
-	.del_btn {
-		.del_course_btn {
-			color: $uc-red; 
+			color: $uc-green; 
 		}
 	}
-	.add_btn {
-		.add_course_btn {
-			color: $uc-blue; 
+	#course_info_container {
+		border-bottom: 1px solid $uc-sub-light;
+	}
+	#course_sections {
+		border-bottom: 1px solid $uc-sub-light;
+	}
+	.section_add_delete {
+		.del_btn {
+			.del_course_btn {
+				color: $uc-red; 
+			}
+		}
+		.add_btn {
+			.add_course_btn {
+				color: $uc-blue; 
+			}
 		}
 	}
-}
-#course_title {
-	.header-large {
-		color: $uc-gray; 
+	#course_title {
+		.header-large {
+			color: $uc-dark-header; 
+		}
+		.form-header-small {
+			color: $uc-light-header; 
+		}
 	}
-	.form-header-small {
-		color: $uc-gray; 
+	#grades {
+		.title_container {
+			.header-medium {
+				color: $uc-dark-header; 
+			}
+		}
 	}
-}
-#description {
-	.text-medium {
-		color: $uc-gray; 
-	}
-	.text-small {
-		color: $uc-gray; 
-	}
-}
-#prerequisites {
-	.text-small {
-		color: $uc-ultra-light; 
-	}
-}
-#grades {
-	.title_container {
+	#enrollment {
+		border-bottom: 1px solid $uc-ultra-light;
 		.header-medium {
-			color: $uc-ultra-light; 
+			color: $uc-ultra-light;
 		}
-	}
-}
-#enrollment {
-	border-bottom: 1px solid $uc-ultra-light;
-	.header-medium {
-		color: $uc-ultra-light;
 	}
 }
 /* FOOTER */ 
@@ -154,19 +145,24 @@ $uc-sub-light: #D1D1D1;
 	}
 }
 /* PROFILE */ 
-#student_summary {
+#page_profile {
+	#student_summary {
 	 border-bottom: 1px solid $uc-ultra-light;
-	.text-large {
-		color: $uc-ultra-light;
+		.text-large {
+			color: $uc-dark-header;
+		}
+		.text-medium {
+			color: $uc-light-header;
+		}
 	}
-	.text-medium {
-		color: $uc-ultra-light;
-	}
-}
-#progress_card {
-	.subject_card {
-		.header-medium {
-			color: $uc-ultra-light; 
+	#progress_card {
+		.subject_card {
+			.header-medium {
+				color: $uc-light-header; 
+			}
+			.text-medium {
+				color: $uc-dark-header; 
+			}
 		}
 	}
 }
@@ -222,6 +218,7 @@ $uc-sub-light: #D1D1D1;
 	}
 }
 /* SCHEDULE */ 
+#page_schedule {
 	.main_header_container {
 		.sticky_header_font {
 		    color: #4D4D4D; 
@@ -271,10 +268,28 @@ $uc-sub-light: #D1D1D1;
 	#schedule_table tr:nth-child(2n+1) {
 	    border-bottom: dotted $uc-gray;
 	}
+}
 /* END OF SCHEDULE */ 
 
-/* TRANSCRIPT UPLOAD */ 
-/* USER SETTINGS */ 
+/* TRANSCRIPT UPLOAD */
+#page_transcript_upload {
+	.transcript_wrapper {
+		p {
+			color: $uc-dark-header; 
+		}
+		a {
+			color: $uc-blue;
+		}
+	}
+} 
+/* USER SETTINGS */
+#page_user_settings {
+	#major_row {
+		#add_major {
+			color: $uc-blue;
+		}
+	}
+} 
 /* COMPONENTS */ 
 #signuprightalign, #loginrightalign {
 	color: white; 
@@ -307,7 +322,7 @@ header {
 	border-bottom: 1px solid $uc-sub-light;
 	box-shadow: 0 3px 2px -2px $uc-ultra-light;
 	background-color: white;
-	#user_actions {
+	.nav_bar {
 		p, a {
 			color: $uc-blue;
 		}
@@ -318,7 +333,12 @@ footer {
 }
 .dropdown {
   background-color: white;
-  border: 1px solid $uc-ultra-light;
+  border: 1px solid $uc-sub-light;
+  .wrapper-block {
+  	.text-small {
+  		color: $uc-gray;
+  	}
+  }
   #dropdownchange {
     color: #CC301F;
   }
@@ -328,8 +348,8 @@ footer {
 }
 .dropdown:after {
 	background: white;
-    border-right:1px solid $uc-blue;
-    border-bottom:1px solid $uc-blue;
+    border-right:1px solid $uc-sub-light;
+    border-bottom:1px solid $uc-sub-light;
 }
 /* LAYOUT */
 .nav_bar {
@@ -358,8 +378,3 @@ footer {
 	}
 }
 /* FORMS */
-.transcript_wrapper {
-	p {
-		color: $uc-ultra-light; 
-	}
-}

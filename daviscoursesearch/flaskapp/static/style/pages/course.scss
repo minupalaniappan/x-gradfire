@@ -1,18 +1,27 @@
 #course_content {
   @extend #padded_content;
+  .header-large {
+    font-size: 35px;
+  }
+  .header-medium {
+    font-size: 25px; 
+  }
 }
 #course_info_container {
   width: 100%;
   display: table;
   @extend .clearfix;
   overflow: hidden;
-  padding-bottom: 5px;
+  padding: 5px 0px 10px 0px; 
+  #course-meta-details {
+    padding: 5px 0px 5px 0px; 
+  }
 }
-
 #course_title {
   * {
     display: inline-block
   }
+  padding: 10px 0px 5px 0px; 
 }
 #course_summary{
   #description {
@@ -59,13 +68,11 @@
 #course_sections{
   padding: 8px 0px 12px 0px;
   .sec_ctr {
+    p, ul {
+      padding-top: 5px; 
+    }
     width: 49%;
     padding: 5px 0px 5px 0px;
-    .text-small {
-      display: inline-block;
-      margin-right: 5px;
-      font-size: 13px;
-    }
   }
   ul > li {
     width: 180px;
@@ -102,7 +109,7 @@
   .select_container {
     width: 350px;
     margin: 0 auto;
-    padding: 5px 0px 5px 0px;
+    padding: 15px 0px 15px 0px;
   }
   .selectform {
     display: inline-block;

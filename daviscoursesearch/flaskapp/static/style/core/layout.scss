@@ -2,6 +2,11 @@ $layout-width: 1000px;
 $header-height: 45px;
 $total-header-height: $header-height + 10;
 $page-left-padding: 10px;
+#page_transcript_upload {
+  #main {
+    padding: 60px 0px 30px 0px;
+  }
+}
 #page_login, #page_signup {
   #search {
     display: none;
