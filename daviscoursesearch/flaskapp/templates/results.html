@@ -99,9 +99,12 @@
 					{% endif %}
 					</p>
 					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
-					<p class = "text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
+					<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
 					{% elif course['total_max_enrollment'] != None %}
-					<p class = "text-small"style = "color: #DE1F1F">No seats available</p>
+					<p class = "seats text-small"style = "color: #DE1F1F">Full</p>
+					{% endif %}
+					{% if course['total_max_enrollment'] %}
+						<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
 					{% endif %}
 				</li>
 				{% endfor %}

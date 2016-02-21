@@ -28,7 +28,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   matched_keywords = list(chain(*[token.keywords for token in tokens]))
   unmatched_keywords = [kw for kw in search_query.split() if kw not in matched_keywords]
   query = CourseQuery()
-
+  ordering = list()
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
 
@@ -39,16 +39,15 @@ def _course_query_for_search(search_query, tokens, instructors):
     if subject_candidates:
       subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
       query = query.merge(CourseQuery(
-        joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),
-        order_by=['subjects.subject_rank']))
-    else:
-      query.order_by += ('subject',)
+        fields=(('subjects.subject_rank subject_rank'),),
+        joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
+      ordering.append(('subject_rank', False)) # (key, reverse)
 
   if unmatched_keywords:
     query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
     query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
     query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
-    query.order_by = ['rank desc'] + query.order_by
+    ordering = [('rank', True)] + query.order_by
 
   if len(instructors) == 1:
     query = query.merge(_course_query_for_instructors(instructors))
@@ -56,17 +55,22 @@ def _course_query_for_search(search_query, tokens, instructors):
     query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
   query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
-  query.order_by += ('number',)
-  return query
+  return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
   return ('courses.subject', 'courses.number')
 
 def _course_query_for_filters(filters):
   query = CourseQuery()
+  ordering = list()
   for fltr, value in filters.items():
     try:
-      query = query.merge(filter_queries_by_name[fltr](value))
+      filtered_query = filter_queries_by_name[fltr](value)
+      if isinstance(filtered_query, tuple):
+        filtered_query, filter_ordering = filtered_query
+        ordering += filter_ordering
+
+      query = query.merge(filtered_query)
     except KeyError:
       pass
 
@@ -78,7 +82,7 @@ def _course_query_for_filters(filters):
       area_query = CourseQuery(where_conditions=[('ARRAY[%s]::text[] <@ courses.ge_areas', area_name)])
       query = query.merge(area_query)
 
-  return query
+  return query, ordering
 
 # def _requirement_filter/
 
@@ -208,14 +212,14 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
     return [], []
   tokens = tokenize(query)
   _log_search_query(query, tokens)
-  keyword_sql_query = _course_query_for_search(query, tokens, instructors)
-  filter_sql_query = _course_query_for_filters(request_args)
+  keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
+  filter_sql_query, ordering = _course_query_for_filters(request_args)
   personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
 
   sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
-
   if sql_query == CourseQuery():
     return []
+  sql_query.order_by = ['subject', 'number', 'title']
   term = term_for_search(tokens, request_args)
   add_enrollment_aggregates(sql_query, *term)
 
@@ -232,6 +236,12 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+  print(ordering)
+  if ordering:
+    ordering.reverse()
+    for key, reverse in ordering:
+      courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
+
   # look up to two terms backwards if 0 results
   if not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
