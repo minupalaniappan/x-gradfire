@@ -1,4 +1,10 @@
 /* dynamic CSS for main.js */ 
+#schedule_content {
+  padding: 30px 0px 30px 0px; 
+  .header-medium {
+    @extend .center_text; 
+  }
+}
 .all_document_wrapper {
   width: 1000px; 
   margin: 0 auto; 
