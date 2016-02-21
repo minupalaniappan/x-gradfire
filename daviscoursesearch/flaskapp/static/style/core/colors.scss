@@ -5,7 +5,9 @@ $uc-red: #ED4561;
 $uc-light-header: #B0B0B0;
 $uc-dark-header: #6E6E6E; 
 $uc-ultra-light: #fafafa;
+$uc-light-sub: #EBEBEB; 
 $uc-sub-light: #D1D1D1; 
+
 /* CORE PAGE COLORS */ 
 /* COURSE */
 #page_course {
@@ -172,12 +174,16 @@ $uc-sub-light: #D1D1D1;
 	#filters {
 		.header-medium {
 			color: $uc-dark-header; 
+			border-bottom: 1px solid $uc-sub-light;
 		}
 		.text-medium {
 			color: $uc-light-header; 
 		}
 	}
 	#results {
+		#results_header {
+			border-bottom: 1px solid $uc-sub-light; 
+		}
 		#results_list {
 			.unitlabel {
 				color: $uc-blue; 
@@ -193,10 +199,10 @@ $uc-sub-light: #D1D1D1;
 		   border-bottom: 1px solid $uc-ultra-light;
 		}
 		li {
-			border-bottom: 1px solid $uc-ultra-light;
+			border-bottom: 1px solid $uc-light-sub;
 		}
 		ul:first-child {
-	    	border-bottom: 1px solid $uc-ultra-light;
+	    	border-bottom: 1px solid $uc-light-sub;
 	  	}
 	}
 }

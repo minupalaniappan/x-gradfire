@@ -151,9 +151,12 @@ button {
 /* RESET */
 /* RESULTS */
 #page_results #filters .header-medium {
-  color: #6E6E6E; }
+  color: #6E6E6E;
+  border-bottom: 1px solid #D1D1D1; }
 #page_results #filters .text-medium {
   color: #B0B0B0; }
+#page_results #results #results_header {
+  border-bottom: 1px solid #D1D1D1; }
 #page_results #results #results_list .unitlabel {
   color: #5AA3E8; }
 #page_results #results .text-medium {
@@ -163,9 +166,9 @@ button {
 #page_results #results .header-small {
   border-bottom: 1px solid #fafafa; }
 #page_results #results li {
-  border-bottom: 1px solid #fafafa; }
+  border-bottom: 1px solid #EBEBEB; }
 #page_results #results ul:first-child {
-  border-bottom: 1px solid #fafafa; }
+  border-bottom: 1px solid #EBEBEB; }
 
 /* SENDPASSWORD */
 /* SIGNUP */
@@ -694,47 +697,48 @@ footer {
   text-align: center; }
 
 #results_content {
+  padding-top: 30px;
   width: 1000px;
   margin: 0 auto; }
-
-#filters {
-  display: inline-block;
-  width: 300px;
-  clear: left; }
-  #filters .text-medium {
-    font-size: 18px; }
-  #filters #course_total, #filters #instructor_total {
-    border-bottom: none;
-    display: inline-block; }
-  #filters .header-small {
-    width: 180px;
-    padding: 10px 0px 10px 0px; }
-  #filters li, #filters div {
-    margin: 10px 0px 10px 0px; }
-
-#results {
-  display: inline-block;
-  vertical-align: top;
-  width: 695px; }
-  #results .text-large:hover {
-    text-decoration: underline; }
-  #results #results_header {
-    margin: 0 0px 2px 0px;
-    padding: 0px 0px 10px 0px; }
-  #results a img {
-    width: 17px;
-    float: right; }
-
-#results_list > li:first-child {
-  margin-top: 10px; }
-
-#results_list > li {
-  padding: 8px 0px 8px 0px; }
-  #results_list > li .text-large {
-    font-size: 22px; }
-  #results_list > li .text-medium {
-    line-height: 1.5em;
-    font-size: 17px; }
+  #results_content #filters {
+    display: inline-block;
+    width: 250px;
+    padding-right: 50px;
+    clear: left; }
+    #results_content #filters .header-medium {
+      font-size: 18px;
+      padding-bottom: 8px; }
+    #results_content #filters .text-medium {
+      font-size: 15px; }
+    #results_content #filters #course_total, #results_content #filters #instructor_total {
+      border-bottom: none;
+      display: inline-block; }
+    #results_content #filters .header-small {
+      width: 180px;
+      padding: 10px 0px 10px 0px; }
+    #results_content #filters li, #results_content #filters div {
+      margin: 10px 0px 10px 0px; }
+  #results_content #results {
+    display: inline-block;
+    vertical-align: top;
+    width: 695px; }
+    #results_content #results .text-large:hover {
+      text-decoration: underline; }
+    #results_content #results #results_header {
+      margin: 0 0px 2px 0px;
+      padding: 0px 0px 10px 0px; }
+    #results_content #results a img {
+      width: 17px;
+      float: right; }
+  #results_content #results_list > li:first-child {
+    margin-top: 10px; }
+  #results_content #results_list > li {
+    padding: 8px 0px 8px 0px; }
+    #results_content #results_list > li .text-large {
+      font-size: 22px; }
+    #results_content #results_list > li .text-medium {
+      line-height: 1.5em;
+      font-size: 17px; }
 
 #course_content .header-large {
   font-size: 35px; }

@@ -1,55 +1,63 @@
 #results_content {
   @extend #padded_content;
+  padding-top: 30px;
   width: 1000px;
   margin: 0 auto;
-}
-#filters {
-  display: inline-block;
-  width: 300px;
-  clear: left;
-  .text-medium {
-    font-size: 18px;
-  }
-  #course_total, #instructor_total {
-    border-bottom: none;
+  #filters {
     display: inline-block;
-  }
-  .header-small {
-    width: 180px;
-    padding: 10px 0px 10px 0px;
-  }
-  li, div {
-    margin: 10px 0px 10px 0px;
-  }
-}
-#results {
-  display: inline-block;
-  vertical-align: top;
-  width: 695px;
-  .text-large:hover{
-    text-decoration: underline;
-  }
-  #results_header {
-    margin: 0 0px 2px 0px;
-    padding: 0px 0px 10px 0px;
-  }
-  a {
-    img {
-      width: 17px;
-      float: right;
+    width: 250px;
+    padding-right: 50px; 
+    clear: left;
+    .header-medium {
+      font-size: 18px; 
+      padding-bottom: 8px; 
+    }
+    .text-medium {
+      font-size: 15px;
+
+    }
+    #course_total, #instructor_total {
+      border-bottom: none;
+      display: inline-block;
+    }
+    .header-small {
+      width: 180px;
+      padding: 10px 0px 10px 0px;
+    }
+    li, div {
+      margin: 10px 0px 10px 0px;
     }
   }
-}
-#results_list > li:first-child {
-  margin-top: 10px;
-}
-#results_list > li {
-  padding: 8px 0px 8px 0px;
-  .text-large {
-    font-size: 22px;
+  #results {
+    display: inline-block;
+    vertical-align: top;
+    width: 695px;
+    .text-large:hover{
+      text-decoration: underline;
+    }
+    #results_header {
+      margin: 0 0px 2px 0px;
+      padding: 0px 0px 10px 0px;
+    }
+    a {
+      img {
+        width: 17px;
+        float: right;
+      }
+    }
   }
-  .text-medium {
-    line-height: 1.5em; 
-    font-size: 17px; 
+  #results_list > li:first-child {
+    margin-top: 10px;
   }
+  #results_list > li {
+    padding: 8px 0px 8px 0px;
+    .text-large {
+      font-size: 22px;
+    }
+    .text-medium {
+      line-height: 1.5em; 
+      font-size: 17px; 
+    }
+  }
+
 }
