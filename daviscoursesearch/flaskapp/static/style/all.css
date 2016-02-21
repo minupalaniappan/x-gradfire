@@ -706,6 +706,11 @@ footer {
     width: 250px;
     padding-right: 50px;
     clear: left; }
+    #results_content #filters div {
+      padding: 5px 0px 5px 0px; }
+      #results_content #filters div a {
+        display: inline-block;
+        vertical-align: middle; }
     #results_content #filters .header-medium {
       font-size: 18px;
       padding-bottom: 8px; }
