@@ -98,7 +98,11 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 
 @app.route("/")
 def home():
-    return render_template('index.html', **template_context())
+    context = template_context()
+    if context['user_meta']:
+        return redirect(url_for('profile'))
+
+    return render_template('index.html', **context)
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
