@@ -1,5 +1,14 @@
 var DCS = {
   common: {
+    refreshWithNewParam: function(key, value) {
+      var params = DCS.common.getUrlParameters();
+      params[key] = value;
+      var current_url = [location.protocol, '//', location.host, location.pathname].join('');
+      window.location = current_url + '?' + $.param(params);
+    },
+    searchUrlForText: function(text) {
+      return [location.protocol, '//', location.host, '/search', '?q=', encodeURIComponent(text).replace('%20', '+')].join('');
+    },
     indefiniteArticleByLetter: {
       'A': 'an',
       'B': 'a',
@@ -498,21 +507,12 @@ var DCS = {
     onTermChange: function(e) {
       var key = e.target.name;
       var value = e.target.selectedOptions[0].value;
-
-      var params = DCS.common.getUrlParameters();
-      params[key] = value;
-      var current_url = [location.protocol, '//', location.host, location.pathname].join('');
-      window.location = current_url + '?' + $.param(params);
+      DCS.common.refreshWithNewParam(key, value);
     },
     _init: function() {
       var filter_checkboxes = document.getElementsByClassName('filter_checkbox');
       for(var i = 0; i < filter_checkboxes.length; i++) {
         filter_checkboxes[i].addEventListener('change', this.onFilterChange);
-      }
-
-      var term_selects = document.getElementsByClassName('term_select');
-      for(var i = 0; i < term_selects.length; i++) {
-        term_selects[i].addEventListener('change', this.onTermChange);
       }
     }
   },
@@ -1066,11 +1066,11 @@ var DCS = {
           this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, window.GE_PROGRESS[i][0], parseInt(window.GE_PROGRESS[i][1]['completion']*100));
+          var name = window.GE_PROGRESS[i][0];
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), DCS.common.searchUrlForText(name));
       }
     },
-    buildProgressCard: function(units_min, units_completed, id, name, completion) {
-      //push major card
+    buildProgressCard: function(units_min, units_completed, id, name, completion, url) {
       var options = {
           //Boolean - Whether we should show a stroke on each segment
           segmentShowStroke : true,
@@ -1121,7 +1121,14 @@ var DCS = {
         name_style = 'font-size: 12px';
       }
       var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
-      card_html += "<div class = 'data_section'><p class = 'header-medium' style='" + name_style + "'>"+ name +"</p>";
+      card_html += "<div class = 'data_section'>";
+      if(url) {
+        card_html += '<a href="' + url + '">';
+      }
+      card_html += "<p class = 'header-medium' style='" + name_style + "'>"+ name +"</p>";
+      if(url) {
+        card_html += "</a>";
+      }
       if(units_min != 0) {
         card_html += "<p class = 'text-medium'>You are "+ completion +"% done</p>";
         if(completion === 100) {
