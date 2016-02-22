@@ -247,6 +247,61 @@ var DCS = {
       }
       return section_card_item;
     },
+    buildLectureListwithProffessor: function () {
+      var listOfPossibleLectures = [];
+      for(var i = 0; i < window.COURSE['sections'].length; i++) {
+        var courseObject =  window.COURSE['sections'][i]; 
+        var lectureObject = {'days': courseObject['meetings'][0]['days'], 'start': courseObject['meetings'][0]['start_time'], 'end': courseObject['meetings'][0]['end_time'], 'teacher': courseObject['instructor']}; 
+        if(!listOfPossibleLectures.length) {
+            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject});
+        } else {
+            var courseIsInNotInObject = true; 
+            for(var p = 0; p < listOfPossibleLectures.length; p++) {
+                if(JSON.stringify(listOfPossibleLectures[p]['lectureInformation']) === JSON.stringify(lectureObject)) {
+                    listOfPossibleLectures[p]['CRNS'].push(courseObject['crn']); 
+                    courseIsInNotInObject = false; 
+                    break; 
+                }
+            }
+            if (courseIsInNotInObject) {
+                listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject}); 
+            }
+        }
+      }
+    },
+    fetchDiscussionByCRNs: function (listOfCRNS) {
+        var listOfPossibleDiscussions = []; 
+        for (var i = 0; i < listOfCRNS.length; i++) {
+            var section = this.fetchSectionByCRN(listOfCRNS[i]);
+            var discussionMeeting = section['meetings'][section['meetings'].length-1]; 
+            var discussionObject = {'days': discussionMeeting['days'], 'start': discussionMeeting['start_time'], 'end': discussionMeeting['end_time']};
+            if(!listOfPossibleDiscussions.length) {
+                listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject})
+            } else {
+                var discussionIsInNotInObject = true;
+                for (var p = 0; p < listOfPossibleDiscussions.length; p++) {
+                    if(JSON.stringify(listOfPossibleDiscussions[p]['discussionInformation']) === JSON.stringify(discussionObject)) {
+                        listOfPossibleDiscussions[p]['CRNS'].push(listOfCRNS[i]); 
+                        discussionIsInNotInObject = false; 
+                        break;
+                    }
+                }
+                if (discussionIsInNotInObject) {
+                    listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject}); 
+                }
+            }
+        }
+        console.log(listOfPossibleDiscussions); 
+    },
+    fetchExternalMeetingTypesByCRN: function(listOfCRNS) {
+        
+    }
+    fetchSectionByCRN: function (crn) {
+        var sec  = window.COURSE['sections'].filter(function(section) {
+            return section['crn'] == crn;
+        })[0];
+        return (sec); 
+    },
     onInstructorChange: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -482,6 +537,7 @@ var DCS = {
       }
     },
     _init: function() {
+      this.buildLectureListwithProffessor(); 
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
@@ -581,7 +637,6 @@ var DCS = {
         var cur_section = DCS.schedule.added_sections.filter(function(section) {
           return section['id'] == current_section['id'];
         })[0];
-
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },
