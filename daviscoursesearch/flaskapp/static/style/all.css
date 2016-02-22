@@ -56,16 +56,19 @@ a {
 button {
   -webkit-appearance: none; }
 
+body {
+  background-color: #fafafa; }
+
 /* CORE PAGE COLORS */
 /* COURSE */
+#page_course #main {
+  background-color: white; }
 #page_course .sec_ctr .text-large {
   color: #6E6E6E; }
 #page_course .sec_ctr .text-medium {
   color: #B0B0B0; }
 #page_course .sec_ctr .text-small {
   color: #86DB5E; }
-#page_course #course_info_container {
-  border-bottom: 1px solid #D1D1D1; }
 #page_course #course_sections {
   border-bottom: 1px solid #D1D1D1; }
 #page_course .section_add_delete .del_btn .del_course_btn {
@@ -74,7 +77,11 @@ button {
   color: #5AA3E8; }
 #page_course #course_title .header-large {
   color: #6E6E6E; }
+#page_course #course_title .header-small {
+  color: #B0B0B0; }
 #page_course #course_title .form-header-small {
+  color: #B0B0B0; }
+#page_course #course_summary .text-medium {
   color: #B0B0B0; }
 #page_course #grades .title_container .header-medium {
   color: #6E6E6E; }
@@ -446,7 +453,6 @@ body, html {
     text-align: left; }
 
 body {
-  background-color: white;
   height: 100%; }
 
 #main {
@@ -469,6 +475,10 @@ body {
 .center_text, #schedule_content .header-medium {
   text-align: center;
   margin: 0 auto; }
+
+.inline-text {
+  display: inline-block;
+  padding-right: 5px; }
 
 button {
   cursor: pointer; }
@@ -759,6 +769,8 @@ footer {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
+#course_content #course_object {
+  padding: 0px 20px 0px 20px; }
 #course_content .header-large {
   font-size: 35px; }
 #course_content .header-medium {
@@ -768,7 +780,8 @@ footer {
   width: 100%;
   display: table;
   overflow: hidden;
-  padding: 5px 0px 10px 0px; }
+  padding: 5px 0px 10px 0px;
+  border-bottom: 1px solid #EBEBEB; }
   #course_info_container #course-meta-details {
     padding: 5px 0px 5px 0px; }
 
@@ -778,37 +791,38 @@ footer {
     display: inline-block; }
 
 #course_summary {
-  width: 50%;
+  line-height: 1.5em;
   box-sizing: border-box;
-  display: table-cell;
   position: relative;
   vertical-align: top; }
   #course_summary #description {
-    display: inline-block; }
+    display: inline-block;
+    width: 600px;
+    border-right: 1px solid #EBEBEB; }
 
 #course_meta_container {
   height: 100%; }
 
 .course_meta {
   display: inline-block;
-  margin-right: 5px;
-  vertical-align: bottom; }
+  margin-right: 5px; }
 
 #course_meta {
   display: table-cell;
-  padding: 0px 0px 5px 0px;
+  vertical-align: middle;
+  padding: 0px 15px 0px 15px;
   height: 100%;
   width: 100%;
   box-sizing: border-box;
   position: relative; }
   #course_meta #prerequisites {
-    padding-bottom: 5px;
-    height: auto; }
+    padding-bottom: 5px; }
     #course_meta #prerequisites p {
       display: inline-block;
       height: auto; }
   #course_meta div {
-    text-align: right; }
+    text-align: left;
+    line-height: 1.5em; }
   #course_meta .course_meta {
     display: inline-block;
     margin-right: 5px;

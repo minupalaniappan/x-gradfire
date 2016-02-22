@@ -120,7 +120,6 @@ body, html{
 }
 
 body {
-  background-color: white;
   height: 100%;
 }
 #main {
@@ -148,6 +147,9 @@ body {
 .center_text {
   text-align: center; 
   margin: 0 auto;
-  
+}
+.inline-text{
+  display: inline-block;
+  padding-right: 5px;
 }
 

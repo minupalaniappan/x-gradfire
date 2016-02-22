@@ -8,9 +8,15 @@ $uc-ultra-light: #fafafa;
 $uc-light-sub: #EBEBEB;
 $uc-sub-light: #D1D1D1;
 
-/* CORE PAGE COLORS */
+body {
+	background-color: $uc-ultra-light; 
+}
+/* CORE PAGE COLORS */ 
 /* COURSE */
 #page_course {
+	#main {
+		background-color: white;
+	}
 	.sec_ctr {
 		.text-large {
 			color: $uc-dark-header;
@@ -21,9 +27,6 @@ $uc-sub-light: #D1D1D1;
 		.text-small {
 			color: $uc-green;
 		}
-	}
-	#course_info_container {
-		border-bottom: 1px solid $uc-sub-light;
 	}
 	#course_sections {
 		border-bottom: 1px solid $uc-sub-light;
@@ -44,8 +47,16 @@ $uc-sub-light: #D1D1D1;
 		.header-large {
 			color: $uc-dark-header;
 		}
+		.header-small {
+			color: $uc-light-header; 
+		}
 		.form-header-small {
 			color: $uc-light-header;
+		}
+	}
+	#course_summary {
+		.text-medium {
+			color: $uc-light-header; 
 		}
 	}
 	#grades {
