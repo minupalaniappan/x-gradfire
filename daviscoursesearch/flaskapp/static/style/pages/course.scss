@@ -1,5 +1,8 @@
 #course_content {
   @extend #padded_content;
+  #course_object {
+    padding: 0px 20px 0px 20px; 
+  }
   .header-large {
     font-size: 35px;
   }
@@ -16,6 +19,7 @@
   #course-meta-details {
     padding: 5px 0px 5px 0px; 
   }
+  border-bottom: 1px solid $uc-light-sub; 
 }
 #course_title {
   * {
@@ -26,10 +30,11 @@
 #course_summary{
   #description {
     display: inline-block;
+    width: 600px;
+    border-right: 1px solid $uc-light-sub; 
   }
-  @include col(6);
+  line-height: 1.5em;
   box-sizing: border-box;
-  display: table-cell;
   position: relative;
   vertical-align: top;
 }
@@ -39,27 +44,27 @@
   .course_meta {
     display: inline-block;
     margin-right: 5px;
-    vertical-align: bottom;
   }
 #course_meta{
   display: table-cell;
+  vertical-align: middle;
+  padding: 0px 15px 0px 15px; 
   #prerequisites {
     p {
       display: inline-block;
       height: auto;
     }
     padding-bottom: 5px;
-    height: auto;
   }
   div {
-    text-align: right;
+    text-align: left;
+    line-height: 1.5em; 
   }
   .course_meta {
     display: inline-block;
     margin-right: 5px;
     vertical-align: bottom;
   }
-  padding: 0px 0px 5px 0px;
   height: 100%;
   width: 100%;
   box-sizing: border-box;
