@@ -42,6 +42,7 @@ class TranscriptParseTest(unittest.TestCase):
   def test_sample_transcript_parse(self):
     constants.CURRENT_TERM = (2016, 1)
     completed_course_ids, tentative_course_ids, equivalences = parse_transcript(transcript_text)
+
     self.assertEqual(len(completed_course_ids), 18)
     self.assertEqual(len(tentative_course_ids), 3)
     self.assertEqual(len(equivalences), 7)
