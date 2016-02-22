@@ -87,9 +87,9 @@
 						 {% endif %}</a>
 					<p class = "text-medium unitlabel">
 						{{ course['units_frmt'] }} units
-						{{ 'Major'|safe if course['student_major_hard_req'] }}
-						{{ 'Major Option'|safe if course['student_major_option'] }}
-						{{ 'GE'|safe if course['student_unsatisfied_ge'] }}
+						{{ '<span class="badge">Major</span>'|safe if course['student_major_hard_req'] }}
+						{{ '<span class="badge">Major Option</span>'|safe if course['student_major_option'] }}
+						{{ '<span class="badge">GE</span>'|safe if course['student_unsatisfied_ge'] }}
 					</p>
 					<p class = "text-medium">
 					{% if course['desc_headline'] %}

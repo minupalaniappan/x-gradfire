@@ -149,27 +149,6 @@ button {
   color: #6E6E6E; }
 
 /* RESET */
-/* RESULTS */
-#page_results #filters .header-medium {
-  color: #6E6E6E;
-  border-bottom: 1px solid #D1D1D1; }
-#page_results #filters .text-medium {
-  color: #B0B0B0; }
-#page_results #results #results_header {
-  border-bottom: 1px solid #D1D1D1; }
-#page_results #results #results_list .unitlabel {
-  color: #5AA3E8; }
-#page_results #results .text-medium {
-  color: #B0B0B0; }
-#page_results #results .text-large {
-  color: #6E6E6E; }
-#page_results #results .header-small {
-  border-bottom: 1px solid #fafafa; }
-#page_results #results li {
-  border-bottom: 1px solid #EBEBEB; }
-#page_results #results ul:first-child {
-  border-bottom: 1px solid #EBEBEB; }
-
 /* SENDPASSWORD */
 /* SIGNUP */
 #page_signup .header-medium {
@@ -753,8 +732,32 @@ footer {
 .seats {
   display: inline-block; }
 
-.seats {
-  display: inline-block; }
+.badge {
+  display: inline-block;
+  border-radius: 3px;
+  padding: 0 3px; }
+
+#page_results #filters .header-medium {
+  color: #6E6E6E;
+  border-bottom: 1px solid #D1D1D1; }
+#page_results #filters .text-medium {
+  color: #B0B0B0; }
+#page_results #results #results_header {
+  border-bottom: 1px solid #D1D1D1; }
+#page_results #results #results_list .unitlabel {
+  color: #5AA3E8; }
+#page_results #results #results_list .badge {
+  border: 1px solid #5AA3E8; }
+#page_results #results .text-medium {
+  color: #B0B0B0; }
+#page_results #results .text-large {
+  color: #6E6E6E; }
+#page_results #results .header-small {
+  border-bottom: 1px solid #fafafa; }
+#page_results #results li {
+  border-bottom: 1px solid #EBEBEB; }
+#page_results #results ul:first-child {
+  border-bottom: 1px solid #EBEBEB; }
 
 #course_content .header-large {
   font-size: 35px; }
