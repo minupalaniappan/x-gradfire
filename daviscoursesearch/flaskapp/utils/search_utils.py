@@ -173,7 +173,7 @@ def instructors_for_query(query):
   else:
     return [(instr_id, name) for instr_id, name, count in instructors_and_count]
 
-def ge_areas_for_query(courses_and_sections, user_meta):
+def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
   area_completion = OrderedDict([(area, False) for area in aggregate_areas])
 
@@ -236,7 +236,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
-  print(ordering)
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:

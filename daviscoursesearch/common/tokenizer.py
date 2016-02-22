@@ -156,10 +156,12 @@ def match_units(keywords):
     return None
 
 def match_ge_area(keywords):
+    keywords = [re.sub(r'[^A-Za-z]', '', kw.lower()) for kw in keywords]
+    keywords = [kw for kw in keywords if kw]
     for area in const.GE_AREAS:
         area_split = [word.lower() for word in area.split()]
         area_split = [re.sub(r'[^A-Za-z]', '', word) for word in area_split]
-
+        area_split = [word for word in area_split if word]
         offset = 0
         matched_kws = []
         for area_kw in area_split:
