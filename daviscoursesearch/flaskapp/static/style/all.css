@@ -753,6 +753,9 @@ footer {
 .seats {
   display: inline-block; }
 
+.seats {
+  display: inline-block; }
+
 #course_content .header-large {
   font-size: 35px; }
 #course_content .header-medium {
