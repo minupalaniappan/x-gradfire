@@ -320,14 +320,15 @@ def normalize_section_meetings(section):
 def enrollment_samples_for_course(term_year, term_month, subject, number):
   cur = db_conn.cursor()
 
-  cur.execute("""SELECT timestamp, available_seats, enrolled_seats FROM courses_enrollment
+  cur.execute("""SELECT timestamp, available_seats, enrolled_seats, waitlist_length FROM courses_enrollment
     WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
     ORDER BY timestamp ASC""",
     (term_year, term_month, subject, number))
 
   return [{'timestamp': row[0],
     'available_seats': row[1],
-    'enrolled_seats': row[2]} for row in cur.fetchall()]
+    'enrolled_seats': row[2],
+    'waitlist_length': row[3]} for row in cur.fetchall()]
 
 def previous_term(term_year, term_month):
   term_month = int(term_month)
