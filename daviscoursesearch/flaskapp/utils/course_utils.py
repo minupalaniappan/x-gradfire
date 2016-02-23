@@ -350,7 +350,10 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = detail_query.merge(meetings_course_query())
   add_enrollment_aggregates(detail_query, term_year, term_month)
   detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
-  course = course_query(*detail_query.sql_and_values())[0]
+  try:
+    course = course_query(*detail_query.sql_and_values())[0]
+  except IndexError:
+    return None
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])

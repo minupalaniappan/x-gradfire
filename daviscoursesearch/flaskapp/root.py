@@ -360,6 +360,9 @@ def course(term_year=None, term_session=None, subject=None, number=None):
 
     context = template_context(term_year=term_year, term_month=term_month)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper())
+    if not course_detail:
+        return abort(404)
+
     if context['user_meta']:
         course_detail['impacted_areas'] = impacted_areas_for_course(context['user_meta']['id'], course_detail)
         context['student_completion'] = ge_completion_by_area(session['user_id'])
