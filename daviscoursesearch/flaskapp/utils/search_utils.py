@@ -214,9 +214,12 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   filter_sql_query, ordering = _course_query_for_filters(request_args)
-  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  sql_query = filter_sql_query.merge(keyword_sql_query)
 
-  sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
+  if user_meta:
+    personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+    sql_query = sql_query.merge(personalized_filter_query)
+
   if sql_query == CourseQuery():
     return []
   sql_query.order_by = ['subject', 'number', 'title']
