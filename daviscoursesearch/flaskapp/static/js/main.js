@@ -219,7 +219,7 @@ var DCS = {
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
     build_section_card: function(section) {
-      var section_template = document.getElementById('section_list');
+      var section_template = document.getElementById('section_card_template');
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
       section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
@@ -347,8 +347,7 @@ var DCS = {
             totalDiscussions.className = 'text-small'; 
             timeOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
             daysOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['days']; 
-            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length; 
-            
+            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length;  
             DiscussionCard.className = 'lecturechild';
             DiscussionCard.appendChild(timeOfDiscussion);  
             DiscussionCard.appendChild(daysOfDiscussion);  
@@ -359,8 +358,8 @@ var DCS = {
         }
     },
     loadExternalMeetings: function(CRNs) {
+      $('#section_list > ul').empty(); 
       var ExternalContainer = document.getElementById('loadexternalsections'); 
-      $('#loadexternalsections').empty();
       var listOfExternals = this.fetchExternalMeetingTypesByCRN(CRNs); 
       for (var i = 0; i < listOfExternals.length; i++) {
         $("#section_list > ul").append(this.build_section_card(listOfExternals[i])); 

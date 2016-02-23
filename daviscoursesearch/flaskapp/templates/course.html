@@ -66,11 +66,6 @@
         </div>
         <div id = "section_list">
           <ul>
-            {% for section in course['sections'] %}
-              {% if section['instructor'] ==  course['instructors'][0] %}
-                {{ section_card(section) }}
-              {% endif %}
-            {% endfor %}
           </ul>
         </div>
       </div>
