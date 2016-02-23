@@ -58,7 +58,6 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
       for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        console.log(arrayOfWrapperBlocks[i]);
         var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
         if(courseID == spanTagID) {
           document.getElementsByClassName('wrapper-block')[i].remove();
@@ -220,7 +219,7 @@ var DCS = {
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
     build_section_card: function(section) {
-      var section_template = document.getElementById('section_card_template');
+      var section_template = document.getElementById('section_list');
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
       section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
@@ -268,6 +267,7 @@ var DCS = {
             }
         }
       }
+      return (listOfPossibleLectures); 
     },
     fetchDiscussionByCRNs: function (listOfCRNS) {
         var listOfPossibleDiscussions = []; 
@@ -291,17 +291,107 @@ var DCS = {
                 }
             }
         }
-        console.log(listOfPossibleDiscussions); 
+        return (listOfPossibleDiscussions); 
     },
     fetchExternalMeetingTypesByCRN: function(listOfCRNS) {
-        
-    }
+        var listOfPossibleSections = []; 
+        for (var i = 0; i < listOfCRNS.length; i++) {
+            listOfPossibleSections.push(this.fetchSectionByCRN(listOfCRNS[i])); 
+        }
+        return (listOfPossibleSections);
+    },
     fetchSectionByCRN: function (crn) {
         var sec  = window.COURSE['sections'].filter(function(section) {
             return section['crn'] == crn;
         })[0];
         return (sec); 
     },
+    loadLectures: function() {
+        var listOfLectures = this.buildLectureListwithProffessor(); 
+        var lectureContainer = document.getElementById('loadlecturewithinstructor'); 
+        for (var i = 0; i < listOfLectures.length; i++) {
+            var lectureCard = document.createElement('div');
+            var timeOfLecture = document.createElement('p'); 
+            var daysOfLecture = document.createElement('p'); 
+            var teacherOfLecture = document.createElement('p'); 
+            var totalClassesContainingLecture = document.createElement('p'); 
+            timeOfLecture.className = 'header-medium'; 
+            daysOfLecture.className = 'header-small'; 
+            teacherOfLecture.className = 'text-medium'; 
+            totalClassesContainingLecture.className = 'text-small'; 
+            timeOfLecture.textContent = listOfLectures[i]['lectureInformation']['start'] + " to " +  listOfLectures[i]['lectureInformation']['end']; 
+            daysOfLecture.textContent = listOfLectures[i]['lectureInformation']['days']; 
+            teacherOfLecture.textContent = listOfLectures[i]['lectureInformation']['teacher']; 
+            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length; 
+            lectureCard.className = 'lecturechild';
+            lectureCard.appendChild(timeOfLecture);  
+            lectureCard.appendChild(daysOfLecture);  
+            lectureCard.appendChild(teacherOfLecture);  
+            lectureCard.appendChild(totalClassesContainingLecture); 
+            lectureCard.addEventListener("click", this.fetchCRNsOnClick);
+            lectureCard.setAttribute("CRNs", listOfLectures[i]['CRNS']); 
+            lectureContainer.appendChild(lectureCard);  
+        }
+    },
+    loadDiscussion: function(CRNs) {
+        var listOfDiscussions = this.fetchDiscussionByCRNs(CRNs); 
+        var DiscussionContainer = document.getElementById('loaddiscussion'); 
+        $('#loaddiscussion').empty(); 
+        for (var i = 0; i < listOfDiscussions.length; i++) {
+            var DiscussionCard = document.createElement('div');
+            var timeOfDiscussion = document.createElement('p'); 
+            var daysOfDiscussion = document.createElement('p'); 
+            var totalDiscussions = document.createElement('p'); 
+            timeOfDiscussion.className = 'header-medium'; 
+            daysOfDiscussion.className = 'header-small'; 
+            totalDiscussions.className = 'text-small'; 
+            timeOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
+            daysOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['days']; 
+            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length; 
+            
+            DiscussionCard.className = 'lecturechild';
+            DiscussionCard.appendChild(timeOfDiscussion);  
+            DiscussionCard.appendChild(daysOfDiscussion);  
+            DiscussionCard.appendChild(totalDiscussions); 
+            DiscussionCard.addEventListener("click", this.fetchAllExternalMeetingsOnClick);
+            DiscussionCard.setAttribute("CRNs", listOfDiscussions[i]['CRNS']); 
+            DiscussionContainer.appendChild(DiscussionCard);  
+        }
+    },
+    loadExternalMeetings: function(CRNs) {
+      var ExternalContainer = document.getElementById('loadexternalsections'); 
+      $('#loadexternalsections').empty();
+      var listOfExternals = this.fetchExternalMeetingTypesByCRN(CRNs); 
+      for (var i = 0; i < listOfExternals.length; i++) {
+        $("#section_list > ul").append(this.build_section_card(listOfExternals[i])); 
+      }
+    },
+    fetchCRNsOnClick: function (e) {
+        var listOfCRNS; 
+        if(e.target.className === 'threectable') {
+            listOfCRNS = event.target.getAttribute("CRNs"); 
+            
+        } else {
+            listOfCRNS = event.target.parentNode.getAttribute("CRNs"); 
+        }
+        if(listOfCRNS) {
+          listOfCRNS = listOfCRNS.split(','); 
+          DCS.course.loadDiscussion(listOfCRNS); 
+        }
+    }, 
+    fetchAllExternalMeetingsOnClick: function (e) {
+        var listOfCRNS; 
+        if(e.target.className === 'threectable') {
+            listOfCRNS = event.target.getAttribute("CRNs"); 
+            
+        } else {
+            listOfCRNS = event.target.parentNode.getAttribute("CRNs"); 
+        }
+        if(listOfCRNS) {
+          listOfCRNS = listOfCRNS.split(','); 
+          DCS.course.loadExternalMeetings(listOfCRNS); 
+        }
+    }, 
     onInstructorChange: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -537,7 +627,7 @@ var DCS = {
       }
     },
     _init: function() {
-      this.buildLectureListwithProffessor(); 
+      this.loadLectures(); 
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();

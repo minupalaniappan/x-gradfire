@@ -71,7 +71,38 @@
   position: relative;
 }
 #course_sections{
-  padding: 8px 0px 12px 0px;
+  padding: 8px 20px 12px 20px;
+  text-align: center; 
+  .threectable {
+    margin: 0 auto;
+    width: 300px; 
+    height: 200px; 
+    overflow: scroll;
+    display: inline-block; 
+    border-top: 1px solid $uc-light-sub; 
+    border-bottom: 1px solid $uc-light-sub;
+  }
+  .threectable:nth-child(1) {
+    border-left: 1px solid $uc-light-sub;  
+  }
+  .threectable:nth-child(2) {
+    border-right: 1px solid $uc-light-sub; 
+    border-left: 1px solid $uc-light-sub;  
+  }
+  .threectable:nth-child(3) {
+    border-right: 1px solid $uc-light-sub;  
+  }
+  .lecturechild {
+    background-color: $uc-light-sub; 
+    border-bottom: 1px solid $uc-dark-header; 
+    padding: 5px 5px 5px 5px; 
+  }
+  .discussionchild {
+    
+  }
+  .externalmeetingchild {
+
+  }
   .sec_ctr {
     p, ul {
       padding-top: 5px; 

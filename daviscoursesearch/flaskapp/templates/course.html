@@ -57,6 +57,24 @@
   </div>
 </div>
 <section id="course_sections">
+  <div class = "marginAlignAuto">
+      <div class = "threectable" id = "loadlecturewithinstructor"></div>
+      <div class = "threectable" id = "loaddiscussion"></div>
+      <div class = "threectable" id = "loadexternalsections">
+        <div id="section_card_template" style="display: none">
+          {{ section_card({}) }}
+        </div>
+        <div id = "section_list">
+          <ul>
+            {% for section in course['sections'] %}
+              {% if section['instructor'] ==  course['instructors'][0] %}
+                {{ section_card(section) }}
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+  </div>
   <!--<div class="selectform">
       <select id="section_instructor_select" class = "select_form_container">
           <option value="{{ course['sections'][0]['instructor_id'] }}">{{ course['instructors'][0] }}</option>
@@ -67,18 +85,6 @@
           {% endfor %}
       </select>
   </div>-->
-  <div id="section_card_template" style="display: none">
-    {{ section_card({}) }}
-  </div>
-  <div id = "section_list">
-    <ul>
-      {% for section in course['sections'] %}
-        {% if section['instructor'] ==  course['instructors'][0] %}
-          {{ section_card(section) }}
-        {% endif %}
-      {% endfor %}
-    </ul>
-  </div>
 </section>
 <section id="grades">
   <div class = "title_container">
