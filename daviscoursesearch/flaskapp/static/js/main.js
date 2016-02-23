@@ -436,6 +436,8 @@ var DCS = {
 
       var enrollment_canvas = document.getElementById('enrollment_canvas');
       var ctx = enrollment_canvas.getContext("2d");
+      Chart.defaults.global.scaleLabel = "   <%=value%>";
+
       Chart.types.Line.extend({
         name: "EnrollmentLine",
         draw: function() {
