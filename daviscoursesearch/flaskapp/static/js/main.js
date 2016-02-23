@@ -372,6 +372,11 @@ var DCS = {
       }
     },
     fetchCRNsOnClick: function (e) {
+        var allLectureChildren = document.getElementsByClassName('lecturechild'); 
+        for (var i = 0; i < allLectureChildren.length; i++) {
+            allLectureChildren[i].style.backgroundColor = 'white'; 
+        }
+        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
         var listOfCRNS; 
         var storyline = document.getElementById('storyline');
         var storylinediscussion = document.getElementById('storylineforDiscussion');
@@ -391,9 +396,14 @@ var DCS = {
         }
     }, 
     fetchAllExternalMeetingsOnClick: function (e) {
+        var discussioncolumn = document.getElementById('loaddiscussion'); 
+        for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
+            discussioncolumn.childNodes[i].style.backgroundColor = 'white';
+        }
+        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
         var listOfCRNS; 
         var storylineForDiscussion = document.getElementById('storylineforDiscussion');
-        storylinediscussion.innerHTML = ""; 
+        storylineForDiscussion.innerHTML = ""; 
         if(e.target.className === 'threectable') {
             listOfCRNS = e.target.getAttribute("CRNs");
             storylineForDiscussion.textContent =  " / " + e.target.childNodes[0].textContent;

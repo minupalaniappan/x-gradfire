@@ -853,6 +853,7 @@ footer {
     border: 1px solid #EBEBEB;
     margin-right: -5px; }
   #course_sections .lecturechild {
+    cursor: pointer;
     padding: 10px; }
     #course_sections .lecturechild p {
       padding: 2px 0px 2px 0px; }
