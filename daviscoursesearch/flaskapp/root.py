@@ -24,7 +24,12 @@ app.secret_key = secret_key
 
 @app.errorhandler(Exception)
 def handle_exception(error):
-    exception_logger.exception('{},{}'.format(request.url, session.get('user_id')))
+    exception_summary = {
+        'time': datetime.now().isoformat(),
+        'url': request.url,
+        'user_id': session.get('user_id')
+    }
+    exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
 @app.before_request
