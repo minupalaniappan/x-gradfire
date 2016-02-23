@@ -85,10 +85,8 @@ body {
   color: #B0B0B0; }
 #page_course #grades .title_container .header-medium {
   color: #6E6E6E; }
-#page_course #enrollment {
-  border-bottom: 1px solid #fafafa; }
-  #page_course #enrollment .header-medium {
-    color: #fafafa; }
+#page_course #enrollment .header-medium {
+  color: #6E6E6E; }
 
 /* FOOTER */
 /* HEADER */

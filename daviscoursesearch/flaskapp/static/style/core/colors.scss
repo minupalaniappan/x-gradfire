@@ -9,9 +9,9 @@ $uc-light-sub: #EBEBEB;
 $uc-sub-light: #D1D1D1;
 
 body {
-	background-color: $uc-ultra-light; 
+	background-color: $uc-ultra-light;
 }
-/* CORE PAGE COLORS */ 
+/* CORE PAGE COLORS */
 /* COURSE */
 #page_course {
 	#main {
@@ -48,7 +48,7 @@ body {
 			color: $uc-dark-header;
 		}
 		.header-small {
-			color: $uc-light-header; 
+			color: $uc-light-header;
 		}
 		.form-header-small {
 			color: $uc-light-header;
@@ -56,7 +56,7 @@ body {
 	}
 	#course_summary {
 		.text-medium {
-			color: $uc-light-header; 
+			color: $uc-light-header;
 		}
 	}
 	#grades {
@@ -67,9 +67,8 @@ body {
 		}
 	}
 	#enrollment {
-		border-bottom: 1px solid $uc-ultra-light;
 		.header-medium {
-			color: $uc-ultra-light;
+				color: $uc-dark-header;
 		}
 	}
 }
