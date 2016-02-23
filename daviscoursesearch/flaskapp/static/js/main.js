@@ -419,6 +419,9 @@ var DCS = {
       });
 
       var peak_enrollment = Math.max.apply(null, enrollment_counts);
+      if(peak_enrollment < window.COURSE['total_max_enrollment']) {
+        peak_enrollment = window.COURSE['total_max_enrollment'];
+      }
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
