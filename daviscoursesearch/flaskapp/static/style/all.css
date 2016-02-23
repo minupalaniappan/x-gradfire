@@ -769,12 +769,12 @@ footer {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
-#course_content #course_object {
-  padding: 0px 20px 0px 20px; }
-#course_content .header-large {
-  font-size: 35px; }
-#course_content .header-medium {
-  font-size: 25px; }
+#course_content {
+  padding: 10px 20px 0 20px; }
+  #course_content .header-large {
+    font-size: 35px; }
+  #course_content .header-medium {
+    font-size: 25px; }
 
 #course_info_container {
   width: 100%;
