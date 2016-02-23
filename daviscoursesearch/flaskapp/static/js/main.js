@@ -222,16 +222,17 @@ var DCS = {
       var section_template = document.getElementById('section_card_template');
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
-      section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
+      section_card_item.getElementsByClassName('section_code')[0].innerText = "Section: " + section['section'];
       section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
-      section_card_item.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
+      section_card_item.getElementsByClassName('section_instructor')[0].innerText = "Taught by: " + section['instructor'];
 
       var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
+        console.log(meeting);
         var meeting_item = document.createElement('li');
-        meeting_item.className = 'text-small';
-        meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        meeting_item.className = 'text-italic bordernone';
+        meeting_item.innerText = meeting['type'] + ' ' + meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meetings_list.appendChild(meeting_item);
       }
 
@@ -315,18 +316,22 @@ var DCS = {
             var daysOfLecture = document.createElement('p'); 
             var teacherOfLecture = document.createElement('p'); 
             var totalClassesContainingLecture = document.createElement('p'); 
-            timeOfLecture.className = 'header-medium'; 
-            daysOfLecture.className = 'header-small'; 
-            teacherOfLecture.className = 'text-medium'; 
-            totalClassesContainingLecture.className = 'text-small'; 
-            timeOfLecture.textContent = listOfLectures[i]['lectureInformation']['start'] + " to " +  listOfLectures[i]['lectureInformation']['end']; 
-            daysOfLecture.textContent = listOfLectures[i]['lectureInformation']['days']; 
-            teacherOfLecture.textContent = listOfLectures[i]['lectureInformation']['teacher']; 
-            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length; 
+            timeOfLecture.className = 'text-large'; 
+            daysOfLecture.className = 'text-small inline-text'; 
+            teacherOfLecture.className = 'text-medium inline-text'; 
+            totalClassesContainingLecture.className = 'text-italic'; 
+            timeOfLecture.textContent = 'Lecture @ ' + listOfLectures[i]['lectureInformation']['start'] + " to " +  listOfLectures[i]['lectureInformation']['end']; 
+            timeOfLecture.setAttribute("start", listOfLectures[i]['lectureInformation']['start']);
+            timeOfLecture.setAttribute("end", listOfLectures[i]['lectureInformation']['end']);
+            daysOfLecture.textContent = 'on ' + listOfLectures[i]['lectureInformation']['days']; 
+            daysOfLecture.setAttribute("days", listOfLectures[i]['lectureInformation']['days']);
+            teacherOfLecture.textContent = 'Taught by ' + listOfLectures[i]['lectureInformation']['teacher']; 
+            teacherOfLecture.setAttribute("name", listOfLectures[i]['lectureInformation']['teacher']);
+            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length + " total sections"; 
             lectureCard.className = 'lecturechild';
             lectureCard.appendChild(timeOfLecture);  
-            lectureCard.appendChild(daysOfLecture);  
             lectureCard.appendChild(teacherOfLecture);  
+            lectureCard.appendChild(daysOfLecture);  
             lectureCard.appendChild(totalClassesContainingLecture); 
             lectureCard.addEventListener("click", this.fetchCRNsOnClick);
             lectureCard.setAttribute("CRNs", listOfLectures[i]['CRNS']); 
@@ -337,17 +342,18 @@ var DCS = {
         var listOfDiscussions = this.fetchDiscussionByCRNs(CRNs); 
         var DiscussionContainer = document.getElementById('loaddiscussion'); 
         $('#loaddiscussion').empty(); 
+        $('#section_list > ul').empty(); 
         for (var i = 0; i < listOfDiscussions.length; i++) {
             var DiscussionCard = document.createElement('div');
             var timeOfDiscussion = document.createElement('p'); 
             var daysOfDiscussion = document.createElement('p'); 
             var totalDiscussions = document.createElement('p'); 
-            timeOfDiscussion.className = 'header-medium'; 
-            daysOfDiscussion.className = 'header-small'; 
-            totalDiscussions.className = 'text-small'; 
-            timeOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
-            daysOfDiscussion.textContent = listOfDiscussions[i]['discussionInformation']['days']; 
-            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length;  
+            timeOfDiscussion.className = 'text-large'; 
+            daysOfDiscussion.className = 'text-small'; 
+            totalDiscussions.className = 'text-italic'; 
+            timeOfDiscussion.textContent = 'Discussion @ ' + listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
+            daysOfDiscussion.textContent = 'on ' + listOfDiscussions[i]['discussionInformation']['days']; 
+            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length + " total sections";;  
             DiscussionCard.className = 'lecturechild';
             DiscussionCard.appendChild(timeOfDiscussion);  
             DiscussionCard.appendChild(daysOfDiscussion);  
@@ -367,11 +373,17 @@ var DCS = {
     },
     fetchCRNsOnClick: function (e) {
         var listOfCRNS; 
+        var storyline = document.getElementById('storyline');
+        var storylinediscussion = document.getElementById('storylineforDiscussion');
+        storyline.innerHTML = ""; 
+        storylinediscussion.innerHTML = ""; 
         if(e.target.className === 'threectable') {
             listOfCRNS = event.target.getAttribute("CRNs"); 
-            
+            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.childNodes[1].getAttribute("name") + " / " + e.target.childNodes[0].textContent;       
         } else {
-            listOfCRNS = event.target.parentNode.getAttribute("CRNs"); 
+            listOfCRNS = event.target.parentNode.getAttribute("CRNs");
+            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.parentNode.childNodes[1].getAttribute("name") + " / " + e.target.parentNode.childNodes[0].textContent;       
+
         }
         if(listOfCRNS) {
           listOfCRNS = listOfCRNS.split(','); 
@@ -380,11 +392,14 @@ var DCS = {
     }, 
     fetchAllExternalMeetingsOnClick: function (e) {
         var listOfCRNS; 
+        var storylineForDiscussion = document.getElementById('storylineforDiscussion');
+        storylinediscussion.innerHTML = ""; 
         if(e.target.className === 'threectable') {
-            listOfCRNS = event.target.getAttribute("CRNs"); 
-            
+            listOfCRNS = e.target.getAttribute("CRNs");
+            storylineForDiscussion.textContent =  " / " + e.target.childNodes[0].textContent;
         } else {
-            listOfCRNS = event.target.parentNode.getAttribute("CRNs"); 
+            listOfCRNS = e.target.parentNode.getAttribute("CRNs"); 
+            storylineForDiscussion.textContent =  " / " + e.target.parentNode.childNodes[0].textContent;
         }
         if(listOfCRNS) {
           listOfCRNS = listOfCRNS.split(','); 

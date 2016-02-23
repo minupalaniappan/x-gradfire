@@ -57,7 +57,7 @@
     padding-bottom: 5px;
   }
   div {
-    text-align: left;
+    text-align: center;
     line-height: 1.5em; 
   }
   .course_meta {
@@ -72,30 +72,45 @@
 }
 #course_sections{
   padding: 8px 20px 12px 20px;
-  text-align: center; 
   .threectable {
-    margin: 0 auto;
-    width: 300px; 
-    height: 200px; 
+    width: 310px; 
+    height: 150px; 
     overflow: scroll;
     display: inline-block; 
-    border-top: 1px solid $uc-light-sub; 
-    border-bottom: 1px solid $uc-light-sub;
-  }
-  .threectable:nth-child(1) {
-    border-left: 1px solid $uc-light-sub;  
-  }
-  .threectable:nth-child(2) {
-    border-right: 1px solid $uc-light-sub; 
-    border-left: 1px solid $uc-light-sub;  
-  }
-  .threectable:nth-child(3) {
-    border-right: 1px solid $uc-light-sub;  
+    border: 1px solid $uc-light-sub; 
+    margin-right: -5px;
   }
   .lecturechild {
-    background-color: $uc-light-sub; 
-    border-bottom: 1px solid $uc-dark-header; 
-    padding: 5px 5px 5px 5px; 
+    padding: 10px; 
+    p {
+      padding: 2px 0px 2px 0px; 
+    }
+    .text-large {
+      color: $uc-dark-header; 
+    }
+    .text-medium {
+      color: $uc-light-header; 
+    }
+    .text-small {
+      color: $uc-gray; 
+    }
+    .text-italic {
+      color: $uc-dark-header; 
+      padding-bottom: 10px; 
+      border-bottom: 1px solid $uc-light-sub; 
+    }
+    .bordernone {
+      border-bottom: none; 
+    }
+    .section_add_delete {
+      padding-bottom: 5px; 
+      border-bottom: 1px solid $uc-light-sub; 
+    }
+    .section_meetings {
+      li {
+        padding: 3px 0px 3px 0px; 
+      }
+    }
   }
   .discussionchild {
     
@@ -104,15 +119,7 @@
 
   }
   .sec_ctr {
-    p, ul {
-      padding-top: 5px; 
-    }
-    width: 49%;
     padding: 5px 0px 5px 0px;
-  }
-  ul > li {
-    width: 180px;
-    display: inline-block;
   }
 }
 #enrollment{

@@ -4,17 +4,21 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li class = "sec_ctr">
-      <p class = "text-large section_code">Section: {{ section['section'] }}</p>
+  <li class = "lecturechild">
+    <div class = "inline-text">
+      <p class = "text-large section_code">{{ section['section'] }}</p>
       <p class = "text-medium section_instructor">{{ section['instructor'] }}</p>
       <p class = "text-medium section_available_seats">{{ section['available_seats'] }} open seats</p>
+    </div>
+    <div class = "inline-text">
       <ul class="section_meetings">
       {% for meeting in section['meetings'] %}
-        <li class = "text-small">
+        <li class = "text-italic">
           {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
         </li>
       {% endfor %}
       </ul>
+    </div>
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
@@ -57,6 +61,9 @@
   </div>
 </div>
 <section id="course_sections">
+  <p class = "header-medium padded_content inline-text">Sections</p>
+  <p class = "text-medium inline-text" id = "storyline"></p>
+  <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
   <div class = "marginAlignAuto">
       <div class = "threectable" id = "loadlecturewithinstructor"></div>
       <div class = "threectable" id = "loaddiscussion"></div>

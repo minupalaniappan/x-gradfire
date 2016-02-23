@@ -319,6 +319,9 @@ input:focus, select:focus, button:focus {
 input[type="submit"] {
   border: none; }
 
+.italic, .text-italic {
+  font-family: Italic; }
+
 .large, .header-large, .text-large {
   font-family: Semibold; }
 
@@ -358,6 +361,9 @@ input[type="submit"] {
 
 .text-small {
   font-size: 14px; }
+
+.text-italic {
+  font-size: 15px; }
 
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
@@ -467,7 +473,8 @@ body {
   text-align: center; }
 
 #padded_content, #results_content, #course_content {
-  padding-top: 10px; }
+  padding-top: 5px;
+  padding-bottom: 5px; }
 
 @media screen and (max-width: 1010px) {
   #padded_content, #results_content, #course_content {
@@ -478,10 +485,15 @@ body {
 
 .inline-text {
   display: inline-block;
-  padding-right: 5px; }
+  margin-right: 5px;
+  vertical-align: middle; }
 
 .marginAlignAuto {
   margin: 0 auto; }
+
+.padded_content {
+  padding-top: 5px;
+  padding-bottom: 5px; }
 
 button {
   cursor: pointer; }
@@ -824,7 +836,7 @@ footer {
       display: inline-block;
       height: auto; }
   #course_meta div {
-    text-align: left;
+    text-align: center;
     line-height: 1.5em; }
   #course_meta .course_meta {
     display: inline-block;
@@ -832,35 +844,37 @@ footer {
     vertical-align: bottom; }
 
 #course_sections {
-  padding: 8px 20px 12px 20px;
-  text-align: center; }
+  padding: 8px 20px 12px 20px; }
   #course_sections .threectable {
-    margin: 0 auto;
-    width: 300px;
-    height: 200px;
+    width: 310px;
+    height: 150px;
     overflow: scroll;
     display: inline-block;
-    border-top: 1px solid #EBEBEB;
-    border-bottom: 1px solid #EBEBEB; }
-  #course_sections .threectable:nth-child(1) {
-    border-left: 1px solid #EBEBEB; }
-  #course_sections .threectable:nth-child(2) {
-    border-right: 1px solid #EBEBEB;
-    border-left: 1px solid #EBEBEB; }
-  #course_sections .threectable:nth-child(3) {
-    border-right: 1px solid #EBEBEB; }
+    border: 1px solid #EBEBEB;
+    margin-right: -5px; }
   #course_sections .lecturechild {
-    background-color: #EBEBEB;
-    border-bottom: 1px solid #6E6E6E;
-    padding: 5px 5px 5px 5px; }
+    padding: 10px; }
+    #course_sections .lecturechild p {
+      padding: 2px 0px 2px 0px; }
+    #course_sections .lecturechild .text-large {
+      color: #6E6E6E; }
+    #course_sections .lecturechild .text-medium {
+      color: #B0B0B0; }
+    #course_sections .lecturechild .text-small {
+      color: #B5B5B5; }
+    #course_sections .lecturechild .text-italic {
+      color: #6E6E6E;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EBEBEB; }
+    #course_sections .lecturechild .bordernone {
+      border-bottom: none; }
+    #course_sections .lecturechild .section_add_delete {
+      padding-bottom: 5px;
+      border-bottom: 1px solid #EBEBEB; }
+    #course_sections .lecturechild .section_meetings li {
+      padding: 3px 0px 3px 0px; }
   #course_sections .sec_ctr {
-    width: 49%;
     padding: 5px 0px 5px 0px; }
-    #course_sections .sec_ctr p, #course_sections .sec_ctr ul {
-      padding-top: 5px; }
-  #course_sections ul > li {
-    width: 180px;
-    display: inline-block; }
 
 #enrollment {
   padding: 8px 0px 8px 0px;
