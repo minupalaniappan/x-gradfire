@@ -432,13 +432,13 @@ def profile():
     major_progress_by_id = major_completion_by_major_id(session['user_id'])
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
-    sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
+    sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
     return render_template('profile.html', **template_context(),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
         major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
-        ge_progress_json=json.dumps(ge_req_progress).replace("'", "\\'"),
+        ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
         course_url_for_section=course_url_for_section)
 
 def paginate_link(page):
