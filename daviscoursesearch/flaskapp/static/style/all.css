@@ -851,9 +851,8 @@ footer {
     color: #6E6E6E;
     padding: 0px 8px 0px 8px; }
   #progression_section #progression_graphs .singulargraph .completedBar, #progression_section #progression_graphs .singulargraph .unitsAddedBar, #progression_section #progression_graphs .singulargraph .unitsMin {
-    height: 20px;
     display: inline-block;
-    padding: 10px;
+    padding: 4px 0px 4px 10px;
     background-color: red; }
   #progression_section #progression_graphs .singulargraph .unitsAddedBar {
     background-color: blue; }

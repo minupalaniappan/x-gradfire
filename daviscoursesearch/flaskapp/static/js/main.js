@@ -198,12 +198,14 @@ var DCS = {
         }
         for (var i = 0; i < selectedAreas.length; i++) {
             if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
-                resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']}); 
+                resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'min': selectedAreas[i]['data']['min'],'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']}); 
             } else {
                 if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
-                    resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});    
+                    console.log(selectedAreas[i]['data']['units']); 
+                    console.log(selectedAreas[i]['data']['min']); 
+                    resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'min': selectedAreas[i]['data']['min'], 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});    
                 } else {
-                    resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});       
+                    resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'min': selectedAreas[i]['data']['min'], 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});       
                 }
             }
         }
@@ -213,8 +215,7 @@ var DCS = {
         var resultData = this.calculateCourseProgression(); 
         for (var i = 0; i < resultData.length; i++) {
             var parentcontainer = document.getElementById('progression_graphs');
-            var fullprogresscontainer = document.createElement('div'); 
-            var fullprogressbar = document.createElement('div'); 
+            var fullprogresscontainer = document.createElement('div');  
             var progressText = document.createElement('p');
             var percent = document.createElement('p'); 
             fullprogresscontainer.className = 'singulargraph'; 
@@ -222,40 +223,52 @@ var DCS = {
             progressText.textContent = resultData[i]['field'];
             fullprogresscontainer.appendChild(progressText);
             if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
+                var fullprogressbar = document.createElement('div');
                 fullprogressbar.className = 'completedBar';
-                fullprogressbar.style.width = '50px'; 
-                percent.textContent = resultData[i]['percentage'] * 100; 
+                fullprogressbar.style.width = '300px';
+                fullprogressbar.style.borderRadius  = '20px'; 
+                percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units) "; 
                 fullprogressbar.appendChild(percent);   
                 fullprogresscontainer.appendChild(fullprogressbar); 
                 parentcontainer.appendChild(fullprogresscontainer); 
             } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
+                var fullprogressbar = document.createElement('div');
                 var remainingProgressBar = document.createElement('div'); 
                 var percentAdded = document.createElement('p'); 
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
-                fullprogressbar.style.width = String(50*resultData[i]['percentageBefore']) + 'px'; 
-                remainingProgressBar.style.width = String(50*(1-resultData[i]['percentageBefore'])) + 'px';
-                percent.textContent = resultData[i]['percentageBefore'];
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2); 
+                fullprogressbar.style.width = String(300*resultData[i]['percentageBefore']) + 'px'; 
+                fullprogressbar.style.borderTopLeftRadius = '20px'; 
+                fullprogressbar.style.borderBottomLeftRadius = '20px';
+                remainingProgressBar.style.borderTopRightRadius = '20px'; 
+                remainingProgressBar.style.borderBottomRightRadius = '20px'; 
+                remainingProgressBar.style.width = String(300*(1-resultData[i]['percentageBefore'])) + 'px';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + String((resultData[i]['unitsGained'] + resultData[i]['unitsStart']) - resultData[i]['min']) + " units) "; 
                 fullprogressbar.appendChild(percent);  
                 remainingProgressBar.appendChild(percentAdded);
                 fullprogresscontainer.appendChild(fullprogressbar); 
                 fullprogresscontainer.appendChild(remainingProgressBar); 
                 parentcontainer.appendChild(fullprogresscontainer);
             } else {
+                var fullprogressbar = document.createElement('div');
+                fullprogressbar.style.borderTopLeftRadius = '20px'; 
+                fullprogressbar.style.borderBottomLeftRadius = '20px';
                 var totalProgressBar = document.createElement('div');
+                totalprogressbar.style.borderTopRightRadius = '20px'; 
+                totalprogressbar.style.borderBottomRightRadius = '20px';
                 var remainingProgressBar = document.createElement('div'); 
                 var percentAdded = document.createElement('p'); 
                 var percentLeft = document.createElement('p'); 
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
                 totalProgressBar.className = 'unitsMin'; 
-                fullprogressbar.style.width = String(50*resultData[i]['percentageBefore']) + 'px'; 
-                remainingProgressBar.style.width = String(50*(1-resultData[i]['percentageBefore'])) + 'px';
-                totalProgressBar.style.width = String(50*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
-                percent.textContent = resultData[i]['percentageBefore'];
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2);
-                percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage'])) + " left"; 
+                fullprogressbar.style.width = String(300*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(300*(1-resultData[i]['percentageBefore'])) + 'px';
+                totalProgressBar.style.width = String(300*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
+                percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))*100 + "%"; 
                 fullprogressbar.appendChild(percent);  
                 remainingProgressBar.appendChild(percentAdded);
                 totalProgressBar.appendChild(percentLeft); 
