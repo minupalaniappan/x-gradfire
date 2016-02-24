@@ -104,7 +104,10 @@ def match_crn(keyword):
     return None
 
 def match_course_number(keyword):
-    matches = re.match(r'([A-Za-z]{3})?([0-9]{1,3})([A-Za-z]{1,2})?$', keyword)
+    # Optional subject to handle 'che2b' case (no space)
+    # Course number is 1-3 integers followed by 1 or 2 letters
+
+    matches = re.match(r'([A-Za-z]{3})?([0-9]{1,3})([A-Za-z]{1,2})?', keyword)
     if matches:
         _, number, letters = matches.groups()
         if not letters:
