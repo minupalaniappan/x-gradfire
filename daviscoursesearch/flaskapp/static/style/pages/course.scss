@@ -70,6 +70,36 @@
   box-sizing: border-box;
   position: relative;
 }
+#progression_section {
+  padding: 8px 20px 12px 20px;
+  #progress_section_container {
+    @extend #course_info_container; 
+  }
+  #progression_graphs {
+    .singulargraph {
+      .text-medium {
+        display: inline-block; 
+        font-size: 13px; 
+        color: $uc-dark-header; 
+        padding: 0px 8px 0px 8px; 
+      }
+      .completedBar {
+        height: 20px; 
+        display: inline-block; 
+        padding: 10px; 
+        background-color: red; 
+      }
+      .unitsAddedBar {
+        @extend .completedBar; 
+        background-color: blue; 
+      }
+      .unitsMin {
+        @extend .completedBar; 
+        background-color: gray; 
+      }
+    }
+  }
+}
 #course_sections{
   padding: 8px 20px 12px 20px;
   .threectable {

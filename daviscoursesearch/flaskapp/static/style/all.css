@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_info_container:after, #password_update:after {
+.clearfix:after, header:after, #course_info_container:after, #progression_section #progress_section_container:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -791,13 +791,13 @@ footer {
 #course_content .header-medium {
   font-size: 25px; }
 
-#course_info_container {
+#course_info_container, #progression_section #progress_section_container {
   width: 100%;
   display: table;
   overflow: hidden;
   padding: 5px 0px 10px 0px;
   border-bottom: 1px solid #EBEBEB; }
-  #course_info_container #course-meta-details {
+  #course_info_container #course-meta-details, #progression_section #progress_section_container #course-meta-details {
     padding: 5px 0px 5px 0px; }
 
 #course_title {
@@ -842,6 +842,23 @@ footer {
     display: inline-block;
     margin-right: 5px;
     vertical-align: bottom; }
+
+#progression_section {
+  padding: 8px 20px 12px 20px; }
+  #progression_section #progression_graphs .singulargraph .text-medium {
+    display: inline-block;
+    font-size: 13px;
+    color: #6E6E6E;
+    padding: 0px 8px 0px 8px; }
+  #progression_section #progression_graphs .singulargraph .completedBar, #progression_section #progression_graphs .singulargraph .unitsAddedBar, #progression_section #progression_graphs .singulargraph .unitsMin {
+    height: 20px;
+    display: inline-block;
+    padding: 10px;
+    background-color: red; }
+  #progression_section #progression_graphs .singulargraph .unitsAddedBar {
+    background-color: blue; }
+  #progression_section #progression_graphs .singulargraph .unitsMin {
+    background-color: gray; }
 
 #course_sections {
   padding: 8px 20px 12px 20px; }

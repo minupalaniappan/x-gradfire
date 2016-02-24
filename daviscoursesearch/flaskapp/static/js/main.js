@@ -186,6 +186,86 @@ var DCS = {
     }
   },
   course: {
+    calculateCourseProgression: function() {
+        var impactedAreas = window.COURSE['impacted_areas'];
+        var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION; 
+        var selectedAreas = [];
+        var resultData = []; 
+        for (area in impactedAreas) {
+            if(yourCurrentCompletionPerArea.hasOwnProperty(area)) {
+                selectedAreas.push({'field': area, 'data': yourCurrentCompletionPerArea[area]}); 
+            }
+        }
+        for (var i = 0; i < selectedAreas.length; i++) {
+            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
+                resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']}); 
+            } else {
+                if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
+                    resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});    
+                } else {
+                    resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});       
+                }
+            }
+        }
+        return (resultData);   
+    },
+    loadCourseProgression: function () {
+        var resultData = this.calculateCourseProgression(); 
+        for (var i = 0; i < resultData.length; i++) {
+            var parentcontainer = document.getElementById('progression_graphs');
+            var fullprogresscontainer = document.createElement('div'); 
+            var fullprogressbar = document.createElement('div'); 
+            var progressText = document.createElement('p');
+            var percent = document.createElement('p'); 
+            fullprogresscontainer.className = 'singulargraph'; 
+            progressText.className = 'text-medium'; 
+            progressText.textContent = resultData[i]['field'];
+            fullprogresscontainer.appendChild(progressText);
+            if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
+                fullprogressbar.className = 'completedBar';
+                fullprogressbar.style.width = '50px'; 
+                percent.textContent = resultData[i]['percentage'] * 100; 
+                fullprogressbar.appendChild(percent);   
+                fullprogresscontainer.appendChild(fullprogressbar); 
+                parentcontainer.appendChild(fullprogresscontainer); 
+            } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
+                var remainingProgressBar = document.createElement('div'); 
+                var percentAdded = document.createElement('p'); 
+                fullprogressbar.className = 'completedBar';
+                remainingProgressBar.className = 'unitsAddedBar'; 
+                fullprogressbar.style.width = String(50*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(50*(1-resultData[i]['percentageBefore'])) + 'px';
+                percent.textContent = resultData[i]['percentageBefore'];
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2); 
+                fullprogressbar.appendChild(percent);  
+                remainingProgressBar.appendChild(percentAdded);
+                fullprogresscontainer.appendChild(fullprogressbar); 
+                fullprogresscontainer.appendChild(remainingProgressBar); 
+                parentcontainer.appendChild(fullprogresscontainer);
+            } else {
+                var totalProgressBar = document.createElement('div');
+                var remainingProgressBar = document.createElement('div'); 
+                var percentAdded = document.createElement('p'); 
+                var percentLeft = document.createElement('p'); 
+                fullprogressbar.className = 'completedBar';
+                remainingProgressBar.className = 'unitsAddedBar'; 
+                totalProgressBar.className = 'unitsMin'; 
+                fullprogressbar.style.width = String(50*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(50*(1-resultData[i]['percentageBefore'])) + 'px';
+                totalProgressBar.style.width = String(50*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
+                percent.textContent = resultData[i]['percentageBefore'];
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2);
+                percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage'])) + " left"; 
+                fullprogressbar.appendChild(percent);  
+                remainingProgressBar.appendChild(percentAdded);
+                totalProgressBar.appendChild(percentLeft); 
+                fullprogresscontainer.appendChild(fullprogressbar); 
+                fullprogresscontainer.appendChild(remainingProgressBar); 
+                fullprogresscontainer.appendChild(totalProgressBar); 
+                parentcontainer.appendChild(fullprogresscontainer);
+            }
+        }
+    },
     handleAddCourse: function() {
       this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
       this.parentNode.style.display = 'none';
@@ -651,6 +731,7 @@ var DCS = {
       }
     },
     _init: function() {
+      this.loadCourseProgression(); 
       this.loadLectures(); 
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;

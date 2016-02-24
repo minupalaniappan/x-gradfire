@@ -60,6 +60,12 @@
     </section>
   </div>
 </div>
+<section id = "progression_section">
+  <div id = "progress_section_container">
+    <p class = "header-medium padded_content">How it helps your progression</p>
+    <div id = "progression_graphs"></div>
+  </div>
+</section>
 <section id="course_sections">
   <p class = "header-medium padded_content inline-text">Sections</p>
   <p class = "text-medium inline-text" id = "storyline"></p>
@@ -77,16 +83,6 @@
         </div>
       </div>
   </div>
-  <!--<div class="selectform">
-      <select id="section_instructor_select" class = "select_form_container">
-          <option value="{{ course['sections'][0]['instructor_id'] }}">{{ course['instructors'][0] }}</option>
-          {% for instructor in course['instructors'] %}
-            {% if loop.index != 1 %}
-              <option value="{{ course['sections'][0]['instructor_id'] }}">{{ instructor }}</option>
-            {% endif %}
-          {% endfor %}
-      </select>
-  </div>-->
 </section>
 <section id="grades">
   <div class = "title_container">
@@ -120,5 +116,6 @@
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
   window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
+  console.log(window.STUDENT_COMPLETION); 
 </script>
 {% include 'footer.html' %}
