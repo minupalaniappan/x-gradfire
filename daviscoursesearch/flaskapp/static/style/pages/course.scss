@@ -29,7 +29,6 @@
   #description {
     display: inline-block;
     width: 600px;
-    border-right: 1px solid $uc-light-sub;
   }
   line-height: 1.5em;
   box-sizing: border-box;
@@ -47,6 +46,7 @@
   display: table-cell;
   vertical-align: middle;
   padding: 0px 15px 0px 15px;
+  border-left: 1px solid $uc-light-sub;
   #prerequisites {
     p {
       display: inline-block;

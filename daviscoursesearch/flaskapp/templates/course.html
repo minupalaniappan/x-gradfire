@@ -48,6 +48,7 @@
         <p class="text-medium">{{ course['description'] }}</p>
       </div>
     </section>
+    {% if course['prerequisites']: %}
     <section id="course_meta">
       <div id="course_meta_container">
         <div id="prerequisites">
@@ -55,6 +56,7 @@
         </div>
       </div>
     </section>
+    {% endif %}
   </div>
 </div>
 <section id="course_sections">
