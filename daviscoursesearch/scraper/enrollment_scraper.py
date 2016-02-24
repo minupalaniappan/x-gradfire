@@ -45,9 +45,9 @@ def collect_enrollment_samples(sb, term):
 def update_section_enrollment(samples):
   cur = db_conn.cursor()
   for section in samples:
-    cur.execute("""UPDATE courses SET available_seats = %s 
-      WHERE term_year = %s and term_month = %s and crn = %s""", 
-      (section['available_seats'], section['term_year'], section['term_month'], section['crn']))
+    cur.execute("""UPDATE courses SET available_seats = %s, waitlist_length = %s
+      WHERE term_year = %s and term_month = %s and crn = %s""",
+      (section['available_seats'], section['wl_length'], section['term_year'], section['term_month'], section['crn']))
 
 def aggregate_enrollment_samples(samples):
   course_enrollments_by_subject = dict()
