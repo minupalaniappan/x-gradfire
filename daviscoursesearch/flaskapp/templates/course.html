@@ -54,18 +54,24 @@
     <section id="course_meta">
       <div id="course_meta_container">
         <div id="prerequisites">
+          {% if course['prerequisites'] %}
           <p class="text-medium">Prerequisites: {{ course['prerequisites'] }}</p>
+          {% else %}
+          <p class="text-medium">No prerequisites!</p>
+          {% endif %}
         </div>
       </div>
     </section>
   </div>
 </div>
+{% if 'user_id' in session %}
 <section id = "progression_section">
   <div id = "progress_section_container">
     <p class = "header-medium padded_content">How it helps your progression</p>
     <div id = "progression_graphs"></div>
   </div>
 </section>
+{% endif %}
 <section id="course_sections">
   <p class = "header-medium padded_content inline-text">Sections</p>
   <p class = "text-medium inline-text" id = "storyline"></p>

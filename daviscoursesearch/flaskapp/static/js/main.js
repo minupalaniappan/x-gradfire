@@ -216,8 +216,12 @@ var DCS = {
         for (var i = 0; i < resultData.length; i++) {
             var parentcontainer = document.getElementById('progression_graphs');
             var fullprogresscontainer = document.createElement('div');  
+            var progresswrapper = document.createElement('div');
+            progresswrapper.className = 'wrapfloat' 
             var progressText = document.createElement('p');
             var percent = document.createElement('p'); 
+            percent.className = 'text-small'; 
+            percent.style.color = 'white'; 
             fullprogresscontainer.className = 'singulargraph'; 
             progressText.className = 'text-medium'; 
             progressText.textContent = resultData[i]['field'];
@@ -225,30 +229,34 @@ var DCS = {
             if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.className = 'completedBar';
-                fullprogressbar.style.width = '300px';
+                fullprogressbar.style.width = '700px';
                 fullprogressbar.style.borderRadius  = '20px'; 
                 percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units) "; 
-                fullprogressbar.appendChild(percent);   
-                fullprogresscontainer.appendChild(fullprogressbar); 
+                fullprogressbar.appendChild(percent);
+                progresswrapper.appendChild(fullprogressbar);    
+                fullprogresscontainer.appendChild(progresswrapper); 
                 parentcontainer.appendChild(fullprogresscontainer); 
             } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
                 var fullprogressbar = document.createElement('div');
                 var remainingProgressBar = document.createElement('div'); 
-                var percentAdded = document.createElement('p'); 
+                var percentAdded = document.createElement('p');
+                percentAdded.className = 'text-small'; 
+                percentAdded.style.color = 'white'; 
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
-                fullprogressbar.style.width = String(300*resultData[i]['percentageBefore']) + 'px'; 
+                fullprogressbar.style.width = String(700*resultData[i]['percentageBefore']) + 'px'; 
                 fullprogressbar.style.borderTopLeftRadius = '20px'; 
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
                 remainingProgressBar.style.borderTopRightRadius = '20px'; 
                 remainingProgressBar.style.borderBottomRightRadius = '20px'; 
-                remainingProgressBar.style.width = String(300*(1-resultData[i]['percentageBefore'])) + 'px';
+                remainingProgressBar.style.width = String(700*(1-resultData[i]['percentageBefore'])) + 'px';
                 percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + String((resultData[i]['unitsGained'] + resultData[i]['unitsStart']) - resultData[i]['min']) + " units) "; 
                 fullprogressbar.appendChild(percent);  
                 remainingProgressBar.appendChild(percentAdded);
-                fullprogresscontainer.appendChild(fullprogressbar); 
-                fullprogresscontainer.appendChild(remainingProgressBar); 
+                progresswrapper.appendChild(fullprogressbar); 
+                progresswrapper.appendChild(remainingProgressBar); 
+                fullprogresscontainer.appendChild(progresswrapper); 
                 parentcontainer.appendChild(fullprogresscontainer);
             } else {
                 var fullprogressbar = document.createElement('div');
@@ -258,23 +266,28 @@ var DCS = {
                 totalprogressbar.style.borderTopRightRadius = '20px'; 
                 totalprogressbar.style.borderBottomRightRadius = '20px';
                 var remainingProgressBar = document.createElement('div'); 
-                var percentAdded = document.createElement('p'); 
-                var percentLeft = document.createElement('p'); 
+                var percentAdded = document.createElement('p');
+                percentAdded.className = 'text-small'; 
+                percentAdded.style.color = 'white';  
+                var percentLeft = document.createElement('p');
+                percentLeft.className = 'text-small'; 
+                percentLeft.style.color = 'white'; 
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
                 totalProgressBar.className = 'unitsMin'; 
-                fullprogressbar.style.width = String(300*resultData[i]['percentageBefore']) + 'px'; 
-                remainingProgressBar.style.width = String(300*(1-resultData[i]['percentageBefore'])) + 'px';
-                totalProgressBar.style.width = String(300*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
+                fullprogressbar.style.width = String(700*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(700*(1-resultData[i]['percentageBefore'])) + 'px';
+                totalProgressBar.style.width = String(700*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
                 percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
                 percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))*100 + "%"; 
                 fullprogressbar.appendChild(percent);  
                 remainingProgressBar.appendChild(percentAdded);
                 totalProgressBar.appendChild(percentLeft); 
-                fullprogresscontainer.appendChild(fullprogressbar); 
-                fullprogresscontainer.appendChild(remainingProgressBar); 
-                fullprogresscontainer.appendChild(totalProgressBar); 
+                progresswrapper.appendChild(fullprogressbar); 
+                progresswrapper.appendChild(remainingProgressBar); 
+                progresswrapper.appendChild(totalProgressBar);
+                fullprogresscontainer.appendChild(progresswrapper);  
                 parentcontainer.appendChild(fullprogresscontainer);
             }
         }
@@ -403,6 +416,11 @@ var DCS = {
     loadLectures: function() {
         var listOfLectures = this.buildLectureListwithProffessor(); 
         var lectureContainer = document.getElementById('loadlecturewithinstructor'); 
+        var discussionContainer = document.getElementById('loaddiscussion');
+        var selectDiscussionText = document.createElement('p'); 
+        selectDiscussionText.textContent = 'Select a lecture';
+        selectDiscussionText.id = 'textToClear';  
+        discussionContainer.appendChild(selectDiscussionText); 
         for (var i = 0; i < listOfLectures.length; i++) {
             var lectureCard = document.createElement('div');
             var timeOfLecture = document.createElement('p'); 
@@ -433,7 +451,14 @@ var DCS = {
     },
     loadDiscussion: function(CRNs) {
         var listOfDiscussions = this.fetchDiscussionByCRNs(CRNs); 
-        var DiscussionContainer = document.getElementById('loaddiscussion'); 
+        var DiscussionContainer = document.getElementById('loaddiscussion');
+        var sectionContainer = document.getElementById('loadexternalsections');        
+        var selectSectionText = document.createElement('p'); 
+        if(!document.getElementById('sectionTextToClear')) {
+            selectSectionText.textContent = 'Select a discussion';
+            selectSectionText.id = 'sectionTextToClear';  
+            sectionContainer.appendChild(selectSectionText); 
+        }
         $('#loaddiscussion').empty(); 
         $('#section_list > ul').empty(); 
         for (var i = 0; i < listOfDiscussions.length; i++) {
@@ -465,6 +490,8 @@ var DCS = {
       }
     },
     fetchCRNsOnClick: function (e) {
+        $('#textToClear').remove(); 
+        //document.getElementById('textToClear').textContent = ""; 
         var allLectureChildren = document.getElementsByClassName('lecturechild'); 
         for (var i = 0; i < allLectureChildren.length; i++) {
             allLectureChildren[i].style.backgroundColor = 'white'; 
@@ -489,6 +516,7 @@ var DCS = {
         }
     }, 
     fetchAllExternalMeetingsOnClick: function (e) {
+        $('#sectionTextToClear').remove(); 
         var discussioncolumn = document.getElementById('loaddiscussion'); 
         for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
             discussioncolumn.childNodes[i].style.backgroundColor = 'white';

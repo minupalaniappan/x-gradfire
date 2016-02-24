@@ -73,10 +73,17 @@
 #progression_section {
   padding: 8px 20px 12px 20px;
   #progress_section_container {
+    display: inline-block; 
     @extend #course_info_container; 
   }
+  
   #progression_graphs {
+    border-right: 1px solid $uc-light-sub; 
     .singulargraph {
+      .wrapfloat {
+        float: right; 
+        margin-right: -8px;
+      }
       .text-medium {
         display: inline-block; 
         font-size: 13px; 
@@ -86,16 +93,18 @@
       .completedBar {
         display: inline-block; 
         padding: 4px 0px 4px 10px; 
-        background-color: red; 
+        background-color: $uc-blue;
       }
       .unitsAddedBar {
         @extend .completedBar; 
-        background-color: blue; 
+        background-color: $uc-green; 
       }
       .unitsMin {
         @extend .completedBar; 
-        background-color: gray; 
+        background-color: $uc-light-header; 
       }
+      padding: 10px 0px 20px 0px; 
+      border-bottom: 1px solid $uc-light-header; 
     }
   }
 }

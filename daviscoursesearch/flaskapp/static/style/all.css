@@ -845,19 +845,29 @@ footer {
 
 #progression_section {
   padding: 8px 20px 12px 20px; }
-  #progression_section #progression_graphs .singulargraph .text-medium {
-    display: inline-block;
-    font-size: 13px;
-    color: #6E6E6E;
-    padding: 0px 8px 0px 8px; }
-  #progression_section #progression_graphs .singulargraph .completedBar, #progression_section #progression_graphs .singulargraph .unitsAddedBar, #progression_section #progression_graphs .singulargraph .unitsMin {
-    display: inline-block;
-    padding: 4px 0px 4px 10px;
-    background-color: red; }
-  #progression_section #progression_graphs .singulargraph .unitsAddedBar {
-    background-color: blue; }
-  #progression_section #progression_graphs .singulargraph .unitsMin {
-    background-color: gray; }
+  #progression_section #progress_section_container {
+    display: inline-block; }
+  #progression_section #progression_graphs {
+    border-right: 1px solid #EBEBEB; }
+    #progression_section #progression_graphs .singulargraph {
+      padding: 10px 0px 20px 0px;
+      border-bottom: 1px solid #B0B0B0; }
+      #progression_section #progression_graphs .singulargraph .wrapfloat {
+        float: right;
+        margin-right: -8px; }
+      #progression_section #progression_graphs .singulargraph .text-medium {
+        display: inline-block;
+        font-size: 13px;
+        color: #6E6E6E;
+        padding: 0px 8px 0px 8px; }
+      #progression_section #progression_graphs .singulargraph .completedBar, #progression_section #progression_graphs .singulargraph .unitsAddedBar, #progression_section #progression_graphs .singulargraph .unitsMin {
+        display: inline-block;
+        padding: 4px 0px 4px 10px;
+        background-color: #5AA3E8; }
+      #progression_section #progression_graphs .singulargraph .unitsAddedBar {
+        background-color: #86DB5E; }
+      #progression_section #progression_graphs .singulargraph .unitsMin {
+        background-color: #B0B0B0; }
 
 #course_sections {
   padding: 8px 20px 12px 20px; }
