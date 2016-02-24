@@ -38,7 +38,7 @@ Normalized query token types:
 def tokenize(keywords):
     if isinstance(keywords, str):
         keywords = keywords.split(' ')
-
+    keywords = [kw.lower() for kw in keywords]
     tokens, unmatched_keywords = tokenize_keywords(keywords)
     tokens += tokenize_fulltext(keywords)
 
