@@ -1,5 +1,13 @@
 from itertools import islice
 from ...common import constants as const
+import re
+
+def split_and_strip_nonalpha(text):
+    """
+    'HELLO$ my name IS #andy' -> ['hello', 'my', 'name',  'is',  'andy']
+    """
+    text_stripped = [re.sub(r'[^A-Za-z0-9]', '', kw.lower()) for kw in text.split()]
+    return [kw for kw in text_stripped if kw]
 
 def window(seq, n=2):
     "Returns a sliding window (of width n) over data from the iterable"

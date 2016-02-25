@@ -700,7 +700,6 @@ var DCS = {
           enrollment_samples = window.COURSE['historical_enrollment']['samples'];
         }
       }
-
       var times_formatted = enrollment_samples.map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
         return date.toLocaleDateString();
@@ -716,11 +715,13 @@ var DCS = {
       }
 
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
-        return enrollment['enrolled_seats'];
+        return enrollment['enrolled_seats'] + enrollment['waitlist_length'];
       });
-      var last_sample = enrollment_samples.pop();
-      var max_enrollment = last_sample['available_seats'] + last_sample['enrolled_seats'];
 
+      var peak_enrollment = Math.max.apply(null, enrollment_counts);
+      if(peak_enrollment < window.COURSE['total_max_enrollment']) {
+        peak_enrollment = window.COURSE['total_max_enrollment'];
+      }
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
@@ -738,6 +739,8 @@ var DCS = {
 
       var enrollment_canvas = document.getElementById('enrollment_canvas');
       var ctx = enrollment_canvas.getContext("2d");
+      Chart.defaults.global.scaleLabel = "   <%=value%>";
+
       Chart.types.Line.extend({
         name: "EnrollmentLine",
         draw: function() {
@@ -749,7 +752,11 @@ var DCS = {
           this.chart.ctx.font = this.scale.font;
           this.chart.ctx.textAlign = 'right';
           this.chart.ctx.textBaseline = 'bottom';
-          this.chart.ctx.fillText('Max', text_x_0, y_0 );
+          var text = 'Max';
+          if(this.options.waitlist_length != 0) {
+            text = this.options.waitlist_length + ' on waitlist';
+          }
+          this.chart.ctx.fillText(text, text_x_0, y_0 );
           this.chart.ctx.lineWidth = this.scale.gridLineWidth;
           this.chart.ctx.strokeStyle = 'rgba(18, 149, 216, 0.5)';
           this.chart.ctx.beginPath();
@@ -762,6 +769,7 @@ var DCS = {
       var steps = 10;
       window.enrollment_chart = new Chart(ctx).EnrollmentLine(line_chart_data, {
         max_enrollment: window.COURSE['total_max_enrollment'],
+        waitlist_length: window.COURSE['total_waitlist_length'],
         responsive: false,
         showTooltips: false,
         pointDot: false,
@@ -770,7 +778,7 @@ var DCS = {
         scaleShowGridLines: false,
         scaleOverride: true,
         scaleSteps: steps,
-        scaleStepWidth: Math.ceil(max_enrollment / steps),
+        scaleStepWidth: peak_enrollment  / steps,
         scaleStartValue: 0
       });
     },

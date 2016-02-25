@@ -42,15 +42,17 @@
             <p class="text-large course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
             <p class = "text-large course_meta">{{ course['total_max_enrollment'] }} seats</p>
             <p class = "text-large course_meta">{{ course['units_frmt'] }} units</p>
-            <a class = "text-large course_meta">{{ course['ge_areas']|length }} fulfillment(s)</a>
-            <p class = "text-large course_meta">{{ course['sections']|length }} sections</p>
         </div>
+        {% if course['ge_areas'] %}
+          <p class="text-medium inline-text">GE:</p>
+        {% endif %}
         {% for fulfillment in course['ge_areas'] %}
-          <p class="text-medium inline-text">{{ fulfillment }}</p>
+          <p class="text-medium inline-text">{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
         {% endfor %}
         <p class="text-medium">{{ course['description'] }}</p>
       </div>
     </section>
+    {% if course['prerequisites']: %}
     <section id="course_meta">
       <div id="course_meta_container">
         <div id="prerequisites">
@@ -62,6 +64,7 @@
         </div>
       </div>
     </section>
+    {% endif %}
   </div>
 </div>
 <section id="grades">

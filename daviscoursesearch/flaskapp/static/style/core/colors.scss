@@ -10,10 +10,69 @@ $uc-sub-light: #D1D1D1;
 $uc-darkest: #2E2E2E; 
 
 body {
-	background-color: $uc-ultra-light; 
+	background-color: $uc-ultra-light;
 }
-/* CORE PAGE COLORS */ 
+/* CORE PAGE COLORS */
 /* COURSE */
+#page_course {
+	#main {
+		background-color: white;
+	}
+	.sec_ctr {
+		.text-large {
+			color: $uc-dark-header;
+		}
+		.text-medium {
+			color: $uc-light-header;
+		}
+		.text-small {
+			color: $uc-green;
+		}
+	}
+	#course_sections {
+		border-bottom: 1px solid $uc-sub-light;
+	}
+	.section_add_delete {
+		.del_btn {
+			.del_course_btn {
+				color: $uc-red;
+			}
+		}
+		.add_btn {
+			.add_course_btn {
+				color: $uc-blue;
+			}
+		}
+	}
+	#course_title {
+		.header-large {
+			color: $uc-dark-header;
+		}
+		.header-small {
+			color: $uc-light-header;
+		}
+		.form-header-small {
+			color: $uc-light-header;
+		}
+	}
+	#course_summary {
+		.text-medium {
+			color: $uc-light-header;
+		}
+	}
+	#grades {
+		.title_container {
+			.header-medium {
+				color: $uc-dark-header;
+			}
+		}
+	}
+	#enrollment {
+		.header-medium {
+				color: $uc-dark-header;
+		}
+	}
+}
 /* FOOTER */
 /* HEADER */
 /* INDEX */

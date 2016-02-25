@@ -38,7 +38,7 @@ Normalized query token types:
 def tokenize(keywords):
     if isinstance(keywords, str):
         keywords = keywords.split(' ')
-
+    keywords = [kw.lower() for kw in keywords]
     tokens, unmatched_keywords = tokenize_keywords(keywords)
     tokens += tokenize_fulltext(keywords)
 
@@ -104,9 +104,12 @@ def match_crn(keyword):
     return None
 
 def match_course_number(keyword):
-    matches = re.match(r'([0-9]{1,3})([A-Za-z]{1,2})?$', keyword)
+    # Optional subject to handle 'che2b' case (no space)
+    # Course number is 1-3 integers followed by 1 or 2 letters
+
+    matches = re.match(r'([A-Za-z]{3})?([0-9]{1,3})([A-Za-z]{1,2})?', keyword)
     if matches:
-        number, letters = matches.groups()
+        _, number, letters = matches.groups()
         if not letters:
             letters = ''
 
@@ -136,8 +139,13 @@ def match_term_month(keyword):
     return None
 
 def match_subject_code(keyword):
-    if keyword.upper() in const.SUBJECTS:
-        return Token(token_type='subject_code', keywords=(keyword,), normalized_value=keyword.upper())
+    keyword_candidate = keyword
+    combined_match = re.match(r'([A-Za-z]{3})[0-9]', keyword)
+    if combined_match:
+        keyword_candidate = keyword[:3]
+
+    if keyword_candidate.upper() in const.SUBJECTS:
+        return Token(token_type='subject_code', keywords=(keyword,), normalized_value=keyword_candidate.upper())
 
 def match_ge_code(keyword):
     if keyword.upper() in const.GE_AREAS_BY_OASIS_ABBRV.keys():

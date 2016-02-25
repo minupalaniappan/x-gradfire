@@ -24,7 +24,12 @@ app.secret_key = secret_key
 
 @app.errorhandler(Exception)
 def handle_exception(error):
-    exception_logger.exception('{},{}'.format(request.url, session.get('user_id')))
+    exception_summary = {
+        'time': datetime.now().isoformat(),
+        'url': request.url,
+        'user_id': session.get('user_id')
+    }
+    exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
 @app.before_request
@@ -360,6 +365,9 @@ def course(term_year=None, term_session=None, subject=None, number=None):
 
     context = template_context(term_year=term_year, term_month=term_month)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper())
+    if not course_detail:
+        return abort(404)
+
     if context['user_meta']:
         course_detail['impacted_areas'] = impacted_areas_for_course(context['user_meta']['id'], course_detail)
         context['student_completion'] = ge_completion_by_area(session['user_id'])
@@ -424,13 +432,13 @@ def profile():
     major_progress_by_id = major_completion_by_major_id(session['user_id'])
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
-    sorted_progress = OrderedDict(sorted(ge_req_progress, key=lambda tup: tup[0]))
+    sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
     return render_template('profile.html', **template_context(),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
         major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
-        ge_progress_json=json.dumps(ge_req_progress).replace("'", "\\'"),
+        ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
         course_url_for_section=course_url_for_section)
 
 def paginate_link(page):

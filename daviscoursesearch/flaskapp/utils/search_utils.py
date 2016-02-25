@@ -3,7 +3,7 @@ from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
-from .utils import previous_term
+from .utils import previous_term, split_and_strip_nonalpha
 from ...common import config
 from collections import OrderedDict
 from itertools import chain
@@ -26,14 +26,16 @@ def _course_query_for_search(search_query, tokens, instructors):
   as well as full-text matches for subject, title, and description
   """
   matched_keywords = list(chain(*[token.keywords for token in tokens]))
-  unmatched_keywords = [kw for kw in search_query.split() if kw not in matched_keywords]
+  query_lower = split_and_strip_nonalpha(search_query)
+  unmatched_keywords = [kw for kw in query_lower if kw not in matched_keywords]
+
   query = CourseQuery()
   ordering = list()
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
 
   if not any(token.type == 'subject_code' for token in tokens):
-    subject_candidates, subject_matched_keywords = subject_candidates_for_query(search_query, tokens)
+    subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
     unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
     unmatched_keywords = [kw for kw in unmatched_keywords if kw]
     if subject_candidates:
@@ -111,14 +113,11 @@ def _log_search_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
-def subject_candidates_for_query(query, tokens):
-  matched_keywords = list(chain(*[token.keywords for token in tokens]))
-  unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in query.split() if kw not in matched_keywords]
-  unmatched_keywords = [kw for kw in unmatched_keywords if kw]
+def subject_candidates_for_keywords(keywords, tokens):
   cur = db_conn.cursor()
   subject_candidate_sets = list()
-  candidate_tsquery = ' | '.join(unmatched_keywords)
-  for idx in range(0, len(unmatched_keywords)):
+  candidate_tsquery = ' | '.join(keywords)
+  for idx in range(0, len(keywords)):
     cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
       FROM subjects, to_tsquery('english', %s) query
       ORDER BY rnk DESC) AS tmp WHERE rnk > 1e-10""", (candidate_tsquery,)) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
@@ -128,7 +127,7 @@ def subject_candidates_for_query(query, tokens):
     if subject_candidates:
       subject_candidate_sets.append(subject_candidates)
 
-    candidate_tsquery = '{} & {}'.format(' | '.join(unmatched_keywords[:idx + 1]), ' | '.join(unmatched_keywords[idx + 1:]))
+    candidate_tsquery = '{} & {}'.format(' | '.join(keywords[:idx + 1]), ' | '.join(keywords[idx + 1:]))
   if subject_candidate_sets:
     # Assumption: Best set of subject candidates will be that with the fewest matches
     best_candidate_set = min(subject_candidate_sets, key=lambda candidates: len(candidates))
@@ -214,9 +213,12 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   filter_sql_query, ordering = _course_query_for_filters(request_args)
-  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  sql_query = filter_sql_query.merge(keyword_sql_query)
 
-  sql_query = personalized_filter_query.merge(filter_sql_query).merge(keyword_sql_query)
+  if user_meta:
+    personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+    sql_query = sql_query.merge(personalized_filter_query)
+
   if sql_query == CourseQuery():
     return []
   sql_query.order_by = ['subject', 'number', 'title']
@@ -236,6 +238,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   courses_and_sections = course_query(*sql_query.sql_and_values())
+  print(sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:
