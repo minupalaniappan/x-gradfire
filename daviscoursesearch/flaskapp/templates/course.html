@@ -22,10 +22,10 @@
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <span class="update_added_courses del_course_btn text-small" data-courseid="{{ section['id'] }}">Remove</span>
+          <span class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
         </div>
         <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
-          <span class="update_added_courses add_course_btn text-small" data-courseid="{{ section['id'] }}">Add</span>
+          <span class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
         </div>
       </div>
   </li>
@@ -64,6 +64,28 @@
     </section>
   </div>
 </div>
+<section id="grades">
+  <div id = "wrapcontainer">
+    <div class = "title_container">
+      <p class="header-medium">Historical Grades <span class = 'text-large'>(select a year & instructor)</span></p>
+    </div>
+    <div class = "select_container">
+      <div class = "selectform">
+        <select id = "select_teacher_per_term_data" name="historical_data_seperate">
+        </select>
+      </div>
+      <div class = "selectform">
+          <select id = "per_term_data" name = "fetch_per_term_data"></select>
+      </div>
+    </div>
+    <div class = "analytics_container">
+      <div class = "data_section" id = "grade_spread">
+      </div>
+      <div class = "canvas_map">
+      </div>
+    </div>
+  </div>
+</section>
 {% if 'user_id' in session %}
 <section id = "progression_section">
   <div id = "progress_section_container">
@@ -73,42 +95,22 @@
 </section>
 {% endif %}
 <section id="course_sections">
-  <p class = "header-medium padded_content inline-text">Sections</p>
-  <p class = "text-medium inline-text" id = "storyline"></p>
-  <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
-  <div class = "marginAlignAuto">
-      <div class = "threectable" id = "loadlecturewithinstructor"></div>
-      <div class = "threectable" id = "loaddiscussion"></div>
-      <div class = "threectable" id = "loadexternalsections">
-        <div id="section_card_template" style="display: none">
-          {{ section_card({}) }}
+  <div id = "course_section_container">
+    <p class = "header-medium padded_content inline-text">Sections</p>
+    <p class = "text-medium inline-text" id = "storyline"></p>
+    <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
+    <div class = "marginAlignAuto">
+        <div class = "threectable" id = "loadlecturewithinstructor"></div>
+        <div class = "threectable" id = "loaddiscussion"></div>
+        <div class = "threectable" id = "loadexternalsections">
+          <div id="section_card_template" style="display: none">
+            {{ section_card({}) }}
+          </div>
+          <div id = "section_list">
+            <ul>
+            </ul>
+          </div>
         </div>
-        <div id = "section_list">
-          <ul>
-          </ul>
-        </div>
-      </div>
-  </div>
-</section>
-<section id="grades">
-  <div class = "title_container">
-    <p class="header-medium">Historical Grades</p>
-  </div>
-  <div class = "select_container">
-    <div class = "selectform">
-      <select id = "select_teacher_per_term_data" name="historical_data_seperate">
-      </select>
-    </div>
-    <div class = "selectform">
-        <select id = "per_term_data" name = "fetch_per_term_data"></select>
-    </div>
-  </div>
-  <div class = "analytics_container">
-    <div class = "data_section" id = "grade_spread">
-    </div>
-    <div class = "canvas_map">
-    </div>
-    <div class = "canvas_map_2">
     </div>
   </div>
 </section>
@@ -122,6 +124,5 @@
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
   window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
-  console.log(window.STUDENT_COMPLETION); 
 </script>
 {% include 'footer.html' %}

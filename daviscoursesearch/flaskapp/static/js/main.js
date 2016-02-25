@@ -74,10 +74,10 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       this.parentNode.parentNode.style.display = 'none';
       //courseObject Deletion
-      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
+      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-medium');
       for (var i = 0; i < arrayOfSections.length; i++) {
         if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
-          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i]));
+          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i]));
         }
       }
       //scheduleObject Deletion
@@ -224,19 +224,20 @@ var DCS = {
             percent.style.color = 'white'; 
             fullprogresscontainer.className = 'singulargraph'; 
             progressText.className = 'text-medium'; 
-            progressText.textContent = resultData[i]['field'];
             fullprogresscontainer.appendChild(progressText);
             if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
+                progressText.textContent = resultData[i]['field'] + " (already completed) ";
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.className = 'completedBar';
-                fullprogressbar.style.width = '700px';
+                fullprogressbar.style.width = '600px';
                 fullprogressbar.style.borderRadius  = '20px'; 
-                percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units) "; 
+                percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units)"; 
                 fullprogressbar.appendChild(percent);
                 progresswrapper.appendChild(fullprogressbar);    
                 fullprogresscontainer.appendChild(progresswrapper); 
                 parentcontainer.appendChild(fullprogresscontainer); 
             } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
+                progressText.textContent = resultData[i]['field'] + " (completed after this class) ";
                 var fullprogressbar = document.createElement('div');
                 var remainingProgressBar = document.createElement('div'); 
                 var percentAdded = document.createElement('p');
@@ -244,13 +245,13 @@ var DCS = {
                 percentAdded.style.color = 'white'; 
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
-                fullprogressbar.style.width = String(700*resultData[i]['percentageBefore']) + 'px'; 
+                fullprogressbar.style.width = String(600*resultData[i]['percentageBefore']) + 'px'; 
                 fullprogressbar.style.borderTopLeftRadius = '20px'; 
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
                 remainingProgressBar.style.borderTopRightRadius = '20px'; 
                 remainingProgressBar.style.borderBottomRightRadius = '20px'; 
-                remainingProgressBar.style.width = String(700*(1-resultData[i]['percentageBefore'])) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
+                remainingProgressBar.style.width = String(600*(1-resultData[i]['percentageBefore'])) + 'px';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units)";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + String((resultData[i]['unitsGained'] + resultData[i]['unitsStart']) - resultData[i]['min']) + " units) "; 
                 fullprogressbar.appendChild(percent);  
                 remainingProgressBar.appendChild(percentAdded);
@@ -259,6 +260,7 @@ var DCS = {
                 fullprogresscontainer.appendChild(progresswrapper); 
                 parentcontainer.appendChild(fullprogresscontainer);
             } else {
+                progressText.textContent = resultData[i]['field'] + " (not completed after this class) ";
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.style.borderTopLeftRadius = '20px'; 
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
@@ -275,10 +277,10 @@ var DCS = {
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar'; 
                 totalProgressBar.className = 'unitsMin'; 
-                fullprogressbar.style.width = String(700*resultData[i]['percentageBefore']) + 'px'; 
-                remainingProgressBar.style.width = String(700*(1-resultData[i]['percentageBefore'])) + 'px';
-                totalProgressBar.style.width = String(700*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) ";
+                fullprogressbar.style.width = String(600*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(600*(1-resultData[i]['percentageBefore'])) + 'px';
+                totalProgressBar.style.width = String(600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) More units after this class needed";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
                 percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))*100 + "%"; 
                 fullprogressbar.appendChild(percent);  
@@ -419,7 +421,8 @@ var DCS = {
         var discussionContainer = document.getElementById('loaddiscussion');
         var selectDiscussionText = document.createElement('p'); 
         selectDiscussionText.textContent = 'Select a lecture';
-        selectDiscussionText.id = 'textToClear';  
+        selectDiscussionText.id = 'textToClear';
+        selectDiscussionText.className = 'text-large'
         discussionContainer.appendChild(selectDiscussionText); 
         for (var i = 0; i < listOfLectures.length; i++) {
             var lectureCard = document.createElement('div');
@@ -455,6 +458,7 @@ var DCS = {
         var sectionContainer = document.getElementById('loadexternalsections');        
         var selectSectionText = document.createElement('p'); 
         if(!document.getElementById('sectionTextToClear')) {
+            selectSectionText.className = 'text-large';
             selectSectionText.textContent = 'Select a discussion';
             selectSectionText.id = 'sectionTextToClear';  
             sectionContainer.appendChild(selectSectionText); 
@@ -494,9 +498,12 @@ var DCS = {
         //document.getElementById('textToClear').textContent = ""; 
         var allLectureChildren = document.getElementsByClassName('lecturechild'); 
         for (var i = 0; i < allLectureChildren.length; i++) {
-            allLectureChildren[i].style.backgroundColor = 'white'; 
+            allLectureChildren[i].style.backgroundColor = 'white';
+            allLectureChildren[i].style.border = 'none';
+            allLectureChildren[i].style.borderBottom = '1px solid #EBEBEB';  
         }
         $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
+        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
         var listOfCRNS; 
         var storyline = document.getElementById('storyline');
         var storylinediscussion = document.getElementById('storylineforDiscussion');
@@ -522,6 +529,7 @@ var DCS = {
             discussioncolumn.childNodes[i].style.backgroundColor = 'white';
         }
         $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
+        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
         var listOfCRNS; 
         var storylineForDiscussion = document.getElementById('storylineforDiscussion');
         storylineForDiscussion.innerHTML = ""; 
@@ -647,18 +655,19 @@ var DCS = {
                     strokeColor : "rgba(220,220,220,0.8)",
                     highlightFill: "rgba(220,220,220,0.75)",
                     highlightStroke: "rgba(220,220,220,1)",
-                    data : window.COURSE['grades'][grade_spread]['distributions']
+                    data : window.COURSE['grades'][grade_spread]['distributions'],
                   },
                 ],
                 highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
               };
               var ctx = $("#display_grade_spread").get(0).getContext("2d");
               Chart.defaults.global.scaleLabel = "   <%=value%>";
-
+              var totalStudents = window.COURSE['total_available_seats']; 
               var finalspread = new Chart(ctx).Bar(bar_chart_data, {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
-                barStrokeWidth: 1
+                barStrokeWidth: 1, 
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + ' %' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {

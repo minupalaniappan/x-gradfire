@@ -18,10 +18,19 @@
   padding: 5px 0px 10px 0px; 
   #course-meta-details {
     padding: 5px 0px 5px 0px; 
+    .text-large {
+      color: $uc-dark-header; 
+    }
+  }
+  .text-medium {
+      color: $uc-light-header;  
   }
   border-bottom: 1px solid $uc-light-sub; 
 }
 #course_title {
+  .header-large {
+    color: $uc-darkest; 
+  }
   * {
     display: inline-block
   }
@@ -53,6 +62,7 @@
     p {
       display: inline-block;
       height: auto;
+      color: $uc-light-header; 
     }
     padding-bottom: 5px;
   }
@@ -71,8 +81,13 @@
   position: relative;
 }
 #progression_section {
-  padding: 8px 20px 12px 20px;
+  padding: 6px 20px 5px 20px;
   #progress_section_container {
+    .header-medium {
+      color: $uc-dark-header;
+      text-align: center;
+      padding: 15px 0px 15px 0px;  
+    }
     display: inline-block; 
     @extend #course_info_container; 
   }
@@ -104,12 +119,29 @@
         background-color: $uc-light-header; 
       }
       padding: 10px 0px 20px 0px; 
-      border-bottom: 1px solid $uc-light-header; 
+      border-bottom: 1px solid $uc-light-sub; 
     }
   }
 }
 #course_sections{
-  padding: 8px 20px 12px 20px;
+  #course_section_container {
+    @extend #course_info_container;
+    border-bottom: 1px solid $uc-light-sub;
+    margin: 0 auto;  
+    width: 960px; 
+  }
+  .header-medium {
+    color: $uc-dark-header; 
+  }
+  .padded_content {
+    padding: 10px 0px 10px 0px; 
+  }
+  #textToClear, #sectionTextToClear {
+    text-align: center;
+    color: $uc-dark-header; 
+    padding: 40px 0px 40px 0px; 
+  }
+  padding: 6px 20px 5px 20px;
   .threectable {
     width: 310px; 
     height: 150px; 
@@ -121,6 +153,7 @@
   .lecturechild {
     cursor: pointer; 
     padding: 10px; 
+    border-bottom: 1px solid $uc-light-sub; 
     p {
       padding: 2px 0px 2px 0px; 
     }
@@ -136,26 +169,24 @@
     .text-italic {
       color: $uc-dark-header; 
       padding-bottom: 10px; 
-      border-bottom: 1px solid $uc-light-sub; 
     }
     .bordernone {
       border-bottom: none; 
     }
+    span#colorAdd {
+      color: $uc-blue; 
+    } 
+    span#colorDel {
+      color: $uc-red; 
+    }
     .section_add_delete {
-      padding-bottom: 5px; 
-      border-bottom: 1px solid $uc-light-sub; 
+      padding-bottom: 5px;
     }
     .section_meetings {
       li {
         padding: 3px 0px 3px 0px; 
       }
     }
-  }
-  .discussionchild {
-    
-  }
-  .externalmeetingchild {
-
   }
   .sec_ctr {
     padding: 5px 0px 5px 0px;
@@ -166,27 +197,23 @@
   text-align: center;
 }
 #grades{
-  padding: 8px 0px 12px 0px;
+  padding: 6px 20px 5px 20px;
+  #wrapcontainer {
+    border-bottom: 1px solid $uc-light-sub; 
+  }
+  .header-medium {
+    color: $uc-dark-header; 
+  }
   .selectform, #select_teacher_per_term_data, #per_term_data{
     width: 150px;
   }
-  p {
-    text-align: center;
-  }
   .canvas_map, .canvas_map_2 {
     padding: 5px 0px 5px 0px;
-    width: 45%;
-    display:inline-block;
-    vertical-align: middle;
     p {
       text-align: left;
       display: inline-block;
-      width: 45%;
       margin-bottom: 10px;
     }
-  }
-  .canvas_map_2 {
-    padding: 5px 0px 5px 80px;
   }
   .select_container {
     width: 350px;
