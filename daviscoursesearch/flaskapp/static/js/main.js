@@ -74,10 +74,10 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       this.parentNode.parentNode.style.display = 'none';
       //courseObject Deletion
-      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
+      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-medium');
       for (var i = 0; i < arrayOfSections.length; i++) {
         if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
-          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i]));
+          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i]));
         }
       }
       //scheduleObject Deletion
@@ -186,6 +186,114 @@ var DCS = {
     }
   },
   course: {
+    calculateCourseProgression: function() {
+        var impactedAreas = window.COURSE['impacted_areas'];
+        var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION; 
+        var selectedAreas = [];
+        var resultData = []; 
+        for (area in impactedAreas) {
+            if(yourCurrentCompletionPerArea.hasOwnProperty(area)) {
+                selectedAreas.push({'field': area, 'data': yourCurrentCompletionPerArea[area]}); 
+            }
+        }
+        for (var i = 0; i < selectedAreas.length; i++) {
+            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
+                resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'min': selectedAreas[i]['data']['min'],'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']}); 
+            } else {
+                if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
+                    console.log(selectedAreas[i]['data']['units']); 
+                    console.log(selectedAreas[i]['data']['min']); 
+                    resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'min': selectedAreas[i]['data']['min'], 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});    
+                } else {
+                    resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'min': selectedAreas[i]['data']['min'], 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});       
+                }
+            }
+        }
+        return (resultData);   
+    },
+    loadCourseProgression: function () {
+        var resultData = this.calculateCourseProgression(); 
+        for (var i = 0; i < resultData.length; i++) {
+            var parentcontainer = document.getElementById('progression_graphs');
+            var fullprogresscontainer = document.createElement('div');  
+            var progresswrapper = document.createElement('div');
+            progresswrapper.className = 'wrapfloat' 
+            var progressText = document.createElement('p');
+            var percent = document.createElement('p'); 
+            percent.className = 'text-small'; 
+            percent.style.color = 'white'; 
+            fullprogresscontainer.className = 'singulargraph'; 
+            progressText.className = 'text-medium'; 
+            fullprogresscontainer.appendChild(progressText);
+            if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
+                progressText.textContent = resultData[i]['field'] + " (already completed) ";
+                var fullprogressbar = document.createElement('div');
+                fullprogressbar.className = 'completedBar';
+                fullprogressbar.style.width = '600px';
+                fullprogressbar.style.borderRadius  = '20px'; 
+                percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units)"; 
+                fullprogressbar.appendChild(percent);
+                progresswrapper.appendChild(fullprogressbar);    
+                fullprogresscontainer.appendChild(progresswrapper); 
+                parentcontainer.appendChild(fullprogresscontainer); 
+            } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
+                progressText.textContent = resultData[i]['field'] + " (completed after this class) ";
+                var fullprogressbar = document.createElement('div');
+                var remainingProgressBar = document.createElement('div'); 
+                var percentAdded = document.createElement('p');
+                percentAdded.className = 'text-small'; 
+                percentAdded.style.color = 'white'; 
+                fullprogressbar.className = 'completedBar';
+                remainingProgressBar.className = 'unitsAddedBar'; 
+                fullprogressbar.style.width = String(600*resultData[i]['percentageBefore']) + 'px'; 
+                fullprogressbar.style.borderTopLeftRadius = '20px'; 
+                fullprogressbar.style.borderBottomLeftRadius = '20px';
+                remainingProgressBar.style.borderTopRightRadius = '20px'; 
+                remainingProgressBar.style.borderBottomRightRadius = '20px'; 
+                remainingProgressBar.style.width = String(600*(1-resultData[i]['percentageBefore'])) + 'px';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units)";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + String((resultData[i]['unitsGained'] + resultData[i]['unitsStart']) - resultData[i]['min']) + " units) "; 
+                fullprogressbar.appendChild(percent);  
+                remainingProgressBar.appendChild(percentAdded);
+                progresswrapper.appendChild(fullprogressbar); 
+                progresswrapper.appendChild(remainingProgressBar); 
+                fullprogresscontainer.appendChild(progresswrapper); 
+                parentcontainer.appendChild(fullprogresscontainer);
+            } else {
+                progressText.textContent = resultData[i]['field'] + " (not completed after this class) ";
+                var fullprogressbar = document.createElement('div');
+                fullprogressbar.style.borderTopLeftRadius = '20px'; 
+                fullprogressbar.style.borderBottomLeftRadius = '20px';
+                var totalProgressBar = document.createElement('div');
+                totalprogressbar.style.borderTopRightRadius = '20px'; 
+                totalprogressbar.style.borderBottomRightRadius = '20px';
+                var remainingProgressBar = document.createElement('div'); 
+                var percentAdded = document.createElement('p');
+                percentAdded.className = 'text-small'; 
+                percentAdded.style.color = 'white';  
+                var percentLeft = document.createElement('p');
+                percentLeft.className = 'text-small'; 
+                percentLeft.style.color = 'white'; 
+                fullprogressbar.className = 'completedBar';
+                remainingProgressBar.className = 'unitsAddedBar'; 
+                totalProgressBar.className = 'unitsMin'; 
+                fullprogressbar.style.width = String(600*resultData[i]['percentageBefore']) + 'px'; 
+                remainingProgressBar.style.width = String(600*(1-resultData[i]['percentageBefore'])) + 'px';
+                totalProgressBar.style.width = String(600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px'; 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) More units after this class needed";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
+                percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))*100 + "%"; 
+                fullprogressbar.appendChild(percent);  
+                remainingProgressBar.appendChild(percentAdded);
+                totalProgressBar.appendChild(percentLeft); 
+                progresswrapper.appendChild(fullprogressbar); 
+                progresswrapper.appendChild(remainingProgressBar); 
+                progresswrapper.appendChild(totalProgressBar);
+                fullprogresscontainer.appendChild(progresswrapper);  
+                parentcontainer.appendChild(fullprogresscontainer);
+            }
+        }
+    },
     handleAddCourse: function() {
       this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
       this.parentNode.style.display = 'none';
@@ -222,16 +330,17 @@ var DCS = {
       var section_template = document.getElementById('section_card_template');
       var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
-      section_card_item.getElementsByClassName('section_code')[0].innerText = section['section'];
+      section_card_item.getElementsByClassName('section_code')[0].innerText = "Section: " + section['section'];
       section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
-      section_card_item.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
+      section_card_item.getElementsByClassName('section_instructor')[0].innerText = "Taught by: " + section['instructor'];
 
       var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
+        console.log(meeting);
         var meeting_item = document.createElement('li');
-        meeting_item.className = 'text-small';
-        meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        meeting_item.className = 'text-italic bordernone';
+        meeting_item.innerText = meeting['type'] + ' ' + meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meetings_list.appendChild(meeting_item);
       }
 
@@ -246,6 +355,196 @@ var DCS = {
       }
       return section_card_item;
     },
+    buildLectureListwithProffessor: function () {
+      var listOfPossibleLectures = [];
+      for(var i = 0; i < window.COURSE['sections'].length; i++) {
+        var courseObject =  window.COURSE['sections'][i]; 
+        var lectureObject = {'days': courseObject['meetings'][0]['days'], 'start': courseObject['meetings'][0]['start_time'], 'end': courseObject['meetings'][0]['end_time'], 'teacher': courseObject['instructor']}; 
+        if(!listOfPossibleLectures.length) {
+            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject});
+        } else {
+            var courseIsInNotInObject = true; 
+            for(var p = 0; p < listOfPossibleLectures.length; p++) {
+                if(JSON.stringify(listOfPossibleLectures[p]['lectureInformation']) === JSON.stringify(lectureObject)) {
+                    listOfPossibleLectures[p]['CRNS'].push(courseObject['crn']); 
+                    courseIsInNotInObject = false; 
+                    break; 
+                }
+            }
+            if (courseIsInNotInObject) {
+                listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject}); 
+            }
+        }
+      }
+      return (listOfPossibleLectures); 
+    },
+    fetchDiscussionByCRNs: function (listOfCRNS) {
+        var listOfPossibleDiscussions = []; 
+        for (var i = 0; i < listOfCRNS.length; i++) {
+            var section = this.fetchSectionByCRN(listOfCRNS[i]);
+            var discussionMeeting = section['meetings'][section['meetings'].length-1]; 
+            var discussionObject = {'days': discussionMeeting['days'], 'start': discussionMeeting['start_time'], 'end': discussionMeeting['end_time']};
+            if(!listOfPossibleDiscussions.length) {
+                listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject})
+            } else {
+                var discussionIsInNotInObject = true;
+                for (var p = 0; p < listOfPossibleDiscussions.length; p++) {
+                    if(JSON.stringify(listOfPossibleDiscussions[p]['discussionInformation']) === JSON.stringify(discussionObject)) {
+                        listOfPossibleDiscussions[p]['CRNS'].push(listOfCRNS[i]); 
+                        discussionIsInNotInObject = false; 
+                        break;
+                    }
+                }
+                if (discussionIsInNotInObject) {
+                    listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject}); 
+                }
+            }
+        }
+        return (listOfPossibleDiscussions); 
+    },
+    fetchExternalMeetingTypesByCRN: function(listOfCRNS) {
+        var listOfPossibleSections = []; 
+        for (var i = 0; i < listOfCRNS.length; i++) {
+            listOfPossibleSections.push(this.fetchSectionByCRN(listOfCRNS[i])); 
+        }
+        return (listOfPossibleSections);
+    },
+    fetchSectionByCRN: function (crn) {
+        var sec  = window.COURSE['sections'].filter(function(section) {
+            return section['crn'] == crn;
+        })[0];
+        return (sec); 
+    },
+    loadLectures: function() {
+        var listOfLectures = this.buildLectureListwithProffessor(); 
+        var lectureContainer = document.getElementById('loadlecturewithinstructor'); 
+        var discussionContainer = document.getElementById('loaddiscussion');
+        var selectDiscussionText = document.createElement('p'); 
+        selectDiscussionText.textContent = 'Select a lecture';
+        selectDiscussionText.id = 'textToClear';
+        selectDiscussionText.className = 'text-large'
+        discussionContainer.appendChild(selectDiscussionText); 
+        for (var i = 0; i < listOfLectures.length; i++) {
+            var lectureCard = document.createElement('div');
+            var timeOfLecture = document.createElement('p'); 
+            var daysOfLecture = document.createElement('p'); 
+            var teacherOfLecture = document.createElement('p'); 
+            var totalClassesContainingLecture = document.createElement('p'); 
+            timeOfLecture.className = 'text-large'; 
+            daysOfLecture.className = 'text-small inline-text'; 
+            teacherOfLecture.className = 'text-medium inline-text'; 
+            totalClassesContainingLecture.className = 'text-italic'; 
+            timeOfLecture.textContent = 'Lecture @ ' + listOfLectures[i]['lectureInformation']['start'] + " to " +  listOfLectures[i]['lectureInformation']['end']; 
+            timeOfLecture.setAttribute("start", listOfLectures[i]['lectureInformation']['start']);
+            timeOfLecture.setAttribute("end", listOfLectures[i]['lectureInformation']['end']);
+            daysOfLecture.textContent = 'on ' + listOfLectures[i]['lectureInformation']['days']; 
+            daysOfLecture.setAttribute("days", listOfLectures[i]['lectureInformation']['days']);
+            teacherOfLecture.textContent = 'Taught by ' + listOfLectures[i]['lectureInformation']['teacher']; 
+            teacherOfLecture.setAttribute("name", listOfLectures[i]['lectureInformation']['teacher']);
+            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length + " total sections"; 
+            lectureCard.className = 'lecturechild';
+            lectureCard.appendChild(timeOfLecture);  
+            lectureCard.appendChild(teacherOfLecture);  
+            lectureCard.appendChild(daysOfLecture);  
+            lectureCard.appendChild(totalClassesContainingLecture); 
+            lectureCard.addEventListener("click", this.fetchCRNsOnClick);
+            lectureCard.setAttribute("CRNs", listOfLectures[i]['CRNS']); 
+            lectureContainer.appendChild(lectureCard);  
+        }
+    },
+    loadDiscussion: function(CRNs) {
+        var listOfDiscussions = this.fetchDiscussionByCRNs(CRNs); 
+        var DiscussionContainer = document.getElementById('loaddiscussion');
+        var sectionContainer = document.getElementById('loadexternalsections');        
+        var selectSectionText = document.createElement('p'); 
+        if(!document.getElementById('sectionTextToClear')) {
+            selectSectionText.className = 'text-large';
+            selectSectionText.textContent = 'Select a discussion';
+            selectSectionText.id = 'sectionTextToClear';  
+            sectionContainer.appendChild(selectSectionText); 
+        }
+        $('#loaddiscussion').empty(); 
+        $('#section_list > ul').empty(); 
+        for (var i = 0; i < listOfDiscussions.length; i++) {
+            var DiscussionCard = document.createElement('div');
+            var timeOfDiscussion = document.createElement('p'); 
+            var daysOfDiscussion = document.createElement('p'); 
+            var totalDiscussions = document.createElement('p'); 
+            timeOfDiscussion.className = 'text-large'; 
+            daysOfDiscussion.className = 'text-small'; 
+            totalDiscussions.className = 'text-italic'; 
+            timeOfDiscussion.textContent = 'Discussion @ ' + listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
+            daysOfDiscussion.textContent = 'on ' + listOfDiscussions[i]['discussionInformation']['days']; 
+            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length + " total sections";;  
+            DiscussionCard.className = 'lecturechild';
+            DiscussionCard.appendChild(timeOfDiscussion);  
+            DiscussionCard.appendChild(daysOfDiscussion);  
+            DiscussionCard.appendChild(totalDiscussions); 
+            DiscussionCard.addEventListener("click", this.fetchAllExternalMeetingsOnClick);
+            DiscussionCard.setAttribute("CRNs", listOfDiscussions[i]['CRNS']); 
+            DiscussionContainer.appendChild(DiscussionCard);  
+        }
+    },
+    loadExternalMeetings: function(CRNs) {
+      $('#section_list > ul').empty(); 
+      var ExternalContainer = document.getElementById('loadexternalsections'); 
+      var listOfExternals = this.fetchExternalMeetingTypesByCRN(CRNs); 
+      for (var i = 0; i < listOfExternals.length; i++) {
+        $("#section_list > ul").append(this.build_section_card(listOfExternals[i])); 
+      }
+    },
+    fetchCRNsOnClick: function (e) {
+        $('#textToClear').remove(); 
+        //document.getElementById('textToClear').textContent = ""; 
+        var allLectureChildren = document.getElementsByClassName('lecturechild'); 
+        for (var i = 0; i < allLectureChildren.length; i++) {
+            allLectureChildren[i].style.backgroundColor = 'white';
+            allLectureChildren[i].style.border = 'none';
+            allLectureChildren[i].style.borderBottom = '1px solid #EBEBEB';  
+        }
+        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
+        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
+        var listOfCRNS; 
+        var storyline = document.getElementById('storyline');
+        var storylinediscussion = document.getElementById('storylineforDiscussion');
+        storyline.innerHTML = ""; 
+        storylinediscussion.innerHTML = ""; 
+        if(e.target.className === 'threectable') {
+            listOfCRNS = event.target.getAttribute("CRNs"); 
+            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.childNodes[1].getAttribute("name") + " / " + e.target.childNodes[0].textContent;       
+        } else {
+            listOfCRNS = event.target.parentNode.getAttribute("CRNs");
+            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.parentNode.childNodes[1].getAttribute("name") + " / " + e.target.parentNode.childNodes[0].textContent;       
+
+        }
+        if(listOfCRNS) {
+          listOfCRNS = listOfCRNS.split(','); 
+          DCS.course.loadDiscussion(listOfCRNS); 
+        }
+    }, 
+    fetchAllExternalMeetingsOnClick: function (e) {
+        $('#sectionTextToClear').remove(); 
+        var discussioncolumn = document.getElementById('loaddiscussion'); 
+        for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
+            discussioncolumn.childNodes[i].style.backgroundColor = 'white';
+        }
+        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
+        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
+        var listOfCRNS; 
+        var storylineForDiscussion = document.getElementById('storylineforDiscussion');
+        storylineForDiscussion.innerHTML = ""; 
+        if(e.target.className === 'threectable') {
+            listOfCRNS = e.target.getAttribute("CRNs");
+            storylineForDiscussion.textContent =  " / " + e.target.childNodes[0].textContent;
+        } else {
+            listOfCRNS = e.target.parentNode.getAttribute("CRNs"); 
+            storylineForDiscussion.textContent =  " / " + e.target.parentNode.childNodes[0].textContent;
+        }
+        if(listOfCRNS) {
+          listOfCRNS = listOfCRNS.split(','); 
+          DCS.course.loadExternalMeetings(listOfCRNS); 
+        }
+    }, 
     onInstructorChange: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -356,18 +655,19 @@ var DCS = {
                     strokeColor : "rgba(220,220,220,0.8)",
                     highlightFill: "rgba(220,220,220,0.75)",
                     highlightStroke: "rgba(220,220,220,1)",
-                    data : window.COURSE['grades'][grade_spread]['distributions']
+                    data : window.COURSE['grades'][grade_spread]['distributions'],
                   },
                 ],
                 highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
               };
               var ctx = $("#display_grade_spread").get(0).getContext("2d");
               Chart.defaults.global.scaleLabel = "   <%=value%>";
-
+              var totalStudents = window.COURSE['total_available_seats']; 
               var finalspread = new Chart(ctx).Bar(bar_chart_data, {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
-                barStrokeWidth: 1
+                barStrokeWidth: 1, 
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + ' %' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {
@@ -489,6 +789,8 @@ var DCS = {
       }
     },
     _init: function() {
+      this.loadCourseProgression(); 
+      this.loadLectures(); 
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
@@ -588,7 +890,6 @@ var DCS = {
         var cur_section = DCS.schedule.added_sections.filter(function(section) {
           return section['id'] == current_section['id'];
         })[0];
-
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },

@@ -135,7 +135,8 @@ body {
 }
 
 #padded_content {
-  padding-top: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px; 
 }
 
 @media screen and (max-width: $layout-width + $page-left-padding) {
@@ -150,6 +151,14 @@ body {
 }
 .inline-text{
   display: inline-block;
-  padding-right: 5px;
+  margin-right: 5px;
+  vertical-align: middle; 
+}
+.marginAlignAuto {
+  margin: 0 auto; 
+}
+.padded_content {
+  padding-top: 5px;
+  padding-bottom: 5px; 
 }
 

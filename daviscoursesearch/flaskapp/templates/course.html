@@ -4,24 +4,28 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li class = "sec_ctr">
-      <p class = "text-large section_code">Section: {{ section['section'] }}</p>
+  <li class = "lecturechild">
+    <div class = "inline-text">
+      <p class = "text-large section_code">{{ section['section'] }}</p>
       <p class = "text-medium section_instructor">{{ section['instructor'] }}</p>
       <p class = "text-medium section_available_seats">{{ section['available_seats'] }} open seats</p>
+    </div>
+    <div class = "inline-text">
       <ul class="section_meetings">
       {% for meeting in section['meetings'] %}
-        <li class = "text-small">
+        <li class = "text-italic">
           {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
         </li>
       {% endfor %}
       </ul>
+    </div>
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <span class="update_added_courses del_course_btn text-small" data-courseid="{{ section['id'] }}">Remove</span>
+          <span class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
         </div>
         <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
-          <span class="update_added_courses add_course_btn text-small" data-courseid="{{ section['id'] }}">Add</span>
+          <span class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
         </div>
       </div>
   </li>
@@ -52,56 +56,64 @@
     <section id="course_meta">
       <div id="course_meta_container">
         <div id="prerequisites">
+          {% if course['prerequisites'] %}
           <p class="text-medium">Prerequisites: {{ course['prerequisites'] }}</p>
+          {% else %}
+          <p class="text-medium">No prerequisites!</p>
+          {% endif %}
         </div>
       </div>
     </section>
     {% endif %}
   </div>
 </div>
-<section id="course_sections">
-  <div class="selectform">
-      <select id="section_instructor_select" class = "select_form_container">
-          <option value="{{ course['sections'][0]['instructor_id'] }}">{{ course['instructors'][0] }}</option>
-          {% for instructor in course['instructors'] %}
-            {% if loop.index != 1 %}
-              <option value="{{ course['sections'][0]['instructor_id'] }}">{{ instructor }}</option>
-            {% endif %}
-          {% endfor %}
-      </select>
-  </div>
-  <div id="section_card_template" style="display: none">
-    {{ section_card({}) }}
-  </div>
-  <div id = "section_list">
-    <ul>
-      {% for section in course['sections'] %}
-        {% if section['instructor'] ==  course['instructors'][0] %}
-          {{ section_card(section) }}
-        {% endif %}
-      {% endfor %}
-    </ul>
+<section id="grades">
+  <div id = "wrapcontainer">
+    <div class = "title_container">
+      <p class="header-medium">Historical Grades <span class = 'text-large'>(select a year & instructor)</span></p>
+    </div>
+    <div class = "select_container">
+      <div class = "selectform">
+        <select id = "select_teacher_per_term_data" name="historical_data_seperate">
+        </select>
+      </div>
+      <div class = "selectform">
+          <select id = "per_term_data" name = "fetch_per_term_data"></select>
+      </div>
+    </div>
+    <div class = "analytics_container">
+      <div class = "data_section" id = "grade_spread">
+      </div>
+      <div class = "canvas_map">
+      </div>
+    </div>
   </div>
 </section>
-<section id="grades">
-  <div class = "title_container">
-    <p class="header-medium">Historical Grades</p>
+{% if 'user_id' in session %}
+<section id = "progression_section">
+  <div id = "progress_section_container">
+    <p class = "header-medium padded_content">How it helps your progression</p>
+    <div id = "progression_graphs"></div>
   </div>
-  <div class = "select_container">
-    <div class = "selectform">
-      <select id = "select_teacher_per_term_data" name="historical_data_seperate">
-      </select>
-    </div>
-    <div class = "selectform">
-        <select id = "per_term_data" name = "fetch_per_term_data"></select>
-    </div>
-  </div>
-  <div class = "analytics_container">
-    <div class = "data_section" id = "grade_spread">
-    </div>
-    <div class = "canvas_map">
-    </div>
-    <div class = "canvas_map_2">
+</section>
+{% endif %}
+<section id="course_sections">
+  <div id = "course_section_container">
+    <p class = "header-medium padded_content inline-text">Sections</p>
+    <p class = "text-medium inline-text" id = "storyline"></p>
+    <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
+    <div class = "marginAlignAuto">
+        <div class = "threectable" id = "loadlecturewithinstructor"></div>
+        <div class = "threectable" id = "loaddiscussion"></div>
+        <div class = "threectable" id = "loadexternalsections">
+          <div id="section_card_template" style="display: none">
+            {{ section_card({}) }}
+          </div>
+          <div id = "section_list">
+            <ul>
+            </ul>
+          </div>
+        </div>
     </div>
   </div>
 </section>

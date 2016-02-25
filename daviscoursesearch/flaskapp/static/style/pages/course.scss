@@ -15,11 +15,24 @@
   overflow: hidden;
   padding: 5px 0px 10px 0px;
   #course-meta-details {
+<<<<<<< HEAD
     padding: 5px 0px 5px 0px;
+=======
+    padding: 5px 0px 5px 0px; 
+    .text-large {
+      color: $uc-dark-header; 
+    }
+  }
+  .text-medium {
+      color: $uc-light-header;  
+>>>>>>> uirevamp
   }
   border-bottom: 1px solid $uc-light-sub;
 }
 #course_title {
+  .header-large {
+    color: $uc-darkest; 
+  }
   * {
     display: inline-block
   }
@@ -51,12 +64,18 @@
     p {
       display: inline-block;
       height: auto;
+      color: $uc-light-header; 
     }
     padding-bottom: 5px;
   }
   div {
+<<<<<<< HEAD
     text-align: left;
     line-height: 1.5em;
+=======
+    text-align: center;
+    line-height: 1.5em; 
+>>>>>>> uirevamp
   }
   .course_meta {
     display: inline-block;
@@ -68,18 +87,116 @@
   box-sizing: border-box;
   position: relative;
 }
-#course_sections{
-  padding: 8px 0px 12px 0px;
-  .sec_ctr {
-    p, ul {
-      padding-top: 5px;
+#progression_section {
+  padding: 6px 20px 5px 20px;
+  #progress_section_container {
+    .header-medium {
+      color: $uc-dark-header;
+      text-align: center;
+      padding: 15px 0px 15px 0px;  
     }
-    width: 49%;
-    padding: 5px 0px 5px 0px;
+    display: inline-block; 
+    @extend #course_info_container; 
   }
-  ul > li {
-    width: 180px;
-    display: inline-block;
+  
+  #progression_graphs {
+    border-right: 1px solid $uc-light-sub; 
+    .singulargraph {
+      .wrapfloat {
+        float: right; 
+        margin-right: -8px;
+      }
+      .text-medium {
+        display: inline-block; 
+        font-size: 13px; 
+        color: $uc-dark-header; 
+        padding: 0px 8px 0px 8px; 
+      }
+      .completedBar {
+        display: inline-block; 
+        padding: 4px 0px 4px 10px; 
+        background-color: $uc-blue;
+      }
+      .unitsAddedBar {
+        @extend .completedBar; 
+        background-color: $uc-green; 
+      }
+      .unitsMin {
+        @extend .completedBar; 
+        background-color: $uc-light-header; 
+      }
+      padding: 10px 0px 20px 0px; 
+      border-bottom: 1px solid $uc-light-sub; 
+    }
+  }
+}
+#course_sections{
+  #course_section_container {
+    @extend #course_info_container;
+    border-bottom: 1px solid $uc-light-sub;
+    margin: 0 auto;  
+    width: 960px; 
+  }
+  .header-medium {
+    color: $uc-dark-header; 
+  }
+  .padded_content {
+    padding: 10px 0px 10px 0px; 
+  }
+  #textToClear, #sectionTextToClear {
+    text-align: center;
+    color: $uc-dark-header; 
+    padding: 40px 0px 40px 0px; 
+  }
+  padding: 6px 20px 5px 20px;
+  .threectable {
+    width: 310px; 
+    height: 150px; 
+    overflow: scroll;
+    display: inline-block; 
+    border: 1px solid $uc-light-sub; 
+    margin-right: -5px;
+  }
+  .lecturechild {
+    cursor: pointer; 
+    padding: 10px; 
+    border-bottom: 1px solid $uc-light-sub; 
+    p {
+      padding: 2px 0px 2px 0px; 
+    }
+    .text-large {
+      color: $uc-dark-header; 
+    }
+    .text-medium {
+      color: $uc-light-header; 
+    }
+    .text-small {
+      color: $uc-gray; 
+    }
+    .text-italic {
+      color: $uc-dark-header; 
+      padding-bottom: 10px; 
+    }
+    .bordernone {
+      border-bottom: none; 
+    }
+    span#colorAdd {
+      color: $uc-blue; 
+    } 
+    span#colorDel {
+      color: $uc-red; 
+    }
+    .section_add_delete {
+      padding-bottom: 5px;
+    }
+    .section_meetings {
+      li {
+        padding: 3px 0px 3px 0px; 
+      }
+    }
+  }
+  .sec_ctr {
+    padding: 5px 0px 5px 0px;
   }
 }
 #enrollment{
@@ -87,27 +204,23 @@
   text-align: center;
 }
 #grades{
-  padding: 8px 0px 12px 0px;
+  padding: 6px 20px 5px 20px;
+  #wrapcontainer {
+    border-bottom: 1px solid $uc-light-sub; 
+  }
+  .header-medium {
+    color: $uc-dark-header; 
+  }
   .selectform, #select_teacher_per_term_data, #per_term_data{
     width: 150px;
   }
-  p {
-    text-align: center;
-  }
   .canvas_map, .canvas_map_2 {
     padding: 5px 0px 5px 0px;
-    width: 45%;
-    display:inline-block;
-    vertical-align: middle;
     p {
       text-align: left;
       display: inline-block;
-      width: 45%;
       margin-bottom: 10px;
     }
-  }
-  .canvas_map_2 {
-    padding: 5px 0px 5px 80px;
   }
   .select_container {
     width: 350px;

@@ -4,6 +4,14 @@
   width: 1000px;
   margin: 0 auto;
   #filters {
+    ul > li {
+      padding: 5px 0px 5px 0px; 
+    }
+    .filter {
+      .text-medium {
+        font-size: 18px; 
+      }
+    }
     display: inline-block;
     width: 250px;
     padding-right: 50px;
@@ -58,12 +66,13 @@
   }
   #results_list > li {
     padding: 8px 0px 8px 0px;
-    .text-large {
-      font-size: 22px;
-    }
     .text-medium {
+      font-size: 14px;
+      line-height: 1.5em; 
+    }
+    .text-small {
       line-height: 1.5em;
-      font-size: 17px;
+      font-size: 13px;
     }
   }
 }
@@ -74,6 +83,9 @@
   display: inline-block;
   border-radius: 3px;
   padding: 0 3px;
+  background-color: $uc-blue; 
+  color: white;
+  margin-right: 5px;  
 }
 #page_results {
   #filters {
@@ -92,6 +104,7 @@
     #results_list {
       .unitlabel {
         color: $uc-blue;
+        padding: 5px 0px 5px 0px;
       }
       .badge {
         border: 1px solid $uc-blue;
