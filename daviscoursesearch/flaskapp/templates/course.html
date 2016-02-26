@@ -70,7 +70,7 @@
 <section id="grades">
   <div id = "wrapcontainer">
     <div class = "title_container">
-      <p class="header-medium">Historical Grades <span class = 'text-large'>(select a year & instructor)</span></p>
+      <p class="header-medium">Historical Grades</p>
     </div>
     <div class = "select_container">
       <div class = "selectform">
@@ -119,8 +119,10 @@
 </section>
 {% if course['live_enrollment'] or course['historical_enrollment'] %}
   <section id="enrollment">
-    <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
-    <canvas id="enrollment_canvas"></canvas>
+    <div id = "enrollmentcontainer">
+      <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
+      <canvas id="enrollment_canvas"></canvas>
+    </div>
   </section>
 {% endif %}
 <script type="text/javascript">
