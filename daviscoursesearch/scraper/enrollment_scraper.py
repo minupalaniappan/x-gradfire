@@ -58,6 +58,7 @@ def aggregate_enrollment_samples(samples):
       course = enrlmnt_for_subject.get(section['number'])
       if course:
         course['available_seats'] += section['available_seats']
+        course['wl_length'] += section['wl_length']
         try:
           course['max_enrollment'] += section['max_enrollment']
           course['enrolled_seats'] += section['max_enrollment'] - section['available_seats']
