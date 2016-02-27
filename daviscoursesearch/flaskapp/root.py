@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.instructor_utils import courses_taught_by_term, get_instructor_by_id
+from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, units_completed_by_ge_area, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
@@ -385,8 +385,16 @@ def course(term_year=None, term_session=None, subject=None, number=None):
 @app.route('/instructor/<int:instructor_id>')
 def instructor(instructor_id=None):
     courses = courses_taught_by_term(instructor_id)
-    instructor = get_instructor_by_id(instructor_id)
+    instructor_name = instructor_name_for_id(instructor_id)
+    earliest_term = list(teaching_since(instructor_id))
+    earliest_term[1] = const.TERM_SESSION_BY_MONTH[earliest_term[1]] # 1 maps to 'Winter', etc
 
+    instructor = {
+        'name': instructor_name,
+        'main_subject': most_taught_subject(instructor_id),
+        'earliest_year': earliest_term[0],
+        'earliest_session': earliest_term[1]
+    }
     return render_template('instructor.html', instructor=instructor, courses_by_term=courses, term_session_by_month=const.TERM_SESSION_BY_MONTH, **template_context())
 
 @app.route('/api/add_course', methods=['POST'])

@@ -3,7 +3,7 @@ from .db_utils import conn as db_conn
 from .utils import unique_everseen
 from itertools import groupby
 
-def get_instructor_by_id(id):
+def instructor_name_for_id(id):
   cur = db_conn.cursor()
   cur.execute("SELECT name FROM instructors WHERE id=%s", (id,))
   try:

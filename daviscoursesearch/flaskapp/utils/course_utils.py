@@ -16,7 +16,7 @@ def get_courses_by_instructor_id(instr_id):
   cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
   return course_query(*cq.sql_and_values())
 
-from .instructor_utils import get_instructor_by_id
+from .instructor_utils import instructor_name_for_id
 
 def stringify_course_for_json(course):
   # 2015-10-26T07:46:36.611Z
@@ -185,7 +185,7 @@ def course_query(query, *args, **kwargs):
       course['lower_division'] = False
 
     for section in chain((first_section,), sections):
-      section['instructor'] = get_instructor_by_id(section['instructor_id'])
+      section['instructor'] = instructor_name_for_id(section['instructor_id'])
       section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
       course['sections'].append(section)
 
