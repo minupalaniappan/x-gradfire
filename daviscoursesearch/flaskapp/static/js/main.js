@@ -358,21 +358,22 @@ var DCS = {
     buildLectureListwithProffessor: function () {
       var listOfPossibleLectures = [];
       for(var i = 0; i < window.COURSE['sections'].length; i++) {
-        var courseObject =  window.COURSE['sections'][i]; 
+        var courseObject =  window.COURSE['sections'][i];
         var lectureObject = {'days': courseObject['meetings'][0]['days'], 'start': courseObject['meetings'][0]['start_time'], 'end': courseObject['meetings'][0]['end_time'], 'teacher': courseObject['instructor']}; 
         if(!listOfPossibleLectures.length) {
-            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject});
+            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject, 'available_seats': [courseObject['available_seats']]});
         } else {
             var courseIsInNotInObject = true; 
             for(var p = 0; p < listOfPossibleLectures.length; p++) {
                 if(JSON.stringify(listOfPossibleLectures[p]['lectureInformation']) === JSON.stringify(lectureObject)) {
                     listOfPossibleLectures[p]['CRNS'].push(courseObject['crn']); 
+                    listOfPossibleLectures[p]['available_seats'].push(courseObject['available_seats']); 
                     courseIsInNotInObject = false; 
                     break; 
                 }
             }
             if (courseIsInNotInObject) {
-                listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject}); 
+                listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject, 'available_seats': [courseObject['available_seats']]}); 
             }
         }
       }
@@ -385,18 +386,19 @@ var DCS = {
             var discussionMeeting = section['meetings'][section['meetings'].length-1]; 
             var discussionObject = {'days': discussionMeeting['days'], 'start': discussionMeeting['start_time'], 'end': discussionMeeting['end_time']};
             if(!listOfPossibleDiscussions.length) {
-                listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject})
+                listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject, 'available_seats': [section['available_seats']]}); 
             } else {
                 var discussionIsInNotInObject = true;
                 for (var p = 0; p < listOfPossibleDiscussions.length; p++) {
                     if(JSON.stringify(listOfPossibleDiscussions[p]['discussionInformation']) === JSON.stringify(discussionObject)) {
                         listOfPossibleDiscussions[p]['CRNS'].push(listOfCRNS[i]); 
+                        listOfPossibleDiscussions[p]['available_seats'].push(section['available_seats']); 
                         discussionIsInNotInObject = false; 
                         break;
                     }
                 }
                 if (discussionIsInNotInObject) {
-                    listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject}); 
+                    listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject, 'available_seats': [section['available_seats']]}); 
                 }
             }
         }
@@ -425,6 +427,10 @@ var DCS = {
         selectDiscussionText.className = 'text-large'
         discussionContainer.appendChild(selectDiscussionText); 
         for (var i = 0; i < listOfLectures.length; i++) {
+            var total_seats = 0; 
+            for (var p = 0; p < listOfLectures[i]['available_seats'].length; p++) {
+              total_seats += listOfLectures[i]['available_seats'][p]; 
+            }
             var lectureCard = document.createElement('div');
             var timeOfLecture = document.createElement('p'); 
             var daysOfLecture = document.createElement('p'); 
@@ -441,7 +447,7 @@ var DCS = {
             daysOfLecture.setAttribute("days", listOfLectures[i]['lectureInformation']['days']);
             teacherOfLecture.textContent = 'Taught by ' + listOfLectures[i]['lectureInformation']['teacher']; 
             teacherOfLecture.setAttribute("name", listOfLectures[i]['lectureInformation']['teacher']);
-            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length + " total sections"; 
+            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length + " total sections " + total_seats + ' total seats '; 
             lectureCard.className = 'lecturechild';
             lectureCard.appendChild(timeOfLecture);  
             lectureCard.appendChild(teacherOfLecture);  
@@ -466,6 +472,10 @@ var DCS = {
         $('#loaddiscussion').empty(); 
         $('#section_list > ul').empty(); 
         for (var i = 0; i < listOfDiscussions.length; i++) {
+            var total_seats = 0;
+            for (var p = 0; p < listOfDiscussions[i]['available_seats'].length; p++) {
+              total_seats += listOfDiscussions[i]['available_seats'][p]; 
+            } 
             var DiscussionCard = document.createElement('div');
             var timeOfDiscussion = document.createElement('p'); 
             var daysOfDiscussion = document.createElement('p'); 
@@ -475,7 +485,7 @@ var DCS = {
             totalDiscussions.className = 'text-italic'; 
             timeOfDiscussion.textContent = 'Discussion @ ' + listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end']; 
             daysOfDiscussion.textContent = 'on ' + listOfDiscussions[i]['discussionInformation']['days']; 
-            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length + " total sections";;  
+            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length + " total sections " + total_seats + ' total seats ';  
             DiscussionCard.className = 'lecturechild';
             DiscussionCard.appendChild(timeOfDiscussion);  
             DiscussionCard.appendChild(daysOfDiscussion);  
@@ -502,8 +512,8 @@ var DCS = {
             allLectureChildren[i].style.border = 'none';
             allLectureChildren[i].style.borderBottom = '1px solid #EBEBEB';  
         }
-        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
-        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
+        $(this).closest('.lecturechild').css("background-color", "#FAFAFA");
+        $(this).closest('.lecturechild').css("border", "1px solid #969696");
         var listOfCRNS; 
         var storyline = document.getElementById('storyline');
         var storylinediscussion = document.getElementById('storylineforDiscussion');
@@ -527,9 +537,11 @@ var DCS = {
         var discussioncolumn = document.getElementById('loaddiscussion'); 
         for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
             discussioncolumn.childNodes[i].style.backgroundColor = 'white';
+            discussioncolumn.childNodes[i].style.border = 'none';
+            discussioncolumn.childNodes[i].style.borderBottom = '1px solid #EBEBEB';
         }
-        $(this).closest('.lecturechild').css("background-color", "#BAEEFF");
-        $(this).closest('.lecturechild').css("border", "2px solid #0B65BF");
+        $(this).closest('.lecturechild').css("background-color", "#FAFAFA");
+        $(this).closest('.lecturechild').css("border", "1px solid #969696");
         var listOfCRNS; 
         var storylineForDiscussion = document.getElementById('storylineforDiscussion');
         storylineForDiscussion.innerHTML = ""; 
@@ -651,10 +663,10 @@ var DCS = {
                 labels : grade_letters,
                 datasets : [
                   {
-                    fillColor : "rgba(18, 149, 216, 0.1)" ,
-                    strokeColor : "rgba(220,220,220,0.8)",
-                    highlightFill: "rgba(220,220,220,0.75)",
-                    highlightStroke: "rgba(220,220,220,1)",
+                    fillColor : "#5AA3E8" ,
+                    strokeColor : "",
+                    highlightFill: "#1e7dd7",
+                    highlightStroke: "",
                     data : window.COURSE['grades'][grade_spread]['distributions'],
                   },
                 ],
@@ -667,25 +679,14 @@ var DCS = {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
                 barStrokeWidth: 1, 
-                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + ' %' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
               });
-              var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
+              var avg_bar_idx = bar_chart_data['highlightLetterIdx']; 
               if(avg_bar_idx in finalspread.datasets[0].bars) {
-                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
+                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "#86DB5E";
+                finalspread.datasets[0].bars[avg_bar_idx].highlightFill = "#5bc12b";
+                finalspread.datasets[0].bars[avg_bar_idx].label = "Avg: " + finalspread.datasets[0].bars[avg_bar_idx].label; 
                 finalspread.update();
-              }
-              $(".canvas_map_2").empty();
-              for (distrib_idx in window.COURSE['grades'][grade_spread]['distributions']) {
-                var letter = window.COURSE['grades'][grade_spread]['letters'][distrib_idx];
-                var indefinite_article = 'a';
-                if(letter.charAt(0) in DCS.common.indefiniteArticleByLetter) {
-                  indefinite_article = DCS.common.indefiniteArticleByLetter[letter.charAt(0)];
-                }
-
-                $(".canvas_map_2").append("<p class = 'text-medium'>"
-                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx])
-                  + " students got " + indefinite_article + " "
-                  + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
               }
           }
         }
@@ -722,6 +723,7 @@ var DCS = {
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
+      console.log(enrollment_counts); 
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
@@ -762,7 +764,7 @@ var DCS = {
           this.chart.ctx.beginPath();
           this.chart.ctx.moveTo(x_0, y_0);
           this.chart.ctx.lineTo(this.scale.width, y_0);
-          this.chart.ctx.stroke()
+          this.chart.ctx.stroke(); 
           this.chart.ctx.closePath();
         }
       });

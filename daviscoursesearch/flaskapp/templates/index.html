@@ -17,7 +17,7 @@
 	<form id="searchform" action="/search">
 		<div class = "searchterm">
 			 <div style = "margin-top: 20px;">
-	            <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
+	            <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
 	            <input type = "submit" value = "Search" class = "text-medium submit">
 	         </div>
 		</div>
