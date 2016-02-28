@@ -723,6 +723,7 @@ var DCS = {
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
+      console.log(enrollment_counts); 
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
@@ -763,7 +764,7 @@ var DCS = {
           this.chart.ctx.beginPath();
           this.chart.ctx.moveTo(x_0, y_0);
           this.chart.ctx.lineTo(this.scale.width, y_0);
-          this.chart.ctx.stroke()
+          this.chart.ctx.stroke(); 
           this.chart.ctx.closePath();
         }
       });

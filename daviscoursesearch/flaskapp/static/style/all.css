@@ -948,6 +948,8 @@ footer {
 #enrollment {
   padding: 8px 0px 8px 0px;
   text-align: center; }
+  #enrollment .header-medium {
+    padding: 20px 0px 20px 0px; }
   #enrollment #enrollmentcontainer {
     padding: 0px 20px 0px 20px; }
 
@@ -978,10 +980,59 @@ footer {
 #enrollment_canvas {
   width: 100%; }
 
+#instructor_content {
+  background-color: white;
+  min-width: 960px; }
+
+.teacher_block {
+  padding: 20px 0px 5px 20px; }
+  .teacher_block .header-large {
+    display: inline-block;
+    color: #6E6E6E; }
+  .teacher_block .text-medium {
+    display: inline-block;
+    color: #B0B0B0; }
+  .teacher_block .header-medium {
+    padding: 5px 0px 5px 0px;
+    color: #B0B0B0;
+    font-size: 18px; }
+
+.courses_block {
+  width: 960px;
+  padding: 5px 0px 10px 0px;
+  margin: 0 auto; }
+  .courses_block .course_block {
+    border-radius: 2px;
+    width: 455px;
+    min-height: 100px;
+    overflow: scroll;
+    display: inline-block;
+    vertical-align: text-top;
+    background-color: #fafafa;
+    margin: 3px 0px 3px 0px;
+    padding: 10px; }
+    .courses_block .course_block .text-large {
+      color: #6E6E6E;
+      border-bottom: 1px solid #D1D1D1;
+      padding-bottom: 5px; }
+    .courses_block .course_block .text-medium {
+      margin: 5px 0px 5px 0px; }
+    .courses_block .course_block a {
+      color: #B0B0B0; }
+    .courses_block .course_block a:hover {
+      text-decoration: underline; }
+
+.courses_block .course_block:first-child {
+  border: 2px solid #5AA3E8;
+  width: 453px; }
+
 #student_summary {
   padding-bottom: 10px; }
+  #student_summary p {
+    padding: 5px 0px 5px 0px; }
   #student_summary .text-large {
-    font-size: 25px; }
+    font-size: 25px;
+    padding-top: 15px; }
   #student_summary .text-medium {
     display: inline-block;
     padding-right: 5px; }
@@ -1006,6 +1057,8 @@ footer {
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
       display: inline-block;
       vertical-align: middle; }
+      #progress_card .subject_card canvas .header-medium, #progress_card .subject_card .data_section .header-medium {
+        text-decoration: underline; }
       #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
         display: block; }
     #progress_card .subject_card .complete {
