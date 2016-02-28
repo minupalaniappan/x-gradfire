@@ -64,7 +64,7 @@ def format_units(units_low, units_hi):
     if not units_low and not units_hi:
         return
 
-    if units_low and isinstance(units_lo, float) and units_low.is_integer():
+    if units_low and isinstance(units_low, float) and units_low.is_integer():
         units_low = int(units_low)
     if units_hi and isinstance(units_hi, float) and units_hi.is_integer():
         units_hi = int(units_hi)
