@@ -2,7 +2,10 @@
 {% set page = 'instructor' %}
 {% include 'header.html' %}
 <div id="padded_content">
-<h1>{{ instructor }}</h1>
+<h1>{{ instructor['name'] }}</h1>
+<h1>Most taught subject: {{ instructor['main_subject'] }}</h1>
+<h1>Teaching since: {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</h1>
+<h1></h1>
 {% for term, courses in courses_by_term %}
 	{% set term_year = term[0] %}
 	{% set term_month = term[1] %}
