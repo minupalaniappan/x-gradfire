@@ -201,8 +201,6 @@ var DCS = {
                 resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'min': selectedAreas[i]['data']['min'],'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']}); 
             } else {
                 if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
-                    console.log(selectedAreas[i]['data']['units']); 
-                    console.log(selectedAreas[i]['data']['min']); 
                     resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'min': selectedAreas[i]['data']['min'], 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});    
                 } else {
                     resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'min': selectedAreas[i]['data']['min'], 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});       
@@ -337,7 +335,6 @@ var DCS = {
       var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
-        console.log(meeting);
         var meeting_item = document.createElement('li');
         meeting_item.className = 'text-italic bordernone';
         meeting_item.innerText = meeting['type'] + ' ' + meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
@@ -723,7 +720,6 @@ var DCS = {
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
-      console.log(enrollment_counts); 
       var line_chart_data = {
         labels: times_formatted,
         datasets: [
