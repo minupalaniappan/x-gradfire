@@ -67,6 +67,7 @@
     {% endif %}
   </div>
 </div>
+{% if course['grades'] %}
 <section id="grades">
   <div id = "wrapcontainer">
     <div class = "title_container">
@@ -89,6 +90,7 @@
     </div>
   </div>
 </section>
+{% endif %}
 {% if 'user_id' in session %}
 <section id = "progression_section">
   <div id = "progress_section_container">
