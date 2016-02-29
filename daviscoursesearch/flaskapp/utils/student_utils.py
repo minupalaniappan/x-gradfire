@@ -334,15 +334,15 @@ def ge_completion_by_area(user_id):
 
 def major_completion_by_major_id(user_id):
   major_progress_by_id = student_major_completion(user_id)
-  for major_id, progress in major_progress_by_id.items():
-      completed, total = progress
-      if total > 0:
-          completion = completed / total
+  for major_id, progress in major_progress_by_id.copy().items():
+      if progress['total_units'] > 0:
+          completion = progress['completed_units'] / progress['total_units']
           if completion > 1:
               completion = 1
       else:
           completion = 0
-      major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
+      major_progress_by_id[major_id]['completion'] = completion
+      major_progress_by_id[major_id]['color'] = _progress_color(completion)
 
   return major_progress_by_id
 
@@ -714,8 +714,9 @@ def student_major_completion(user_id):
     try:
       major_reqs = json.loads(get_major_req_json(major['id']))
       progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
+      progress['courses'] = [' '.join(course) for course in progress['courses']]
       major_progress_by_id[major['id']] = progress
     except json.decoder.JSONDecodeError:
-      major_progress_by_id[major['id']] = (0,0)
+      major_progress_by_id[major['id']] = {}
 
   return major_progress_by_id
