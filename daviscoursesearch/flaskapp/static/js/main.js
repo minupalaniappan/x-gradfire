@@ -63,7 +63,8 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
       for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
+        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block");
+        spanTagID = spanTagID.querySelector("#dropdownchange").getAttribute("data-courseid");
         if(courseID == spanTagID) {
           document.getElementsByClassName('wrapper-block')[i].remove();
         }
@@ -82,7 +83,8 @@ var DCS = {
       var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-medium');
       for (var i = 0; i < arrayOfSections.length; i++) {
         if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
-          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i]));
+          var delBTN = document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i]
+          DCS.common.delCourse(delBTN.getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(delBTN));
         }
       }
       //scheduleObject Deletion
@@ -93,7 +95,8 @@ var DCS = {
             var previous = parseInt(metaDataOfSectionCourseID);
             var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
             DCS.common.delCourse(previous);
-            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
+            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; })
+            removeIndex = removeIndex.indexOf(previous);
             removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
             if(parseInt(DCS.schedule.added_sections.length) == 0) {
               DCS.common.presentDefaultScreen();
@@ -191,6 +194,17 @@ var DCS = {
     }
   },
   course: {
+    Progression: function(field, trueComplete, percentage, 
+    percentageBefore, completed, min, unitsStart, unitsGained) {
+      this.field = field; 
+      this.trueCompletion = trueComplete; 
+      this.percentage = percentage;
+      this.percentageBefore = percentageBefore; 
+      this.completed = completed; 
+      this.min = min; 
+      this.unitsStart = unitsStart; 
+      this.unitsGained = unitsGained; 
+    }, 
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -202,13 +216,21 @@ var DCS = {
             }
         }
         for (var i = 0; i < selectedAreas.length; i++) {
-            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
-                resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': true, 'percentage': 1.0, 'percentageBefore': 1.0, 'completed': true, 'min': selectedAreas[i]['data']['min'],'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});
+            var field = selectedAreas[i]['field']; 
+            var unitsMin = selectedAreas[i]['data']['min']; 
+            var unitsBegin = selectedAreas[i]['data']['units']; 
+            var unitsGained = impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'];
+            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) { 
+                resultData.push(new this.Progression(field, true, 1.0, 1.0, true, unitsMin, unitsBegin, unitsGained));
             } else {
+                var ratioOfCompleted = (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']);
+                ratioOfCompleted = ratioOfCompleted.toPrecision(2); 
                 if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
-                    resultData.push({'field': selectedAreas[i]['field'],'trueCompletion': false, 'percentage': 1.0, 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'completed': true, 'min': selectedAreas[i]['data']['min'], 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units']});
+                  resultData.push(new this.Progression(field, true, 1.0, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 } else {
-                    resultData.push({'field': selectedAreas[i]['field'], 'trueCompletion': false, 'percentage': (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']).toPrecision(2), 'percentageBefore': (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']).toPrecision(2), 'min': selectedAreas[i]['data']['min'], 'completed': false, 'unitsStart': selectedAreas[i]['data']['units'], 'unitsGained': (impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'])});
+                  var ratioOfCompletedAfter = (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']);
+                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2); 
+                  resultData.push(new this.Progression(field, true, ratioOfCompletedAfter, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 }
             }
         }
@@ -216,25 +238,23 @@ var DCS = {
     },
     loadCourseProgression: function () {
         var resultData = this.calculateCourseProgression();
+        var parentcontainer = document.getElementById('progression_graphs');
         for (var i = 0; i < resultData.length; i++) {
-            var parentcontainer = document.getElementById('progression_graphs');
             var fullprogresscontainer = document.createElement('div');
             var progresswrapper = document.createElement('div');
             progresswrapper.className = 'wrapfloat'
             var progressText = document.createElement('p');
             var percent = document.createElement('p');
             percent.className = 'text-small';
-            percent.style.color = 'white';
             fullprogresscontainer.className = 'singulargraph';
             progressText.className = 'text-medium';
             fullprogresscontainer.appendChild(progressText);
             if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
                 progressText.textContent = resultData[i]['field'] + " (already completed) ";
                 var fullprogressbar = document.createElement('div');
-                fullprogressbar.className = 'completedBar';
-                fullprogressbar.style.width = '600px';
-                fullprogressbar.style.borderRadius  = '20px';
-                percent.textContent = resultData[i]['percentage'] * 100 + "%" +" (" + resultData[i]['unitsStart'] +" units)";
+                fullprogressbar.className = 'completedBar defaultProgression';
+                percent.textContent = resultData[i]['percentage'] * 100 + "%"; 
+                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
                 fullprogressbar.appendChild(percent);
                 progresswrapper.appendChild(fullprogressbar);
                 fullprogresscontainer.appendChild(progresswrapper);
@@ -245,17 +265,20 @@ var DCS = {
                 var remainingProgressBar = document.createElement('div');
                 var percentAdded = document.createElement('p');
                 percentAdded.className = 'text-small';
-                percentAdded.style.color = 'white';
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
-                fullprogressbar.style.width = String(600*resultData[i]['percentageBefore']) + 'px';
-                fullprogressbar.style.borderTopLeftRadius = '20px';
-                fullprogressbar.style.borderBottomLeftRadius = '20px';
-                remainingProgressBar.style.borderTopRightRadius = '20px';
-                remainingProgressBar.style.borderBottomRightRadius = '20px';
-                remainingProgressBar.style.width = String(600*(1-resultData[i]['percentageBefore'])) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units)";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + String((resultData[i]['unitsGained'] + resultData[i]['unitsStart']) - resultData[i]['min']) + " units) ";
+                var percentageWidthForProgressBar = 600*resultData[i]['percentageBefore'];
+                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);  
+                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';  
+                remainingProgressBar.style.width = String(differenceOfOnePercentagePBar) + 'px';
+                fullprogressbar.className = 'borderRadiusLeftSide'; 
+                remainingProgressBar.className = 'borderRadiusRightSide'; 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
+                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100;
+                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);  
+                diffUnits -= resultData[i]['min']; 
+                percentAdded.textContent += "%" + " (" + String(diffUnits) + " units) ";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
                 progresswrapper.appendChild(fullprogressbar);
@@ -267,25 +290,30 @@ var DCS = {
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.style.borderTopLeftRadius = '20px';
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
+                fullprogressbar.className = 'borderRadiusLeftSide'
                 var totalProgressBar = document.createElement('div');
-                totalprogressbar.style.borderTopRightRadius = '20px';
-                totalprogressbar.style.borderBottomRightRadius = '20px';
+                totalprogressbar.className = 'borderRadiusRightSide'; 
                 var remainingProgressBar = document.createElement('div');
                 var percentAdded = document.createElement('p');
                 percentAdded.className = 'text-small';
-                percentAdded.style.color = 'white';
                 var percentLeft = document.createElement('p');
                 percentLeft.className = 'text-small';
-                percentLeft.style.color = 'white';
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
                 totalProgressBar.className = 'unitsMin';
-                fullprogressbar.style.width = String(600 * resultData[i]['percentageBefore']) + 'px';
-                remainingProgressBar.style.width = String(600 * (1-resultData[i]['percentageBefore'])) + 'px';
-                totalProgressBar.style.width = String(600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" + " (" + resultData[i]['unitsStart'] +" units) More units after this class needed";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 + "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
-                percentLeft.textContent =  String(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']))*100 + "%";
+                var percentageBefore = 600 * resultData[i]['percentageBefore']; 
+                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']); 
+                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage'])); 
+                fullprogressbar.style.width = String(percentageBefore) + 'px';
+                remainingProgressBar.style.width = String(percentageRemaining) + 'px';
+                totalProgressBar.style.width = String(beforeAndRemaining) + 'px';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
+                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)" 
+                percent.textContent += " More units after this class needed";
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 
+                percentAdded.textContent += "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
+                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']); 
+                percentLeft.textContent =  String(totalPercentWidth*100) + "%";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
                 totalProgressBar.appendChild(percentLeft);
@@ -330,14 +358,14 @@ var DCS = {
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
     build_section_card: function(section) {
-      var section_template = document.getElementById('section_card_template');
-      var section_card_item = section_template.getElementsByTagName('li')[0].cloneNode(true);
+      var sectionTemplate = document.getElementById('section_card_template');
+      var sectionCardItem = sectionTemplate.getElementsByTagName('li')[0].cloneNode(true);
 
-      section_card_item.getElementsByClassName('section_code')[0].innerText = "Section: " + section['section'];
-      section_card_item.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
-      section_card_item.getElementsByClassName('section_instructor')[0].innerText = "Taught by: " + section['instructor'];
+      sectionCardItem.getElementsByClassName('section_code')[0].innerText = "Section: " + section['section'];
+      sectionCardItem.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
+      sectionCardItem.getElementsByClassName('section_instructor')[0].innerText = "Taught by: " + section['instructor'];
 
-      var meetings_list = section_card_item.getElementsByClassName('section_meetings')[0];
+      var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
         var meeting_item = document.createElement('li');
@@ -346,8 +374,8 @@ var DCS = {
         meetings_list.appendChild(meeting_item);
       }
 
-      var add_btn = section_card_item.getElementsByClassName('add_btn')[0];
-      var del_btn = section_card_item.getElementsByClassName('del_btn')[0];
+      var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
+      var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
       this.wire_add_del_btn(add_btn, section['id']);
       this.wire_add_del_btn(del_btn, section['id']);
 
@@ -835,12 +863,12 @@ var DCS = {
     }
   },
   schedule: {
-    sectionHasMeeting: function(section, alt_meeting) { //check if the section contains a specific meeting
+    sectionHasMeeting: function(section, altMeeting) { //check if the section contains a specific meeting
       for(var idx in section['meetings']) {
-        var meeting_2 = section['meetings'][idx];
-        delete meeting_2['conflicts_by_day'];
-        delete meeting_2['offset'];
-        if(JSON.stringify(alt_meeting) == JSON.stringify(meeting_2)) {
+        var meeting2 = section['meetings'][idx];
+        delete meeting2['conflicts_by_day'];
+        delete meeting2['offset'];
+        if(JSON.stringify(altMeeting) == JSON.stringify(meeting2)) {
           return true;
         }
       }
@@ -1312,21 +1340,21 @@ var DCS = {
         scheduleTable.deleteRow(0);
       }
       Object.keys(sectionByTimeAndDay).sort(this.numericalSort).forEach(function(time) {
-        var sections_by_day = sectionByTimeAndDay[time]['sections_by_day'];
-        var time_str = sectionByTimeAndDay[time]['time_frmt'];
+        var sectionsByDay = sectionByTimeAndDay[time]['sections_by_day'];
+        var timeStr = sectionByTimeAndDay[time]['time_frmt'];
         var row = document.createElement('tr');
         scheduleTable.appendChild(row);
 
         var timeCell = document.createElement('td');
         timeCell.className = 'time_cell';
         if(time % (2*window.PERIOD_MINUTES) == 0)
-          timeCell.textContent = time_str;
+          timeCell.textContent = timeStr;
         row.appendChild(timeCell);
         rowHeight = $(timeCell).outerHeight();
 
         for(var j = 0; j < window.DAYS.length; j++) {
           var day = window.DAYS[j];
-          var localMeetings = sections_by_day[day]['sections'];
+          var localMeetings = sectionsByDay[day]['sections'];
           var meetingCell = document.createElement('td');
           meetingCell.className = 'meeting_cell';
           var meetingsContainer = document.createElement('div');

@@ -79,6 +79,20 @@
   position: relative;
 }
 #progression_section {
+  .wrapfloat {
+    .defaultProgression {
+      width:600px;
+      border-radius:20px;
+    }
+    .borderRadiusRightSide {
+      border-top-right-radius: 20px; 
+      border-bottom-right-radius: 20px; 
+    }
+    .borderRadiusLeftSide {
+      border-top-left-radius: 20px; 
+      border-bottom-left-radius: 20px; 
+    }
+  }
   padding: 6px 20px 5px 20px;
   #progress_section_container {
     .header-medium {

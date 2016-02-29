@@ -491,6 +491,9 @@ body {
   padding-top: 5px;
   padding-bottom: 5px; }
 
+.padded_content_size_10 {
+  padding: 10px; }
+
 button {
   cursor: pointer; }
 
@@ -716,12 +719,8 @@ footer {
     #results_content #filters ul > li {
       padding: 5px 0px 5px 0px; }
     #results_content #filters .filter .text-medium {
-<<<<<<< HEAD
-      font-size: 18px; }
-=======
       font-size: 15px;
       color: #6E6E6E; }
->>>>>>> master
     #results_content #filters div {
       padding: 5px 0px 5px 0px; }
       #results_content #filters div a {
@@ -867,6 +866,15 @@ footer {
 
 #progression_section {
   padding: 6px 20px 5px 20px; }
+  #progression_section .wrapfloat .defaultProgression {
+    width: 600px;
+    border-radius: 20px; }
+  #progression_section .wrapfloat .borderRadiusRightSide {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px; }
+  #progression_section .wrapfloat .borderRadiusLeftSide {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px; }
   #progression_section #progress_section_container {
     padding-bottom: 0px;
     display: inline-block; }
@@ -956,6 +964,7 @@ footer {
     padding: 20px 0px 20px 0px; }
   #enrollment #enrollmentcontainer {
     padding: 0px 20px 0px 20px; }
+
 #grades {
   padding: 6px 20px 5px 20px; }
   #grades #wrapcontainer {
@@ -982,6 +991,7 @@ footer {
 
 #enrollment_canvas {
   width: 100%; }
+
 #instructor_content {
   background-color: white;
   min-width: 960px; }
@@ -1059,6 +1069,8 @@ footer {
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
       display: inline-block;
       vertical-align: middle; }
+      #progress_card .subject_card canvas .header-medium, #progress_card .subject_card .data_section .header-medium {
+        text-decoration: underline; }
       #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
         display: block; }
     #progress_card .subject_card .complete {
