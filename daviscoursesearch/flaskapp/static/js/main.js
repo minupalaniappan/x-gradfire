@@ -862,7 +862,7 @@ var DCS = {
     }
   },
   schedule: {
-    sectionHasMeeting: function(section, alt_meeting) {
+    sectionHasMeeting: function(section, alt_meeting) { //check if the section contains a specific meeting
       for(var idx in section['meetings']) {
         var meeting_2 = section['meetings'][idx];
         delete meeting_2['conflicts_by_day'];
@@ -891,7 +891,30 @@ var DCS = {
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },
-    buildListOfClasses: function(courses) {
+    addClassToDOM: function(course) { 
+      /* construct specific course object for dom */ 
+      var courseSpec = document.createElement('div');
+      courseSpec.setAttribute("courseID", course['id']);
+      var courseSpecText = document.createElement('p');
+      var courseSpecTextDetail = document.createElement('p');
+      var courseSpecTextCRN = document.createElement('p');
+      courseSpecTextCRN.textContent = 'CRN: ' + course['crn'] + ' ';
+      courseSpecTextCRN.className = 'text-medium';
+      courseSpecText.textContent = course['subject'];
+      courseSpecText.textContent += " " + course['number']; 
+      courseSpecText.className = "courseSpecText text-medium padded_content";
+      courseSpecTextDetail.textContent = " Section: " + course['section'];
+      courseSpecTextDetail.textContent += " (" + course['title'] + ") "; 
+      courseSpecTextDetail.className = 'courseSpecTextDetail text-small';
+      courseSpec.appendChild(courseSpecText);
+      courseSpec.appendChild(courseSpecTextDetail);
+      courseSpec.appendChild(courseSpecTextCRN);
+      courseSpec.className = "courseSpecContainer";
+      return (courseSpec); 
+    }, 
+    buildListOfClasses: function(courses) { 
+      /*construct the list of classes in your schedule
+      , add to DOM */ 
       var courseOverviewContainer = document.getElementById("coursedetail");
       var courseOverviewContainerInner = document.createElement('div');
       courseOverviewContainerInner.className = "overhead_container";
@@ -900,22 +923,7 @@ var DCS = {
       textTitle.className = 'courseoverviewPill text-large';
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
-        var courseSpec = document.createElement('div');
-        courseSpec.setAttribute("courseID", courses[course]['id']);
-        var courseSpecText = document.createElement('p');
-        var courseSpecTextDetail = document.createElement('p');
-        var courseSpecTextCRN = document.createElement('p');
-        courseSpecTextCRN.textContent = 'CRN: ' + courses[course]['crn'] + ' ';
-        courseSpecTextCRN.className = 'text-medium';
-        courseSpecText.textContent = courses[course]['subject'] + " " + courses[course]['number'];
-        courseSpecText.className = "courseSpecText text-medium";
-        courseSpecTextDetail.style.paddingBottom = "5px";
-        courseSpecTextDetail.textContent = " Section: " + courses[course]['section'] + " (" + courses[course]['title'] + ") ";
-        courseSpecTextDetail.className = 'courseSpecTextDetail text-small';
-        courseSpec.appendChild(courseSpecText);
-        courseSpec.appendChild(courseSpecTextDetail);
-        courseSpec.appendChild(courseSpecTextCRN);
-        courseSpec.className = "courseSpecContainer";
+        var courseSpec = this.addClassToDOM(courses[course]); 
         courseOverviewContainerInner.appendChild(courseSpec);
         courseOverviewContainerInner.id = "uniqueFlagger";
       }
@@ -1131,9 +1139,11 @@ var DCS = {
     onFilterArrayNegate: function(array, id) {
       return($.grep(array, function(f){ return f.id != parseInt(id); }));
     },
-    constructDetailCard: function(section) {
-      var course_detail = document.createElement('div');
-      course_detail.id = 'coursewrapper';
+    constructCourseTitleOnCard: function (section) { 
+      /* given a section, construct the class code, section times and details
+      and add this to the DOM */ 
+      var courseDetail = document.createElement('div');
+      courseDetail.id = 'coursewrapper';
       var course_wrapper_div = document.createElement('div');
       var title_code_container = document.createElement('div');
       title_code_container.className = "main_header_container";
@@ -1149,7 +1159,25 @@ var DCS = {
       class_description.className = "class_description text-medium";
       title_code_container.appendChild(class_code);
       title_code_container.appendChild(class_description);
-      course_detail.appendChild(title_code_container);
+      courseDetail.appendChild(title_code_container);
+      return (courseDetail); 
+    },
+    constructMeetingDetailsOnCard: function(container, meetingObject) {
+      var per_meeting_location = document.createElement('p');
+      per_meeting_location.textContent = meetingObject['location'];
+      per_meeting_location.className = "per_meeting_location text-small";
+      var per_meeting_start_time = document.createElement('p');
+      per_meeting_start_time.textContent = meetingObject['start_time'];
+      per_meeting_start_time.className = "per_meeting_location text-small";
+      var per_meeting_end_time = document.createElement('p');
+      per_meeting_end_time.textContent = meetingObject['end_time'];
+      per_meeting_end_time.className = "per_meeting_location text-small";
+      container.appendChild(per_meeting_location);
+      container.appendChild(per_meeting_start_time);
+      container.appendChild(per_meeting_end_time);
+    },
+    constructDetailCard: function(section) {
+      var course_detail = this.constructCourseTitleOnCard(section); 
       var meeting_containers = [];
       for (obj in section['meetings_sorted_time']) {
         var single_meeting = document.createElement('div');
@@ -1163,27 +1191,36 @@ var DCS = {
           per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
         per_meeting.className = "per_meeting text-small";
-        var per_meeting_location = document.createElement('p');
-        per_meeting_location.textContent = section['meetings_sorted_time'][meeting]['location'];
-        per_meeting_location.className = "per_meeting_location text-small";
-        var per_meeting_start_time = document.createElement('p');
-        per_meeting_start_time.textContent = section['meetings_sorted_time'][meeting]['start_time'];
-        per_meeting_start_time.className = "per_meeting_location text-small";
-        var per_meeting_end_time = document.createElement('p');
-        per_meeting_end_time.textContent = section['meetings_sorted_time'][meeting]['end_time'];
-        per_meeting_end_time.className = "per_meeting_location text-small";
-        meeting_containers[meeting].appendChild(per_meeting);
-        meeting_containers[meeting].appendChild(per_meeting_location);
-        meeting_containers[meeting].appendChild(per_meeting_start_time);
-        meeting_containers[meeting].appendChild(per_meeting_end_time);
+        meeting_containers[meeting].appendChild(per_meeting); 
+        this.constructMeetingDetailsOnCard(meeting_containers[meeting], section['meetings_sorted_time'][meeting]); 
         course_detail.appendChild(meeting_containers[meeting]);
         course_detail.className = "overhead_container";
       }
       return (course_detail);
     },
+    addOptionsToDifferentSections: function (section) {
+      /* compare sections and eliminate the overlaps. Once eliminated, append to the select
+      with the overlapping options */
+      var option = document.createElement('option');
+      option.setAttribute("value", section['id']);
+      var sectionText = "Section (" + section['section'] + ") ";
+      for(unique_meeting_idx in section['unique_meetings']) {
+        var unique_meeting = section['unique_meetings'][unique_meeting_idx];
+        sectionText += unique_meeting['type'] + " changes to ";
+        for (dayidx in unique_meeting['days']) {
+          sectionText += unique_meeting['days'][dayidx] + " ";
+        }
+        sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'] + " ";
+      }
+      var optiontext = document.createTextNode(sectionText);
+      option.appendChild(optiontext);
+      return (option); 
+    }, 
     constructConflictDropDownOnDetailCard: function(section, container) {
+      /* construct a whole section and append it to the right column
+      container */ 
       var conflictcontainer = document.createElement('div');
-      conflictcontainer.style.padding = "10px";
+      conflictcontainer.className = 'padded_content_size_10'; 
       var conflictselections = document.createElement('select');
       conflictselections.className = "taggedForprevious";
       var initialoption = document.createElement('option');
@@ -1195,24 +1232,39 @@ var DCS = {
         return(alternatesection['section'][0] === section['section'][0]);
       });
       for (altsection in filteredAltSections) {
-        var option = document.createElement('option');
-        option.setAttribute("value", filteredAltSections[altsection]['id']);
-        var sectionText = "Section (" + filteredAltSections[altsection]['section'] + ") ";
-        for(unique_meeting_idx in filteredAltSections[altsection]['unique_meetings']) {
-          var unique_meeting = filteredAltSections[altsection]['unique_meetings'][unique_meeting_idx];
-          sectionText += unique_meeting['type'] + " changes to ";
-          for (dayidx in unique_meeting['days']) {
-            sectionText += unique_meeting['days'][dayidx] + " ";
-          }
-          sectionText += "@ " + unique_meeting['start_time'] + " in " + unique_meeting['location'] + " ";
-        }
-        var optiontext = document.createTextNode(sectionText);
-        option.appendChild(optiontext);
+        var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]); 
         conflictselections.appendChild(option);
       }
       conflictcontainer.appendChild(conflictselections);
       container.appendChild(conflictcontainer);
       return (container);
+    },
+    listenerForChangedClass: function (course_container) {
+      /* construct a whole section and append it to the right column
+      container */
+      var previous, current;
+      $(".taggedForprevious").click(function() {
+        previous = parseInt(this.value);
+      }).change(function() {
+        var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
+        current = parseInt(this.value);
+        DCS.schedule.replaceSectionRemote(previous, current);
+        var new_section = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current);
+        new_section['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
+        new_section['alt_sections'].push(sectionInitial);
+        DCS.schedule.added_sections.push(new_section);
+        var removeIndex = DCS.schedule.added_sections.map(function(item) { 
+          return item.id; 
+        }).indexOf(previous);
+        removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
+        if(course_container.childNodes[0]) {
+          course_container.removeChild(course_container.childNodes[0]);
+          DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger"));
+          $("[courseID=" + previous + "]").attr("courseID", current);
+        }
+        var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
+        DCS.schedule.populateSchedule(sectionList);
+      });
     },
     onMeetingClick: function(e) {
       var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id);
@@ -1223,73 +1275,52 @@ var DCS = {
         course_container.removeChild(course_container.childNodes[0]);
       var courseDetailContainer = this.constructDetailCard(section);
       course_container.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), course_container.childNodes[0]);
-      (function () {
-          var previous, current;
-          $(".taggedForprevious").click(function() {
-              previous = parseInt(this.value);
-          }).change(function() {
-              var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
-              current = parseInt(this.value);
-              DCS.schedule.replaceSectionRemote(previous, current);
-              var new_section = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current);
-              new_section['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
-              new_section['alt_sections'].push(sectionInitial);
-              DCS.schedule.added_sections.push(new_section);
-              var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
-              removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
-              if(course_container.childNodes[0]) {
-                course_container.removeChild(course_container.childNodes[0]);
-                DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger"));
-                $("[courseID=" + previous + "]").attr("courseID", current);
-              }
-              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
-              DCS.schedule.populateSchedule(sectionList);
-          });
-      })();
+      this.listenerForChangedClass(course_container); 
     },
+    chooseMeetingColor: function (meeting) {
+      /* choose the color of the meeting container */ 
+      var meeting_div = document.createElement('div');
+      meeting_div.className = 'meeting';
+      if(meeting['type'] === 'LEC') {
+        meeting_div.style.backgroundColor = '#B0EBFF';
+        meeting_div.style.borderColor = '#A1D4E6';
+      } else if (meeting['type'] === 'DIS') {
+        meeting_div.style.backgroundColor = '#F5B3CA';
+        meeting_div.style.borderColor = '#CF95A9';
+      } else {
+        meeting_div.style.backgroundColor = '#C0FCB1';
+        meeting_div.style.borderColor = '#ABE09D';
+      }
+      if(section['alt_section']) {
+        meeting_div.className += ' alt_section';
+      }
+      return (meeting_div); 
+    }, 
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
         var meeting_duration = meeting['end_time_minutes'] - meeting['start_time_minutes'];
-
-        var meeting_div = document.createElement('div');
-        meeting_div.className = 'meeting';
-        if(meeting['type'] === 'LEC') {
-          meeting_div.style.backgroundColor = '#B0EBFF';
-          meeting_div.style.borderColor = '#A1D4E6';
-        } else if (meeting['type'] === 'DIS') {
-          meeting_div.style.backgroundColor = '#F5B3CA';
-          meeting_div.style.borderColor = '#CF95A9';
-        } else {
-          meeting_div.style.backgroundColor = '#C0FCB1';
-          meeting_div.style.borderColor = '#ABE09D';
-        }
-        if(section['alt_section']) {
-          meeting_div.className += ' alt_section';
-        }
-
-        meeting_div.style.height = row_height * (meeting_duration / this.PERIOD_MINUTES) + 'px';
+        var meeting_div = this.chooseMeetingColor(meeting); 
+        var ratioOfDurationToMinutes = (meeting_duration / this.PERIOD_MINUTES); 
+        meeting_div.style.height = row_height * ratioOfDurationToMinutes + 'px';
         var num_cols = meeting['conflicts_by_day'][day].length + 1;
         meeting_div.style.overflow = 'hidden';
         meeting_div.style.width = 100/num_cols + '%';
         meeting_div.style.left = (100/num_cols) * i + '%';
         meeting_div.style.marginTop = row_height * meeting['offset'] + 'px';
         meeting_div.style.zIndex = z_index;
-
         var meeting_meta = document.createElement('div');
         meeting_meta.className = 'meeting_metadata';
         meeting_meta.dataset.section_id = section['id'];
         meeting_meta.addEventListener('click', this.onMeetingClick.bind(this));
         meeting_div.appendChild(meeting_meta);
-
-
         var meeting_section = document.createElement('p');
         meeting_section.className = 'meeting_section';
-        meeting_section.textContent = section['subject'] + ' ' +  section['number'] + ' ' + section['section']; //section['section'];
+        meeting_section.textContent = section['subject'] + ' '; 
+        meeting_section.textContent += section['number'] + ' ' + section['section'];
         meeting_meta.appendChild(meeting_section);
-
         var meeting_location = document.createElement('p');
         meeting_location.className = 'meeting_location';
         if(meeting['location'] != 'None') {
@@ -1315,10 +1346,8 @@ var DCS = {
 
         var time_cell = document.createElement('td');
         time_cell.className = 'time_cell';
-        if(time % (2*window.PERIOD_MINUTES) == 0) {
+        if(time % (2*window.PERIOD_MINUTES) == 0)
           time_cell.textContent = time_str;
-        } else {
-        }
         row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();
 
