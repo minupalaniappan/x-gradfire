@@ -535,6 +535,8 @@ def _parse_transcript_lines(lines):
 
   for line in lines[1:]:
     line_split = line.split()
+    if not line_split[0].startswith('GE'):
+      break
 
     if course and line_split[0] == 'GE3':
       ge_areas_abbrv = line_split[1][1:-1].split(',') # '(AH,QE)'' -> ['AH', 'QE']
@@ -644,7 +646,9 @@ def handle_transcript(user_id, transcript_text):
     raise InvalidTranscriptError()
 
   cur = db_conn.cursor()
-  cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
+  cur.execute("""
+    DELETE FROM students_ge_courses WHERE student_id = %(student_id)s;
+    DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_course_equivalences WHERE student_id = %(student_id)s AND from_transcript = true;
     """, {'student_id': user_id})
