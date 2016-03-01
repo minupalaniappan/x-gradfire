@@ -1417,6 +1417,28 @@ var DCS = {
     }
   },
   profile: {
+    fetchCoursesTakenListAndAppendToDOM: function () {
+      /* fetch the array of courses taken */ 
+      for (var p = 0; p < window.USER_META['majors'].length; p++) {
+        var id = window.USER_META['majors'][p]['id'];
+        var majorProgress = window.MAJOR_PROGRESS[id]['courses'];
+        for (var i = 0; i < majorProgress.length; i++) {
+          this.appendCourseToDom(majorProgress[i]);
+        } 
+      }
+    },
+    appendCourseToDom: function (courseLiteral) {
+      /* grunt method to append each course to
+      container */ 
+      var courseContainer = document.createElement('div'); 
+      courseContainer.className = 'course_container';  
+      var courseText = document.createElement('p'); 
+      courseText.textContent = courseLiteral;
+      courseText.className = 'text-medium'; 
+      courseContainer.appendChild(courseText);  
+      var course_list = document.getElementById('course_list');
+      course_list.appendChild(courseContainer); 
+    },
     getData: function () {
       var p = 0;
       for (key in window.MAJOR_PROGRESS){
@@ -1479,7 +1501,7 @@ var DCS = {
       }
       var name_style = '';
       if(name === "American Cultures, Governance & History") {
-        name_style = 'font-size: 12px';
+        name_style = 'font-size: 8px';
       }
       var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
@@ -1508,6 +1530,7 @@ var DCS = {
     },
     _init: function() {
       this.getData();
+      this.fetchCoursesTakenListAndAppendToDOM(); 
     }
   },
   transcript_upload: {

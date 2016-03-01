@@ -140,12 +140,10 @@ body {
   color: #B0B0B0; }
 
 /* PROFILE */
-#page_profile #student_summary {
-  border-bottom: 1px solid #fafafa; }
-  #page_profile #student_summary .text-large {
-    color: #6E6E6E; }
-  #page_profile #student_summary .text-medium {
-    color: #B0B0B0; }
+#page_profile #student_summary .text-large {
+  color: #6E6E6E; }
+#page_profile #student_summary .text-medium {
+  color: #B0B0B0; }
 #page_profile #progress_card .subject_card .header-medium {
   color: #B0B0B0; }
 #page_profile #progress_card .subject_card .text-medium {
@@ -1042,7 +1040,10 @@ footer {
   width: 453px; }
 
 #student_summary {
-  padding: 10px 0px 10px 0px; }
+  min-width: 1000px;
+  padding: 15px 0px 25px 0px;
+  margin: 0 auto;
+  border-bottom: 1px solid #B0B0B0; }
   #student_summary p {
     padding: 5px 0px 5px 0px; }
   #student_summary .text-large {
@@ -1050,23 +1051,26 @@ footer {
   #student_summary .text-medium {
     padding-right: 5px; }
   #student_summary .verification_block {
-    padding: 5px 0px 5px 0px;
+    float: right;
+    width: 400px;
+    padding: 10px;
+    border-radius: 3px;
     vertical-align: middle;
-    display: block; }
+    border: 1px solid #B0B0B0; }
     #student_summary .verification_block img {
       width: 20px;
       vertical-align: middle; }
 
 #progress_card {
-  width: 960px;
-  margin: 0 auto; }
+  width: 1000px;
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid #B0B0B0; }
   #progress_card .subject_card {
-    width: 450px;
-    display: inline-block;
-    padding: 5px 0px 5px 0px;
-    margin: 5px; }
+    padding: 10px 0px 10px 0px;
+    width: 320px;
+    display: inline-block; }
     #progress_card .subject_card .header-medium {
-      font-size: 15px; }
+      font-size: 13px; }
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
       display: inline-block;
       vertical-align: middle; }
@@ -1080,6 +1084,29 @@ footer {
       color: #CC2543; }
     #progress_card .subject_card canvas {
       width: 150px; }
+
+#courses_taken {
+  width: 1000px;
+  margin: 0 auto;
+  border-bottom: 1px solid #B0B0B0;
+  padding: 10px 0px 0px 0px; }
+  #courses_taken #course_list #course_header {
+    padding: 5px 0px 5px 10px;
+    border: 1px solid #B0B0B0;
+    border-top-right-radius: 3px;
+    border-top-left-radius: 3px; }
+    #courses_taken #course_list #course_header p {
+      font-size: 17px;
+      color: #6E6E6E; }
+  #courses_taken #course_list .course_container {
+    padding: 10px;
+    border-right: 1px solid #B0B0B0;
+    border-left: 1px solid #B0B0B0; }
+    #courses_taken #course_list .course_container p {
+      font-size: 14px;
+      color: #6E6E6E;
+      border-bottom: 1px solid #B0B0B0;
+      padding-bottom: 15px; }
 
 #main_form {
   width: 500px;
