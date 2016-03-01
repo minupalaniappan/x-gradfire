@@ -222,7 +222,7 @@ def average_grade(letters, counts):
 
   order_mean = sum(letter_orders) / len(letter_orders)
   avg_letter, avg_order = next((letter, order) for letter, order in const.GRADE_ORDER_BY_LETTER.items()
-    if order == ceil(order_mean))
+    if order == round(order_mean))
 
   if avg_letter not in letters:
     counts_by_letter = {letters[i]: counts[i] for i in range(len(counts))}

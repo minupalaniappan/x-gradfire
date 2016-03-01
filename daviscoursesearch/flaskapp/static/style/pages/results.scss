@@ -9,7 +9,8 @@
     }
     .filter {
       .text-medium {
-        font-size: 18px; 
+        font-size: 15px;
+        color: $uc-dark-header;  
       }
     }
     display: inline-block;
@@ -92,6 +93,8 @@
     .header-medium {
       color: $uc-dark-header;
       border-bottom: 1px solid $uc-sub-light;
+      font-family: Semibold;
+      font-size: 15px; 
     }
     .text-medium {
       color: $uc-light-header;
@@ -104,7 +107,7 @@
     #results_list {
       .unitlabel {
         color: $uc-blue;
-        padding: 5px 0px 5px 0px;
+        padding: 3px 0px 3px 0px;
       }
       .badge {
         border: 1px solid $uc-blue;
