@@ -4,14 +4,14 @@
 {% include 'header.html' %}
 <div id="padded_content">
   <section id="student_summary">
-    <p class = "text-large">{{ user_meta['name'] }}</p>
-    <p class = "text-medium"> Majoring in
+    <p class = "text-large inline-text">{{ user_meta['name'] }}</p>
+    <p class = "text-medium inline-text"> ({{ user_meta['email'] }})</p>
+    <p class = "text-medium blocked"> Majoring in
     {% for major in user_meta['majors'] %}
       {{- major['name'] -}}
       {{- ', ' if loop.index != (user_meta['majors'] | length) -}}
     {% endfor %}
     </p>
-    <p class = "text-medium"> {{ user_meta['email'] }}</p>
     <div class = "verification_block">
         {% if not user_meta['verified'] and not request.args['resent_verification'] %}
           <img src="{{ url_for('static',filename='imgs/warning.png') }}">

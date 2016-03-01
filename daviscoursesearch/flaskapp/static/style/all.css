@@ -494,6 +494,9 @@ body {
 .padded_content_size_10 {
   padding: 10px; }
 
+.blocked {
+  display: block; }
+
 button {
   cursor: pointer; }
 
@@ -1039,14 +1042,12 @@ footer {
   width: 453px; }
 
 #student_summary {
-  padding-bottom: 10px; }
+  padding: 10px 0px 10px 0px; }
   #student_summary p {
     padding: 5px 0px 5px 0px; }
   #student_summary .text-large {
-    font-size: 25px;
-    padding-top: 15px; }
+    font-size: 25px; }
   #student_summary .text-medium {
-    display: inline-block;
     padding-right: 5px; }
   #student_summary .verification_block {
     padding: 5px 0px 5px 0px;
