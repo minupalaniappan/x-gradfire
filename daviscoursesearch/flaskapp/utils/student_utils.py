@@ -630,7 +630,7 @@ def parse_transcript(transcript_text):
         'letter_grading': letter_grading,
         'ge_areas': course.get('ge_areas')}
 
-      if (course['term'].year, int(course['term'].session.value)) >= const.CURRENT_TERM:
+      if (int(course['term'].year), int(course['term'].session.value)) >= const.CURRENT_TERM:
         tentative_courses.append(record)
       else:
         completed_courses.append(record)
