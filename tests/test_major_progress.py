@@ -8,11 +8,11 @@ CS_MAJOR_REQS = json.load(open(os.path.join(script_path, 'resources/compsci_req.
 CS_UPPER_DIV_OVERRIDE_COMPLETIONS = [('ECS', '122A'), ('ECS', '120'), ('LIN', '177')]
 class TestMajorProgress(unittest.TestCase):
   def test_compsci_major_total(self):
-    _, total = compute_major_progress(CS_MAJOR_REQS, CS_UPPER_DIV_OVERRIDE_COMPLETIONS)
+    __, _, total = compute_major_progress(CS_MAJOR_REQS, CS_UPPER_DIV_OVERRIDE_COMPLETIONS)
     self.assertEqual(total, 107)
 
   def test_compute_completion_with_override(self):
-    completion, _ = compute_major_progress(CS_MAJOR_REQS, CS_UPPER_DIV_OVERRIDE_COMPLETIONS)
+    _, completion, _ = compute_major_progress(CS_MAJOR_REQS, CS_UPPER_DIV_OVERRIDE_COMPLETIONS)
     # ECS 122A and 120 are hard requirements, but are
     # also listed as *optional* as part of a CS elective.
     # This assertion verifies that such courses are not

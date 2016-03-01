@@ -19,14 +19,14 @@ def expand_course_number_range(subject, range_str):
     return range_str
 
   cur = db_conn.cursor()
-  cur.execute("""SELECT DISTINCT(number) FROM courses 
+  cur.execute("""SELECT DISTINCT(number) FROM courses
 
-      WHERE 
-      subject = %s 
+      WHERE
+      subject = %s
       AND substring(number, 0, %s) >= %s
-      AND substring(number, 0, %s) <= %s 
-    ORDER BY number""", (subject, 
-      len(number_split[0]) + 1, number_split[0], 
+      AND substring(number, 0, %s) <= %s
+    ORDER BY number""", (subject,
+      len(number_split[0]) + 1, number_split[0],
       len(number_split[1]) + 1, number_split[1]))
 
   return [row[0] for row in cur.fetchall()]
@@ -112,7 +112,11 @@ def compute_major_progress(major_reqs, completed_courses):
         return (tuple(), 0, course_credit)
 
   courses, completion, total = calc_node_completion(major_reqs, False)
-  return (completion, total)
+  return {
+    'courses': courses,
+    'completed_units': completion,
+    'total_units': total
+  }
 
 def add_major(name, variant):
   cur = db_conn.cursor()
