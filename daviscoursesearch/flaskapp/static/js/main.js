@@ -391,7 +391,7 @@ var DCS = {
         var courseObject =  window.COURSE['sections'][i];
         var lectureObject = {'days': courseObject['meetings'][0]['days'], 'start': courseObject['meetings'][0]['start_time'], 'end': courseObject['meetings'][0]['end_time'], 'teacher': courseObject['instructor']};
         if(!listOfPossibleLectures.length) {
-            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject});
+            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject, 'available_seats': [courseObject['available_seats']]});
         } else {
             var courseIsInNotInObject = true;
             for(var p = 0; p < listOfPossibleLectures.length; p++) {
@@ -566,6 +566,8 @@ var DCS = {
         var discussioncolumn = document.getElementById('loaddiscussion');
         for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
             discussioncolumn.childNodes[i].style.backgroundColor = 'white';
+            discussioncolumn.childNodes[i].style.border = 'none';
+            discussioncolumn.childNodes[i].style.borderBottom = '1px solid #EBEBEB';
         }
         $(this).closest('.lecturechild').css("background-color", "#FAFAFA");
         $(this).closest('.lecturechild').css("border", "1px solid #969696");
@@ -1422,7 +1424,7 @@ var DCS = {
           return major_option['id'] == key;
         })[0];
 
-          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
+          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total'], window.MAJOR_PROGRESS[key]['completed'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];

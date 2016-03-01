@@ -251,44 +251,30 @@ def user_is_admin(user_id):
   except TypeError:
     return None
 
-def ge_area_progress(user_id):
+def units_completed_by_ge_area(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT sgc.ge_area,
-      students_ge_progress.units,
-      array_remove(array_agg(courses.subject), NULL),
-      array_remove(array_agg(courses.number), NULL),
-      array_remove(array_agg(sce.description), NULL)
-    FROM students_ge_progress
-    JOIN students_ge_courses sgc
-      ON sgc.student_id = students_ge_progress.student_id AND sgc.ge_area = students_ge_progress.ge_area
-    LEFT JOIN courses ON courses.id = sgc.course_id
-    LEFT JOIN students_course_equivalences sce
-       ON sce.student_id = students_ge_progress.student_id
-       AND sce.id = sgc.course_equivalence_id
-    WHERE students_ge_progress.student_id = %s
-    GROUP BY sgc.ge_area, students_ge_progress.units""", (user_id,))
-
-  area_totals = {area: {'units': 0, 'courses': []} for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
+  cur.execute("""SELECT ge_area, units FROM students_ge_progress
+    WHERE student_id = %s""", (user_id,))
+  area_totals = {area: 0 for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
   for record in cur:
-    area, units, subjects, numbers, equivalences = record
-    courses = equivalences + [' '.join(course_tuple) for course_tuple in zip(subjects, numbers)]
-    area_totals[area] = {'units': units, 'courses': courses}
+    area, total = record
+    area_totals[area] = total
 
   return area_totals
 
 def impacted_areas_for_course(user_id, course):
-  completed_courses, course_equivalences = completed_and_equivalence_courses_for_user(user_id)
-  augmented_completed_courses = completed_courses + [(course['id'], course['units_hi'], course['ge_areas'])]
+  completed_units_areas = units_and_ge_areas_complete_for_user(user_id)
+  new_units_and_ge_areas = completed_units_areas + [(course['units_hi'], course['ge_areas'])]
 
-  completed_area_totals = calculate_ge_progress(completed_courses, course_equivalences)
-  new_area_totals = calculate_ge_progress(augmented_completed_courses, course_equivalences)
+  completed_area_totals = calculate_ge_progress(completed_units_areas)
+  new_area_totals = calculate_ge_progress(new_units_and_ge_areas)
   affected_area_totals = {area: new_area_total for area, new_area_total in new_area_totals.items()
-    if new_area_total['units'] != completed_area_totals[area]['units']}
+    if new_area_total != completed_area_totals[area]}
 
   return affected_area_totals
 
-def calculate_ge_progress(completed_courses, course_equivalences):
-  area_totals, conflicting_records = _ge_completion_initial_sum(completed_courses, course_equivalences)
+def calculate_ge_progress(units_and_ge_areas):
+  area_totals, conflicting_records = _ge_completion_initial_sum(units_and_ge_areas)
   _ge_completion_resolve_conflicts(area_totals, conflicting_records)
 
   return area_totals
@@ -307,12 +293,9 @@ def _progress_color(completion):
     return color
 
 def ge_completion_by_area(user_id):
-  ge_req_progress = ge_area_progress(user_id)
+  ge_req_progress = units_completed_by_ge_area(user_id)
 
-  for area, area_completion in ge_req_progress.items():
-    units = area_completion['units']
-    courses = area_completion['courses']
-
+  for area, units in ge_req_progress.items():
     min_units = const.AREA_MINIMUMS[area]
     try:
         min_units = min_units[0]
@@ -321,50 +304,43 @@ def ge_completion_by_area(user_id):
     completion = float(units) / float(min_units)
     if completion > 1:
         completion = 1
-
-    ge_req_progress[area] = {
-      'units': units,
-      'min': min_units,
-      'completion': completion,
-      'color': _progress_color(completion),
-      'courses': courses
-    }
+    ge_req_progress[area] = {'units': units, 'min': min_units, 'completion': completion, 'color': _progress_color(completion)}
 
   return ge_req_progress
 
 def major_completion_by_major_id(user_id):
   major_progress_by_id = student_major_completion(user_id)
-  for major_id, progress in major_progress_by_id.copy().items():
-      if progress['total_units'] > 0:
-          completion = progress['completed_units'] / progress['total_units']
+  for major_id, progress in major_progress_by_id.items():
+      completed, total = progress
+      if total > 0:
+          completion = completed / total
           if completion > 1:
               completion = 1
       else:
           completion = 0
-      major_progress_by_id[major_id]['completion'] = completion
-      major_progress_by_id[major_id]['color'] = _progress_color(completion)
+      major_progress_by_id[major_id] = {'completed': completed, 'total': total, 'completion': completion, 'color': _progress_color(completion)}
 
   return major_progress_by_id
 
-def _add_course_to_area_total(course, area_total):
+def _ge_completion_initial_sum(units_and_ge_areas):
   """
-  course: (course_id, units, ge_areas, course_type)
-  area_total: {'units': int, 'course_ids': list, 'course_equivalence_ids': list}
-  """
-  course_id, units, _, course_type = course
-  area_total['units'] += units
-  if course_type == 'equivalence':
-    area_total['course_equivalence_ids'].append(course_id)
-  else:
-    area_total['course_ids'].append(course_id)
+  Returns tuple (
+    area_totals: {'area': count, ...},
+    conflicting_records: [(category_conflicts, record), ...]
+    )
 
-def _ge_area_totals_for_records(records):
+  by summing GE completion by category and noting conflicts:
+    where one course satisfies two GE areas,
+    both of which are of the same GE category.
+
+  units_and_ge_areas: List of tuple (units, ge_areas)
+
+  """
   conflicting_records = []
-  area_totals = {area: {'units': 0, 'course_ids': [], 'course_equivalence_ids': []}
-    for area in const.GE_AREAS}
+  area_totals = {area: 0 for area in const.GE_AREAS}
 
-  for record in records:
-    course_id, units, ge_areas, course_type = record
+  for record in units_and_ge_areas:
+    units_hi, ge_areas = record
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
     for area in ge_areas:
@@ -376,95 +352,56 @@ def _ge_area_totals_for_records(records):
     if category_conflicts:
       conflicting_records.append((category_conflicts, record))
 
+    # if 'Domestic Diversity' in ge_areas and 'American Cultures, Governance & History' not in ge_areas:
+    #   area_totals['American Cultures, Governance & History'] += units_hi
+
     # Add units for non-conflicting categories
     for clean_category in set(const.GE_CATEGORIES) - set(category_conflicts):
       for area in ge_areas:
         if area in const.GE_AREAS_BY_CATEGORY[clean_category]:
-          _add_course_to_area_total(record, area_totals[area])
-
+          area_totals[area] += units_hi
           if area == 'Domestic Diversity' and 'American Cultures, Governance & History' not in ge_areas:
-            _add_course_to_area_total(record, area_totals['American Cultures, Governance & History'])
+            area_totals['American Cultures, Governance & History'] += units_hi
 
   return (area_totals, conflicting_records)
 
-def _ge_completion_initial_sum(completed_courses, course_equivalences):
-  """
-  Returns tuple (
-    area_totals: {area: {'units': 0, 'course_ids': [], 'course_equivalence_ids': []}, ...},
-    conflicting_records: [(category_conflicts, record), ...]
-    )
-
-  by summing GE completion by category and noting conflicts:
-    where one course satisfies two GE areas,
-    both of which are of the same GE category.
-
-  completed_courses, course_equivalences: List of tuple (id, units, ge_areas)
-  """
-  completed_courses = [course + ('completed',) for course in completed_courses]
-  course_equivalences = [course + ('equivalence',) for course in course_equivalences]
-
-  return _ge_area_totals_for_records(completed_courses + course_equivalences)
-
 def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
   for category_conflicts, record in conflicting_records:
-    course_id, units, ge_areas, course_type = record
+    units_hi, ge_areas = record
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
-      min_area = min(conflicting_areas, key=lambda area: area_totals[area]['units'])
+      min_area = min(conflicting_areas, key=lambda area: area_totals[area])
       if min_area == 'Domestic Diversity':
-        _add_course_to_area_total(record, area_totals['American Cultures, Governance & History'])
+        area_totals['American Cultures, Governance & History'] += units_hi
       elif min_area == 'American Cultures, Governance & History' and 'Domestic Diversity' in ge_areas:
-        _add_course_to_area_total(record, area_totals['Domestic Diversity'])
+        area_totals['Domestic Diversity'] += units_hi
 
-      _add_course_to_area_total(record, area_totals[min_area])
+      area_totals[min_area] += units_hi
 
   return area_totals
 
-def completed_and_equivalence_courses_for_user(user_id):
-  """
-  Returns tuple (completed_courses, course_equivalences)
-  where each element is a list of tuple (id, units, ge_areas)
-  """
+def units_and_ge_areas_complete_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT id, scc.units, courses.ge_areas FROM courses
+  cur.execute("""SELECT scc.units, courses.ge_areas FROM courses
       JOIN students_completed_courses scc ON courses.id = scc.course_id AND
-      scc.student_id = %s AND scc.letter_grading WHERE courses.ge_areas IS NOT NULL;""", (user_id,))
+      scc.student_id = %s AND scc.letter_grading WHERE courses.ge_areas IS NOT NULL ;""", (user_id,))
   completed_course_units_areas = cur.fetchall()
-
-  cur.execute("""SELECT id, units, ge_areas FROM students_course_equivalences
+  cur.execute("""SELECT units, ge_areas FROM students_course_equivalences
     WHERE student_id = %s AND ge_areas IS NOT NULL""", (user_id,))
   course_equivalence_units_areas = cur.fetchall()
-
-  return completed_course_units_areas, course_equivalence_units_areas
-
-def store_ge_course(cursor, student_id, ge_area, course_id=None, course_equivalence_id=None):
-  try:
-    cursor.execute("""INSERT INTO students_ge_courses (student_id, ge_area, course_id, course_equivalence_id)
-      VALUES (%s, %s, %s, %s)""",
-      (student_id, ge_area, course_id, course_equivalence_id))
-  except psycopg2.IntegrityError:
-    pass
-
-def store_ge_courses(student_id, ge_area, course_ids, course_equivalence_ids):
-  cur = db_conn.cursor()
-  course_equivalence_id = None
-  for course_id in course_ids:
-    store_ge_course(cur, student_id, ge_area, course_id=course_id)
-  for course_eqv_id in course_equivalence_ids:
-    store_ge_course(cur, student_id, ge_area, course_equivalence_id=course_eqv_id)
+  return completed_course_units_areas + course_equivalence_units_areas
 
 def store_ge_progress(user_id):
-  completed_courses, equivalence_courses = completed_and_equivalence_courses_for_user(user_id)
-  area_totals = calculate_ge_progress(completed_courses, equivalence_courses)
+  all_units_areas = units_and_ge_areas_complete_for_user(user_id)
+  area_totals = calculate_ge_progress(all_units_areas)
 
   # completion is marked by individual area minimum met, as well as category minimum met
-  cat_totals = {cat: sum(total['units'] for area, total in area_totals.items() if area in cat_areas)
+  cat_totals = {cat: sum(total for area, total in area_totals.items() if area in cat_areas)
     for cat, cat_areas in const.GE_AREAS_BY_CATEGORY.items()}
 
-  for area, area_total in area_totals.items():
-
+  for area, unit_total in area_totals.items():
     category = next(category for category, areas in const.GE_AREAS_BY_CATEGORY.items() if area in areas)
-    if area_total['units'] >= const.AREA_MINIMUMS[area]:
+    if unit_total >= const.AREA_MINIMUMS[area]:
       if const.CAT_HAS_EXACT_MINIMUM[category] or cat_totals[category] >= const.CAT_MINIMUMS[category]:
         # Topical Breadth category has 52 units required, but its area minimums only sum to 36.
         # So topical breadth does not have an 'exact minimum', and its areas should only be
@@ -473,14 +410,13 @@ def store_ge_progress(user_id):
     is_complete = False
 
     cur = db_conn.cursor()
-    store_ge_courses(user_id, area, area_total['course_ids'], area_total['course_equivalence_ids'])
     try:
       cur.execute("""
         INSERT INTO students_ge_progress (student_id, ge_area, units, category, is_complete) VALUES (%s, %s, %s, %s, %s)
-        """, (user_id, area, area_total['units'], category, is_complete))
+        """, (user_id, area, unit_total, category, is_complete))
     except psycopg2.IntegrityError as e:
       cur.execute("""UPDATE students_ge_progress SET units = %s, is_complete = %s
-        WHERE student_id = %s AND ge_area = %s""", (area_total['units'], is_complete, user_id, area))
+        WHERE student_id = %s AND ge_area = %s""", (unit_total, is_complete, user_id, area))
 
 def user_id_by_email(email):
   cur = db_conn.cursor()
@@ -535,8 +471,6 @@ def _parse_transcript_lines(lines):
 
   for line in lines[1:]:
     line_split = line.split()
-    if not line_split[0].startswith('GE'):
-      break
 
     if course and line_split[0] == 'GE3':
       ge_areas_abbrv = line_split[1][1:-1].split(',') # '(AH,QE)'' -> ['AH', 'QE']
@@ -646,9 +580,7 @@ def handle_transcript(user_id, transcript_text):
     raise InvalidTranscriptError()
 
   cur = db_conn.cursor()
-  cur.execute("""
-    DELETE FROM students_ge_courses WHERE student_id = %(student_id)s;
-    DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
+  cur.execute("""DELETE FROM students_completed_courses WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_tentative_courses  WHERE student_id = %(student_id)s AND from_transcript = true;
     DELETE FROM students_course_equivalences WHERE student_id = %(student_id)s AND from_transcript = true;
     """, {'student_id': user_id})
@@ -714,9 +646,8 @@ def student_major_completion(user_id):
     try:
       major_reqs = json.loads(get_major_req_json(major['id']))
       progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
-      progress['courses'] = [' '.join(course) for course in progress['courses']]
       major_progress_by_id[major['id']] = progress
     except json.decoder.JSONDecodeError:
-      major_progress_by_id[major['id']] = {}
+      major_progress_by_id[major['id']] = (0,0)
 
   return major_progress_by_id
