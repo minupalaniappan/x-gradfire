@@ -1,26 +1,21 @@
-{% set title = instructor['name'] ~ ' ' ~ '(' ~ courses_by_term|length ~ ' quarters)' %}
+{% set title = instructor %}
 {% set page = 'instructor' %}
 {% include 'header.html' %}
 <div id="padded_content">
-	<div class = "teacher_block">
-		<p class = "header-large">{{ instructor['name'] }}</p>
-		<p class = "text-medium">(Taught since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }})</p>
-		<p class = "header-medium">Most taught subject: {{ instructor['main_subject'] }}</p>
-	</div>
-<div class = "courses_block">
-	{% for term, courses in courses_by_term %}
-		{% set term_year = term[0] %}
-		{% set term_month = term[1] %}
-		{% set term_session = term_session_by_month[term_month] %}
-		<div class = "course_block">
-			<p class = "text-large">{{ term_session.title() ~ ' ' ~ term_year }}</p>
-			<ul class="courses_by_term">
-				{% for course in courses %}
-					<li class = "text-medium"><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}</a></li>
-				{% endfor %}
-			</ul>
-		</div>
-	{% endfor %}
-	</div>
+<h1>{{ instructor['name'] }}</h1>
+<h1>Most taught subject: {{ instructor['main_subject'] }}</h1>
+<h1>Teaching since: {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</h1>
+<h1></h1>
+{% for term, courses in courses_by_term %}
+	{% set term_year = term[0] %}
+	{% set term_month = term[1] %}
+	{% set term_session = term_session_by_month[term_month] %}
+	<h2>{{ term_session.title() ~ ' ' ~ term_year }}</h2>
+	<ul class="courses_by_term">
+		{% for course in courses %}
+			<li><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}</a></li>
+		{% endfor %}
+	</ul>
+{% endfor %}
 </div>
 {% include 'footer.html' %}

@@ -100,7 +100,6 @@
       text-align: center;
       padding: 15px 0px 15px 0px;  
     }
-    padding-bottom: 0px; 
     display: inline-block; 
     @extend #course_info_container; 
   }
@@ -132,16 +131,16 @@
         background-color: $uc-light-header; 
       }
       padding: 10px 0px 20px 0px; 
-      border-top: 1px solid $uc-light-sub; 
+      border-bottom: 1px solid $uc-light-sub; 
     }
   }
 }
 #course_sections{
   #course_section_container {
     @extend #course_info_container;
+    border-bottom: 1px solid $uc-light-sub;
     margin: 0 auto;  
-    width: 910px;
-    border: none; 
+    width: 960px; 
   }
   .header-medium {
     color: $uc-dark-header; 
@@ -156,37 +155,32 @@
   }
   padding: 6px 20px 5px 20px;
   .threectable {
-    width: 300px; 
+    width: 310px; 
+    height: 150px; 
     overflow: scroll;
     display: inline-block; 
     border: 1px solid $uc-light-sub; 
     margin-right: -5px;
-    vertical-align: middle;
-    height: 400px; 
   }
   .lecturechild {
     cursor: pointer; 
-    padding: 3px 10px 3px 10px;  
+    padding: 10px; 
     border-bottom: 1px solid $uc-light-sub; 
     p {
       padding: 2px 0px 2px 0px; 
     }
     .text-large {
       color: $uc-dark-header; 
-      font-size: 15px; 
     }
     .text-medium {
       color: $uc-light-header; 
-      font-size: 14px; 
-
     }
     .text-small {
       color: $uc-gray; 
-      font-size: 13px; 
     }
     .text-italic {
       color: $uc-dark-header; 
-      font-size: 12px; 
+      padding-bottom: 10px; 
     }
     .bordernone {
       border-bottom: none; 
@@ -211,12 +205,6 @@
   }
 }
 #enrollment{
-  .header-medium {
-    padding: 20px 0px 20px 0px; 
-  }
-  #enrollmentcontainer {
-    padding: 0px 20px 0px 20px;
-  }
   padding: 8px 0px 8px 0px;
   text-align: center;
 }
@@ -231,13 +219,13 @@
   .selectform, #select_teacher_per_term_data, #per_term_data{
     width: 150px;
   }
-  div.title_container {
-    text-align: center; 
-    padding: 10px 0px 10px 0px; 
-  }
   .canvas_map, .canvas_map_2 {
-    width: 690px; 
-    margin: 0 auto;
+    padding: 5px 0px 5px 0px;
+    p {
+      text-align: left;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
   }
   .select_container {
     width: 350px;

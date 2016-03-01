@@ -1,11 +1,7 @@
 #student_summary{
   padding-bottom: 10px;
-  p {
-    padding: 5px 0px 5px 0px; 
-  }
   .text-large {
     font-size: 25px;
-    padding-top: 15px; 
   }
   .text-medium{
     display: inline-block;
@@ -33,9 +29,6 @@
     padding: 5px 0px 5px 0px;
     margin: 5px;
     canvas, .data_section {
-      .header-medium {
-        text-decoration: underline; 
-      }
       display:inline-block;
       vertical-align: middle;
       p {
