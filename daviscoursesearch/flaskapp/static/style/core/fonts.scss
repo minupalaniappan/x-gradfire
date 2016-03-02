@@ -13,7 +13,7 @@
 input:focus, select:focus, button:focus  { outline: none; }
 input[type="submit"] { border: none; }
 .italic {
-	font-family: Italic; 
+	font-family: Italic;
 }
 .large {
 	font-family: Semibold;
@@ -25,14 +25,13 @@ input[type="submit"] { border: none; }
 	font-family: Light;
 }
 .logopt1 {
-	font-family: LogoRegular; 
-	font-size: 23px; 
-	color: #1F1F1F; 
+	font-family: Regular;
+	font-size: 25px;
+	color: #1F1F1F;
 }
 .logopt2 {
-	font-family: LogoBold; 
-	font-size: 23px; 
-	color: #5AA3E8; 
+	font-family: Semibold;
+	color: #5AA3E8;
 }
 .header-large{
 	@extend .large;
@@ -63,6 +62,6 @@ input[type="submit"] { border: none; }
 	font-size: 14px;
 }
 .text-italic {
-	@extend .italic; 
+	@extend .italic;
 	font-size: 15px;
 }

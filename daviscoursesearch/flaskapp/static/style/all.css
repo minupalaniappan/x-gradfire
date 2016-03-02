@@ -328,13 +328,12 @@ input[type="submit"] {
   font-family: Light; }
 
 .logopt1 {
-  font-family: LogoRegular;
-  font-size: 23px;
+  font-family: Regular;
+  font-size: 25px;
   color: #1F1F1F; }
 
 .logopt2 {
-  font-family: LogoBold;
-  font-size: 23px;
+  font-family: Semibold;
   color: #5AA3E8; }
 
 .header-large {
