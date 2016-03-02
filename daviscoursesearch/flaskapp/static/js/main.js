@@ -194,17 +194,17 @@ var DCS = {
     }
   },
   course: {
-    Progression: function(field, trueComplete, percentage, 
+    Progression: function(field, trueComplete, percentage,
     percentageBefore, completed, min, unitsStart, unitsGained) {
-      this.field = field; 
-      this.trueCompletion = trueComplete; 
+      this.field = field;
+      this.trueCompletion = trueComplete;
       this.percentage = percentage;
-      this.percentageBefore = percentageBefore; 
-      this.completed = completed; 
-      this.min = min; 
-      this.unitsStart = unitsStart; 
-      this.unitsGained = unitsGained; 
-    }, 
+      this.percentageBefore = percentageBefore;
+      this.completed = completed;
+      this.min = min;
+      this.unitsStart = unitsStart;
+      this.unitsGained = unitsGained;
+    },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -216,20 +216,20 @@ var DCS = {
             }
         }
         for (var i = 0; i < selectedAreas.length; i++) {
-            var field = selectedAreas[i]['field']; 
-            var unitsMin = selectedAreas[i]['data']['min']; 
-            var unitsBegin = selectedAreas[i]['data']['units']; 
+            var field = selectedAreas[i]['field'];
+            var unitsMin = selectedAreas[i]['data']['min'];
+            var unitsBegin = selectedAreas[i]['data']['units'];
             var unitsGained = impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'];
-            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) { 
+            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
                 resultData.push(new this.Progression(field, true, 1.0, 1.0, true, unitsMin, unitsBegin, unitsGained));
             } else {
                 var ratioOfCompleted = (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']);
-                ratioOfCompleted = ratioOfCompleted.toPrecision(2); 
+                ratioOfCompleted = ratioOfCompleted.toPrecision(2);
                 if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
                   resultData.push(new this.Progression(field, true, 1.0, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 } else {
                   var ratioOfCompletedAfter = (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']);
-                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2); 
+                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2);
                   resultData.push(new this.Progression(field, true, ratioOfCompletedAfter, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 }
             }
@@ -253,7 +253,7 @@ var DCS = {
                 progressText.textContent = resultData[i]['field'] + " (already completed) ";
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.className = 'completedBar defaultProgression';
-                percent.textContent = resultData[i]['percentage'] * 100 + "%"; 
+                percent.textContent = resultData[i]['percentage'] * 100 + "%";
                 percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
                 fullprogressbar.appendChild(percent);
                 progresswrapper.appendChild(fullprogressbar);
@@ -268,16 +268,16 @@ var DCS = {
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
                 var percentageWidthForProgressBar = 600*resultData[i]['percentageBefore'];
-                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);  
-                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';  
+                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);
+                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';
                 remainingProgressBar.style.width = String(differenceOfOnePercentagePBar) + 'px';
-                fullprogressbar.className = 'borderRadiusLeftSide'; 
-                remainingProgressBar.className = 'borderRadiusRightSide'; 
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
+                fullprogressbar.className = 'borderRadiusLeftSide';
+                remainingProgressBar.className = 'borderRadiusRightSide';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
                 percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100;
-                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);  
-                diffUnits -= resultData[i]['min']; 
+                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);
+                diffUnits -= resultData[i]['min'];
                 percentAdded.textContent += "%" + " (" + String(diffUnits) + " units) ";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
@@ -292,7 +292,7 @@ var DCS = {
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
                 fullprogressbar.className = 'borderRadiusLeftSide'
                 var totalProgressBar = document.createElement('div');
-                totalprogressbar.className = 'borderRadiusRightSide'; 
+                totalprogressbar.className = 'borderRadiusRightSide';
                 var remainingProgressBar = document.createElement('div');
                 var percentAdded = document.createElement('p');
                 percentAdded.className = 'text-small';
@@ -301,18 +301,18 @@ var DCS = {
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
                 totalProgressBar.className = 'unitsMin';
-                var percentageBefore = 600 * resultData[i]['percentageBefore']; 
-                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']); 
-                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage'])); 
+                var percentageBefore = 600 * resultData[i]['percentageBefore'];
+                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']);
+                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']));
                 fullprogressbar.style.width = String(percentageBefore) + 'px';
                 remainingProgressBar.style.width = String(percentageRemaining) + 'px';
                 totalProgressBar.style.width = String(beforeAndRemaining) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
-                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)" 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
+                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)"
                 percent.textContent += " More units after this class needed";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100
                 percentAdded.textContent += "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
-                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']); 
+                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']);
                 percentLeft.textContent =  String(totalPercentWidth*100) + "%";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
@@ -917,8 +917,8 @@ var DCS = {
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },
-    addClassToDOM: function(course) { 
-      /* construct specific course object for dom */ 
+    addClassToDOM: function(course) {
+      /* construct specific course object for dom */
       var courseSpec = document.createElement('div');
       courseSpec.setAttribute("courseID", course['id']);
       var courseSpecText = document.createElement('p');
@@ -927,20 +927,20 @@ var DCS = {
       courseSpecTextCRN.textContent = 'CRN: ' + course['crn'] + ' ';
       courseSpecTextCRN.className = 'text-medium';
       courseSpecText.textContent = course['subject'];
-      courseSpecText.textContent += " " + course['number']; 
+      courseSpecText.textContent += " " + course['number'];
       courseSpecText.className = "courseSpecText text-medium padded_content";
       courseSpecTextDetail.textContent = " Section: " + course['section'];
-      courseSpecTextDetail.textContent += " (" + course['title'] + ") "; 
+      courseSpecTextDetail.textContent += " (" + course['title'] + ") ";
       courseSpecTextDetail.className = 'courseSpecTextDetail text-small';
       courseSpec.appendChild(courseSpecText);
       courseSpec.appendChild(courseSpecTextDetail);
       courseSpec.appendChild(courseSpecTextCRN);
       courseSpec.className = "courseSpecContainer";
-      return (courseSpec); 
-    }, 
-    buildListOfClasses: function(courses) { 
+      return (courseSpec);
+    },
+    buildListOfClasses: function(courses) {
       /*construct the list of classes in your schedule
-      , add to DOM */ 
+      , add to DOM */
       var courseOverviewContainer = document.getElementById("coursedetail");
       var courseOverviewContainerInner = document.createElement('div');
       courseOverviewContainerInner.className = "overhead_container";
@@ -949,7 +949,7 @@ var DCS = {
       textTitle.className = 'courseoverviewPill text-large';
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
-        var courseSpec = this.addClassToDOM(courses[course]); 
+        var courseSpec = this.addClassToDOM(courses[course]);
         courseOverviewContainerInner.appendChild(courseSpec);
         courseOverviewContainerInner.id = "uniqueFlagger";
       }
@@ -1165,9 +1165,9 @@ var DCS = {
     onFilterArrayNegate: function(array, id) {
       return($.grep(array, function(f){ return f.id != parseInt(id); }));
     },
-    constructCourseTitleOnCard: function (section) { 
+    constructCourseTitleOnCard: function (section) {
       /* given a section, construct the class code, section times and details
-      and add this to the DOM */ 
+      and add this to the DOM */
       var courseDetail = document.createElement('div');
       courseDetail.id = 'coursewrapper';
       var course_wrapper_div = document.createElement('div');
@@ -1186,7 +1186,7 @@ var DCS = {
       titleCodeContainer.appendChild(classCode);
       titleCodeContainer.appendChild(classDescription);
       courseDetail.appendChild(titleCodeContainer);
-      return (courseDetail); 
+      return (courseDetail);
     },
     constructMeetingDetailsOnCard: function(container, meetingObject) {
       var perMeetingLocation = document.createElement('p');
@@ -1203,7 +1203,7 @@ var DCS = {
       container.appendChild(perMeetingEndTime);
     },
     constructDetailCard: function(section) {
-      var courseDetail = this.constructCourseTitleOnCard(section); 
+      var courseDetail = this.constructCourseTitleOnCard(section);
       var meetingContainers = [];
       for (obj in section['meetings_sorted_time']) {
         var singleMeeting = document.createElement('div');
@@ -1217,8 +1217,8 @@ var DCS = {
           perMeeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
         perMeeting.className = "per_meeting text-small";
-        meetingContainers[meeting].appendChild(perMeeting); 
-        this.constructMeetingDetailsOnCard(meetingContainers[meeting], section['meetings_sorted_time'][meeting]); 
+        meetingContainers[meeting].appendChild(perMeeting);
+        this.constructMeetingDetailsOnCard(meetingContainers[meeting], section['meetings_sorted_time'][meeting]);
         courseDetail.appendChild(meetingContainers[meeting]);
         courseDetail.className = "overhead_container";
       }
@@ -1240,13 +1240,13 @@ var DCS = {
       }
       var optiontext = document.createTextNode(sectionText);
       option.appendChild(optiontext);
-      return (option); 
-    }, 
+      return (option);
+    },
     constructConflictDropDownOnDetailCard: function(section, container) {
       /* construct a whole section and append it to the right column
-      container */ 
+      container */
       var conflictContainer = document.createElement('div');
-      conflictContainer.className = 'padded_content_size_10'; 
+      conflictContainer.className = 'padded_content_size_10';
       var conflictSelections = document.createElement('select');
       conflictSelections.className = "taggedForprevious";
       var initialOption = document.createElement('option');
@@ -1258,7 +1258,7 @@ var DCS = {
         return(alternateSection['section'][0] === section['section'][0]);
       });
       for (altsection in filteredAltSections) {
-        var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]); 
+        var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]);
         conflictSelections.appendChild(option);
       }
       conflictContainer.appendChild(conflictSelections);
@@ -1279,8 +1279,8 @@ var DCS = {
         newSection['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
         newSection['alt_sections'].push(sectionInitial);
         DCS.schedule.added_sections.push(newSection);
-        var removeIndex = DCS.schedule.added_sections.map(function(item) { 
-          return item.id; 
+        var removeIndex = DCS.schedule.added_sections.map(function(item) {
+          return item.id;
         }).indexOf(previous);
         removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
         if(courseContainer.childNodes[0]) {
@@ -1301,10 +1301,10 @@ var DCS = {
         courseContainer.removeChild(courseContainer.childNodes[0]);
       var courseDetailContainer = this.constructDetailCard(section);
       courseContainer.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), courseContainer.childNodes[0]);
-      this.listenerForChangedClass(courseContainer); 
+      this.listenerForChangedClass(courseContainer);
     },
     chooseMeetingColor: function (meeting) {
-      /* choose the color of the meeting container */ 
+      /* choose the color of the meeting container */
       var meetingDiv = document.createElement('div');
       meetingDiv.className = 'meeting';
       if(meeting['type'] === 'LEC') {
@@ -1320,16 +1320,16 @@ var DCS = {
       if(meeting['alt_section']) {
         meetingDiv.className += ' alt_section';
       }
-      return (meetingDiv); 
-    }, 
+      return (meetingDiv);
+    },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
         var meetingDuration = meeting['end_time_minutes'] - meeting['start_time_minutes'];
-        var meetingDiv = this.chooseMeetingColor(meeting); 
-        var ratioOfDurationToMinutes = (meetingDuration / this.PERIOD_MINUTES); 
+        var meetingDiv = this.chooseMeetingColor(meeting);
+        var ratioOfDurationToMinutes = (meetingDuration / this.PERIOD_MINUTES);
         meetingDiv.style.height = row_height * ratioOfDurationToMinutes + 'px';
         var num_cols = meeting['conflicts_by_day'][day].length + 1;
         meetingDiv.style.overflow = 'hidden';
@@ -1344,7 +1344,7 @@ var DCS = {
         meetingDiv.appendChild(meetingMeta);
         var meetingSection = document.createElement('p');
         meetingSection.className = 'meeting_section';
-        meetingSection.textContent = section['subject'] + ' '; 
+        meetingSection.textContent = section['subject'] + ' ';
         meetingSection.textContent += section['number'] + ' ' + section['section'];
         meetingMeta.appendChild(meetingSection);
         var meetingLocation = document.createElement('p');
@@ -1428,7 +1428,9 @@ var DCS = {
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), DCS.common.searchUrlForText(name));
+          var url = DCS.common.searchUrlForText(name);
+          url = url + '&ud=0';
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url);
       }
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion, url) {
