@@ -237,8 +237,9 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND sgp.is_complete = false
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
+  sql_query.where_conditions += (('from_transcript = false',),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
-  print(sql_query.sql_and_values())
+
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:
