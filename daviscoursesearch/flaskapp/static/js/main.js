@@ -1074,7 +1074,9 @@ var DCS = {
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), DCS.common.searchUrlForText(name));
+          var url = DCS.common.searchUrlForText(name);
+          url = url + '&ud=0';
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url);
       }
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion, url) {
