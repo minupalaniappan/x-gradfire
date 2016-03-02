@@ -18,7 +18,7 @@
 						{{ filter_checkbox('pslz_major') }}
 						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-medium">My Major Reqs</a>
 					</div>
-					<div class='filter'> 
+					<div class='filter'>
 						{{ filter_checkbox('pslz_ge') }}
 						<a href="{{ url_toggle_filter('pslz_ge') }}" class = "text-medium">My GE Reqs</a>
 					</div>
@@ -101,7 +101,7 @@
 					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
 					<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
 					{% elif course['total_max_enrollment'] != None %}
-					<p class = "seats text-small"style = "color: #DE1F1F">Full</p>
+					<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
 					{% endif %}
 					{% if course['total_max_enrollment'] %}
 						<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
