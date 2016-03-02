@@ -134,7 +134,16 @@ def sections_for_query(query, *args, **kwargs):
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
     try:
-      section['url'] = url_for('course', term_year=section['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])], subject=section['subject'], number=section['number'])
+      title = None
+      if section['subject'] == 'PHE' and section['number'] == '001':
+        title = section['title_url_component']
+
+      section['url'] = url_for('course',
+        term_year=section['term_year'],
+        term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
+        subject=section['subject'],
+        number=section['number'],
+        title=title)
     except RuntimeError:
       pass
 
@@ -197,7 +206,6 @@ def course_query(query, *args, **kwargs):
       pass
 
     course['units_frmt'] = utils.format_units(course['units_low'], course['units_hi'])
-    course['url'] = url_for('course', term_year=course['term_year'], term_session=const.TERM_SESSION_BY_MONTH[int(course['term_month'])], subject=course['subject'], number=course['number'])
     courses.append(course)
 
   return courses
@@ -205,13 +213,14 @@ def course_query(query, *args, **kwargs):
 def add_enrollment_aggregates(course_query, term_year, term_month):
   course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   course_query.joins += (
-    ('JOIN', """(SELECT subject, number, min(term_year) term_year, min(term_month) term_month,
+    ('JOIN', """(SELECT subject, number, title, min(term_year) term_year, min(term_month) term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number) course_agg
+    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
+    AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", term_year, term_month),)
 
@@ -346,6 +355,9 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
     ('courses.term_month = %s', term_month),
     ('courses.subject = %s', subject),
     ('courses.number = %s', number)])
+
+  if title:
+    detail_query.where_conditions.append(('courses.title_url_component = %s', title))
 
   detail_query = detail_query.merge(meetings_course_query())
   add_enrollment_aggregates(detail_query, term_year, term_month)

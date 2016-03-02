@@ -255,8 +255,14 @@ def ge_area_progress(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT sgc.ge_area,
       students_ge_progress.units,
+      -- For courses:
+      array_remove(array_agg(courses.term_year), NULL),
+      array_remove(array_agg(courses.term_month), NULL),
       array_remove(array_agg(courses.subject), NULL),
       array_remove(array_agg(courses.number), NULL),
+      -- For course equivalences:
+      array_remove(array_agg(sce.term_year), NULL),
+      array_remove(array_agg(sce.term_month), NULL),
       array_remove(array_agg(sce.description), NULL)
     FROM students_ge_progress
     JOIN students_ge_courses sgc
@@ -270,8 +276,10 @@ def ge_area_progress(user_id):
 
   area_totals = {area: {'units': 0, 'courses': []} for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
   for record in cur:
-    area, units, subjects, numbers, equivalences = record
-    courses = equivalences + [' '.join(course_tuple) for course_tuple in zip(subjects, numbers)]
+    (area, units,
+      course_years, course_months, course_subjects, course_numbers,
+      equiv_years, equiv_months, equiv_descriptions) = record
+    courses = equiv_descriptions + [' '.join(course_tuple) for course_tuple in zip(course_subjects, course_numbers)]
     area_totals[area] = {'units': units, 'courses': courses}
 
   return area_totals

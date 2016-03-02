@@ -1,0 +1,1 @@
+davis_course_search=# ALTER TABLE courses ADD title_url_component text;
