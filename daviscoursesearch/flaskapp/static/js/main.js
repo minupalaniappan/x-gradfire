@@ -457,7 +457,7 @@ var DCS = {
       for (var i = 0; i < meetingObject['obj'].length; i++) {
         var parentMeeting = meetingClicked;
         var childMeeting = meetingObject['obj'][i];
-        if (this.compareSectionToMeeting(parentMeeting, childMeeting, indexOfType))
+        if (this.compareSectionToMeeting(parentMeeting, childMeeting, meetingClicked['type']))
           filteredList.push(childMeeting);
       }
       if(crnLength > 1) {
@@ -488,7 +488,7 @@ var DCS = {
       if (filteredList) {
         var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.createElement('div');
-        columnContainer.id = obj.dataset.type;
+        columnContainer.id = e.getAttribute("data-type");
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList.length; i++) {
           this.addMeetingToDOM(columnContainer, filteredList[i]);
@@ -496,9 +496,12 @@ var DCS = {
         sectionContainer.appendChild(columnContainer);
       }
     },
-    compareSectionToMeeting: function (section, meeting, index) {
+    compareSectionToMeeting: function (section, meeting, type) {
       var CRN = meeting['crn'][0];
       var parentSection = this.fetchSectionByCRN(CRN);
+      var index = parentSection['meetings'].map(function(e) {
+        return e.type;
+      }).indexOf(type);
       parentMeeting = parentSection['meetings'][index];
       if(section['end_time'] === parentMeeting['end_time'] &&
          section['location'] === parentMeeting['location'] &&
@@ -541,6 +544,7 @@ var DCS = {
       var meetings = this.fetchAllMeetings();
       meetings = this.groupUniqueMeetings(meetings);
       meetings = this.convertMeetingsToList(meetings);
+      meetings = _.sortBy(meetings, 'obj');
       return (meetings);
     },
     initializeMeetings: function (meetings) {
