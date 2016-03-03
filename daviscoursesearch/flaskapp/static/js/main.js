@@ -397,13 +397,15 @@ var DCS = {
       var possibleMeetings = [];
       for (var i = 0; i < sections.length; i++) {
         var crn = sections[i]['crn'];
+        var teacher = sections[i]['instructor'];
         for (var p = 0; p < sections[i]['meetings'].length; p++) {
           var meeting = sections[i]['meetings'][p];
           if (!possibleMeetings.length) {
             possibleMeetings.push({
               'type': meeting['type'],
               'crn': [sections[i]['crn']],
-              'content': meeting
+              'content': meeting,
+              'teacher': teacher
             });
           }
           else {
@@ -417,7 +419,8 @@ var DCS = {
                 possibleMeetings.push({
                   'type': meeting['type'],
                   'crn': [sections[i]['crn']],
-                  'content': meeting
+                  'content': meeting,
+                  'teacher': teacher
                 });
                 break;
               }
@@ -481,7 +484,8 @@ var DCS = {
         'start_time': e.getAttribute("data-start-time"),
         'end_time': e.getAttribute("data-end-time"),
         'days': e.getAttribute("data-days"),
-        'location': e.getAttribute("data-location")
+        'location': e.getAttribute("data-location"),
+        'teacher': e.getAttribute('data-teacher')
       }
       var meetingsSorted = this.buildSortedMeetingList();
       var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
@@ -507,34 +511,43 @@ var DCS = {
          section['location'] === parentMeeting['location'] &&
          section['start_time'] === parentMeeting['start_time'] &&
          _.isEqual(section['days'].split(','), parentMeeting['days']) &&
-         section['type'] === parentMeeting['type'])
+         section['type'] === parentMeeting['type'] &&
+         section['instructor'] === parentMeeting['instructor'])
          return true;
       return false;
     },
     addMeetingToDOM: function (container, meeting) {
+      var teacher = meeting['teacher'];
+      console.log(teacher);
       var cOfMeet = meeting['content'];
       var meetingBlock = document.createElement('div');
       var timeSpan = document.createElement('p');
       var daysOfWeek = document.createElement('p');
       var totalMeetings = document.createElement('p');
       var location = document.createElement('p');
-      timeSpan.textContent = cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = cOfMeet['days'];
-      totalMeetings.textContent = meeting['crn'].length;
+      var instructor = document.createElement('p');
+      instructor.textContent = "Taught by: " + teacher;
+      timeSpan.textContent = meeting['type'] + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      daysOfWeek.textContent = "On: " + cOfMeet['days'];
+      totalMeetings.textContent = "Total possible meetings: " + meeting['crn'].length;
       location.textContent = cOfMeet['location'];
       meetingBlock.className = 'lecturechild';
-      timeSpan.className = 'text-medium';
+      instructor.className = 'text-medium';
+      timeSpan.className = 'text-large';
       daysOfWeek.className = 'text-medium';
       totalMeetings.className = 'text-medium';
       location.className = 'text-medium';
       meetingBlock.appendChild(timeSpan);
+      meetingBlock.appendChild(instructor);
       meetingBlock.appendChild(daysOfWeek);
+      meetingBlock.appendChild(location);
       meetingBlock.appendChild(totalMeetings);
       meetingBlock.dataset.startTime = cOfMeet['start_time'];
       meetingBlock.dataset.endTime = cOfMeet['end_time'];
       meetingBlock.dataset.type = cOfMeet['type'];
       meetingBlock.dataset.location = cOfMeet['location'];
       meetingBlock.dataset.days = cOfMeet['days'];
+      meetingBlock.dataset.teacher = teacher;
       meetingBlock.addEventListener("click", function() {
         DCS.course.meetingClickListener(this);
       }, false);
