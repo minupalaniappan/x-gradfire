@@ -13,12 +13,12 @@
 				{% endif %}
 					<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
 				{% if user_meta %}
-					<p class = "header-medium" id = "padded_content">Personal Filters</p>
+					<p class = "header-medium">Personal Filters</p>
 					<div class='filter'>
 						{{ filter_checkbox('pslz_major') }}
 						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-medium">My Major Reqs</a>
 					</div>
-					<div class='filter'> 
+					<div class='filter'>
 						{{ filter_checkbox('pslz_ge') }}
 						<a href="{{ url_toggle_filter('pslz_ge') }}" class = "text-medium">My GE Reqs</a>
 					</div>
@@ -27,7 +27,7 @@
 						<a href="{{ url_toggle_filter('pslz_no_cc') }}" class = "text-medium">Hide completed</a>
 					</div>
 				{% endif %}
-				<p class = "header-medium" id = "padded_content">General Filters</p>
+				<p class = "header-medium">General Filters</p>
 				<div class='filter'>
 					{{ filter_checkbox('grades') }}
 					<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "text-medium">Has grade data</a>
@@ -46,7 +46,7 @@
 				</div>
 				<div class='filter'>
 					{% if courses_ge_areas %}
-						<p class = "header-medium" id = "padded_content">GE Areas</p>
+						<p class = "header-medium">GE Areas</p>
 					{% endif %}
 					<ul>
 					{% for area, completed in courses_ge_areas %}

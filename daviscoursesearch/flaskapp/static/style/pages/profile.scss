@@ -1,10 +1,10 @@
 #student_summary{
-  min-width: 1000px; 
-  padding: 15px 0px 25px 0px; 
+  min-width: 1000px;
+  padding: 15px 0px 25px 0px;
   margin: 0 auto;
-  border-bottom: 1px solid $uc-light-header; 
+  border-bottom: 1px solid $uc-light-header;
   p {
-    padding: 5px 0px 5px 0px;  
+    padding: 5px 0px 5px 0px;
   }
   .text-large {
     font-size: 25px;
@@ -13,12 +13,12 @@
     padding-right: 5px;
   }
   .verification_block{
-    float: right;  
-    width: 400px; 
+    float: right;
+    width: 400px;
     padding: 10px;
-    border-radius: 3px; 
+    border-radius: 3px;
     vertical-align: middle;
-    border: 1px solid $uc-light-header; 
+    border: 1px solid $uc-light-header;
     img {
       width: 20px;
       vertical-align: middle;
@@ -27,10 +27,10 @@
 }
 #progress_card {
   width: 1000px;
-  padding: 10px 0px 10px 0px; 
-  border-bottom: 1px solid $uc-light-header; 
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid $uc-light-header;
   .subject_card{
-    padding: 10px 0px 10px 0px; 
+    padding: 10px 0px 10px 0px;
     .header-medium {
       font-size: 13px;
     }
@@ -38,7 +38,7 @@
     display: inline-block;
     canvas, .data_section {
       .header-medium {
-        text-decoration: underline; 
+        text-decoration: underline;
       }
       display:inline-block;
       vertical-align: middle;
@@ -58,34 +58,35 @@
 
   }
 }
-#courses_taken {
-  width: 1000px; 
-  margin: 0 auto; 
-  border-bottom: 1px solid $uc-light-header; 
-  padding: 10px 0px 0px 0px; 
+.list_block {
+  display: inline-block;
+  width: 400px;
+  height: 300px;
+  overflow: scroll;
+  border-bottom: 1px solid $uc-light-header;
+  padding: 10px 0px 0px 0px;
   #course_list {
     #course_header {
-      padding: 5px 0px 5px 10px; 
+      padding: 8px 0px 8px 10px;
       border: 1px solid $uc-light-header;
-      border-top-right-radius: 3px; 
-      border-top-left-radius: 3px; 
+      background-color: white;
       p {
-        font-size: 17px; 
-        color: $uc-dark-header; 
-      } 
+        font-size: 14px;
+        color: black;
+      }
     }
     .course_container {
-      @extend #course_list; 
-      padding: 10px; 
-      border-right: 1px solid $uc-light-header; 
-      border-left: 1px solid $uc-light-header; 
+      @extend #course_list;
+      padding: 10px 5px 5px 10px;
+      border-right: 1px solid $uc-light-header;
+      border-left: 1px solid $uc-light-header;
 
       p {
-        font-size: 14px; 
-        color: $uc-dark-header; 
-        border-bottom: 1px solid $uc-light-header; 
-        padding-bottom: 15px; 
+        font-size: 14px;
+        color: $uc-dark-header;
+        border-bottom: 1px solid $uc-sub-light;
+        padding-bottom: 15px;
       }
-    } 
+    }
   }
 }

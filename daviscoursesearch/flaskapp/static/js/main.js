@@ -544,11 +544,20 @@ var DCS = {
       return (meetings);
     },
     initializeMeetings: function (meetings) {
-      var id = meetings[0]['type'];
       var sectionContainer = document.getElementById('course_section_container');
       var columnContainer = document.createElement('div');
-      columnContainer.id = id;
       columnContainer.className = 'threectable';
+      columnContainer.id = meetings[0]['type'];
+      if(meetings.length == 1) {
+        for (var i = 0; i < meetings[0]['obj'].length; i++) {
+          var crn = meetings[0]['obj'][i]['crn'][0];
+          var section = this.fetchSectionByCRN(crn);
+          section = this.build_section_card(section);
+          columnContainer.appendChild(section);
+        }
+        sectionContainer.appendChild(columnContainer);
+        return;
+      }
       for (var i = 0; i < meetings[0]['obj'].length; i++) {
         this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i]);
       }

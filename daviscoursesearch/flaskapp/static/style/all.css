@@ -1085,27 +1085,28 @@ footer {
     #progress_card .subject_card canvas {
       width: 150px; }
 
-#courses_taken {
-  width: 1000px;
-  margin: 0 auto;
+.list_block {
+  display: inline-block;
+  width: 400px;
+  height: 300px;
+  overflow: scroll;
   border-bottom: 1px solid #B0B0B0;
   padding: 10px 0px 0px 0px; }
-  #courses_taken #course_list #course_header {
-    padding: 5px 0px 5px 10px;
+  .list_block #course_list #course_header {
+    padding: 8px 0px 8px 10px;
     border: 1px solid #B0B0B0;
-    border-top-right-radius: 3px;
-    border-top-left-radius: 3px; }
-    #courses_taken #course_list #course_header p {
-      font-size: 17px;
-      color: #6E6E6E; }
-  #courses_taken #course_list .course_container {
-    padding: 10px;
+    background-color: white; }
+    .list_block #course_list #course_header p {
+      font-size: 14px;
+      color: black; }
+  .list_block #course_list .course_container {
+    padding: 10px 5px 5px 10px;
     border-right: 1px solid #B0B0B0;
     border-left: 1px solid #B0B0B0; }
-    #courses_taken #course_list .course_container p {
+    .list_block #course_list .course_container p {
       font-size: 14px;
       color: #6E6E6E;
-      border-bottom: 1px solid #B0B0B0;
+      border-bottom: 1px solid #D1D1D1;
       padding-bottom: 15px; }
 
 #main_form {
