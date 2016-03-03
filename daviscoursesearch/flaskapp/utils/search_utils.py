@@ -48,7 +48,12 @@ def _course_query_for_search(search_query, tokens, instructors):
   if unmatched_keywords:
     query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
     query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
-    query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
+    query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+      ts_headline('english', courses.title, tsquery)
+      ELSE courses.title END) title_headline""",
+      """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+        ts_headline('english', courses.description, tsquery)
+        ELSE courses.description END) desc_headline""")
     ordering = [('rank', True)] + query.order_by
 
   if len(instructors) == 1:
