@@ -194,17 +194,17 @@ var DCS = {
     }
   },
   course: {
-    Progression: function(field, trueComplete, percentage, 
+    Progression: function(field, trueComplete, percentage,
     percentageBefore, completed, min, unitsStart, unitsGained) {
-      this.field = field; 
-      this.trueCompletion = trueComplete; 
+      this.field = field;
+      this.trueCompletion = trueComplete;
       this.percentage = percentage;
-      this.percentageBefore = percentageBefore; 
-      this.completed = completed; 
-      this.min = min; 
-      this.unitsStart = unitsStart; 
-      this.unitsGained = unitsGained; 
-    }, 
+      this.percentageBefore = percentageBefore;
+      this.completed = completed;
+      this.min = min;
+      this.unitsStart = unitsStart;
+      this.unitsGained = unitsGained;
+    },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -216,20 +216,20 @@ var DCS = {
             }
         }
         for (var i = 0; i < selectedAreas.length; i++) {
-            var field = selectedAreas[i]['field']; 
-            var unitsMin = selectedAreas[i]['data']['min']; 
-            var unitsBegin = selectedAreas[i]['data']['units']; 
+            var field = selectedAreas[i]['field'];
+            var unitsMin = selectedAreas[i]['data']['min'];
+            var unitsBegin = selectedAreas[i]['data']['units'];
             var unitsGained = impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'];
-            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) { 
+            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
                 resultData.push(new this.Progression(field, true, 1.0, 1.0, true, unitsMin, unitsBegin, unitsGained));
             } else {
                 var ratioOfCompleted = (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']);
-                ratioOfCompleted = ratioOfCompleted.toPrecision(2); 
+                ratioOfCompleted = ratioOfCompleted.toPrecision(2);
                 if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
                   resultData.push(new this.Progression(field, true, 1.0, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 } else {
                   var ratioOfCompletedAfter = (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']);
-                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2); 
+                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2);
                   resultData.push(new this.Progression(field, true, ratioOfCompletedAfter, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
                 }
             }
@@ -253,7 +253,7 @@ var DCS = {
                 progressText.textContent = resultData[i]['field'] + " (already completed) ";
                 var fullprogressbar = document.createElement('div');
                 fullprogressbar.className = 'completedBar defaultProgression';
-                percent.textContent = resultData[i]['percentage'] * 100 + "%"; 
+                percent.textContent = resultData[i]['percentage'] * 100 + "%";
                 percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
                 fullprogressbar.appendChild(percent);
                 progresswrapper.appendChild(fullprogressbar);
@@ -268,16 +268,16 @@ var DCS = {
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
                 var percentageWidthForProgressBar = 600*resultData[i]['percentageBefore'];
-                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);  
-                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';  
+                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);
+                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';
                 remainingProgressBar.style.width = String(differenceOfOnePercentagePBar) + 'px';
-                fullprogressbar.className = 'borderRadiusLeftSide'; 
-                remainingProgressBar.className = 'borderRadiusRightSide'; 
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
+                fullprogressbar.className = 'borderRadiusLeftSide';
+                remainingProgressBar.className = 'borderRadiusRightSide';
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
                 percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
                 percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100;
-                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);  
-                diffUnits -= resultData[i]['min']; 
+                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);
+                diffUnits -= resultData[i]['min'];
                 percentAdded.textContent += "%" + " (" + String(diffUnits) + " units) ";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
@@ -292,7 +292,7 @@ var DCS = {
                 fullprogressbar.style.borderBottomLeftRadius = '20px';
                 fullprogressbar.className = 'borderRadiusLeftSide'
                 var totalProgressBar = document.createElement('div');
-                totalprogressbar.className = 'borderRadiusRightSide'; 
+                totalprogressbar.className = 'borderRadiusRightSide';
                 var remainingProgressBar = document.createElement('div');
                 var percentAdded = document.createElement('p');
                 percentAdded.className = 'text-small';
@@ -301,18 +301,18 @@ var DCS = {
                 fullprogressbar.className = 'completedBar';
                 remainingProgressBar.className = 'unitsAddedBar';
                 totalProgressBar.className = 'unitsMin';
-                var percentageBefore = 600 * resultData[i]['percentageBefore']; 
-                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']); 
-                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage'])); 
+                var percentageBefore = 600 * resultData[i]['percentageBefore'];
+                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']);
+                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']));
                 fullprogressbar.style.width = String(percentageBefore) + 'px';
                 remainingProgressBar.style.width = String(percentageRemaining) + 'px';
                 totalProgressBar.style.width = String(beforeAndRemaining) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%" 
-                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)" 
+                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
+                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)"
                 percent.textContent += " More units after this class needed";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100 
+                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100
                 percentAdded.textContent += "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
-                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']); 
+                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']);
                 percentLeft.textContent =  String(totalPercentWidth*100) + "%";
                 fullprogressbar.appendChild(percent);
                 remainingProgressBar.appendChild(percentAdded);
@@ -383,63 +383,7 @@ var DCS = {
         add_btn.style.display = 'none';
         del_btn.style.display = '';
       }
-      return section_card_item;
-    },
-    buildLectureListwithProffessor: function () {
-      var listOfPossibleLectures = [];
-      for(var i = 0; i < window.COURSE['sections'].length; i++) {
-        var courseObject =  window.COURSE['sections'][i];
-        var lectureObject = {'days': courseObject['meetings'][0]['days'], 'start': courseObject['meetings'][0]['start_time'], 'end': courseObject['meetings'][0]['end_time'], 'teacher': courseObject['instructor']};
-        if(!listOfPossibleLectures.length) {
-            listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject, 'available_seats': [courseObject['available_seats']]});
-        } else {
-            var courseIsInNotInObject = true;
-            for(var p = 0; p < listOfPossibleLectures.length; p++) {
-                if(JSON.stringify(listOfPossibleLectures[p]['lectureInformation']) === JSON.stringify(lectureObject)) {
-                    listOfPossibleLectures[p]['CRNS'].push(courseObject['crn']);
-                    listOfPossibleLectures[p]['available_seats'].push(courseObject['available_seats']);
-                    courseIsInNotInObject = false;
-                    break;
-                }
-            }
-            if (courseIsInNotInObject) {
-                listOfPossibleLectures.push({'CRNS': [courseObject['crn']], 'lectureInformation': lectureObject, 'available_seats': [courseObject['available_seats']]});
-            }
-        }
-      }
-      return (listOfPossibleLectures);
-    },
-    fetchDiscussionByCRNs: function (listOfCRNS) {
-        var listOfPossibleDiscussions = [];
-        for (var i = 0; i < listOfCRNS.length; i++) {
-            var section = this.fetchSectionByCRN(listOfCRNS[i]);
-            var discussionMeeting = section['meetings'][section['meetings'].length-1];
-            var discussionObject = {'days': discussionMeeting['days'], 'start': discussionMeeting['start_time'], 'end': discussionMeeting['end_time']};
-            if(!listOfPossibleDiscussions.length) {
-                listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject, 'available_seats': [section['available_seats']]});
-            } else {
-                var discussionIsInNotInObject = true;
-                for (var p = 0; p < listOfPossibleDiscussions.length; p++) {
-                    if(JSON.stringify(listOfPossibleDiscussions[p]['discussionInformation']) === JSON.stringify(discussionObject)) {
-                        listOfPossibleDiscussions[p]['CRNS'].push(listOfCRNS[i]);
-                        listOfPossibleDiscussions[p]['available_seats'].push(section['available_seats']);
-                        discussionIsInNotInObject = false;
-                        break;
-                    }
-                }
-                if (discussionIsInNotInObject) {
-                    listOfPossibleDiscussions.push({'CRNS': [listOfCRNS[i]], 'discussionInformation': discussionObject, 'available_seats': [section['available_seats']]});
-                }
-            }
-        }
-        return (listOfPossibleDiscussions);
-    },
-    fetchExternalMeetingTypesByCRN: function(listOfCRNS) {
-        var listOfPossibleSections = [];
-        for (var i = 0; i < listOfCRNS.length; i++) {
-            listOfPossibleSections.push(this.fetchSectionByCRN(listOfCRNS[i]));
-        }
-        return (listOfPossibleSections);
+      return sectionCardItem;
     },
     fetchSectionByCRN: function (crn) {
         var sec  = window.COURSE['sections'].filter(function(section) {
@@ -447,144 +391,172 @@ var DCS = {
         })[0];
         return (sec);
     },
-    loadLectures: function() {
-        var listOfLectures = this.buildLectureListwithProffessor();
-        var lectureContainer = document.getElementById('loadlecturewithinstructor');
-        var discussionContainer = document.getElementById('loaddiscussion');
-        var selectDiscussionText = document.createElement('p');
-        selectDiscussionText.textContent = 'Select a lecture';
-        selectDiscussionText.id = 'textToClear';
-        selectDiscussionText.className = 'text-large'
-        discussionContainer.appendChild(selectDiscussionText);
-        for (var i = 0; i < listOfLectures.length; i++) {
-            var total_seats = 0;
-            for (var p = 0; p < listOfLectures[i]['available_seats'].length; p++) {
-              total_seats += listOfLectures[i]['available_seats'][p];
+    fetchAllMeetings: function () {
+      /* fetch all unique meetings and group */
+      var sections = window.COURSE['sections'];
+      var possibleMeetings = [];
+      for (var i = 0; i < sections.length; i++) {
+        var crn = sections[i]['crn'];
+        for (var p = 0; p < sections[i]['meetings'].length; p++) {
+          var meeting = sections[i]['meetings'][p];
+          if (!possibleMeetings.length) {
+            possibleMeetings.push({
+              'type': meeting['type'],
+              'crn': [sections[i]['crn']],
+              'content': meeting
+            });
+          }
+          else {
+            for (var z = 0; z < possibleMeetings.length; z++) {
+              if(JSON.stringify(possibleMeetings[z]['content']) === JSON.stringify(meeting)) {
+                possibleMeetings[z]['crn'].push(crn);
+                break;
+              }
+              if(z == possibleMeetings.length-1)
+              {
+                possibleMeetings.push({
+                  'type': meeting['type'],
+                  'crn': [sections[i]['crn']],
+                  'content': meeting
+                });
+                break;
+              }
             }
-            var lectureCard = document.createElement('div');
-            var timeOfLecture = document.createElement('p');
-            var daysOfLecture = document.createElement('p');
-            var teacherOfLecture = document.createElement('p');
-            var totalClassesContainingLecture = document.createElement('p');
-            timeOfLecture.className = 'text-large';
-            daysOfLecture.className = 'text-small inline-text';
-            teacherOfLecture.className = 'text-medium inline-text';
-            totalClassesContainingLecture.className = 'text-italic';
-            timeOfLecture.textContent = 'Lecture @ ' + listOfLectures[i]['lectureInformation']['start'] + " to " +  listOfLectures[i]['lectureInformation']['end'];
-            timeOfLecture.setAttribute("start", listOfLectures[i]['lectureInformation']['start']);
-            timeOfLecture.setAttribute("end", listOfLectures[i]['lectureInformation']['end']);
-            daysOfLecture.textContent = 'on ' + listOfLectures[i]['lectureInformation']['days'];
-            daysOfLecture.setAttribute("days", listOfLectures[i]['lectureInformation']['days']);
-            teacherOfLecture.textContent = 'Taught by ' + listOfLectures[i]['lectureInformation']['teacher'];
-            teacherOfLecture.setAttribute("name", listOfLectures[i]['lectureInformation']['teacher']);
-            totalClassesContainingLecture.textContent = listOfLectures[i]['CRNS'].length + " total sections " + total_seats + ' total seats ';
-            lectureCard.className = 'lecturechild';
-            lectureCard.appendChild(timeOfLecture);
-            lectureCard.appendChild(teacherOfLecture);
-            lectureCard.appendChild(daysOfLecture);
-            lectureCard.appendChild(totalClassesContainingLecture);
-            lectureCard.addEventListener("click", this.fetchCRNsOnClick);
-            lectureCard.setAttribute("CRNs", listOfLectures[i]['CRNS']);
-            lectureContainer.appendChild(lectureCard);
+          }
         }
+      }
+      return (possibleMeetings);
     },
-    loadDiscussion: function(CRNs) {
-        var listOfDiscussions = this.fetchDiscussionByCRNs(CRNs);
-        var DiscussionContainer = document.getElementById('loaddiscussion');
-        var sectionContainer = document.getElementById('loadexternalsections');
-        var selectSectionText = document.createElement('p');
-        if(!document.getElementById('sectionTextToClear')) {
-            selectSectionText.className = 'text-large';
-            selectSectionText.textContent = 'Select a discussion';
-            selectSectionText.id = 'sectionTextToClear';
-            sectionContainer.appendChild(selectSectionText);
-        }
-        $('#loaddiscussion').empty();
-        $('#section_list > ul').empty();
-        for (var i = 0; i < listOfDiscussions.length; i++) {
-            var total_seats = 0;
-            for (var p = 0; p < listOfDiscussions[i]['available_seats'].length; p++) {
-              total_seats += listOfDiscussions[i]['available_seats'][p];
-            }
-            var DiscussionCard = document.createElement('div');
-            var timeOfDiscussion = document.createElement('p');
-            var daysOfDiscussion = document.createElement('p');
-            var totalDiscussions = document.createElement('p');
-            timeOfDiscussion.className = 'text-large';
-            daysOfDiscussion.className = 'text-small';
-            totalDiscussions.className = 'text-italic';
-            timeOfDiscussion.textContent = 'Discussion @ ' + listOfDiscussions[i]['discussionInformation']['start'] + " to " +  listOfDiscussions[i]['discussionInformation']['end'];
-            daysOfDiscussion.textContent = 'on ' + listOfDiscussions[i]['discussionInformation']['days'];
-            totalDiscussions.textContent = listOfDiscussions[i]['CRNS'].length + " total sections " + total_seats + ' total seats ';
-            DiscussionCard.className = 'lecturechild';
-            DiscussionCard.appendChild(timeOfDiscussion);
-            DiscussionCard.appendChild(daysOfDiscussion);
-            DiscussionCard.appendChild(totalDiscussions);
-            DiscussionCard.addEventListener("click", this.fetchAllExternalMeetingsOnClick);
-            DiscussionCard.setAttribute("CRNs", listOfDiscussions[i]['CRNS']);
-            DiscussionContainer.appendChild(DiscussionCard);
-        }
+    groupUniqueMeetings: function (meetings) {
+      /* group by type */
+      var groupedList = _.groupBy(meetings, function(meeting) {
+        return meeting['type'];
+      });
+      return (groupedList)
     },
-    loadExternalMeetings: function(CRNs) {
-      $('#section_list > ul').empty();
-      var ExternalContainer = document.getElementById('loadexternalsections');
-      var listOfExternals = this.fetchExternalMeetingTypesByCRN(CRNs);
-      for (var i = 0; i < listOfExternals.length; i++) {
-        $("#section_list > ul").append(this.build_section_card(listOfExternals[i]));
+    convertMeetingsToList: function (groupedObject) {
+      /* convert object to list */
+      var groupedList = [];
+      for (key in groupedObject) {
+        groupedList.push({
+          'type': key,
+          'obj': groupedObject[key]
+        });
+      }
+      return (groupedList);
+    },
+    appendSortedMeetingList: function (meetingClicked, meetings) {
+      var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
+      var meetingObject = meetings[indexOfType+1];
+      var newMeetingID = meetingObject['type'];
+      if(document.getElementById(newMeetingID)) {
+        $(document.getElementById(newMeetingID)).remove();
+      }
+      var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
+      var filteredList = [];
+      for (var i = 0; i < meetingObject['obj'].length; i++) {
+        var parentMeeting = meetingClicked;
+        var childMeeting = meetingObject['obj'][i];
+        if (this.compareSectionToMeeting(parentMeeting, childMeeting, indexOfType))
+          filteredList.push(childMeeting);
+      }
+      if(crnLength > 1) {
+        return (filteredList);
+      } else {
+        var sectionContainer = document.getElementById('course_section_container');
+        var columnContainer = document.createElement('div');
+        columnContainer.id = newMeetingID;
+        columnContainer.className = 'threectable';
+        for (var i = 0; i < filteredList.length; i++) {
+          var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
+          section = this.build_section_card(section);
+          columnContainer.appendChild(section);
+        }
+        sectionContainer.appendChild(columnContainer);
       }
     },
-    fetchCRNsOnClick: function (e) {
-        $('#textToClear').remove();
-        var allLectureChildren = document.getElementsByClassName('lecturechild');
-        for (var i = 0; i < allLectureChildren.length; i++) {
-            allLectureChildren[i].style.backgroundColor = 'white';
-            allLectureChildren[i].style.border = 'none';
-            allLectureChildren[i].style.borderBottom = '1px solid #EBEBEB';
+    meetingClickListener: function (e) {
+      var meetingObject = {
+        'type': e.getAttribute("data-type"),
+        'start_time': e.getAttribute("data-start-time"),
+        'end_time': e.getAttribute("data-end-time"),
+        'days': e.getAttribute("data-days"),
+        'location': e.getAttribute("data-location")
+      }
+      var meetingsSorted = this.buildSortedMeetingList();
+      var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
+      if (filteredList) {
+        var sectionContainer = document.getElementById('course_section_container');
+        var columnContainer = document.createElement('div');
+        columnContainer.id = obj.dataset.type;
+        columnContainer.className = 'threectable';
+        for (var i = 0; i < filteredList.length; i++) {
+          this.addMeetingToDOM(columnContainer, filteredList[i]);
         }
-        $(this).closest('.lecturechild').css("background-color", "#FAFAFA");
-        $(this).closest('.lecturechild').css("border", "1px solid #969696");
-        var listOfCRNS;
-        var storyline = document.getElementById('storyline');
-        var storylinediscussion = document.getElementById('storylineforDiscussion');
-        storyline.innerHTML = "";
-        storylinediscussion.innerHTML = "";
-        if(e.target.className === 'threectable') {
-            listOfCRNS = event.target.getAttribute("CRNs");
-            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.childNodes[1].getAttribute("name") + " / " + e.target.childNodes[0].textContent;
-        } else {
-            listOfCRNS = event.target.parentNode.getAttribute("CRNs");
-            storyline.textContent =  "You are taking " + window.COURSE['subject'] + window.COURSE['number'] + " with " + e.target.parentNode.childNodes[1].getAttribute("name") + " / " + e.target.parentNode.childNodes[0].textContent;
-
-        }
-        if(listOfCRNS) {
-          listOfCRNS = listOfCRNS.split(',');
-          DCS.course.loadDiscussion(listOfCRNS);
-        }
+        sectionContainer.appendChild(columnContainer);
+      }
     },
-    fetchAllExternalMeetingsOnClick: function (e) {
-        $('#sectionTextToClear').remove();
-        var discussioncolumn = document.getElementById('loaddiscussion');
-        for (var i = 0; i < discussioncolumn.childNodes.length; i++) {
-            discussioncolumn.childNodes[i].style.backgroundColor = 'white';
-            discussioncolumn.childNodes[i].style.border = 'none';
-            discussioncolumn.childNodes[i].style.borderBottom = '1px solid #EBEBEB';
-        }
-        $(this).closest('.lecturechild').css("background-color", "#FAFAFA");
-        $(this).closest('.lecturechild').css("border", "1px solid #969696");
-        var listOfCRNS;
-        var storylineForDiscussion = document.getElementById('storylineforDiscussion');
-        storylineForDiscussion.innerHTML = "";
-        if(e.target.className === 'threectable') {
-            listOfCRNS = e.target.getAttribute("CRNs");
-            storylineForDiscussion.textContent =  " / " + e.target.childNodes[0].textContent;
-        } else {
-            listOfCRNS = e.target.parentNode.getAttribute("CRNs");
-            storylineForDiscussion.textContent =  " / " + e.target.parentNode.childNodes[0].textContent;
-        }
-        if(listOfCRNS) {
-          listOfCRNS = listOfCRNS.split(',');
-          DCS.course.loadExternalMeetings(listOfCRNS);
-        }
+    compareSectionToMeeting: function (section, meeting, index) {
+      var CRN = meeting['crn'][0];
+      var parentSection = this.fetchSectionByCRN(CRN);
+      parentMeeting = parentSection['meetings'][index];
+      if(section['end_time'] === parentMeeting['end_time'] &&
+         section['location'] === parentMeeting['location'] &&
+         section['start_time'] === parentMeeting['start_time'] &&
+         _.isEqual(section['days'].split(','), parentMeeting['days']) &&
+         section['type'] === parentMeeting['type'])
+         return true;
+      return false;
+    },
+    addMeetingToDOM: function (container, meeting) {
+      var cOfMeet = meeting['content'];
+      var meetingBlock = document.createElement('div');
+      var timeSpan = document.createElement('p');
+      var daysOfWeek = document.createElement('p');
+      var totalMeetings = document.createElement('p');
+      var location = document.createElement('p');
+      timeSpan.textContent = cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      daysOfWeek.textContent = cOfMeet['days'];
+      totalMeetings.textContent = meeting['crn'].length;
+      location.textContent = cOfMeet['location'];
+      meetingBlock.className = 'lecturechild';
+      timeSpan.className = 'text-medium';
+      daysOfWeek.className = 'text-medium';
+      totalMeetings.className = 'text-medium';
+      location.className = 'text-medium';
+      meetingBlock.appendChild(timeSpan);
+      meetingBlock.appendChild(daysOfWeek);
+      meetingBlock.appendChild(totalMeetings);
+      meetingBlock.dataset.startTime = cOfMeet['start_time'];
+      meetingBlock.dataset.endTime = cOfMeet['end_time'];
+      meetingBlock.dataset.type = cOfMeet['type'];
+      meetingBlock.dataset.location = cOfMeet['location'];
+      meetingBlock.dataset.days = cOfMeet['days'];
+      meetingBlock.addEventListener("click", function() {
+        DCS.course.meetingClickListener(this);
+      }, false);
+      container.appendChild(meetingBlock);
+    },
+    buildSortedMeetingList: function () {
+      var meetings = this.fetchAllMeetings();
+      meetings = this.groupUniqueMeetings(meetings);
+      meetings = this.convertMeetingsToList(meetings);
+      return (meetings);
+    },
+    initializeMeetings: function (meetings) {
+      var id = meetings[0]['type'];
+      var sectionContainer = document.getElementById('course_section_container');
+      var columnContainer = document.createElement('div');
+      columnContainer.id = id;
+      columnContainer.className = 'threectable';
+      for (var i = 0; i < meetings[0]['obj'].length; i++) {
+        this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i]);
+      }
+      sectionContainer.appendChild(columnContainer);
+    },
+    loadSectionsDriver: function () {
+      var meetings = this.buildSortedMeetingList();
+      this.initializeMeetings(meetings);
     },
     onInstructorChange: function() {
       $("#section_list li").each(function() {
@@ -806,8 +778,8 @@ var DCS = {
       }
     },
     _init: function() {
+      this.loadSectionsDriver();
       this.loadCourseProgression();
-      this.loadLectures();
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       var enrollment_samples = window.COURSE['live_enrollment'];
@@ -917,8 +889,8 @@ var DCS = {
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },
-    addClassToDOM: function(course) { 
-      /* construct specific course object for dom */ 
+    addClassToDOM: function(course) {
+      /* construct specific course object for dom */
       var courseSpec = document.createElement('div');
       courseSpec.setAttribute("courseID", course['id']);
       var courseSpecText = document.createElement('p');
@@ -927,20 +899,20 @@ var DCS = {
       courseSpecTextCRN.textContent = 'CRN: ' + course['crn'] + ' ';
       courseSpecTextCRN.className = 'text-medium';
       courseSpecText.textContent = course['subject'];
-      courseSpecText.textContent += " " + course['number']; 
+      courseSpecText.textContent += " " + course['number'];
       courseSpecText.className = "courseSpecText text-medium padded_content";
       courseSpecTextDetail.textContent = " Section: " + course['section'];
-      courseSpecTextDetail.textContent += " (" + course['title'] + ") "; 
+      courseSpecTextDetail.textContent += " (" + course['title'] + ") ";
       courseSpecTextDetail.className = 'courseSpecTextDetail text-small';
       courseSpec.appendChild(courseSpecText);
       courseSpec.appendChild(courseSpecTextDetail);
       courseSpec.appendChild(courseSpecTextCRN);
       courseSpec.className = "courseSpecContainer";
-      return (courseSpec); 
-    }, 
-    buildListOfClasses: function(courses) { 
+      return (courseSpec);
+    },
+    buildListOfClasses: function(courses) {
       /*construct the list of classes in your schedule
-      , add to DOM */ 
+      , add to DOM */
       var courseOverviewContainer = document.getElementById("coursedetail");
       var courseOverviewContainerInner = document.createElement('div');
       courseOverviewContainerInner.className = "overhead_container";
@@ -949,7 +921,7 @@ var DCS = {
       textTitle.className = 'courseoverviewPill text-large';
       courseOverviewContainerInner.appendChild(textTitle);
       for (course in courses){
-        var courseSpec = this.addClassToDOM(courses[course]); 
+        var courseSpec = this.addClassToDOM(courses[course]);
         courseOverviewContainerInner.appendChild(courseSpec);
         courseOverviewContainerInner.id = "uniqueFlagger";
       }
@@ -1165,9 +1137,9 @@ var DCS = {
     onFilterArrayNegate: function(array, id) {
       return($.grep(array, function(f){ return f.id != parseInt(id); }));
     },
-    constructCourseTitleOnCard: function (section) { 
+    constructCourseTitleOnCard: function (section) {
       /* given a section, construct the class code, section times and details
-      and add this to the DOM */ 
+      and add this to the DOM */
       var courseDetail = document.createElement('div');
       courseDetail.id = 'coursewrapper';
       var course_wrapper_div = document.createElement('div');
@@ -1186,7 +1158,7 @@ var DCS = {
       titleCodeContainer.appendChild(classCode);
       titleCodeContainer.appendChild(classDescription);
       courseDetail.appendChild(titleCodeContainer);
-      return (courseDetail); 
+      return (courseDetail);
     },
     constructMeetingDetailsOnCard: function(container, meetingObject) {
       var perMeetingLocation = document.createElement('p');
@@ -1203,7 +1175,7 @@ var DCS = {
       container.appendChild(perMeetingEndTime);
     },
     constructDetailCard: function(section) {
-      var courseDetail = this.constructCourseTitleOnCard(section); 
+      var courseDetail = this.constructCourseTitleOnCard(section);
       var meetingContainers = [];
       for (obj in section['meetings_sorted_time']) {
         var singleMeeting = document.createElement('div');
@@ -1217,8 +1189,8 @@ var DCS = {
           perMeeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
         perMeeting.className = "per_meeting text-small";
-        meetingContainers[meeting].appendChild(perMeeting); 
-        this.constructMeetingDetailsOnCard(meetingContainers[meeting], section['meetings_sorted_time'][meeting]); 
+        meetingContainers[meeting].appendChild(perMeeting);
+        this.constructMeetingDetailsOnCard(meetingContainers[meeting], section['meetings_sorted_time'][meeting]);
         courseDetail.appendChild(meetingContainers[meeting]);
         courseDetail.className = "overhead_container";
       }
@@ -1240,13 +1212,13 @@ var DCS = {
       }
       var optiontext = document.createTextNode(sectionText);
       option.appendChild(optiontext);
-      return (option); 
-    }, 
+      return (option);
+    },
     constructConflictDropDownOnDetailCard: function(section, container) {
       /* construct a whole section and append it to the right column
-      container */ 
+      container */
       var conflictContainer = document.createElement('div');
-      conflictContainer.className = 'padded_content_size_10'; 
+      conflictContainer.className = 'padded_content_size_10';
       var conflictSelections = document.createElement('select');
       conflictSelections.className = "taggedForprevious";
       var initialOption = document.createElement('option');
@@ -1258,7 +1230,7 @@ var DCS = {
         return(alternateSection['section'][0] === section['section'][0]);
       });
       for (altsection in filteredAltSections) {
-        var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]); 
+        var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]);
         conflictSelections.appendChild(option);
       }
       conflictContainer.appendChild(conflictSelections);
@@ -1279,8 +1251,8 @@ var DCS = {
         newSection['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
         newSection['alt_sections'].push(sectionInitial);
         DCS.schedule.added_sections.push(newSection);
-        var removeIndex = DCS.schedule.added_sections.map(function(item) { 
-          return item.id; 
+        var removeIndex = DCS.schedule.added_sections.map(function(item) {
+          return item.id;
         }).indexOf(previous);
         removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
         if(courseContainer.childNodes[0]) {
@@ -1301,10 +1273,10 @@ var DCS = {
         courseContainer.removeChild(courseContainer.childNodes[0]);
       var courseDetailContainer = this.constructDetailCard(section);
       courseContainer.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), courseContainer.childNodes[0]);
-      this.listenerForChangedClass(courseContainer); 
+      this.listenerForChangedClass(courseContainer);
     },
     chooseMeetingColor: function (meeting) {
-      /* choose the color of the meeting container */ 
+      /* choose the color of the meeting container */
       var meetingDiv = document.createElement('div');
       meetingDiv.className = 'meeting';
       if(meeting['type'] === 'LEC') {
@@ -1320,16 +1292,16 @@ var DCS = {
       if(meeting['alt_section']) {
         meetingDiv.className += ' alt_section';
       }
-      return (meetingDiv); 
-    }, 
+      return (meetingDiv);
+    },
     addMeetingsToContainer: function(meetings_container, day, sections, row_height) {
       for(var i = 0; i < sections.length; i++) {
         var section = sections[i]['section'];
         var meeting = sections[i]['meeting'];
         var z_index = sections[i]['z_index'];
         var meetingDuration = meeting['end_time_minutes'] - meeting['start_time_minutes'];
-        var meetingDiv = this.chooseMeetingColor(meeting); 
-        var ratioOfDurationToMinutes = (meetingDuration / this.PERIOD_MINUTES); 
+        var meetingDiv = this.chooseMeetingColor(meeting);
+        var ratioOfDurationToMinutes = (meetingDuration / this.PERIOD_MINUTES);
         meetingDiv.style.height = row_height * ratioOfDurationToMinutes + 'px';
         var num_cols = meeting['conflicts_by_day'][day].length + 1;
         meetingDiv.style.overflow = 'hidden';
@@ -1344,7 +1316,7 @@ var DCS = {
         meetingDiv.appendChild(meetingMeta);
         var meetingSection = document.createElement('p');
         meetingSection.className = 'meeting_section';
-        meetingSection.textContent = section['subject'] + ' '; 
+        meetingSection.textContent = section['subject'] + ' ';
         meetingSection.textContent += section['number'] + ' ' + section['section'];
         meetingMeta.appendChild(meetingSection);
         var meetingLocation = document.createElement('p');
@@ -1418,26 +1390,26 @@ var DCS = {
   },
   profile: {
     fetchCoursesTakenListAndAppendToDOM: function () {
-      /* fetch the array of courses taken */ 
+      /* fetch the array of courses taken */
       for (var p = 0; p < window.USER_META['majors'].length; p++) {
         var id = window.USER_META['majors'][p]['id'];
         var majorProgress = window.MAJOR_PROGRESS[id]['courses'];
         for (var i = 0; i < majorProgress.length; i++) {
           this.appendCourseToDom(majorProgress[i]);
-        } 
+        }
       }
     },
     appendCourseToDom: function (courseLiteral) {
       /* grunt method to append each course to
-      container */ 
-      var courseContainer = document.createElement('div'); 
-      courseContainer.className = 'course_container';  
-      var courseText = document.createElement('p'); 
+      container */
+      var courseContainer = document.createElement('div');
+      courseContainer.className = 'course_container';
+      var courseText = document.createElement('p');
       courseText.textContent = courseLiteral;
-      courseText.className = 'text-medium'; 
-      courseContainer.appendChild(courseText);  
+      courseText.className = 'text-medium';
+      courseContainer.appendChild(courseText);
       var course_list = document.getElementById('course_list');
-      course_list.appendChild(courseContainer); 
+      course_list.appendChild(courseContainer);
     },
     getData: function () {
       var p = 0;
@@ -1530,7 +1502,7 @@ var DCS = {
     },
     _init: function() {
       this.getData();
-      this.fetchCoursesTakenListAndAppendToDOM(); 
+      this.fetchCoursesTakenListAndAppendToDOM();
     }
   },
   transcript_upload: {

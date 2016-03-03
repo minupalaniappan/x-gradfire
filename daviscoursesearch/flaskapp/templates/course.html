@@ -1,5 +1,5 @@
 {% set page = 'course' %}
-{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 
@@ -104,21 +104,14 @@
     <p class = "header-medium padded_content inline-text">Sections</p>
     <p class = "text-medium inline-text" id = "storyline"></p>
     <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
-    <div class = "marginAlignAuto">
-        <div class = "threectable" id = "loadlecturewithinstructor"></div>
-        <div class = "threectable" id = "loaddiscussion"></div>
-        <div class = "threectable" id = "loadexternalsections">
+    <div id = "marginAlignAuto">
           <div id="section_card_template" style="display: none">
             {{ section_card({}) }}
           </div>
-          <div id = "section_list">
-            <ul>
-            </ul>
-          </div>
-        </div>
     </div>
   </div>
 </section>
+
 {% if course['live_enrollment'] or course['historical_enrollment'] %}
   <section id="enrollment">
     <div id = "enrollmentcontainer">
