@@ -400,6 +400,7 @@ var DCS = {
         var teacher = sections[i]['instructor'];
         for (var p = 0; p < sections[i]['meetings'].length; p++) {
           var meeting = sections[i]['meetings'][p];
+          meeting['days'] = this.mapDays(meeting['days']);
           if (!possibleMeetings.length) {
             possibleMeetings.push({
               'type': meeting['type'],
@@ -451,7 +452,6 @@ var DCS = {
     appendSortedMeetingList: function (meetingClicked, meetings) {
       var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
       var meetingObject = meetings[indexOfType+1];
-      console.log(meetingObject);
       var newMeetingID = meetingObject['type'];
       for (var i = indexOfType+1; i < meetings.length; i++) {
         if(document.getElementById(meetings[i]['type'])) {
@@ -521,7 +521,6 @@ var DCS = {
     },
     addMeetingToDOM: function (container, meeting) {
       var teacher = meeting['teacher'];
-      console.log(teacher);
       var cOfMeet = meeting['content'];
       var meetingBlock = document.createElement('div');
       var timeSpan = document.createElement('p');
@@ -555,6 +554,31 @@ var DCS = {
         DCS.course.meetingClickListener(this);
       }, false);
       container.appendChild(meetingBlock);
+    },
+    mapDays: function(days) {
+      days = days.map(function(obj){
+        switch(obj) {
+          case ('M'):
+            return ('Monday');
+            break;
+          case ('T'):
+            return ('Tuesday');
+            break;
+          case ('W'):
+            return ('Wednesday');
+            break;
+          case ('R'):
+            return ('Thursday');
+            break;
+          case ('F'):
+            return ('Friday');
+            break;
+          default:
+            return obj;
+            break;
+         }
+      });
+      return (days);
     },
     buildSortedMeetingList: function () {
       var meetings = this.fetchAllMeetings();

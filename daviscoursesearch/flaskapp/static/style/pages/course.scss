@@ -15,19 +15,19 @@
   overflow: hidden;
   padding: 5px 0px 10px 0px;
   #course-meta-details {
-    padding: 5px 0px 5px 0px; 
+    padding: 5px 0px 5px 0px;
     .text-large {
-      color: $uc-dark-header; 
+      color: $uc-dark-header;
     }
   }
   .text-medium {
-      color: $uc-light-header;  
+      color: $uc-light-header;
   }
   border-bottom: 1px solid $uc-light-sub;
 }
 #course_title {
   .header-large {
-    color: $uc-darkest; 
+    color: $uc-darkest;
   }
   * {
     display: inline-block
@@ -60,13 +60,13 @@
     p {
       display: inline-block;
       height: auto;
-      color: $uc-light-header; 
+      color: $uc-light-header;
     }
     padding-bottom: 5px;
   }
   div {
     text-align: center;
-    line-height: 1.5em; 
+    line-height: 1.5em;
   }
   .course_meta {
     display: inline-block;
@@ -85,12 +85,12 @@
       border-radius:20px;
     }
     .borderRadiusRightSide {
-      border-top-right-radius: 20px; 
-      border-bottom-right-radius: 20px; 
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
     }
     .borderRadiusLeftSide {
-      border-top-left-radius: 20px; 
-      border-bottom-left-radius: 20px; 
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
     }
   }
   padding: 6px 20px 5px 20px;
@@ -98,111 +98,112 @@
     .header-medium {
       color: $uc-dark-header;
       text-align: center;
-      padding: 15px 0px 15px 0px;  
+      padding: 15px 0px 15px 0px;
     }
-    padding-bottom: 0px; 
-    display: inline-block; 
-    @extend #course_info_container; 
+    padding-bottom: 0px;
+    display: inline-block;
+    @extend #course_info_container;
   }
-  
+
   #progression_graphs {
-    border-right: 1px solid $uc-light-sub; 
+    border-right: 1px solid $uc-light-sub;
     .singulargraph {
       .wrapfloat {
-        float: right; 
+        float: right;
         margin-right: -8px;
       }
       .text-medium {
-        display: inline-block; 
-        font-size: 13px; 
-        color: $uc-dark-header; 
-        padding: 0px 8px 0px 8px; 
+        display: inline-block;
+        font-size: 13px;
+        color: $uc-dark-header;
+        padding: 0px 8px 0px 8px;
       }
       .completedBar {
-        display: inline-block; 
-        padding: 4px 0px 4px 10px; 
+        display: inline-block;
+        padding: 4px 0px 4px 10px;
         background-color: $uc-blue;
       }
       .unitsAddedBar {
-        @extend .completedBar; 
-        background-color: $uc-green; 
+        @extend .completedBar;
+        background-color: $uc-green;
       }
       .unitsMin {
-        @extend .completedBar; 
-        background-color: $uc-light-header; 
+        @extend .completedBar;
+        background-color: $uc-light-header;
       }
-      padding: 10px 0px 20px 0px; 
-      border-top: 1px solid $uc-light-sub; 
+      padding: 10px 0px 20px 0px;
+      border-top: 1px solid $uc-light-sub;
     }
   }
 }
 #course_sections{
   #course_section_container {
     @extend #course_info_container;
-    margin: 0 auto;  
+    margin: 0 auto;
     width: 910px;
-    border: none; 
+    border: none;
   }
   .header-medium {
-    color: $uc-dark-header; 
+    color: $uc-dark-header;
   }
   .padded_content {
-    padding: 10px 0px 10px 0px; 
+    padding: 10px 0px 10px 0px;
   }
   #textToClear, #sectionTextToClear {
     text-align: center;
-    color: $uc-dark-header; 
-    padding: 40px 0px 40px 0px; 
+    color: $uc-dark-header;
+    padding: 40px 0px 40px 0px;
   }
   padding: 6px 20px 5px 20px;
   .threectable {
-    width: 300px; 
+    width: 300px;
     overflow: scroll;
-    display: inline-block; 
-    border: 1px solid $uc-light-sub; 
+    display: inline-block;
+    border: 1px solid $uc-light-sub;
     margin-right: -5px;
     vertical-align: middle;
-    height: 400px; 
+    height: 400px;
   }
   .lecturechild {
-    cursor: pointer; 
-    padding: 3px 10px 3px 10px;  
-    border-bottom: 1px solid $uc-light-sub; 
+    cursor: pointer;
+    padding: 3px 10px 3px 10px;
+    border-bottom: 1px solid $uc-light-sub;
+    list-style-type: none;
     p {
-      padding: 2px 0px 2px 0px; 
+      padding: 2px 0px 2px 0px;
     }
     .text-large {
-      color: $uc-dark-header; 
-      font-size: 15px; 
+      color: $uc-dark-header;
+      font-size: 14px;
     }
     .text-medium {
-      color: $uc-light-header; 
-      font-size: 14px; 
+      color: $uc-light-header;
+      font-size: 10px;
 
     }
     .text-small {
-      color: $uc-gray; 
-      font-size: 13px; 
+      color: $uc-gray;
+      font-size: 13px;
     }
     .text-italic {
-      color: $uc-dark-header; 
-      font-size: 12px; 
+      color: $uc-dark-header;
+      font-size: 12px;
     }
     .bordernone {
-      border-bottom: none; 
+      border-bottom: none;
     }
     span#colorAdd {
-      color: $uc-blue; 
-    } 
+      color: $uc-blue;
+    }
     span#colorDel {
-      color: $uc-red; 
+      color: $uc-red;
     }
     .section_add_delete {
       padding-bottom: 5px;
     }
     .section_meetings {
       li {
-        padding: 3px 0px 3px 0px; 
+        padding: 3px 0px 3px 0px;
       }
     }
   }
@@ -212,7 +213,7 @@
 }
 #enrollment{
   .header-medium {
-    padding: 20px 0px 20px 0px; 
+    padding: 20px 0px 20px 0px;
   }
   #enrollmentcontainer {
     padding: 0px 20px 0px 20px;
@@ -223,20 +224,20 @@
 #grades{
   padding: 6px 20px 5px 20px;
   #wrapcontainer {
-    border-bottom: 1px solid $uc-light-sub; 
+    border-bottom: 1px solid $uc-light-sub;
   }
   .header-medium {
-    color: $uc-dark-header; 
+    color: $uc-dark-header;
   }
   .selectform, #select_teacher_per_term_data, #per_term_data{
     width: 150px;
   }
   div.title_container {
-    text-align: center; 
-    padding: 10px 0px 10px 0px; 
+    text-align: center;
+    padding: 10px 0px 10px 0px;
   }
   .canvas_map, .canvas_map_2 {
-    width: 690px; 
+    width: 690px;
     margin: 0 auto;
   }
   .select_container {
