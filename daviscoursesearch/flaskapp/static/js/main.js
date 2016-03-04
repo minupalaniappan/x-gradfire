@@ -492,7 +492,7 @@ var DCS = {
       }
       var meetingsSorted = this.buildSortedMeetingList();
       var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
-      if (filteredList['obj']) {
+      if (filteredList && filteredList['obj']) {
         var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.createElement('div');
         columnContainer.id = filteredList['id'];
