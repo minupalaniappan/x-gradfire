@@ -94,8 +94,8 @@ def send_reset_email(email):
   message.set_html("""
     Someone has requested a password reset on Discourse for {}. If you did not do so, please ignore this email.
 
-    <a href="http://daviscourse.club:5000/reset_password?id={}&c={}">Click here to reset your password</a>
-    """.format(email, user_id, quote_plus(email, reset_code)))
+    <a href="https://ucdiscourse.com/reset_password?id={}&c={}">Click here to reset your password</a>
+    """.format(email, user_id, quote_plus(reset_code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
 
