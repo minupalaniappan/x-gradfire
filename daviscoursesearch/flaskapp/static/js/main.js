@@ -451,9 +451,12 @@ var DCS = {
     appendSortedMeetingList: function (meetingClicked, meetings) {
       var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
       var meetingObject = meetings[indexOfType+1];
+      console.log(meetingObject);
       var newMeetingID = meetingObject['type'];
-      if(document.getElementById(newMeetingID)) {
-        $(document.getElementById(newMeetingID)).remove();
+      for (var i = indexOfType+1; i < meetings.length; i++) {
+        if(document.getElementById(meetings[i]['type'])) {
+          $(document.getElementById(meetings[i]['type'])).remove();
+        }
       }
       var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
       var filteredList = [];
@@ -464,7 +467,7 @@ var DCS = {
           filteredList.push(childMeeting);
       }
       if(crnLength > 1) {
-        return (filteredList);
+        return ({'obj': filteredList, 'id': newMeetingID});
       } else {
         var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.createElement('div');
@@ -489,13 +492,13 @@ var DCS = {
       }
       var meetingsSorted = this.buildSortedMeetingList();
       var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
-      if (filteredList) {
+      if (filteredList['obj']) {
         var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.createElement('div');
-        columnContainer.id = e.getAttribute("data-type");
+        columnContainer.id = filteredList['id'];
         columnContainer.className = 'threectable';
-        for (var i = 0; i < filteredList.length; i++) {
-          this.addMeetingToDOM(columnContainer, filteredList[i]);
+        for (var i = 0; i < filteredList['obj'].length; i++) {
+          this.addMeetingToDOM(columnContainer, filteredList['obj'][i]);
         }
         sectionContainer.appendChild(columnContainer);
       }
