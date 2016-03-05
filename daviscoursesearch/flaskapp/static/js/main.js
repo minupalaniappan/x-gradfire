@@ -609,6 +609,10 @@ var DCS = {
         var columnContainer = document.createElement('div');
         columnContainer.className = 'threectable';
         columnContainer.id = columnContainerArray[i];
+        var detailText = document.createElement('p');
+        detailText.textContent = "Choose a " + columnContainerArray[i-1];
+        detailText.className = 'text-medium';
+        columnContainer.appendChild(detailText);
         sectionContainer.appendChild(columnContainer);
       }
     },
