@@ -1,6 +1,7 @@
 import base64
 from datetime import datetime
 from email.utils import parseaddr
+import hmac, hashlib
 import json
 import os
 import psycopg2
@@ -218,14 +219,14 @@ def get_all_users():
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, verified, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur.execute("""SELECT students.name, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
     LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, students.email, students.is_admin, students.verified""", (user_id,))
+    GROUP BY students.name, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
 
   row = cur.fetchone()
   try:
-    name, email, is_admin, verified, major_ids, major_names, major_variants = row
+    name, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
     major_ids = [mid for mid in major_ids if mid]
     major_names = [name for name in major_names if name]
     major_variants = [variant for variant in major_variants if variant]
@@ -240,7 +241,9 @@ def user_meta_by_id(user_id):
            'email': email,
            'is_admin': is_admin,
            'verified': verified,
-           'majors': majors
+           'majors': majors,
+           'signup_time': signup_time.strftime('%s'),
+           'intercom_hash': hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
           }
 
 def user_is_admin(user_id):
@@ -712,7 +715,7 @@ def handle_transcript(user_id, transcript_text):
       pass
   store_ge_progress(user_id)
 
-def credited_courses_for_user(user_id):
+def credited_courses_for_user(user_id): # TODO find occurances and change to expect 3-tuple
   """
   Returns list of tuple (subject, number) containing
   all completed and equivalent courses for provided user_id
