@@ -13,7 +13,7 @@ from ..models.models import CourseQuery
 from .utils import window
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
-from .course_utils import stringify_course_for_json, get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript
+from .course_utils import stringify_course_for_json, get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
@@ -260,6 +260,7 @@ def ge_area_progress(user_id):
       array_remove(array_agg(courses.term_month), NULL),
       array_remove(array_agg(courses.subject), NULL),
       array_remove(array_agg(courses.number), NULL),
+      array_remove(array_agg(courses.title_url_component), NULL),
       -- For course equivalences:
       array_remove(array_agg(sce.term_year), NULL),
       array_remove(array_agg(sce.term_month), NULL),
@@ -277,10 +278,24 @@ def ge_area_progress(user_id):
   area_totals = {area: {'units': 0, 'courses': []} for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
   for record in cur:
     (area, units,
-      course_years, course_months, course_subjects, course_numbers,
+      course_years, course_months, course_subjects, course_numbers, course_url_components,
       equiv_years, equiv_months, equiv_descriptions) = record
-    courses = equiv_descriptions + [' '.join(course_tuple) for course_tuple in zip(course_subjects, course_numbers)]
-    area_totals[area] = {'units': units, 'courses': courses}
+    course_tuples = zip(course_subjects, course_numbers, course_years, course_months,  course_url_components)
+    courses = [{'subject': subject,
+      'number': number,
+      'term_year': term_year,
+      'term_month': term_month,
+      'title_url_component': title_url_component}
+      for subject, number, term_year, term_month, title_url_component in course_tuples]
+
+    for course in courses:
+      try:
+        course['url'] = url_for_section(course)
+      except KeyError:
+        # Course is from transcript and does not have a url
+        pass
+
+    area_totals[area] = {'units': units, 'courses': courses, 'equivalences': equiv_descriptions}
 
   return area_totals
 

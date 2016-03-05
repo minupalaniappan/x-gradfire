@@ -11,6 +11,18 @@ import re
 import psycopg2
 import sys
 
+def url_for_section(section):
+  title = None
+  if section['subject'] == 'PHE' and section['number'] == '001':
+    title = section['title_url_component']
+
+  return url_for('course',
+    term_year=section['term_year'],
+    term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
+    subject=section['subject'],
+    number=section['number'],
+    title=title)
+
 def get_courses_by_instructor_id(instr_id):
   valid_term_months = ','.join([str(month) for month in const.VALID_SESSIONS.keys()])
   cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
@@ -134,16 +146,7 @@ def sections_for_query(query, *args, **kwargs):
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
     try:
-      title = None
-      if section['subject'] == 'PHE' and section['number'] == '001':
-        title = section['title_url_component']
-
-      section['url'] = url_for('course',
-        term_year=section['term_year'],
-        term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
-        subject=section['subject'],
-        number=section['number'],
-        title=title)
+      section['url'] = url_for_section(section)
     except RuntimeError:
       pass
 
