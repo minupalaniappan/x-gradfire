@@ -1,9 +1,12 @@
 import base64
 from datetime import datetime
 from email.utils import parseaddr
+import hmac, hashlib
 import json
 import os
 import psycopg2
+import psycopg2.extras
+
 import re
 import sendgrid
 from ...common import config, constants as const
@@ -218,14 +221,14 @@ def get_all_users():
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, verified, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur.execute("""SELECT students.name, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
     LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, students.email, students.is_admin, students.verified""", (user_id,))
+    GROUP BY students.name, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
 
   row = cur.fetchone()
   try:
-    name, email, is_admin, verified, major_ids, major_names, major_variants = row
+    name, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
     major_ids = [mid for mid in major_ids if mid]
     major_names = [name for name in major_names if name]
     major_variants = [variant for variant in major_variants if variant]
@@ -240,7 +243,9 @@ def user_meta_by_id(user_id):
            'email': email,
            'is_admin': is_admin,
            'verified': verified,
-           'majors': majors
+           'majors': majors,
+           'signup_time': signup_time.strftime('%s'),
+           'intercom_hash': hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
           }
 
 def user_is_admin(user_id):
@@ -726,6 +731,28 @@ def credited_courses_for_user(user_id):
   """, (user_id, user_id))
 
   return cur.fetchall()
+
+def completed_courses_and_urls(user_id):
+  completed_courses = list()
+
+  cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+  cur.execute("""SELECT term_year, term_month, subject, number, title_url_component FROM courses
+    JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s;""", (user_id,))
+  courses = cur.fetchall()
+  for course in courses:
+    completed_courses.append({
+      'course': '{} {}'.format(course['subject'], course['number'].lstrip('0')),
+      'url': url_for_section(course)
+    })
+
+  cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s", (user_id,))
+  for equivalence in cur.fetchall():
+    completed_courses.append({
+      'course': equivalence['description'],
+      'url': ''
+    })
+
+  return completed_courses
 
 def student_major_completion(user_id):
   user_meta = user_meta_by_id(user_id)
