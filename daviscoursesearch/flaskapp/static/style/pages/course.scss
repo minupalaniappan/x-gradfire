@@ -55,7 +55,6 @@
   display: table-cell;
   vertical-align: middle;
   padding: 0px 15px 0px 15px;
-  border-left: 1px solid $uc-light-sub;
   #prerequisites {
     p {
       display: inline-block;
@@ -208,7 +207,15 @@
     }
   }
   .sec_ctr {
+    p, ul {
+      padding-top: 5px;
+    }
+    width: 49%;
     padding: 5px 0px 5px 0px;
+  }
+  ul > li {
+    width: 180px;
+    display: inline-block;
   }
 }
 #enrollment{

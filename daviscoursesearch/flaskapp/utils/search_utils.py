@@ -48,7 +48,12 @@ def _course_query_for_search(search_query, tokens, instructors):
   if unmatched_keywords:
     query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
     query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
-    query.fields += ("(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', title, tsquery) ELSE title END) title_headline", "(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN ts_headline('english', description, tsquery) ELSE description END) desc_headline")
+    query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+      ts_headline('english', courses.title, tsquery)
+      ELSE courses.title END) title_headline""",
+      """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+        ts_headline('english', courses.description, tsquery)
+        ELSE courses.description END) desc_headline""")
     ordering = [('rank', True)] + query.order_by
 
   if len(instructors) == 1:
@@ -237,8 +242,9 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
         AND sgp.is_complete = false
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
+  sql_query.where_conditions += (('from_transcript = false',),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
-  print(sql_query.sql_and_values())
+
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:

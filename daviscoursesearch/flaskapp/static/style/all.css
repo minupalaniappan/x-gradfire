@@ -327,12 +327,11 @@ input[type="submit"] {
 
 .logopt1 {
   font-family: LogoRegular;
-  font-size: 23px;
+  font-size: 25px;
   color: #1F1F1F; }
 
 .logopt2 {
   font-family: LogoBold;
-  font-size: 23px;
   color: #5AA3E8; }
 
 .header-large {
@@ -618,10 +617,6 @@ footer {
 
 #page_index header {
   display: none; }
-#page_index .logopt1 {
-  font-family: Light; }
-#page_index .logopt2 {
-  font-family: Semibold; }
 #page_index #herobanner {
   max-width: 1180px;
   margin: 0 auto;
@@ -846,7 +841,6 @@ footer {
   display: table-cell;
   vertical-align: middle;
   padding: 0px 15px 0px 15px;
-  border-left: 1px solid #EBEBEB;
   height: 100%;
   width: 100%;
   box-sizing: border-box;
@@ -957,7 +951,13 @@ footer {
     #course_sections .lecturechild .section_meetings li {
       padding: 3px 0px 3px 0px; }
   #course_sections .sec_ctr {
+    width: 49%;
     padding: 5px 0px 5px 0px; }
+    #course_sections .sec_ctr p, #course_sections .sec_ctr ul {
+      padding-top: 5px; }
+  #course_sections ul > li {
+    width: 180px;
+    display: inline-block; }
 
 #enrollment {
   padding: 8px 0px 8px 0px;
@@ -1075,10 +1075,19 @@ footer {
     #progress_card .subject_card canvas, #progress_card .subject_card .data_section {
       display: inline-block;
       vertical-align: middle; }
+      #progress_card .subject_card canvas .viewbtn, #progress_card .subject_card .data_section .viewbtn {
+        border-radius: 2px;
+        background-color: #5AA3E8;
+        color: white;
+        font-family: Semibold;
+        padding: 4px 8px 4px 8px;
+        border: none;
+        margin-top: 5px; }
       #progress_card .subject_card canvas .header-medium, #progress_card .subject_card .data_section .header-medium {
         text-decoration: underline; }
       #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
-        display: block; }
+        display: block;
+        padding: 2px 0px 2px 0px; }
     #progress_card .subject_card .complete {
       color: #3FBF41; }
     #progress_card .subject_card .not_complete {

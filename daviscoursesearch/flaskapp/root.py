@@ -354,8 +354,9 @@ def course_url_for_section(section):
         subject=section['subject'],
         number=section['number'])
 
-@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>')
-def course(term_year=None, term_session=None, subject=None, number=None):
+@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>', defaults={'title': None})
+@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>/<title>')
+def course(term_year=None, term_session=None, subject=None, number=None, title=None):
     term_month=None
     try:
         term_month = const.TERM_MONTH_BY_SESSION[term_session]
@@ -364,7 +365,7 @@ def course(term_year=None, term_session=None, subject=None, number=None):
         pass
 
     context = template_context(term_year=term_year, term_month=term_month)
-    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper())
+    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
     if not course_detail:
         return abort(404)
 

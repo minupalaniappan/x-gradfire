@@ -37,6 +37,16 @@
     width: 320px;
     display: inline-block;
     canvas, .data_section {
+      .viewbtn
+      {
+        border-radius: 2px;
+        background-color: $uc-blue;
+        color: white;
+        font-family: Semibold;
+        padding: 4px 8px 4px 8px;
+        border: none;
+        margin-top: 5px;
+      }
       .header-medium {
         text-decoration: underline;
       }
@@ -44,6 +54,7 @@
       vertical-align: middle;
       p {
         display: block;
+        padding: 2px 0px 2px 0px;
       }
     }
     .complete {

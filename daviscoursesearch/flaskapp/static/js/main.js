@@ -1,10 +1,5 @@
 var DCS = {
   common: {
-    TERM_SESSION_BY_MONTH: {
-      1: 'Winter',
-      3: 'Spring',
-      10: 'Fall'
-    },
     refreshWithNewParam: function(key, value) {
       var params = DCS.common.getUrlParameters();
       params[key] = value;
@@ -63,8 +58,7 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
       for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block");
-        spanTagID = spanTagID.querySelector("#dropdownchange").getAttribute("data-courseid");
+        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
         if(courseID == spanTagID) {
           document.getElementsByClassName('wrapper-block')[i].remove();
         }
@@ -80,11 +74,10 @@ var DCS = {
       textOfAddedClasses.textContent = totalClasses.toString();
       this.parentNode.parentNode.style.display = 'none';
       //courseObject Deletion
-      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-medium');
+      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
       for (var i = 0; i < arrayOfSections.length; i++) {
         if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
-          var delBTN = document.getElementsByClassName('update_added_courses del_course_btn text-medium')[i]
-          DCS.common.delCourse(delBTN.getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(delBTN));
+          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i]));
         }
       }
       //scheduleObject Deletion
@@ -95,8 +88,7 @@ var DCS = {
             var previous = parseInt(metaDataOfSectionCourseID);
             var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
             DCS.common.delCourse(previous);
-            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; })
-            removeIndex = removeIndex.indexOf(previous);
+            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
             removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
             if(parseInt(DCS.schedule.added_sections.length) == 0) {
               DCS.common.presentDefaultScreen();
@@ -358,19 +350,19 @@ var DCS = {
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
     build_section_card: function(section) {
-      var sectionTemplate = document.getElementById('section_card_template');
-      var sectionCardItem = sectionTemplate.getElementsByTagName('li')[0].cloneNode(true);
+      var section_template = document.getElementById('section_card_template');
+      var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
 
-      sectionCardItem.getElementsByClassName('section_code')[0].innerText = "Section: " + section['section'];
+      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'];
       sectionCardItem.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
-      sectionCardItem.getElementsByClassName('section_instructor')[0].innerText = "Taught by: " + section['instructor'];
+      sectionCardItem.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
 
       var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
         var meeting_item = document.createElement('li');
-        meeting_item.className = 'text-italic bordernone';
-        meeting_item.innerText = meeting['type'] + ' ' + meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        meeting_item.className = 'text-small';
+        meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meetings_list.appendChild(meeting_item);
       }
 
@@ -641,8 +633,20 @@ var DCS = {
     initialpopulateTeacher: function() {
       var selection_list = [];
       for(var p = 0; p < window.COURSE['grades'].length; p++){
-        var instructor = window.COURSE['grades'][p]['instructor'];
-        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", instructor).text(instructor));
+        if (!selection_list.length){
+          selection_list.push(window.COURSE['grades'][p]['instructor']);
+        } else {
+            if (selection_list.indexOf(window.COURSE['grades'][p]['instructor']) == -1) {
+              selection_list.push(window.COURSE['grades'][p]['instructor']);
+            }
+        }
+      }
+      for (teacher in selection_list) {
+        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", selection_list[teacher]).text(selection_list[teacher]));
+      }
+      selection_list = [];
+      if(!$('#select_teacher_per_term_data').children('option').length){
+        $("#instructor_analytics").hide();
       }
     },
     populateTeacher: function() {
@@ -653,8 +657,22 @@ var DCS = {
         for (grade in window.COURSE['grades']) {
           if(window.COURSE['grades'][grade]['instructor'] === instructor){
             var quarter_grade = window.COURSE['grades'][grade];
-            var term_session = DCS.common.TERM_SESSION_BY_MONTH[quarter_grade['term_month']];
-            $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_session + ", " + quarter_grade['term_year']));
+            var term_name = "";
+            switch(quarter_grade['term_month']) {
+              case 10:
+                term_name = "Fall";
+                break;
+              case 1:
+                term_name = "Winter";
+                break;
+              case 3:
+                term_name ="Spring";
+                break;
+              default:
+                term_name = null;
+                break;
+            }
+            $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
             for (section_grade in window.COURSE['grades']){
               if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
                 this.populateTerm();
@@ -671,85 +689,83 @@ var DCS = {
 
     },
     populateTerm: function() {
+      var flag = true;
       $('#grade_spread').empty();
       var instructor = $("select[name='historical_data_seperate']").find('option:selected').text();
       var term = $("select[name='fetch_per_term_data']").find('option:selected');
       if(term === "NO DATA"){
         $('#grade_spread').append("<p>No data, sorry!</p>");
+      } else {
+        for (section_grade in window.COURSE['grades']){
+          if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
+              flag = false;
+          }
+        }
       }
-      this.displayGradeChartforSelectedProfessor();
+      this.loadGraph();
     },
-    displayGradeChartforSelectedProfessor: function() {
+    loadGraph: function() {
         $('#display_grade_spread').remove();
         $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
-        var term_month = parseInt(term_spec.val());
-        var year = parseInt(term_spec.text().substring(term_spec.text().length-4, term_spec.text().length));
-        var grades_for_instructor = window.COURSE['grades'].filter(function(grades) {
-          return (grades['instructor'] === instructor
-            && term_month === grades['term_month']
-            && year === grades['term_year']);
-        })[0];
+        var term = term_spec.val();
+        var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
+        for (grade_spread in window.COURSE['grades']){
+          if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
+              var grade_letters = window.COURSE['grades'][grade_spread]['letters'];
+              var bar_chart_data = {
+                labels : grade_letters,
+                datasets : [
+                  {
+                    fillColor : "rgba(18, 149, 216, 0.1)" ,
+                    strokeColor : "rgba(220,220,220,0.8)",
+                    highlightFill: "rgba(220,220,220,0.75)",
+                    highlightStroke: "rgba(220,220,220,1)",
+                    data : window.COURSE['grades'][grade_spread]['distributions']
+                  },
+                ],
+                highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
+              };
+              var ctx = $("#display_grade_spread").get(0).getContext("2d");
+              Chart.defaults.global.scaleLabel = "   <%=value%>";
 
-        var grade_letters = grades_for_instructor['letters'];
-        var bar_chart_data = {
-          labels : grade_letters,
-          datasets : [
-            {
-              fillColor : "#5AA3E8" ,
-              strokeColor : "",
-              highlightFill: "#1e7dd7",
-              highlightStroke: "",
-              data : grades_for_instructor['distributions'],
-            },
-          ],
-          highlightLetterIdx: grades_for_instructor['letters'].indexOf(grades_for_instructor['avg_letter_grade'])
-        };
-        var ctx = $("#display_grade_spread").get(0).getContext("2d");
-        var totalStudents = window.COURSE['total_available_seats'];
-        var finalspread = new Chart(ctx).Bar(bar_chart_data, {
-          responsive : true,
-          scaleLabel: "<%=value%>%",
-          barStrokeWidth: 1,
-          tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
-        });
-        var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
-        if(avg_bar_idx in finalspread.datasets[0].bars) {
-          finalspread.datasets[0].bars[avg_bar_idx].fillColor = "#86DB5E";
-          finalspread.datasets[0].bars[avg_bar_idx].highlightFill = "#5bc12b";
-          finalspread.datasets[0].bars[avg_bar_idx].label = "Avg: " + finalspread.datasets[0].bars[avg_bar_idx].label;
-          finalspread.update();
-        }
-    },
-    defineEnrollmentChartType: function() {
-      Chart.types.Line.extend({
-        name: "EnrollmentLine",
-        draw: function() {
-          Chart.types.Line.prototype.draw.apply(this, arguments);
-          var x_0 = this.scale.xScalePaddingLeft;
-          var text_x_0 = this.scale.width - 10;
-          var y_0 = this.scale.calculateY(this.options.max_enrollment);
-          this.chart.ctx.fillStyle = '#3f5464';
-          this.chart.ctx.font = this.scale.font;
-          this.chart.ctx.textAlign = 'right';
-          this.chart.ctx.textBaseline = 'bottom';
-          var text = 'Max';
-          if(this.options.waitlist_length != 0) {
-            text = this.options.waitlist_length + ' on waitlist';
+              var finalspread = new Chart(ctx).Bar(bar_chart_data, {
+                responsive : true,
+                scaleLabel: "<%=value%>%",
+                barStrokeWidth: 1
+              });
+              var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
+              if(avg_bar_idx in finalspread.datasets[0].bars) {
+                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
+                finalspread.update();
+              }
+              $(".canvas_map_2").empty();
+              for (distrib_idx in window.COURSE['grades'][grade_spread]['distributions']) {
+                var letter = window.COURSE['grades'][grade_spread]['letters'][distrib_idx];
+                var indefinite_article = 'a';
+                if(letter.charAt(0) in DCS.common.indefiniteArticleByLetter) {
+                  indefinite_article = DCS.common.indefiniteArticleByLetter[letter.charAt(0)];
+                }
+
+                $(".canvas_map_2").append("<p class = 'text-medium'>"
+                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx])
+                  + " students got " + indefinite_article + " "
+                  + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
+              }
           }
-          this.chart.ctx.fillText(text, text_x_0, y_0 );
-          this.chart.ctx.lineWidth = this.scale.gridLineWidth;
-          this.chart.ctx.strokeStyle = 'rgba(18, 149, 216, 0.5)';
-          this.chart.ctx.beginPath();
-          this.chart.ctx.moveTo(x_0, y_0);
-          this.chart.ctx.lineTo(this.scale.width, y_0);
-          this.chart.ctx.stroke();
-          this.chart.ctx.closePath();
         }
-      });
     },
-    setupEnrollment: function(canvas, enrollment_samples) {
+    setupEnrollment: function() {
+      var enrollment_samples = window.COURSE['live_enrollment'];
+      if(window.COURSE['live_enrollment'].length == 0) {
+        if(window.COURSE['historical_enrollment'].length == 0){
+          return;
+        }
+        else {
+          enrollment_samples = window.COURSE['historical_enrollment']['samples'];
+        }
+      }
       var times_formatted = enrollment_samples.map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
         return date.toLocaleDateString();
@@ -786,6 +802,7 @@ var DCS = {
           }
         ]
       };
+
       var enrollment_canvas = document.getElementById('enrollment_canvas');
       var ctx = enrollment_canvas.getContext("2d");
       Chart.defaults.global.scaleLabel = "   <%=value%>";
@@ -816,8 +833,6 @@ var DCS = {
         }
       });
       var steps = 10;
-
-      this.defineEnrollmentChartType();
       window.enrollment_chart = new Chart(ctx).EnrollmentLine(line_chart_data, {
         max_enrollment: window.COURSE['total_max_enrollment'],
         waitlist_length: window.COURSE['total_waitlist_length'],
@@ -844,18 +859,11 @@ var DCS = {
       this.loadCourseProgression();
       this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
-      var enrollment_samples = window.COURSE['live_enrollment'];
-
-      if(window.COURSE['live_enrollment'].length == 0) {
-        if(window.COURSE['historical_enrollment'].length != 0){
-          enrollment_samples = window.COURSE['historical_enrollment']['samples'];
-        }
-      }
-      if(enrollment_samples.length) {
-        this.setupEnrollment(document.getElementById('enrollment_canvas'), enrollment_samples);
-      }
+      this.setupEnrollment();
       this.initialpopulateTeacher();
-      this.populateTeacher();
+      if($("#instructor_analytics").css('display') != 'none') {
+        this.populateTeacher();
+      }
       this.patch_css();
       $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
@@ -922,12 +930,12 @@ var DCS = {
     }
   },
   schedule: {
-    sectionHasMeeting: function(section, altMeeting) { //check if the section contains a specific meeting
+    sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
-        var meeting2 = section['meetings'][idx];
-        delete meeting2['conflicts_by_day'];
-        delete meeting2['offset'];
-        if(JSON.stringify(altMeeting) == JSON.stringify(meeting2)) {
+        var meeting_2 = section['meetings'][idx];
+        delete meeting_2['conflicts_by_day'];
+        delete meeting_2['offset'];
+        if(JSON.stringify(alt_meeting) == JSON.stringify(meeting_2)) {
           return true;
         }
       }
@@ -948,6 +956,7 @@ var DCS = {
         var cur_section = DCS.schedule.added_sections.filter(function(section) {
           return section['id'] == current_section['id'];
         })[0];
+
         cur_section['alt_sections'][idx]['unique_meetings'] = unique_meetings;
       }
     },
@@ -1240,15 +1249,15 @@ var DCS = {
       var courseDetail = this.constructCourseTitleOnCard(section);
       var meetingContainers = [];
       for (obj in section['meetings_sorted_time']) {
-        var singleMeeting = document.createElement('div');
-        singleMeeting.style.display = "block";
-        meetingContainers.push(singleMeeting);
+        var single_meeting = document.createElement('div');
+        single_meeting.style.display = "block";
+        meeting_containers.push(single_meeting);
       }
-      for (meeting in meetingContainers) {
-        var perMeeting = document.createElement('p');
-        perMeeting.textContent = section['meetings_sorted_time'][meeting]['type'];
+      for (meeting in meeting_containers) {
+        var per_meeting = document.createElement('p');
+        per_meeting.textContent = section['meetings_sorted_time'][meeting]['type'];
         for (day in section['meetings_sorted_time'][meeting]['days']) {
-          perMeeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
+          per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
         perMeeting.className = "per_meeting text-small";
         meetingContainers[meeting].appendChild(perMeeting);
@@ -1256,7 +1265,7 @@ var DCS = {
         courseDetail.appendChild(meetingContainers[meeting]);
         courseDetail.className = "overhead_container";
       }
-      return (courseDetail);
+      return (course_detail);
     },
     addOptionsToDifferentSections: function (section) {
       /* compare sections and eliminate the overlaps. Once eliminated, append to the select
@@ -1295,8 +1304,8 @@ var DCS = {
         var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]);
         conflictSelections.appendChild(option);
       }
-      conflictContainer.appendChild(conflictSelections);
-      container.appendChild(conflictContainer);
+      conflictcontainer.appendChild(conflictselections);
+      container.appendChild(conflictcontainer);
       return (container);
     },
     listenerForChangedClass: function (courseContainer) {
@@ -1328,11 +1337,11 @@ var DCS = {
     },
     onMeetingClick: function(e) {
       var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id);
-      var sectionID = parseInt(e.target.parentNode.dataset.section_id);
-      DCS.schedule.highlightClass(sectionID, document.getElementById("uniqueFlagger"));
-      var courseContainer = document.getElementById("coursedetail");
-      if(courseContainer.childNodes[0] && courseContainer.childNodes[0].id !== 'uniqueFlagger')
-        courseContainer.removeChild(courseContainer.childNodes[0]);
+      var section_id = parseInt(e.target.parentNode.dataset.section_id);
+      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));
+      var course_container = document.getElementById("coursedetail");
+      if(course_container.childNodes[0] && course_container.childNodes[0].id !== 'uniqueFlagger')
+        course_container.removeChild(course_container.childNodes[0]);
       var courseDetailContainer = this.constructDetailCard(section);
       courseContainer.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), courseContainer.childNodes[0]);
       this.listenerForChangedClass(courseContainer);
@@ -1384,43 +1393,45 @@ var DCS = {
         var meetingLocation = document.createElement('p');
         meetingLocation.className = 'meeting_location';
         if(meeting['location'] != 'None') {
-          meetingLocation.textContent = meeting['location'];
+          meeting_location.textContent = meeting['location'];
         }
-        meetings_container.appendChild(meetingDiv);
+        meetings_container.appendChild(meeting_div);
       }
     },
     numericalSort: function(a, b) {
       return a - b;
     },
-    populateSchedule: function(sectionByTimeAndDay) {
-      var scheduleTable = document.getElementById('schedule_table');
-      var rowCount = scheduleTable['rows'].length;
-      for(var i = 0; i < rowCount; i++) {
-        scheduleTable.deleteRow(0);
+    populateSchedule: function(sections_by_time_and_day) {
+      var schedule_table = document.getElementById('schedule_table');
+      var row_count = schedule_table['rows'].length;
+      for(var i = 0; i < row_count; i++) {
+        schedule_table.deleteRow(0);
       }
-      Object.keys(sectionByTimeAndDay).sort(this.numericalSort).forEach(function(time) {
-        var sectionsByDay = sectionByTimeAndDay[time]['sections_by_day'];
-        var timeStr = sectionByTimeAndDay[time]['time_frmt'];
+      Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
+        var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
+        var time_str = sections_by_time_and_day[time]['time_frmt'];
         var row = document.createElement('tr');
-        scheduleTable.appendChild(row);
+        schedule_table.appendChild(row);
 
-        var timeCell = document.createElement('td');
-        timeCell.className = 'time_cell';
-        if(time % (2*window.PERIOD_MINUTES) == 0)
-          timeCell.textContent = timeStr;
-        row.appendChild(timeCell);
-        rowHeight = $(timeCell).outerHeight();
+        var time_cell = document.createElement('td');
+        time_cell.className = 'time_cell';
+        if(time % (2*window.PERIOD_MINUTES) == 0) {
+          time_cell.textContent = time_str;
+        } else {
+        }
+        row.appendChild(time_cell);
+        row_height = $(time_cell).outerHeight();
 
         for(var j = 0; j < window.DAYS.length; j++) {
           var day = window.DAYS[j];
-          var localMeetings = sectionsByDay[day]['sections'];
-          var meetingCell = document.createElement('td');
-          meetingCell.className = 'meeting_cell';
-          var meetingsContainer = document.createElement('div');
-          meetingsContainer.className = 'meetings_container';
-          meetingCell.appendChild(meetingsContainer);
-          row.appendChild(meetingCell);
-          this.addMeetingsToContainer(meetingsContainer, day, localMeetings, rowHeight);
+          var local_meetings = sections_by_day[day]['sections'];
+          var meeting_cell = document.createElement('td');
+          meeting_cell.className = 'meeting_cell';
+          var meetings_container = document.createElement('div');
+          meetings_container.className = 'meetings_container';
+          meeting_cell.appendChild(meetings_container);
+          row.appendChild(meeting_cell);
+          this.addMeetingsToContainer(meetings_container, day, local_meetings, row_height);
         }
       }.bind(this));
     },
@@ -1429,8 +1440,8 @@ var DCS = {
         container.childNodes[i].style.backgroundColor = "";
       }
       if (courseID) {
-        var selectedElement = $("[courseID=" + courseID + "]").get()[0];
-        selectedElement.style.backgroundColor = "#C4F0FF";
+        var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
+        SelectedElement.style.backgroundColor = "#C4F0FF";
       }
     },
     /*  COME HERE  */
@@ -1451,6 +1462,32 @@ var DCS = {
     }
   },
   profile: {
+    constructGEprogressMap: function () {
+      var cards = document.getElementsByClassName('subject_card');
+      for (var i = 0; i < window.GE_PROGRESS.length; i++) {
+        var card = Array.prototype.map.call(cards, function(obj, index) {
+           if(obj.getAttribute("data-ge") === window.GE_PROGRESS[i][0].replace(/\s/g, '')) {
+            ind = index;
+            return (obj);
+           }
+        })[ind];
+        if (card && window.GE_PROGRESS[i][1]['courses'].length) {
+          var viewBTN = document.createElement('button');
+          viewBTN.id = i;
+          viewBTN.addEventListener("click", function() {
+            DCS.profile.loadSpecificClasses(this, window.GE_PROGRESS[this.getAttribute('id')][1]['courses']);
+          }, false);
+          var btnText = document.createElement('p');
+          btnText.textContent = 'View classes (' + window.GE_PROGRESS[i][1]['courses'].length +')';
+          viewBTN.appendChild(btnText);
+          viewBTN.className = 'viewbtn';
+          card.childNodes[1].appendChild(viewBTN);
+        }
+      }
+    },
+    loadSpecificClasses: function (e, domcourse) {
+      console.log(domcourse);
+    },
     fetchCoursesTakenListAndAppendToDOM: function () {
       /* fetch the array of courses taken */
       for (var p = 0; p < window.USER_META['majors'].length; p++) {
@@ -1484,7 +1521,9 @@ var DCS = {
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), DCS.common.searchUrlForText(name));
+          var url = DCS.common.searchUrlForText(name);
+          url = url + '&ud=0';
+          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url);
       }
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion, url) {
@@ -1537,7 +1576,8 @@ var DCS = {
       if(name === "American Cultures, Governance & History") {
         name_style = 'font-size: 8px';
       }
-      var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
+      name = name.replace(/\s/g, '');
+      var card_html =  "<div class = 'subject_card' data-ge="+ name +"><canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
       if(url) {
         card_html += '<a href="' + url + '">';
@@ -1547,11 +1587,10 @@ var DCS = {
         card_html += "</a>";
       }
       if(units_min != 0) {
-        card_html += "<p class = 'text-medium'>You are "+ completion +"% done</p>";
-        if(completion === 100) {
-          $('#'+id+'.data_section').append("<p class = 'text-medium complete' style = 'color: #3FBF41'>Completed</p>");
+        if(completion == 100) {
+          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #3FBF41'>You are "+ completion +"% done</p>";
         } else {
-          $('#'+id+'.data_section').append("<p class = 'text-medium not_complete' style = 'color: #CC2543'>Not Completed</p>");
+          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #CC2543'>You are "+ completion +"% done</p>";
         }
       }
       else {
@@ -1564,6 +1603,7 @@ var DCS = {
     },
     _init: function() {
       this.getData();
+      this.constructGEprogressMap();
       this.fetchCoursesTakenListAndAppendToDOM();
     }
   },
@@ -1585,11 +1625,6 @@ var DCS = {
       update_btns[i].addEventListener('click', this.common.updatedDelCourses.bind(this));
     }
     var active_page = document.body.dataset.page;
-
-    if(typeof Chart != 'undefined') {
-          Chart.defaults.global.scaleLabel = "   <%=value%>"; // fixes y-axis label cutoff
-    }
-
     if(active_page in this) {
       this.common.headerDropdown();
       this[active_page]._init();
