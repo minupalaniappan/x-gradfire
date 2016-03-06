@@ -40,15 +40,17 @@
       .viewbtn
       {
         border-radius: 2px;
-        background-color: $uc-blue;
-        color: white;
-        font-family: Semibold;
-        padding: 4px 8px 4px 8px;
+        background-color: transparent;
+        color: $uc-dark-header;
+        font-family: Regular;
+        padding: 1px 3px 1px 3px;
         border: none;
+        border: 1px solid $uc-blue;
         margin-top: 5px;
       }
       .header-medium {
         text-decoration: underline;
+        color: $uc-dark-header;
       }
       display:inline-block;
       vertical-align: middle;

@@ -1478,7 +1478,7 @@ var DCS = {
             DCS.profile.loadSpecificClasses(this, window.GE_PROGRESS[this.getAttribute('id')][1]['courses']);
           }, false);
           var btnText = document.createElement('p');
-          btnText.textContent = 'View classes (' + window.GE_PROGRESS[i][1]['courses'].length +')';
+          btnText.textContent = 'Details';
           viewBTN.appendChild(btnText);
           viewBTN.className = 'viewbtn';
           card.childNodes[1].appendChild(viewBTN);
@@ -1486,7 +1486,47 @@ var DCS = {
       }
     },
     loadSpecificClasses: function (e, domcourse) {
-      console.log(domcourse);
+      var currentDOMs = document.getElementsByClassName('rightSideDrawer');
+      if(!currentDOMs.length) {
+        this.createContainerToParent(e, domcourse);
+      } else {
+        if(currentDOMs[0].id !== e.id) {
+          for (var i = 0; i < currentDOMs.length; i++) {
+            $(currentDOMs[i]).remove();
+          }
+          this.createContainerToParent(e, domcourse);
+        }
+        else {
+          for (var i = 0; i < currentDOMs.length; i++) {
+            $(currentDOMs[i]).remove();
+          }
+        }
+      }
+    },
+    createContainerToParent: function (e, domcourse) {
+      var drawer = document.createElement('div');
+      var parent = e.parentNode.parentNode;
+      drawer.className = 'rightSideDrawer';
+      drawer.id = e.id;
+      for (var i = 0; i < domcourse.length; i++) {
+        var courseObj = this.appendCourseToParent(domcourse[i]);
+        drawer.appendChild(courseObj);
+      }
+      parent.appendChild(drawer);
+    },
+    appendCourseToParent: function (courseObj) {
+      var courseContainer = document.createElement('div');
+      courseContainer.className = 'course_container';
+      var courseText = document.createElement('a');
+      var courseDescription = document.createElement('p');
+      courseText.textContent = courseObj['subject'] + " " + courseObj['number'];
+      courseText.href = courseObj['url'];
+      courseDescription.textContent = courseObj['title_url_component'];
+      courseText.className = 'text-medium linkCourse';
+      courseDescription.className = 'text-medium';
+      courseContainer.appendChild(courseText);
+      courseContainer.appendChild(courseDescription);
+      return (courseContainer);
     },
     fetchCoursesTakenListAndAppendToDOM: function () {
       /* fetch the array of courses taken */

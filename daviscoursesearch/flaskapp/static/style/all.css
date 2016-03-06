@@ -497,6 +497,29 @@ body {
 button {
   cursor: pointer; }
 
+.rightSideDrawer {
+  background-color: white;
+  border-radius: 2px;
+  border: 1px solid #EBEBEB;
+  padding: 10px;
+  height: 100px;
+  overflow: scroll;
+  position: absolute; }
+  .rightSideDrawer .linkCourse {
+    text-decoration: underline;
+    font-family: Semibold; }
+
+.rightSideDrawer:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: -10px;
+  left: 16px;
+  -moz-transform: rotate(-135deg);
+  -webkit-transform: rotate(-135deg); }
+
 .submit {
   border-radius: 2px;
   font-family: Regular;
@@ -1077,14 +1100,16 @@ footer {
       vertical-align: middle; }
       #progress_card .subject_card canvas .viewbtn, #progress_card .subject_card .data_section .viewbtn {
         border-radius: 2px;
-        background-color: #5AA3E8;
-        color: white;
-        font-family: Semibold;
-        padding: 4px 8px 4px 8px;
+        background-color: transparent;
+        color: #6E6E6E;
+        font-family: Regular;
+        padding: 1px 3px 1px 3px;
         border: none;
+        border: 1px solid #5AA3E8;
         margin-top: 5px; }
       #progress_card .subject_card canvas .header-medium, #progress_card .subject_card .data_section .header-medium {
-        text-decoration: underline; }
+        text-decoration: underline;
+        color: #6E6E6E; }
       #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
         display: block;
         padding: 2px 0px 2px 0px; }

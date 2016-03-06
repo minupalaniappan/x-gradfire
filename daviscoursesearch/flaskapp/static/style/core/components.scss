@@ -3,7 +3,31 @@ $header-height: 45px;
 $total-header-height: $header-height + 5;
 $page-left-padding: 10px;
 button {
-    cursor: pointer; 
+    cursor: pointer;
+}
+.rightSideDrawer {
+  background-color: white;
+  border-radius: 2px;
+  border: 1px solid $uc-light-sub;
+  padding: 10px;
+  height: 100px;
+  overflow: scroll;
+  position: absolute;
+  .linkCourse {
+    text-decoration: underline;
+    font-family: Semibold;
+  }
+}
+.rightSideDrawer:after {
+content: '';
+display: block;
+position: absolute;
+width: 20px;
+height: 20px;
+top: -10px;
+left: 16px;
+ -moz-transform:rotate(-135deg);
+  -webkit-transform:rotate(-135deg);
 }
 .submit {
     border-radius: 2px;
@@ -94,11 +118,11 @@ left: 16px;
   -webkit-transform:rotate(-135deg);
 }
 #signuprightalign, #loginrightalign {
-    width: 100px; 
-    border-radius: 3px; 
-    padding: 6px 9px 6px 9px; 
-    font-family: Semibold; 
-    font-size: 13px; 
+    width: 100px;
+    border-radius: 3px;
+    padding: 6px 9px 6px 9px;
+    font-family: Semibold;
+    font-size: 13px;
 }
 
 #page_index {
@@ -118,23 +142,23 @@ left: 16px;
         border-radius: 2px;
         cursor: pointer;
     }
-} 
+}
 
-/*INDEX PAGE*/ 
+/*INDEX PAGE*/
 .btnViewMode {
-    width: 200px; 
-    height: 40px; 
-    border-radius: 3px; 
-    border: none; 
+    width: 200px;
+    height: 40px;
+    border-radius: 3px;
+    border: none;
 }
 #createaccountbanner {
     button {
-        width: 200px; 
-        padding: 10px 0px 10px 0px; 
+        width: 200px;
+        padding: 10px 0px 10px 0px;
         border: none;
-        border-radius: 3px; 
+        border-radius: 3px;
         p {
-            font-size: 20px; 
+            font-size: 20px;
         }
     }
 }
