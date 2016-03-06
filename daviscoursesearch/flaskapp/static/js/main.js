@@ -1523,7 +1523,7 @@ var DCS = {
         courseText = document.createElement('a');
         courseText.href = courseObj['url'];
       } else {
-        courseText = document.createElement('span');
+        courseText = document.createElement('p');
       }
       courseText.textContent = courseObj['description'];
       courseText.className = 'text-medium linkCourse';
