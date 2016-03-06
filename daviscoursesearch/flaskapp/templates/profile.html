@@ -29,10 +29,22 @@
   <section id = "progress_card">
   </section>
   <section class = "list_block">
-    <div id = "course_list">
+    <div class = "course_list" id = "core">
       <div id = "course_header">
-        <p class = "header-large">Courses you've taken</p>
+        <p class = "header-large">Core classes you've taken</p>
       </div>
+    </div>
+  </section>
+  <section class = "list_block">
+    <div class = "course_list" id = "total">
+      <div id = "course_header">
+        <p class = "header-large">All courses</p>
+      </div>
+      {% for course in completed_courses %}
+        <div class = 'course_container'>
+          <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+        </div>
+      {% endfor %}
     </div>
   </section>
 </div>

@@ -1539,11 +1539,12 @@ var DCS = {
       container */
       var courseContainer = document.createElement('div');
       courseContainer.className = 'course_container';
-      var courseText = document.createElement('p');
-      courseText.textContent = courseLiteral;
+      var courseText = document.createElement('a');
+      courseText.textContent = courseLiteral['course'];
+      courseText.href = courseLiteral['url'];
       courseText.className = 'text-medium';
       courseContainer.appendChild(courseText);
-      var course_list = document.getElementById('course_list');
+      var course_list = document.getElementById('core');
       course_list.appendChild(courseContainer);
     },
     getData: function () {

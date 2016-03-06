@@ -1117,27 +1117,29 @@ footer {
 
 .list_block {
   display: inline-block;
-  width: 400px;
+  width: 490px;
   height: 300px;
   overflow: scroll;
   border-bottom: 1px solid #B0B0B0;
   padding: 10px 0px 0px 0px; }
-  .list_block #course_list #course_header {
+  .list_block .course_list #course_header, .list_block .course_container #course_header {
     padding: 8px 0px 8px 10px;
     border: 1px solid #B0B0B0;
     background-color: white; }
-    .list_block #course_list #course_header p {
+    .list_block .course_list #course_header p, .list_block .course_container #course_header p {
       font-size: 14px;
       color: black; }
-  .list_block #course_list .course_container {
+  .list_block .course_container {
     padding: 10px 5px 5px 10px;
     border-right: 1px solid #B0B0B0;
-    border-left: 1px solid #B0B0B0; }
-    .list_block #course_list .course_container p {
+    border-left: 1px solid #B0B0B0;
+    border-bottom: 1px solid #EBEBEB; }
+    .list_block .course_container a {
       font-size: 14px;
       color: #6E6E6E;
-      border-bottom: 1px solid #D1D1D1;
-      padding-bottom: 15px; }
+      padding-bottom: 15px;
+      text-decoration: underline;
+      font-family: Semibold; }
 
 #main_form {
   width: 500px;

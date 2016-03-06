@@ -74,12 +74,12 @@
 }
 .list_block {
   display: inline-block;
-  width: 400px;
+  width: 490px;
   height: 300px;
   overflow: scroll;
   border-bottom: 1px solid $uc-light-header;
   padding: 10px 0px 0px 0px;
-  #course_list {
+  .course_list {
     #course_header {
       padding: 8px 0px 8px 10px;
       border: 1px solid $uc-light-header;
@@ -89,18 +89,19 @@
         color: black;
       }
     }
-    .course_container {
-      @extend #course_list;
+  }
+  .course_container {
+      @extend .course_list;
       padding: 10px 5px 5px 10px;
       border-right: 1px solid $uc-light-header;
       border-left: 1px solid $uc-light-header;
-
-      p {
+      border-bottom: 1px solid $uc-light-sub;
+      a {
         font-size: 14px;
         color: $uc-dark-header;
-        border-bottom: 1px solid $uc-sub-light;
         padding-bottom: 15px;
+        text-decoration: underline;
+        font-family: Semibold;
       }
-    }
   }
 }
