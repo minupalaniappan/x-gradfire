@@ -25,6 +25,10 @@
     }
   }
 }
+.dropdownDivider {
+  padding: 5px 0px 5px 0px;
+  border-bottom: 1px solid $uc-light-sub;
+}
 #progress_card {
   width: 1000px;
   padding: 10px 0px 10px 0px;

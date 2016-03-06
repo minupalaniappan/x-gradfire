@@ -1516,7 +1516,7 @@ var DCS = {
     },
     appendCourseToParent: function (courseObj) {
       var courseContainer = document.createElement('div');
-      courseContainer.className = 'course_container';
+      courseContainer.className = 'course_container dropdownDivider';
       var courseText;
 
       if(courseObj['url']) {
@@ -1529,29 +1529,6 @@ var DCS = {
       courseText.className = 'text-medium linkCourse';
       courseContainer.appendChild(courseText);
       return (courseContainer);
-    },
-    fetchCoursesTakenListAndAppendToDOM: function () {
-      /* fetch the array of courses taken */
-      for (var p = 0; p < window.USER_META['majors'].length; p++) {
-        var id = window.USER_META['majors'][p]['id'];
-        var majorProgress = window.MAJOR_PROGRESS[id]['courses'];
-        for (var i = 0; i < majorProgress.length; i++) {
-          this.appendCourseToDom(majorProgress[i]);
-        }
-      }
-    },
-    appendCourseToDom: function (courseLiteral) {
-      /* grunt method to append each course to
-      container */
-      var courseContainer = document.createElement('div');
-      courseContainer.className = 'course_container';
-      var courseText = document.createElement('a');
-      courseText.textContent = courseLiteral['course'];
-      courseText.href = courseLiteral['url'];
-      courseText.className = 'text-medium';
-      courseContainer.appendChild(courseText);
-      var course_list = document.getElementById('core');
-      course_list.appendChild(courseContainer);
     },
     getData: function () {
       var p = 0;
@@ -1590,7 +1567,7 @@ var DCS = {
           animationEasing : "easeOutBounce",
 
           //Boolean - Whether we animate the rotation of the Doughnut
-          animateRotate : true,
+          animateRotate : false,
 
           //Boolean - Whether we animate scaling the Doughnut from the centre
           animateScale : false,
@@ -1619,8 +1596,8 @@ var DCS = {
       if(name === "American Cultures, Governance & History") {
         name_style = 'font-size: 8px';
       }
-      name = name.replace(/\s/g, '');
-      var card_html =  "<div class = 'subject_card' data-ge="+ name +"><canvas id = "+ id + "></canvas>";
+      var nameNoSpace = name.replace(/\s/g, '');
+      var card_html =  "<div class = 'subject_card' data-ge="+ nameNoSpace +"><canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
       if(url) {
         card_html += '<a href="' + url + '">';
@@ -1647,7 +1624,6 @@ var DCS = {
     _init: function() {
       this.getData();
       this.constructGEprogressMap();
-      this.fetchCoursesTakenListAndAppendToDOM();
     }
   },
   transcript_upload: {
