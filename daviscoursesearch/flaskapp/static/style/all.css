@@ -502,23 +502,17 @@ button {
   border-radius: 2px;
   border: 1px solid #EBEBEB;
   padding: 10px;
-  height: 100px;
+  max-height: 250px;
+  width: 100px;
   overflow: scroll;
-  position: absolute; }
+  position: absolute;
+  z-index: 999;
+  left: 200px;
+  top: 55px; }
   .rightSideDrawer .linkCourse {
     text-decoration: underline;
-    font-family: Semibold; }
-
-.rightSideDrawer:after {
-  content: '';
-  display: block;
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  top: -10px;
-  left: 16px;
-  -moz-transform: rotate(-135deg);
-  -webkit-transform: rotate(-135deg); }
+    font-family: Semibold;
+    font-size: 11px; }
 
 .submit {
   border-radius: 2px;
@@ -1090,6 +1084,7 @@ footer {
   padding: 10px 0px 10px 0px;
   border-bottom: 1px solid #B0B0B0; }
   #progress_card .subject_card {
+    position: relative;
     padding: 10px 0px 10px 0px;
     width: 320px;
     display: inline-block; }

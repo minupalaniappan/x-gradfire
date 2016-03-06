@@ -1518,14 +1518,10 @@ var DCS = {
       var courseContainer = document.createElement('div');
       courseContainer.className = 'course_container';
       var courseText = document.createElement('a');
-      var courseDescription = document.createElement('p');
       courseText.textContent = courseObj['subject'] + " " + courseObj['number'];
       courseText.href = courseObj['url'];
-      courseDescription.textContent = courseObj['title_url_component'];
       courseText.className = 'text-medium linkCourse';
-      courseDescription.className = 'text-medium';
       courseContainer.appendChild(courseText);
-      courseContainer.appendChild(courseDescription);
       return (courseContainer);
     },
     fetchCoursesTakenListAndAppendToDOM: function () {

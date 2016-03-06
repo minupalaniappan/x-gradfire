@@ -10,24 +10,18 @@ button {
   border-radius: 2px;
   border: 1px solid $uc-light-sub;
   padding: 10px;
-  height: 100px;
+  max-height: 250px;
+  width: 100px;
   overflow: scroll;
   position: absolute;
+  z-index: 999;
+  left: 200px;
+  top: 55px;
   .linkCourse {
     text-decoration: underline;
     font-family: Semibold;
+    font-size: 11px;
   }
-}
-.rightSideDrawer:after {
-content: '';
-display: block;
-position: absolute;
-width: 20px;
-height: 20px;
-top: -10px;
-left: 16px;
- -moz-transform:rotate(-135deg);
-  -webkit-transform:rotate(-135deg);
 }
 .submit {
     border-radius: 2px;
