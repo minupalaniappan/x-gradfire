@@ -3,12 +3,12 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from .utils import utils
-from ..common.config import secret_key, remember_me_expiration
+from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import constants as const
 from ..common.logging import exception_logger
 import json
@@ -444,6 +444,7 @@ def profile():
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
     return render_template('profile.html', **template_context(),
+        completed_courses=completed_courses_and_urls(session['user_id']),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
         major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
