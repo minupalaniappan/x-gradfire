@@ -286,7 +286,8 @@ def ge_area_progress(user_id):
       course_years, course_months, course_subjects, course_numbers, course_url_components,
       equiv_years, equiv_months, equiv_descriptions) = record
     course_tuples = zip(course_subjects, course_numbers, course_years, course_months,  course_url_components)
-    courses = [{'subject': subject,
+    courses = [{'description': '{} {}'.format(subject, number),
+      'subject': subject,
       'number': number,
       'term_year': term_year,
       'term_month': term_month,
@@ -300,7 +301,8 @@ def ge_area_progress(user_id):
         # Course is from transcript and does not have a url
         pass
 
-    area_totals[area] = {'units': units, 'courses': courses, 'equivalences': equiv_descriptions}
+    courses += [{'description': desc} for desc in equiv_descriptions]
+    area_totals[area] = {'units': units, 'courses': courses}
 
   return area_totals
 

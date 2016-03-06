@@ -1517,9 +1517,15 @@ var DCS = {
     appendCourseToParent: function (courseObj) {
       var courseContainer = document.createElement('div');
       courseContainer.className = 'course_container';
-      var courseText = document.createElement('a');
-      courseText.textContent = courseObj['subject'] + " " + courseObj['number'];
-      courseText.href = courseObj['url'];
+      var courseText;
+
+      if(courseObj['url']) {
+        courseText = document.createElement('a');
+        courseText.href = courseObj['url'];
+      } else {
+        courseText = document.createElement('span');
+      }
+      courseText.textContent = courseObj['description'];
       courseText.className = 'text-medium linkCourse';
       courseContainer.appendChild(courseText);
       return (courseContainer);
