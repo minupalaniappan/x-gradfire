@@ -741,7 +741,7 @@ def completed_courses_and_urls(user_id):
   courses = cur.fetchall()
   for course in courses:
     completed_courses.append({
-      'course': '{} {}'.format(course['subject'], course['number'].lstrip('0')),
+      'course': '{} {}'.format(course['subject'], course['number']),
       'url': url_for_section(course)
     })
 
@@ -754,6 +754,12 @@ def completed_courses_and_urls(user_id):
 
   return completed_courses
 
+def url_for_course_if_exists(course, completed_courses):
+  try:
+    return next(completed['url'] for completed in completed_courses if completed['course'] == course)
+  except StopIteration:
+    return ''
+
 def student_major_completion(user_id):
   user_meta = user_meta_by_id(user_id)
   if not user_meta['majors']:
@@ -763,8 +769,15 @@ def student_major_completion(user_id):
   for major in user_meta['majors']:
     try:
       major_reqs = json.loads(get_major_req_json(major['id']))
+      completed_courses = completed_courses_and_urls(user_id)
       progress = compute_major_progress(major_reqs, credited_courses_for_user(user_id))
+
       progress['courses'] = [' '.join(course) for course in progress['courses']]
+      progress['courses'] = [
+        {'course': course,
+         'url': url_for_course_if_exists(course, completed_courses)}
+        for course in progress['courses']]
+
       major_progress_by_id[major['id']] = progress
     except json.decoder.JSONDecodeError:
       major_progress_by_id[major['id']] = {}
