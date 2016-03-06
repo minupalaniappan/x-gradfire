@@ -8,6 +8,9 @@
   {% for script in header_scripts %}
     <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ time }}"></script>
   {% endfor %}
+  {% if course['latest_offering'] %}
+    <link href="{{ course['latest_offering']['url'] }}" rel="canonical" />
+  {% endif %}
 	<title>{{ title ~ ' - ' if title -}} discourse</title>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
