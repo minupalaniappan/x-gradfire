@@ -502,13 +502,13 @@ button {
   border-radius: 2px;
   border: 1px solid #EBEBEB;
   padding: 10px;
-  max-height: 250px;
+  max-height: 150px;
   width: 100px;
   overflow: scroll;
   position: absolute;
   z-index: 999;
   left: 200px;
-  top: 55px; }
+  top: 30px; }
   .rightSideDrawer .linkCourse {
     text-decoration: underline;
     font-family: Semibold;
@@ -1083,14 +1083,19 @@ footer {
   padding: 5px 0px 5px 0px;
   border-bottom: 1px solid #EBEBEB; }
 
+#wrapperContainer {
+  border-bottom: 1px solid #B0B0B0;
+  padding: 20px 0px 40px 0px; }
+
 #progress_card {
-  width: 1000px;
+  vertical-align: text-top;
+  width: 700px;
   padding: 10px 0px 10px 0px;
-  border-bottom: 1px solid #B0B0B0; }
+  display: inline-block; }
   #progress_card .subject_card {
     position: relative;
     padding: 10px 0px 10px 0px;
-    width: 320px;
+    width: 300px;
     display: inline-block; }
     #progress_card .subject_card .header-medium {
       font-size: 13px; }
@@ -1120,12 +1125,14 @@ footer {
       width: 150px; }
 
 .list_block {
+  width: 250px;
+  vertical-align: text-top;
   display: inline-block;
-  width: 490px;
-  height: 300px;
-  overflow: scroll;
   border-bottom: 1px solid #B0B0B0;
   padding: 10px 0px 0px 0px; }
+  .list_block #overflowscroll {
+    height: 500px;
+    overflow: scroll; }
   .list_block .course_list #course_header, .list_block .course_container #course_header {
     padding: 8px 0px 8px 10px;
     border: 1px solid #B0B0B0;

@@ -29,17 +29,22 @@
   padding: 5px 0px 5px 0px;
   border-bottom: 1px solid $uc-light-sub;
 }
-#progress_card {
-  width: 1000px;
-  padding: 10px 0px 10px 0px;
+#wrapperContainer {
   border-bottom: 1px solid $uc-light-header;
+  padding: 20px 0px 40px 0px;
+}
+#progress_card {
+  vertical-align: text-top;
+  width: 700px;
+  padding: 10px 0px 10px 0px;
+  display: inline-block;
   .subject_card{
     position: relative;
     padding: 10px 0px 10px 0px;
     .header-medium {
       font-size: 13px;
     }
-    width: 320px;
+    width: 300px;
     display: inline-block;
     canvas, .data_section {
       .viewbtn
@@ -77,10 +82,14 @@
   }
 }
 .list_block {
+  width: 250px;
+  vertical-align: text-top;
+
+  #overflowscroll {
+    height: 500px;
+    overflow: scroll;
+  }
   display: inline-block;
-  width: 490px;
-  height: 300px;
-  overflow: scroll;
   border-bottom: 1px solid $uc-light-header;
   padding: 10px 0px 0px 0px;
   .course_list {

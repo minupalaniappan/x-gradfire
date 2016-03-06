@@ -1594,7 +1594,7 @@ var DCS = {
       }
       var name_style = '';
       if(name === "American Cultures, Governance & History") {
-        name_style = 'font-size: 8px';
+        name_style = 'font-size: 12px; width: 150px';
       }
       var nameNoSpace = name.replace(/\s/g, '');
       var card_html =  "<div class = 'subject_card' data-ge="+ nameNoSpace +"><canvas id = "+ id + "></canvas>";

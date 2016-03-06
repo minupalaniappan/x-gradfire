@@ -10,13 +10,13 @@ button {
   border-radius: 2px;
   border: 1px solid $uc-light-sub;
   padding: 10px;
-  max-height: 250px;
+  max-height: 150px;
   width: 100px;
   overflow: scroll;
   position: absolute;
   z-index: 999;
   left: 200px;
-  top: 55px;
+  top: 30px;
   .linkCourse {
     text-decoration: underline;
     font-family: Semibold;

@@ -26,20 +26,24 @@
         <p class="text-small">Progress is in beta and should be considered as an estimate. Always consult with your adviser to verify progress.</p>
     </div>
   </section>
-  <section id = "progress_card">
-  </section>
-  <section class = "list_block">
-    <div class = "course_list" id = "total">
-      <div id = "course_header">
-        <p class = "header-large">All courses</p>
-      </div>
-      {% for course in completed_courses %}
-        <div class = 'course_container'>
-          <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+  <div id = "wrapperContainer">
+    <section id = "progress_card">
+    </section>
+    <section class = "list_block">
+      <div class = "course_list" id = "total">
+        <div id = "course_header">
+          <p class = "header-large">All courses</p>
         </div>
-      {% endfor %}
-    </div>
-  </section>
+        <div id = "overflowscroll">
+          {% for course in completed_courses %}
+            <div class = 'course_container'>
+              <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
