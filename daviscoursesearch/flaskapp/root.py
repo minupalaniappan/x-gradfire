@@ -10,7 +10,7 @@ from .utils.major_utils import majors_by_id, add_major, update_major, remove_maj
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import constants as const
-from ..common.logging import exception_logger
+from ..common.logging import exception_logger, slack_log_exception
 import json
 import urllib.parse
 import math
@@ -29,6 +29,7 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
+    slack_log_exception()
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
