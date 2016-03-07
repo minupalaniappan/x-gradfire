@@ -5,12 +5,12 @@
   margin: 0 auto;
   #filters {
     ul > li {
-      padding: 5px 0px 5px 0px; 
+      padding: 5px 0px 5px 0px;
     }
     .filter {
       .text-medium {
         font-size: 15px;
-        color: $uc-dark-header;  
+        color: $uc-dark-header;
       }
     }
     display: inline-block;
@@ -41,6 +41,9 @@
       padding: 10px 0px 10px 0px;
     }
     li, div {
+      .wrapblock {
+        display: block;
+      }
       margin: 10px 0px 10px 0px;
     }
   }
@@ -69,11 +72,14 @@
     padding: 8px 0px 8px 0px;
     .text-medium {
       font-size: 14px;
-      line-height: 1.5em; 
+      line-height: 1.5em;
     }
     .text-small {
       line-height: 1.5em;
       font-size: 13px;
+      font-family: Semibold;
+      color: $uc-light-header;
+      padding-right: 3px;
     }
   }
 }
@@ -81,12 +87,12 @@
   display: inline-block
 }
 .badge {
+  color: white;
   display: inline-block;
   border-radius: 3px;
-  padding: 0 3px;
-  background-color: $uc-blue; 
-  color: white;
-  margin-right: 5px;  
+  padding: 1px 2px 1px 2px;
+  background-color: $uc-blue;
+  margin-right: 5px;
 }
 #page_results {
   #filters {
@@ -94,7 +100,7 @@
       color: $uc-dark-header;
       border-bottom: 1px solid $uc-sub-light;
       font-family: Semibold;
-      font-size: 15px; 
+      font-size: 15px;
     }
     .text-medium {
       color: $uc-light-header;
@@ -106,6 +112,7 @@
     }
     #results_list {
       .unitlabel {
+        display: inline-block;
         color: $uc-blue;
         padding: 3px 0px 3px 0px;
       }

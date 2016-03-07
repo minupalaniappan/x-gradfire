@@ -80,23 +80,18 @@
 				{% endfor %}
 				{% for course in courses %}
 				<li>
-					<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
-							{{ course['title_headline']|safe }}
-						 {% else %}
-							{{ course['title'] }}
-						 {% endif %}</a>
+					<div class = 'wrapblock'>
+						<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
+								{{ course['title_headline']|safe }}
+							 {% else %}
+								{{ course['title'] }}
+							 {% endif %}</a>
+						{{ '<span class="text-medium badge" style = "color: white; float: right">Major</span>'|safe if course['student_major_hard_req'] }}
+						{{ '<span class="text-medium badge" style = "color: white; float: right">Major Option</span>'|safe if course['student_major_option'] }}
+						{{ '<span class="text-medium badge" style = "color: white; float: right">GE</span>'|safe if course['student_unsatisfied_ge'] }}
+					</div>
 					<p class = "text-medium unitlabel">
 						{{ course['units_frmt'] }} units
-						{{ '<span class="badge">Major</span>'|safe if course['student_major_hard_req'] }}
-						{{ '<span class="badge">Major Option</span>'|safe if course['student_major_option'] }}
-						{{ '<span class="badge">GE</span>'|safe if course['student_unsatisfied_ge'] }}
-					</p>
-					<p class = "text-medium">
-					{% if course['desc_headline'] %}
-						{{ course['desc_headline']|safe }}
-					{% else %}
-						{{ course['description'] }}
-					{% endif %}
 					</p>
 					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
 					<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
@@ -106,6 +101,13 @@
 					{% if course['total_max_enrollment'] %}
 						<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
 					{% endif %}
+					<p class = "text-medium">
+					{% if course['desc_headline'] %}
+						{{ course['desc_headline']|safe }}
+					{% else %}
+						{{ course['description'] }}
+					{% endif %}
+					</p>
 				</li>
 				{% endfor %}
 			</ul>

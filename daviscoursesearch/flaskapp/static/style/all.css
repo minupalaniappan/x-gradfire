@@ -57,7 +57,7 @@ button {
   -webkit-appearance: none; }
 
 body {
-  background-color: #fafafa; }
+  background-color: white; }
 
 /* CORE PAGE COLORS */
 /* COURSE */
@@ -752,6 +752,8 @@ footer {
       padding: 10px 0px 10px 0px; }
     #results_content #filters li, #results_content #filters div {
       margin: 10px 0px 10px 0px; }
+      #results_content #filters li .wrapblock, #results_content #filters div .wrapblock {
+        display: block; }
   #results_content #results {
     display: inline-block;
     vertical-align: top;
@@ -773,17 +775,20 @@ footer {
       line-height: 1.5em; }
     #results_content #results_list > li .text-small {
       line-height: 1.5em;
-      font-size: 13px; }
+      font-size: 13px;
+      font-family: Semibold;
+      color: #B0B0B0;
+      padding-right: 3px; }
 
 .seats {
   display: inline-block; }
 
 .badge {
+  color: white;
   display: inline-block;
   border-radius: 3px;
-  padding: 0 3px;
+  padding: 1px 2px 1px 2px;
   background-color: #5AA3E8;
-  color: white;
   margin-right: 5px; }
 
 #page_results #filters .header-medium {
@@ -796,6 +801,7 @@ footer {
 #page_results #results #results_header {
   border-bottom: 1px solid #D1D1D1; }
 #page_results #results #results_list .unitlabel {
+  display: inline-block;
   color: #5AA3E8;
   padding: 3px 0px 3px 0px; }
 #page_results #results #results_list .badge {
