@@ -59,33 +59,6 @@ button {
 body {
   background-color: white; }
 
-/* CORE PAGE COLORS */
-/* COURSE */
-#page_course #main {
-  background-color: white; }
-#page_course .sec_ctr .text-large {
-  color: #6E6E6E; }
-#page_course .sec_ctr .text-medium {
-  color: #B0B0B0; }
-#page_course .sec_ctr .text-small {
-  color: #86DB5E; }
-#page_course .section_add_delete .del_btn .del_course_btn {
-  color: #ED4561; }
-#page_course .section_add_delete .add_btn .add_course_btn {
-  color: #5AA3E8; }
-#page_course #course_title .header-large {
-  color: #6E6E6E; }
-#page_course #course_title .header-small {
-  color: #B0B0B0; }
-#page_course #course_title .form-header-small {
-  color: #B0B0B0; }
-#page_course #course_summary .text-medium {
-  color: #B0B0B0; }
-#page_course #grades .title_container .header-medium {
-  color: #6E6E6E; }
-#page_course #enrollment .header-medium {
-  color: #6E6E6E; }
-
 /* FOOTER */
 /* HEADER */
 /* INDEX */
@@ -139,17 +112,6 @@ body {
 #page_login .header-small {
   color: #B0B0B0; }
 
-/* PROFILE */
-#page_profile #student_summary .text-large {
-  color: #6E6E6E; }
-#page_profile #student_summary .text-medium {
-  color: #B0B0B0; }
-#page_profile #progress_card .subject_card .header-medium {
-  color: #B0B0B0; }
-#page_profile #progress_card .subject_card .text-medium {
-  color: #6E6E6E; }
-
-/* RESET */
 /* SENDPASSWORD */
 /* SIGNUP */
 #page_signup .header-medium {
