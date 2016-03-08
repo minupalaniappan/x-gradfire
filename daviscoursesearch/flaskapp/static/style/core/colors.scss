@@ -10,10 +10,8 @@ $uc-sub-light: #D1D1D1;
 $uc-darkest: #2E2E2E;
 
 body {
-	background-color: white;
+	background-color: $uc-ultra-light;
 }
-/* FOOTER */
-/* HEADER */
 /* INDEX */
 #page_index {
 	#main {
@@ -216,7 +214,6 @@ body {
 }
 header {
 	border-bottom: 1px solid $uc-sub-light;
-	box-shadow: 0 3px 2px -2px $uc-ultra-light;
 	background-color: white;
 	.nav_bar {
 		p, a {

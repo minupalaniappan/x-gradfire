@@ -1,81 +1,62 @@
-#course_content {
-  @extend #padded_content;
-  padding: 10px 20px 0 20px;
-  .header-large {
-    font-size: 35px;
+#page_course {
+  #main {
+    max-width: none;
   }
-  .header-medium {
-    font-size: 25px;
+}
+.sectionwidthwrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+#course_object {
+  text-align: center;
+  padding-bottom: 30px;
+  #courseTitle {
+    @extend .large;
+    color: white;
+    font-size: 40px;
+    padding-top: 30px;
   }
+  #courseSubHeader {
+    @extend .medium;
+    color: white;
+    font-size: 20px;
+    padding-top: 10px;
+  }
+  background-color: $uc-blue;
 }
 #course_info_container {
+  background-color: white;
   width: 100%;
+  border-bottom: 1px solid $uc-light-sub;
   display: table;
   @extend .clearfix;
-  overflow: hidden;
-  padding: 5px 0px 10px 0px;
-  #course-meta-details {
-    padding: 5px 0px 5px 0px;
-    .text-large {
+  .infopart {
+    display: inline-block;
+    width: 470px;
+    padding: 10px;
+    vertical-align: middle;
+    .course_meta {
+      @extend .large;
+      font-size: 23px;
+      margin-right: 5px;
+      display: inline-block;
+      padding: 3px 0px 3px 0px;
       color: $uc-dark-header;
     }
-  }
-  .text-medium {
+    .course_meta_fullfillment {
+      @extend .course_meta;
+      @extend .medium;
       color: $uc-light-header;
-  }
-  border-bottom: 1px solid $uc-light-sub;
-}
-#course_title {
-  .header-large {
-    color: $uc-darkest;
-  }
-  * {
-    display: inline-block
-  }
-  padding: 10px 0px 5px 0px;
-}
-#course_summary{
-  #description {
-    display: inline-block;
-    width: 600px;
-  }
-  line-height: 1.5em;
-  box-sizing: border-box;
-  position: relative;
-  vertical-align: top;
-}
-#course_meta_container {
-  height: 100%;
-}
-  .course_meta {
-    display: inline-block;
-    margin-right: 5px;
-  }
-#course_meta{
-  display: table-cell;
-  vertical-align: middle;
-  padding: 0px 15px 0px 15px;
-  #prerequisites {
-    p {
-      display: inline-block;
-      height: auto;
-      color: $uc-light-header;
+      font-size: 18px;
+      line-height: 1.3em;
     }
-    padding-bottom: 5px;
+    .detail {
+      @extend .course_meta_fullfillment;
+      line-height: 1.5em;
+      font-size: 14px;
+      padding-left: 50px;
+    }
   }
-  div {
-    text-align: center;
-    line-height: 1.5em;
-  }
-  .course_meta {
-    display: inline-block;
-    margin-right: 5px;
-    vertical-align: bottom;
-  }
-  height: 100%;
-  width: 100%;
-  box-sizing: border-box;
-  position: relative;
 }
 #progression_section {
   .wrapfloat {
@@ -244,7 +225,7 @@
     padding: 10px 0px 10px 0px;
   }
   .canvas_map, .canvas_map_2 {
-    width: 690px;
+    width: 400px;
     margin: 0 auto;
   }
   .select_container {

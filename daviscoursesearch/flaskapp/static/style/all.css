@@ -57,10 +57,8 @@ button {
   -webkit-appearance: none; }
 
 body {
-  background-color: white; }
+  background-color: #fafafa; }
 
-/* FOOTER */
-/* HEADER */
 /* INDEX */
 #page_index #main {
   background-color: #F5F5F5; }
@@ -195,7 +193,6 @@ body {
 
 header {
   border-bottom: 1px solid #D1D1D1;
-  box-shadow: 0 3px 2px -2px #fafafa;
   background-color: white; }
   header .nav_bar p, header .nav_bar a {
     color: #5AA3E8; }
@@ -278,10 +275,10 @@ input[type="submit"] {
 .italic, .text-italic {
   font-family: Italic; }
 
-.large, .header-large, .text-large {
+.large, .header-large, .text-large, #course_object #courseTitle, #course_info_container .infopart .course_meta, #progression_section #progress_section_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
   font-family: Semibold; }
 
-.medium, .header-medium, .text-medium {
+.medium, .header-medium, .text-medium, #course_object #courseSubHeader, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
   font-family: Regular; }
 
 .small, .header-small, .form-header-small, .text-small, .light {
@@ -427,12 +424,12 @@ body {
 .center_text, #schedule_content .header-medium {
   text-align: center; }
 
-#padded_content, #results_content, #course_content {
+#padded_content, #results_content {
   padding-top: 5px;
   padding-bottom: 5px; }
 
 @media screen and (max-width: 1010px) {
-  #padded_content, #results_content, #course_content {
+  #padded_content, #results_content {
     padding-left: 10px; } }
 .center_text, #schedule_content .header-medium {
   text-align: center;
@@ -779,70 +776,50 @@ footer {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
-#course_content {
-  padding: 10px 20px 0 20px; }
-  #course_content .header-large {
-    font-size: 35px; }
-  #course_content .header-medium {
-    font-size: 25px; }
+#page_course #main {
+  max-width: none; }
+
+.sectionwidthwrapper {
+  max-width: 1000px;
+  margin: 0 auto; }
+
+#course_object {
+  text-align: center;
+  padding-bottom: 30px;
+  background-color: #5AA3E8; }
+  #course_object #courseTitle {
+    color: white;
+    font-size: 40px;
+    padding-top: 30px; }
+  #course_object #courseSubHeader {
+    color: white;
+    font-size: 20px;
+    padding-top: 10px; }
 
 #course_info_container, #progression_section #progress_section_container, #course_sections #course_section_container {
+  background-color: white;
   width: 100%;
-  display: table;
-  overflow: hidden;
-  padding: 5px 0px 10px 0px;
-  border-bottom: 1px solid #EBEBEB; }
-  #course_info_container #course-meta-details, #progression_section #progress_section_container #course-meta-details, #course_sections #course_section_container #course-meta-details {
-    padding: 5px 0px 5px 0px; }
-    #course_info_container #course-meta-details .text-large, #progression_section #progress_section_container #course-meta-details .text-large, #course_sections #course_section_container #course-meta-details .text-large {
-      color: #6E6E6E; }
-  #course_info_container .text-medium, #progression_section #progress_section_container .text-medium, #course_sections #course_section_container .text-medium {
-    color: #B0B0B0; }
-
-#course_title {
-  padding: 10px 0px 5px 0px; }
-  #course_title .header-large {
-    color: #2E2E2E; }
-  #course_title * {
-    display: inline-block; }
-
-#course_summary {
-  line-height: 1.5em;
-  box-sizing: border-box;
-  position: relative;
-  vertical-align: top; }
-  #course_summary #description {
+  border-bottom: 1px solid #EBEBEB;
+  display: table; }
+  #course_info_container .infopart, #progression_section #progress_section_container .infopart, #course_sections #course_section_container .infopart {
     display: inline-block;
-    width: 600px; }
-
-#course_meta_container {
-  height: 100%; }
-
-.course_meta {
-  display: inline-block;
-  margin-right: 5px; }
-
-#course_meta {
-  display: table-cell;
-  vertical-align: middle;
-  padding: 0px 15px 0px 15px;
-  height: 100%;
-  width: 100%;
-  box-sizing: border-box;
-  position: relative; }
-  #course_meta #prerequisites {
-    padding-bottom: 5px; }
-    #course_meta #prerequisites p {
+    width: 470px;
+    padding: 10px;
+    vertical-align: middle; }
+    #course_info_container .infopart .course_meta, #progression_section #progress_section_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+      font-size: 23px;
+      margin-right: 5px;
       display: inline-block;
-      height: auto;
-      color: #B0B0B0; }
-  #course_meta div {
-    text-align: center;
-    line-height: 1.5em; }
-  #course_meta .course_meta {
-    display: inline-block;
-    margin-right: 5px;
-    vertical-align: bottom; }
+      padding: 3px 0px 3px 0px;
+      color: #6E6E6E; }
+    #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+      color: #B0B0B0;
+      font-size: 18px;
+      line-height: 1.3em; }
+    #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+      line-height: 1.5em;
+      font-size: 14px;
+      padding-left: 50px; }
 
 #progression_section {
   padding: 6px 20px 5px 20px; }
@@ -964,7 +941,7 @@ footer {
     text-align: center;
     padding: 10px 0px 10px 0px; }
   #grades .canvas_map, #grades .canvas_map_2 {
-    width: 690px;
+    width: 400px;
     margin: 0 auto; }
   #grades .select_container {
     width: 350px;

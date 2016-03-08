@@ -31,44 +31,44 @@
   </li>
 {% endmacro %}
 <div id = "course_object">
-  <div id="course_title">
-    <p class="header-large">{{ course['subject'] }}<span style = "font-family: Regular">{{ course['number'].lstrip('0') }}</span></p>
-    <p class="header-small">({{ course['title'] }})</p>
-  </div>
-  <div id="course_info_container">
-    <section id="course_summary">
-      <div id="description">
+  <p id = 'courseTitle'>{{ course['subject'] }}{{ course['number'].lstrip('0') }}</p>
+  <p id = 'courseSubHeader'>{{ course['title'] }}</p>
+</div>
+<div id="course_info_container">
+    <div class = "sectionwidthwrapper">
+      <div class = "infopart">
         <div id = "course-meta-details">
-            <p class="text-large course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
-            <p class = "text-large course_meta">{{ course['total_max_enrollment'] }} seats</p>
-            <p class = "text-large course_meta">{{ course['units_frmt'] }} units</p>
+          <p class="course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
+          <p class = "course_meta">{{ course['total_max_enrollment'] }} seats</p>
+          <p class = "course_meta">{{ course['units_frmt'] }} units</p>
         </div>
         {% if course['ge_areas'] %}
-          <p class="text-medium inline-text">GE:</p>
+          <p class="course_meta_fullfillment inline-text">GE:</p>
         {% endif %}
         {% for fulfillment in course['ge_areas'] %}
-          <p class="text-medium inline-text">{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
+          <p class="course_meta_fullfillment inline-text">{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
         {% endfor %}
-        <p class="text-medium">{{ course['description'] }}</p>
+        {% if course['prerequisites']: %}
+          <section id="course_meta">
+            <div id="course_meta_container">
+              <div id="prerequisites">
+                {% if course['prerequisites'] %}
+                <p class="course_meta_fullfillment">Prerequisites: {{ course['prerequisites'] }}</p>
+                {% else %}
+                <p class="course_meta_fullfillment">No prerequisites!</p>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+        {% endif %}
       </div>
-    </section>
-    {% if course['prerequisites']: %}
-    <section id="course_meta">
-      <div id="course_meta_container">
-        <div id="prerequisites">
-          {% if course['prerequisites'] %}
-          <p class="text-medium">Prerequisites: {{ course['prerequisites'] }}</p>
-          {% else %}
-          <p class="text-medium">No prerequisites!</p>
-          {% endif %}
-        </div>
+      <div class = "infopart">
+        <p class="detail">{{ course['description'] }}</p>
       </div>
-    </section>
-    {% endif %}
-  </div>
+    </div>
 </div>
 {% if course['grades'] %}
-<section id="grades">
+<section id="grades" class = "sectionwidthwrapper">
   <div id = "wrapcontainer">
     <div class = "title_container">
       <p class="header-medium">Historical Grades</p>
@@ -92,14 +92,14 @@
 </section>
 {% endif %}
 {% if 'user_id' in session %}
-<section id = "progression_section">
+<section id = "progression_section" class = "sectionwidthwrapper">
   <div id = "progress_section_container">
     <p class = "header-medium padded_content">GE progression</p>
     <div id = "progression_graphs"></div>
   </div>
 </section>
 {% endif %}
-<section id="course_sections">
+<section id="course_sections" class = "sectionwidthwrapper">
   <div id = "course_section_container">
     <p class = "header-medium padded_content inline-text">Sections</p>
     <p class = "text-medium inline-text" id = "storyline"></p>
@@ -113,7 +113,7 @@
 </section>
 
 {% if course['live_enrollment'] or course['historical_enrollment'] %}
-  <section id="enrollment">
+  <section id="enrollment" class = "sectionwidthwrapper">
     <div id = "enrollmentcontainer">
       <p class = "header-medium">{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
       <canvas id="enrollment_canvas"></canvas>
