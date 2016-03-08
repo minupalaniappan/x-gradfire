@@ -1,0 +1,1 @@
+ ALTER TABLE textbooks_offers ADD listings_url text;
