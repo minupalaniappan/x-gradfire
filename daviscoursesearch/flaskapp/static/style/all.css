@@ -185,9 +185,6 @@ body {
   border: 1px solid #e2e2e2;
   box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3); }
 
-.selectform {
-  border: 1px solid gray; }
-
 .selectform select {
   background-color: transparent; }
 
@@ -275,7 +272,7 @@ input[type="submit"] {
 .italic, .text-italic {
   font-family: Italic; }
 
-.large, .header-large, .text-large, #course_object #courseTitle, #course_info_container .infopart .course_meta, #progression_section #progress_section_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+.large, .header-large, .text-large, #course_object #courseTitle, #course_info_container .infopart .course_meta, #progression_section #progress_section_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail, .headerForData {
   font-family: Semibold; }
 
 .medium, .header-medium, .text-medium, #course_object #courseSubHeader, #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
@@ -490,7 +487,7 @@ button {
   font-size: 14px; }
 
 .selectform {
-  border-radius: 3px;
+  border-radius: 1px;
   width: 200px; }
 
 .selectform select {
@@ -814,7 +811,7 @@ footer {
       color: #6E6E6E; }
     #course_info_container .infopart .course_meta_fullfillment, #progression_section #progress_section_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
       color: #B0B0B0;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1.3em; }
     #course_info_container .infopart .detail, #progression_section #progress_section_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
       line-height: 1.5em;
@@ -921,32 +918,34 @@ footer {
     width: 180px;
     display: inline-block; }
 
+.headerForData {
+  color: #6E6E6E;
+  font-size: 18px;
+  text-align: left;
+  display: inline-block; }
+
 #enrollment {
-  padding: 8px 0px 8px 0px;
-  text-align: center; }
-  #enrollment .header-medium {
-    padding: 20px 0px 20px 0px; }
-  #enrollment #enrollmentcontainer {
-    padding: 0px 20px 0px 20px; }
+  display: inline-block;
+  vertical-align: middle;
+  width: 450px;
+  padding: 10px; }
+  #enrollment #enrollmenttextcontainer {
+    padding: 0px 0px 20px 0px; }
 
 #grades {
-  padding: 6px 20px 5px 20px; }
-  #grades #wrapcontainer {
-    border-bottom: 1px solid #EBEBEB; }
-  #grades .header-medium {
-    color: #6E6E6E; }
+  padding: 10px;
+  display: inline-block;
+  width: 450px;
+  vertical-align: middle; }
   #grades .selectform, #grades #select_teacher_per_term_data, #grades #per_term_data {
     width: 150px; }
-  #grades div.title_container {
-    text-align: center;
-    padding: 10px 0px 10px 0px; }
-  #grades .canvas_map, #grades .canvas_map_2 {
-    width: 400px;
-    margin: 0 auto; }
+  #grades .canvas_map {
+    width: 400px; }
   #grades .select_container {
     width: 350px;
     margin: 0 auto;
-    padding: 15px 0px 15px 0px; }
+    padding: 15px 0px 15px 0px;
+    display: inline-block; }
   #grades .selectform {
     display: inline-block; }
 
@@ -955,6 +954,25 @@ footer {
 
 #enrollment_canvas {
   width: 100%; }
+
+.selectform {
+  width: 300px; }
+
+.selectform select {
+  background-color: #EBEBEB;
+  padding: 10px 15px 10px 15px;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+  border: 2px solid #B0B0B0;
+  color: #6E6E6E;
+  font-family: Semibold;
+  font-size: 13px; }
+
+.select_form_container {
+  width: 208px; }
 
 #instructor_content {
   background-color: white;

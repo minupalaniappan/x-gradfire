@@ -2,6 +2,7 @@
   #main {
     max-width: none;
   }
+
 }
 .sectionwidthwrapper {
   max-width: 1000px;
@@ -47,7 +48,7 @@
       @extend .course_meta;
       @extend .medium;
       color: $uc-light-header;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1.3em;
     }
     .detail {
@@ -199,39 +200,38 @@
     display: inline-block;
   }
 }
+.headerForData {
+  @extend .large;
+  color: $uc-dark-header;
+  font-size: 18px;
+  text-align: left;
+  display: inline-block;
+}
 #enrollment{
-  .header-medium {
-    padding: 20px 0px 20px 0px;
+  display: inline-block;
+  vertical-align: middle;
+  width: 450px;
+  padding: 10px;
+  #enrollmenttextcontainer {
+    padding: 0px 0px 20px 0px;
   }
-  #enrollmentcontainer {
-    padding: 0px 20px 0px 20px;
-  }
-  padding: 8px 0px 8px 0px;
-  text-align: center;
 }
 #grades{
-  padding: 6px 20px 5px 20px;
-  #wrapcontainer {
-    border-bottom: 1px solid $uc-light-sub;
-  }
-  .header-medium {
-    color: $uc-dark-header;
-  }
+  padding: 10px;
+  display: inline-block;
+  width: 450px;
+  vertical-align: middle;
   .selectform, #select_teacher_per_term_data, #per_term_data{
     width: 150px;
   }
-  div.title_container {
-    text-align: center;
-    padding: 10px 0px 10px 0px;
-  }
-  .canvas_map, .canvas_map_2 {
+  .canvas_map {
     width: 400px;
-    margin: 0 auto;
   }
   .select_container {
     width: 350px;
     margin: 0 auto;
     padding: 15px 0px 15px 0px;
+    display: inline-block;
   }
   .selectform {
     display: inline-block;
@@ -242,4 +242,24 @@
 }
 #enrollment_canvas {
   width: 100%;
+}
+
+.selectform {
+    width: 300px;
+}
+.selectform select {
+  background-color: $uc-light-sub;
+  padding: 10px 15px 10px 15px;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+  border: 2px solid $uc-light-header;
+  color: $uc-dark-header;
+  font-family: Semibold;
+  font-size: 13px;
+}
+.select_form_container {
+      width: 208px;
 }

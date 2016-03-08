@@ -718,10 +718,10 @@ var DCS = {
                 labels : grade_letters,
                 datasets : [
                   {
-                    fillColor : "rgba(18, 149, 216, 0.1)" ,
-                    strokeColor : "rgba(220,220,220,0.8)",
-                    highlightFill: "rgba(220,220,220,0.75)",
-                    highlightStroke: "rgba(220,220,220,1)",
+                    fillColor : "#5AA3E8" ,
+                    strokeColor : "#5AA3E8",
+                    highlightFill: "#447DB3",
+                    highlightStroke: "#447DB3",
                     data : window.COURSE['grades'][grade_spread]['distributions']
                   },
                 ],
@@ -737,7 +737,10 @@ var DCS = {
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {
-                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "rgba(18, 149, 216, 0.5)";
+                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "#42D680";
+                finalspread.datasets[0].bars[avg_bar_idx].strokeColor = "#42D680";
+                finalspread.datasets[0].bars[avg_bar_idx].highlightFill = "#30B065";
+                finalspread.datasets[0].bars[avg_bar_idx].highlightStroke = "#30B065";
                 finalspread.update();
               }
               $(".canvas_map_2").empty();
