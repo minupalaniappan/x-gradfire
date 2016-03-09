@@ -362,6 +362,9 @@ def ge_completion_by_area(user_id):
 
 def major_completion_by_major_id(user_id):
   major_progress_by_id = student_major_completion(user_id)
+  if not major_progress_by_id:
+    return None
+
   for major_id, progress in major_progress_by_id.copy().items():
       if progress['total_units'] > 0:
           completion = progress['completed_units'] / progress['total_units']
@@ -763,7 +766,7 @@ def url_for_course_if_exists(course, completed_courses):
 def student_major_completion(user_id):
   user_meta = user_meta_by_id(user_id)
   if not user_meta['majors']:
-    return dict()
+    return None
 
   major_progress_by_id = dict()
   for major in user_meta['majors']:
