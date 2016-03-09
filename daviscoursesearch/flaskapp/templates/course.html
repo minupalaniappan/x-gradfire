@@ -4,11 +4,9 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li class = "lecturechild">
+  <li class = "lecturechild" style = "padding: 5px 8px 5px 8px">
     <div class = "inline-text">
-      <p class = "text-large section_code">{{ section['section'] }}</p>
-      <p class = "text-medium section_instructor">{{ section['instructor'] }}</p>
-      <p class = "text-medium section_available_seats">{{ section['available_seats'] }} open seats</p>
+      <p class = "text-large section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
     </div>
     <div class = "inline-text">
       <ul class="section_meetings">
@@ -118,9 +116,9 @@
     </div>
   </section>
 {% endif %}
-<section id="course_sections" class = "sectionwidthwrapper">
-  <div id = "course_section_container">
-    <p class = "header-medium padded_content inline-text">Sections</p>
+<section id="course_sections">
+  <div id = "course_section_container" class = "sectionwidthwrapper">
+    <p class = "header-medium padded_content">Sections</p>
     <p class = "text-medium inline-text" id = "storyline"></p>
     <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
     <div id = "marginAlignAuto">

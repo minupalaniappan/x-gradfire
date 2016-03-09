@@ -12,6 +12,9 @@
 @font-face {font-family: LogoBold; src: url(../fonts/Montserrat-Bold.ttf);}
 input:focus, select:focus, button:focus  { outline: none; }
 input[type="submit"] { border: none; }
+.extraLarge {
+	font-family: Bold;
+}
 .italic {
 	font-family: Italic;
 }

@@ -186,17 +186,6 @@ var DCS = {
     }
   },
   course: {
-    Progression: function(field, trueComplete, percentage,
-    percentageBefore, completed, min, unitsStart, unitsGained) {
-      this.field = field;
-      this.trueCompletion = trueComplete;
-      this.percentage = percentage;
-      this.percentageBefore = percentageBefore;
-      this.completed = completed;
-      this.min = min;
-      this.unitsStart = unitsStart;
-      this.unitsGained = unitsGained;
-    },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -364,17 +353,19 @@ var DCS = {
     build_section_card: function(section) {
       var section_template = document.getElementById('section_card_template');
       var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
-
-      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'];
-      sectionCardItem.getElementsByClassName('section_available_seats')[0].innerText = section['available_seats'] + ' open seats';
-      sectionCardItem.getElementsByClassName('section_instructor')[0].innerText = section['instructor'];
-
+      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
+      sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
       var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
         var meeting_item = document.createElement('li');
-        meeting_item.className = 'text-small';
-        meeting_item.innerText = meeting['days'].join('') + ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        var meeting_time = document.createElement('p');
+        meeting_item.className = 'text-medium';
+        meeting_item.style.width = '250px';
+        meeting_item.innerText = meeting['type'] + ' @ ' + meeting['days'].join(', ');
+        meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
+        meeting_time.className = 'text-small';
+        meeting_item.appendChild(meeting_time);
         meetings_list.appendChild(meeting_item);
       }
 
@@ -478,10 +469,31 @@ var DCS = {
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList.length; i++) {
           var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
+          section = this.sanitizeSection(section);
           section = this.build_section_card(section);
           columnContainer.appendChild(section);
         }
       }
+    },
+    sanitizeSection: function(section) {
+      for (key in section) {
+        if (key === 'meetings') {
+          for (var i = 0; i < section[key].length; i++) {
+            if(!section[key][i]['days'].length) {
+              section[key][i]['days'] = ['TBA'];
+            }
+            for (attr in section[key][i]) {
+              if(!section[key][i][attr]) {
+                section[key][i][attr] = 'TBA';
+              }
+            }
+          }
+        }
+        if (typeof(section[key]) === 'undefined') {
+          section[key] = 'TBA';
+        }
+      }
+      return (section);
     },
     meetingClickListener: function (e) {
       var meetingObject = {
@@ -499,7 +511,7 @@ var DCS = {
         var columnContainer = document.getElementById(filteredList['id']);
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, filteredList['obj'][i]);
+          this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
         }
       }
     },
@@ -519,7 +531,12 @@ var DCS = {
          return true;
       return false;
     },
-    addMeetingToDOM: function (container, meeting) {
+    addMeetingToDOM: function (container, meeting, meetingFuture) {
+      for (obj in meeting['content']) {
+        if(typeof(meeting['content'][obj]) === 'undefined') {
+          meeting['content'][obj] = 'TBA';
+        }
+      }
       var teacher = meeting['teacher'];
       var cOfMeet = meeting['content'];
       var meetingBlock = document.createElement('div');
@@ -530,15 +547,15 @@ var DCS = {
       var instructor = document.createElement('p');
       instructor.textContent = "Taught by: " + teacher;
       timeSpan.textContent = meeting['type'] + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = "On: " + cOfMeet['days'];
-      totalMeetings.textContent = "Total possible meetings: " + meeting['crn'].length;
-      location.textContent = cOfMeet['location'];
+      daysOfWeek.textContent = "On: " + cOfMeet['days'].join(', ');
+      totalMeetings.textContent = "Total possible "+ meetingFuture +": " + meeting['crn'].length;
+      location.textContent = "@ " + cOfMeet['location'];
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
-      daysOfWeek.className = 'text-medium';
-      totalMeetings.className = 'text-medium';
-      location.className = 'text-medium';
+      daysOfWeek.className = 'text-small';
+      totalMeetings.className = 'text-small';
+      location.className = 'text-small';
       meetingBlock.appendChild(timeSpan);
       meetingBlock.appendChild(instructor);
       meetingBlock.appendChild(daysOfWeek);
@@ -606,7 +623,7 @@ var DCS = {
         return;
       }
       for (var i = 0; i < meetings[0]['obj'].length; i++) {
-        this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i]);
+        this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
       }
       sectionContainer.appendChild(columnContainer);
       for (var i = 1; i < columnContainerArray.length; i++) {
@@ -628,13 +645,6 @@ var DCS = {
       $("#section_list li").each(function() {
           $(this).remove();
       });
-      var selected_teacher = $( "#section_instructor_select option:selected" ).text();
-      for (var i = 0; i < window.COURSE['sections'].length; i++) {
-        var section = window.COURSE['sections'][i];
-        if(selected_teacher === section['instructor']) {
-          $("#section_list > ul").append(this.build_section_card(section));
-        }
-      }
     },
     wireInitialCardset: function() {
       var update_btns = document.getElementsByClassName('update_added_courses');

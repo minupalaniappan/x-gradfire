@@ -103,10 +103,15 @@
   }
 }
 #course_sections{
+  border-top: 1px solid $uc-light-sub;
+  border-bottom: 1px solid $uc-light-sub;
+  .header-medium {
+    @extend .headerForData;
+  }
+  padding: 10px 0px 10px 0px;
+  background-color: white;
   #course_section_container {
     @extend #course_info_container;
-    margin: 0 auto;
-    width: 910px;
     border: none;
   }
   .header-medium {
@@ -120,34 +125,35 @@
     color: $uc-dark-header;
     padding: 40px 0px 40px 0px;
   }
-  padding: 6px 20px 5px 20px;
   .threectable {
     width: 300px;
     overflow: scroll;
     display: inline-block;
     border: 1px solid $uc-light-sub;
-    margin-right: -5px;
+    margin-right: -1px;
     vertical-align: middle;
     height: 400px;
   }
   .lecturechild {
     cursor: pointer;
-    padding: 3px 10px 3px 10px;
+    padding: 12px 8px 15px 8px;
     border-bottom: 1px solid $uc-light-sub;
     list-style-type: none;
-    p {
-      padding: 2px 0px 2px 0px;
-    }
     .text-large {
+      @extend .extraLarge;
       color: $uc-dark-header;
-      font-size: 14px;
+      font-size: 16px;
     }
     .text-medium {
+      @extend .large;
       color: $uc-light-header;
-      font-size: 10px;
+      padding: 8px 0px 5px 0px;
+      font-size: 13px;
 
     }
     .text-small {
+      @extend .medium;
+      padding: 1px 0px 1px 0px;
       color: $uc-gray;
       font-size: 13px;
     }
