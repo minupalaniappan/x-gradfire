@@ -200,7 +200,7 @@ def del_course_for_student(user_id, course_id):
   cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND course_id = %s",
     (user_id, course_id))
 
-def update_user(user_id, majors=None, current_password=None, new_password=None):
+def update_user(user_id, name=None, majors=None, current_password=None, new_password=None):
   cur = db_conn.cursor()
   if majors:
     cur.execute("UPDATE students SET major_ids = %s WHERE id = %s", (majors, user_id))
@@ -211,6 +211,9 @@ def update_user(user_id, majors=None, current_password=None, new_password=None):
       cur.execute("UPDATE students SET salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
     else:
       raise InvalidPasswordError()
+
+  if name:
+    cur.execute("UPDATE students SET name = %s WHERE id = %s", (name, user_id))
 
 def get_all_users():
   cur = db_conn.cursor()

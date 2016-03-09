@@ -224,6 +224,7 @@ def handle_preferences():
     try:
         update_user(session.get('user_id'),
             majors=major_ids,
+            name=form_stripped.get('name'),
             current_password=form_stripped.get('current_password'),
             new_password=form_stripped.get('new_password'))
     except InvalidPasswordError:

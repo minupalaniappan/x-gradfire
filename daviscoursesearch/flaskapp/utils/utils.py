@@ -2,6 +2,14 @@ from itertools import islice
 from ...common import constants as const
 import re
 
+def uniq_by_key(list_dicts, dict_key):
+    """
+    http://stackoverflow.com/questions/4370660/unique-list-of-dicts-based-on-keys
+    """
+    seen = set()
+
+    return [seen.add(obj[dict_key]) or obj for obj in list_dicts if obj[dict_key] not in seen]
+
 def split_and_strip_nonalpha(text):
     """
     'HELLO$ my name IS #andy' -> ['hello', 'my', 'name',  'is',  'andy']
