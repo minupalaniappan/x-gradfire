@@ -1,3 +1,6 @@
+#course_content {
+  background-color: $uc-dark-gray;
+}
 #page_course {
   #main {
     max-width: none;
@@ -39,81 +42,63 @@
     .course_meta {
       @extend .large;
       font-size: 23px;
-      margin-right: 5px;
       display: inline-block;
       padding: 3px 0px 3px 0px;
       color: $uc-dark-header;
+      margin-right: 5px;
     }
     .course_meta_fullfillment {
-      @extend .course_meta;
       @extend .medium;
+      display: inline-block;
+      padding: 3px 0px 3px 0px;
       color: $uc-light-header;
       font-size: 16px;
       line-height: 1.3em;
     }
     .detail {
       @extend .course_meta_fullfillment;
-      line-height: 1.5em;
-      font-size: 14px;
+      line-height: 2em;
+      font-size: 15px;
       padding-left: 50px;
     }
   }
 }
 #progression_section {
-  .wrapfloat {
-    .defaultProgression {
-      width:600px;
-      border-radius:20px;
-    }
-    .borderRadiusRightSide {
-      border-top-right-radius: 20px;
-      border-bottom-right-radius: 20px;
-    }
-    .borderRadiusLeftSide {
-      border-top-left-radius: 20px;
-      border-bottom-left-radius: 20px;
-    }
+  background-color: $uc-ultra-light-2;
+  padding: 10px;
+  .header-medium {
+    @extend .headerForData;
   }
-  padding: 6px 20px 5px 20px;
-  #progress_section_container {
-    .header-medium {
-      color: $uc-dark-header;
-      text-align: center;
-      padding: 15px 0px 15px 0px;
-    }
-    padding-bottom: 0px;
+  .progressContainer {
+    width: 150px;
+    border-radius: 2px;
+    border: 1px solid $uc-light-header;
     display: inline-block;
-    @extend #course_info_container;
-  }
-
-  #progression_graphs {
-    border-right: 1px solid $uc-light-sub;
-    .singulargraph {
-      .wrapfloat {
-        float: right;
-        margin-right: -8px;
-      }
-      .text-medium {
-        display: inline-block;
-        font-size: 13px;
-        color: $uc-dark-header;
-        padding: 0px 8px 0px 8px;
-      }
-      .completedBar {
-        display: inline-block;
-        padding: 4px 0px 4px 10px;
-        background-color: $uc-blue;
-      }
-      .unitsAddedBar {
-        @extend .completedBar;
-        background-color: $uc-green;
-      }
-      .unitsMin {
-        @extend .completedBar;
-        background-color: $uc-light-header;
-      }
-      padding: 10px 0px 20px 0px;
-      border-top: 1px solid $uc-light-sub;
+    vertical-align: middle;
+    background-color: $uc-ultra-light;
+    margin-right: 20px;
+    text-align: center;
+    padding: 10px;
+    .progressCanvas {
+      width: 80px;
+      height: 80px;
+    }
+    p {
+      padding: 5px 0px 2px 0px;
+    }
+    .headerField {
+      font-family: Semibold;
+      color: $uc-dark-header;
+      font-size: 14px;
+    }
+    .complete {
+      font-family: Semibold;
+      font-size: 12px;
+      color: $uc-green;
+    }
+    .notComplete {
+      @extend .complete;
+      color: $uc-red;
     }
   }
 }
@@ -206,15 +191,13 @@
   font-size: 18px;
   text-align: left;
   display: inline-block;
+  padding-bottom: 20px;
 }
 #enrollment{
   display: inline-block;
-  vertical-align: middle;
+  vertical-align: top;
   width: 450px;
   padding: 10px;
-  #enrollmenttextcontainer {
-    padding: 0px 0px 20px 0px;
-  }
 }
 #grades{
   padding: 10px;

@@ -202,120 +202,132 @@ var DCS = {
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
         var selectedAreas = [];
         var resultData = [];
+        var courseUnits = window.COURSE['units_low'];
         for (area in impactedAreas) {
             if(yourCurrentCompletionPerArea.hasOwnProperty(area)) {
                 selectedAreas.push({'field': area, 'data': yourCurrentCompletionPerArea[area]});
             }
         }
         for (var i = 0; i < selectedAreas.length; i++) {
-            var field = selectedAreas[i]['field'];
-            var unitsMin = selectedAreas[i]['data']['min'];
-            var unitsBegin = selectedAreas[i]['data']['units'];
-            var unitsGained = impactedAreas[selectedAreas[i]['field']] - selectedAreas[i]['data']['units'];
-            if(selectedAreas[i]['data']['units'] >= selectedAreas[i]['data']['min']) {
-                resultData.push(new this.Progression(field, true, 1.0, 1.0, true, unitsMin, unitsBegin, unitsGained));
-            } else {
-                var ratioOfCompleted = (selectedAreas[i]['data']['units']/selectedAreas[i]['data']['min']);
-                ratioOfCompleted = ratioOfCompleted.toPrecision(2);
-                if(impactedAreas[selectedAreas[i]['field']] > selectedAreas[i]['data']['min']) {
-                  resultData.push(new this.Progression(field, true, 1.0, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
-                } else {
-                  var ratioOfCompletedAfter = (impactedAreas[selectedAreas[i]['field']]/selectedAreas[i]['data']['min']);
-                  ratioOfCompletedAfter = ratioOfCompletedAfter.toPrecision(2);
-                  resultData.push(new this.Progression(field, true, ratioOfCompletedAfter, ratioOfCompleted, true, unitsMin, unitsBegin, unitsGained));
-                }
-            }
+          var field = selectedAreas[i]['field'];
+          var completionData = selectedAreas[i]['data'];
+          if (completionData['completion'] == 1) {
+            resultData.push({
+              'field': field,
+              'min': completionData['min'],
+              'units': completionData['min'],
+              'added': 0,
+              'missing': 0,
+              'complete': true
+            });
+          } else if ((courseUnits + completionData['units']) >= completionData['min']) {
+            resultData.push({
+              'field': field,
+              'min': completionData['min'],
+              'units': completionData['units'],
+              'added': completionData['min'] - completionData['units'],
+              'missing': 0,
+              'complete': true
+            });
+          } else {
+            resultData.push({
+              'field': field,
+              'min': completionData['min'],
+              'units': completionData['units'],
+              'added': courseUnits,
+              'missing': completionData['min'] - courseUnits + completionData['units'],
+              'complete': false
+            });
+          }
         }
         return (resultData);
     },
     loadCourseProgression: function () {
-        var resultData = this.calculateCourseProgression();
-        var parentcontainer = document.getElementById('progression_graphs');
-        for (var i = 0; i < resultData.length; i++) {
-            var fullprogresscontainer = document.createElement('div');
-            var progresswrapper = document.createElement('div');
-            progresswrapper.className = 'wrapfloat'
-            var progressText = document.createElement('p');
-            var percent = document.createElement('p');
-            percent.className = 'text-small';
-            fullprogresscontainer.className = 'singulargraph';
-            progressText.className = 'text-medium';
-            fullprogresscontainer.appendChild(progressText);
-            if(resultData[i]['completed'] && resultData[i]['trueCompletion']) {
-                progressText.textContent = resultData[i]['field'] + " (already completed) ";
-                var fullprogressbar = document.createElement('div');
-                fullprogressbar.className = 'completedBar defaultProgression';
-                percent.textContent = resultData[i]['percentage'] * 100 + "%";
-                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
-                fullprogressbar.appendChild(percent);
-                progresswrapper.appendChild(fullprogressbar);
-                fullprogresscontainer.appendChild(progresswrapper);
-                parentcontainer.appendChild(fullprogresscontainer);
-            } else if (resultData[i]['completed'] && !resultData[i]['trueCompletion']) {
-                progressText.textContent = resultData[i]['field'] + " (completed after this class) ";
-                var fullprogressbar = document.createElement('div');
-                var remainingProgressBar = document.createElement('div');
-                var percentAdded = document.createElement('p');
-                percentAdded.className = 'text-small';
-                fullprogressbar.className = 'completedBar';
-                remainingProgressBar.className = 'unitsAddedBar';
-                var percentageWidthForProgressBar = 600*resultData[i]['percentageBefore'];
-                var differenceOfOnePercentagePBar = 600*(1-resultData[i]['percentageBefore']);
-                fullprogressbar.style.width = String(percentageWidthForProgressBar) + 'px';
-                remainingProgressBar.style.width = String(differenceOfOnePercentagePBar) + 'px';
-                fullprogressbar.className = 'borderRadiusLeftSide';
-                remainingProgressBar.className = 'borderRadiusRightSide';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
-                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100;
-                var diffUnits = (resultData[i]['unitsGained'] + resultData[i]['unitsStart']);
-                diffUnits -= resultData[i]['min'];
-                percentAdded.textContent += "%" + " (" + String(diffUnits) + " units) ";
-                fullprogressbar.appendChild(percent);
-                remainingProgressBar.appendChild(percentAdded);
-                progresswrapper.appendChild(fullprogressbar);
-                progresswrapper.appendChild(remainingProgressBar);
-                fullprogresscontainer.appendChild(progresswrapper);
-                parentcontainer.appendChild(fullprogresscontainer);
-            } else {
-                progressText.textContent = resultData[i]['field'] + " (not completed after this class) ";
-                var fullprogressbar = document.createElement('div');
-                fullprogressbar.style.borderTopLeftRadius = '20px';
-                fullprogressbar.style.borderBottomLeftRadius = '20px';
-                fullprogressbar.className = 'borderRadiusLeftSide'
-                var totalProgressBar = document.createElement('div');
-                totalprogressbar.className = 'borderRadiusRightSide';
-                var remainingProgressBar = document.createElement('div');
-                var percentAdded = document.createElement('p');
-                percentAdded.className = 'text-small';
-                var percentLeft = document.createElement('p');
-                percentLeft.className = 'text-small';
-                fullprogressbar.className = 'completedBar';
-                remainingProgressBar.className = 'unitsAddedBar';
-                totalProgressBar.className = 'unitsMin';
-                var percentageBefore = 600 * resultData[i]['percentageBefore'];
-                var percentageRemaining = 600 * (1-resultData[i]['percentageBefore']);
-                var beforeAndRemaining = 600*(1-(resultData[i]['percentageBefore']+resultData[i]['percentage']));
-                fullprogressbar.style.width = String(percentageBefore) + 'px';
-                remainingProgressBar.style.width = String(percentageRemaining) + 'px';
-                totalProgressBar.style.width = String(beforeAndRemaining) + 'px';
-                percent.textContent = resultData[i]['percentageBefore']*100 + "%"
-                percent.textContent += " (" + resultData[i]['unitsStart'] +" units)"
-                percent.textContent += " More units after this class needed";
-                percentAdded.textContent = "+" + (1 - resultData[i]['percentageBefore']).toPrecision(2)*100
-                percentAdded.textContent += "%" + " (" + resultData[i]['unitsGained'] +" units added) ";
-                var totalPercentWidth = 1-(resultData[i]['percentageBefore']+resultData[i]['percentage']);
-                percentLeft.textContent =  String(totalPercentWidth*100) + "%";
-                fullprogressbar.appendChild(percent);
-                remainingProgressBar.appendChild(percentAdded);
-                totalProgressBar.appendChild(percentLeft);
-                progresswrapper.appendChild(fullprogressbar);
-                progresswrapper.appendChild(remainingProgressBar);
-                progresswrapper.appendChild(totalProgressBar);
-                fullprogresscontainer.appendChild(progresswrapper);
-                parentcontainer.appendChild(fullprogresscontainer);
-            }
-        }
+      var resultData = this.calculateCourseProgression();
+      for (var i = 0; i < resultData.length; i++) {
+        this.buildProgressPie(resultData[i]);
+      }
+    },
+    buildProgressPie: function (obj) {
+    var options =  {
+      //Boolean - Whether we should show a stroke on each segment
+      segmentShowStroke : true,
+
+      //String - The colour of each segment stroke
+      segmentStrokeColor : "#fff",
+
+      //Number - The width of each segment stroke
+      segmentStrokeWidth : 2,
+
+      //Number - The percentage of the chart that we cut out of the middle
+      percentageInnerCutout : 50, // This is 0 for Pie charts
+
+      //Number - Amount of animation steps
+      animationSteps : 100,
+
+      //String - Animation easing effect
+      animationEasing : "easeOutBounce",
+
+      //Boolean - Whether we animate the rotation of the Doughnut
+      animateRotate : true,
+
+      //Boolean - Whether we animate scaling the Doughnut from the centre
+      animateScale : false,
+
+      //String - A legend template
+      legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>"
+    }
+      var data = [];
+      if(obj['units']) {
+        data.push({
+          value: obj['units'],
+          color:"#389897",
+          highlight: "#469393",
+          label: ": units"
+        });
+      }
+      if(obj['added']) {
+        data.push({
+              value: obj['added'],
+              color: "#7dd2d0",
+              highlight: "#A4DFDE",
+              label: "+ units"
+          });
+      }
+      if(obj['missing']) {
+        data.push({
+              value: obj['missing'],
+              color:"#F24671",
+              highlight: "#B53152",
+              label: "* units"
+          });
+      }
+      var divContainer = document.getElementById('progression_graphs');
+      var fullfilmentContainer = document.createElement('div');
+      var fullfilmentCanvas = document.createElement('canvas');
+      fullfilmentCanvas.className = 'progressCanvas';
+      fullfilmentContainer.className = 'progressContainer';
+      fullfilmentContainer.id = obj['field'].replace(/\s/g, '');
+      fullfilmentContainer.appendChild(fullfilmentCanvas);
+      divContainer.appendChild(fullfilmentContainer);
+      var ctx = fullfilmentContainer.childNodes[0].getContext("2d");
+      var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
+      var fieldName = document.createElement('p');
+      var completion = document.createElement('p');
+      fieldName.textContent = obj['field'];
+      fieldName.className = 'headerField';
+      if (!obj['added'] && !obj['missing']) {
+        completion.textContent = 'Complete';
+        completion.className = 'complete';
+      } else if (obj['added'] && obj['missing']) {
+        completion.textContent = 'Not Complete';
+        completion.className = 'complete';
+      } else {
+        completion.textContent = 'Complete after class';
+        completion.className = 'notComplete';
+      }
+      fullfilmentContainer.appendChild(fieldName);
+      fullfilmentContainer.appendChild(completion);
     },
     handleAddCourse: function() {
       this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
@@ -1254,13 +1266,13 @@ var DCS = {
       for (obj in section['meetings_sorted_time']) {
         var single_meeting = document.createElement('div');
         single_meeting.style.display = "block";
-        meeting_containers.push(single_meeting);
+        meetingContainers.push(single_meeting);
       }
-      for (meeting in meeting_containers) {
-        var per_meeting = document.createElement('p');
-        per_meeting.textContent = section['meetings_sorted_time'][meeting]['type'];
+      for (meeting in meetingContainers) {
+        var perMeeting = document.createElement('p');
+        perMeeting.textContent = section['meetings_sorted_time'][meeting]['type'];
         for (day in section['meetings_sorted_time'][meeting]['days']) {
-          per_meeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
+          perMeeting.textContent += " " + section['meetings_sorted_time'][meeting]['days'][day] + " ";
         }
         perMeeting.className = "per_meeting text-small";
         meetingContainers[meeting].appendChild(perMeeting);
@@ -1268,7 +1280,7 @@ var DCS = {
         courseDetail.appendChild(meetingContainers[meeting]);
         courseDetail.className = "overhead_container";
       }
-      return (course_detail);
+      return (courseDetail);
     },
     addOptionsToDifferentSections: function (section) {
       /* compare sections and eliminate the overlaps. Once eliminated, append to the select
@@ -1307,8 +1319,8 @@ var DCS = {
         var option = this.addOptionsToDifferentSections(filteredAltSections[altsection]);
         conflictSelections.appendChild(option);
       }
-      conflictcontainer.appendChild(conflictselections);
-      container.appendChild(conflictcontainer);
+      conflictContainer.appendChild(conflictSelections);
+      container.appendChild(conflictContainer);
       return (container);
     },
     listenerForChangedClass: function (courseContainer) {
@@ -1342,9 +1354,9 @@ var DCS = {
       var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id);
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
       DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));
-      var course_container = document.getElementById("coursedetail");
-      if(course_container.childNodes[0] && course_container.childNodes[0].id !== 'uniqueFlagger')
-        course_container.removeChild(course_container.childNodes[0]);
+      var courseContainer = document.getElementById("coursedetail");
+      if(courseContainer.childNodes[0] && courseContainer.childNodes[0].id !== 'uniqueFlagger')
+        courseContainer.removeChild(courseContainer.childNodes[0]);
       var courseDetailContainer = this.constructDetailCard(section);
       courseContainer.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), courseContainer.childNodes[0]);
       this.listenerForChangedClass(courseContainer);
@@ -1396,9 +1408,9 @@ var DCS = {
         var meetingLocation = document.createElement('p');
         meetingLocation.className = 'meeting_location';
         if(meeting['location'] != 'None') {
-          meeting_location.textContent = meeting['location'];
+          meetingLocation.textContent = meeting['location'];
         }
-        meetings_container.appendChild(meeting_div);
+        meetings_container.appendChild(meetingDiv);
       }
     },
     numericalSort: function(a, b) {

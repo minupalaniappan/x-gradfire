@@ -100,17 +100,23 @@
         <canvas id="enrollment_canvas"></canvas>
       </div>
     </section>
+  {% else %}
+    <section id="enrollment">
+        <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Course not given this quarter</p>
+    </section>
   {% endif %}
 </div>
 
 
 {% if 'user_id' in session %}
-<section id = "progression_section" class = "sectionwidthwrapper">
-  <div id = "progress_section_container">
-    <p class = "header-medium padded_content">GE progression</p>
-    <div id = "progression_graphs"></div>
-  </div>
-</section>
+  <section id = "progression_section">
+    <div class = "sectionwidthwrapper">
+      <div id = "progress_section_container">
+        <p class = "header-medium">GE progression</p>
+        <div id = "progression_graphs"></div>
+      </div>
+    </div>
+  </section>
 {% endif %}
 <section id="course_sections" class = "sectionwidthwrapper">
   <div id = "course_section_container">
