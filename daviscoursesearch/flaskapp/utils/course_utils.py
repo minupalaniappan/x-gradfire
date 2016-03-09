@@ -266,7 +266,7 @@ def grade_stats_for_course(subject, number, title):
     JOIN instructors ON instructors.id = courses_grades.instructor_id
     WHERE subject = %s AND number = %s AND title = %s
     AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
-    GROUP BY term_year, term_month, instructors.name ORDER BY term_year, term_month""", (subject, number, title))
+    GROUP BY term_year, term_month, instructors.name ORDER BY term_year DESC, term_month DESC""", (subject, number, title))
 
   rows = cur.fetchall()
   rows = [
