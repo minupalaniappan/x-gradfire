@@ -300,7 +300,7 @@ var DCS = {
                 term_name = "Winter";
                 break;
               case 3:
-                term_name ="Spring";
+                term_name = "Spring";
                 break;
               default:
                 term_name = null;
