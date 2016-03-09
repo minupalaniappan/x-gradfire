@@ -52,6 +52,8 @@ def offers_for_isbn(isbn):
 
 def item_attributes_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'ItemAttributes')
-
-  return resp['ItemLookupResponse']['Items']['Item']['ItemAttributes']
+  try:
+    return resp['ItemLookupResponse']['Items']['Item']['ItemAttributes']
+  except TypeError:
+    return resp['ItemLookupResponse']['Items']['Item'][0]['ItemAttributes']
 

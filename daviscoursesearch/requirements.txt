@@ -5,3 +5,4 @@ eventlet
 flask
 passlib
 sendgrid
+xmltodict
