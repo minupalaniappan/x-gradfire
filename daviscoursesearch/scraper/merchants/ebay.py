@@ -41,9 +41,9 @@ class EbayApi(MerchantApi):
   def lookup_isbn(cls, isbn):
     params = cls.API_PARAMS.copy()
     params['productId'] = isbn
-    # params['itemFilter(1).name'] = 'Condition'
+    params['itemFilter(1).name'] = 'Condition'
 
-    # params.update(EBAY_USED_FILTER)
+    params.update(EBAY_USED_FILTER)
     used_listings = cls._listings_with_params(params)
 
     params.update(EBAY_NEW_FILTER)

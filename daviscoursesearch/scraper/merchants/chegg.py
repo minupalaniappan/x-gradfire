@@ -60,3 +60,27 @@ class CheggRentalApi(MerchantApi):
       offers_nrml.append(offer_fields)
 
     return offers_nrml
+
+
+# def store_offers_for_isbn(isbn):
+#   book_id = book_id_for_isbn(isbn)
+#   chg = CheggRentalApi(chegg_credentials['api_key'], chegg_credentials['password'])
+#   offers = chg.lookup_isbn(isbn)
+#   for offer in offers:
+#     import ipdb; ipdb.set_trace()
+#     shipping_price = min(offer['ShippingPrices'], key=lambda price: float(price['cost_each']))['cost_each']
+#     price_with_shipping = str(Decimal(offer['BookInfo']['ListPrice']) + Decimal(shipping_price))
+#     offer_fields = {
+#       'book_id': book_id,
+#       'product_id': None,
+#       'price_with_shipping': price_with_shipping,
+#       'list_price': offer['BookInfo']['ListPrice'],
+#       'merchant': 'chegg'
+#     }
+
+#     if offer['Renting']:
+#       quarter_term = next(term for term in offer['Terms'] if term['term'] == 'QUARTER')
+#       offer_fields['term_days'] = quarter_term['term_days']
+#       offer_fields['list_price'] = quarter_term['price']
+#       offer_fields['price_with_shipping'] = str(Decimal(quarter_term['price']) + Decimal(shipping_price))
+#       store_offer(offer_fields)

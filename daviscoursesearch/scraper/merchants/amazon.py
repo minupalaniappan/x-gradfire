@@ -5,6 +5,7 @@ import requests
 import urllib.parse
 from datetime import datetime
 from ...common.config import aws_access_key, aws_secret_key, amzn_associate_tag
+from .merchants import book_id_for_isbn
 
 AMZN_API_ENDPOINT = "http://webservices.amazon.com/onca/xml"
 SIGNATURE_HEADER = """GET
@@ -43,12 +44,42 @@ def amazon_isbn_lookup(isbn, response_group):
   parsed_resp = xmltodict.parse(resp.text, process_namespaces=True, namespaces=AMZN_XML_NAMESPACES)
   return parsed_resp
 
+def first_item_for_response(resp):
+    item = resp['ItemLookupResponse']['Items']['Item']
+    if isinstance(item, list):
+      return item[0]
+    else:
+      return item
+
 def offers_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'OfferFull')
-  # TODO parse out applicable fields and return organized dict ready to be stored in offer table
-  offers_url = resp['ItemLookupResponse']['Items']['Item']['Offers']['MoreOffersUrl']
+  item = first_item_for_response(resp)
+  offers_url = item['Offers']['MoreOffersUrl']
   offers_url = urllib.parse.unquote(offers_url)
-  return offers_url
+  offer_summary = item['OfferSummary']
+  new_price = offer_summary.get('LowestNewPrice')
+  used_price = offer_summary.get('LowestUsedPrice')
+  offer_base = {
+    'merchant': 'amzn',
+    'listings_url': offers_url,
+    'book_id': book_id_for_isbn(isbn)
+  }
+
+  offers = list()
+  if new_price:
+    new_offer = offer_base.copy()
+    new_offer['condition'] = 'new'
+    new_offer['price_with_shipping'] = new_price['Amount']
+    offers.append(new_offer)
+  if used_price:
+    used_offer = offer_base.copy()
+    used_offer['condition'] = 'used'
+    used_offer['price_with_shipping'] = used_price['Amount']
+    offers.append(used_offer)
+
+  return offers
+
+
 
 def item_attributes_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'ItemAttributes')
