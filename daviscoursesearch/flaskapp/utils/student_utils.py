@@ -316,7 +316,8 @@ def impacted_areas_for_course(user_id, course):
   completed_area_totals = calculate_ge_progress(completed_courses, course_equivalences)
   new_area_totals = calculate_ge_progress(augmented_completed_courses, course_equivalences)
   affected_area_totals = {area: new_area_total for area, new_area_total in new_area_totals.items()
-    if new_area_total['units'] != completed_area_totals[area]['units']}
+    if new_area_total['units'] != completed_area_totals[area]['units']
+      and completed_area_totals[area]['units'] < const.AREA_MINIMUMS[area]}
 
   return affected_area_totals
 
