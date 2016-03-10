@@ -529,14 +529,16 @@ var DCS = {
       var index = parentSection['meetings'].map(function(e) {
         return e.type;
       }).indexOf(type);
-      parentMeeting = parentSection['meetings'][index];
-      if(section['end_time'] === parentMeeting['end_time'] &&
-         section['location'] === parentMeeting['location'] &&
-         section['start_time'] === parentMeeting['start_time'] &&
-         _.isEqual(section['days'].split(','), parentMeeting['days']) &&
-         section['type'] === parentMeeting['type'] &&
-         section['instructor'] === parentMeeting['instructor'])
-         return true;
+      if(index >= 0) {
+        parentMeeting = parentSection['meetings'][index];
+        if(section['end_time'] === parentMeeting['end_time'] &&
+           section['location'] === parentMeeting['location'] &&
+           section['start_time'] === parentMeeting['start_time'] &&
+           _.isEqual(section['days'].split(','), parentMeeting['days']) &&
+           section['type'] === parentMeeting['type'] &&
+           section['instructor'] === parentMeeting['instructor'])
+           return true;
+      }
       return false;
     },
     addMeetingToDOM: function (container, meeting, meetingFuture) {
@@ -726,7 +728,7 @@ var DCS = {
                 term_name = "Winter";
                 break;
               case 3:
-                term_name ="Spring";
+                term_name = "Spring";
                 break;
               default:
                 term_name = null;

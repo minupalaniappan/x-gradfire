@@ -266,7 +266,7 @@ def grade_stats_for_course(subject, number, title):
     JOIN instructors ON instructors.id = courses_grades.instructor_id
     WHERE subject = %s AND number = %s AND title = %s
     AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
-    GROUP BY term_year, term_month, instructors.name ORDER BY term_year, term_month""", (subject, number, title))
+    GROUP BY term_year, term_month, instructors.name ORDER BY term_year DESC, term_month DESC""", (subject, number, title))
 
   rows = cur.fetchall()
   rows = [
@@ -353,6 +353,39 @@ def previous_term(term_year, term_month):
 
   return (term_year, previous_session)
 
+def latest_term_course_offered(subject, number, title_url_component=None):
+  cur = db_conn.cursor()
+  args = (subject, number)
+
+  query = "SELECT term_year, term_month FROM courses WHERE subject = %s AND number = %s"
+
+  if title_url_component:
+    query += " AND title_url_component = %s"
+    args = (subject, number, title_url_component)
+
+  query += "ORDER BY term_year desc, term_month desc LIMIT 1"
+  cur.execute(query, args)
+  return cur.fetchone()
+
+def add_enrollment_to_course(course):
+  course['live_enrollment'] = enrollment_samples_for_course(course['term_year'],
+    course['term_month'],
+    course['subject'],
+    course['number'])
+
+  previous_year, previous_month = previous_term(course['term_year'], course['term_month'])
+  previous_enrollment_samples = enrollment_samples_for_course(previous_year,
+      previous_month,
+      course['subject'],
+      course['number'])
+  if previous_enrollment_samples:
+    course['historical_enrollment'] = {
+      'term_year': previous_year,
+      'session': const.VALID_SESSIONS[previous_month],
+      'samples': previous_enrollment_samples}
+  else:
+    course['historical_enrollment'] = []
+
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
@@ -372,23 +405,23 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
-  course['live_enrollment'] = enrollment_samples_for_course(course['term_year'],
-    course['term_month'],
-    course['subject'],
-    course['number'])
 
-  previous_year, previous_month = previous_term(term_year, term_month)
-  previous_enrollment_samples = enrollment_samples_for_course(previous_year,
-      previous_month,
-      course['subject'],
-      course['number'])
-  if previous_enrollment_samples:
-    course['historical_enrollment'] = {
-      'term_year': previous_year,
-      'session': const.VALID_SESSIONS[previous_month],
-      'samples': previous_enrollment_samples}
-  else:
-    course['historical_enrollment'] = []
+  add_enrollment_to_course(course)
+
+  latest_term_offered = latest_term_course_offered(subject, number, title)
+  if (term_year, term_month) != latest_term_offered:
+    latest_course = {
+      'term_year': latest_term_offered[0],
+      'term_month': latest_term_offered[1],
+      'subject': subject,
+      'number': number,
+      'title_url_component': title}
+
+    course['latest_offering'] = {
+      'session': const.TERM_SESSION_BY_MONTH[latest_term_offered[1]].title(),
+      'term_year': latest_term_offered[0],
+      'url': url_for_section(latest_course)
+    }
 
   return course
 

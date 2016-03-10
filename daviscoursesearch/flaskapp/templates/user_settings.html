@@ -9,9 +9,15 @@
       <p class = "text-large">Preferences</p>
     </div>
     {% include 'common/errors.html' %}
-    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
     <div class="form_row">
-      <label id="password_heading" class="text-medium" for="password">Password: </label>
+      <label class="text-medium input_label" for="name">Name: </label>
+    </div>
+    <div class="form_row">
+      <input type="text" name="name" class="input-box" value="{{ user_meta['name'] }}" />
+    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
+    </div>
+    <div class="form_row">
+      <label class="text-medium input_label" for="password">Password: </label>
     </div>
     <div>
         <div class="form_row">

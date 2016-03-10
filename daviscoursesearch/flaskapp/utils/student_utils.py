@@ -200,7 +200,7 @@ def del_course_for_student(user_id, course_id):
   cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND course_id = %s",
     (user_id, course_id))
 
-def update_user(user_id, majors=None, current_password=None, new_password=None):
+def update_user(user_id, name=None, majors=None, current_password=None, new_password=None):
   cur = db_conn.cursor()
   if majors:
     cur.execute("UPDATE students SET major_ids = %s WHERE id = %s", (majors, user_id))
@@ -211,6 +211,9 @@ def update_user(user_id, majors=None, current_password=None, new_password=None):
       cur.execute("UPDATE students SET salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
     else:
       raise InvalidPasswordError()
+
+  if name:
+    cur.execute("UPDATE students SET name = %s WHERE id = %s", (name, user_id))
 
 def get_all_users():
   cur = db_conn.cursor()
@@ -364,6 +367,9 @@ def ge_completion_by_area(user_id):
 
 def major_completion_by_major_id(user_id):
   major_progress_by_id = student_major_completion(user_id)
+  if not major_progress_by_id:
+    return None
+
   for major_id, progress in major_progress_by_id.copy().items():
       if progress['total_units'] > 0:
           completion = progress['completed_units'] / progress['total_units']
@@ -719,7 +725,7 @@ def handle_transcript(user_id, transcript_text):
       pass
   store_ge_progress(user_id)
 
-def credited_courses_for_user(user_id):
+def credited_courses_for_user(user_id): # TODO find occurances and change to expect 3-tuple
   """
   Returns list of tuple (subject, number) containing
   all completed and equivalent courses for provided user_id
@@ -765,7 +771,7 @@ def url_for_course_if_exists(course, completed_courses):
 def student_major_completion(user_id):
   user_meta = user_meta_by_id(user_id)
   if not user_meta['majors']:
-    return dict()
+    return None
 
   major_progress_by_id = dict()
   for major in user_meta['majors']:

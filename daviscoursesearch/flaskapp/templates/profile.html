@@ -7,11 +7,13 @@
     <div class = "inline-text">
     <p class = "text-large inline-text">{{ user_meta['name'] }}</p>
     <p class = "text-medium inline-text"> ({{ user_meta['email'] }})</p>
-    <p class = "text-medium blocked"> Majoring in
-    {% for major in user_meta['majors'] %}
-      {{- major['name'] -}}
-      {{- ', ' if loop.index != (user_meta['majors'] | length) -}}
-    {% endfor %}
+    {% if user_meta['majors'] %}
+      <p class = "text-medium blocked"> Majoring in
+      {% for major in user_meta['majors'] %}
+        {{- major['name'] -}}
+        {{- ', ' if loop.index != (user_meta['majors'] | length) -}}
+      {% endfor %}
+    {% endif %}
     </p>
     </div>
     <div class = "verification_block inline-text">

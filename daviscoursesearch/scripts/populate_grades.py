@@ -1,5 +1,5 @@
 from davislib import Term
-from ...common.constants import GRADE_ORDER_BY_LETTER
+from ..common.constants import GRADE_ORDER_BY_LETTER
 from ..flaskapp.utils.db_utils import conn as db_conn
 import sys
 import psycopg2
@@ -11,11 +11,12 @@ def populate_grades(csv_rows):
     season, _, year = row['TERM'].split()
     term = Term(int(year), season.lower())
     grade_order = GRADE_ORDER_BY_LETTER.get(row['GRADE'])
-
     try:
-      cur.execute("""INSERT INTO courses_grades (term_year, term_month, subject, number, title, instructor, letter, count, grade_order)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
-        (term.year, term.session.value, row['SUBJECT'], row['COURSE NUMBER'], row['COURSE TITLE'], row['INSTRUCTOR'], row['GRADE'], row['COUNT'], grade_order))
+      cur.execute("""INSERT INTO courses_grades (term_year, term_month, subject, number, title, instructor, letter, count, grade_order, instructor_id)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s,
+          (SELECT id FROM instructors, plainto_tsquery(%s) query ORDER BY ts_rank(name_tsv, query) DESC LIMIT 1))""",
+        (term.year, term.session.value, row['SUBJECT'], row['COURSE NUMBER'], row['COURSE TITLE'], row['INSTRUCTOR'], row['GRADE'], row['COUNT'], grade_order,
+          row['INSTRUCTOR']))
     except psycopg2.IntegrityError:
       pass
 

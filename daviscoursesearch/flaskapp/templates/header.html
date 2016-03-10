@@ -8,6 +8,9 @@
   {% for script in header_scripts %}
     <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ time }}"></script>
   {% endfor %}
+  {% if course and course['latest_offering'] %}
+    <link href="{{ course['latest_offering']['url'] }}" rel="canonical" />
+  {% endif %}
 	<title>{{ title ~ ' - ' if title -}} discourse</title>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
@@ -35,7 +38,6 @@
         <div id="user_actions">
           {% if 'user_id' in session %}
             <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
-              <a class = "nav_bar" href="/profile"><img src="{{ url_for('static',filename='imgs/profile.png') }}" /><p class = "text-medium">Me</p></a>
               <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}
