@@ -964,6 +964,10 @@ var DCS = {
       }
     }
   },
+  instructor: {
+    _init: function() {
+    }
+  },
   signup: {
     removeMajor: function(e) {
       e.target.parentNode.remove();

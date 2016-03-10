@@ -979,18 +979,33 @@ footer {
 .select_form_container {
   width: 208px; }
 
+#course_content {
+  background-color: #efefef; }
+
+#page_instructor #main {
+  max-width: none; }
+
+.sectionwidthwrapper {
+  max-width: 1000px;
+  margin: 0 auto; }
+
 #instructor_content {
   background-color: white;
   min-width: 960px; }
 
 .teacher_block {
-  padding: 20px 0px 5px 20px; }
+  padding: 30px;
+  background-color: #5AA3E8;
+  text-align: center; }
   .teacher_block .header-large {
-    display: inline-block;
-    color: #6E6E6E; }
+    font-family: Semibold;
+    font-size: 35px;
+    color: white; }
   .teacher_block .text-medium {
-    display: inline-block;
-    color: #B0B0B0; }
+    font-family: Regular;
+    font-size: 20px;
+    color: white;
+    padding: 10px 0px 10px 0px; }
   .teacher_block .header-medium {
     padding: 5px 0px 5px 0px;
     color: #B0B0B0;
@@ -998,17 +1013,18 @@ footer {
 
 .courses_block {
   width: 960px;
-  padding: 5px 0px 10px 0px;
+  padding: 40px 0px 40px 0px;
   margin: 0 auto; }
   .courses_block .course_block {
+    border: 1px solid #EBEBEB;
     border-radius: 2px;
-    width: 455px;
+    width: 205px;
     min-height: 100px;
     overflow: scroll;
     display: inline-block;
     vertical-align: text-top;
     background-color: #fafafa;
-    margin: 3px 0px 3px 0px;
+    margin: 5px;
     padding: 10px; }
     .courses_block .course_block .text-large {
       color: #6E6E6E;
@@ -1023,7 +1039,7 @@ footer {
 
 .courses_block .course_block:first-child {
   border: 2px solid #5AA3E8;
-  width: 453px; }
+  width: 444px; }
 
 #student_summary {
   min-width: 1000px;

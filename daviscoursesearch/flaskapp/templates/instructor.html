@@ -1,12 +1,13 @@
 {% set title = instructor['name'] ~ ' ' ~ '(' ~ courses_by_term|length ~ ' quarters)' %}
 {% set page = 'instructor' %}
+{% set header_scripts = ['jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
-<div id="padded_content">
-	<div class = "teacher_block">
+<div class = "teacher_block">
+	<div class = "sectionwidthwrapper">
 		<p class = "header-large">{{ instructor['name'] }}</p>
-		<p class = "text-medium">(Taught since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }})</p>
-		<p class = "header-medium">Most taught subject: {{ instructor['main_subject'] }}</p>
+		<p class = "text-medium">Teaching <a href = '/search?q=ecs' style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</p>
 	</div>
+</div>
 <div class = "courses_block">
 	{% for term, courses in courses_by_term %}
 		{% set term_year = term[0] %}
@@ -22,5 +23,4 @@
 		</div>
 	{% endfor %}
 	</div>
-</div>
 {% include 'footer.html' %}
