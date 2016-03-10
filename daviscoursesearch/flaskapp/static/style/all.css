@@ -880,6 +880,12 @@ footer {
     margin-right: -1px;
     vertical-align: middle;
     height: 400px; }
+    #course_sections .threectable .centerTextForMeeting {
+      text-align: center;
+      padding-top: 150px;
+      font-size: 20px;
+      font-family: Semibold;
+      color: #6E6E6E; }
   #course_sections .lecturechild {
     cursor: pointer;
     padding: 12px 8px 15px 8px;

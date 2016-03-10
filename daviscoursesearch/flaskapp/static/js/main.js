@@ -350,7 +350,7 @@ var DCS = {
       ele_btn.dataset.courseid = section_id;
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
-    build_section_card: function(section) {
+    build_section_card: function(section, meetingToBold) {
       var section_template = document.getElementById('section_card_template');
       var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
       sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
@@ -362,7 +362,14 @@ var DCS = {
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
         meeting_item.style.width = '250px';
-        meeting_item.innerText = meeting['type'] + ' @ ' + meeting['days'].join(', ');
+        if(meeting['type'] === meetingToBold) {
+          meeting_item.style.fontFamily = 'Bold';
+          meeting_item.style.color = '#44CF5E';
+          meeting_time.style.fontFamily = 'Bold';
+          meeting_time.style.color = '#44CF5E';
+        }
+        var meetingFormat = this.mapMeetingType(meeting['type']);
+        meeting_item.innerText = meetingFormat + ' @ ' + meeting['days'].join(', ');
         meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meeting_time.className = 'text-small';
         meeting_item.appendChild(meeting_time);
@@ -468,9 +475,10 @@ var DCS = {
         var columnContainer = document.getElementById(newMeetingID);
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList.length; i++) {
+          console.log(filteredList[i]);
           var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
           section = this.sanitizeSection(section);
-          section = this.build_section_card(section);
+          section = this.build_section_card(section, filteredList[i]['type']);
           columnContainer.appendChild(section);
         }
       }
@@ -546,7 +554,8 @@ var DCS = {
       var location = document.createElement('p');
       var instructor = document.createElement('p');
       instructor.textContent = "Taught by: " + teacher;
-      timeSpan.textContent = meeting['type'] + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      var meetingFormatted = this.mapMeetingType(meeting['type']);
+      timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = "On: " + cOfMeet['days'].join(', ');
       totalMeetings.textContent = "Total possible "+ meetingFuture +": " + meeting['crn'].length;
       location.textContent = "@ " + cOfMeet['location'];
@@ -571,6 +580,35 @@ var DCS = {
         DCS.course.meetingClickListener(this);
       }, false);
       container.appendChild(meetingBlock);
+    },
+    mapMeetingType: function(meeting) {
+      switch(meeting) {
+        case ("LEC"):
+          return ("Lecture");
+        case ("L/D"):
+          return ("Lab/Discussion");
+        case ("LAB"):
+          return ("Lab");
+        case ("WRK"):
+          return ("Work");
+        case ("LIS"):
+          return ("Listening");
+        case ("DIS"):
+          return ("Discussion");
+        case ("F-V"):
+          return ("Film Viewing");
+        case ("REC"):
+          return ("Recording");
+        case ("PRJ"):
+          return ("Project");
+        case("SEM"):
+          return ("Seminar");
+        case("TUT"):
+          return ("Tutorial");
+        default:
+          return (meeting);
+      }
+      return (meeting);
     },
     mapDays: function(days) {
       days = days.map(function(obj){
@@ -616,7 +654,7 @@ var DCS = {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           var crn = meetings[0]['obj'][i]['crn'][0];
           var section = this.fetchSectionByCRN(crn);
-          section = this.build_section_card(section);
+          section = this.build_section_card(section, columnContainer.id);
           columnContainer.appendChild(section);
         }
         sectionContainer.appendChild(columnContainer);
@@ -631,8 +669,8 @@ var DCS = {
         columnContainer.className = 'threectable';
         columnContainer.id = columnContainerArray[i];
         var detailText = document.createElement('p');
-        detailText.textContent = "Choose a " + columnContainerArray[i-1];
-        detailText.className = 'text-medium';
+        detailText.textContent = "Choose a " + this.mapMeetingType(columnContainerArray[i-1]);
+        detailText.className = 'text-medium centerTextForMeeting';
         columnContainer.appendChild(detailText);
         sectionContainer.appendChild(columnContainer);
       }
