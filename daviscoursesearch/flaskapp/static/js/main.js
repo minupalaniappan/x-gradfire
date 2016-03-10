@@ -272,7 +272,7 @@ var DCS = {
           value: obj['units'],
           color:"#389897",
           highlight: "#469393",
-          label: ": units"
+          label: "Your units"
         });
       }
       if(obj['added']) {
@@ -280,7 +280,7 @@ var DCS = {
               value: obj['added'],
               color: "#7dd2d0",
               highlight: "#A4DFDE",
-              label: "+ units"
+              label: "Added units"
           });
       }
       if(obj['missing']) {
@@ -288,7 +288,7 @@ var DCS = {
               value: obj['missing'],
               color:"#F24671",
               highlight: "#B53152",
-              label: "* units"
+              label: "Missing units"
           });
       }
       var divContainer = document.getElementById('progression_graphs');
@@ -789,11 +789,13 @@ var DCS = {
               };
               var ctx = $("#display_grade_spread").get(0).getContext("2d");
               Chart.defaults.global.scaleLabel = "   <%=value%>";
-
+              var totalStudents = window.COURSE['total_available_seats'];
               var finalspread = new Chart(ctx).Bar(bar_chart_data, {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
-                barStrokeWidth: 1
+                barStrokeWidth: 1,
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
+
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {
@@ -801,6 +803,7 @@ var DCS = {
                 finalspread.datasets[0].bars[avg_bar_idx].strokeColor = "#42D680";
                 finalspread.datasets[0].bars[avg_bar_idx].highlightFill = "#30B065";
                 finalspread.datasets[0].bars[avg_bar_idx].highlightStroke = "#30B065";
+                finalspread.datasets[0].bars[avg_bar_idx].label = "Avg: " + finalspread.datasets[0].bars[avg_bar_idx].label;
                 finalspread.update();
               }
               $(".canvas_map_2").empty();

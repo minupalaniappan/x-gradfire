@@ -19,3 +19,13 @@
 #page_user_settings #search {
   display: none
 }
+
+#page_user_settings {
+  #main {
+    min-height: 70vh;
+  }
+}
+
+select.major_select {
+  width: 200px;
+}

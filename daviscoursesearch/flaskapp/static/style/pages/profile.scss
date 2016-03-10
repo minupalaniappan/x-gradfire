@@ -8,9 +8,11 @@
   }
   .text-large {
     font-size: 25px;
+    color: $uc-darkest;
   }
   .text-medium{
     padding-right: 5px;
+    color: $uc-dark-header;
   }
   .verification_block{
     float: right;
@@ -18,7 +20,7 @@
     padding: 10px;
     border-radius: 3px;
     vertical-align: middle;
-    border: 1px solid $uc-light-header;
+    border: 1px solid $uc-sub-light;
     img {
       width: 20px;
       vertical-align: middle;
@@ -38,6 +40,9 @@
   width: 700px;
   padding: 10px 0px 10px 0px;
   display: inline-block;
+  .linkCourse {
+    color: $uc-darkest;
+  }
   .subject_card{
     position: relative;
     padding: 10px 0px 10px 0px;

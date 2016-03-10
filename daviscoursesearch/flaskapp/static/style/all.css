@@ -340,7 +340,8 @@ body, html {
   height: 100%;
   margin: 0;
   overflow-x: hidden;
-  overflow-y: scroll; }
+  overflow-y: scroll;
+  background-color: white; }
 
 @media screen and (max-width: 1010px) {
   #header_frame {
@@ -842,8 +843,8 @@ footer {
     text-align: center;
     padding: 10px; }
     #progression_section .progressContainer .progressCanvas {
-      width: 80px;
-      height: 80px; }
+      width: 120px;
+      height: 120px; }
     #progression_section .progressContainer p {
       padding: 5px 0px 2px 0px; }
     #progression_section .progressContainer .headerField {
@@ -1049,16 +1050,18 @@ footer {
   #student_summary p {
     padding: 5px 0px 5px 0px; }
   #student_summary .text-large {
-    font-size: 25px; }
+    font-size: 25px;
+    color: #2E2E2E; }
   #student_summary .text-medium {
-    padding-right: 5px; }
+    padding-right: 5px;
+    color: #6E6E6E; }
   #student_summary .verification_block {
     float: right;
     width: 400px;
     padding: 10px;
     border-radius: 3px;
     vertical-align: middle;
-    border: 1px solid #B0B0B0; }
+    border: 1px solid #D1D1D1; }
     #student_summary .verification_block img {
       width: 20px;
       vertical-align: middle; }
@@ -1076,6 +1079,8 @@ footer {
   width: 700px;
   padding: 10px 0px 10px 0px;
   display: inline-block; }
+  #progress_card .linkCourse {
+    color: #2E2E2E; }
   #progress_card .subject_card {
     position: relative;
     padding: 10px 0px 10px 0px;
@@ -1177,7 +1182,7 @@ footer {
     cursor: pointer; }
   #main_form .major_select {
     display: inline-block;
-    width: 500px; }
+    width: 300px; }
 
 .transcript_wrapper {
   width: 900px;
@@ -1239,7 +1244,7 @@ footer {
       cursor: pointer; }
     #major_form #main_form .major_select {
       display: inline-block;
-      width: 500px; }
+      width: 300px; }
   #major_form .transcript_wrapper {
     width: 900px;
     margin: 0 auto;
@@ -1269,8 +1274,24 @@ footer {
 #page_user_settings #search {
   display: none; }
 
+#page_user_settings #main {
+  min-height: 70vh; }
+
+select.major_select {
+  width: 200px; }
+
 #page_transcript_upload #search {
   display: none; }
+
+#page_transcript_upload #main {
+  min-height: 70vh; }
+#page_transcript_upload .med {
+  font-size: 15px;
+  line-height: 1.5em; }
+#page_transcript_upload .textmed {
+  font-family: Semibold;
+  line-height: 1.5em;
+  font-size: 12px; }
 
 /* dynamic CSS for main.js */
 #schedule_content {
@@ -1421,7 +1442,7 @@ footer {
     cursor: pointer; }
   #main_form .major_select {
     display: inline-block;
-    width: 500px; }
+    width: 300px; }
 
 .transcript_wrapper {
   width: 900px;

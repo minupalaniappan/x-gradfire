@@ -1,3 +1,18 @@
 #page_transcript_upload #search {
-  display: none
+  display: none;
+}
+
+#page_transcript_upload {
+	#main {
+		min-height: 70vh;
+	}
+	.med {
+		font-size: 15px;
+		line-height: 1.5em;
+	}
+	.textmed {
+		font-family: Semibold;
+		line-height: 1.5em;
+		font-size: 12px;
+	}
 }
