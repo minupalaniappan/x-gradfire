@@ -106,7 +106,7 @@
     }
     .notComplete {
       @extend .complete;
-      color: $uc-red;
+      color: $uc-gray;
     }
   }
 }

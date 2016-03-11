@@ -309,11 +309,12 @@ var DCS = {
         completion.textContent = 'Complete';
         completion.className = 'complete';
       } else if (obj['added'] && obj['missing']) {
-        completion.textContent = 'Not Complete';
-        completion.className = 'complete';
+        var percent = String(((obj['units'] + obj['added']) / (obj['units'] + obj['added'] + obj['missing'])).toPrecision(2) * 100) + "%";
+        completion.textContent = percent + ' after class';
+        completion.className = 'notComplete';
       } else {
         completion.textContent = 'Complete after class';
-        completion.className = 'notComplete';
+        completion.className = 'complete';
       }
       fullfilmentContainer.appendChild(fieldName);
       fullfilmentContainer.appendChild(completion);

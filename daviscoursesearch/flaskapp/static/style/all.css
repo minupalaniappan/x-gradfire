@@ -817,9 +817,9 @@ footer {
     width: 470px;
     padding: 10px;
     vertical-align: middle; }
-    #course_info_container .infopart #also_offered, #course_sections #course_section_container .infopart #also_offered {
+    .courseContainer .infopart #also_offered, #course_sections #course_section_container .infopart #also_offered {
       display: block; }
-    #course_info_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
+    .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
       font-size: 23px;
       display: inline-block;
       padding: 3px 0px 3px 0px;
@@ -863,7 +863,7 @@ footer {
       font-size: 12px;
       color: #86DB5E; }
     #progression_section .progressContainer .notComplete {
-      color: #ED4561; }
+      color: #B5B5B5; }
 
 #course_sections {
   border-top: 1px solid #EBEBEB;
