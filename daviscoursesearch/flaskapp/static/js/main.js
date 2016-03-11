@@ -791,12 +791,11 @@ var DCS = {
               };
               var ctx = $("#display_grade_spread").get(0).getContext("2d");
               Chart.defaults.global.scaleLabel = "   <%=value%>";
-              var totalStudents = window.COURSE['total_available_seats'];
               var finalspread = new Chart(ctx).Bar(bar_chart_data, {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
                 barStrokeWidth: 1,
-                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_available_seats']) + ' students)'%>",
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_max_enrollment']) + ' students)'%>",
 
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
