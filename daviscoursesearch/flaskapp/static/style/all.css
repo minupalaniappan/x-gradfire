@@ -817,7 +817,9 @@ footer {
     width: 470px;
     padding: 10px;
     vertical-align: middle; }
-    .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
+    #course_info_container .infopart #also_offered, #course_sections #course_section_container .infopart #also_offered {
+      display: block; }
+    #course_info_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
       font-size: 23px;
       display: inline-block;
       padding: 3px 0px 3px 0px;

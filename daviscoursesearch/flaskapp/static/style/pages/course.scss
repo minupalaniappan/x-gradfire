@@ -44,6 +44,9 @@
     width: 470px;
     padding: 10px;
     vertical-align: middle;
+    #also_offered {
+      display: block
+    }
     .course_meta {
       @extend .large;
       font-size: 23px;
@@ -264,3 +267,4 @@
 .select_form_container {
       width: 208px;
 }
+
