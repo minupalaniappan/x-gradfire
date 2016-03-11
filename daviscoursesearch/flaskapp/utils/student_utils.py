@@ -372,7 +372,8 @@ def major_completion_by_major_id(user_id):
     return None
 
   for major_id, progress in major_progress_by_id.copy().items():
-      if progress['total_units'] > 0:
+      completion = 0
+      if progress and progress['total_units'] > 0:
           completion = progress['completed_units'] / progress['total_units']
           if completion > 1:
               completion = 1
@@ -789,6 +790,6 @@ def student_major_completion(user_id):
 
       major_progress_by_id[major['id']] = progress
     except json.decoder.JSONDecodeError:
-      major_progress_by_id[major['id']] = {}
+      major_progress_by_id[major['id']] = None
 
   return major_progress_by_id

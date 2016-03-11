@@ -499,3 +499,7 @@ def subjects_for_term(term_year, term_session):
         subject_term_year=term_year,
         subject_term_session=term_session,
         **template_context())
+
+@app.route('/blog/uc-davis-textbook-market')
+def ucd_textbook_market():
+    pass
