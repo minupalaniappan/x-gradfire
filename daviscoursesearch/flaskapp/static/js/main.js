@@ -287,7 +287,7 @@ var DCS = {
         data.push({
               value: obj['missing'],
               color:"#F24671",
-              highlight: "#B53152",
+              highlight: "#6D90E3",
               label: "Missing units"
           });
       }
