@@ -269,16 +269,16 @@ var DCS = {
       var data = [];
       if(obj['units']) {
         data.push({
+          color:"#389897",
+          highlight: "#469393",
           value: obj['units'],
-          color: "#7dd2d0",
-          highlight: "#A4DFDE",
           label: "Your units"
         });
       }
       if(obj['added']) {
         data.push({
-            color:"#6D90E3",
-            highlight: "#506EB3",
+            color: "#7dd2d0",
+            highlight: "#A4DFDE",
             value: obj['added'],
             label: "Added units"
           });
