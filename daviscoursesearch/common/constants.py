@@ -270,7 +270,7 @@ CONJUNCTIONS = ['and']
 
 TERM_MONTH_BY_SESSION = {
     'fall': 10,
-    'summer': (5, 6, 7),
+    'summer': 5,
     'spring': 3,
     'winter': 1
 }
