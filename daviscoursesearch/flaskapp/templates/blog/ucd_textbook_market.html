@@ -1,0 +1,45 @@
+{% set header_scripts = ['chart.min.js'] %}
+{% include 'header.html' %}
+<div id="padded_content" class = "sectionwidthwrapper">
+  <h2>UC Davis Textbook Market</h2>
+  <p> Over 200 different publishers of UC Davis books, but only 5 publishing companies control over 50% of the market.</p>
+
+  <p>What do students actually pay for books? In this article, we look at the lowest listed price in used condition on the Amazon marketplace. We found Amazon’s catalog is over 95% complete for UC Davis required books.</p>
+  <h3>Publishers</h3>
+  <canvas id="top_publisher_chart" width="600" height="300"></canvas>
+</div>
+<script type="text/javascript">
+  var top_publishers = ['Pearson', 'McGraw-Hill', 'Wiley', 'Kendall Hunt', 'Brooks Cole'];
+  var top_publishers_marketshare_pct = [23.7, 11.4, 6.3, 6.0, 4.5];
+  var data = {
+    labels: top_publishers,
+    datasets: [
+      {
+        label: "Est. Market Share of Top 5 UCD Publishers",
+        data: top_publishers_marketshare_pct,
+         backgroundColor: "rgba(220,220,220,0.2)",
+
+        // String or array - bar stroke color
+        borderColor: "rgba(220,220,220,1)",
+
+        // Number or array - bar border width
+        borderWidth: 1,
+
+        // String or array - fill color when hovered
+        hoverBackgroundColor: "rgba(220,220,220,0.2)",
+
+        // String or array - border color when hovered
+        hoverBorderColor: "rgba(220,220,220,1)",
+      }
+    ]
+  };
+  var ctx = document.getElementById('top_publisher_chart').getContext('2d');
+  var top_publisher_chart = new Chart(ctx).Bar(
+    data,
+    { animation: false,
+    ///Boolean - Whether grid lines are shown across the chart
+    scaleShowGridLines : true,
+    //Boolean - Whether to show vertical lines (except Y axis)
+    scaleShowVerticalLines: true});
+</script>
+{% include 'footer.html' %}

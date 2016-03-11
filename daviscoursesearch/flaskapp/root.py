@@ -502,4 +502,4 @@ def subjects_for_term(term_year, term_session):
 
 @app.route('/blog/uc-davis-textbook-market')
 def ucd_textbook_market():
-    pass
+    return render_template('blog/ucd_textbook_market.html', **template_context())
