@@ -277,17 +277,17 @@ var DCS = {
       }
       if(obj['added']) {
         data.push({
-            color:"#389897",
-            highlight: "#469393",
+            color:"#6D90E3",
+            highlight: "#506EB3",
             value: obj['added'],
             label: "Added units"
-        });
+          });
       }
       if(obj['missing']) {
         data.push({
+              color:"#86DB5E",
+              highlight: "#5bc12b",
               value: obj['missing'],
-              color:"#6D90E3",
-              highlight: "#506EB3",
               label: "Missing units"
           });
       }
