@@ -277,16 +277,16 @@ var DCS = {
       }
       if(obj['added']) {
         data.push({
-            color: "#7dd2d0",
-            highlight: "#A4DFDE",
+            color:"#86DB5E",
+            highlight: "#5bc12b",
             value: obj['added'],
             label: "Added units"
           });
       }
       if(obj['missing']) {
         data.push({
-              color:"#86DB5E",
-              highlight: "#5bc12b",
+              color: "#7dd2d0",
+              highlight: "#A4DFDE",
               value: obj['missing'],
               label: "Missing units"
           });
