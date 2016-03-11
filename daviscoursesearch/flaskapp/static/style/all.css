@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, #course_info_container:after, #course_sections #course_section_container:after, #password_update:after {
+.clearfix:after, header:after, .courseContainer:after, #course_sections #course_section_container:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -275,10 +275,10 @@ input[type="submit"] {
 .italic, .text-italic {
   font-family: Italic; }
 
-.large, .header-large, .text-large, #course_object #courseTitle, #course_info_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_sections .lecturechild .text-medium, .headerForData, #progression_section .header-medium, #course_sections .header-medium {
+.large, .header-large, .text-large, #course_object #courseTitle, .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_sections .lecturechild .text-medium, .headerForData, #progression_section .header-medium, #course_sections .header-medium {
   font-family: Semibold; }
 
-.medium, .header-medium, .text-medium, #course_object #courseSubHeader, #course_info_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #course_sections #course_section_container .infopart .detail, #course_sections .lecturechild .text-small {
+.medium, .header-medium, .text-medium, #course_object #courseSubHeader, .courseContainer .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail, #course_sections .lecturechild .text-small {
   font-family: Regular; }
 
 .small, .header-small, .form-header-small, .text-small, .light {
@@ -783,13 +783,18 @@ footer {
   background-color: #efefef; }
 
 #page_course #main {
-  max-width: none; }
+  max-width: none;
+  overflow: scroll; }
+
+#databacking {
+  background-color: #EBEBEB; }
 
 .sectionwidthwrapper {
-  max-width: 1000px;
+  min-width: 1000px;
   margin: 0 auto; }
 
 #course_object {
+  min-width: 1000px;
   text-align: center;
   padding-bottom: 30px;
   background-color: #5AA3E8; }
@@ -802,29 +807,29 @@ footer {
     font-size: 20px;
     padding-top: 10px; }
 
-#course_info_container, #course_sections #course_section_container {
+.courseContainer, #course_sections #course_section_container {
   background-color: white;
   width: 100%;
   border-bottom: 1px solid #EBEBEB;
   display: table; }
-  #course_info_container .infopart, #course_sections #course_section_container .infopart {
+  .courseContainer .infopart, #course_sections #course_section_container .infopart {
     display: inline-block;
     width: 470px;
     padding: 10px;
     vertical-align: middle; }
-    #course_info_container .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
+    .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta {
       font-size: 23px;
       display: inline-block;
       padding: 3px 0px 3px 0px;
       color: #6E6E6E;
       margin-right: 5px; }
-    #course_info_container .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, #course_info_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+    .courseContainer .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
       display: inline-block;
       padding: 3px 0px 3px 0px;
       color: #B0B0B0;
       font-size: 16px;
       line-height: 1.3em; }
-    #course_info_container .infopart .detail, #course_sections #course_section_container .infopart .detail {
+    .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
       line-height: 2em;
       font-size: 15px;
       padding-left: 50px; }
@@ -985,8 +990,7 @@ footer {
 
 #page_instructor #main {
   max-width: none; }
-
-.sectionwidthwrapper {
+#page_instructor .sectionwidthwrapper {
   max-width: 1000px;
   margin: 0 auto; }
 

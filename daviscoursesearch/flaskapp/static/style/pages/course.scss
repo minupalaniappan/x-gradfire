@@ -4,14 +4,19 @@
 #page_course {
   #main {
     max-width: none;
+    overflow: scroll;
   }
 
 }
+#databacking {
+  background-color: $uc-light-sub;
+}
 .sectionwidthwrapper {
-  max-width: 1000px;
+  min-width: 1000px;
   margin: 0 auto;
 }
 #course_object {
+  min-width: 1000px;
   text-align: center;
   padding-bottom: 30px;
   #courseTitle {
@@ -28,7 +33,7 @@
   }
   background-color: $uc-blue;
 }
-#course_info_container {
+.courseContainer {
   background-color: white;
   width: 100%;
   border-bottom: 1px solid $uc-light-sub;
@@ -111,7 +116,7 @@
   padding: 10px 0px 10px 0px;
   background-color: white;
   #course_section_container {
-    @extend #course_info_container;
+    @extend .courseContainer;
     border: none;
   }
   .header-medium {
