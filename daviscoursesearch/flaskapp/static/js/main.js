@@ -270,24 +270,24 @@ var DCS = {
       if(obj['units']) {
         data.push({
           value: obj['units'],
-          color:"#389897",
-          highlight: "#469393",
+          color: "#7dd2d0",
+          highlight: "#A4DFDE",
           label: "Your units"
         });
       }
       if(obj['added']) {
         data.push({
-              value: obj['added'],
-              color: "#7dd2d0",
-              highlight: "#A4DFDE",
-              label: "Added units"
-          });
+            color:"#389897",
+            highlight: "#469393",
+            value: obj['added'],
+            label: "Added units"
+        });
       }
       if(obj['missing']) {
         data.push({
               value: obj['missing'],
-              color:"#F24671",
-              highlight: "#6D90E3",
+              color:"#6D90E3",
+              highlight: "#506EB3",
               label: "Missing units"
           });
       }
