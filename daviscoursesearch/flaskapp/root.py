@@ -313,7 +313,8 @@ def login():
 
 @app.route("/search")
 def search():
-    page = request.args.get('page', 1)
+    if not request.args.get('q'):
+        return redirect(url_for('home'))
     request_args = request.args.to_dict()
 
     user_meta = user_meta_by_id(session.get('user_id'))
@@ -321,7 +322,7 @@ def search():
     for idx, instructor_detail in enumerate(instructors):
         instr_id, name = instructor_detail
         instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
-    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, page=int(page))
+    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors)
     term_year, term_month = (None, None)
 
     if courses:
