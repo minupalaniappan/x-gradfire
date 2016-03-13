@@ -664,7 +664,7 @@ def parse_transcript(transcript_text):
         letter_grading = True
 
       record = {'id': course_id,
-        'units': course['units'],
+        'units': re.sub('[^\.0-9]', '', course['units']),
         'letter_grading': letter_grading,
         'ge_areas': course.get('ge_areas')}
 
