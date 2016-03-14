@@ -6,14 +6,13 @@
     min-width: initial;
   }
   #padded_content {
-    padding-top: 30px;
+    padding-top: 50px;
   }
   .titleHeader {
     font-family: Bold;
     color: rgba(0,0,0,.8);
     font-size: 30px;
     text-align: left;
-    padding-bottom: 10px;
   }
   .subHeader {
     font-family: Regular;
@@ -23,7 +22,7 @@
     width: 750px;
   }
   .dataContainer {
-    padding: 20px 0px 20px 0px;
+    padding: 10px 0px 10px 0px;
   }
   .dataHeader {
     font-family: Light;
@@ -31,7 +30,7 @@
     font-size: 23px;
     line-height: 1.3em;
     width: 750px;
-    padding: 15px 0px 15px 0px;
+    padding: 5px 0px 5px 0px;
   }
   .textContent {
     font-family: Regular;
@@ -44,7 +43,7 @@
   }
   .dataStatistics {
     font-family: Bold;
-    color: black;
+    color: #4A4A4A;
     font-size: 35px;
     text-align: left;
     padding: 5px 0px 5px 0px;
@@ -75,9 +74,9 @@
   <p class = "subHeader"> We investigated the textbook market at UC Davis.</p>
   <div class = "dataContainer">
     <p class = "dataHeader">Top 5 Textbook Publishers on Campus</p>
-    <canvas id="top_publisher_chart" width="600" height="300"></canvas>
+    <canvas id="top_publisher_chart" width="700" height="300"></canvas>
     <p class = "textContent">The top 5 publishers hold over 50% of the UC Davis textbook market. </p>
-    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. -- insert which subjects pearson publishes books for (top subjects, or how many there are?]  -- Most other brands were insignifiant in comparison. John Wiley &amp; Sons, the  publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare.</p>
+    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. -- insert which subjects pearson publishes books for (top subjects, or how many there are?)  -- Most other brands were insignifiant in comparison. John Wiley &amp; Sons, the  publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare.</p>
   </div>
   <div class = "dataContainer">
     <p class = "dataHeader">Go Amazon over Davis Textbook Store</p>
@@ -119,32 +118,35 @@
       {
         label: "Est. Market Share of Top 5 UCD Publishers",
         data: top_publishers_marketshare_pct,
-         backgroundColor: "rgba(220,220,220,0.2]",
-
+        fillColor: "rgb(90,163,232)",
         // String or array - bar stroke color
-        borderColor: "rgba(220,220,220,1]",
-
+        strokeColor: "rgb(90,163,232)",
         // Number or array - bar border width
         borderWidth: 1,
-
         // String or array - fill color when hovered
-        hoverBackgroundColor: "rgba(220,220,220,0.2]",
-
+        highlightFill: "#1e7dd7",
         // String or array - border color when hovered
-        hoverBorderColor: "rgba(220,220,220,1]",
+        highlightStroke: "#1e7dd7",
       }
     ]
   };
   var ctx = document.getElementById('top_publisher_chart').getContext('2d');
-  var top_publisher_chart = new Chart(ctx).Bar(
-    data,
-    { animation: false,
-    ///Boolean - Whether grid lines are shown across the chart
-    scaleShowGridLines : true,
-    //Boolean - Whether to show vertical lines (except Y axis]
-    scaleShowVerticalLines: true
+  var top_publisher_chart = new Chart(ctx).Bar(data,
+    {
+      animation: false,
+      ///Boolean - Whether grid lines are shown across the chart
+      scaleShowGridLines : true,
+      //Boolean - Whether to show vertical lines (except Y axis]
+      scaleShowVerticalLines: true
     }
   );
+  top_publisher_chart.datasets[0].bars[2].fillColor = "#66DE68";
+  top_publisher_chart.datasets[0].bars[2].strokeColor = "#66DE68";
+  top_publisher_chart.datasets[0].bars[2].highlightFill = "#57BA59";
+  top_publisher_chart.datasets[0].bars[2].highlightStroke = "#57BA59";
+
+  top_publisher_chart.update();
+
 
   var top_publishers_avg_used_price = [54.25, 89.80, 70.61, 42.54, 99.18];
   var top_publishers_avg_new_price = [87.19, 132.55, 93.85, 75.67, 42.54];
