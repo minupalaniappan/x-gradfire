@@ -49,6 +49,26 @@
     text-align: left;
     padding: 5px 0px 5px 0px;
   }
+  .classCountList {
+    width: 500px;
+    height: 300px;
+    overflow: scroll;
+    border: 1px solid #DEDEDE;
+  }
+  .classContainer {
+    padding: 10px 0px 10px 10px;
+    border-bottom: 1px solid #DEDEDE;
+    font-size: 19px;
+    font-family: Semibold;
+    color: black;
+    text-align: left;
+  }
+  .isbn {
+    font-size: 14px;
+    font-family: Regular;
+    color: gray;
+    text-align: left;
+  }
 </style>
 <div id="padded_content" class = "sectionwidthwrapper">
   <p class = "titleHeader">Textbooks at UC Davis</p>
@@ -57,7 +77,7 @@
     <p class = "dataHeader">Top 5 Textbook Publishers on Campus</p>
     <canvas id="top_publisher_chart" width="600" height="300"></canvas>
     <p class = "textContent">The top 5 publishers hold over 50% of the UC Davis textbook market. </p>
-    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. -- insert which subjects pearson publishes books for (top subjects, or how many there are?)  -- Most other brands were insignifiant in comparison. John Wiley &amp; Sons, the  publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare.</p>
+    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. -- insert which subjects pearson publishes books for (top subjects, or how many there are?]  -- Most other brands were insignifiant in comparison. John Wiley &amp; Sons, the  publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare.</p>
   </div>
   <div class = "dataContainer">
     <p class = "dataHeader">Go Amazon over Davis Textbook Store</p>
@@ -66,7 +86,28 @@
   </div>
   <div class = "dataContainer">
     <p class = "dataHeader">Textbook Pricings</p>
-    <p class = "dataStatistics">52<span>dollars</span></p>
+    <p class = "dataStatistics">52<span class = "textContent"> dollars is the average price of a new UC Davis textbook</span></p>
+    <p class = "dataStatistics">26.80<span class = "textContent"> dollars is the average price of a used UC Davis textbook</span></p>
+    <p class = "dataStatistics">63.38 <span class = "textContent" style = "font-size: 16px"> dollars is the average price of a new book produced by the top 10 publishers</span></p>
+    <p class = "dataStatistics">41.64 <span class = "textContent" style = "font-size: 16px"> dollars is the average price of a used book produced by the top 10 publishers</span></p>
+    <p class = "textContent">The textbook prices at this University is top heavy by a significant margin. The 10 most dominating publishers are 20% more expensive for new books while used books by the top 10 publishers are 57% more expensive.</p>
+  </div>
+   <div class = "dataContainer">
+    <p class = "dataHeader">Katehi's moonlighting</p>
+    <p class = "textContent">Discourse investigated Katehi's under-the-table contract with Wiley, a textbook publisher at this school.</p>
+    <p class = "dataStatistics">46<span class = "textContent"> textbooks under the Wiley brand, exclusing subsidiaries</span></p>
+    <p class = "dataStatistics">3rd<span class = "textContent"> in overall ownership of all Davis textbooks</span></p>
+    <p class = "dataStatistics">5th<span class = "textContent"> most expensive brand</span></p>
+    <p class = "dataStatistics">77.60<span class = "textContent"> is the average price of a new Wiley textbook</span></p>
+    <p class = "dataStatistics">50%<span class = "textContent"> more expensive than an average new textbook</span></p>
+    <p class = "dataStatistics">123%<span class = "textContent"> more expensive than an average used textbook</span></p>
+    <p class = "dataStatistics">49<span class = "textContent"> classes used Wiley textbooks</span></p>
+    <p class = "dataStatistics">3497<span class = "textContent"> students (at max), bought Wiley textbooks this quarter</span></p>
+    <p class = "textContent">According to the Aggie, along with multiple other sources, over 400,000 dollars were involved in Katehi's moonlighting incident. The Wiley textbook company was one of the most involved publishers on campus, and their price hikes was one of the steepest among all brands.</p>
+    <p class = "textContent" style = "font-family: Semibold; padding: 10px 0px 10px 0px;">See if you were affected</p>
+    <div class = "classCountList">
+
+    </div>
   </div>
 </div>
 <script type="text/javascript">
@@ -78,19 +119,19 @@
       {
         label: "Est. Market Share of Top 5 UCD Publishers",
         data: top_publishers_marketshare_pct,
-         backgroundColor: "rgba(220,220,220,0.2)",
+         backgroundColor: "rgba(220,220,220,0.2]",
 
         // String or array - bar stroke color
-        borderColor: "rgba(220,220,220,1)",
+        borderColor: "rgba(220,220,220,1]",
 
         // Number or array - bar border width
         borderWidth: 1,
 
         // String or array - fill color when hovered
-        hoverBackgroundColor: "rgba(220,220,220,0.2)",
+        hoverBackgroundColor: "rgba(220,220,220,0.2]",
 
         // String or array - border color when hovered
-        hoverBorderColor: "rgba(220,220,220,1)",
+        hoverBorderColor: "rgba(220,220,220,1]",
       }
     ]
   };
@@ -100,13 +141,77 @@
     { animation: false,
     ///Boolean - Whether grid lines are shown across the chart
     scaleShowGridLines : true,
-    //Boolean - Whether to show vertical lines (except Y axis)
-    scaleShowVerticalLines: true});
+    //Boolean - Whether to show vertical lines (except Y axis]
+    scaleShowVerticalLines: true
+    }
+  );
 
   var top_publishers_avg_used_price = [54.25, 89.80, 70.61, 42.54, 99.18];
   var top_publishers_avg_new_price = [87.19, 132.55, 93.85, 75.67, 42.54];
-
-
+  var classes_affected = [
+   ['ARE', '106', '9780470626733', 176, 'None'],
+   ['ARE', '204B', '9781405136662', 46, 'None'],
+   ['BIS', '102', '9780471774211', 628, 'None'],
+   ['BIS', '105', '9780470570951', 185, 'None'],
+   ['CHE', '205', '9780470844168', 35, '7000'],
+   ['CRD', '244', '9780470657324', 15, '4995'],
+   ['DES', '014', '9780470533697', 72, '6000'],
+   ['EAE', '140', '9780470080245', 60, '14500'],
+   ['ECH', '161C', '9780471035442', 34, '28500'],
+   ['ECI', '114', '9781118539712', 105, 'None'],
+   ['ECI', '115', '9781118554937', 27, 'None'],
+   ['ECI', '212A', '9780470035801', 30, 'None'],
+   ['ECI', '251', '9780470760390', 30, '8800'],
+   ['EEC', '230', '9780470589489', 25, 'None'],
+   ['EME', '106', '9781118412930', 130, 'None'],
+   ['EME', '107A', '9781118881279', 63, 'None'],
+   ['EME', '107B', '9781118881279', 70, 'None'],
+   ['EME', '171', '9780470889084', 50, '16000'],
+   ['EME', '172', '9781118170519', 105, 'None'],
+   ['EMS', '002', '9780470638057', 86, '6795'],
+   ['EMS', '164', '9781118972892', 45, '12000'],
+   ['ENG', '105', '9781118412930', 165, 'None'],
+   ['EXB', '106', '9781118344996', 506, 'None'],
+   ['GEL', '002', '9780471236436', 45, 'None'],
+   ['GEL', '003', '9780470671726', 185, '10695'],
+   ['GEL', '107', '9781405141574', 185, '10295'],
+   ['GEL', '109', '9781405135924', 45, 'None'],
+   ['GEL', '141', '9781118406847', 40, '9995'],
+   ['HIS', '017B', '9781405198998', 180, '3795'],
+   ['HYD', '146', '9780471597629', 20, 'None'],
+   ['LDA', '030', '9780470289334', 132, '6500'],
+   ['LDA', '161', '9780470278369', 36, '9500'],
+   ['LIN', '112', '9780631232261', 80, '5595'],
+   ['MAE', '226', '9780471847892', 25, 'None'],
+   ['MAT', '022B', '9780470458310', 291, 'None'],
+   ['MAT', '148', '9780471190479', 40, '19100'],
+   ['MCP', '200L', '9780470528129', 15, '10695'],
+   ['MIC', '162', '9780470900598', 120, 'None'],
+   ['NAS', '034', '9780020664307', 15, '1695'],
+   ['NAS', '130B', '9780882959566', 40, '2295'],
+   ['PHI', '137A', '9780631128014', 35, 'None'],
+   ['PHI', '178', '9780631194453', 40, '6695'],
+   ['PHY', '200B', '9780471309321', 40, 'None'],
+   ['PHY', '256', '9780471241959', 30, '12400'],
+   ['POL', '120', '9781405159388', 120, '4195'],
+   ['PSC', '142', '9781118425183', 240, 'None'],
+   ['SOC', '100', '9780470655672', 85, '5595'],
+   ['STS', '001', '9781405187657', 60, '4395'],
+   ['UWP', '102E', '9781118300275', 96, 'None']
+  ];
+  var containerOfClasses = document.getElementsByClassName('classCountList')[0];
+  for (var i = 0; i < classes_affected.length; i++) {
+    var specContainer = document.createElement('div');
+    var textChild = document.createElement('p');
+    var textISBN = document.createElement('p');
+    textISBN.className = 'isbn';
+    textISBN.textContent = "ISBN: " + classes_affected[i][2];
+    textChild.textContent = classes_affected[i][0] + classes_affected[i][1];
+    specContainer.appendChild(textChild);
+    specContainer.appendChild(textISBN);
+    specContainer.className = 'classContainer';
+    containerOfClasses.appendChild(specContainer);
+  }
 
 </script>
 {% include 'footer.html' %}
