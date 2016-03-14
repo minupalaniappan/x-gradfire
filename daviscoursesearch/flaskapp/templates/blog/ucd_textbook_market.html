@@ -1,12 +1,73 @@
 {% set header_scripts = ['chart.min.js'] %}
 {% include 'header.html' %}
+<style type="text/css">
+  .sectionwidthwrapper {
+    max-width: 700px;
+    min-width: initial;
+  }
+  #padded_content {
+    padding-top: 30px;
+  }
+  .titleHeader {
+    font-family: Bold;
+    color: rgba(0,0,0,.8);
+    font-size: 30px;
+    text-align: left;
+    padding-bottom: 10px;
+  }
+  .subHeader {
+    font-family: Regular;
+    color: rgba(0,0,0,.44);
+    font-size: 25px;
+    line-height: 1.5em;
+    width: 750px;
+  }
+  .dataContainer {
+    padding: 20px 0px 20px 0px;
+  }
+  .dataHeader {
+    font-family: Light;
+    color: #A8A8A8;
+    font-size: 23px;
+    line-height: 1.3em;
+    width: 750px;
+    padding: 15px 0px 15px 0px;
+  }
+  .textContent {
+    font-family: Regular;
+    color: rgba(0,0,0,.8);
+    font-size: 19px;
+    line-height: 1.58em;
+  }
+  canvas {
+    padding: 10px 0px 10px 0px;
+  }
+  .dataStatistics {
+    font-family: Bold;
+    color: black;
+    font-size: 35px;
+    text-align: left;
+    padding: 5px 0px 5px 0px;
+  }
+</style>
 <div id="padded_content" class = "sectionwidthwrapper">
-  <h2>UC Davis Textbook Market</h2>
-  <p> Over 200 different publishers of UC Davis books, but only 5 publishing companies control over 50% of the market.</p>
-
-  <p>What do students actually pay for books? In this article, we look at the lowest listed price in used condition on the Amazon marketplace. We found Amazon’s catalog is over 95% complete for UC Davis required books.</p>
-  <h3>Publishers</h3>
-  <canvas id="top_publisher_chart" width="600" height="300"></canvas>
+  <p class = "titleHeader">Analyzing textbook pricing</p>
+  <p class = "subHeader"> In light of Katehi's moonlighting, we break down the numbers on how much the University makes off textbooks</p>
+  <div class = "dataContainer">
+    <p class = "dataHeader">Looking at the top publishers on campus</p>
+    <canvas id="top_publisher_chart" width="600" height="300"></canvas>
+    <p class = "textContent">The largest contributor to textbooks at our University is Pearson. Taking 23.6% of the market share, they produce textbooks that range from Economics to Chemistry. Most other brands were insignifiant in comparison. Wiley, the textbook company that was the focul point in Katehi's moonlighting only took up 6.3% of marketshare.</p>
+  </div>
+  <div class = "dataContainer">
+    <p class = "dataHeader">Go Amazon over Davis Textbook Store</p>
+    <p class = "dataStatistics">1531 <span class = "textContent">total ISBNs at Davis</span></p>
+    <p class = "dataStatistics">1420 <span class = "textContent">total ISBNs on Amazon</span></p>
+    <p class = "dataStatistics">92.7%<span class = "textContent"> of books on Amazon</span></p>
+    <p class = "textContent">Don't let the Davis Textbook store jip you. 93% of all books that you need will be on Amazon at a significantly cheaper price.</p>
+  </div>
+  <div class = "dataContainer">
+    <p class = "dataHeader">Go Amazon over Davis Textbook Store</p>
+  </div>
 </div>
 <script type="text/javascript">
   var top_publishers = ['Pearson', 'McGraw-Hill', 'Wiley', 'Kendall Hunt', 'Brooks Cole'];
