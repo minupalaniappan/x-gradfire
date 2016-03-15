@@ -682,6 +682,44 @@ footer {
   padding: 25px 0px 25px 0px;
   text-align: center; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #page_index #herobanner {
+    background-image: none;
+    background-color: #5AA3E8;
+    height: 80vh; }
+    #page_index #herobanner .pbanner #bannerctrleftalign, #page_index #herobanner .pbanner #useractionsctrrightalign {
+      display: none;
+      padding: none; }
+    #page_index #herobanner .pbanner #useractionsctrrightalign {
+      vertical-align: none;
+      float: none; }
+  #page_index #featurebanner {
+    display: none; }
+
+  #herobanner {
+    max-width: initial;
+    margin: 0 auto;
+    position: relative;
+    height: 500px;
+    box-sizing: border-box;
+    text-align: center;
+    background-image: none; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #results_content {
   padding-top: 30px;
   width: 1000px;
