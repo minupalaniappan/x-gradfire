@@ -91,7 +91,7 @@
     <p class="textContent">During winter quarter: </p>
     <p class = "dataStatistics">49<span class = "textContent"> classes used Wiley textbooks</span></p>
     <p class = "dataStatistics">3497<span class = "textContent"> students enrolled in classes that use Wiley textbooks</span></p>
-    <p class = "textContent" style = "font-family: Semibold; padding: 10px 0px 10px 0px;">Winter Classes requring Wiley books</p>
+    <p class = "textContent" style = "font-family: Semibold; padding: 10px 0px 10px 0px;">Winter Classes requiring Wiley books</p>
     <div class = "classCountList">
     </div>
   </div>
@@ -171,13 +171,13 @@
         data: top_publishers_avg_used_price,
         fillColor: "rgb(90,163,10)",
         // String or array - bar stroke color
-        strokeColor: "rgb(90,163,232)",
+        strokeColor: "rgb(90,163,10)",
         // Number or array - bar border width
         borderWidth: 1,
         // String or array - fill color when hovered
-        highlightFill: "#1e7dd7",
+        highlightFill: "#49BA6D",
         // String or array - border color when hovered
-        highlightStroke: "#1e7dd7"
+        highlightStroke: "#49BA6D"
 
       }
     ]
@@ -193,10 +193,15 @@
 
     }
   );
-  top_publisher_chart.datasets[0].bars[3].fillColor = "#66DE68";
-  top_publisher_chart.datasets[0].bars[3].strokeColor = "#66DE68";
-  top_publisher_chart.datasets[0].bars[3].highlightFill = "#57BA59";
-  top_publisher_chart.datasets[0].bars[3].highlightStroke = "#57BA59";
+  top_publishers_avg.datasets[0].bars[3].fillColor = "#6BDAFF";
+  top_publishers_avg.datasets[0].bars[3].strokeColor = "#6BDAFF";
+  top_publishers_avg.datasets[0].bars[3].highlightFill = "#1e7dd7";
+  top_publishers_avg.datasets[0].bars[3].highlightStroke = "#1e7dd7";
+  top_publishers_avg.datasets[1].bars[3].fillColor = "#66DE68";
+  top_publishers_avg.datasets[1].bars[3].strokeColor = "#66DE68";
+  top_publishers_avg.datasets[1].bars[3].highlightFill = "#57BA59";
+  top_publishers_avg.datasets[1].bars[3].highlightStroke = "#57BA59";
+  top_publishers_avg.update();
 
   var classes_affected = [
    ['ARE', '106', '9780470626733', 176, 'None'],
