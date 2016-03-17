@@ -456,6 +456,65 @@ body {
 .paddingBottom {
   padding-bottom: 5px; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  body, html {
+    overflow-x: visible;
+    overflow-y: visible; }
+
+  #page_results {
+    overflow: auto; }
+
+  #main {
+    overflow-y: scroll; }
+
+  div#results_content {
+    overflow-y: scroll; }
+
+  #branding {
+    vertical-align: middle;
+    padding: 5px 0px 5px 5px;
+    line-height: 45px;
+    width: auto; }
+    #branding h1 {
+      margin: 0; }
+      #branding h1 a {
+        font-size: inherit; }
+    #branding p {
+      font-size: 40px; }
+
+  #search {
+    width: 400px; }
+
+  #user_actions, #search, #branding {
+    display: inline-block;
+    vertical-align: middle;
+    float: none; }
+
+  #user_actions .nav_bar p {
+    font-size: 30px; }
+
+  #search #query_input_container #query_input {
+    width: 100%;
+    font-size: 35px;
+    height: 70px; }
+
+  #search #query_input_container input[type="submit"] {
+    display: none; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 button {
   cursor: pointer; }
 
@@ -594,6 +653,32 @@ footer {
   #createaccountbanner button p {
     font-size: 20px; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  header {
+    line-height: 45px;
+    z-index: 99;
+    position: fixed;
+    width: 100%;
+    padding: 10px 0px 10px 0px; }
+    header #header_frame {
+      line-height: 45px;
+      margin: 0 auto; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #page_index header {
   display: none; }
 #page_index #herobanner {
@@ -873,6 +958,58 @@ footer {
 /* Landscape */
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #results_content #filters #course_total, #results_content #filters #instructor_total {
+    display: block; }
+
+  #filters #course_total {
+    font-size: 35px;
+    padding: 10px 0px 10px 0px; }
+  #filters .filter input[type='checkbox'] {
+    transform: scale(2); }
+  #filters .header-medium {
+    display: none; }
+
+  #results_content {
+    padding-top: 60px; }
+
+  #results_content #filters {
+    display: block;
+    width: auto;
+    clear: none;
+    padding: 0px; }
+
+  #results_content #filters .filter .text-medium {
+    font-size: 30px; }
+
+  #results_content #filters div {
+    margin: 10px 10px 10px 0px; }
+
+  .inlineOnMobile {
+    display: inline-block;
+    vertical-align: text-top; }
+
+  #results_content #results {
+    width: auto; }
+    #results_content #results #results_header {
+      font-size: 45px;
+      padding-bottom: 20px; }
+      #results_content #results #results_header .text-medium {
+        font-size: 45px; }
+      #results_content #results #results_header .text-small {
+        font-size: 25px; }
+      #results_content #results #results_header a img {
+        width: 60px; }
+    #results_content #results #results_list li {
+      padding: 20px 0px 20px 0px; }
+      #results_content #results #results_list li .wrapblock a {
+        font-size: 45px; }
+      #results_content #results #results_list li .text-medium {
+        font-size: 35px; }
+      #results_content #results #results_list li .text-small {
+        font-size: 35px; }
+      #results_content #results #results_list li #mobileSmall {
+        font-size: 22px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */

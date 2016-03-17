@@ -198,6 +198,82 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+    #results_content #filters #course_total, #results_content #filters #instructor_total {
+      display: block;
+    }
+    #filters {
+      #course_total {
+        font-size: 35px;
+        padding: 10px 0px 10px 0px;
+      }
+      .filter {
+        input[type='checkbox'] {
+            transform: scale(2);
+        }
+      }
+          .header-medium {
+            display: none;
+          }
+    }
+    #results_content {
+      padding-top: 60px;
+    }
+    #results_content #filters {
+      display: block;
+      width: auto;
+      clear: none;
+      padding: 0px;
+    }
+    #results_content #filters .filter .text-medium {
+      font-size: 30px;
+    }
+    #results_content #filters div {
+      margin: 10px 10px 10px 0px;
+    }
+    .inlineOnMobile {
+      display: inline-block;
+      vertical-align: text-top;
+    }
+    #results_content {
+      #results {
+        width: auto;
+        #results_header {
+          font-size: 45px;
+          padding-bottom: 20px;
+          .text-medium {
+            font-size: 45px;
+          }
+          .text-small {
+            font-size: 25px;
+          }
+          a {
+            img {
+              width: 60px;
+            }
+          }
+        }
+        #results_list {
+          li {
+            padding: 20px 0px 20px 0px;
+            .wrapblock {
+              a {
+                font-size: 45px;
+              }
+            }
+            .text-medium {
+              font-size: 35px;
+            }
+            .text-small {
+              font-size: 35px;
+            }
+            #mobileSmall {
+              font-size: 22px;
+
+            }
+          }
+        }
+      }
+    }
 }
 
 /* Portrait */
