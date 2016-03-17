@@ -329,6 +329,53 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+    #course_content {
+      padding-top: 40px;
+      #course_object {
+        min-width: 0px;
+        #courseTitle {
+          font-size: 100px;
+        }
+        #courseSubHeader {
+          font-size: 80px;
+        }
+      }
+    }
+    .courseContainer .infopart .course_meta_fullfillment {
+      font-size: 30px;
+    }
+    .courseContainer {
+      .infopart {
+        display: block;
+        width: auto;
+        text-align: center;
+        padding: 0px;
+        #course-meta-details {
+          p {
+            font-size: 45px;
+            margin: 0px 10px 0px 10px;
+          }
+        }
+        .detail {
+          padding-left: 0px;
+        }
+      }
+      #grades, #enrollment {
+        display: block;
+        width: auto;
+      }
+    }
+    .sectionwidthwrapper {
+      min-width: 0px;
+      width: auto;
+    }
+    canvas#display_grade_spread {
+      width: auto;
+      height: auto;
+    }
+    #grades .canvas_map {
+      width: auto;
+    }
 }
 
 /* Portrait */

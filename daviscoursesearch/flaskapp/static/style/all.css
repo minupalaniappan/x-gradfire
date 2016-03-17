@@ -504,7 +504,7 @@ body {
 
   #search #query_input_container #query_input {
     width: 100%;
-    font-size: 35px;
+    font-size: 28px;
     height: 70px; }
 
   #search #query_input_container input[type="submit"] {
@@ -1239,6 +1239,43 @@ footer {
 /* Landscape */
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #course_content {
+    padding-top: 40px; }
+    #course_content #course_object {
+      min-width: 0px; }
+      #course_content #course_object #courseTitle {
+        font-size: 100px; }
+      #course_content #course_object #courseSubHeader {
+        font-size: 80px; }
+
+  .courseContainer .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
+    font-size: 30px; }
+
+  .courseContainer .infopart, #course_sections #course_section_container .infopart {
+    display: block;
+    width: auto;
+    text-align: center;
+    padding: 0px; }
+    .courseContainer .infopart #course-meta-details p, #course_sections #course_section_container .infopart #course-meta-details p {
+      font-size: 45px;
+      margin: 0px 10px 0px 10px; }
+    .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
+      padding-left: 0px; }
+  .courseContainer #grades, #course_sections #course_section_container #grades, .courseContainer #enrollment, #course_sections #course_section_container #enrollment {
+    display: block;
+    width: auto; }
+
+  .sectionwidthwrapper {
+    min-width: 0px;
+    width: auto; }
+
+  canvas#display_grade_spread {
+    width: auto;
+    height: auto; }
+
+  #grades .canvas_map {
+    width: auto; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
