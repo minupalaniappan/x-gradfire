@@ -959,6 +959,9 @@ footer {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #main {
+    max-width: auto; }
+
   #results_content #filters #course_total, #results_content #filters #instructor_total {
     display: block; }
 
@@ -989,27 +992,29 @@ footer {
     display: inline-block;
     vertical-align: text-top; }
 
-  #results_content #results {
+  #results_content {
     width: auto; }
-    #results_content #results #results_header {
-      font-size: 45px;
-      padding-bottom: 20px; }
-      #results_content #results #results_header .text-medium {
-        font-size: 45px; }
-      #results_content #results #results_header .text-small {
-        font-size: 25px; }
-      #results_content #results #results_header a img {
-        width: 60px; }
-    #results_content #results #results_list li {
-      padding: 20px 0px 20px 0px; }
-      #results_content #results #results_list li .wrapblock a {
-        font-size: 45px; }
-      #results_content #results #results_list li .text-medium {
-        font-size: 35px; }
-      #results_content #results #results_list li .text-small {
-        font-size: 35px; }
-      #results_content #results #results_list li #mobileSmall {
-        font-size: 22px; } }
+    #results_content #results {
+      width: auto; }
+      #results_content #results #results_header {
+        font-size: 45px;
+        padding-bottom: 20px; }
+        #results_content #results #results_header .text-medium {
+          font-size: 45px; }
+        #results_content #results #results_header .text-small {
+          font-size: 25px; }
+        #results_content #results #results_header a img {
+          width: 60px; }
+      #results_content #results #results_list li {
+        padding: 20px 10px 20px 10px; }
+        #results_content #results #results_list li .wrapblock a {
+          font-size: 45px; }
+        #results_content #results #results_list li .text-medium {
+          font-size: 30px; }
+        #results_content #results #results_list li .text-small {
+          font-size: 25px; }
+        #results_content #results #results_list li #mobileSmall {
+          font-size: 22px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */

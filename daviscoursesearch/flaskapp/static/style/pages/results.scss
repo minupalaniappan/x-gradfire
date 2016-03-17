@@ -198,6 +198,9 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+    #main {
+      max-width: auto;
+    }
     #results_content #filters #course_total, #results_content #filters #instructor_total {
       display: block;
     }
@@ -235,6 +238,7 @@
       vertical-align: text-top;
     }
     #results_content {
+      width: auto;
       #results {
         width: auto;
         #results_header {
@@ -254,17 +258,17 @@
         }
         #results_list {
           li {
-            padding: 20px 0px 20px 0px;
+            padding: 20px 10px 20px 10px;
             .wrapblock {
               a {
                 font-size: 45px;
               }
             }
             .text-medium {
-              font-size: 35px;
+              font-size: 30px;
             }
             .text-small {
-              font-size: 35px;
+              font-size: 25px;
             }
             #mobileSmall {
               font-size: 22px;
