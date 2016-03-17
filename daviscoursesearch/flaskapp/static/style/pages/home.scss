@@ -178,32 +178,73 @@ $banner-height: 500px;
       #herobanner {
         background-image: none;
         background-color: $uc-blue;
-        height: 80vh;
-        .pbanner {
-          #bannerctrleftalign {
-            display: none;
-            padding: none;
-          }
-          #useractionsctrrightalign {
-            vertical-align: none;
-            float: none;
-          }
-        }
+        height: 100vh;
       }
       #featurebanner {
         display: none;
       }
     }
-    #herobanner {
-        max-width: initial;
-        margin: 0 auto;
-        position: relative;
-        height: $banner-height;
-        box-sizing: border-box;
-        text-align: center;
-        background-image: none;
+    #createaccountbanner {
+      display: none;
     }
+    .pbanner {
+      text-align: left;
+      width: 1000px;
+    }
+    #page_index #herobanner .pbanner #bannerctrleftalign,
+    #page_index #herobanner .pbanner #useractionsctrrightalign {
+      float: none;
+      width: auto;
+      padding-top: 20%;
+      vertical-align: middle;
+      p {
+        font-size: 80px;
+      }
+      #signuprightalign, #loginrightalign {
+          width: 200px;
+          border-radius: 3px;
+          padding: 15px 15px 15px 15px;
+          font-family: Semibold;
+          font-size: 35px;
+          background-color: white;
+          color: $uc-blue;
+      }
+    }
+    #page_index #herobanner .pbanner .header-medium {
+      font-size: 40px;
+      width: 1000px;
+      text-align: left;
+      padding: 20px;
+      font-family: Semibold;
+    }
+    #page_index #herobanner .pbanner:nth-child(2) {
+      padding-top: 150px;
+    }
+    div.searchterm {
+      width: 1000px;
+    }
+    #page_index input[type="text"] {
+      width: 600px;
+      border: none;
+      padding: 30px;
+      font-family: Semibold;
+      font-size: 40px;
+      border-radius: 3px;
+            vertical-align: middle;
 
+    }
+    #page_index #herobanner .searchterm input[type="submit"] {
+      -webkit-appearance:none;
+      background-color: $uc-green;
+      padding: 30px;
+      margin-left: 0px;
+      vertical-align: middle;
+      margin-top: 0px;
+      font-size: 40px;
+    }
+    .hideOnMobile {
+      display: none;
+    }
 }
 
 /* Portrait */
