@@ -376,6 +376,73 @@
     #grades .canvas_map {
       width: auto;
     }
+    .headerForData {
+      font-size: 35px;
+      display: block;
+    }
+    #grades #select_teacher_per_term_data, #grades #per_term_data {
+      width: auto;
+      display: block;
+    }
+    #grades .selectform {
+      display: block;
+    }
+    .selectform select {
+      padding: 10px 15px 10px 15px;
+      font-size: 45px;
+    }
+    .select_container {
+      display: block;
+    }
+    #grades .select_container, #grades .selectform,
+    #grades #select_teacher_per_term_data, #grades #per_term_data,
+    .select {
+      width: 100%;
+    }
+    div.select_container {
+      width: 100%;
+    }
+    select#per_term_data {
+      width: 100%;
+    }
+    #course_sections .threectable {
+      width: auto;
+      display: block;
+      height: auto;
+    }
+    #course_sections {
+       .lecturechild {
+          .text-large {
+            font-size: 35px;
+          }
+          .text-medium {
+            font-size: 31px;
+          }
+          .text-small {
+            font-size: 30px;
+          }
+        }
+        ul {
+          li {
+            width: auto;
+            display: block;
+          }
+        }
+    }
+    li.text-medium {
+      width: auto;
+    }
+    .inline-text {
+      display: block;
+    }
+    div.add_btn {
+      text-align: center;
+      padding: 18px 0px 18px 0px
+    }
+    span#colorAdd.update_added_courses.add_course_btn.text-medium {
+      padding: 10px 0px 10px 0px;
+      font-size: 45px;
+    }
 }
 
 /* Portrait */

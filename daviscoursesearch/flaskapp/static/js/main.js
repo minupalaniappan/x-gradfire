@@ -362,7 +362,6 @@ var DCS = {
         var meeting_item = document.createElement('li');
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
-        meeting_item.style.width = '250px';
         if(meeting['type'] === meetingToBold) {
           meeting_item.style.fontFamily = 'Bold';
           meeting_item.style.color = '#44CF5E';
