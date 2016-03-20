@@ -38,4 +38,7 @@ def store_offer(offer):
 def book_id_for_isbn(isbn):
   cur = db_conn.cursor()
   cur.execute("SELECT id FROM courses_textbooks WHERE isbn = %s", (isbn,))
-  return cur.fetchone()[0]
+  try:
+    return cur.fetchone()[0]
+  except TypeError:
+    return None

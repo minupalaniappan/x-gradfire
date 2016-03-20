@@ -1,3 +1,7 @@
+"""
+Look up isbns using Amazon Product Advertising API
+"""
+
 import xml.etree.ElementTree as etree
 import xmltodict
 import hashlib, hmac, base64
@@ -54,6 +58,7 @@ def first_item_for_response(resp):
 def offers_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'OfferFull')
   item = first_item_for_response(resp)
+
   offers_url = item['Offers']['MoreOffersUrl']
   offers_url = urllib.parse.unquote(offers_url)
   offer_summary = item['OfferSummary']
@@ -78,8 +83,6 @@ def offers_for_isbn(isbn):
     offers.append(used_offer)
 
   return offers
-
-
 
 def item_attributes_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'ItemAttributes')
