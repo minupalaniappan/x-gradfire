@@ -58,7 +58,10 @@ def first_item_for_response(resp):
 
 def offers_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'Large')
-  item = first_item_for_response(resp)
+  try:
+    item = first_item_for_response(resp)
+  except KeyError:
+    return None
 
   offers_url = item['Offers']['MoreOffersUrl']
   offers_url = urllib.parse.unquote(offers_url)
@@ -69,7 +72,7 @@ def offers_for_isbn(isbn):
     'merchant': 'amzn',
     'listings_url': offers_url,
     'book_id': book_id_for_isbn(isbn),
-    'merchant_metadata': json.dumps(item)
+    'merchant_metadata': json.dumps(item) # temp solution; should be stored in normalized format in courses_textbooks instead of textbooks_offers
   }
 
   offers = list()
