@@ -24,14 +24,14 @@ def store_offer(offer):
   offer['updated'] = datetime.now()
   try:
     cur.execute("""INSERT INTO textbooks_offers
-      (book_id, merchant, rental_id, price_with_shipping, listings_url, condition, updated)
+      (book_id, merchant, rental_id, price_with_shipping, listings_url, condition, merchant_metadata, updated)
       VALUES (%(book_id)s, %(merchant)s,
         %(rental_id)s, %(price_with_shipping)s,
-        %(listings_url)s, %(condition)s, %(updated)s)""", offer)
+        %(listings_url)s, %(condition)s, %(merchant_metadata)s, %(updated)s)""", offer)
   except psycopg2.IntegrityError:
     cur.execute("""UPDATE textbooks_offers
       SET rental_id = %(rental_id)s, price_with_shipping = %(price_with_shipping)s,
-      listings_url = %(listings_url)s, condition = %(condition)s, updated = %(updated)s
+      listings_url = %(listings_url)s, condition = %(condition)s, updated = %(updated)s, merchant_metadata = %(merchant_metadata)s
       WHERE book_id = %(book_id)s AND merchant = %(merchant)s
         AND condition = %(condition)s""", offer)
 
