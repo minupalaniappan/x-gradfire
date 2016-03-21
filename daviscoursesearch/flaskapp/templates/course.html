@@ -65,6 +65,11 @@
             </div>
           </section>
         {% endif %}
+        {% for book in course['textbooks'] %}
+          <p>{{ book['title'] }}
+              {{- ', ' ~ book['edition'] ~ ' edition' if book['edition'] }}</p>
+          <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
+        {% endfor %}
       </div>
       <div class = "infopart">
         <p class="detail">{{ course['description'] }}</p>

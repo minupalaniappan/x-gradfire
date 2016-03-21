@@ -7,6 +7,7 @@ from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
+import json
 import re
 import psycopg2
 import sys
@@ -386,6 +387,32 @@ def add_enrollment_to_course(course):
   else:
     course['historical_enrollment'] = []
 
+def textbook_offers_for_course(course_id):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT min(price_with_shipping), array_agg(merchant_metadata), array_agg(listings_url), array_agg(condition)
+    FROM textbooks_offers
+    JOIN courses_textbooks ct ON ct.id = textbooks_offers.book_id
+      AND ct.course_id = %s AND ct.requirement_desc = 'Required'
+    WHERE merchant = 'amzn'
+    GROUP BY book_id""", (course_id,))
+  offers = cur.fetchall()
+
+  offers_full = list()
+  for offer in offers:
+    lowest_price, merchant_metas, urls, conditions = offer
+    merchant_meta = merchant_metas[0]
+
+    offer_full = {
+      'url': urls[0],
+      'lowest_price': lowest_price,
+      'title': merchant_meta['ItemAttributes'].get('Title'),
+      'edition': merchant_meta['ItemAttributes'].get('Edition'),
+      'conditions': ' and '.join([c.title() for c in conditions])
+    }
+    offers_full.append(offer_full)
+
+  return offers_full
+
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
@@ -405,7 +432,8 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
-
+  course['textbooks'] = textbook_offers_for_course(course['id'])
+  print(course['id'])
   add_enrollment_to_course(course)
 
   latest_term_offered = latest_term_course_offered(subject, number, title)
