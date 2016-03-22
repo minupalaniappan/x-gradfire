@@ -1500,6 +1500,21 @@ footer {
       text-decoration: underline;
       font-family: Semibold; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -1559,9 +1574,113 @@ footer {
       width: 400px;
       height: 200px; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  header #user_actions {
+    float: right; }
+
+  .header-medium {
+    font-size: 55px; }
+
+  .header-small {
+    font-size: 45px; }
+
+  #main_form {
+    width: 900px; }
+
+  .input-box {
+    font-size: 35px;
+    padding: 20px 15px 20px 15px;
+    margin-top: 20px; }
+
+  .submit {
+    -webkit-appearance: none;
+    -webkit-border-radius: 8px;
+    font-size: 35px;
+    padding: 10px 30px 10px 30px; }
+
+  #major_row .text-medium {
+    font-size: 35px; }
+
+  #main_form .input_container .major_select_container {
+    width: auto;
+    display: inline-block;
+    float: none;
+    margin: 0px; }
+
+  select.major_select {
+    width: auto; }
+
+  .selectform select {
+    font-size: 35px;
+    padding: 10px; }
+
+  .major_select_and_remove {
+    text-align: left;
+    margin-left: 150px; }
+
+  #main_form .major_select {
+    width: 600px;
+    display: inline-block; }
+
+  #main_form .remove_major {
+    float: none;
+    margin: 0px;
+    width: 40px;
+    margin-left: 10px; }
+
+  #page_login div#login_content {
+    padding: 50px 0px 50px 0px; }
+    #page_login div#login_content .form_row #form_wrap {
+      width: 560px; }
+      #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+        /* Double-sized Checkboxes */
+        -ms-transform: scale(2);
+        /* IE */
+        -moz-transform: scale(2);
+        /* FF */
+        -webkit-transform: scale(2);
+        /* Safari and Chrome */
+        -o-transform: scale(2);
+        /* Opera */
+        vertical-align: middle; }
+      #page_login div#login_content .form_row #form_wrap .text-medium {
+        width: 500px;
+        font-size: 40px;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #major_form {
   width: 500px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 5 and 5S ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 6 ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 6+ ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */ }
   #major_form #main_form {
     width: 500px;
     margin: 0 auto;
@@ -1619,6 +1738,67 @@ footer {
       #major_form .transcript_wrapper div textarea {
         width: 400px;
         height: 200px; }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+    #major_form header #user_actions {
+      float: right; }
+    #major_form .header-medium {
+      font-size: 55px; }
+    #major_form .header-small {
+      font-size: 45px; }
+    #major_form #main_form {
+      width: 900px; }
+    #major_form .input-box {
+      font-size: 35px;
+      padding: 20px 15px 20px 15px;
+      margin-top: 20px; }
+    #major_form .submit {
+      -webkit-appearance: none;
+      -webkit-border-radius: 8px;
+      font-size: 35px;
+      padding: 10px 30px 10px 30px; }
+    #major_form #major_row .text-medium {
+      font-size: 35px; }
+    #major_form #main_form .input_container .major_select_container {
+      width: auto;
+      display: inline-block;
+      float: none;
+      margin: 0px; }
+    #major_form select.major_select {
+      width: auto; }
+    #major_form .selectform select {
+      font-size: 35px;
+      padding: 10px; }
+    #major_form .major_select_and_remove {
+      text-align: left;
+      margin-left: 150px; }
+    #major_form #main_form .major_select {
+      width: 600px;
+      display: inline-block; }
+    #major_form #main_form .remove_major {
+      float: none;
+      margin: 0px;
+      width: 40px;
+      margin-left: 10px; }
+    #major_form #page_login div#login_content {
+      padding: 50px 0px 50px 0px; }
+      #major_form #page_login div#login_content .form_row #form_wrap {
+        width: 560px; }
+        #major_form #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+          /* Double-sized Checkboxes */
+          -ms-transform: scale(2);
+          /* IE */
+          -moz-transform: scale(2);
+          /* FF */
+          -webkit-transform: scale(2);
+          /* Safari and Chrome */
+          -o-transform: scale(2);
+          /* Opera */
+          vertical-align: middle; }
+        #major_form #page_login div#login_content .form_row #form_wrap .text-medium {
+          width: 500px;
+          font-size: 40px;
+          padding: 10px 0px 10px 0px;
+          vertical-align: middle; } }
 
 #password_update {
   width: 66.66667%;
@@ -1818,5 +1998,95 @@ select.major_select {
     .transcript_wrapper div textarea {
       width: 400px;
       height: 200px; }
+
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  header #user_actions {
+    float: right; }
+
+  .header-medium {
+    font-size: 55px; }
+
+  .header-small {
+    font-size: 45px; }
+
+  #main_form {
+    width: 900px; }
+
+  .input-box {
+    font-size: 35px;
+    padding: 20px 15px 20px 15px;
+    margin-top: 20px; }
+
+  .submit {
+    -webkit-appearance: none;
+    -webkit-border-radius: 8px;
+    font-size: 35px;
+    padding: 10px 30px 10px 30px; }
+
+  #major_row .text-medium {
+    font-size: 35px; }
+
+  #main_form .input_container .major_select_container {
+    width: auto;
+    display: inline-block;
+    float: none;
+    margin: 0px; }
+
+  select.major_select {
+    width: auto; }
+
+  .selectform select {
+    font-size: 35px;
+    padding: 10px; }
+
+  .major_select_and_remove {
+    text-align: left;
+    margin-left: 150px; }
+
+  #main_form .major_select {
+    width: 600px;
+    display: inline-block; }
+
+  #main_form .remove_major {
+    float: none;
+    margin: 0px;
+    width: 40px;
+    margin-left: 10px; }
+
+  #page_login div#login_content {
+    padding: 50px 0px 50px 0px; }
+    #page_login div#login_content .form_row #form_wrap {
+      width: 560px; }
+      #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+        /* Double-sized Checkboxes */
+        -ms-transform: scale(2);
+        /* IE */
+        -moz-transform: scale(2);
+        /* FF */
+        -webkit-transform: scale(2);
+        /* Safari and Chrome */
+        -o-transform: scale(2);
+        /* Opera */
+        vertical-align: middle; }
+      #page_login div#login_content .form_row #form_wrap .text-medium {
+        width: 500px;
+        font-size: 40px;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 
 /*# sourceMappingURL=all.css.map */
