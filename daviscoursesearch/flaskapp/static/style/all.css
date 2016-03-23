@@ -501,6 +501,9 @@ body {
 
   #user_actions .nav_bar p {
     font-size: 30px; }
+  #user_actions .nav_bar img {
+    width: 40px;
+    height: 40px; }
 
   #search #query_input_container #query_input {
     width: 100%;
@@ -508,7 +511,22 @@ body {
     height: 70px; }
 
   #search #query_input_container input[type="submit"] {
-    display: none; } }
+    display: none; }
+
+  #schedule_container, #settings_container {
+    display: none;
+    z-index: 999;
+    position: absolute; }
+    #schedule_container .text-large, #settings_container .text-large {
+      text-align: left; }
+
+  #schedule_container {
+    left: 10px;
+    top: 70px; }
+
+  #settings_container {
+    left: 85px;
+    top: 70px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
@@ -672,7 +690,15 @@ footer {
     padding: 10px 0px 10px 0px; }
     header #header_frame {
       line-height: 45px;
-      margin: 0 auto; } }
+      margin: 0 auto; }
+      header #header_frame #user_actions {
+        margin-left: 30px; }
+        header #header_frame #user_actions #calendar_dropdown, header #header_frame #user_actions #settings_dropdown, header #header_frame #user_actions #logout_header {
+          margin-right: 30px; }
+          header #header_frame #user_actions #calendar_dropdown .text-medium, header #header_frame #user_actions #settings_dropdown .text-medium, header #header_frame #user_actions #logout_header .text-medium {
+            display: none; }
+          header #header_frame #user_actions #calendar_dropdown .displayShow, header #header_frame #user_actions #settings_dropdown .displayShow, header #header_frame #user_actions #logout_header .displayShow {
+            display: block; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
@@ -1515,6 +1541,21 @@ footer {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -1584,9 +1625,6 @@ footer {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  header #user_actions {
-    float: right; }
-
   .header-medium {
     font-size: 55px; }
 
@@ -1739,8 +1777,6 @@ footer {
         width: 400px;
         height: 200px; }
   @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-    #major_form header #user_actions {
-      float: right; }
     #major_form .header-medium {
       font-size: 55px; }
     #major_form .header-small {
@@ -2009,9 +2045,6 @@ select.major_select {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  header #user_actions {
-    float: right; }
-
   .header-medium {
     font-size: 55px; }
 

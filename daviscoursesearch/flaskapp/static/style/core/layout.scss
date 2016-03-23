@@ -273,6 +273,10 @@ body {
           p {
             font-size: 30px;
           }
+          img {
+            width: 40px;
+            height: 40px;
+          }
       }
     }
     #search #query_input_container #query_input {
@@ -284,6 +288,23 @@ body {
     }
     #search #query_input_container input[type="submit"] {
       display: none;
+    }
+
+    #schedule_container, #settings_container {
+      display: none;
+      z-index: 999;
+      position: absolute;
+      .text-large {
+        text-align: left;
+      }
+    }
+    #schedule_container {
+      left: 10px;
+      top: 70px;
+    }
+    #settings_container {
+      left: 85px;
+      top: 70px;
     }
 }
 

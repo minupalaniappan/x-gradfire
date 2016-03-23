@@ -131,11 +131,6 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
-    header {
-      #user_actions {
-        float: right;
-      }
-    }
     .header-medium {
       font-size: 55px;
     }

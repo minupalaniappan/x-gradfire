@@ -228,6 +228,18 @@ left: 16px;
       #header_frame {
         line-height: $header-height;
         margin: 0 auto;
+        #user_actions {
+          margin-left: 30px;
+          #calendar_dropdown, #settings_dropdown, #logout_header {
+            margin-right: 30px;
+            .text-medium {
+              display: none;
+            }
+            .displayShow {
+              display: block;
+            }
+          }
+        }
       }
     }
 
