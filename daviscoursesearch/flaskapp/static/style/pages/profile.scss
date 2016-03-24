@@ -183,7 +183,77 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+  #student_summary {
+    padding-top: 100px;
+    .verification_block {
+      float: none;
+    }
+    .mobileView {
+      padding-bottom: 10px;
+      .text-large {
+        font-size: 45px;
+      }
+      .text-medium {
+        font-size: 35px;
+      }
+      .text-large, .text-medium {
+        text-align: center;
+      }
+    }
+    .verification_block {
+      margin: 0 auto;
 
+    }
+  }
+  #progress_card, .list_block {
+    display: block;
+  }
+  #progress_card {
+    width: auto;
+    .subject_card {
+      display: block;
+      width: auto;
+      canvas {
+        width: 500px;
+        height: 250px;
+      }
+      .data_section {
+        .header-medium {
+          font-size: 45px;
+        }
+        .text-medium {
+          font-size: 35px;
+        }
+      }
+      .viewbtn {
+        p {
+          font-size: 50px;
+        }
+      }
+    }
+    .subject_card[target="_blank"] {
+      background-color: yellow;
+    }
+  }
+  .list_block {
+    width: auto;
+    #course_header {
+      .header-large {
+        font-size: 50px;
+      }
+    }
+    #overflowscroll {
+      .course_container {
+        padding: 15px 0px 15px 0px;
+        .text-medium {
+          font-size: 40px;
+        }
+      }
+    }
+  }
+  .list_block .course_list #course_header p, .list_block .course_container #course_header p {
+    font-size: 60px;
+  }
 }
 
 /* Portrait */

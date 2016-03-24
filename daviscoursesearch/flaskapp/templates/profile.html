@@ -4,7 +4,7 @@
 {% include 'header.html' %}
 <div id="padded_content" class = "sectionwidthwrapper">
   <section id="student_summary">
-    <div class = "inline-text">
+    <div class = "inline-text mobileView">
     <p class = "text-large inline-text">{{ user_meta['name'] }}</p>
     <p class = "text-medium inline-text"> ({{ user_meta['email'] }})</p>
     {% if user_meta['majors'] %}

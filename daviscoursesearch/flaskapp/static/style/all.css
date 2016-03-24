@@ -698,7 +698,17 @@ footer {
           header #header_frame #user_actions #calendar_dropdown .text-medium, header #header_frame #user_actions #settings_dropdown .text-medium, header #header_frame #user_actions #logout_header .text-medium {
             display: none; }
           header #header_frame #user_actions #calendar_dropdown .displayShow, header #header_frame #user_actions #settings_dropdown .displayShow, header #header_frame #user_actions #logout_header .displayShow {
-            display: block; } }
+            display: block; }
+
+  .rightSideDrawer {
+    left: auto;
+    right: 40px;
+    top: 230px;
+    max-height: 150px;
+    width: 400px; }
+    .rightSideDrawer .text-medium {
+      font-size: 45px;
+      padding: 10px 0px 10px 0px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
@@ -1535,6 +1545,53 @@ footer {
 /* Landscape */
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #student_summary {
+    padding-top: 100px; }
+    #student_summary .verification_block {
+      float: none; }
+    #student_summary .mobileView {
+      padding-bottom: 10px; }
+      #student_summary .mobileView .text-large {
+        font-size: 45px; }
+      #student_summary .mobileView .text-medium {
+        font-size: 35px; }
+      #student_summary .mobileView .text-large, #student_summary .mobileView .text-medium {
+        text-align: center; }
+    #student_summary .verification_block {
+      margin: 0 auto; }
+
+  #progress_card, .list_block {
+    display: block; }
+
+  #progress_card {
+    width: auto; }
+    #progress_card .subject_card {
+      display: block;
+      width: auto; }
+      #progress_card .subject_card canvas {
+        width: 500px;
+        height: 250px; }
+      #progress_card .subject_card .data_section .header-medium {
+        font-size: 45px; }
+      #progress_card .subject_card .data_section .text-medium {
+        font-size: 35px; }
+      #progress_card .subject_card .viewbtn p {
+        font-size: 50px; }
+    #progress_card .subject_card[target="_blank"] {
+      background-color: yellow; }
+
+  .list_block {
+    width: auto; }
+    .list_block #course_header .header-large {
+      font-size: 50px; }
+    .list_block #overflowscroll .course_container {
+      padding: 15px 0px 15px 0px; }
+      .list_block #overflowscroll .course_container .text-medium {
+        font-size: 40px; }
+
+  .list_block .course_list #course_header p, .list_block .course_container #course_header p, .list_block .course_container #course_header p {
+    font-size: 60px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
