@@ -391,17 +391,16 @@ def textbook_offers_for_course(course_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT min(price_with_shipping), array_agg(merchant_metadata), array_agg(listings_url), array_agg(condition)
     FROM textbooks_offers
-    JOIN courses_textbooks ct ON ct.id = textbooks_offers.book_id
+    JOIN courses_textbooks ct ON ct.isbn = textbooks_offers.isbn
       AND ct.course_id = %s AND ct.requirement_desc = 'Required'
     WHERE merchant = 'amzn'
     GROUP BY book_id""", (course_id,))
   offers = cur.fetchall()
-
   offers_full = list()
   for offer in offers:
     lowest_price, merchant_metas, urls, conditions = offer
     merchant_meta = merchant_metas[0]
-
+    print(urls)
     offer_full = {
       'url': urls[0],
       'lowest_price': lowest_price,

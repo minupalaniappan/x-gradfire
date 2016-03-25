@@ -1,0 +1,3 @@
+ALTER TABLE textbooks_offers DROP CONSTRAINT unique_offer;
+ALTER TABLE textbooks_offers ADD CONSTRAINT unique_offer UNIQUE (isbn, merchant, condition);
+UPDATE textbooks_offers SET listings_url = 'http://www.amazon.com/gp/offer-listing/' || (merchant_metadata->>'ASIN') || '?SubscriptionId=AKIAJRZLDN5LGGREBUOA&tag=discourse03-20&linkCode=xm2&camp=2025&creative=386001&creativeASIN=0759106657'  where listings_url = '0';

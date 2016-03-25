@@ -12,6 +12,7 @@ from datetime import datetime
 from ...common.config import aws_access_key, aws_secret_key, amzn_associate_tag
 from .merchants import book_id_for_isbn
 
+AMAZON_LISTING_URL_FOR_ASIN = "http://www.amazon.com/gp/offer-listing/{asin}?SubscriptionId=AKIAJRZLDN5LGGREBUOA&tag=discourse03-20&linkCode=xm2&camp=2025&creative=386001&creativeASIN=0759106657"
 AMZN_API_ENDPOINT = "http://webservices.amazon.com/onca/xml"
 SIGNATURE_HEADER = """GET
 webservices.amazon.com
@@ -63,14 +64,12 @@ def offers_for_isbn(isbn):
   except KeyError:
     return None
 
-  offers_url = item['Offers']['MoreOffersUrl']
-  offers_url = urllib.parse.unquote(offers_url)
   offer_summary = item['OfferSummary']
   new_price = offer_summary.get('LowestNewPrice')
   used_price = offer_summary.get('LowestUsedPrice')
   offer_base = {
     'merchant': 'amzn',
-    'listings_url': offers_url,
+    'listings_url': AMAZON_LISTING_URL_FOR_ASIN.format(asin=item['ASIN']),
     'book_id': book_id_for_isbn(isbn),
     'merchant_metadata': json.dumps(item) # temp solution; should be stored in normalized format in courses_textbooks instead of textbooks_offers
   }
