@@ -71,11 +71,23 @@
     }
   }
 }
-#progression_section {
+#progression_and_books {
+  @extend .clearfix;
   background-color: $uc-ultra-light-2;
   padding: 10px;
   .header-medium {
     @extend .headerForData;
+  }
+  #progression {
+    @include col(6);
+    float: left;
+  }
+  #books {
+    @include col(6);
+    float: left;
+  }
+  #book_list {
+
   }
   .progressContainer {
     width: 150px;

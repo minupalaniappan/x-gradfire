@@ -3,21 +3,24 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_for_user, major_completion_by_major_id, completed_courses_and_urls, mock_ge_completion_for_course, mock_impacted_areas_for_course
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
+from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception
+import logging
 import json
 import urllib.parse
 import math
 import time
 
 app = Flask(__name__)
-app.debug = True
+if config.host != '0.0.0.0':
+    app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
@@ -29,7 +32,9 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
-    slack_log_exception()
+    if config.host == '0.0.0.0':
+        slack_log_exception()
+
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
@@ -374,17 +379,17 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
 
     if context['user_meta']:
         course_detail['impacted_areas'] = impacted_areas_for_course(context['user_meta']['id'], course_detail)
-        context['student_completion'] = ge_completion_by_area(session['user_id'])
-        context['student_completion']['json'] = json.dumps(context['student_completion'])
+        context['student_completion'] = ge_completion_for_user(session['user_id'])
+    else:
+        context['student_completion'] = mock_ge_completion_for_course(course_detail)
+        course_detail['impacted_areas'] = mock_impacted_areas_for_course(course_detail, context['student_completion'])
+
+    context['student_completion']['json'] = json.dumps(context['student_completion'])
 
     course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
-    try:
-        return render_template('course.html',
-            course=course_detail,
-            **context)
-    except StopIteration:
-        # TODO return 404
-        pass
+    return render_template('course.html',
+        course=course_detail,
+        **context)
 
 @app.route('/instructor/<int:instructor_id>')
 def instructor(instructor_id=None):
@@ -439,7 +444,7 @@ def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
-    ge_req_progress = ge_completion_by_area(session['user_id'])
+    ge_req_progress = ge_completion_for_user(session['user_id'])
 
     major_progress_by_id = major_completion_by_major_id(session['user_id'])
 

@@ -11,6 +11,7 @@ exception_logger.setLevel(logging.ERROR)
 exception_log_file = os.path.join(config.logging_dir, config.exception_log_file)
 exception_log_handler = logging.FileHandler(exception_log_file)
 exception_logger.addHandler(exception_log_handler)
+exception_logger.addHandler(logging.StreamHandler(sys.stderr))
 
 from slackclient import SlackClient
 sc = SlackClient(config.slack_api_token)

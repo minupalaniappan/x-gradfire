@@ -259,7 +259,7 @@ def user_is_admin(user_id):
   except TypeError:
     return None
 
-def ge_area_progress(user_id):
+def ge_area_totals_for_user(user_id):
   cur = db_conn.cursor()
   cur.execute("""SELECT sgc.ge_area,
       students_ge_progress.units,
@@ -309,6 +309,24 @@ def ge_area_progress(user_id):
 
   return area_totals
 
+def mock_impacted_areas_for_course(course, mock_completion):
+  mock_impacted_areas = {area: {
+      'units': course['units_hi'] + completion['units'],
+      'courses': []
+    } for area, completion in mock_completion.items()}
+  return mock_impacted_areas
+
+def mock_ge_completion_for_course(course):
+  first_areas = course['ge_areas'][:2]
+
+  mock_progress = {area: {
+      'units': max(0, const.AREA_MINIMUMS[area] - (idx + 1) * course['units_hi']),
+      'courses': []
+      }
+    for idx, area in enumerate(first_areas)}
+
+  return ge_completion_from_progress(mock_progress)
+
 def impacted_areas_for_course(user_id, course):
   completed_courses, course_equivalences = completed_and_equivalence_courses_for_user(user_id)
   augmented_completed_courses = completed_courses + [(course['id'], course['units_hi'], course['ge_areas'])]
@@ -340,10 +358,9 @@ def _progress_color(completion):
         color = '#00ab00'
     return color
 
-def ge_completion_by_area(user_id):
-  ge_req_progress = ge_area_progress(user_id)
-
-  for area, area_completion in ge_req_progress.items():
+def ge_completion_from_progress(ge_progress):
+  ge_completion = dict.fromkeys(ge_progress.keys())
+  for area, area_completion in ge_progress.items():
     units = area_completion['units']
     courses = area_completion['courses']
 
@@ -356,7 +373,7 @@ def ge_completion_by_area(user_id):
     if completion > 1:
         completion = 1
 
-    ge_req_progress[area] = {
+    ge_completion[area] = {
       'units': units,
       'min': min_units,
       'completion': completion,
@@ -364,7 +381,12 @@ def ge_completion_by_area(user_id):
       'courses': courses
     }
 
-  return ge_req_progress
+  return ge_completion
+
+def ge_completion_for_user(user_id):
+  ge_req_progress = ge_area_progress(user_id)
+
+  return ge_completion_from_progress(ge_req_progress)
 
 def major_completion_by_major_id(user_id):
   major_progress_by_id = student_major_completion(user_id)

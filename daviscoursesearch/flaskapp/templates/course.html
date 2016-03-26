@@ -65,11 +65,6 @@
             </div>
           </section>
         {% endif %}
-        {% for book in course['textbooks'] %}
-          <p>{{ book['title'] }}
-              {{- ', ' ~ book['edition'] ~ ' edition' if book['edition'] }}</p>
-          <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
-        {% endfor %}
       </div>
       <div class = "infopart">
         <p class="detail">{{ course['description'] }}</p>
@@ -117,16 +112,28 @@
     {% endif %}
   </div>
 </div>
-{% if 'user_id' in session and course['impacted_areas'] %}
-  <section id = "progression_section">
-    <div class = "sectionwidthwrapper" style="max-width: 1000px">
-      <div id = "progress_section_container">
-        <p class = "header-medium">GE progression</p>
-        <div id = "progression_graphs"></div>
+<section id = "progression_and_books">
+  <div class = "sectionwidthwrapper" style="max-width: 1000px">
+    <div id = "progression">
+      <p class = "header-medium">GE Progress</p>
+      <div id = "progression_graphs"></div>
+    </div>
+    <div id = "books">
+      <p class="header-medium">Textbooks</p>
+      <div id="book_list">
+        <ul>
+        {% for book in course['textbooks'] %}
+          <li>
+            <p>{{ book['title'] }}
+                {{- ', ' ~ book['edition'] ~ ' edition' if book['edition'] }}</p>
+            <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
+          </li>
+        {% endfor %}
+        </ul>
       </div>
     </div>
-  </section>
-{% endif %}
+  </div>
+</section>
 <section id="course_sections">
   <div id = "course_section_container" class = "sectionwidthwrapper" style="max-width: 1000px">
     <p class = "header-medium padded_content">Sections</p>

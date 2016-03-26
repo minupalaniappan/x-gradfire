@@ -432,7 +432,6 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   course['textbooks'] = textbook_offers_for_course(course['id'])
-  print(course['id'])
   add_enrollment_to_course(course)
 
   latest_term_offered = latest_term_course_offered(subject, number, title)

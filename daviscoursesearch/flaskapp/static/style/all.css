@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, .courseContainer:after, #course_sections #course_section_container:after, #password_update:after {
+.clearfix:after, header:after, .courseContainer:after, #course_sections #course_section_container:after, #progression_and_books:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -275,7 +275,7 @@ input[type="submit"] {
 .italic, .text-italic {
   font-family: Italic; }
 
-.large, .header-large, .text-large, #course_object #courseTitle, .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_sections .lecturechild .text-medium, .headerForData, #progression_section .header-medium, #course_sections .header-medium {
+.large, .header-large, .text-large, #course_object #courseTitle, .courseContainer .infopart .course_meta, #course_sections #course_section_container .infopart .course_meta, #course_sections .lecturechild .text-medium, .headerForData, #progression_and_books .header-medium, #course_sections .header-medium {
   font-family: Semibold; }
 
 .medium, .header-medium, .text-medium, #course_object #courseSubHeader, .courseContainer .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail, #course_sections .lecturechild .text-small {
@@ -836,10 +836,16 @@ footer {
       font-size: 15px;
       padding-left: 50px; }
 
-#progression_section {
+#progression_and_books {
   background-color: #f5f5f5;
   padding: 10px; }
-  #progression_section .progressContainer {
+  #progression_and_books #progression {
+    width: 50%;
+    float: left; }
+  #progression_and_books #books {
+    width: 50%;
+    float: left; }
+  #progression_and_books .progressContainer {
     width: 150px;
     border-radius: 2px;
     border: 1px solid #B0B0B0;
@@ -849,20 +855,20 @@ footer {
     margin-right: 20px;
     text-align: center;
     padding: 10px; }
-    #progression_section .progressContainer .progressCanvas {
+    #progression_and_books .progressContainer .progressCanvas {
       width: 120px;
       height: 120px; }
-    #progression_section .progressContainer p {
+    #progression_and_books .progressContainer p {
       padding: 5px 0px 2px 0px; }
-    #progression_section .progressContainer .headerField {
+    #progression_and_books .progressContainer .headerField {
       font-family: Semibold;
       color: #6E6E6E;
       font-size: 14px; }
-    #progression_section .progressContainer .complete, #progression_section .progressContainer .notComplete {
+    #progression_and_books .progressContainer .complete, #progression_and_books .progressContainer .notComplete {
       font-family: Semibold;
       font-size: 12px;
       color: #86DB5E; }
-    #progression_section .progressContainer .notComplete {
+    #progression_and_books .progressContainer .notComplete {
       color: #B5B5B5; }
 
 #course_sections {
@@ -932,7 +938,7 @@ footer {
     width: 180px;
     display: inline-block; }
 
-.headerForData, #progression_section .header-medium, #course_sections .header-medium {
+.headerForData, #progression_and_books .header-medium, #course_sections .header-medium {
   color: #6E6E6E;
   font-size: 18px;
   text-align: left;
@@ -1112,7 +1118,7 @@ footer {
       #progress_card .subject_card canvas p, #progress_card .subject_card .data_section p {
         display: block;
         padding: 2px 0px 2px 0px; }
-    #progress_card .subject_card .complete, #progress_card .subject_card #progression_section .progressContainer .notComplete, #progression_section .progressContainer #progress_card .subject_card .notComplete {
+    #progress_card .subject_card .complete, #progress_card .subject_card #progression_and_books .progressContainer .notComplete, #progression_and_books .progressContainer #progress_card .subject_card .notComplete {
       color: #3FBF41; }
     #progress_card .subject_card .not_complete {
       color: #CC2543; }
