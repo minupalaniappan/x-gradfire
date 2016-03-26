@@ -402,7 +402,7 @@ def textbook_offers_for_course(course_id):
     merchant_meta = merchant_metas[0]
     offer_full = {
       'url': urls[0],
-      'lowest_price': lowest_price,
+      'lowest_price': utils.format_amazon_price(lowest_price),
       'title': merchant_meta['ItemAttributes'].get('Title'),
       'edition': merchant_meta['ItemAttributes'].get('Edition'),
       'conditions': ' and '.join([c.title() for c in conditions])

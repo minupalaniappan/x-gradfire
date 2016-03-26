@@ -81,3 +81,13 @@ def format_units(units_low, units_hi):
         return str(units_low)
     else:
         return '{}-{}'.format(units_low, units_hi)
+
+def format_amazon_price(price):
+    """
+    Inserts a decimal point into 'price'
+    """
+    price = price.zfill(2)
+    if len(price) < 3:
+        price = '0{}'.format(price)
+
+    return '${}.{}'.format(price[:-2], price[-2:])
