@@ -845,16 +845,32 @@ footer {
   #progression_and_books #books {
     width: 50%;
     float: left; }
+  #progression_and_books #progression_graphs {
+    position: relative; }
+  #progression_and_books #progression_overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: #000;
+    opacity: 0.5; }
+  #progression_and_books #progression_teaser {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: white;
+    text-align: center;
+    z-index: 2; }
   #progression_and_books .progressContainer {
-    width: 150px;
+    z-index: -1;
+    width: 50%;
+    box-sizing: border-box;
     border-radius: 2px;
     border: 1px solid #B0B0B0;
     display: inline-block;
     vertical-align: middle;
     background-color: #fafafa;
-    margin-right: 20px;
-    text-align: center;
-    padding: 10px; }
+    text-align: center; }
     #progression_and_books .progressContainer .progressCanvas {
       width: 120px;
       height: 120px; }

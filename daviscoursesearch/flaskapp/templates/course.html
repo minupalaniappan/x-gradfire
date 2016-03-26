@@ -116,7 +116,15 @@
   <div class = "sectionwidthwrapper" style="max-width: 1000px">
     <div id = "progression">
       <p class = "header-medium">GE Progress</p>
-      <div id = "progression_graphs"></div>
+      <div id = "progression_graphs">
+        {% if not user_meta %}
+          <div id="progression_teaser">
+            <p class="text-medium"><a href="/signup?ref=course_ge">Sign up</a> to see how this class will impact your GE progress.</p>
+          </div>
+          <div id="progression_overlay">
+          </div>
+        {% endif %}
+      </div>
     </div>
     <div id = "books">
       <p class="header-medium">Textbooks</p>
