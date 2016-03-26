@@ -173,7 +173,6 @@ var DCS = {
       xhr.onreadystatechange = function() {
         if (xhr.readyState == XMLHttpRequest.DONE) {
           if(xhr.status != 200) {
-            console.log(xhr.response);
             return;
           }
           if(callback)
@@ -476,7 +475,6 @@ var DCS = {
         var columnContainer = document.getElementById(newMeetingID);
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList.length; i++) {
-          console.log(filteredList[i]);
           var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
           section = this.sanitizeSection(section);
           section = this.build_section_card(section, filteredList[i]['type']);
