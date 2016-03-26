@@ -69,6 +69,7 @@ def offers_for_isbn(isbn):
   new_price = offer_summary.get('LowestNewPrice')
   used_price = offer_summary.get('LowestUsedPrice')
   offer_base = {
+    'isbn': isbn,
     'merchant': 'amzn',
     'listings_url': AMAZON_LISTING_URL_FOR_ASIN.format(asin=item['ASIN']),
     'book_id': book_id_for_isbn(isbn),

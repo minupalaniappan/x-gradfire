@@ -132,8 +132,7 @@
         <ul>
         {% for book in course['textbooks'] %}
           <li>
-            <p>{{ book['title'] }}
-                {{- ', ' ~ book['edition'] ~ ' edition' if book['edition'] }}</p>
+            <p>{{ book['title'] }}</p>
             <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
           </li>
         {% endfor %}
