@@ -1,0 +1,1 @@
+update textbooks_offers set price_with_shipping = (price_with_shipping::integer + 399)::text;

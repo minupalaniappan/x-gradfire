@@ -400,7 +400,6 @@ def textbook_offers_for_course(course_id):
   for offer in offers:
     lowest_price, merchant_metas, urls, conditions = offer
     merchant_meta = merchant_metas[0]
-    print(urls)
     offer_full = {
       'url': urls[0],
       'lowest_price': lowest_price,

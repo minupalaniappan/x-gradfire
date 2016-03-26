@@ -12,6 +12,7 @@ from datetime import datetime
 from ...common.config import aws_access_key, aws_secret_key, amzn_associate_tag
 from .merchants import book_id_for_isbn
 
+AMAZON_SHIPPING_COST = 399
 AMAZON_LISTING_URL_FOR_ASIN = "http://www.amazon.com/gp/offer-listing/{asin}?SubscriptionId=AKIAJRZLDN5LGGREBUOA&tag=discourse03-20&linkCode=xm2&camp=2025&creative=386001&creativeASIN=0759106657"
 AMZN_API_ENDPOINT = "http://webservices.amazon.com/onca/xml"
 SIGNATURE_HEADER = """GET
@@ -78,12 +79,12 @@ def offers_for_isbn(isbn):
   if new_price:
     new_offer = offer_base.copy()
     new_offer['condition'] = 'new'
-    new_offer['price_with_shipping'] = new_price['Amount']
+    new_offer['price_with_shipping'] = int(new_price['Amount']) + AMAZON_SHIPPING_COST
     offers.append(new_offer)
   if used_price:
     used_offer = offer_base.copy()
     used_offer['condition'] = 'used'
-    used_offer['price_with_shipping'] = used_price['Amount']
+    used_offer['price_with_shipping'] = int(used_price['Amount']) + AMAZON_SHIPPING_COST
     offers.append(used_offer)
 
   return offers
