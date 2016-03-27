@@ -2,11 +2,16 @@
     </section>
     <footer>
       <p>
-        {% if is_admin %}
-          <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a>
-        {% endif %}
+      {% if is_admin %}
+        <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a></li>
+      {% endif %}
+        <a href="mailto:team@ucdiscourse.com">Contact</a>
+        <span>•</span>
         <a id="sitemap" href="/sitemap">Sitemap</a>
-        Discourse is a student-run website and is not affiliated with the University of California.</p>
+      </p>
+      <p>
+        Discourse is a student-run website and is not affiliated with the University of California.
+      </p>
     </footer>
     {% for script in footer_scripts|default([]) + ['main.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) }}"></script>

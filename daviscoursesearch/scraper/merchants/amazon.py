@@ -1,6 +1,11 @@
+"""
+Look up  using Amazon Product Advertising API
+"""
+
 import xml.etree.ElementTree as etree
 import xmltodict
 import hashlib, hmac, base64
+import json
 import requests
 import urllib.parse
 from datetime import datetime
@@ -52,8 +57,9 @@ def first_item_for_response(resp):
       return item
 
 def offers_for_isbn(isbn):
-  resp = amazon_isbn_lookup(isbn, 'OfferFull')
+  resp = amazon_isbn_lookup(isbn, 'Large')
   item = first_item_for_response(resp)
+
   offers_url = item['Offers']['MoreOffersUrl']
   offers_url = urllib.parse.unquote(offers_url)
   offer_summary = item['OfferSummary']
@@ -62,7 +68,8 @@ def offers_for_isbn(isbn):
   offer_base = {
     'merchant': 'amzn',
     'listings_url': offers_url,
-    'book_id': book_id_for_isbn(isbn)
+    'book_id': book_id_for_isbn(isbn),
+    'merchant_metadata': json.dumps(item)
   }
 
   offers = list()
@@ -79,12 +86,6 @@ def offers_for_isbn(isbn):
 
   return offers
 
-
-
 def item_attributes_for_isbn(isbn):
   resp = amazon_isbn_lookup(isbn, 'ItemAttributes')
-  try:
-    return resp['ItemLookupResponse']['Items']['Item']['ItemAttributes']
-  except TypeError:
-    return resp['ItemLookupResponse']['Items']['Item'][0]['ItemAttributes']
-
+  return first_item_for_response(resp)

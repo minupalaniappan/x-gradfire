@@ -1,4 +1,5 @@
-{% set header_scripts = ['chart.min.js'] %}
+{% set header_scripts = ['chart.min.js', 'chart.stacked.js'] %}
+{% set title = 'Top UC Davis Textbook Publishers' %}
 {% include 'header.html' %}
 <style type="text/css">
   .sectionwidthwrapper {
@@ -71,42 +72,34 @@
   }
 </style>
 <div id="padded_content" class = "sectionwidthwrapper">
-  <p class = "titleHeader">Investigating Katehi & textbook brands</p>
-  <p class = "subHeader">Katehi moonlighted for the 3rd most published brand at UC Davis, affecting more than 3000 students</p>
+  <p class = "titleHeader">Top Textbook Publishers at UC Davis: Pearson, McGraw, Wiley</p>
+  <p class = "subHeader">Investigating the financial impact of top textbook publishers on UC Davis students</p>
   <div class = "dataContainer">
-    <p class = "dataHeader">Top 5 Textbook Publishers on Campus</p>
+    <p class = "dataHeader">Top 5 Textbook Publishers on Campus by Est. % Market Share</p>
     <canvas id="top_publisher_chart" width="700" height="300"></canvas>
-    <p class = "textContent">The top 5 publishers hold over 50% of the UC Davis textbook market. </p>
-    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. -- insert which subjects pearson publishes books for (top subjects, or how many there are?)  -- Most other brands were insignifiant in comparison. John Wiley &amp; Sons, the  publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare.</p>
+    <p class = "textContent">The top 5 publishers hold over 50% of the UC Davis textbook market, estimated using the textbooks assigned to UC Davis students during their Winter academic quarter.</p>
+    <p class="textContent">Pearson holds the largest share at an estimated 23.6%. John Wiley &amp; Sons, the publisher for which UC Davis Chancellor Linda Katehi held a board position from 2012-2014, holds 6.3% of marketshare. About 200 other publishers compete for the bottom 50% of the textbook market.</p>
   </div>
   <div class = "dataContainer">
-    <p class = "dataHeader">Katehi's moonlighting</p>
-    <p class = "textContent">Discourse investigated Katehi's under-the-table contract with Wiley, a textbook publisher at this school.</p>
-    <p class = "dataStatistics">46<span class = "textContent"> textbooks under the Wiley brand, excluding subsidiaries</span></p>
-    <p class = "dataStatistics">3rd<span class = "textContent"> in overall ownership of all Davis textbooks</span></p>
-    <p class = "dataStatistics">5th<span class = "textContent"> most expensive brand</span></p>
-    <p class = "dataStatistics">77.60<span class = "textContent"> is the average price of a new Wiley textbook</span></p>
-    <p class = "dataStatistics">50%<span class = "textContent"> more expensive than an average new textbook</span></p>
-    <p class = "dataStatistics">123%<span class = "textContent"> more expensive than an average used textbook</span></p>
+    <p class = "dataHeader">Average New/Used Book Prices for Top 5 Publishers</p>
+    <canvas id="average_grade_chart" width="700" height="300"></canvas>
+    <p class = "textContent">Publishers can use their popularity with educators to maintain high book prices.</p>
+  </div>
+  <div class = "dataContainer">
+    <p class = "dataHeader">Wiley at UC Davis</p>
+    <p class = "textContent">Chancellor Katehi's involvement with Wiley between 2012-2014 prompted Discourse to investigate the reach that Wiley has with UC Davis students.</p>
+    <p class = "textContent">Chancellor Katehi received $420,000 in compensation from Wiley.</p>
+    <p class="textContent">During winter quarter: </p>
     <p class = "dataStatistics">49<span class = "textContent"> classes used Wiley textbooks</span></p>
-    <p class = "dataStatistics">3497<span class = "textContent"> students (at max), bought Wiley textbooks this quarter</span></p>
-    <p class = "textContent">According to the Aggie, along with multiple other sources, over 400,000 dollars were involved in Katehi's moonlighting incident. The Wiley textbook company was one of the most involved publishers on campus, and their price hikes were some the steepest.</p>
-    <p class = "textContent" style = "font-family: Semibold; padding: 10px 0px 10px 0px;">See if you were affected</p>
+    <p class = "dataStatistics">3497<span class = "textContent"> students enrolled in classes that use Wiley textbooks</span></p>
+    <p class = "textContent" style = "font-family: Semibold; padding: 10px 0px 10px 0px;">Winter Classes requiring Wiley books</p>
     <div class = "classCountList">
     </div>
   </div>
   <div class = "dataContainer">
-    <p class = "dataHeader">Go Amazon over Davis Textbook Store</p>
-    <p class = "dataStatistics">92.7%<span class = "textContent"> of Davis books available on Amazon</span></p>
-    <p class = "textContent">The campus bookstore consistently prices textbooks above market value. Chances are the books you need are available on Amazon at a significantly lower price. To avoid being affected by situations such as the one seen in Katehi's moonlighting, always find your books via Amazon.</p>
-  </div>
-  <div class = "dataContainer">
-    <p class = "dataHeader">Textbook Pricings</p>
-    <p class = "dataStatistics">52<span class = "textContent"> dollars is the average price of a new UC Davis textbook</span></p>
-    <p class = "dataStatistics">26.80<span class = "textContent"> dollars is the average price of a used UC Davis textbook</span></p>
-    <p class = "dataStatistics">63.38 <span class = "textContent" style = "font-size: 16px"> dollars is the average price of a new book produced by a top 10 publisher</span></p>
-    <p class = "dataStatistics">41.64 <span class = "textContent" style = "font-size: 16px"> dollars is the average price of a used book produced by a top 10 publisher</span></p>
-    <p class = "textContent">The textbook prices at this University are top heavy by a significant margin. The 10 most dominant publishers are 20% more expensive for new books while used books by them are 57% more expensive.</p>
+    <p class = "dataHeader">Side note: Go Amazon over UCD Bookstore</p>
+    <p class = "dataStatistics">92.7%<span class = "textContent"> of Davis books available on <a href="http://amzn.to/1pqvgcI">Amazon</a></span></p>
+    <p class = "textContent">The campus bookstore consistently prices textbooks above market value. Chances are the books you need are available on <a href="http://amzn.to/1pqvgcI">Amazon</a> at a significantly lower price.</p>
   </div>
 </div>
 <script type="text/javascript">
@@ -137,7 +130,9 @@
       ///Boolean - Whether grid lines are shown across the chart
       scaleShowGridLines : true,
       //Boolean - Whether to show vertical lines (except Y axis]
-      scaleShowVerticalLines: true
+      scaleShowVerticalLines: true,
+      tooltipTemplate: "<%=label %>: <%= value + '%' %>",
+      scaleLabel: "<%=  value + '%' %>"
     }
   );
   top_publisher_chart.datasets[0].bars[2].fillColor = "#66DE68";
@@ -147,9 +142,68 @@
 
   top_publisher_chart.update();
 
+  var top_publishers_avg = ['Brooks Cole', 'McGraw-Hill', 'Pearson', 'Wiley', 'Kendall Hunt'];
+ //   (7567.5, 4254.0)),
+ // ('Wiley', (7760.54347826087, 5804.413043478261)),
+ // ('Pearson', (8719.57, 5425.65)),
+ // ('McGraw-Hill', (13255.692307692309, 8980.871794871795)),
+ // ('Brooks Cole', (14424.125, 9918.125))]
+  var top_publishers_avg_used_price = [99.18, 89.80, 54.25, 58.04, 42.54];
+  var top_publishers_avg_new_price = [144.24, 132.55, 87.19, 77.60, 75.67];
+  var avg_ctx = document.getElementById('average_grade_chart').getContext('2d');
+  var data = {
+    labels: top_publishers_avg,
+    datasets: [
+    {
+      label: "New",
+      data: top_publishers_avg_new_price,
+      fillColor: "rgb(90,163,232)",
+      // String or array - bar stroke color
+      strokeColor: "rgb(90,163,232)",
+      // Number or array - bar border width
+      borderWidth: 1,
+      // String or array - fill color when hovered
+      highlightFill: "#1e7dd7",
+      // String or array - border color when hovered
+      highlightStroke: "#1e7dd7",
+    },
+    {
+        label: "Used",
+        data: top_publishers_avg_used_price,
+        fillColor: "rgb(90,163,10)",
+        // String or array - bar stroke color
+        strokeColor: "rgb(90,163,10)",
+        // Number or array - bar border width
+        borderWidth: 1,
+        // String or array - fill color when hovered
+        highlightFill: "#49BA6D",
+        // String or array - border color when hovered
+        highlightStroke: "#49BA6D"
 
-  var top_publishers_avg_used_price = [54.25, 89.80, 70.61, 42.54, 99.18];
-  var top_publishers_avg_new_price = [87.19, 132.55, 93.85, 75.67, 42.54];
+      }
+    ]
+  };
+  var top_publishers_avg = new Chart(avg_ctx).Bar(data,
+    {
+      animation: false,
+      scaleShowGridLines: true,
+      scaleShowVerticalLines: true,
+      stacked: true,
+      multiTooltipTemplate: "<%=datasetLabel %>: <%= '$' + value %>",
+      scaleLabel: "<%= '$' + value %>"
+
+    }
+  );
+  top_publishers_avg.datasets[0].bars[3].fillColor = "#6BDAFF";
+  top_publishers_avg.datasets[0].bars[3].strokeColor = "#6BDAFF";
+  top_publishers_avg.datasets[0].bars[3].highlightFill = "#1e7dd7";
+  top_publishers_avg.datasets[0].bars[3].highlightStroke = "#1e7dd7";
+  top_publishers_avg.datasets[1].bars[3].fillColor = "#66DE68";
+  top_publishers_avg.datasets[1].bars[3].strokeColor = "#66DE68";
+  top_publishers_avg.datasets[1].bars[3].highlightFill = "#57BA59";
+  top_publishers_avg.datasets[1].bars[3].highlightStroke = "#57BA59";
+  top_publishers_avg.update();
+
   var classes_affected = [
    ['ARE', '106', '9780470626733', 176, 'None'],
    ['ARE', '204B', '9781405136662', 46, 'None'],
