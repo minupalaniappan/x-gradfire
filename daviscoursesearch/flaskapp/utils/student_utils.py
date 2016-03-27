@@ -384,7 +384,7 @@ def ge_completion_from_progress(ge_progress):
   return ge_completion
 
 def ge_completion_for_user(user_id):
-  ge_req_progress = ge_area_progress(user_id)
+  ge_req_progress = ge_area_totals_for_user(user_id)
 
   return ge_completion_from_progress(ge_req_progress)
 

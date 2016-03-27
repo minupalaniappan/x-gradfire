@@ -394,7 +394,7 @@ def textbook_offers_for_course(course_id):
     JOIN courses_textbooks ct ON ct.isbn = textbooks_offers.isbn
       AND ct.course_id = %s AND ct.requirement_desc = 'Required'
     WHERE merchant = 'amzn'
-    GROUP BY book_id""", (course_id,))
+    GROUP BY textbooks_offers.isbn""", (course_id,))
   offers = cur.fetchall()
   offers_full = list()
   for offer in offers:
