@@ -361,7 +361,6 @@ var DCS = {
         var meeting_item = document.createElement('li');
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
-        meeting_item.style.width = '250px';
         if(meeting['type'] === meetingToBold) {
           meeting_item.style.fontFamily = 'Bold';
           meeting_item.style.color = '#44CF5E';
@@ -436,6 +435,9 @@ var DCS = {
     groupUniqueMeetings: function (meetings) {
       /* group by type */
       var groupedList = _.groupBy(meetings, function(meeting) {
+        if (meeting['type'] == null) {
+          meeting['type'] = 'TBA';
+        }
         return meeting['type'];
       });
       return (groupedList)
@@ -474,6 +476,10 @@ var DCS = {
         var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.getElementById(newMeetingID);
         columnContainer.className = 'threectable';
+
+        var filteredList = _.uniq(filteredList, function(item, key, a) {
+            return item['crn'][0];
+        });
         for (var i = 0; i < filteredList.length; i++) {
           var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
           section = this.sanitizeSection(section);

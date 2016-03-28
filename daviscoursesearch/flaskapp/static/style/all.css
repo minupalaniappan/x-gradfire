@@ -456,6 +456,83 @@ body {
 .paddingBottom {
   padding-bottom: 5px; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  body, html {
+    overflow-x: visible;
+    overflow-y: visible; }
+
+  #page_results {
+    overflow: auto; }
+
+  #main {
+    overflow-y: scroll; }
+
+  div#results_content {
+    overflow-y: scroll; }
+
+  #branding {
+    vertical-align: middle;
+    padding: 5px 0px 5px 5px;
+    line-height: 45px;
+    width: auto; }
+    #branding h1 {
+      margin: 0; }
+      #branding h1 a {
+        font-size: inherit; }
+    #branding p {
+      font-size: 40px; }
+
+  #search {
+    width: 400px; }
+
+  #user_actions, #search, #branding {
+    display: inline-block;
+    vertical-align: middle;
+    float: none; }
+
+  #user_actions .nav_bar p {
+    font-size: 30px; }
+  #user_actions .nav_bar img {
+    width: 40px;
+    height: 40px; }
+
+  #search #query_input_container #query_input {
+    width: 100%;
+    font-size: 28px;
+    height: 70px; }
+
+  #search #query_input_container input[type="submit"] {
+    display: none; }
+
+  #schedule_container, #settings_container {
+    display: none;
+    z-index: 999;
+    position: absolute; }
+    #schedule_container .text-large, #settings_container .text-large {
+      text-align: left; }
+
+  #schedule_container {
+    left: 10px;
+    top: 70px; }
+
+  #settings_container {
+    left: 85px;
+    top: 70px; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 button {
   cursor: pointer; }
 
@@ -594,6 +671,50 @@ footer {
   #createaccountbanner button p {
     font-size: 20px; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  header {
+    line-height: 45px;
+    z-index: 99;
+    position: fixed;
+    width: 100%;
+    padding: 10px 0px 10px 0px; }
+    header #header_frame {
+      line-height: 45px;
+      margin: 0 auto; }
+      header #header_frame #user_actions {
+        margin-left: 30px; }
+        header #header_frame #user_actions #calendar_dropdown, header #header_frame #user_actions #settings_dropdown, header #header_frame #user_actions #logout_header {
+          margin-right: 30px; }
+          header #header_frame #user_actions #calendar_dropdown .text-medium, header #header_frame #user_actions #settings_dropdown .text-medium, header #header_frame #user_actions #logout_header .text-medium {
+            display: none; }
+          header #header_frame #user_actions #calendar_dropdown .displayShow, header #header_frame #user_actions #settings_dropdown .displayShow, header #header_frame #user_actions #logout_header .displayShow {
+            display: block; }
+
+  .rightSideDrawer {
+    left: auto;
+    right: 40px;
+    top: 230px;
+    max-height: 150px;
+    width: 400px; }
+    .rightSideDrawer .text-medium {
+      font-size: 45px;
+      padding: 10px 0px 10px 0px; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #page_index header {
   display: none; }
 #page_index #herobanner {
@@ -682,6 +803,90 @@ footer {
   padding: 25px 0px 25px 0px;
   text-align: center; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #page_index #herobanner {
+    background-image: none;
+    background-color: #5AA3E8;
+    height: 100vh; }
+  #page_index #featurebanner {
+    display: none; }
+
+  #createaccountbanner {
+    display: none; }
+
+  .pbanner {
+    text-align: left;
+    width: 1000px; }
+
+  #page_index #herobanner .pbanner #bannerctrleftalign, #page_index #herobanner .pbanner #useractionsctrrightalign,
+  #page_index #herobanner .pbanner #useractionsctrrightalign {
+    float: none;
+    width: auto;
+    padding-top: 20%;
+    vertical-align: middle; }
+    #page_index #herobanner .pbanner #bannerctrleftalign p, #page_index #herobanner .pbanner #useractionsctrrightalign p,
+    #page_index #herobanner .pbanner #useractionsctrrightalign p {
+      font-size: 80px; }
+    #page_index #herobanner .pbanner #bannerctrleftalign #signuprightalign, #page_index #herobanner .pbanner #useractionsctrrightalign #signuprightalign, #page_index #herobanner .pbanner #bannerctrleftalign #loginrightalign, #page_index #herobanner .pbanner #useractionsctrrightalign #loginrightalign,
+    #page_index #herobanner .pbanner #useractionsctrrightalign #signuprightalign,
+    #page_index #herobanner .pbanner #useractionsctrrightalign #loginrightalign {
+      width: 200px;
+      border-radius: 3px;
+      padding: 15px 15px 15px 15px;
+      font-family: Semibold;
+      font-size: 35px;
+      background-color: white;
+      color: #5AA3E8; }
+
+  #page_index #herobanner .pbanner .header-medium {
+    font-size: 40px;
+    width: 1000px;
+    text-align: left;
+    padding: 20px;
+    font-family: Semibold; }
+
+  #page_index #herobanner .pbanner:nth-child(2) {
+    padding-top: 150px; }
+
+  div.searchterm {
+    width: 1000px; }
+
+  #page_index input[type="text"] {
+    width: 600px;
+    border: none;
+    padding: 30px;
+    font-family: Semibold;
+    font-size: 40px;
+    border-radius: 3px;
+    vertical-align: middle; }
+
+  #page_index #herobanner .searchterm input[type="submit"] {
+    -webkit-appearance: none;
+    background-color: #86DB5E;
+    padding: 30px;
+    margin-left: 0px;
+    vertical-align: middle;
+    margin-top: 0px;
+    font-size: 40px; }
+
+  .hideOnMobile {
+    display: none; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #results_content {
   padding-top: 30px;
   width: 1000px;
@@ -779,6 +984,79 @@ footer {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #main {
+    max-width: auto; }
+
+  #results_content #filters #course_total, #results_content #filters #instructor_total {
+    display: block; }
+
+  #filters #course_total {
+    font-size: 35px;
+    padding: 10px 0px 10px 0px; }
+  #filters .filter input[type='checkbox'] {
+    transform: scale(2); }
+  #filters .header-medium {
+    display: none; }
+
+  #results_content {
+    padding-top: 60px; }
+
+  #results_content #filters {
+    display: block;
+    width: auto;
+    clear: none;
+    padding: 0px; }
+
+  #results_content #filters .filter .text-medium {
+    font-size: 30px; }
+
+  #results_content #filters div {
+    margin: 10px 10px 10px 0px; }
+
+  .inlineOnMobile {
+    display: inline-block;
+    vertical-align: text-top; }
+
+  #results_content {
+    width: auto; }
+    #results_content #results {
+      width: auto; }
+      #results_content #results #results_header {
+        font-size: 45px;
+        padding-bottom: 20px; }
+        #results_content #results #results_header .text-medium {
+          font-size: 45px; }
+        #results_content #results #results_header .text-small {
+          font-size: 25px; }
+        #results_content #results #results_header a img {
+          width: 60px; }
+      #results_content #results #results_list li {
+        padding: 20px 10px 20px 10px; }
+        #results_content #results #results_list li .wrapblock a {
+          font-size: 45px; }
+        #results_content #results #results_list li .text-medium {
+          font-size: 30px; }
+        #results_content #results #results_list li .text-small {
+          font-size: 25px; }
+        #results_content #results #results_list li #mobileSmall {
+          font-size: 22px; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #course_content {
   background-color: #efefef; }
 
@@ -987,6 +1265,117 @@ footer {
 .select_form_container {
   width: 208px; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #course_content {
+    padding-top: 40px; }
+    #course_content #course_object {
+      min-width: 0px; }
+      #course_content #course_object #courseTitle {
+        font-size: 100px; }
+      #course_content #course_object #courseSubHeader {
+        font-size: 80px; }
+
+  .courseContainer .infopart .course_meta_fullfillment, #course_sections #course_section_container .infopart .course_meta_fullfillment, .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
+    font-size: 30px; }
+
+  .courseContainer .infopart, #course_sections #course_section_container .infopart {
+    display: block;
+    width: auto;
+    text-align: center;
+    padding: 0px; }
+    .courseContainer .infopart #course-meta-details p, #course_sections #course_section_container .infopart #course-meta-details p {
+      font-size: 45px;
+      margin: 0px 10px 0px 10px; }
+    .courseContainer .infopart .detail, #course_sections #course_section_container .infopart .detail {
+      padding-left: 0px; }
+  .courseContainer #grades, #course_sections #course_section_container #grades, .courseContainer #enrollment, #course_sections #course_section_container #enrollment {
+    display: block;
+    width: auto; }
+
+  .sectionwidthwrapper {
+    min-width: 0px;
+    width: auto; }
+
+  canvas#display_grade_spread {
+    width: auto;
+    height: auto; }
+
+  #grades .canvas_map {
+    width: auto; }
+
+  .headerForData, #progression_section .header-medium, #course_sections .header-medium {
+    font-size: 35px;
+    display: block; }
+
+  #grades #select_teacher_per_term_data, #grades #per_term_data {
+    width: auto;
+    display: block; }
+
+  #grades .selectform {
+    display: block; }
+
+  .selectform select {
+    padding: 10px 15px 10px 15px;
+    font-size: 45px; }
+
+  .select_container {
+    display: block; }
+
+  #grades .select_container, #grades .selectform,
+  #grades #select_teacher_per_term_data, #grades #per_term_data,
+  .select {
+    width: 100%; }
+
+  div.select_container {
+    width: 100%; }
+
+  select#per_term_data {
+    width: 100%; }
+
+  #course_sections .threectable {
+    width: auto;
+    display: block;
+    height: auto; }
+
+  #course_sections .lecturechild .text-large {
+    font-size: 35px; }
+  #course_sections .lecturechild .text-medium {
+    font-size: 31px; }
+  #course_sections .lecturechild .text-small {
+    font-size: 30px; }
+  #course_sections ul li {
+    width: auto;
+    display: block; }
+
+  li.text-medium {
+    width: auto; }
+
+  .inline-text {
+    display: block; }
+
+  div.add_btn {
+    text-align: center;
+    padding: 18px 0px 18px 0px; }
+
+  span#colorAdd.update_added_courses.add_course_btn.text-medium {
+    padding: 10px 0px 10px 0px;
+    font-size: 45px; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #course_content {
   background-color: #efefef; }
 
@@ -1147,6 +1536,83 @@ footer {
       text-decoration: underline;
       font-family: Semibold; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #student_summary {
+    padding-top: 100px; }
+    #student_summary .verification_block {
+      float: none; }
+    #student_summary .mobileView {
+      padding-bottom: 10px; }
+      #student_summary .mobileView .text-large {
+        font-size: 45px; }
+      #student_summary .mobileView .text-medium {
+        font-size: 35px; }
+      #student_summary .mobileView .text-large, #student_summary .mobileView .text-medium {
+        text-align: center; }
+    #student_summary .verification_block {
+      margin: 0 auto; }
+
+  #progress_card, .list_block {
+    display: block; }
+
+  #progress_card {
+    width: auto; }
+    #progress_card .subject_card {
+      display: block;
+      width: auto; }
+      #progress_card .subject_card canvas {
+        width: 500px;
+        height: 250px; }
+      #progress_card .subject_card .data_section .header-medium {
+        font-size: 45px; }
+      #progress_card .subject_card .data_section .text-medium {
+        font-size: 35px; }
+      #progress_card .subject_card .viewbtn p {
+        font-size: 50px; }
+    #progress_card .subject_card[target="_blank"] {
+      background-color: yellow; }
+
+  .list_block {
+    width: auto; }
+    .list_block #course_header .header-large {
+      font-size: 50px; }
+    .list_block #overflowscroll .course_container {
+      padding: 15px 0px 15px 0px; }
+      .list_block #overflowscroll .course_container .text-medium {
+        font-size: 40px; }
+
+  .list_block .course_list #course_header p, .list_block .course_container #course_header p, .list_block .course_container #course_header p {
+    font-size: 60px; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #main_form {
   width: 500px;
   margin: 0 auto;
@@ -1206,9 +1672,110 @@ footer {
       width: 400px;
       height: 200px; }
 
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  .header-medium {
+    font-size: 55px; }
+
+  .header-small {
+    font-size: 45px; }
+
+  #main_form {
+    width: 900px; }
+
+  .input-box {
+    font-size: 35px;
+    padding: 20px 15px 20px 15px;
+    margin-top: 20px; }
+
+  .submit {
+    -webkit-appearance: none;
+    -webkit-border-radius: 8px;
+    font-size: 35px;
+    padding: 10px 30px 10px 30px; }
+
+  #major_row .text-medium {
+    font-size: 35px; }
+
+  #main_form .input_container .major_select_container {
+    width: auto;
+    display: inline-block;
+    float: none;
+    margin: 0px; }
+
+  select.major_select {
+    width: auto; }
+
+  .selectform select {
+    font-size: 35px;
+    padding: 10px; }
+
+  .major_select_and_remove {
+    text-align: left;
+    margin-left: 150px; }
+
+  #main_form .major_select {
+    width: 600px;
+    display: inline-block; }
+
+  #main_form .remove_major {
+    float: none;
+    margin: 0px;
+    width: 40px;
+    margin-left: 10px; }
+
+  #page_login div#login_content {
+    padding: 50px 0px 50px 0px; }
+    #page_login div#login_content .form_row #form_wrap {
+      width: 560px; }
+      #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+        /* Double-sized Checkboxes */
+        -ms-transform: scale(2);
+        /* IE */
+        -moz-transform: scale(2);
+        /* FF */
+        -webkit-transform: scale(2);
+        /* Safari and Chrome */
+        -o-transform: scale(2);
+        /* Opera */
+        vertical-align: middle; }
+      #page_login div#login_content .form_row #form_wrap .text-medium {
+        width: 500px;
+        font-size: 40px;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #major_form {
   width: 500px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 5 and 5S ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 6 ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */
+  /* ----------- iPhone 6+ ----------- */
+  /* Portrait and Landscape */
+  /* Portrait */
+  /* Landscape */ }
   #major_form #main_form {
     width: 500px;
     margin: 0 auto;
@@ -1266,6 +1833,65 @@ footer {
       #major_form .transcript_wrapper div textarea {
         width: 400px;
         height: 200px; }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+    #major_form .header-medium {
+      font-size: 55px; }
+    #major_form .header-small {
+      font-size: 45px; }
+    #major_form #main_form {
+      width: 900px; }
+    #major_form .input-box {
+      font-size: 35px;
+      padding: 20px 15px 20px 15px;
+      margin-top: 20px; }
+    #major_form .submit {
+      -webkit-appearance: none;
+      -webkit-border-radius: 8px;
+      font-size: 35px;
+      padding: 10px 30px 10px 30px; }
+    #major_form #major_row .text-medium {
+      font-size: 35px; }
+    #major_form #main_form .input_container .major_select_container {
+      width: auto;
+      display: inline-block;
+      float: none;
+      margin: 0px; }
+    #major_form select.major_select {
+      width: auto; }
+    #major_form .selectform select {
+      font-size: 35px;
+      padding: 10px; }
+    #major_form .major_select_and_remove {
+      text-align: left;
+      margin-left: 150px; }
+    #major_form #main_form .major_select {
+      width: 600px;
+      display: inline-block; }
+    #major_form #main_form .remove_major {
+      float: none;
+      margin: 0px;
+      width: 40px;
+      margin-left: 10px; }
+    #major_form #page_login div#login_content {
+      padding: 50px 0px 50px 0px; }
+      #major_form #page_login div#login_content .form_row #form_wrap {
+        width: 560px; }
+        #major_form #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+          /* Double-sized Checkboxes */
+          -ms-transform: scale(2);
+          /* IE */
+          -moz-transform: scale(2);
+          /* FF */
+          -webkit-transform: scale(2);
+          /* Safari and Chrome */
+          -o-transform: scale(2);
+          /* Opera */
+          vertical-align: middle; }
+        #major_form #page_login div#login_content .form_row #form_wrap .text-medium {
+          width: 500px;
+          font-size: 40px;
+          padding: 10px 0px 10px 0px;
+          vertical-align: middle; } }
 
 #password_update {
   width: 66.66667%;
@@ -1465,5 +2091,92 @@ select.major_select {
     .transcript_wrapper div textarea {
       width: 400px;
       height: 200px; }
+
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  .header-medium {
+    font-size: 55px; }
+
+  .header-small {
+    font-size: 45px; }
+
+  #main_form {
+    width: 900px; }
+
+  .input-box {
+    font-size: 35px;
+    padding: 20px 15px 20px 15px;
+    margin-top: 20px; }
+
+  .submit {
+    -webkit-appearance: none;
+    -webkit-border-radius: 8px;
+    font-size: 35px;
+    padding: 10px 30px 10px 30px; }
+
+  #major_row .text-medium {
+    font-size: 35px; }
+
+  #main_form .input_container .major_select_container {
+    width: auto;
+    display: inline-block;
+    float: none;
+    margin: 0px; }
+
+  select.major_select {
+    width: auto; }
+
+  .selectform select {
+    font-size: 35px;
+    padding: 10px; }
+
+  .major_select_and_remove {
+    text-align: left;
+    margin-left: 150px; }
+
+  #main_form .major_select {
+    width: 600px;
+    display: inline-block; }
+
+  #main_form .remove_major {
+    float: none;
+    margin: 0px;
+    width: 40px;
+    margin-left: 10px; }
+
+  #page_login div#login_content {
+    padding: 50px 0px 50px 0px; }
+    #page_login div#login_content .form_row #form_wrap {
+      width: 560px; }
+      #page_login div#login_content .form_row #form_wrap input[type=checkbox] {
+        /* Double-sized Checkboxes */
+        -ms-transform: scale(2);
+        /* IE */
+        -moz-transform: scale(2);
+        /* FF */
+        -webkit-transform: scale(2);
+        /* Safari and Chrome */
+        -o-transform: scale(2);
+        /* Opera */
+        vertical-align: middle; }
+      #page_login div#login_content .form_row #form_wrap .text-medium {
+        width: 500px;
+        font-size: 40px;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 
 /*# sourceMappingURL=all.css.map */

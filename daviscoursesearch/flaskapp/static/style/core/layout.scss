@@ -171,3 +171,185 @@ body {
 .paddingBottom {
   padding-bottom: 5px;
 }
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 5 and 5S ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6 ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    body, html{
+        overflow-x: visible;
+        overflow-y: visible;
+    }
+    #page_results {
+      overflow: auto;
+    }
+    #main {
+      overflow-y: scroll;
+    }
+    div#results_content {
+      overflow-y: scroll;
+    }
+    #branding {
+      vertical-align: middle;
+      padding: 5px 0px 5px 5px;
+      line-height: $header-height;
+      width: auto;
+      h1 {
+        margin: 0;
+        a {
+          font-size: inherit;
+        }
+      }
+      p {
+        font-size: 40px;
+
+      }
+    }
+    #search {
+      width: 400px;
+    }
+    #user_actions, #search, #branding {
+      display: inline-block;
+      vertical-align: middle;
+      float: none;
+    }
+    #user_actions {
+      .nav_bar {
+          p {
+            font-size: 30px;
+          }
+          img {
+            width: 40px;
+            height: 40px;
+          }
+      }
+    }
+    #search #query_input_container #query_input {
+      width: 100%;
+      font-size: 28px;
+      height: 70px;
+
+
+    }
+    #search #query_input_container input[type="submit"] {
+      display: none;
+    }
+
+    #schedule_container, #settings_container {
+      display: none;
+      z-index: 999;
+      position: absolute;
+      .text-large {
+        text-align: left;
+      }
+    }
+    #schedule_container {
+      left: 10px;
+      top: 70px;
+    }
+    #settings_container {
+      left: 85px;
+      top: 70px;
+    }
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6+ ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) {
+
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) {
+
+}

@@ -268,3 +268,225 @@
       width: 208px;
 }
 
+/* ----------- iPhone 4 and 4S ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 5 and 5S ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6 ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    #course_content {
+      padding-top: 40px;
+      #course_object {
+        min-width: 0px;
+        #courseTitle {
+          font-size: 100px;
+        }
+        #courseSubHeader {
+          font-size: 80px;
+        }
+      }
+    }
+    .courseContainer .infopart .course_meta_fullfillment {
+      font-size: 30px;
+    }
+    .courseContainer {
+      .infopart {
+        display: block;
+        width: auto;
+        text-align: center;
+        padding: 0px;
+        #course-meta-details {
+          p {
+            font-size: 45px;
+            margin: 0px 10px 0px 10px;
+          }
+        }
+        .detail {
+          padding-left: 0px;
+        }
+      }
+      #grades, #enrollment {
+        display: block;
+        width: auto;
+      }
+    }
+    .sectionwidthwrapper {
+      min-width: 0px;
+      width: auto;
+    }
+    canvas#display_grade_spread {
+      width: auto;
+      height: auto;
+    }
+    #grades .canvas_map {
+      width: auto;
+    }
+    .headerForData {
+      font-size: 35px;
+      display: block;
+    }
+    #grades #select_teacher_per_term_data, #grades #per_term_data {
+      width: auto;
+      display: block;
+    }
+    #grades .selectform {
+      display: block;
+    }
+    .selectform select {
+      padding: 10px 15px 10px 15px;
+      font-size: 45px;
+    }
+    .select_container {
+      display: block;
+    }
+    #grades .select_container, #grades .selectform,
+    #grades #select_teacher_per_term_data, #grades #per_term_data,
+    .select {
+      width: 100%;
+    }
+    div.select_container {
+      width: 100%;
+    }
+    select#per_term_data {
+      width: 100%;
+    }
+    #course_sections .threectable {
+      width: auto;
+      display: block;
+      height: auto;
+    }
+    #course_sections {
+       .lecturechild {
+          .text-large {
+            font-size: 35px;
+          }
+          .text-medium {
+            font-size: 31px;
+          }
+          .text-small {
+            font-size: 30px;
+          }
+        }
+        ul {
+          li {
+            width: auto;
+            display: block;
+          }
+        }
+    }
+    li.text-medium {
+      width: auto;
+    }
+    .inline-text {
+      display: block;
+    }
+    div.add_btn {
+      text-align: center;
+      padding: 18px 0px 18px 0px
+    }
+    span#colorAdd.update_added_courses.add_course_btn.text-medium {
+      padding: 10px 0px 10px 0px;
+      font-size: 45px;
+    }
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6+ ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) {
+
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) {
+
+}
