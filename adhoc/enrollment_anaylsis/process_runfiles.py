@@ -1,8 +1,0 @@
-from enrollment_utils import course_enrollments_per_run
-import sys
-import json
-
-if __name__ == '__main__':
-  with open(sys.argv[2], 'w') as f:
-    for run in course_enrollments_per_run(sys.argv[1]):
-      f.write(json.dumps(run) + '\n')
