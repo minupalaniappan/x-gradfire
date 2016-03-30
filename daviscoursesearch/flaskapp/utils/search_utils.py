@@ -34,8 +34,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
 
-
-  if len(instructors) <= 3:
+  if instructors and len(instructors) <= 3:
     query = query.merge(_course_query_for_instructors(instructors))
   elif not instructors:
     if not any(token.type == 'subject_code' for token in tokens):
