@@ -1932,6 +1932,8 @@ select.major_select {
 .all_document_wrapper {
   width: 1000px;
   margin: 0 auto; }
+  .all_document_wrapper #onMobileShow {
+    display: none; }
   .all_document_wrapper .defaultText {
     text-align: center;
     font-size: 25px;
@@ -2033,6 +2035,60 @@ select.major_select {
   float: left;
   vertical-align: middle; }
 
+/* ----------- iPhone 4 and 4S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  #onMobileHideSchedule {
+    display: none; }
+
+  #onMobileShow {
+    display: inline-block;
+    width: 500px; }
+    #onMobileShow th {
+      width: 16.67%;
+      padding: 5px 0px 5px 0px; }
+    #onMobileShow .days_row th {
+      font-weight: 900; }
+    #onMobileShow th:nth-child(2) {
+      width: 16.7%;
+      border-left: none; }
+    #onMobileShow .time_cell {
+      height: 30px;
+      width: 10.5%;
+      text-align: right;
+      font-weight: 900;
+      font-size: 12px; }
+    #onMobileShow .meeting_cell {
+      z-index: -1;
+      padding: 0;
+      font-size: 13px;
+      box-sizing: border-box;
+      width: 16.7%; }
+      #onMobileShow .meeting_cell .meetings_container {
+        position: relative; }
+      #onMobileShow .meeting_cell .meeting {
+        z-index: 2;
+        position: absolute;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 1px; }
+        #onMobileShow .meeting_cell .meeting .meeting_metadata {
+          text-align: center;
+          cursor: pointer; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6+ ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
 #main_form {
   width: 500px;
   margin: 0 auto;

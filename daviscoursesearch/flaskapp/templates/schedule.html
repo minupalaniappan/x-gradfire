@@ -10,7 +10,10 @@
 </script>
 <p class = "header-medium pad">Your schedule</p>
 <div class = "all_document_wrapper">
-  <div class = "document_wrapper">
+  <div class = "document_wrapper" id = "onMobileShow">
+    <table class = "day_template"></table>
+  </div>
+  <div class = "document_wrapper" id ="onMobileHideSchedule">
       <table id="day_table">
           <tr class="days_row">
                 <th></th>
@@ -21,14 +24,14 @@
       </table>
     <script type="text/javascript">
       if(window.ADDED_COURSES['json'] === '{}') {
-        $('#day_table').remove(); 
-        var textContainer = document.getElementById('schedule_content'); 
-        var scheduleText = document.getElementsByClassName('header-medium pad'); 
-        var scheduleTextDetail = document.createElement('p'); 
-        scheduleText[0].style.className = "defaultText text-medium center_text"; 
+        $('#day_table').remove();
+        var textContainer = document.getElementById('schedule_content');
+        var scheduleText = document.getElementsByClassName('header-medium pad');
+        var scheduleTextDetail = document.createElement('p');
+        scheduleText[0].style.className = "defaultText text-medium center_text";
         scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
-        scheduleTextDetail.className = 'text-medium center_text'; 
-        textContainer.appendChild(scheduleTextDetail); 
+        scheduleTextDetail.className = 'text-medium center_text';
+        textContainer.appendChild(scheduleTextDetail);
         $('.document_wrapper').remove();
       }
     </script>

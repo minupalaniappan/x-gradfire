@@ -1,53 +1,56 @@
-/* dynamic CSS for main.js */ 
+/* dynamic CSS for main.js */
 #schedule_content {
-  padding: 30px 0px 30px 0px; 
+  padding: 30px 0px 30px 0px;
   .header-medium {
-    @extend .center_text; 
+    @extend .center_text;
   }
 }
 .all_document_wrapper {
-  width: 1000px; 
-  margin: 0 auto; 
+  width: 1000px;
+  margin: 0 auto;
+  #onMobileShow {
+    display: none;
+  }
   .defaultText {
-    text-align: center; 
-    font-size: 25px; 
-    padding-top: 50px; 
+    text-align: center;
+    font-size: 25px;
+    padding-top: 50px;
   }
 }
 .pad {
-  padding: 40px 0px 20px 20px; 
+  padding: 40px 0px 20px 20px;
 }
 .document_wrapper{
-  padding: 5px 0px 5px 20px; 
+  padding: 5px 0px 5px 20px;
 }
 .main_header_container {
-  display: block; 
+  display: block;
   .sticky_header_font {
-    padding-bottom: 10px; 
-    font-size: 25px; 
+    padding-bottom: 10px;
+    font-size: 25px;
     display: inline-block;
     .drop_span {
-      padding-left: 5px; 
+      padding-left: 5px;
       font-size: 15px;
-      display: inline-block; 
+      display: inline-block;
     }
   }
   .class_description {
-    line-height: 1.5em;  
+    line-height: 1.5em;
   }
 }
 .overhead_container {
   #text_medium_for_course_detail {
-    text-align: center; 
-    padding: 0px 0px 50px 0px; 
+    text-align: center;
+    padding: 0px 0px 50px 0px;
   }
   width:400px;
   margin-left:20px;
   padding:10px;
-  border-radius:3px; 
-  margin-bottom: 10px; 
-  .courseSpecContainer { 
-    padding: 10px 0px 10px 0px; 
+  border-radius:3px;
+  margin-bottom: 10px;
+  .courseSpecContainer {
+    padding: 10px 0px 10px 0px;
     border-radius:3px;
   }
   .courseoverviewPill {
@@ -63,31 +66,31 @@
   }
 }
 .per_meeting {
-  padding: 5px 0px 5px 0px; 
-  display: inline-block; 
-  margin-right: 10px; 
+  padding: 5px 0px 5px 0px;
+  display: inline-block;
+  margin-right: 10px;
 }
 .per_meeting_location {
-  display: inline-block; 
-  margin-right: 8px; 
+  display: inline-block;
+  margin-right: 8px;
 }
-/* end of JS CSS files */ 
+/* end of JS CSS files */
 $schedule-cell-padding: 10px;
 #table-scroll {
   height:650px;
   width: 500px;
-  overflow:auto;  
+  overflow:auto;
   margin-top:1px;
 }
 #schedule_table, #day_table {
   width: 500px;
   th {
     width: 16.67%;
-    padding: 5px 0px 5px 0px; 
+    padding: 5px 0px 5px 0px;
   }
   .days_row {
     th {
-      font-weight: 900;  
+      font-weight: 900;
     }
   }
   th:first-child {
@@ -95,15 +98,15 @@ $schedule-cell-padding: 10px;
   }
   th:nth-child(2) {
       width: 16.7%;
-      border-left:none; 
+      border-left:none;
   }
 
   .time_cell {
     height: 30px;
     width: 10.5%;
     text-align: right;
-    font-weight: 900;  
-    font-size: 12px; 
+    font-weight: 900;
+    font-size: 12px;
   }
 
   .meeting_cell {
@@ -120,15 +123,174 @@ $schedule-cell-padding: 10px;
       position: absolute;
       width: 100%;
       box-sizing: border-box;
-      border-radius: 1px; 
+      border-radius: 1px;
       .meeting_metadata {
         text-align: center;
-        cursor: pointer; 
+        cursor: pointer;
       }
     }
   }
 }
 .document_wrapper {
-  float: left; 
+  float: left;
   vertical-align: middle;
+}
+
+/* ----------- iPhone 4 and 4S ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 5 and 5S ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 320px)
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6 ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    #onMobileHideSchedule {
+      display: none;
+    }
+    #onMobileShow {
+      display: inline-block;
+      width: 500px;
+      th {
+        width: 16.67%;
+        padding: 5px 0px 5px 0px;
+      }
+      .days_row {
+        th {
+          font-weight: 900;
+        }
+      }
+      th:nth-child(2) {
+          width: 16.7%;
+          border-left:none;
+      }
+      .time_cell {
+        height: 30px;
+        width: 10.5%;
+        text-align: right;
+        font-weight: 900;
+        font-size: 12px;
+      }
+      .meeting_cell {
+        z-index: -1;
+        padding: 0;
+        font-size: 13px;
+        box-sizing: border-box;
+        width: 16.7%;
+        .meetings_container {
+          position: relative;
+        }
+        .meeting {
+          z-index: 2;
+          position: absolute;
+          width: 100%;
+          box-sizing: border-box;
+          border-radius: 1px;
+          .meeting_metadata {
+            text-align: center;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+    .day_template {
+
+    }
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 375px)
+  and (max-device-width: 667px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6+ ----------- */
+
+/* Portrait and Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3) {
+
+}
+
+/* Portrait */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) {
+
+}
+
+/* Landscape */
+@media only screen
+  and (min-device-width: 414px)
+  and (max-device-width: 736px)
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) {
+
 }
