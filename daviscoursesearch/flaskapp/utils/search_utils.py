@@ -34,9 +34,9 @@ def _course_query_for_search(search_query, tokens, instructors):
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
 
-  if instructors and len(instructors) <= 3:
+  if instructors:
     query = query.merge(_course_query_for_instructors(instructors))
-  elif not instructors:
+  else:
     if not any(token.type == 'subject_code' for token in tokens):
       subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
       unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
@@ -215,6 +215,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   query = request_args.get('q', '')
   if not query:
     return [], []
+
   tokens = tokenize(query)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
