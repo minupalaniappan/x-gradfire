@@ -9,6 +9,7 @@ from .utils.search_utils import courses_and_sections_for_search, instructors_for
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
+from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception
 import json
@@ -29,7 +30,8 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
-    slack_log_exception()
+    if config.host == '0.0.0.0':
+        slack_log_exception()
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 

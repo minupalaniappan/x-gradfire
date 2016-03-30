@@ -1,6 +1,20 @@
 from itertools import islice
 from ...common import constants as const
 import re
+import time
+
+def timeit(method):
+
+    def timed(*args, **kw):
+        ts = time.time()
+        result = method(*args, **kw)
+        te = time.time()
+
+        print('%r (%r, %r) %2.2f sec' % \
+              (method.__name__, args, kw, te-ts))
+        return result
+
+    return timed
 
 def uniq_by_key(list_dicts, dict_key):
     """

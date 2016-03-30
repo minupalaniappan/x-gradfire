@@ -21,8 +21,8 @@ def get_instructor_id(instructor_name, instructor_email):
     if not instructor_name:
         return None
 
-    cur.execute("""INSERT INTO instructors (name, email, name_tsv)
-        SELECT %(name)s, %(email)s, to_tsvector(%(name)s)
+    cur.execute("""INSERT INTO instructors (name, email, name_components)
+        SELECT %(name)s, %(email)s, regexp_split_to_array(lower(%(name)s), E'\\\s+')
         WHERE
         NOT EXISTS (
             SELECT name FROM instructors WHERE name = %(name)s
