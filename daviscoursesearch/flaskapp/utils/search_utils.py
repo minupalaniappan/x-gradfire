@@ -147,7 +147,7 @@ def instructors_for_query(query):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
-  keywords = ['{}'.format(kw) for kw in query.split()]
+  keywords = ['{}'.format(kw.lower()) for kw in query.split()]
   if not keywords:
     return []
   cur = db_conn.cursor()
