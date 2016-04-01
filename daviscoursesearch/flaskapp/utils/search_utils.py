@@ -151,14 +151,16 @@ def instructors_for_query(query):
   if not keywords:
     return []
   cur = db_conn.cursor()
-  cur.execute("""SELECT id, name, COUNT(keywords.word) matched_kw_count
+  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count
     FROM
       (SELECT id, name, name_components FROM instructors WHERE %s && name_components)
     AS instructors_split
     JOIN unnest(%s) AS keywords(word)
       ON ARRAY[keywords.word]::text[] <@ instructors_split.name_components
-    GROUP BY id, name
-    ORDER BY matched_kw_count DESC;""", (keywords, keywords))
+    JOIN courses ON courses.instructor_id = instructors_split.id
+      AND courses.term_year >= %s AND courses.term_month >= %s
+    GROUP BY instructors_split.id, name
+    ORDER BY matched_kw_count DESC;""", (keywords, keywords, *const.LOWEST_TERM))
 
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
