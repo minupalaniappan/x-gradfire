@@ -2046,41 +2046,46 @@ select.major_select {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  #onMobileHideSchedule {
+  .all_document_wrapper #onMobileHideSchedule {
     display: none; }
+  .all_document_wrapper #onMobileShow {
+    display: inline-block; }
 
-  #onMobileShow {
-    display: inline-block;
-    width: 500px; }
-    #onMobileShow th {
+  #onMobileShow #daybcwd, #onMobileShow #dayfwd {
+    display: inline-block; }
+  #onMobileShow .day_template {
+    width: 300px; }
+    #onMobileShow .day_template .day_table th {
       width: 16.67%;
       padding: 5px 0px 5px 0px; }
-    #onMobileShow .days_row th {
+    #onMobileShow .day_template .day_table .days_row th {
       font-weight: 900; }
-    #onMobileShow th:nth-child(2) {
+    #onMobileShow .day_template .day_table th:first-child {
+      width: 10%; }
+    #onMobileShow .day_template .day_table th:nth-child(2) {
       width: 16.7%;
       border-left: none; }
-    #onMobileShow .time_cell {
+    #onMobileShow .day_template .day_table .time_cell {
       height: 30px;
       width: 10.5%;
       text-align: right;
       font-weight: 900;
       font-size: 12px; }
-    #onMobileShow .meeting_cell {
+    #onMobileShow .day_template .day_table .meeting_cell {
       z-index: -1;
       padding: 0;
       font-size: 13px;
       box-sizing: border-box;
       width: 16.7%; }
-      #onMobileShow .meeting_cell .meetings_container {
+      #onMobileShow .day_template .day_table .meeting_cell .meetings_container {
         position: relative; }
-      #onMobileShow .meeting_cell .meeting {
+      #onMobileShow .day_template .day_table .meeting_cell .meeting {
         z-index: 2;
         position: absolute;
         width: 100%;
         box-sizing: border-box;
         border-radius: 1px; }
-        #onMobileShow .meeting_cell .meeting .meeting_metadata {
+        #onMobileShow .day_template .day_table .meeting_cell .meeting .meeting_metadata {
           text-align: center;
           cursor: pointer; } }
 /* Portrait */

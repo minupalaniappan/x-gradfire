@@ -197,53 +197,68 @@ $schedule-cell-padding: 10px;
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
-    #onMobileHideSchedule {
-      display: none;
+    .all_document_wrapper {
+      #onMobileHideSchedule {
+        display: none;
+      }
+      #onMobileShow {
+        display: inline-block;
+      }
     }
     #onMobileShow {
-      display: inline-block;
-      width: 500px;
-      th {
-        width: 16.67%;
-        padding: 5px 0px 5px 0px;
+      #daybcwd, #dayfwd {
+        display: inline-block;
       }
-      .days_row {
-        th {
-          font-weight: 900;
-        }
-      }
-      th:nth-child(2) {
-          width: 16.7%;
-          border-left:none;
-      }
-      .time_cell {
-        height: 30px;
-        width: 10.5%;
-        text-align: right;
-        font-weight: 900;
-        font-size: 12px;
-      }
-      .meeting_cell {
-        z-index: -1;
-        padding: 0;
-        font-size: 13px;
-        box-sizing: border-box;
-        width: 16.7%;
-        .meetings_container {
-          position: relative;
-        }
-        .meeting {
-          z-index: 2;
-          position: absolute;
-          width: 100%;
-          box-sizing: border-box;
-          border-radius: 1px;
-          .meeting_metadata {
-            text-align: center;
-            cursor: pointer;
+      .day_template {
+        width: 300px;
+        .day_table {
+            th {
+              width: 16.67%;
+              padding: 5px 0px 5px 0px;
+            }
+            .days_row {
+              th {
+                font-weight: 900;
+              }
+            }
+            th:first-child {
+                width: 10%;
+            }
+            th:nth-child(2) {
+                width: 16.7%;
+                border-left:none;
+            }
+            .time_cell {
+              height: 30px;
+              width: 10.5%;
+              text-align: right;
+              font-weight: 900;
+              font-size: 12px;
+            }
+
+            .meeting_cell {
+              z-index: -1;
+              padding: 0;
+              font-size: 13px;
+              box-sizing: border-box;
+              width: 16.7%;
+              .meetings_container {
+                position: relative;
+              }
+              .meeting {
+                z-index: 2;
+                position: absolute;
+                width: 100%;
+                box-sizing: border-box;
+                border-radius: 1px;
+                .meeting_metadata {
+                  text-align: center;
+                  cursor: pointer;
+                }
+              }
+            }
           }
         }
-      }
     }
 }
 
@@ -253,9 +268,6 @@ $schedule-cell-padding: 10px;
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2)
   and (orientation: portrait) {
-    .day_template {
-
-    }
 }
 
 /* Landscape */
@@ -264,6 +276,9 @@ $schedule-cell-padding: 10px;
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2)
   and (orientation: landscape) {
+    .day_template {
+
+    }
 
 }
 

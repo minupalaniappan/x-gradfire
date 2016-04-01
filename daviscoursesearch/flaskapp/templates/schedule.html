@@ -11,7 +11,17 @@
 <p class = "header-medium pad">Your schedule</p>
 <div class = "all_document_wrapper">
   <div class = "document_wrapper" id = "onMobileShow">
-    <table class = "day_template"></table>
+    <button id = 'daybcwd'>Backward</button>
+    <button id = 'dayfwd'>Forward</button>
+    <table class = "day_template">
+      <tr>
+        <th id = 'dayInsert'></th>
+      </tr>
+    </table>
+    <div id = 'table-scroll'>
+      <table class="day_table" class = "text-large">
+      </table>
+    </div>
   </div>
   <div class = "document_wrapper" id ="onMobileHideSchedule">
       <table id="day_table">
