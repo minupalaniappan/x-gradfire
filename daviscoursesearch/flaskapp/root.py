@@ -320,10 +320,10 @@ def search():
     request_args = request.args.to_dict()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request.args.get('q'))
+    instructors = instructors_for_query(request.args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
     for idx, instructor_detail in enumerate(instructors):
-        instr_id, name = instructor_detail
-        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
+        instr_id, name, teaching_relevant_term = instructor_detail
+        instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors)
     term_year, term_month = (None, None)
 
