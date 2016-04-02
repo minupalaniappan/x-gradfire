@@ -927,6 +927,7 @@ var DCS = {
       }
     },
     _init: function() {
+
       this.loadSectionsDriver();
       this.loadCourseProgression();
       this.wireInitialCardset();
@@ -937,7 +938,6 @@ var DCS = {
         this.populateTeacher();
       }
       this.patch_css();
-      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));
     },
