@@ -1020,7 +1020,7 @@ var DCS = {
       ];
       $('#dayInsert').empty();
       $('.day_table').empty();
-      var singleContentTable = document.getElementsByClassName('day_table')[0];
+      var singleContentTable = document.getElementsByClassName('day_table_on_mobile')[0];
       var singleDayRow = document.getElementById('dayInsert');
       singleDayRow.dataset.dayIndex = index;
       singleContentTable.dataset.dayIndex = index;
@@ -1521,7 +1521,7 @@ var DCS = {
       return a - b;
     },
     populateSchedule: function(sections_by_time_and_day) {
-      var day_table = document.getElementById('day_table');
+      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
       var schedule_table = document.getElementById('schedule_table');
       var row_count = schedule_table['rows'].length;
       for(var i = 0; i < row_count; i++) {
@@ -1536,14 +1536,17 @@ var DCS = {
         schedule_table.appendChild(row);
 
         var time_cell = document.createElement('td');
+        var time_cell_for_day = document.createElement('td');
         time_cell.className = 'time_cell';
+        time_cell_for_day.className = 'time_cell';
         if(time % (2*window.PERIOD_MINUTES) == 0) {
           time_cell.textContent = time_str;
-        } else {
+          time_cell_for_day.textContent = time_str;
         }
         row.appendChild(time_cell);
-        rowDay.appendChild(time_cell);
+        rowDay.appendChild(time_cell_for_day);
         row_height = $(time_cell).outerHeight();
+        row_height_for_day = $(time_cell_for_day).outerHeight();
 
         for(var j = 0; j < window.DAYS.length; j++) {
           var day = window.DAYS[j];
@@ -1555,7 +1558,7 @@ var DCS = {
             meetings_container.className = 'meetings_container';
             meeting_cell.appendChild(meetings_container);
             rowDay.appendChild(meeting_cell);
-            this.addMeetingsToContainer(meetings_container, day, local_meeting_per_day, row_height);
+            this.addMeetingsToContainer(meetings_container, day, local_meeting_per_day, row_height_for_day);
           }
           var local_meetings = sections_by_day[day]['sections'];
           var meeting_cell = document.createElement('td');

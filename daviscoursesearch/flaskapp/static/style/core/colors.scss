@@ -139,31 +139,7 @@ body {
 			color:#C7C7C7;
 		}
 	}
-	#schedule_table, #day_table {
-		.days_row {
-			th {
-				background-color: #F7F7F7;
-	      		border: 1px solid #D6D6D6;
-	      		color: #4A4A4A;
-			}
-		}
-		.time_cell {
-		    background-color: #F7F7F7;
-		    border: 1px solid #D6D6D6;
-		    color: #4A4A4A;
-	  	}
-	  	.meeting_cell {
-		    background-color: #F7F7F7;
-		    border: 1px solid #D6D6D6;
-		    .meeting {
-		      background-color: rgba($uc-blue, 0.1);
-		      border: 2px solid $uc-blue;
-		    }
-		  }
-	}
-	#schedule_table tr:nth-child(2n+1) {
-	    border-bottom: dotted $uc-gray;
-	}
+
 }
 /* END OF SCHEDULE */
 

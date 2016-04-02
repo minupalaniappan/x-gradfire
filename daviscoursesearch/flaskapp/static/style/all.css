@@ -135,22 +135,6 @@ body {
     color: #4D4D4D; }
   #page_schedule .overhead_container .courseSpecTextDetail {
     color: #C7C7C7; }
-#page_schedule #schedule_table .days_row th, #page_schedule #day_table .days_row th {
-  background-color: #F7F7F7;
-  border: 1px solid #D6D6D6;
-  color: #4A4A4A; }
-#page_schedule #schedule_table .time_cell, #page_schedule #day_table .time_cell {
-  background-color: #F7F7F7;
-  border: 1px solid #D6D6D6;
-  color: #4A4A4A; }
-#page_schedule #schedule_table .meeting_cell, #page_schedule #day_table .meeting_cell {
-  background-color: #F7F7F7;
-  border: 1px solid #D6D6D6; }
-  #page_schedule #schedule_table .meeting_cell .meeting, #page_schedule #day_table .meeting_cell .meeting {
-    background-color: rgba(90, 163, 232, 0.1);
-    border: 2px solid #5AA3E8; }
-#page_schedule #schedule_table tr:nth-child(2n+1) {
-  border-bottom: dotted #B5B5B5; }
 
 /* END OF SCHEDULE */
 /* TRANSCRIPT UPLOAD */
@@ -2001,7 +1985,10 @@ select.major_select {
     width: 16.67%;
     padding: 5px 0px 5px 0px; }
   #schedule_table .days_row th, #day_table .days_row th {
-    font-weight: 900; }
+    font-weight: 900;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
+    color: #4A4A4A; }
   #schedule_table th:first-child, #day_table th:first-child {
     width: 10%; }
   #schedule_table th:nth-child(2), #day_table th:nth-child(2) {
@@ -2012,16 +1999,23 @@ select.major_select {
     width: 10.5%;
     text-align: right;
     font-weight: 900;
-    font-size: 12px; }
+    font-size: 12px;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
+    color: #4A4A4A; }
   #schedule_table .meeting_cell, #day_table .meeting_cell {
     z-index: -1;
     padding: 0;
     font-size: 13px;
     box-sizing: border-box;
-    width: 16.7%; }
+    width: 16.7%;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6; }
     #schedule_table .meeting_cell .meetings_container, #day_table .meeting_cell .meetings_container {
       position: relative; }
     #schedule_table .meeting_cell .meeting, #day_table .meeting_cell .meeting {
+      background-color: rgba(90, 163, 232, 0.1);
+      border: 2px solid #5AA3E8;
       z-index: 2;
       position: absolute;
       width: 100%;
@@ -2030,6 +2024,8 @@ select.major_select {
       #schedule_table .meeting_cell .meeting .meeting_metadata, #day_table .meeting_cell .meeting .meeting_metadata {
         text-align: center;
         cursor: pointer; }
+  #schedule_table #schedule_table tr:nth-child(2n+1), #day_table #schedule_table tr:nth-child(2n+1) {
+    border-bottom: dotted #B5B5B5; }
 
 .document_wrapper {
   float: left;
@@ -2050,44 +2046,57 @@ select.major_select {
     display: none; }
   .all_document_wrapper #onMobileShow {
     display: inline-block; }
-
-  #onMobileShow #daybcwd, #onMobileShow #dayfwd {
-    display: inline-block; }
-  #onMobileShow .day_template {
-    width: 300px; }
-    #onMobileShow .day_template .day_table th {
+    .all_document_wrapper #onMobileShow #daybcwd, .all_document_wrapper #onMobileShow #dayfwd {
+      display: inline-block; }
+  .all_document_wrapper .day_template {
+    width: 500px; }
+  .all_document_wrapper .day_table_on_mobile {
+    width: 500px; }
+    .all_document_wrapper .day_table_on_mobile th {
       width: 16.67%;
       padding: 5px 0px 5px 0px; }
-    #onMobileShow .day_template .day_table .days_row th {
-      font-weight: 900; }
-    #onMobileShow .day_template .day_table th:first-child {
+    .all_document_wrapper .day_table_on_mobile .days_row th {
+      font-weight: 900;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6;
+      color: #4A4A4A; }
+    .all_document_wrapper .day_table_on_mobile th:first-child {
       width: 10%; }
-    #onMobileShow .day_template .day_table th:nth-child(2) {
+    .all_document_wrapper .day_table_on_mobile th:nth-child(2) {
       width: 16.7%;
       border-left: none; }
-    #onMobileShow .day_template .day_table .time_cell {
+    .all_document_wrapper .day_table_on_mobile .time_cell {
       height: 30px;
       width: 10.5%;
-      text-align: right;
       font-weight: 900;
-      font-size: 12px; }
-    #onMobileShow .day_template .day_table .meeting_cell {
+      font-size: 12px;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6;
+      color: #4A4A4A; }
+    .all_document_wrapper .day_table_on_mobile .meeting_cell {
       z-index: -1;
       padding: 0;
       font-size: 13px;
       box-sizing: border-box;
-      width: 16.7%; }
-      #onMobileShow .day_template .day_table .meeting_cell .meetings_container {
+      width: 16.7%;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6; }
+      .all_document_wrapper .day_table_on_mobile .meeting_cell .meetings_container {
         position: relative; }
-      #onMobileShow .day_template .day_table .meeting_cell .meeting {
+      .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting {
+        background-color: rgba(90, 163, 232, 0.1);
+        border: 2px solid #5AA3E8;
         z-index: 2;
         position: absolute;
         width: 100%;
         box-sizing: border-box;
         border-radius: 1px; }
-        #onMobileShow .day_template .day_table .meeting_cell .meeting .meeting_metadata {
+        .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata {
           text-align: center;
-          cursor: pointer; } }
+          cursor: pointer; }
+
+  #schedule_table tr:nth-child(2n+1) {
+    border-bottom: dotted #B5B5B5; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */

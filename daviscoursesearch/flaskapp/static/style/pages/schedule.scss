@@ -91,6 +91,9 @@ $schedule-cell-padding: 10px;
   .days_row {
     th {
       font-weight: 900;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6;
+      color: #4A4A4A;
     }
   }
   th:first-child {
@@ -107,6 +110,9 @@ $schedule-cell-padding: 10px;
     text-align: right;
     font-weight: 900;
     font-size: 12px;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
+    color: #4A4A4A;
   }
 
   .meeting_cell {
@@ -115,10 +121,14 @@ $schedule-cell-padding: 10px;
     font-size: 13px;
     box-sizing: border-box;
     width: 16.7%;
+    background-color: #F7F7F7;
+    border: 1px solid #D6D6D6;
     .meetings_container {
       position: relative;
     }
     .meeting {
+      background-color: rgba($uc-blue, 0.1);
+      border: 2px solid $uc-blue;
       z-index: 2;
       position: absolute;
       width: 100%;
@@ -129,6 +139,9 @@ $schedule-cell-padding: 10px;
         cursor: pointer;
       }
     }
+  }
+  #schedule_table tr:nth-child(2n+1) {
+      border-bottom: dotted $uc-gray;
   }
 }
 .document_wrapper {
@@ -203,62 +216,74 @@ $schedule-cell-padding: 10px;
       }
       #onMobileShow {
         display: inline-block;
-      }
-    }
-    #onMobileShow {
-      #daybcwd, #dayfwd {
-        display: inline-block;
+        #daybcwd, #dayfwd {
+          display: inline-block;
+        }
       }
       .day_template {
-        width: 300px;
-        .day_table {
-            th {
-              width: 16.67%;
-              padding: 5px 0px 5px 0px;
-            }
-            .days_row {
-              th {
-                font-weight: 900;
-              }
-            }
-            th:first-child {
-                width: 10%;
-            }
-            th:nth-child(2) {
-                width: 16.7%;
-                border-left:none;
-            }
-            .time_cell {
-              height: 30px;
-              width: 10.5%;
-              text-align: right;
-              font-weight: 900;
-              font-size: 12px;
-            }
+        width: 500px;
+      }
+      .day_table_on_mobile {
+        width: 500px;
+        th {
+          width: 16.67%;
+          padding: 5px 0px 5px 0px;
+        }
+        .days_row {
+          th {
+            font-weight: 900;
+            background-color: #F7F7F7;
+            border: 1px solid #D6D6D6;
+            color: #4A4A4A;
+          }
+        }
+        th:first-child {
+            width: 10%;
+        }
+        th:nth-child(2) {
+            width: 16.7%;
+            border-left:none;
+        }
 
-            .meeting_cell {
-              z-index: -1;
-              padding: 0;
-              font-size: 13px;
-              box-sizing: border-box;
-              width: 16.7%;
-              .meetings_container {
-                position: relative;
-              }
-              .meeting {
-                z-index: 2;
-                position: absolute;
-                width: 100%;
-                box-sizing: border-box;
-                border-radius: 1px;
-                .meeting_metadata {
-                  text-align: center;
-                  cursor: pointer;
-                }
-              }
+        .time_cell {
+          height: 30px;
+          width: 10.5%;
+          font-weight: 900;
+          font-size: 12px;
+          background-color: #F7F7F7;
+          border: 1px solid #D6D6D6;
+          color: #4A4A4A;
+        }
+
+        .meeting_cell {
+          z-index: -1;
+          padding: 0;
+          font-size: 13px;
+          box-sizing: border-box;
+          width: 16.7%;
+          background-color: #F7F7F7;
+          border: 1px solid #D6D6D6;
+          .meetings_container {
+            position: relative;
+          }
+          .meeting {
+            background-color: rgba($uc-blue, 0.1);
+            border: 2px solid $uc-blue;
+            z-index: 2;
+            position: absolute;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 1px;
+            .meeting_metadata {
+              text-align: center;
+              cursor: pointer;
             }
           }
         }
+      }
+    }
+    #schedule_table tr:nth-child(2n+1) {
+      border-bottom: dotted $uc-gray;
     }
 }
 
