@@ -2046,10 +2046,31 @@ select.major_select {
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   .all_document_wrapper #onMobileHideSchedule {
     display: none; }
+  .all_document_wrapper .overhead_container {
+    width: auto; }
   .all_document_wrapper #onMobileShow {
     display: inline-block; }
+    .all_document_wrapper #onMobileShow #dayInsert {
+      font-size: 25px;
+      padding: 10px 0px 10px 0px;
+      color: #6E6E6E;
+      font-family: Semibold; }
     .all_document_wrapper #onMobileShow #daybcwd, .all_document_wrapper #onMobileShow #dayfwd {
-      display: inline-block; }
+      display: inline-block;
+      border: none;
+      background-color: #fafafa;
+      border: 1px solid #6E6E6E;
+      padding: 10px 5px 10px 5px;
+      font-size: 25px;
+      font-family: Semibold;
+      border-radius: 2px;
+      margin-bottom: 25px; }
+    .all_document_wrapper #onMobileShow .blockContainer {
+      display: block; }
+    .all_document_wrapper #onMobileShow #daybcwd {
+      float: left; }
+    .all_document_wrapper #onMobileShow #dayfwd {
+      float: right; }
   .all_document_wrapper .day_template {
     width: 500px; }
   .all_document_wrapper .day_table_on_mobile {

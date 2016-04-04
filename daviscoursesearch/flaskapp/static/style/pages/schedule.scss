@@ -214,10 +214,36 @@ $schedule-cell-padding: 10px;
       #onMobileHideSchedule {
         display: none;
       }
+      .overhead_container {
+        width: auto;
+      }
       #onMobileShow {
         display: inline-block;
+        #dayInsert {
+          font-size: 25px;
+          padding: 10px 0px 10px 0px;
+          color: $uc-dark-header;
+          font-family: Semibold;
+        }
         #daybcwd, #dayfwd {
           display: inline-block;
+          border: none;
+          background-color: $uc-ultra-light;
+          border: 1px solid $uc-dark-header;
+          padding: 10px 5px 10px 5px;
+          font-size: 25px;
+          font-family: Semibold;
+          border-radius: 2px;
+          margin-bottom: 25px;
+        }
+        .blockContainer {
+          display: block;
+        }
+        #daybcwd {
+          float: left;
+        }
+        #dayfwd {
+          float: right;
         }
       }
       .day_template {

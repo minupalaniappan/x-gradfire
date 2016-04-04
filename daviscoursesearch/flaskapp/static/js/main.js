@@ -1601,6 +1601,7 @@ var DCS = {
         container.childNodes[i].style.backgroundColor = "";
       }
       if (courseID) {
+        console.log($("[courseID=" + courseID + "]"));
         var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
         SelectedElement.style.backgroundColor = "#C4F0FF";
       }
