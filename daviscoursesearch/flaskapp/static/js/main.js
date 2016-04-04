@@ -1008,7 +1008,9 @@ var DCS = {
   schedule: {
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
-        var meeting_2 = section['meetings'][idx];
+        // Copy meeting so we don't alter the original data
+        var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));
+        // Delete attributes not relevant for equality
         delete meeting_2['conflicts_by_day'];
         delete meeting_2['offset'];
         if(JSON.stringify(alt_meeting) == JSON.stringify(meeting_2)) {
