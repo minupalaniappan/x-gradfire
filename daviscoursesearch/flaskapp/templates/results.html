@@ -77,9 +77,9 @@
 				{% endif %}
 			</p>
 			<ul id="results_list">
-				{% for id, name, url in instructors %}
+				{% for id, name, teaching_relevant_term, url in instructors %}
 				<li>
-					<a href="{{ url }}" class = "text-large">{{ name }}</a>
+					<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }} text-large">{{ name }}</a>
 				</li>
 				{% endfor %}
 				{% for course in courses %}
@@ -97,7 +97,7 @@
 					<p class = "text-medium unitlabel">
 						{{ course['units_frmt'] }} units
 					</p>
-					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] != 0) %}
+					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
 					<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
 					{% elif course['total_max_enrollment'] != None %}
 					<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>

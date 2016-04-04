@@ -34,32 +34,33 @@ def _course_query_for_search(search_query, tokens, instructors):
   for token in tokens:
     query = query.merge(TokenQueries.query_for_token(token))
 
-  if not any(token.type == 'subject_code' for token in tokens):
-    subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
-    unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
-    unmatched_keywords = [kw for kw in unmatched_keywords if kw]
-    if subject_candidates:
-      subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
-      query = query.merge(CourseQuery(
-        fields=(('subjects.subject_rank subject_rank'),),
-        joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
-      ordering.append(('subject_rank', False)) # (key, reverse)
-
-  if unmatched_keywords:
-    query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
-    query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
-    query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-      ts_headline('english', courses.title, tsquery)
-      ELSE courses.title END) title_headline""",
-      """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-        ts_headline('english', courses.description, tsquery)
-        ELSE courses.description END) desc_headline""")
-    ordering = [('rank', True)] + query.order_by
-
-  if len(instructors) == 1:
+  if instructors:
     query = query.merge(_course_query_for_instructors(instructors))
-  elif not tokens and not subject_candidates:
-    query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
+  else:
+    if not any(token.type == 'subject_code' for token in tokens):
+      subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
+      unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
+      unmatched_keywords = [kw for kw in unmatched_keywords if kw]
+      if subject_candidates:
+        subject_values = ','.join([str((idx, subject)) for subject, idx in enumerate(subject_candidates)])
+        query = query.merge(CourseQuery(
+          fields=(('subjects.subject_rank subject_rank'),),
+          joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
+        ordering.append(('subject_rank', False)) # (key, reverse)
+
+    if unmatched_keywords:
+      query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
+      query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
+      query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+        ts_headline('english', courses.title, tsquery)
+        ELSE courses.title END) title_headline""",
+        """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+          ts_headline('english', courses.description, tsquery)
+          ELSE courses.description END) desc_headline""")
+      ordering = [('rank', True)] + query.order_by
+
+    if not tokens and not subject_candidates:
+      query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
 
   query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   return query, ordering
@@ -142,23 +143,30 @@ def subject_candidates_for_keywords(keywords, tokens):
   else:
     return [], []
 
-def instructors_for_query(query):
+def instructors_for_query(query, term=None):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
-  keywords = query.split()
+  keywords = ['{}'.format(kw.lower()) for kw in query.split()]
   if not keywords:
     return []
+
+  if not term[0]:
+    term = const.ACTIVE_TERM
+
   cur = db_conn.cursor()
-  cur.execute("""SELECT id, name, COUNT(keywords.word) matched_kw_count
+  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count,
+      EXISTS (SELECT true FROM courses WHERE term_year = %s AND term_month = %s AND instructor_id = instructors_split.id)
     FROM
-      (SELECT id, name, regexp_split_to_array(lower(name), E'\\\s+') name_components FROM instructors)
+      (SELECT id, name, name_components FROM instructors WHERE %s && name_components)
     AS instructors_split
     JOIN unnest(%s) AS keywords(word)
       ON ARRAY[keywords.word]::text[] <@ instructors_split.name_components
-    GROUP BY id, name
-    ORDER BY matched_kw_count DESC;""", (keywords,))
-
+    WHERE EXISTS (SELECT 1 FROM courses WHERE courses.instructor_id = instructors_split.id
+      AND courses.term_year >= %s AND courses.term_month >= %s)
+    GROUP BY instructors_split.id, name
+    ORDER BY matched_kw_count DESC;""", (*term, keywords, keywords, *const.LOWEST_TERM))
+  print(cur.query)
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
     return []
@@ -166,16 +174,18 @@ def instructors_for_query(query):
   max_count = instructors_and_count[0][2]
   has_top_choice = False
 
-  for instr_id, name, count in instructors_and_count:
-    if count < max_count:
+  for instr_id, name, count, teaching_relevant_term  in instructors_and_count:
+    if count < max_count and teaching_relevant_term:
       has_top_choice = True
       break
 
   if has_top_choice:
-    instr_id, name = instructors_and_count[0][:2]
-    return [(instr_id, name)]
+    instr_id, name, _, teaching_relevant_term = instructors_and_count[0]
+    return [(instr_id, name, teaching_relevant_term)]
   else:
-    return [(instr_id, name) for instr_id, name, count in instructors_and_count]
+    instructor_list = [(instr_id, name, teaching_relevant_term) for instr_id, name, count, teaching_relevant_term in instructors_and_count]
+    # Primary sort: teaching relevant term,  secondary: alphabetical
+    return sorted(sorted(instructor_list, key=lambda instr: instr[1]), key=lambda instr: instr[2], reverse=True)
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
@@ -214,6 +224,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   query = request_args.get('q', '')
   if not query:
     return [], []
+
   tokens = tokenize(query)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
@@ -244,7 +255,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
 
   sql_query.where_conditions += (('from_transcript = false',),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
-
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:

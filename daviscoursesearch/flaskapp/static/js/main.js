@@ -173,7 +173,6 @@ var DCS = {
       xhr.onreadystatechange = function() {
         if (xhr.readyState == XMLHttpRequest.DONE) {
           if(xhr.status != 200) {
-            console.log(xhr.response);
             return;
           }
           if(callback)
@@ -928,6 +927,7 @@ var DCS = {
       }
     },
     _init: function() {
+
       this.loadSectionsDriver();
       this.loadCourseProgression();
       this.wireInitialCardset();
@@ -938,7 +938,6 @@ var DCS = {
         this.populateTeacher();
       }
       this.patch_css();
-      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
       $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
       $("#per_term_data").change(this.populateTerm.bind(this));
     },
@@ -1052,7 +1051,9 @@ var DCS = {
     },
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
-        var meeting_2 = section['meetings'][idx];
+        // Copy meeting so we don't alter the original data
+        var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));
+        // Delete attributes not relevant for equality
         delete meeting_2['conflicts_by_day'];
         delete meeting_2['offset'];
         if(JSON.stringify(alt_meeting) == JSON.stringify(meeting_2)) {

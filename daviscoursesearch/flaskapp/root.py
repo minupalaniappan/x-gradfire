@@ -3,12 +3,13 @@ from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
+from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception
 import json
@@ -29,7 +30,8 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
-    slack_log_exception()
+    if config.host == '0.0.0.0':
+        slack_log_exception()
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
@@ -98,7 +100,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'sessions': const.VALID_SESSIONS,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
-            'time': int(time.time()),
+            'cache_buster': config.last_commit_hash,
             'term_session': const.TERM_SESSION_BY_MONTH[session['term_month']].title()
         }
 
@@ -318,10 +320,10 @@ def search():
     request_args = request.args.to_dict()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request.args.get('q'))
+    instructors = instructors_for_query(request.args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
     for idx, instructor_detail in enumerate(instructors):
-        instr_id, name = instructor_detail
-        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
+        instr_id, name, teaching_relevant_term = instructor_detail
+        instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors)
     term_year, term_month = (None, None)
 
@@ -447,6 +449,7 @@ def profile():
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
     return render_template('profile.html', **template_context(),
+        progress_up_to_date=user_progress_is_current(session['user_id']),
         completed_courses=completed_courses_and_urls(session['user_id']),
         major_progress=major_progress_by_id,
         ge_req_progress=sorted_progress,
