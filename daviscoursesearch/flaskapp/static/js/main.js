@@ -1035,7 +1035,7 @@ var DCS = {
         var idx = document.getElementById('dayInsert').getAttribute("data-day-index");
         idx = parseInt(idx);
         if((idx+1) > 4) {
-          DCS.schedule.initMobileSchedule();
+          DCS.schedule.initMobileSchedule(sections);
         } else {
           DCS.schedule.singleViewSchedule(++idx, sections);
         }
@@ -1044,7 +1044,7 @@ var DCS = {
         var idx = document.getElementById('dayInsert').getAttribute("data-day-index");
         idx = parseInt(idx);
         if(idx == 0) {
-          DCS.schedule.singleViewSchedule(4);
+          DCS.schedule.singleViewSchedule(4, sections);
         } else {
           DCS.schedule.singleViewSchedule(--idx, sections);
         }
