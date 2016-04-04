@@ -793,3 +793,12 @@ def student_major_completion(user_id):
       major_progress_by_id[major['id']] = None
 
   return major_progress_by_id
+
+def user_progress_is_current(user_id):
+  cur = db_conn.cursor()
+  cur.execute("""(SELECT term_year, term_month FROM students_completed_courses scc JOIN courses ON scc.course_id = courses.id where student_id = %s ORDER BY term_year desc, term_month desc limit 1)
+    UNION
+    (SELECT term_year, term_month FROM students_course_equivalences where student_id = %s ORDER BY term_year desc, term_month desc limit 1)""", (user_id, user_id))
+  latest_uploaded_term = max(cur.fetchall())
+  return latest_uploaded_term >= const.CURRENT_TERM
+

@@ -1,12 +1,12 @@
 <!doctype html>
 <head>
-	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ time }}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ cache_buster }}">
   {% for style in header_styles %}
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ time}}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ cache_buster}}">
   {% endfor %}
 
   {% for script in header_scripts %}
-    <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ time }}"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
   {% endfor %}
   {% if course and course['latest_offering'] %}
     <link href="{{ course['latest_offering']['url'] }}" rel="canonical" />
