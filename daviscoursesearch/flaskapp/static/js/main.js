@@ -1026,7 +1026,7 @@ var DCS = {
       singleContentTable.dataset.dayIndex = index;
       var dayToAppend = document.createTextNode(String(days[index]));
       singleDayRow.appendChild(dayToAppend);
-      this.populateSchedule(sections, false);
+      this.populateSchedule(sections);
     },
     handleToggleButtons: function (sections) {
       var forward = document.getElementById('dayfwd');
@@ -1521,48 +1521,24 @@ var DCS = {
     numericalSort: function(a, b) {
       return a - b;
     },
-    populateSchedule: function(sections_by_time_and_day, flagForInit) {
-      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
-      if (flagForInit) {
-        var schedule_table = document.getElementById('schedule_table');
-        var row_count = schedule_table['rows'].length;
-        for(var i = 0; i < row_count; i++) {
-          schedule_table.deleteRow(0);
-        }
-      }
-      if (!flagForInit) {
-        var row_count = day_table['rows'].length;
-        for(var i = 0; i < row_count; i++) {
-          day_table.deleteRow(0);
-        }
+    populateDesktopSchedule: function(sections_by_time_and_day) {
+      var schedule_table = document.getElementById('schedule_table');
+      var row_count = schedule_table['rows'].length;
+      for(var i = 0; i < row_count; i++) {
+        schedule_table.deleteRow(0);
       }
       Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
         var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
         var time_str = sections_by_time_and_day[time]['time_frmt'];
         var row = document.createElement('tr');
-        var rowDay = document.createElement('tr');
-        if(flagForInit) {
-          schedule_table.appendChild(row);
-        }
-        if (!flagForInit) {
-          day_table.appendChild(rowDay);
-        }
+        schedule_table.appendChild(row);
         var time_cell = document.createElement('td');
-        var time_cell_for_day = document.createElement('td');
         time_cell.className = 'time_cell';
-        time_cell_for_day.className = 'time_cell';
         if(time % (2*window.PERIOD_MINUTES) == 0) {
           time_cell.textContent = time_str;
-          time_cell_for_day.textContent = time_str;
         }
-        if (flagForInit) {
-          row.appendChild(time_cell);
-        }
-        if (!flagForInit) {
-          rowDay.appendChild(time_cell_for_day);
-        }
+        row.appendChild(time_cell);
         row_height = $(time_cell).outerHeight();
-        row_height_for_day = $(time_cell_for_day).outerHeight();
 
         for(var j = 0; j < window.DAYS.length; j++) {
           var day = window.DAYS[j];
@@ -1572,29 +1548,47 @@ var DCS = {
           meetings_container.className = 'meetings_container';
           meeting_cell.appendChild(meetings_container);
           row.appendChild(meeting_cell);
-          if(!flagForInit) {
-            if(j == 0) {
-              var single_meetings_container = document.createElement('div');
-              single_meetings_container.className = 'meetings_container';
-              single_meetings_container.className = 'meetings_container';
-              var single_meeting_cell = document.createElement('td');
-              single_meeting_cell.className = 'meeting_cell';
-              single_meeting_cell.appendChild(single_meetings_container);
-              rowDay.appendChild(single_meeting_cell);
-            }
-            if (parseInt(day_table.getAttribute("data-day-index")) == j) {
-              var local_meeting_per_day = sections_by_day[window.DAYS[j]]['sections'];
-              this.addMeetingsToContainer(single_meetings_container, day, local_meeting_per_day, row_height_for_day);
-            }
-          }
-          if (flagForInit) {
-            var local_meetings = sections_by_day[day]['sections'];
-            this.addMeetingsToContainer(meetings_container, day, local_meetings, row_height);
-          }
-
+          var local_meetings = sections_by_day[day]['sections'];
+          this.addMeetingsToContainer(meetings_container, day, local_meetings, row_height);
         }
       }.bind(this));
     },
+    populateMobileSchedule: function(sections_by_time_and_day) {
+      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
+      console.log(day_table);
+    },
+    populateSchedule: function(sections_by_time_and_day) {
+      this.populateDesktopSchedule(sections_by_time_and_day);
+      this.populateMobileSchedule(sections_by_time_and_day);
+    }
+
+    /*
+        //gets the table for mobile schedule
+        var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
+        var rowDay = document.createElement('tr');
+        day_table.appendChild(rowDay);
+        var time_cell_for_day = document.createElement('td');
+        time_cell_for_day.className = 'time_cell';
+        if(time % (2*window.PERIOD_MINUTES) == 0) {
+          time_cell_for_day.textContent = time_str;
+        }
+        rowDay.appendChild(time_cell_for_day);
+        row_height_for_day = $(time_cell_for_day).outerHeight();
+
+        var single_meetings_container = document.createElement('div');
+        single_meetings_container.className = 'meetings_container';
+        single_meetings_container.className = 'meetings_container';
+        var single_meeting_cell = document.createElement('td');
+        single_meeting_cell.className = 'meeting_cell';
+        single_meeting_cell.appendChild(single_meetings_container);
+        rowDay.appendChild(single_meeting_cell);
+
+        if (parseInt(day_table.getAttribute("data-day-index")) == j) {
+            var local_meeting_per_day = sections_by_day[window.DAYS[j]]['sections'];
+            this.addMeetingsToContainer(single_meetings_container, day, local_meeting_per_day, row_height_for_day);
+        }
+
+    */
     highlightClass: function(courseID, container) {
       for (var i = 1; i < container.childNodes.length; i++) {
         container.childNodes[i].style.backgroundColor = "";
@@ -1613,7 +1607,7 @@ var DCS = {
         }
       if(this.added_sections.length) {
         this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
-        this.populateSchedule(this.sections_by_time_and_day, true);
+        this.populateSchedule(this.sections_by_time_and_day);
         this.initMobileSchedule(this.sections_by_time_and_day);
         this.handleToggleButtons(this.sections_by_time_and_day);
         this.buildListOfClasses(this.added_sections);
