@@ -13,7 +13,7 @@ from ...common import config, constants as const
 from ...common.logging import exception_logger
 from davislib import Term
 from ..models.models import CourseQuery
-from .utils import window
+from .utils import window, previous_term
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
 from .course_utils import stringify_course_for_json, get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
@@ -799,6 +799,10 @@ def user_progress_is_current(user_id):
   cur.execute("""(SELECT term_year, term_month FROM students_completed_courses scc JOIN courses ON scc.course_id = courses.id where student_id = %s ORDER BY term_year desc, term_month desc limit 1)
     UNION
     (SELECT term_year, term_month FROM students_course_equivalences where student_id = %s ORDER BY term_year desc, term_month desc limit 1)""", (user_id, user_id))
-  latest_uploaded_term = max(cur.fetchall())
-  return latest_uploaded_term >= const.CURRENT_TERM
+  try:
+    latest_uploaded_term = max(cur.fetchall())
+  except ValueError:
+    return False
+
+  return latest_uploaded_term >= previous_term(*const.CURRENT_TERM)
 
