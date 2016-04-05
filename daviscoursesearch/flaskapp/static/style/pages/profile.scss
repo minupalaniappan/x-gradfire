@@ -86,6 +86,14 @@
 
   }
 }
+#update_transcript_warning a, #update_transcript_warning a:visited {
+  text-decoration: underline;
+  color: $uc-dark-header;
+}
+#update_transcript_warning {
+  padding-left: 40px;
+  padding-bottom: 20px;
+}
 .list_block {
   width: 250px;
   vertical-align: text-top;
