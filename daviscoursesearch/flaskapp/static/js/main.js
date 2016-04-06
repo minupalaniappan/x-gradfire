@@ -1595,13 +1595,7 @@ var DCS = {
         meeting_cell.appendChild(meetings_container);
         rowDay.appendChild(meeting_cell);
         var local_meeting_per_day = sections_by_day[window.DAYS[index]]['sections'];
-        if (local_meeting_per_day.length) {
-          for (var i = 0; i < local_meeting_per_day[0]['meeting']['days'].length; i++) {
-            this.addMeetingsToContainer(single_meetings_container, local_meeting_per_day[0]['meeting']['days'][i], local_meeting_per_day, row_height_for_day);
-          }
-        } else {
-            this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
-        }
+        this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
 
       }.bind(this));
 
