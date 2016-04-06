@@ -1494,6 +1494,14 @@ footer {
     #progress_card .subject_card canvas {
       width: 150px; }
 
+#update_transcript_warning a, #update_transcript_warning a:visited {
+  text-decoration: underline;
+  color: #6E6E6E; }
+
+#update_transcript_warning {
+  padding-left: 40px;
+  padding-bottom: 20px; }
+
 .list_block {
   width: 250px;
   vertical-align: text-top;

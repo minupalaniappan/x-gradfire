@@ -166,7 +166,6 @@ def instructors_for_query(query, term=None):
       AND courses.term_year >= %s AND courses.term_month >= %s)
     GROUP BY instructors_split.id, name
     ORDER BY matched_kw_count DESC;""", (*term, keywords, keywords, *const.LOWEST_TERM))
-  print(cur.query)
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
     return []
