@@ -1017,33 +1017,36 @@ var DCS = {
       ];
       var forward = document.getElementById('dayfwd');
       var backward = document.getElementById('daybcwd');
+      var dayInsertContainer = document.getElementById('dayInsert');
       forward.addEventListener("click", function(){
-        var idx = document.getElementById('dayInsert').getAttribute("day-index");
-        console.log(idx);
+        var idx = dayInsertContainer.getAttribute("dayIndex");
+        idx = parseInt(idx);
         $('#dayInsert').empty();
-        var singleDayRow = document.getElementById('dayInsert');
-        var dayToAppend = document.createTextNode(String(days[idx]));
-        dayToAppend.setAttribute("dayIndex", idx+1);
-        singleDayRow.appendChild(dayToAppend);
         if((idx+1) > 4) {
           DCS.schedule.populateSchedule(0, sections);
         } else {
+          var dayToAppend = document.createTextNode(String(days[idx+1]));
+          dayInsertContainer.appendChild(dayToAppend);
+          dayInsertContainer.setAttribute("dayIndex", idx+1);
           DCS.schedule.populateSchedule(++idx, sections);
         }
       });
       backward.addEventListener("click", function(){
-        var idx = document.getElementById('dayInsert').getAttribute("day-index");
+        var idx = dayInsertContainer.getAttribute("dayIndex");
         idx = parseInt(idx);
         $('#dayInsert').empty();
-        var dayToAppend = document.createTextNode(String(days[idx]));
-        dayToAppend.setAttribute("dayIndex", idx-1);
-        singleDayRow.appendChild(dayToAppend);
-        var singleDayRow = document.getElementById('dayInsert');
         if(idx == 0) {
+          var dayToAppend = document.createTextNode(String(days[4]));
+          dayInsertContainer.setAttribute("dayIndex", 4);
+          dayInsertContainer.appendChild(dayToAppend);
           DCS.schedule.populateSchedule(4, sections);
+        } else if (idx == 1) {
+          DCS.schedule.populateSchedule(0, sections);
         } else {
+          dayInsertContainer.appendChild(dayToAppend);
           DCS.schedule.populateSchedule(--idx, sections);
         }
+
       });
     },
     sectionHasMeeting: function(section, alt_meeting) {
@@ -1448,7 +1451,9 @@ var DCS = {
           $("[courseID=" + previous + "]").attr("courseID", current);
         }
         var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
-        DCS.schedule.populateSchedule(sectionList);
+        for (var i = 0; i < 5; i++) {
+          DCS.schedule.populateSchedule(i, sectionList);
+        }
       });
     },
     onMeetingClick: function(e) {
@@ -1550,10 +1555,10 @@ var DCS = {
       }.bind(this));
     },
     populateMobileSchedule: function(index, sections_by_time_and_day) {
+      var dayInsertContainer = document.getElementById('dayInsert');
       if (!index) {
-        var dayInsertContainer = document.getElementById('dayInsert');
         var initTextForDay = document.createTextNode('Monday');
-        dayInsertContainer.setAttribute("day-index", 0);
+        dayInsertContainer.setAttribute("dayIndex", 0);
         dayInsertContainer.appendChild(initTextForDay);
       }
       var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
