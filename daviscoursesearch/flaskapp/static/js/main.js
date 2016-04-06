@@ -1558,13 +1558,33 @@ var DCS = {
       }.bind(this));
     },
     populateMobileSchedule: function(index, sections_by_time_and_day) {
+      var dayID = '';
+      switch (index) {
+        case 0:
+          dayID = 'M';
+          break;
+        case 1:
+          dayID = 'T';
+          break;
+        case 2:
+          dayID = 'W';
+          break;
+        case 3:
+          dayID = 'R';
+          break;
+        case 4:
+          dayID = 'F';
+          break;
+        default:
+          break;
+      }
       var dayInsertContainer = document.getElementById('dayInsert');
       if (!index) {
         var initTextForDay = document.createTextNode('Monday');
         dayInsertContainer.setAttribute("dayIndex", 0);
         dayInsertContainer.appendChild(initTextForDay);
       }
-      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
+      var day_table = document.getElementById(dayID);
       var row_count = day_table['rows'].length;
       for(var i = 0; i < row_count; i++) {
         day_table.deleteRow(0);
