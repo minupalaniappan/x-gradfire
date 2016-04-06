@@ -1457,8 +1457,8 @@ var DCS = {
       });
     },
     onMeetingClick: function(e) {
-      var section = this.findCourseById(DCS.schedule.added_sections, e.target.parentNode.dataset.section_id);
       var section_id = parseInt(e.target.parentNode.dataset.section_id);
+      var section = this.findCourseById(DCS.schedule.added_sections, section_id);
       DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));
       var courseContainer = document.getElementById("coursedetail");
       if(courseContainer.childNodes[0] && courseContainer.childNodes[0].id !== 'uniqueFlagger')
@@ -1518,6 +1518,9 @@ var DCS = {
         }
         meetings_container.appendChild(meetingDiv);
       }
+    },
+    addMeetingsToMobileContainer: function () {
+
     },
     numericalSort: function(a, b) {
       return a - b;
@@ -1592,7 +1595,14 @@ var DCS = {
         meeting_cell.appendChild(meetings_container);
         rowDay.appendChild(meeting_cell);
         var local_meeting_per_day = sections_by_day[window.DAYS[index]]['sections'];
-        this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
+        if (local_meeting_per_day.length) {
+          for (var i = 0; i < local_meeting_per_day[0]['meeting']['days'].length; i++) {
+            this.addMeetingsToContainer(single_meetings_container, local_meeting_per_day[0]['meeting']['days'][i], local_meeting_per_day, row_height_for_day);
+          }
+        } else {
+            this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
+        }
+
       }.bind(this));
 
     },
