@@ -11,7 +11,7 @@ from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
-from ..common.logging import exception_logger, slack_log_exception
+from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 import json
 import urllib.parse
 import math
@@ -417,6 +417,14 @@ def del_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
     del_course_for_student(user_id, course_id)
+    return '1'
+
+@app.route('/api/log_error', methods=['POST'])
+def log_error():
+    err_message = request.form['message']
+    url = request.form['url']
+    linecol = request.form['linecol']
+    log_js_exception(err_message, url, linecol)
     return '1'
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
