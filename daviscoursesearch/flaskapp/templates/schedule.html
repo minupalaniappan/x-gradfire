@@ -41,15 +41,14 @@
         </table>
       </div>
     </div>
-  </div>
   <div class = "document_wrapper" id ="onMobileHideSchedule">
-      <table id="day_table">
-          <tr class="days_row">
-                <th></th>
-                {% for day in schedule_days %}
-                  <th class = "text-medium">{{ day }}</th>
-                {% endfor %}
-          </tr>
+    <table id="day_table">
+        <tr class="days_row">
+              <th></th>
+              {% for day in schedule_days %}
+                <th class = "text-medium">{{ day }}</th>
+              {% endfor %}
+        </tr>
       </table>
     <script type="text/javascript">
       if(window.ADDED_COURSES['json'] === '{}') {
@@ -65,8 +64,7 @@
       }
     </script>
     <div id="table-scroll">
-      <table id="schedule_table" class = "text-large">
-      </table>
+      <table id="schedule_table" class = "text-large"></table>
     </div>
   </div>
   <div class = "document_wrapper" style = "" id = "coursedetail">
