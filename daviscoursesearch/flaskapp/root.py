@@ -30,7 +30,7 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
-    if config.host == '0.0.0.0':
+    if config.db_name == 'dcs_dev':
         slack_log_exception()
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
