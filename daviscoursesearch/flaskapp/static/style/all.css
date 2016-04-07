@@ -2037,21 +2037,16 @@ select.major_select {
   #schedule_table #schedule_table tr:nth-child(2n+1), #day_table #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted #B5B5B5; }
 
+.taggedForprevious {
+  max-width: 380px; }
+
 .document_wrapper {
   float: left;
   vertical-align: middle; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
-/* Portrait and Landscape */
-@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+@media only screen and (min-device-width: 320px) and (max-device-width: 480px) and (-webkit-min-device-pixel-ratio: 2) {
   .all_document_wrapper #onMobileHideSchedule {
     display: none; }
   .all_document_wrapper .overhead_container {
@@ -2128,6 +2123,14 @@ select.major_select {
 
   #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted #B5B5B5; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
