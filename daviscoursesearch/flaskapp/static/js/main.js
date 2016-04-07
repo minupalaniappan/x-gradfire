@@ -179,7 +179,6 @@ var DCS = {
             callback();
         }
       };
-
       xhr.open('POST', endpoint);
       xhr.send(form_data);
     }
@@ -379,7 +378,6 @@ var DCS = {
       var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
       this.wire_add_del_btn(add_btn, section['id']);
       this.wire_add_del_btn(del_btn, section['id']);
-
       if(section['id'] in window.ADDED_COURSES) {
         add_btn.style.display = 'none';
         del_btn.style.display = '';
@@ -691,12 +689,6 @@ var DCS = {
           $(this).remove();
       });
     },
-    wireInitialCardset: function() {
-      var update_btns = document.getElementsByClassName('update_added_courses');
-      for(var i = 0; i < update_btns.length; i++) {
-        update_btns[i].addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
-      }
-    },
     initialpopulateTeacher: function() {
       var selection_list = [];
       for(var p = 0; p < window.COURSE['grades'].length; p++){
@@ -930,7 +922,6 @@ var DCS = {
 
       this.loadSectionsDriver();
       this.loadCourseProgression();
-      this.wireInitialCardset();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.initialpopulateTeacher();
