@@ -324,20 +324,24 @@ def search():
     for idx, instructor_detail in enumerate(instructors):
         instr_id, name, teaching_relevant_term = instructor_detail
         instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
-    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors)
-    term_year, term_month = (None, None)
+    fall_back = True
+    if request.args.get('term_year'):
+        fall_back = False # Don't automatically produce alternate results if a specific term
+                          # is queried.
+    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=fall_back)
+    term_year, term_month = (int(request.args.get('term_year', 0)), int(request.args.get('term_month', 0)))
 
     if courses:
         term_year = courses[0]['term_year']
         term_month = courses[0]['term_month']
+
     if len(courses) == 1 and not instructors:
         return redirect(courses[0]['url'])
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
-
     if term_year and term_month:
-        if (term_year, term_month) != const.ACTIVE_TERM:
+        if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
             context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
         if (term_year, term_month) != const.LOWEST_TERM:

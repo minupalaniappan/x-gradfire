@@ -221,7 +221,7 @@ def term_for_search(tokens, request_args):
   return const.ACTIVE_TERM
 
 
-def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):
+def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:
     return [], []
@@ -231,7 +231,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   filter_sql_query, ordering = _course_query_for_filters(request_args)
   sql_query = filter_sql_query.merge(keyword_sql_query)
-
   if user_meta:
     personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
     sql_query = sql_query.merge(personalized_filter_query)
@@ -262,7 +261,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
       courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
 
   # look up to two terms backwards if 0 results
-  if (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
+  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
     and not any(token.type == 'term_year' or token.type == 'term_month' for token in tokens)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
