@@ -3,7 +3,7 @@ from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
-from .utils import previous_term, split_and_strip_nonalpha
+from .utils import previous_term, split_and_strip_nonalpha, redis_lru
 from ...common import config
 from collections import OrderedDict
 from itertools import chain
@@ -143,6 +143,7 @@ def subject_candidates_for_keywords(keywords, tokens):
   else:
     return [], []
 
+@redis_lru()
 def instructors_for_query(query, term=None):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
@@ -218,6 +219,7 @@ def term_for_search(tokens, request_args):
     return (int(request_args['term_year']), int(request_args['term_month']))
 
   return const.ACTIVE_TERM
+
 
 def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):
   query = request_args.get('q', '')

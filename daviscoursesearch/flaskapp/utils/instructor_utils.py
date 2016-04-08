@@ -1,4 +1,3 @@
-from ...common.constants import VALID_SESSIONS
 from .db_utils import conn as db_conn
 from .utils import unique_everseen
 from itertools import groupby

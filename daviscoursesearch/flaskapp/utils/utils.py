@@ -1,7 +1,10 @@
 from itertools import islice
+from functools import wraps
 from ...common import constants as const
+from .db_utils import redis_conn
 import re
 import time
+import pickle
 
 def timeit(method):
 
@@ -62,19 +65,19 @@ def unique_everseen(iterable, key=None):
 
 def next_term(term_year, term_month):
     try:
-        next_month = next(key for key in const.VALID_SESSIONS.keys() if key > term_month)
+        next_month = next(key for key in const.TERM_SESSION_BY_MONTH.keys() if key > term_month)
         return (term_year, next_month)
     except StopIteration:
-        return (term_year + 1, min(const.VALID_SESSIONS.keys()))
+        return (term_year + 1, min(const.TERM_SESSION_BY_MONTH.keys()))
 
 def previous_term(term_year, term_month):
     try:
-        months_desc = list(const.VALID_SESSIONS.keys())
+        months_desc = list(const.TERM_SESSION_BY_MONTH.keys())
         months_desc.reverse()
         prev_month = next(key for key in months_desc if key < term_month)
         return (term_year, prev_month)
     except StopIteration:
-        return (term_year - 1, max(const.VALID_SESSIONS.keys()))
+        return (term_year - 1, max(const.TERM_SESSION_BY_MONTH.keys()))
 
 def term_range(start_term, end_term):
     term = start_term
@@ -95,3 +98,78 @@ def format_units(units_low, units_hi):
         return str(units_low)
     else:
         return '{}-{}'.format(units_low, units_hi)
+
+def redis_lru(capacity=5000, slice=slice(None)):
+    """
+    Simple Redis-based LRU cache decorator *.
+    *conn*      Redis connection
+    *capacity*  maximum number of entries in LRU cache
+    *slice*    slice object for restricting prototype args
+
+    Usage is as simple as prepending the decorator to a function,
+    passing a Redis connection object, and the desired capacity
+    of your cache.
+
+    @redis_lru(capacity=10000)
+    def func(foo, bar):
+        # some expensive operation
+        return baz
+
+    Uses 4 Redis keys, all suffixed with the function name:
+        lru:keys: - sorted set, stores hash keys
+        lru:vals: - hash, stores function output values
+        lru:hits: - string, stores hit counter
+        lru:miss: - string, stores miss counter
+
+    * Functions prototypes must be serializable equivalent!
+    """
+    def decorator(func):
+        cache_keys = "lru:keys:%s" % (func.__name__,)
+        cache_vals = "lru:vals:%s" % (func.__name__,)
+        cache_hits = "lru:hits:%s" % (func.__name__,)
+        cache_miss = "lru:miss:%s" % (func.__name__,)
+
+        def add(key, value):
+            eject()
+            redis_conn.incr(cache_miss)
+            redis_conn.hset(cache_vals, key, pickle.dumps(value))
+            redis_conn.zadd(cache_keys, 0, key)
+            return value
+
+        def get(key):
+            value = redis_conn.hget(cache_vals, key)
+            if value:
+                redis_conn.incr(cache_hits)
+                redis_conn.zincrby(cache_keys, key, 1.0)
+                value = pickle.loads(value)
+            return value
+
+        def eject():
+            count = min((capacity / 10) or 1, 1000)
+            if redis_conn.zcard(cache_keys) >= capacity:
+                eject = redis_conn.zrange(cache_keys, 0, count)
+                redis_conn.zremrangebyrank(cache_keys, 0, count)
+                redis_conn.hdel(cache_vals, *eject)
+
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            if redis_conn:
+                items = args + tuple(sorted(kwargs.items()))
+                key = pickle.dumps(items[slice])
+                return get(key) or add(key, func(*args, **kwargs))
+            else:
+                return func(*args, **kwargs)
+
+        def info():
+            size = int(redis_conn.zcard(cache_keys) or 0)
+            hits, misses = int(redis_conn.get(cache_hits) or 0), int(redis_conn.get(cache_miss) or 0)
+            return hits, misses, capacity, size
+
+        def clear():
+            redis_conn.delete(cache_keys, cache_vals)
+            redis_conn.delete(cache_hits, cache_miss)
+
+        wrapper.info = info
+        wrapper.clear = clear
+        return wrapper
+    return decorator

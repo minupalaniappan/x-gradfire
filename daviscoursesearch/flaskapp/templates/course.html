@@ -37,9 +37,8 @@
       <div class = "infopart">
         <div id = "course-meta-details">
           {% if course['latest_offering'] %}
-            {% set latest_term = course['latest_offering']['session'] ~ ' ' ~ course['latest_offering']['term_year'] %}
-            <a id="also_offered" class="text-small" href="{{ course['latest_offering']['url'] }}" title="{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ latest_term }}">
-              Also offered {{ latest_term }}
+            <a id="also_offered" class="text-small" href="{{ course['latest_offering']['url'] }}" title="{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ course['latest_offering']['session'] ~ ' ' ~ course['latest_offering']['term_year'] }}">
+              Also offered {{ course['latest_offering']['session'] }}
             </a>
           {% endif %}
           <p class="course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>

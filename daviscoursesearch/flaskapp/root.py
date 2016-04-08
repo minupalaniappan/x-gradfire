@@ -97,11 +97,11 @@ def template_context(user_meta=None, term_year=None, term_month=None):
     return {
             'added_courses': added_courses,
             'user_meta': user_meta,
-            'sessions': const.VALID_SESSIONS,
+            'sessions': const.TERM_SESSION_BY_MONTH,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
-            'term_session': const.TERM_SESSION_BY_MONTH[session['term_month']].title()
+            'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']]
         }
 
 @app.route("/")
@@ -355,7 +355,7 @@ def search():
 def course_url_for_section(section):
     return url_for('course',
         term_year=section['term_year'],
-        term_session=const.VALID_SESSIONS[section['term_month']],
+        term_session=const.TERM_SESSION_BY_MONTH[section['term_month']],
         subject=section['subject'],
         number=section['number'])
 
@@ -401,7 +401,10 @@ def instructor(instructor_id=None):
         'earliest_year': earliest_term[0],
         'earliest_session': earliest_term[1]
     }
-    return render_template('instructor.html', instructor=instructor, courses_by_term=courses, term_session_by_month=const.TERM_SESSION_BY_MONTH, **template_context())
+    return render_template('instructor.html', instructor=instructor,
+        courses_by_term=courses,
+        term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
+        **template_context())
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
@@ -500,7 +503,7 @@ def sitemap():
 
     return render_template('sitemap.html',
         terms=term_range,
-        term_sessions_by_month=const.TERM_SESSION_BY_MONTH,
+        term_sessions_by_month=const.PRETTY_SESSION_BY_MONTH,
         **template_context())
 
 @app.route('/subjects/<int:term_year>/<term_session>')
