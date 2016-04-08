@@ -77,7 +77,6 @@
 /* end of JS CSS files */
 $schedule-cell-padding: 10px;
 #table-scroll {
-  height:650px;
   width: 500px;
   overflow:auto;
   margin-top:1px;
@@ -216,8 +215,12 @@ $schedule-cell-padding: 10px;
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
     .document_wrapper {
+      float: none;
       #schedule_table, #day_table {
         display: none;
+      }
+      #table-scroll {
+        width: auto;
       }
     }
     .all_document_wrapper {
@@ -228,7 +231,7 @@ $schedule-cell-padding: 10px;
         width: auto;
       }
       #onMobileShow {
-        display: inline-block;
+        display: block;
         #dayInsert {
           font-size: 25px;
           padding: 10px 0px 10px 0px;
@@ -249,18 +252,8 @@ $schedule-cell-padding: 10px;
         .blockContainer {
           display: block;
         }
-        #daybcwd {
-          float: left;
-        }
-        #dayfwd {
-          float: right;
-        }
-      }
-      .day_template {
-        width: 500px;
       }
       .day_table_on_mobile {
-        width: 500px;
         th {
           width: 16.67%;
           padding: 5px 0px 5px 0px;
