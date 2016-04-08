@@ -220,7 +220,7 @@ $schedule-cell-padding: 10px;
         display: none;
       }
       #table-scroll {
-        width: auto;
+        width: 900px;
       }
     }
     .all_document_wrapper {
@@ -233,7 +233,7 @@ $schedule-cell-padding: 10px;
       #onMobileShow {
         display: block;
         #dayInsert {
-          font-size: 25px;
+          font-size: 54px;
           padding: 10px 0px 10px 0px;
           color: $uc-dark-header;
           font-family: Semibold;
@@ -248,9 +248,12 @@ $schedule-cell-padding: 10px;
           font-family: Semibold;
           border-radius: 2px;
           margin-bottom: 25px;
+          width: 45%;
         }
         .blockContainer {
           display: block;
+          margin: 0 auto;
+          width: 1000px;
         }
       }
       .day_table_on_mobile {
@@ -275,8 +278,8 @@ $schedule-cell-padding: 10px;
         }
 
         .time_cell {
-          height: 30px;
-          width: 10.5%;
+          height: 60px;
+          width: 1%;
           font-weight: 900;
           font-size: 12px;
           background-color: #F7F7F7;
@@ -304,6 +307,10 @@ $schedule-cell-padding: 10px;
             box-sizing: border-box;
             border-radius: 1px;
             .meeting_metadata {
+              .meeting_section {
+                font-family: Regular;
+                font-size: 35px;
+              }
               text-align: center;
               cursor: pointer;
             }
@@ -313,6 +320,40 @@ $schedule-cell-padding: 10px;
     }
     #schedule_table tr:nth-child(2n+1) {
       border-bottom: dotted $uc-gray;
+    }
+    .drop_span {
+      font-size: 30px;
+    }
+    .class_description {
+      font-size: 35px;
+    }
+    .main_header_container {
+      .text-large {
+        font-size: 45px;
+      }
+
+      .text-medium {
+        font-size: 40px;
+      }
+    }
+    #page_schedule .main_header_container .sticky_header_font .drop_span {
+      font-size: 40px;
+    }
+    .text-small {
+      font-size: 25px;
+    }
+    .taggedForprevious {
+      -webkit-appearance: menulist-button;
+      height: 5em;
+    }
+    .overhead_container .courseoverviewPill, .overhead_container .courseSpecText {
+      font-size: 35px;
+    }
+    .overhead_container .courseSpecTextDetail {
+      font-size: 30px;
+    }
+    .text-medium {
+      font-size: 30px;
     }
 }
 

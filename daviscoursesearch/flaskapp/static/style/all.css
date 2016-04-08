@@ -2059,7 +2059,7 @@ select.major_select {
     .document_wrapper #schedule_table, .document_wrapper #day_table {
       display: none; }
     .document_wrapper #table-scroll {
-      width: auto; }
+      width: 900px; }
 
   .all_document_wrapper #onMobileHideSchedule {
     display: none; }
@@ -2068,7 +2068,7 @@ select.major_select {
   .all_document_wrapper #onMobileShow {
     display: block; }
     .all_document_wrapper #onMobileShow #dayInsert {
-      font-size: 25px;
+      font-size: 54px;
       padding: 10px 0px 10px 0px;
       color: #6E6E6E;
       font-family: Semibold; }
@@ -2081,9 +2081,12 @@ select.major_select {
       font-size: 25px;
       font-family: Semibold;
       border-radius: 2px;
-      margin-bottom: 25px; }
+      margin-bottom: 25px;
+      width: 45%; }
     .all_document_wrapper #onMobileShow .blockContainer {
-      display: block; }
+      display: block;
+      margin: 0 auto;
+      width: 1000px; }
   .all_document_wrapper .day_table_on_mobile th {
     width: 16.67%;
     padding: 5px 0px 5px 0px; }
@@ -2098,8 +2101,8 @@ select.major_select {
     width: 16.7%;
     border-left: none; }
   .all_document_wrapper .day_table_on_mobile .time_cell {
-    height: 30px;
-    width: 10.5%;
+    height: 60px;
+    width: 1%;
     font-weight: 900;
     font-size: 12px;
     background-color: #F7F7F7;
@@ -2126,9 +2129,42 @@ select.major_select {
       .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata {
         text-align: center;
         cursor: pointer; }
+        .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata .meeting_section {
+          font-family: Regular;
+          font-size: 35px; }
 
   #schedule_table tr:nth-child(2n+1) {
-    border-bottom: dotted #B5B5B5; } }
+    border-bottom: dotted #B5B5B5; }
+
+  .drop_span {
+    font-size: 30px; }
+
+  .class_description {
+    font-size: 35px; }
+
+  .main_header_container .text-large {
+    font-size: 45px; }
+  .main_header_container .text-medium {
+    font-size: 40px; }
+
+  #page_schedule .main_header_container .sticky_header_font .drop_span {
+    font-size: 40px; }
+
+  .text-small {
+    font-size: 25px; }
+
+  .taggedForprevious {
+    -webkit-appearance: menulist-button;
+    height: 5em; }
+
+  .overhead_container .courseoverviewPill, .overhead_container .courseSpecText {
+    font-size: 35px; }
+
+  .overhead_container .courseSpecTextDetail {
+    font-size: 30px; }
+
+  .text-medium {
+    font-size: 30px; } }
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 5 and 5S ----------- */

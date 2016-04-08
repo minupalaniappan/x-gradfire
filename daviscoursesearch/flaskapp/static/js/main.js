@@ -1652,13 +1652,6 @@ var DCS = {
         single_meeting_cell.className = 'meeting_cell';
         single_meeting_cell.appendChild(single_meetings_container);
         rowDay.appendChild(single_meeting_cell);
-
-        var meeting_cell = document.createElement('td');
-        meeting_cell.className = 'meeting_cell';
-        var meetings_container = document.createElement('div');
-        meetings_container.className = 'meetings_container';
-        meeting_cell.appendChild(meetings_container);
-        rowDay.appendChild(meeting_cell);
         var local_meeting_per_day = sections_by_day[window.DAYS[index]]['sections'];
         this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
 
