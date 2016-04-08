@@ -2037,6 +2037,9 @@ select.major_select {
   #schedule_table #schedule_table tr:nth-child(2n+1), #day_table #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted #B5B5B5; }
 
+.taggedForprevious {
+  max-width: 380px; }
+
 .document_wrapper {
   float: left;
   vertical-align: middle; }
@@ -2131,6 +2134,14 @@ select.major_select {
 
   #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted #B5B5B5; } }
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 5 and 5S ----------- */
+/* Portrait and Landscape */
+/* Portrait */
+/* Landscape */
+/* ----------- iPhone 6 ----------- */
+/* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 6+ ----------- */
