@@ -210,6 +210,11 @@ $schedule-cell-padding: 10px;
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+    .document_wrapper {
+      #schedule_table, #day_table {
+        display: none;
+      }
+    }
     .all_document_wrapper {
       #onMobileHideSchedule {
         display: none;
