@@ -208,18 +208,28 @@ def _course_query_for_instructors(instructors):
     )
 
 def term_for_search(tokens, request_args):
+  year, month = const.ACTIVE_TERM
+
   try:
     year = int(next(token.normalized_value for token in tokens if token.type == 'term_year'))
+  except StopIteration:
+    pass
+  try:
     month = int(next(token.normalized_value for token in tokens if token.type == 'term_month'))
-    return (year, month)
   except StopIteration:
     pass
 
   if 'term_year' in request_args and 'term_month' in request_args:
     return (int(request_args['term_year']), int(request_args['term_month']))
+  else:
+    return (year, month)
 
-  return const.ACTIVE_TERM
-
+# Request arguments supercede query tokens.
+# This mapping looks redundant now, but is in place for explicitness and expected future additions.
+DISABLED_TOKEN_TYPES_BY_REQUEST_ARG = {
+  'term_year': 'term_year',
+  'term_month': 'term_month'
+}
 
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
@@ -228,6 +238,10 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   tokens = tokenize(query)
   _log_search_query(query, tokens)
+  for arg, value in request_args.items():
+    disabled_token_type = DISABLED_TOKEN_TYPES_BY_REQUEST_ARG.get(arg)
+    if disabled_token_type:
+      tokens = [token for token in tokens if token.type != disabled_token_type]
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   filter_sql_query, ordering = _course_query_for_filters(request_args)
   sql_query = filter_sql_query.merge(keyword_sql_query)
@@ -254,6 +268,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
         AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   sql_query.where_conditions += (('from_transcript = false',),)
+  print(sql_query.sql_and_values())
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()

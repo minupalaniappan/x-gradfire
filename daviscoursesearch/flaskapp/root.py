@@ -343,9 +343,11 @@ def search():
     if term_year and term_month:
         if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
+            context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
             context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
         if (term_year, term_month) != const.LOWEST_TERM:
             prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
+            context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
             context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
 
     return render_template('results.html',

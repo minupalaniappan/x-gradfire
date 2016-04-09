@@ -930,9 +930,13 @@ footer {
     #results_content #results #results_header {
       margin: 0 0px 2px 0px;
       padding: 0px 0px 10px 0px; }
-    #results_content #results a img {
-      width: 17px;
+    #results_content #results .term_nav {
       float: right; }
+      #results_content #results .term_nav .session {
+        line-height: 20px; }
+      #results_content #results .term_nav img {
+        width: 17px;
+        vertical-align: middle; }
   #results_content #results_list > li:first-child {
     margin-top: 10px; }
   #results_content #results_list > li {

@@ -282,6 +282,17 @@ TERM_SESSION_BY_MONTH = {
 
 TERM_MONTH_BY_SESSION = {v: k for k, v in TERM_SESSION_BY_MONTH.items()}
 
+SEARCH_TERM_MONTH_BY_KWS = [
+    ('summer session 1', 5),
+    ('summer special', 6),
+    ('summer session 2', 7),
+    ('summer 1', 5),
+    ('summer special', 6),
+    ('summer 2', 7),
+    ('summer', 5) # just 'summer' will default to summer session 1; order matters for this one
+]
+SEARCH_TERM_MONTH_BY_KWS = OrderedDict(SEARCH_TERM_MONTH_BY_KWS)
+
 MEETING_DAYS_BY_CHAR = {
     'M': 'monday',
     'T': 'tuesday',

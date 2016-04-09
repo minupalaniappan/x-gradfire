@@ -58,10 +58,16 @@
       margin: 0 0px 2px 0px;
       padding: 0px 0px 10px 0px;
     }
-    a {
+
+    .term_nav {
+      float: right;
+      .session {
+
+      line-height: 20px;
+      }
       img {
         width: 17px;
-        float: right;
+        vertical-align: middle
       }
     }
   }

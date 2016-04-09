@@ -1,6 +1,6 @@
 import re
 from . import constants as const
-
+from ..flaskapp.utils.utils import window
 """
 Normalized query token types:
     crn
@@ -42,6 +42,14 @@ def tokenize(keywords):
     tokens, unmatched_keywords = tokenize_keywords(keywords)
     tokens += tokenize_fulltext(keywords)
 
+    resolve_token_conflicts(tokens)
+    print([str(_) for _ in tokens])
+    return tokens
+
+def resolve_token_conflicts(tokens):
+    # Unit / course number conflict
+    # e.g. "ecs 4 units"
+
     try:
         unit_token = next(token for token in tokens if token.type == 'unit')
         number_token = next(token for token in tokens if token.type == 'course_number')
@@ -51,8 +59,16 @@ def tokenize(keywords):
         # no conflict
         pass
 
-    return tokens
+    # # Course number / summer session conflict
+    # # e.g. "ecs summer session 1"
+    # # should not match "1" as course number
 
+    # try:
+    #     course_number_token = next(token for token in tokens if token.type == 'course_number')
+    #     term_month_token = next(token for token in tokens if token.type == 'term_month')
+    #     if not any(token.type == 'term_year' for token in tokens):
+
+    # except
 TOKEN_TYPES = ['crn', 'course_number', 'subject_code', 'term_year', 'term_month', 'unit', 'ge_area']
 SUBJECT_IGNORE = ('for', 'dan') # subject codes that may have conflicts
 
@@ -86,9 +102,9 @@ def tokenize_keywords(keywords):
 def tokenize_fulltext(keywords):
     tokens = list()
     for matcher_method in FULLTEXT_MATCHERS:
-        token = matcher_method(keywords)
-        if token:
-            tokens.append(token)
+        matched_tokens = matcher_method(keywords)
+        if matched_tokens:
+            tokens += matched_tokens
 
 
     return tokens
@@ -103,13 +119,25 @@ def match_crn(keyword):
 
     return None
 
-def match_course_number(keyword):
+COURSE_NUMBER_RE = r'([0-9]{1,3})([A-Za-z]{1,2})?'
+def match_course_number(keyword, starting_with_subject=True):
     # Optional subject to handle 'che2b' case (no space)
     # Course number is 1-3 integers followed by 1 or 2 letters
+    effective_re = COURSE_NUMBER_RE
+    if starting_with_subject:
+        effective_re = r'([A-Za-z]{3})' + effective_re
 
-    matches = re.match(r'([A-Za-z]{3})?([0-9]{1,3})([A-Za-z]{1,2})?', keyword)
+    matches = re.match(effective_re, keyword)
+    # che2
+    # che 2
+    # not just '2'
+    # reject number without preceding subject
+    # but 9c is ok
     if matches:
-        _, number, letters = matches.groups()
+        if starting_with_subject:
+            _, number, letters = matches.groups()
+        else:
+            number, letters = matches.groups()
         if not letters:
             letters = ''
 
@@ -140,6 +168,7 @@ def match_term_month(keyword):
 
 def match_subject_code(keyword):
     keyword_candidate = keyword
+    # handle 'che2a' case where subject and number are combined
     combined_match = re.match(r'([A-Za-z]{3})[0-9]', keyword)
     if combined_match:
         keyword_candidate = keyword[:3]
@@ -158,7 +187,7 @@ def match_units(keywords):
             try:
                 next_keyword = next(keyword_itr)
                 if next_keyword == 'unit' or next_keyword == 'units':
-                    return Token(token_type='unit', keywords=(keyword, next_keyword), normalized_value=int(keyword))
+                    return [Token(token_type='unit', keywords=(keyword, next_keyword), normalized_value=int(keyword))]
             except StopIteration:
                 pass
     return None
@@ -180,7 +209,7 @@ def match_ge_area(keywords):
                 pass
 
         if matched_kws == area_split:
-            return Token(token_type='ge_area', keywords=matched_kws, normalized_value=area)
+            return [Token(token_type='ge_area', keywords=matched_kws, normalized_value=area)]
 
 def match_subject(keywords):
     """
@@ -205,6 +234,19 @@ def match_subject(keywords):
     except ValueError:
         return None
 
+def match_term_month_fulltext(keywords):
+    query = ' '.join(keywords)
+    for kws, month in const.SEARCH_TERM_MONTH_BY_KWS.items():
+        if kws in query:
+            return [Token(token_type='term_month', keywords=kws.split(), normalized_value=month)]
+
+def match_course_fulltext(keywords):
+    for kw1, kw2 in window(keywords, n=2):
+        number_token = match_course_number(kw2, starting_with_subject=False)
+        print(kw1, kw2, number_token)
+        if kw1.upper() in const.SUBJECTS and number_token:
+            subject_token = Token(token_type='subject_code', keywords=(kw1,), normalized_value=kw1.upper())
+            return [subject_token, number_token]
 KEYWORD_MATCHERS = [
     match_crn,
     match_course_number,
@@ -217,5 +259,7 @@ KEYWORD_MATCHERS = [
 
 FULLTEXT_MATCHERS = [
     match_units,
-    match_ge_area
+    match_ge_area,
+    match_term_month_fulltext,
+    match_course_fulltext
 ]
