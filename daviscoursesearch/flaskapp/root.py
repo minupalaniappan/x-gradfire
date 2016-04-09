@@ -410,6 +410,7 @@ def instructor(instructor_id=None):
     return render_template('instructor.html', instructor=instructor,
         courses_by_term=courses,
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
+        current_term=const.CURRENT_TERM,
         **template_context())
 
 @app.route('/api/add_course', methods=['POST'])

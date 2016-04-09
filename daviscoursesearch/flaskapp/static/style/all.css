@@ -1439,7 +1439,7 @@ footer {
     .courses_block .course_block a:hover {
       text-decoration: underline; }
 
-.courses_block .course_block:first-child {
+.courses_block .current {
   border: 2px solid #5AA3E8;
   width: 444px; }
 

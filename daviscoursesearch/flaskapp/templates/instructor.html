@@ -13,7 +13,7 @@
 		{% set term_year = term[0] %}
 		{% set term_month = term[1] %}
 		{% set term_session = term_session_by_month[term_month] %}
-		<div class = "course_block">
+		<div class = "course_block {{ 'current' if term == current_term }}">
 			<p class = "text-large">{{ term_session.title() ~ ' ' ~ term_year }}</p>
 			<ul class="courses_by_term">
 				{% for course in courses %}
