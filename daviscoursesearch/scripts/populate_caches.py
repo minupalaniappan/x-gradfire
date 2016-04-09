@@ -14,9 +14,8 @@ def populate_instructor_query_cache():
     names = cur.fetchall()
     for name in names:
         name = name[0].lower()
-        print(name)
-        instructors_for_query(name, CURRENT_TERM) # full name
-        instructors_for_query(name.split()[-1], CURRENT_TERM) # last name
+        instructors_for_query(name) # full name
+        instructors_for_query(name.split()[-1]) # last name
 
 def populate_course_query_cache():
     cur = conn.cursor()
