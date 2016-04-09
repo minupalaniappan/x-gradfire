@@ -12,6 +12,7 @@ from ..common.config import secret_key, remember_me_expiration, intercom_secret_
 from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
+from itertools import chain
 import json
 import urllib.parse
 import math
@@ -321,17 +322,20 @@ def search():
     request_args['q'] = request_args['q'].lower()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request_args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
-    if len(instructors) == 1 and not instructors[0][2]:
+    instructors = instructors_for_query(request_args.get('q'))
+    if len(instructors) == 1:
         return redirect(url_for('instructor', instructor_id=instructors[0][0]))
     for idx, instructor_detail in enumerate(instructors):
-        instr_id, name, teaching_relevant_term = instructor_detail
-        instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
+        instr_id, name = instructor_detail
+        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
     fall_back = True
     if request.args.get('term_year'):
         fall_back = False # Don't automatically produce alternate results if a specific term
                           # is queried.
     courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=fall_back)
+    all_sections = list(chain(*[course['sections'] for course in courses]))
+    instructors = [(instr_id, name, any(section['instructor_id'] == instr_id for section in all_sections), url) for instr_id, name, url in instructors]
+    instructors =  sorted(instructors, key=lambda instr: instr[2], reverse=True)
     term_year, term_month = (int(request.args.get('term_year', 0)), int(request.args.get('term_month', 0)))
 
     if courses:
@@ -352,6 +356,7 @@ def search():
             prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
             context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
             context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
+
 
     return render_template('results.html',
         request_args=request_args,

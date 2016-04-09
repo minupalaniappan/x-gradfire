@@ -144,7 +144,7 @@ def subject_candidates_for_keywords(keywords, tokens):
 # 30000 derived from select 3 * count(distinct component) from (select regexp_split_to_table(name, ' ') from instructors) as tmp(component);
 # from populate_caches script, est. 3
 @redis_lru(capacity=30000)
-def instructors_for_query(query, term=None):
+def instructors_for_query(query):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
@@ -152,12 +152,8 @@ def instructors_for_query(query, term=None):
   if not keywords:
     return []
 
-  if not term:
-    term = const.ACTIVE_TERM
-
   cur = db_conn.cursor()
-  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count,
-      EXISTS (SELECT true FROM courses WHERE term_year = %s AND term_month = %s AND instructor_id = instructors_split.id)
+  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count
     FROM
       (SELECT id, name, name_components FROM instructors WHERE %s && name_components)
     AS instructors_split
@@ -166,25 +162,24 @@ def instructors_for_query(query, term=None):
     WHERE EXISTS (SELECT 1 FROM courses WHERE courses.instructor_id = instructors_split.id
       AND courses.term_year >= %s AND courses.term_month >= %s)
     GROUP BY instructors_split.id, name
-    ORDER BY matched_kw_count DESC;""", (*term, keywords, keywords, *const.LOWEST_TERM))
+    ORDER BY matched_kw_count DESC;""", (keywords, keywords, *const.LOWEST_TERM))
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
     return []
   max_count = instructors_and_count[0][2]
   has_top_choice = False
 
-  for instr_id, name, count, teaching_relevant_term  in instructors_and_count:
+  for instr_id, name, count  in instructors_and_count:
     if count < max_count:
       has_top_choice = True
       break
 
   if has_top_choice:
-    instr_id, name, _, teaching_relevant_term = instructors_and_count[0]
-    return [(instr_id, name, teaching_relevant_term)]
+    instr_id, name, _ = instructors_and_count[0]
+    return [(instr_id, name)]
   else:
-    instructor_list = [(instr_id, name, teaching_relevant_term) for instr_id, name, count, teaching_relevant_term in instructors_and_count]
-    # Primary sort: teaching relevant term,  secondary: alphabetical
-    return sorted(sorted(instructor_list, key=lambda instr: instr[1]), key=lambda instr: instr[2], reverse=True)
+    instructor_list = [(instr_id, name) for instr_id, name, count in instructors_and_count]
+    return sorted(instructor_list, key=lambda instr: instr[1])
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
