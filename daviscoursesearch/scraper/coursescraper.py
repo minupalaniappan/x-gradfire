@@ -111,7 +111,8 @@ def _course_fields_from_obj(course):
         'ge_areas': course.ge_areas,
         'waitlist_length': course.wl_length,
         'updated': datetime.now(),
-        'registrar_removed': False
+        'registrar_removed': False,
+        'from_transcript': False
     }
 
     if isinstance(course.units, tuple):
