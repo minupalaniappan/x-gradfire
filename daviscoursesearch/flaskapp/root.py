@@ -379,9 +379,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     term_month=None
     try:
         term_month = const.TERM_MONTH_BY_SESSION[term_session]
-    except IndexError:
-        # TODO return 400 bad req
-        pass
+    except KeyError:
+        return redirect('/search?q={}+{}'.format(subject, number))
 
     context = template_context(term_year=term_year, term_month=term_month)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
