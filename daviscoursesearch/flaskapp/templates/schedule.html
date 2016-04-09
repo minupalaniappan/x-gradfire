@@ -7,51 +7,7 @@
     window.ADDED_COURSES = {{ added_courses['json'] | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
-  </script>
-  <p class = "header-medium pad">Your schedule</p>
-  <div class = "all_document_wrapper">
-    <div class = "document_wrapper" id = "onMobileShow">
-      <div class = "blockContainer">
-        <button id = 'daybcwd'>Backward</button>
-        <button id = 'dayfwd'>Forward</button>
-      </div>
-      <table class = "day_template">
-        <tr>
-          <th id = 'dayInsert'></th>
-        </tr>
-      </table>
-      <div id = 'table-scroll'>
-        <table class="day_table_on_mobile" id= 'M'>
-        </table>
-      </div>
-      <div id = 'table-scroll'>
-        <table class="day_table_on_mobile" id= 'T'>
-        </table>
-      </div>
-      <div id = 'table-scroll'>
-        <table class="day_table_on_mobile" id= 'W'>
-        </table>
-      </div>
-      <div id = 'table-scroll'>
-        <table class="day_table_on_mobile" id= 'R'>
-        </table>
-      </div>
-      <div id = 'table-scroll'>
-        <table class="day_table_on_mobile" id= 'F'>
-        </table>
-      </div>
-    </div>
-  <div class = "document_wrapper" id ="onMobileHideSchedule">
-    <table id="day_table">
-        <tr class="days_row">
-              <th></th>
-              {% for day in schedule_days %}
-                <th class = "text-medium">{{ day }}</th>
-              {% endfor %}
-        </tr>
-      </table>
-    <script type="text/javascript">
-      if(window.ADDED_COURSES['json'] === '{}') {
+    if(window.ADDED_COURSES['json'] === '{}') {
         $('#day_table').remove();
         var textContainer = document.getElementById('schedule_content');
         var scheduleText = document.getElementsByClassName('header-medium pad');
@@ -61,8 +17,30 @@
         scheduleTextDetail.className = 'text-medium center_text';
         textContainer.appendChild(scheduleTextDetail);
         $('.document_wrapper').remove();
-      }
-    </script>
+    }
+  </script>
+  <p class = "header-medium pad">Your schedule</p>
+  <div class = "all_document_wrapper">
+    <div class = "document_wrapper" id = "onMobileShow">
+      <div class = "blockContainer">
+        <button id = 'quarterbcwd'>Backward</button>
+        <button id = 'quarterfwd'>Forward</button>
+      </div>
+      <table class = "day_template">
+        <tr>
+          <th id = 'quarterInsert'></th>
+        </tr>
+      </table>
+    </div>
+  <div class = "document_wrapper" id ="onMobileHideSchedule">
+    <table id="day_table">
+      <tr class="days_row">
+        <th></th>
+          {% for day in schedule_days %}
+          <th class = "text-medium">{{ day }}</th>
+          {% endfor %}
+      </tr>
+    </table>
     <div id="table-scroll">
       <table id="schedule_table" class = "text-large"></table>
     </div>

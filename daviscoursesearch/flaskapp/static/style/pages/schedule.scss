@@ -81,7 +81,7 @@ $schedule-cell-padding: 10px;
   overflow:auto;
   margin-top:1px;
 }
-#schedule_table, #day_table {
+#schedule_table, .day_table {
   width: 500px;
   th {
     width: 16.67%;
@@ -232,13 +232,19 @@ $schedule-cell-padding: 10px;
       }
       #onMobileShow {
         display: block;
-        #dayInsert {
+        .quarterInsert {
           font-size: 54px;
           padding: 10px 0px 10px 0px;
           color: $uc-dark-header;
           font-family: Semibold;
         }
-        #daybcwd, #dayfwd {
+        .dayInsert {
+          font-size: 54px;
+          padding: 10px 0px 10px 0px;
+          color: $uc-dark-header;
+          font-family: Semibold;
+        }
+        #quarterbcwd, #quarterfwd {
           display: inline-block;
           border: none;
           background-color: $uc-ultra-light;

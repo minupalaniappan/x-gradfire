@@ -1007,65 +1007,50 @@ var DCS = {
     }
   },
   schedule: {
-    handleToggleButtons: function (sections) {
-      var days = [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday'
+    /*handleToggleButtons: function (sections) {
+      var quarters = [
+        'SPR',
+        'SUM1',
+        'SUM2',
+        'FAL',
       ];
-      var forward = document.getElementById('dayfwd');
-      var backward = document.getElementById('daybcwd');
-      var dayInsertContainer = document.getElementById('dayInsert');
+      var forward = document.getElementById('quarterfwd');
+      var backward = document.getElementById('quarterbcwd');
+      var quarterInsertContainer = document.getElementsByClassName('quarterInsert');
       forward.addEventListener("click", function(){
-        var idx = dayInsertContainer.getAttribute("dayIndex");
+        var idx = quarterInsertContainer.getAttribute("quarterIndex");
         idx = parseInt(idx);
-        $('#dayInsert').empty();
+        $('#quarterInsert').empty();
         if((idx+1) > 4) {
-          var dayToAppend = document.createTextNode(String(days[0]));
-          dayInsertContainer.appendChild(dayToAppend);
-          dayInsertContainer.setAttribute("dayIndex", 0);
-          DCS.schedule.hideOtherDayDivs(0);
+          var quarterToAppend = document.createTextNode(String(quarters[0]));
+          quarterInsertContainer.appendChild(quarterToAppend);
+          quarterInsertContainer.setAttribute("quarterIndex", 0);
         } else {
-          var dayToAppend = document.createTextNode(String(days[idx+1]));
-          dayInsertContainer.appendChild(dayToAppend);
-          dayInsertContainer.setAttribute("dayIndex", idx+1);
-          DCS.schedule.hideOtherDayDivs(++idx);
+          var quarterToAppend = document.createTextNode(String(quarters[idx+1]));
+          quarterInsertContainer.appendChild(quarterToAppend);
+          quarterInsertContainer.setAttribute("quarterIndex", idx+1);
         }
       });
       backward.addEventListener("click", function(){
-        var idx = dayInsertContainer.getAttribute("dayIndex");
+        var idx = quarterInsertContainer.getAttribute("quarterIndex");
         idx = parseInt(idx);
-        $('#dayInsert').empty();
+        $('#quarterInsert').empty();
         if(idx == 0) {
-          var dayToAppend = document.createTextNode(String(days[4]));
-          dayInsertContainer.setAttribute("dayIndex", 4);
-          dayInsertContainer.appendChild(dayToAppend);
-          DCS.schedule.hideOtherDayDivs(4);
+          var quarterToAppend = document.createTextNode(String(days[4]));
+          quarterInsertContainer.setAttribute("quarterIndex", 4);
+          quarterInsertContainer.appendChild(quarterToAppend);
         } else if (idx == 1) {
-          var dayToAppend = document.createTextNode(String(days[0]));
-          dayInsertContainer.appendChild(dayToAppend);
-          dayInsertContainer.setAttribute("dayIndex", 0);
-          DCS.schedule.hideOtherDayDivs(0);
+          var quarterToAppend = document.createTextNode(String(days[0]));
+          quarterInsertContainer.appendChild(quarterToAppend);
+          quarterInsertContainer.setAttribute("quarterIndex", 0);
         } else {
-          var dayToAppend = document.createTextNode(String(days[idx-1]));
-          dayInsertContainer.appendChild(dayToAppend);
-          dayInsertContainer.setAttribute("dayIndex", idx-1);
-          DCS.schedule.hideOtherDayDivs(--idx);
-
+          var quarterToAppend = document.createTextNode(String(days[idx-1]));
+          quarterInsertContainer.appendChild(quarterToAppend);
+          quarterInsertContainer.setAttribute("quarterIndex", idx-1);
         }
 
       });
-    },
-    regenerateMobileScheduleBlocks: function (index, sections) {
-      for (var i = 0; i < 5; i++) {
-        if (i != index) {
-          DCS.schedule.populateMobileSchedule(i, sections);
-        }
-      }
-      DCS.schedule.populateMobileSchedule(index, sections);
-    },
+    },*/
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
         var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));
@@ -1572,91 +1557,76 @@ var DCS = {
         }
       }.bind(this));
     },
-    hideOtherDayDivs: function(idNotToHide) {
-      var days = ['M', 'T', 'W', 'R', 'F'];
-      var DOMelemToShow = document.getElementById(days[idNotToHide]);
-      DOMelemToShow.parentNode.style.display = 'block';
-      for (var i = 0; i < days.length; i++) {
-        var DOMelem = document.getElementById(days[i]);
-        if (i !== idNotToHide) {
-          DOMelem.parentNode.style.display = 'none';
-        }
-      }
-    },
-    populateMobileSchedule: function(index, sections_by_time_and_day) {
-      var dayID = '';
+    regenerateMobileScheduleBlocks: function (index, sections) {
+      var quarterID = '';
       var longName = '';
       switch (index) {
         case 0:
-          dayID = 'M';
-          longName = 'Monday';
-          this.hideOtherDayDivs(0);
+          quarterID = 'SPR';
+          longName = 'Spring 2016';
           break;
         case 1:
-          dayID = 'T';
-          longName = 'Tuesday';
-          this.hideOtherDayDivs(1);
-
+          quarterID = 'SUM1';
+          longName = 'Summer 2016 Pt. 1';
           break;
         case 2:
-          dayID = 'W';
-          longName = 'Wednesday';
-          this.hideOtherDayDivs(2);
-
+          quarterID = 'SUM2';
+          longName = 'Summer 2016 Pt. 2';
           break;
         case 3:
-          dayID = 'R';
-          longName = 'Thursday';
-          this.hideOtherDayDivs(3);
-
-          break;
-        case 4:
-          dayID = 'F';
-          longName = 'Friday';
-          this.hideOtherDayDivs(4);
+          quarterID = 'FAL';
+          longName = 'Fall 2016';
           break;
         default:
           break;
       }
-      var dayInsertContainer = document.getElementById('dayInsert');
-      $('#dayInsert').empty();
-      if (!index) {
-        var initTextForDay = document.createTextNode('Monday');
-        dayInsertContainer.setAttribute("dayIndex", 0);
-        dayInsertContainer.appendChild(initTextForDay);
-      } else {
-        var initTextForDay = document.createTextNode(longName);
-        dayInsertContainer.setAttribute("dayIndex", index);
-        dayInsertContainer.appendChild(initTextForDay);
-      }
-      var day_table = document.getElementById(dayID);
-      var row_count = day_table['rows'].length;
-      for(var i = 0; i < row_count; i++) {
-        day_table.deleteRow(0);
-      }
-      Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
-        var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
-        var time_str = sections_by_time_and_day[time]['time_frmt'];
-        var rowDay = document.createElement('tr');
-        day_table.appendChild(rowDay);
-        var time_cell_for_day = document.createElement('td');
-        time_cell_for_day.className = 'time_cell';
-        if(time % (2*window.PERIOD_MINUTES) == 0) {
-          time_cell_for_day.textContent = time_str;
+      var quarterInsertContainer = document.getElementById('quarterInsert');
+      $('#quarterInsert').empty();
+      var initQuarterForDay = document.createTextNode(longName);
+      quarterInsertContainer.setAttribute("quarterIndex", index);
+      quarterInsertContainer.appendChild(initQuarterForDay);
+      var quarter_container = document.createElement('div');
+      var mobileContainer = document.getElementById('onMobileShow');
+      quarter_container.id = quarterID;
+      mobileContainer.appendChild(quarter_container);
+      DCS.schedule.populateMobileSchedule(quarter_container, sections);
+    },
+    populateMobileSchedule: function(container, sections_by_time_and_day) {
+      for (var p = 0; p < window.DAYS.length; p++) {
+        var titleOfDay = document.createElement('p');
+        titleOfDay.textContent = window.DAYS[p];
+        var day_table = document.createElement('table');
+        day_table.id = p;
+        day_table.className ='day_table';
+        container.appendChild(day_table);
+        var row_count = day_table['rows'].length;
+        for(var i = 0; i < row_count; i++) {
+          day_table.deleteRow(0);
         }
-        rowDay.appendChild(time_cell_for_day);
-        row_height_for_day = $(time_cell_for_day).outerHeight();
-        var single_meetings_container = document.createElement('div');
-        single_meetings_container.className = 'meetings_container';
-        var single_meeting_cell = document.createElement('td');
-        single_meeting_cell.className = 'meeting_cell';
-        single_meeting_cell.appendChild(single_meetings_container);
-        rowDay.appendChild(single_meeting_cell);
-        var local_meeting_per_day = sections_by_day[window.DAYS[index]]['sections'];
-        this.addMeetingsToContainer(single_meetings_container, window.DAYS[index], local_meeting_per_day, row_height_for_day);
-
-      }.bind(this));
-
+        Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
+          var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
+          var time_str = sections_by_time_and_day[time]['time_frmt'];
+          var rowDay = document.createElement('tr');
+          day_table.appendChild(rowDay);
+          var time_cell_for_day = document.createElement('td');
+          time_cell_for_day.className = 'time_cell';
+          if(time % (2*window.PERIOD_MINUTES) == 0) {
+            time_cell_for_day.textContent = time_str;
+          }
+          rowDay.appendChild(time_cell_for_day);
+          row_height_for_day = $(time_cell_for_day).outerHeight();
+          var single_meetings_container = document.createElement('div');
+          single_meetings_container.className = 'meetings_container';
+          var single_meeting_cell = document.createElement('td');
+          single_meeting_cell.className = 'meeting_cell';
+          single_meeting_cell.appendChild(single_meetings_container);
+          rowDay.appendChild(single_meeting_cell);
+          var local_meeting_per_day = sections_by_day[window.DAYS[p]]['sections'];
+          this.addMeetingsToContainer(single_meetings_container, window.DAYS[p], local_meeting_per_day, row_height_for_day);
+        }.bind(this));
+        container.appendChild(titleOfDay);
+        container.appendChild(day_table);
+      }
     },
     populateSchedule: function(index, sections_by_time_and_day) {
       this.populateDesktopSchedule(sections_by_time_and_day);
@@ -1673,15 +1643,15 @@ var DCS = {
     },
     /*  COME HERE  */
     _init: function() {
-        this.PERIOD_MINUTES = window.PERIOD_MINUTES;
-        this.added_sections = [];
-        for(var section_id in window.ADDED_COURSES['sections']) {
-          this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
-        }
+      this.PERIOD_MINUTES = window.PERIOD_MINUTES;
+      this.added_sections = [];
+      for(var section_id in window.ADDED_COURSES['sections']) {
+        this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
+      }
       if(this.added_sections.length) {
         this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
         this.populateSchedule(0, this.sections_by_time_and_day);
-        this.handleToggleButtons(this.sections_by_time_and_day);
+        //this.handleToggleButtons(this.sections_by_time_and_day);
         this.buildListOfClasses(this.added_sections);
         for(var i = 0; i < this.added_sections.length; i++) {
           this.uniqueIdentifier(this.added_sections[i]['id'])
