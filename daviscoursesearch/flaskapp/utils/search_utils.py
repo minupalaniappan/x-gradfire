@@ -141,7 +141,9 @@ def subject_candidates_for_keywords(keywords, tokens):
   else:
     return [], []
 
-@redis_lru()
+# 30000 derived from select 3 * count(distinct component) from (select regexp_split_to_table(name, ' ') from instructors) as tmp(component);
+# from populate_caches script, est. 3
+@redis_lru(capacity=30000)
 def instructors_for_query(query, term=None):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
@@ -150,7 +152,7 @@ def instructors_for_query(query, term=None):
   if not keywords:
     return []
 
-  if not term[0]:
+  if not term:
     term = const.ACTIVE_TERM
 
   cur = db_conn.cursor()
@@ -168,12 +170,11 @@ def instructors_for_query(query, term=None):
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
     return []
-
   max_count = instructors_and_count[0][2]
   has_top_choice = False
 
   for instr_id, name, count, teaching_relevant_term  in instructors_and_count:
-    if count < max_count and teaching_relevant_term:
+    if count < max_count:
       has_top_choice = True
       break
 
@@ -246,7 +247,7 @@ def add_major_requirements_to_search(course_query, user_id):
       AND sgp.is_complete = false
       AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),)
 
-@redis_lru()
+@redis_lru(slice=slice(2))
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:

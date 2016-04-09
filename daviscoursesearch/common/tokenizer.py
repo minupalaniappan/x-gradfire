@@ -43,7 +43,6 @@ def tokenize(keywords):
     tokens += tokenize_fulltext(keywords)
 
     resolve_token_conflicts(tokens)
-    print([str(_) for _ in tokens])
     return tokens
 
 def resolve_token_conflicts(tokens):
@@ -243,7 +242,6 @@ def match_term_month_fulltext(keywords):
 def match_course_fulltext(keywords):
     for kw1, kw2 in window(keywords, n=2):
         number_token = match_course_number(kw2, starting_with_subject=False)
-        print(kw1, kw2, number_token)
         if kw1.upper() in const.SUBJECTS and number_token:
             subject_token = Token(token_type='subject_code', keywords=(kw1,), normalized_value=kw1.upper())
             return [subject_token, number_token]

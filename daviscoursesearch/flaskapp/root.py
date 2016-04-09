@@ -318,9 +318,12 @@ def search():
     if not request.args.get('q'):
         return redirect(url_for('home'))
     request_args = request.args.to_dict()
+    request_args['q'] = request_args['q'].lower()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request.args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
+    instructors = instructors_for_query(request_args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
+    if len(instructors) == 1 and not instructors[0][2]:
+        return redirect(url_for('instructor', instructor_id=instructors[0][0]))
     for idx, instructor_detail in enumerate(instructors):
         instr_id, name, teaching_relevant_term = instructor_detail
         instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
