@@ -1,7 +1,9 @@
 from itertools import islice
 from functools import wraps
 from ...common import constants as const
+from ...common import logging
 from .db_utils import redis_conn
+import redis
 import re
 import time
 import pickle
@@ -130,7 +132,11 @@ def redis_lru(capacity=5000, slice=slice(None)):
         cache_miss = "lru:miss:%s" % (func.__name__,)
 
         def add(key, value):
-            eject()
+            try:
+                eject()
+            except redis.exceptions.ResponseError as e:
+                logging.exception_logger.exception('Redis response error')
+                return value
             redis_conn.incr(cache_miss)
             redis_conn.hset(cache_vals, key, pickle.dumps(value))
             redis_conn.zadd(cache_keys, 0, key)

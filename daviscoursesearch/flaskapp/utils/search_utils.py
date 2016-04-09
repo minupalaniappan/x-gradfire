@@ -3,7 +3,7 @@ from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
-from .utils import previous_term, split_and_strip_nonalpha, redis_lru
+from .utils import previous_term, split_and_strip_nonalpha, redis_lru, timeit
 from ...common import config
 from collections import OrderedDict
 from itertools import chain
@@ -144,6 +144,7 @@ def subject_candidates_for_keywords(keywords, tokens):
 # 30000 derived from select 3 * count(distinct component) from (select regexp_split_to_table(name, ' ') from instructors) as tmp(component);
 # from populate_caches script, est. 3
 @redis_lru(capacity=30000)
+@timeit
 def instructors_for_query(query):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
@@ -243,6 +244,7 @@ def add_major_requirements_to_search(course_query, user_id):
       AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),)
 
 @redis_lru(slice=slice(2))
+@timeit
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:
