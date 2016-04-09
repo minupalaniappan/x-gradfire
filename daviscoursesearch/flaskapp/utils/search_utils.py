@@ -229,6 +229,24 @@ DISABLED_TOKEN_TYPES_BY_REQUEST_ARG = {
   'term_month': 'term_month'
 }
 
+def personalize_sql_query_for_search(course_query, request_args, user_meta):
+  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  course_query = course_query.merge(personalized_filter_query)
+  return course_query
+
+def add_major_requirements_to_search(course_query, user_id):
+  course_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
+  course_query.joins += (
+    ('JOIN', """students ON students.id = %s""", user_id),
+    ('LEFT JOIN', """majors_required_courses mrc ON
+      ARRAY[mrc.major_id] <@ students.major_ids AND
+      courses.subject = mrc.subject AND
+      courses.number = mrc.number""",),
+    ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
+      AND sgp.is_complete = false
+      AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),)
+
+@redis_lru()
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:
@@ -247,29 +265,18 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   filter_sql_query, ordering = _course_query_for_filters(request_args)
   sql_query = filter_sql_query.merge(keyword_sql_query)
   if user_meta:
-    personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
-    sql_query = sql_query.merge(personalized_filter_query)
+    sql_query = personalize_sql_query_for_search(sql_query, request_args, user_meta)
 
   if sql_query == CourseQuery():
     return []
+
+  if user_meta:
+    add_major_requirements_to_search(sql_query, user_meta['id'])
   sql_query.order_by = ['subject', 'number', 'title']
   term = term_for_search(tokens, request_args)
   add_enrollment_aggregates(sql_query, *term)
 
-  if user_meta:
-    sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
-    sql_query.joins += (
-      ('JOIN', """students ON students.id = %s""", user_meta['id']),
-      ('LEFT JOIN', """majors_required_courses mrc ON
-        ARRAY[mrc.major_id] <@ students.major_ids AND
-        courses.subject = mrc.subject AND
-        courses.number = mrc.number""",),
-      ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
-        AND sgp.is_complete = false
-        AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
-
   sql_query.where_conditions += (('from_transcript = false',),)
-  print(sql_query.sql_and_values())
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
