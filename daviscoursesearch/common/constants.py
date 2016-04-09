@@ -283,6 +283,11 @@ TERM_SESSION_BY_MONTH = {
 TERM_MONTH_BY_SESSION = {v: k for k, v in TERM_SESSION_BY_MONTH.items()}
 
 SEARCH_TERM_MONTH_BY_KWS = [
+    ('ss 1', 5),
+    ('ss special', 6),
+    ('ss 2', 7),
+    ('ss1', 5),
+    ('ss2', 7),
     ('summer session 1', 5),
     ('summer special', 6),
     ('summer session 2', 7),
