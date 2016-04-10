@@ -1007,7 +1007,7 @@ var DCS = {
     }
   },
   schedule: {
-    /*handleToggleButtons: function (sections) {
+    handleToggleButtons: function (sections) {
       var quarters = [
         'SPR',
         'SUM1',
@@ -1016,12 +1016,12 @@ var DCS = {
       ];
       var forward = document.getElementById('quarterfwd');
       var backward = document.getElementById('quarterbcwd');
-      var quarterInsertContainer = document.getElementsByClassName('quarterInsert');
+      var quarterInsertContainer = document.getElementById('quarterInsert');
       forward.addEventListener("click", function(){
         var idx = quarterInsertContainer.getAttribute("quarterIndex");
         idx = parseInt(idx);
         $('#quarterInsert').empty();
-        if((idx+1) > 4) {
+        if((idx+1) > 3) {
           var quarterToAppend = document.createTextNode(String(quarters[0]));
           quarterInsertContainer.appendChild(quarterToAppend);
           quarterInsertContainer.setAttribute("quarterIndex", 0);
@@ -1050,7 +1050,7 @@ var DCS = {
         }
 
       });
-    },*/
+    },
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
         var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));
@@ -1447,28 +1447,45 @@ var DCS = {
           return item.id;
         }).indexOf(previous);
         removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
-        if(courseContainer.childNodes[0]) {
+        $("[courseID=" + previous + "]").attr("courseID", current);
+        /*if(courseContainer.childNodes[0]) {
           courseContainer.removeChild(courseContainer.childNodes[0]);
           DCS.schedule.highlightClass(0, document.getElementById("uniqueFlagger"));
           $("[courseID=" + previous + "]").attr("courseID", current);
-        }
+        }*/
         var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
-        var dayInsertId = document.getElementById('dayInsert');
-        var indexOfDayInsertId = dayInsert.getAttribute('dayindex');
-        indexOfDayInsertId = parseInt(indexOfDayInsertId);
-        DCS.schedule.regenerateMobileScheduleBlocks(indexOfDayInsertId, sectionList);
+        var quarterInsertID = document.getElementById('quarterInsert');
+        var quarterSpecificID = quarterInsertID.getAttribute('quarterindex');
+        quarterSpecificID = parseInt(quarterSpecificID);
+        DCS.schedule.populateSchedule(quarterSpecificID, sectionList);
       });
     },
     onMeetingClick: function(e) {
-      var section_id = parseInt(e.target.parentNode.dataset.section_id);
+      var section_id;
+      if(e.target.className === 'meeting_section') {
+        section_id = parseInt(e.target.parentNode.dataset.section_id);
+      } else {
+        section_id = parseInt(e.target.childNodes[0].dataset.section_id);
+      }
       var section = this.findCourseById(DCS.schedule.added_sections, section_id);
-      DCS.schedule.highlightClass(section_id, document.getElementById("uniqueFlagger"));
+      DCS.schedule.highlightClass(section_id, section, document.getElementById("uniqueFlagger"));
       var courseContainer = document.getElementById("coursedetail");
       if(courseContainer.childNodes[0] && courseContainer.childNodes[0].id !== 'uniqueFlagger')
         courseContainer.removeChild(courseContainer.childNodes[0]);
-      var courseDetailContainer = this.constructDetailCard(section);
-      courseContainer.insertBefore((this.constructConflictDropDownOnDetailCard(section, courseDetailContainer)), courseContainer.childNodes[0]);
       this.listenerForChangedClass(courseContainer);
+    },
+    highlightClass: function(courseID, section, container) {
+      $('#coursewrapper').empty();
+      var courseDetailContainer = this.constructDetailCard(section);
+      this.constructConflictDropDownOnDetailCard(section, courseDetailContainer);
+      for (var i = 1; i < container.childNodes.length; i++) {
+        container.childNodes[i].style.backgroundColor = "";
+      }
+      if (courseID) {
+        var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
+        SelectedElement.style.backgroundColor = "#C4F0FF";
+        SelectedElement.appendChild(courseDetailContainer);
+      }
     },
     chooseMeetingColor: function (meeting) {
       /* choose the color of the meeting container */
@@ -1507,7 +1524,7 @@ var DCS = {
         var meetingMeta = document.createElement('div');
         meetingMeta.className = 'meeting_metadata';
         meetingMeta.dataset.section_id = section['id'];
-        meetingMeta.addEventListener('click', this.onMeetingClick.bind(this));
+        meetingDiv.addEventListener('click', this.onMeetingClick.bind(this));
         meetingDiv.appendChild(meetingMeta);
         var meetingSection = document.createElement('p');
         meetingSection.className = 'meeting_section';
@@ -1582,22 +1599,27 @@ var DCS = {
       }
       var quarterInsertContainer = document.getElementById('quarterInsert');
       $('#quarterInsert').empty();
+      if(document.getElementsByClassName('bigBlockForQuarter')[0]) {
+        $('.bigBlockForQuarter').empty();
+      }
       var initQuarterForDay = document.createTextNode(longName);
       quarterInsertContainer.setAttribute("quarterIndex", index);
       quarterInsertContainer.appendChild(initQuarterForDay);
       var quarter_container = document.createElement('div');
       var mobileContainer = document.getElementById('onMobileShow');
       quarter_container.id = quarterID;
+      quarter_container.className = 'bigBlockForQuarter';
       mobileContainer.appendChild(quarter_container);
       DCS.schedule.populateMobileSchedule(quarter_container, sections);
     },
     populateMobileSchedule: function(container, sections_by_time_and_day) {
       for (var p = 0; p < window.DAYS.length; p++) {
         var titleOfDay = document.createElement('p');
+        titleOfDay.className = 'dayHeader';
         titleOfDay.textContent = window.DAYS[p];
         var day_table = document.createElement('table');
         day_table.id = p;
-        day_table.className ='day_table';
+        day_table.className ='day_table day_table_on_mobile';
         container.appendChild(day_table);
         var row_count = day_table['rows'].length;
         for(var i = 0; i < row_count; i++) {
@@ -1625,21 +1647,25 @@ var DCS = {
           this.addMeetingsToContainer(single_meetings_container, window.DAYS[p], local_meeting_per_day, row_height_for_day);
         }.bind(this));
         container.appendChild(titleOfDay);
-        container.appendChild(day_table);
+        var meetingCells = day_table.getElementsByClassName('meetings_container');
+        var innerHTMLdiv = false;
+        for (var z = 0; z < meetingCells.length; z++) {
+          if(meetingCells[z].innerHTML !== "") {
+            innerHTMLdiv = true;
+          }
+        }
+        if (innerHTMLdiv) {
+          container.appendChild(day_table);
+        } else {
+          day_table.style.display = 'none';
+          titleOfDay.textContent += ' no classes this day';
+          titleOfDay.style.backgroundColor = 'green';
+        }
       }
     },
     populateSchedule: function(index, sections_by_time_and_day) {
       this.populateDesktopSchedule(sections_by_time_and_day);
       this.regenerateMobileScheduleBlocks(index, sections_by_time_and_day);
-    },
-    highlightClass: function(courseID, container) {
-      for (var i = 1; i < container.childNodes.length; i++) {
-        container.childNodes[i].style.backgroundColor = "";
-      }
-      if (courseID) {
-        var SelectedElement = $("[courseID=" + courseID + "]").get()[0];
-        SelectedElement.style.backgroundColor = "#C4F0FF";
-      }
     },
     /*  COME HERE  */
     _init: function() {
@@ -1651,7 +1677,7 @@ var DCS = {
       if(this.added_sections.length) {
         this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
         this.populateSchedule(0, this.sections_by_time_and_day);
-        //this.handleToggleButtons(this.sections_by_time_and_day);
+        this.handleToggleButtons(this.sections_by_time_and_day);
         this.buildListOfClasses(this.added_sections);
         for(var i = 0; i < this.added_sections.length; i++) {
           this.uniqueIdentifier(this.added_sections[i]['id'])

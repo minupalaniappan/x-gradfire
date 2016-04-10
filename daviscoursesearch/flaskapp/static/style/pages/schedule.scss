@@ -105,7 +105,7 @@ $schedule-cell-padding: 10px;
 
   .time_cell {
     height: 30px;
-    width: 10.5%;
+    width: 1.5%;
     text-align: right;
     font-weight: 900;
     font-size: 12px;
@@ -214,6 +214,13 @@ $schedule-cell-padding: 10px;
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
+    .dayHeader {
+      background-color: gray;
+      color: white;
+      width: 94%;
+      font-family: Semibold;
+      font-size: 25px;
+    }
     .document_wrapper {
       float: none;
       #schedule_table, #day_table {
@@ -224,6 +231,7 @@ $schedule-cell-padding: 10px;
       }
     }
     .all_document_wrapper {
+      width: auto;
       #onMobileHideSchedule {
         display: none;
       }
@@ -250,7 +258,7 @@ $schedule-cell-padding: 10px;
           background-color: $uc-ultra-light;
           border: 1px solid $uc-dark-header;
           padding: 10px 5px 10px 5px;
-          font-size: 25px;
+          font-size: 15px;
           font-family: Semibold;
           border-radius: 2px;
           margin-bottom: 25px;
@@ -259,10 +267,16 @@ $schedule-cell-padding: 10px;
         .blockContainer {
           display: block;
           margin: 0 auto;
-          width: 1000px;
+          width: auto;
         }
       }
+      .day_table {
+        width: 900px;
+      }
       .day_table_on_mobile {
+        tr {
+          width: 100%;
+        }
         th {
           width: 16.67%;
           padding: 5px 0px 5px 0px;

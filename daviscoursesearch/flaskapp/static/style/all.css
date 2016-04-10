@@ -2005,7 +2005,7 @@ select.major_select {
     border-left: none; }
   #schedule_table .time_cell, .day_table .time_cell {
     height: 30px;
-    width: 10.5%;
+    width: 1.5%;
     text-align: right;
     font-weight: 900;
     font-size: 12px;
@@ -2054,6 +2054,13 @@ select.major_select {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  .dayHeader {
+    background-color: gray;
+    color: white;
+    width: 94%;
+    font-family: Semibold;
+    font-size: 25px; }
+
   .document_wrapper {
     float: none; }
     .document_wrapper #schedule_table, .document_wrapper #day_table {
@@ -2061,82 +2068,88 @@ select.major_select {
     .document_wrapper #table-scroll {
       width: 900px; }
 
-  .all_document_wrapper #onMobileHideSchedule {
-    display: none; }
-  .all_document_wrapper .overhead_container {
+  .all_document_wrapper {
     width: auto; }
-  .all_document_wrapper #onMobileShow {
-    display: block; }
-    .all_document_wrapper #onMobileShow .quarterInsert {
-      font-size: 54px;
-      padding: 10px 0px 10px 0px;
-      color: #6E6E6E;
-      font-family: Semibold; }
-    .all_document_wrapper #onMobileShow .dayInsert {
-      font-size: 54px;
-      padding: 10px 0px 10px 0px;
-      color: #6E6E6E;
-      font-family: Semibold; }
-    .all_document_wrapper #onMobileShow #quarterbcwd, .all_document_wrapper #onMobileShow #quarterfwd {
-      display: inline-block;
-      border: none;
-      background-color: #fafafa;
-      border: 1px solid #6E6E6E;
-      padding: 10px 5px 10px 5px;
-      font-size: 25px;
-      font-family: Semibold;
-      border-radius: 2px;
-      margin-bottom: 25px;
-      width: 45%; }
-    .all_document_wrapper #onMobileShow .blockContainer {
-      display: block;
-      margin: 0 auto;
-      width: 1000px; }
-  .all_document_wrapper .day_table_on_mobile th {
-    width: 16.67%;
-    padding: 5px 0px 5px 0px; }
-  .all_document_wrapper .day_table_on_mobile .days_row th {
-    font-weight: 900;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    color: #4A4A4A; }
-  .all_document_wrapper .day_table_on_mobile th:first-child {
-    width: 10%; }
-  .all_document_wrapper .day_table_on_mobile th:nth-child(2) {
-    width: 16.7%;
-    border-left: none; }
-  .all_document_wrapper .day_table_on_mobile .time_cell {
-    height: 60px;
-    width: 1%;
-    font-weight: 900;
-    font-size: 12px;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    color: #4A4A4A; }
-  .all_document_wrapper .day_table_on_mobile .meeting_cell {
-    z-index: -1;
-    padding: 0;
-    font-size: 13px;
-    box-sizing: border-box;
-    width: 16.7%;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6; }
-    .all_document_wrapper .day_table_on_mobile .meeting_cell .meetings_container {
-      position: relative; }
-    .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting {
-      background-color: rgba(90, 163, 232, 0.1);
-      border: 2px solid #5AA3E8;
-      z-index: 2;
-      position: absolute;
-      width: 100%;
+    .all_document_wrapper #onMobileHideSchedule {
+      display: none; }
+    .all_document_wrapper .overhead_container {
+      width: auto; }
+    .all_document_wrapper #onMobileShow {
+      display: block; }
+      .all_document_wrapper #onMobileShow .quarterInsert {
+        font-size: 54px;
+        padding: 10px 0px 10px 0px;
+        color: #6E6E6E;
+        font-family: Semibold; }
+      .all_document_wrapper #onMobileShow .dayInsert {
+        font-size: 54px;
+        padding: 10px 0px 10px 0px;
+        color: #6E6E6E;
+        font-family: Semibold; }
+      .all_document_wrapper #onMobileShow #quarterbcwd, .all_document_wrapper #onMobileShow #quarterfwd {
+        display: inline-block;
+        border: none;
+        background-color: #fafafa;
+        border: 1px solid #6E6E6E;
+        padding: 10px 5px 10px 5px;
+        font-size: 15px;
+        font-family: Semibold;
+        border-radius: 2px;
+        margin-bottom: 25px;
+        width: 45%; }
+      .all_document_wrapper #onMobileShow .blockContainer {
+        display: block;
+        margin: 0 auto;
+        width: auto; }
+    .all_document_wrapper .day_table {
+      width: 900px; }
+    .all_document_wrapper .day_table_on_mobile tr {
+      width: 100%; }
+    .all_document_wrapper .day_table_on_mobile th {
+      width: 16.67%;
+      padding: 5px 0px 5px 0px; }
+    .all_document_wrapper .day_table_on_mobile .days_row th {
+      font-weight: 900;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6;
+      color: #4A4A4A; }
+    .all_document_wrapper .day_table_on_mobile th:first-child {
+      width: 10%; }
+    .all_document_wrapper .day_table_on_mobile th:nth-child(2) {
+      width: 16.7%;
+      border-left: none; }
+    .all_document_wrapper .day_table_on_mobile .time_cell {
+      height: 60px;
+      width: 1%;
+      font-weight: 900;
+      font-size: 12px;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6;
+      color: #4A4A4A; }
+    .all_document_wrapper .day_table_on_mobile .meeting_cell {
+      z-index: -1;
+      padding: 0;
+      font-size: 13px;
       box-sizing: border-box;
-      border-radius: 1px; }
-      .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata {
-        text-align: center;
-        cursor: pointer; }
-        .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata .meeting_section {
-          font-family: Regular;
-          font-size: 35px; }
+      width: 16.7%;
+      background-color: #F7F7F7;
+      border: 1px solid #D6D6D6; }
+      .all_document_wrapper .day_table_on_mobile .meeting_cell .meetings_container {
+        position: relative; }
+      .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting {
+        background-color: rgba(90, 163, 232, 0.1);
+        border: 2px solid #5AA3E8;
+        z-index: 2;
+        position: absolute;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 1px; }
+        .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata {
+          text-align: center;
+          cursor: pointer; }
+          .all_document_wrapper .day_table_on_mobile .meeting_cell .meeting .meeting_metadata .meeting_section {
+            font-family: Regular;
+            font-size: 35px; }
 
   #schedule_table tr:nth-child(2n+1) {
     border-bottom: dotted #B5B5B5; }
