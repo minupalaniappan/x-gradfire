@@ -1,6 +1,5 @@
-from ...common.constants import VALID_SESSIONS
 from .db_utils import conn as db_conn
-from .utils import unique_everseen
+from .utils import unique_everseen, redis_lru
 from itertools import groupby
 
 def instructor_name_for_id(id):
@@ -12,6 +11,7 @@ def instructor_name_for_id(id):
     return 'TBA'
 
 from .course_utils import get_courses_by_instructor_id
+@redis_lru()
 def courses_taught_by_term(instructor_id):
 	courses = get_courses_by_instructor_id(instructor_id)
 	courses = sorted(courses, key=lambda course: (course['term_year'], course['term_month']))

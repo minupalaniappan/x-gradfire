@@ -1,5 +1,6 @@
 from . import config
 from io import StringIO
+import json
 import logging
 import os
 import sys
@@ -11,6 +12,12 @@ exception_logger.setLevel(logging.ERROR)
 exception_log_file = os.path.join(config.logging_dir, config.exception_log_file)
 exception_log_handler = logging.FileHandler(exception_log_file)
 exception_logger.addHandler(exception_log_handler)
+
+js_exception_logger = logging.getLogger(__name__)
+js_exception_logger.setLevel(logging.ERROR)
+js_exception_log_file = os.path.join(config.logging_dir, config.js_exception_log_file)
+js_exception_log_handler = logging.FileHandler(js_exception_log_file)
+js_exception_log_handler = js_exception_logger.addHandler(js_exception_log_handler)
 
 from slackclient import SlackClient
 sc = SlackClient(config.slack_api_token)
@@ -26,3 +33,15 @@ def slack_log_exception():
     channel=config.slack_exception_channel,
     text=exception_text,
     username='discourse')
+
+def log_js_exception(message, url, linecol):
+    exception_json = json.dumps({
+        'message': message,
+        'url': url,
+        'linecol': linecol
+    })
+    js_exception_logger.error(exception_json)
+    sc.api_call("chat.postMessage",
+        channel=config.slack_exception_channel,
+        text=exception_json,
+        username='discourse')

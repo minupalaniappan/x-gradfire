@@ -24,7 +24,7 @@ def url_for_section(section):
     title=title)
 
 def get_courses_by_instructor_id(instr_id):
-  valid_term_months = ','.join([str(month) for month in const.VALID_SESSIONS.keys()])
+  valid_term_months = ','.join([str(month) for month in const.TERM_SESSION_BY_MONTH.keys()])
   cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
   return course_query(*cq.sql_and_values())
 
@@ -344,7 +344,7 @@ def enrollment_samples_for_course(term_year, term_month, subject, number):
 
 def previous_term(term_year, term_month):
   term_month = int(term_month)
-  session_numbers = list(const.VALID_SESSIONS.keys())
+  session_numbers = list(const.TERM_SESSION_BY_MONTH.keys())
   idx = session_numbers.index(term_month)
   previous_session = session_numbers[idx - 1]
 
@@ -381,11 +381,12 @@ def add_enrollment_to_course(course):
   if previous_enrollment_samples:
     course['historical_enrollment'] = {
       'term_year': previous_year,
-      'session': const.VALID_SESSIONS[previous_month],
+      'session': const.PRETTY_SESSION_BY_MONTH[previous_month],
       'samples': previous_enrollment_samples}
   else:
     course['historical_enrollment'] = []
 
+@utils.redis_lru()
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
@@ -418,7 +419,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
       'title_url_component': title}
 
     course['latest_offering'] = {
-      'session': const.TERM_SESSION_BY_MONTH[latest_term_offered[1]].title(),
+      'session': const.PRETTY_SESSION_BY_MONTH[latest_term_offered[1]],
       'term_year': latest_term_offered[0],
       'url': url_for_section(latest_course)
     }

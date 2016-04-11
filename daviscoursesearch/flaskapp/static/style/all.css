@@ -914,9 +914,13 @@ footer {
     #results_content #results #results_header {
       margin: 0 0px 2px 0px;
       padding: 0px 0px 10px 0px; }
-    #results_content #results a img {
-      width: 17px;
+    #results_content #results .term_nav {
       float: right; }
+      #results_content #results .term_nav .session {
+        line-height: 20px; }
+      #results_content #results .term_nav img {
+        width: 17px;
+        vertical-align: middle; }
   #results_content #results_list > li:first-child {
     margin-top: 10px; }
   #results_content #results_list > li {
@@ -1419,7 +1423,7 @@ footer {
     .courses_block .course_block a:hover {
       text-decoration: underline; }
 
-.courses_block .course_block:first-child {
+.courses_block .current {
   border: 2px solid #5AA3E8;
   width: 444px; }
 

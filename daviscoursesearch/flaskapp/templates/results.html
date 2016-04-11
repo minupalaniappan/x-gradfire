@@ -66,13 +66,14 @@
 	<section id="results">
 			<p id="results_header" class="text-medium">
 				Results for <span class="text-medium">{{ request.args.get('q') }}</span>
-				{% if courses %}
+				{% if next_term_link or prev_term_link %}
 					<span class="text-small"> ({{ term_session ~ ' ' ~ term_year }})</span>
 					{% if next_term_link %}
-						<a href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
+						<a class="term_nav" href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
 					{% endif %}
+
 					{% if prev_term_link %}
-						<a href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
+						<a class="term_nav" href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
 					{% endif %}
 				{% endif %}
 			</p>

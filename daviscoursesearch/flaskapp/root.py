@@ -11,7 +11,8 @@ from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
-from ..common.logging import exception_logger, slack_log_exception
+from ..common.logging import exception_logger, slack_log_exception, log_js_exception
+from itertools import chain
 import json
 import urllib.parse
 import math
@@ -30,7 +31,7 @@ def handle_exception(error):
         'url': request.url,
         'user_id': session.get('user_id')
     }
-    if config.host == '0.0.0.0':
+    if config.db_name == 'dcs_dev':
         slack_log_exception()
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
@@ -97,11 +98,11 @@ def template_context(user_meta=None, term_year=None, term_month=None):
     return {
             'added_courses': added_courses,
             'user_meta': user_meta,
-            'sessions': const.VALID_SESSIONS,
+            'sessions': const.TERM_SESSION_BY_MONTH,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
-            'term_session': const.TERM_SESSION_BY_MONTH[session['term_month']].title()
+            'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']]
         }
 
 @app.route("/")
@@ -318,31 +319,44 @@ def search():
     if not request.args.get('q'):
         return redirect(url_for('home'))
     request_args = request.args.to_dict()
+    request_args['q'] = request_args['q'].lower()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request.args.get('q'), (request.args.get('term_year'), request.args.get('term_month')))
+    instructors = instructors_for_query(request_args.get('q'))
+    if len(instructors) == 1:
+        return redirect(url_for('instructor', instructor_id=instructors[0][0]))
     for idx, instructor_detail in enumerate(instructors):
-        instr_id, name, teaching_relevant_term = instructor_detail
-        instructors[idx] = (instr_id, name, teaching_relevant_term, url_for('instructor', instructor_id=instr_id))
-    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors)
-    term_year, term_month = (None, None)
+        instr_id, name = instructor_detail
+        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
+    fall_back = True
+    if request.args.get('term_year'):
+        fall_back = False # Don't automatically produce alternate results if a specific term
+                          # is queried.
+    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=fall_back)
+    all_sections = list(chain(*[course['sections'] for course in courses]))
+    instructors = [(instr_id, name, any(section['instructor_id'] == instr_id for section in all_sections), url) for instr_id, name, url in instructors]
+    instructors =  sorted(instructors, key=lambda instr: instr[2], reverse=True)
+    term_year, term_month = (int(request.args.get('term_year', 0)), int(request.args.get('term_month', 0)))
 
     if courses:
         term_year = courses[0]['term_year']
         term_month = courses[0]['term_month']
+
     if len(courses) == 1 and not instructors:
         return redirect(courses[0]['url'])
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
-
     if term_year and term_month:
-        if (term_year, term_month) != const.ACTIVE_TERM:
+        if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
+            context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
             context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
         if (term_year, term_month) != const.LOWEST_TERM:
             prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
+            context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
             context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
+
 
     return render_template('results.html',
         request_args=request_args,
@@ -355,7 +369,7 @@ def search():
 def course_url_for_section(section):
     return url_for('course',
         term_year=section['term_year'],
-        term_session=const.VALID_SESSIONS[section['term_month']],
+        term_session=const.TERM_SESSION_BY_MONTH[section['term_month']],
         subject=section['subject'],
         number=section['number'])
 
@@ -365,9 +379,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     term_month=None
     try:
         term_month = const.TERM_MONTH_BY_SESSION[term_session]
-    except IndexError:
-        # TODO return 400 bad req
-        pass
+    except KeyError:
+        return redirect('/search?q={}+{}'.format(subject, number))
 
     context = template_context(term_year=term_year, term_month=term_month)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
@@ -401,7 +414,11 @@ def instructor(instructor_id=None):
         'earliest_year': earliest_term[0],
         'earliest_session': earliest_term[1]
     }
-    return render_template('instructor.html', instructor=instructor, courses_by_term=courses, term_session_by_month=const.TERM_SESSION_BY_MONTH, **template_context())
+    return render_template('instructor.html', instructor=instructor,
+        courses_by_term=courses,
+        term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
+        current_term=const.CURRENT_TERM,
+        **template_context())
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
@@ -417,6 +434,14 @@ def del_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
     del_course_for_student(user_id, course_id)
+    return '1'
+
+@app.route('/api/log_error', methods=['POST'])
+def log_error():
+    err_message = request.form['message']
+    url = request.form['url']
+    linecol = request.form['linecol']
+    log_js_exception(err_message, url, linecol)
     return '1'
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
@@ -492,7 +517,7 @@ def sitemap():
 
     return render_template('sitemap.html',
         terms=term_range,
-        term_sessions_by_month=const.TERM_SESSION_BY_MONTH,
+        term_sessions_by_month=const.PRETTY_SESSION_BY_MONTH,
         **template_context())
 
 @app.route('/subjects/<int:term_year>/<term_session>')

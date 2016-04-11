@@ -3,7 +3,7 @@ from ...common.tokenizer import tokenize
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates
 from .db_utils import conn as db_conn
-from .utils import previous_term, split_and_strip_nonalpha
+from .utils import previous_term, split_and_strip_nonalpha, redis_lru, timeit
 from ...common import config
 from collections import OrderedDict
 from itertools import chain
@@ -31,8 +31,6 @@ def _course_query_for_search(search_query, tokens, instructors):
 
   query = CourseQuery()
   ordering = list()
-  for token in tokens:
-    query = query.merge(TokenQueries.query_for_token(token))
 
   if instructors:
     query = query.merge(_course_query_for_instructors(instructors))
@@ -143,7 +141,11 @@ def subject_candidates_for_keywords(keywords, tokens):
   else:
     return [], []
 
-def instructors_for_query(query, term=None):
+# 30000 derived from select 3 * count(distinct component) from (select regexp_split_to_table(name, ' ') from instructors) as tmp(component);
+# from populate_caches script, est. 3
+@redis_lru(capacity=30000)
+@timeit
+def instructors_for_query(query):
   """
   Returns list of tuple (id, name) for each instructor whose name shares a keyword with the query
   """
@@ -151,12 +153,8 @@ def instructors_for_query(query, term=None):
   if not keywords:
     return []
 
-  if not term[0]:
-    term = const.ACTIVE_TERM
-
   cur = db_conn.cursor()
-  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count,
-      EXISTS (SELECT true FROM courses WHERE term_year = %s AND term_month = %s AND instructor_id = instructors_split.id)
+  cur.execute("""SELECT instructors_split.id, name, COUNT(keywords.word) matched_kw_count
     FROM
       (SELECT id, name, name_components FROM instructors WHERE %s && name_components)
     AS instructors_split
@@ -165,26 +163,24 @@ def instructors_for_query(query, term=None):
     WHERE EXISTS (SELECT 1 FROM courses WHERE courses.instructor_id = instructors_split.id
       AND courses.term_year >= %s AND courses.term_month >= %s)
     GROUP BY instructors_split.id, name
-    ORDER BY matched_kw_count DESC;""", (*term, keywords, keywords, *const.LOWEST_TERM))
+    ORDER BY matched_kw_count DESC;""", (keywords, keywords, *const.LOWEST_TERM))
   instructors_and_count = cur.fetchall()
   if not instructors_and_count:
     return []
-
   max_count = instructors_and_count[0][2]
   has_top_choice = False
 
-  for instr_id, name, count, teaching_relevant_term  in instructors_and_count:
-    if count < max_count and teaching_relevant_term:
+  for instr_id, name, count  in instructors_and_count:
+    if count < max_count:
       has_top_choice = True
       break
 
   if has_top_choice:
-    instr_id, name, _, teaching_relevant_term = instructors_and_count[0]
-    return [(instr_id, name, teaching_relevant_term)]
+    instr_id, name, _ = instructors_and_count[0]
+    return [(instr_id, name)]
   else:
-    instructor_list = [(instr_id, name, teaching_relevant_term) for instr_id, name, count, teaching_relevant_term in instructors_and_count]
-    # Primary sort: teaching relevant term,  secondary: alphabetical
-    return sorted(sorted(instructor_list, key=lambda instr: instr[1]), key=lambda instr: instr[2], reverse=True)
+    instructor_list = [(instr_id, name) for instr_id, name, count in instructors_and_count]
+    return sorted(instructor_list, key=lambda instr: instr[1])
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
@@ -207,19 +203,49 @@ def _course_query_for_instructors(instructors):
     )
 
 def term_for_search(tokens, request_args):
+  year, month = const.ACTIVE_TERM
+
   try:
     year = int(next(token.normalized_value for token in tokens if token.type == 'term_year'))
+  except StopIteration:
+    pass
+  try:
     month = int(next(token.normalized_value for token in tokens if token.type == 'term_month'))
-    return (year, month)
   except StopIteration:
     pass
 
   if 'term_year' in request_args and 'term_month' in request_args:
     return (int(request_args['term_year']), int(request_args['term_month']))
+  else:
+    return (year, month)
 
-  return const.ACTIVE_TERM
+# Request arguments supercede query tokens.
+# This mapping looks redundant now, but is in place for explicitness and expected future additions.
+DISABLED_TOKEN_TYPES_BY_REQUEST_ARG = {
+  'term_year': 'term_year',
+  'term_month': 'term_month'
+}
 
-def courses_and_sections_for_search(request_args, user_meta, instructors, page=1):
+def personalize_sql_query_for_search(course_query, request_args, user_meta):
+  personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
+  course_query = course_query.merge(personalized_filter_query)
+  return course_query
+
+def add_major_requirements_to_search(course_query, user_id):
+  course_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
+  course_query.joins += (
+    ('JOIN', """students ON students.id = %s""", user_id),
+    ('LEFT JOIN', """majors_required_courses mrc ON
+      ARRAY[mrc.major_id] <@ students.major_ids AND
+      courses.subject = mrc.subject AND
+      courses.number = mrc.number""",),
+    ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
+      AND sgp.is_complete = false
+      AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),)
+
+@redis_lru(slice=slice(2))
+@timeit
+def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:
     return [], []
@@ -227,30 +253,26 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
   tokens = tokenize(query)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
+  for arg, value in request_args.items():
+    disabled_token_type = DISABLED_TOKEN_TYPES_BY_REQUEST_ARG.get(arg)
+    if disabled_token_type:
+      tokens = [token for token in tokens if token.type != disabled_token_type]
+
+  for token in tokens:
+    keyword_sql_query = keyword_sql_query.merge(TokenQueries.query_for_token(token))
   filter_sql_query, ordering = _course_query_for_filters(request_args)
   sql_query = filter_sql_query.merge(keyword_sql_query)
-
   if user_meta:
-    personalized_filter_query = _course_query_for_personalized_filters(request_args, user_meta)
-    sql_query = sql_query.merge(personalized_filter_query)
+    sql_query = personalize_sql_query_for_search(sql_query, request_args, user_meta)
 
   if sql_query == CourseQuery():
     return []
+
+  if user_meta:
+    add_major_requirements_to_search(sql_query, user_meta['id'])
   sql_query.order_by = ['subject', 'number', 'title']
   term = term_for_search(tokens, request_args)
   add_enrollment_aggregates(sql_query, *term)
-
-  if user_meta:
-    sql_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
-    sql_query.joins += (
-      ('JOIN', """students ON students.id = %s""", user_meta['id']),
-      ('LEFT JOIN', """majors_required_courses mrc ON
-        ARRAY[mrc.major_id] <@ students.major_ids AND
-        courses.subject = mrc.subject AND
-        courses.number = mrc.number""",),
-      ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
-        AND sgp.is_complete = false
-        AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_meta['id']),)
 
   sql_query.where_conditions += (('from_transcript = false',),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
@@ -260,7 +282,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, page=1
       courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
 
   # look up to two terms backwards if 0 results
-  if (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
+  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
     and not any(token.type == 'term_year' or token.type == 'term_month' for token in tokens)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)

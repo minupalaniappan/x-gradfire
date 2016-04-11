@@ -3,16 +3,19 @@ from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 
 COURSES_PER_PAGE = 15
+MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
 ACTIVE_TERM = (2016, 3) # default term for search
 CURRENT_TERM = (2016, 3) # term for courses currently being taught
 LOWEST_TERM = (2008, 1)
 
-VALID_SESSIONS = [
-    (1, 'winter'),
-    (3, 'spring'),
-    (10, 'fall')
-]
-VALID_SESSIONS = OrderedDict(VALID_SESSIONS)
+PRETTY_SESSION_BY_MONTH = {
+    1: 'Winter',
+    3: 'Spring',
+    5: 'Summer Session 1',
+    6: 'Summer Special',
+    7: 'Summer Session 2',
+    10: 'Fall'
+}
 
 SUBJECTS = ['AAS', 'ABG', 'ABI', 'ABS', 'ABT', 'ACC', 'AED', 'AGC', 'AGE', 'AGR', 'AHI', 'AMR', 'AMS', 'ANB', 'ANE', 'ANG', 'ANS', 'ANT', 'APC', 'ARB', 'ARE', 'ART', 'ASA', 'ASE', 'AST', 'ATM', 'AVS', 'BCB', 'BCM', 'BIM', 'BIS', 'BIT', 'BMB', 'BPH', 'BPT', 'BST', 'CAN', 'CAR', 'CDB', 'CEL', 'CGS', 'CHA', 'CHE', 'CHI', 'CHN', 'CLA', 'CLH', 'CLR', 'CMH', 'CMN', 'CNE', 'CNS', 'COM', 'CPS', 'CRD', 'CRI', 'CRO', 'CSM', 'CST', 'CTS', 'DAN', 'DEB', 'DER', 'DES', 'DRA', 'DVM', 'EAD', 'EAE', 'EAL', 'EAP', 'EAS', 'EBS', 'ECH', 'ECI', 'ECL', 'ECM', 'ECN', 'ECS', 'EDO', 'EDU', 'EEC', 'EJS', 'EME', 'EMR', 'EMS', 'ENG', 'ENH', 'ENL', 'ENM', 'ENP', 'ENT', 'EPI', 'EPP', 'ERS', 'ESM', 'ESP', 'EST', 'ETX', 'EVE', 'EXB', 'EXS', 'FAP', 'FMS', 'FOR', 'FPS', 'FRE', 'FRS', 'FSM', 'FST', 'GAS', 'GDB', 'GEL', 'GEO', 'GER', 'GGG', 'GMD', 'GRK', 'HDE', 'HEB', 'HIN', 'HIS', 'HMR', 'HNR', 'HON', 'HPH', 'HPS', 'HRT', 'HUM', 'HUN', 'HYD', 'IAD', 'ICL', 'IDI', 'IMD', 'IMM', 'IPM', 'IRE', 'IST', 'ITA', 'JPN', 'JST', 'LAH', 'LAT', 'LAW', 'LDA', 'LIN', 'MAE', 'MAT', 'MCB', 'MCP', 'MDI', 'MDS', 'MGB', 'MGP', 'MGT', 'MHI', 'MIB', 'MIC', 'MMI', 'MPH', 'MPM', 'MPS', 'MSA', 'MSC', 'MST', 'MUS', 'NAC', 'NAS', 'NCM', 'NEM', 'NEP', 'NEU', 'NGG', 'NPB', 'NRS', 'NSC', 'NSU', 'NUB', 'NUT', 'OBG', 'OEH', 'OPT', 'OSU', 'OTO', 'PAS', 'PBG', 'PBI', 'PED', 'PFS', 'PGG', 'PHA', 'PHE', 'PHI', 'PHR', 'PHY', 'PLB', 'PLP', 'PLS', 'PMD', 'PMI', 'PMR', 'POL', 'POM', 'POR', 'PPP', 'PSC', 'PSU', 'PSY', 'PTX', 'PUL', 'RAL', 'RDI', 'REL', 'RMT', 'RNU', 'RON', 'RST', 'RUS', 'SAF', 'SAS', 'SOC', 'SPA', 'SPH', 'SSC', 'STA', 'STH', 'STP', 'STS', 'SUR', 'TCS', 'TSK', 'TTP', 'TXC', 'URD', 'URO', 'UWP', 'VCR', 'VEN', 'VET', 'VMB', 'VMD', 'VME', 'VSR', 'WFB', 'WFC', 'WLD', 'WMS']
 
@@ -268,21 +271,32 @@ SUBJECT_CODES_BY_NAME = {
 
 CONJUNCTIONS = ['and']
 
-TERM_MONTH_BY_SESSION = {
-    'fall': 10,
-    'summer': 5,
-    'spring': 3,
-    'winter': 1
-}
-
 TERM_SESSION_BY_MONTH = {
     1: 'winter',
     3: 'spring',
-    5: 'summer',
-    6: 'summer',
-    7: 'summer',
+    5: 'summer-1',
+    6: 'summer-special',
+    7: 'summer-2',
     10: 'fall'
 }
+
+TERM_MONTH_BY_SESSION = {v: k for k, v in TERM_SESSION_BY_MONTH.items()}
+
+SEARCH_TERM_MONTH_BY_KWS = [
+    ('ss 1', 5),
+    ('ss special', 6),
+    ('ss 2', 7),
+    ('ss1', 5),
+    ('ss2', 7),
+    ('summer session 1', 5),
+    ('summer special', 6),
+    ('summer session 2', 7),
+    ('summer 1', 5),
+    ('summer special', 6),
+    ('summer 2', 7),
+    ('summer', 5) # just 'summer' will default to summer session 1; order matters for this one
+]
+SEARCH_TERM_MONTH_BY_KWS = OrderedDict(SEARCH_TERM_MONTH_BY_KWS)
 
 MEETING_DAYS_BY_CHAR = {
     'M': 'monday',
