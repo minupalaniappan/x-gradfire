@@ -85,7 +85,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_month'] = int(session.get('term_month'))
 
     user_id = session.get('user_id', 0)
-    added_courses = added_courses_for_student(user_id, session['term_year'], session['term_month'])
+    added_courses = added_courses_for_student(user_id)
 
     if not user_meta:
         user_meta = user_meta_by_id(user_id)
@@ -102,7 +102,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
-            'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']]
+            'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
+            'current_term': const.CURRENT_TERM
         }
 
 @app.route("/")
@@ -495,18 +496,22 @@ def paginate_link(page):
 @auth_required
 def schedule():
     context = template_context()
+    for section_id, section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
+        alt_sections = alternative_sections_for_course(section)
 
-    for course in context['added_courses']['sections'].values():
-        alt_sections = alternative_sections_for_course(course)
-        alt_sections = [stringify_course_for_json(section) for section in alt_sections]
-        course['alt_sections'] = alt_sections
-        for meeting in course['meetings']:
+        section['alt_sections'] = [stringify_course_for_json(alt_section)
+            for alt_section in alt_sections]
+        for meeting in section['meetings']:
             meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
-    context['added_courses']['json'] = json.dumps(stringify_course_for_json(context['added_courses'])).replace("'", "\\'")
+    # can't json encode tuple term key; use term code
+    sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
+    sections_without_tuple_key = [(term, [(section_id, stringify_course_for_json(section)) for section_id, section in sections])
+            for term, sections in sections_without_tuple_key]
+
+    context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
-    section_list = context['added_courses']['sections'].values()
 
     return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), **context)
 

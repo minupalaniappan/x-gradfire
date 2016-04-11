@@ -1,6 +1,8 @@
 import base64
+from collections import OrderedDict
 from datetime import datetime
 from email.utils import parseaddr
+from itertools import groupby
 import hmac, hashlib
 import json
 import os
@@ -178,17 +180,22 @@ def verify_login(email, password):
     return False
   return verify_login_with_id(user_id, password)
 
-def added_courses_for_student(user_id, term_year, term_month):
+def added_courses_for_student(user_id):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
-    where_conditions=(('term_year = %s', term_year), ('term_month = %s', term_month)))
+      where_conditions=[('term_year >= %s', const.CURRENT_TERM[0]), ('term_month >= %s', const.CURRENT_TERM[1])])
 
   query = query.merge(meetings_course_query())
-
   sections = sections_for_query(*query.sql_and_values())
-  sections_by_id = {section['id']: normalize_section_meetings(section) for section in sections}
-  sections_by_id_stringified = {sec_id: stringify_course_for_json(section) for sec_id, section in sections_by_id.items()}
 
-  return {'sections': sections_by_id, 'json': json.dumps(sections_by_id_stringified).replace("'", "\\'")}
+  sections_by_id = {section['id']: normalize_section_meetings(section) for section in sections}
+  sections_sorted_by_term = sorted(sections_by_id.items(), key=lambda section: (section[1]['term_year'], section[1]['term_month']))
+  sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section[1]['term_year'], section[1]['term_month']))
+  sections_by_term = [(term, list(sections)) for term, sections in sections_by_term]
+  sections_by_term_stringified = [(term, [(section_id, stringify_course_for_json(section)) for section_id, section in sections])
+    for term, sections in sections_by_term]
+  sections_by_term = OrderedDict(sections_by_term)
+
+  return {'sections': sections_by_term, 'json': json.dumps(sections_by_term_stringified).replace("'", "\\'")}
 
 def add_course_for_student(user_id, course_id):
   cur = db_conn.cursor()

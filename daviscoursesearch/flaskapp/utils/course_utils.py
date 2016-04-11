@@ -3,6 +3,7 @@ from .db_utils import conn as db_conn
 from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
+from ...common import logging
 from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
@@ -31,10 +32,10 @@ def get_courses_by_instructor_id(instr_id):
 from .instructor_utils import instructor_name_for_id
 
 def stringify_course_for_json(course):
-  # 2015-10-26T07:46:36.611Z
   for key, value in course.items():
     if isinstance(value, datetime):
       date = value
+      # Iso 8601
       course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
     elif isinstance(value, list):
       for item in value:
@@ -147,8 +148,8 @@ def sections_for_query(query, *args, **kwargs):
       del section['prerequisite_tree']
     try:
       section['url'] = url_for_section(section)
-    except RuntimeError:
-      pass
+    except RuntimeError as e:
+      logging.exception_logger.exception('Non-fatal exception assigning url to section id {}'.format(section['id']))
 
   return sections
 
