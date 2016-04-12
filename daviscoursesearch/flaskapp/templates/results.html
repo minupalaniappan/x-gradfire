@@ -79,10 +79,22 @@
 			</div>
 		</section>
 		<section id="results">
-				{% if instructors %}
-					<p id = "instructor_total" class = "text-large">{{ instructors | length }} instructors</p>
-				{% endif %}
-					<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
+				<div class = 'topResults'>
+					<div>
+						{% if instructors %}
+						<p id = "instructor_total" class = "text-large">{{ instructors | length }} instructors</p>
+						{% endif %}
+						<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
+					</div>
+					<div id = 'floatedRight'>
+						<select class = 'sortSelect'>
+							<option value="volvo">Popularity</option>
+						    <option value="saab">Grades</option>
+						    <option value="mercedes">Seats Filled</option>
+						    <option value="audi">CRN</option>
+						</select>
+					</div>
+				</div>
 				<ul id="results_list">
 					{% for id, name, teaching_relevant_term, url in instructors %}
 					<li>

@@ -857,6 +857,12 @@ footer {
     vertical-align: middle;
     position: relative;
     width: 24.5%; }
+    @media screen and (min-width: 607px) and (max-width: 800px) {
+      #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
+        width: 23.5%; } }
+    @media screen and (min-width: 300px) and (max-width: 607px) {
+      #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
+        width: 21.5%; } }
     #results_content #toggleContent #fwd img, #results_content #toggleContent #bwd img {
       position: absolute;
       left: 50%;
@@ -872,11 +878,20 @@ footer {
       line-height: 80px; }
   #results_content #toggleContent #fwd > p {
     margin-right: 80px; }
+    @media screen and (min-width: 300px) and (max-width: 607px) {
+      #results_content #toggleContent #fwd > p {
+        margin-right: 50px; } }
   #results_content #toggleContent #bwd > p {
     margin-left: 80px; }
+    @media screen and (min-width: 300px) and (max-width: 607px) {
+      #results_content #toggleContent #bwd > p {
+        margin-left: 50px; } }
   #results_content #toggleContent #content {
     line-height: 80px;
     width: 50%; }
+    @media screen and (min-width: 600px) and (max-width: 800px) {
+      #results_content #toggleContent #content {
+        width: 50%; } }
     #results_content #toggleContent #content span {
       font-family: Bold;
       color: #2E2E2E;
@@ -885,11 +900,27 @@ footer {
   width: 1000px;
   margin: 0 auto;
   padding-top: 20px; }
+  @media screen and (min-width: 845px) and (max-width: 980px) {
+    #results_content #searchContent {
+      width: 845px; } }
+  @media screen and (min-width: 600px) and (max-width: 844px) {
+    #results_content #searchContent {
+      width: 600px; } }
+  @media screen and (min-width: 400px) and (max-width: 599px) {
+    #results_content #searchContent {
+      width: 400px; } }
   #results_content #searchContent #filters {
     display: inline-block;
     width: 250px;
     padding-right: 30px;
     clear: left; }
+    @media screen and (min-width: 600px) and (max-width: 980px) {
+      #results_content #searchContent #filters {
+        width: 150px;
+        padding-right: 10px; } }
+    @media screen and (min-width: 400px) and (max-width: 599px) {
+      #results_content #searchContent #filters {
+        display: none; } }
     #results_content #searchContent #filters .inlineOnMobile {
       padding: 10px 0px 10px 0px; }
       #results_content #searchContent #filters .inlineOnMobile .filter {
@@ -908,6 +939,32 @@ footer {
   display: inline-block;
   vertical-align: top;
   width: 695px; }
+  #results_content #results .topResults {
+    display: block;
+    padding: 5px 0px 5px 0px; }
+    #results_content #results .topResults div {
+      height: 30px;
+      display: inline-block;
+      vertical-align: middle; }
+      #results_content #results .topResults div .sortSelect {
+        width: 150px;
+        height: 35px;
+        background-color: #EBEBEB;
+        border: 1px solid #D1D1D1;
+        color: #6E6E6E;
+        font-family: Regular;
+        font-size: 16px; }
+    #results_content #results .topResults #floatedRight {
+      float: right; }
+  @media screen and (min-width: 845px) and (max-width: 980px) {
+    #results_content #results {
+      width: 670px; } }
+  @media screen and (min-width: 600px) and (max-width: 844px) {
+    #results_content #results {
+      width: 400px; } }
+  @media screen and (min-width: 400px) and (max-width: 599px) {
+    #results_content #results {
+      width: 400px; } }
   #results_content #results .text-large:hover {
     text-decoration: underline; }
   #results_content #results #results_header {
@@ -956,7 +1013,8 @@ footer {
 #page_results #results .text-medium {
   color: #B0B0B0; }
 #page_results #results .text-large {
-  color: #6E6E6E; }
+  color: #6E6E6E;
+  line-height: 30px; }
 #page_results #results .irrelevant_instructor {
   color: #B0B0B0; }
 #page_results #results .header-small {

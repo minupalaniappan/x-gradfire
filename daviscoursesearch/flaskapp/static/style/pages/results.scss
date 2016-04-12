@@ -17,6 +17,12 @@
       vertical-align: middle;
       position: relative;
       width: 24.5%;
+      @media screen and (min-width: 607px) and (max-width: 800px) {
+          width: 23.5%;
+      }
+      @media screen and (min-width: 300px) and (max-width: 607px) {
+          width: 21.5%;
+      }
       img {
         position: absolute;
         left: 50%;
@@ -35,14 +41,23 @@
     }
     #fwd > p {
       margin-right: 80px;
+      @media screen and (min-width: 300px) and (max-width: 607px) {
+          margin-right: 50px;
+      }
     }
     #bwd > p {
       margin-left: 80px;
+      @media screen and (min-width: 300px) and (max-width: 607px) {
+          margin-left: 50px;
+      }
     }
     #content {
       @extend .containers;
       line-height: 80px;
       width: 50%;
+      @media screen and (min-width: 600px) and (max-width: 800px) {
+          width: 50%;
+      }
       span {
         font-family: Bold;
         color: $uc-darkest;
@@ -52,6 +67,15 @@
   }
   #searchContent {
     width: 1000px;
+    @media screen and (min-width: 845px) and (max-width: 980px) {
+      width: 845px;
+    }
+    @media screen and (min-width: 600px) and (max-width: 844px) {
+      width: 600px;
+    }
+    @media screen and (min-width: 400px) and (max-width: 599px) {
+      width: 400px;
+    }
     margin: 0 auto;
     padding-top: 20px;
     #filters {
@@ -59,6 +83,13 @@
       width: 250px;
       padding-right: 30px;
       clear: left;
+      @media screen and (min-width: 600px) and (max-width: 980px) {
+        width: 150px;
+        padding-right: 10px;
+      }
+      @media screen and (min-width: 400px) and (max-width: 599px) {
+        display: none;
+      }
       .inlineOnMobile {
         padding: 10px 0px 10px 0px;
         .filter {
@@ -82,9 +113,39 @@
     }
   }
   #results {
+    .topResults {
+      display: block;
+      padding: 5px 0px 5px 0px;
+      div {
+        height: 30px;
+        display: inline-block;
+        .sortSelect {
+          width: 150px;
+          height: 35px;
+          background-color: $uc-light-sub;
+          border: 1px solid $uc-sub-light;
+          color: $uc-dark-header;
+          font-family: Regular;
+          font-size: 16px;
+        }
+        vertical-align: middle;
+      }
+      #floatedRight {
+        float: right;
+      }
+    }
     display: inline-block;
     vertical-align: top;
     width: 695px;
+    @media screen and (min-width: 845px) and (max-width: 980px) {
+      width: 670px;
+    }
+    @media screen and (min-width: 600px) and (max-width: 844px) {
+      width: 400px;
+    }
+    @media screen and (min-width: 400px) and (max-width: 599px) {
+      width: 400px;
+    }
     .text-large:hover{
       text-decoration: underline;
     }
@@ -153,6 +214,7 @@
     }
     .text-large {
       color: $uc-dark-header;
+      line-height: 30px;
     }
     .irrelevant_instructor {
       color: $uc-light-header;
