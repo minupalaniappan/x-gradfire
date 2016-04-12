@@ -325,9 +325,6 @@ body {
   padding-top: 5px;
   padding-bottom: 5px; }
 
-@media screen and (max-width: 1010px) {
-  #padded_content, #results_content {
-    padding-left: 10px; } }
 .center_text, #schedule_content .header-medium {
   text-align: center;
   margin: 0 auto; }
@@ -483,6 +480,7 @@ header {
     header #header_frame #headerElements, header #header_frame #branding, header #header_frame #search, header #header_frame #user_actions {
       line-height: 70px;
       vertical-align: middle;
+      display: inline-block;
       padding: 0px 20px 0px 20px; }
     header #header_frame #branding {
       border-right: 1px solid #EBEBEB; }
@@ -535,6 +533,7 @@ header {
       padding-right: 0px;
       float: right; }
       header #header_frame #user_actions .nav_bar p {
+        display: inline-block;
         padding: 0px 10px 0px 10px;
         border-left: 1px solid #EBEBEB;
         font-family: Semibold;
@@ -547,6 +546,11 @@ header {
           header #header_frame #user_actions .nav_bar p {
             font-size: 10px;
             padding: 0px 2px 0px 2px; } }
+      header #header_frame #user_actions .nav_bar img {
+        display: none;
+        width: 20px;
+        height: 20px;
+        vertical-align: middle; }
 
 footer {
   height: 2em;

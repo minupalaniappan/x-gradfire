@@ -54,11 +54,6 @@ body {
   padding-bottom: 5px;
 }
 
-@media screen and (max-width: $layout-width + $page-left-padding) {
-  #padded_content {
-    padding-left: $page-left-padding;
-  }
-}
 
 .center_text {
   text-align: center;
