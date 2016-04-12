@@ -1759,16 +1759,21 @@ var DCS = {
           return major_option['id'] == key;
         })[0];
 
-          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100));
+          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100), '', true, false);
       }
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];
           var url = DCS.common.searchUrlForText(name);
           url = url + '&ud=0';
-          this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url);
+          console.log(name);
+          if(name === 'Arts & Humanities' || name === 'Science & Engineering' || name === 'Social Sciences') {
+            this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, true);
+          } else {
+            this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, false);
+          }
       }
     },
-    buildProgressCard: function(units_min, units_completed, id, name, completion, url) {
+    buildProgressCard: function(units_min, units_completed, id, name, completion, url, majorBool, topBool) {
       var options = {
           //Boolean - Whether we should show a stroke on each segment
           segmentShowStroke : true,
@@ -1821,7 +1826,7 @@ var DCS = {
       var nameNoSpace = name.replace(/\s/g, '');
       var card_html =  "<div class = 'subject_card' data-ge="+ nameNoSpace +"><canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
-      if(url) {
+      if(url || url !== '') {
         card_html += '<a href="' + url + '">';
       }
       card_html += "<p class = 'header-medium' style='" + name_style + "'>"+ name +"</p>";
@@ -1839,7 +1844,15 @@ var DCS = {
         card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>";
       }
       card_html += "</div></div>";
-      $("#progress_card").append(card_html);
+      if(majorBool) {
+        $("#major_row").append(card_html);
+      } else {
+        if(topBool) {
+          $("#topical_breath_row").append(card_html);
+        } else {
+          $("#ext_ge_row").append(card_html);
+        }
+      }
       var ctx = $("#" + String(id)).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
     },

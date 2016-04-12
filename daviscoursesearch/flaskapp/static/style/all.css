@@ -1511,6 +1511,11 @@ footer {
       font-size: 20px;
       border-radius: 3px; }
 
+#progress_card section {
+  display: block;
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid #D1D1D1; }
+
 .dropdownDivider {
   padding: 5px 0px 5px 0px;
   border-bottom: 1px solid #EBEBEB; }

@@ -46,6 +46,13 @@
     }
   }
 }
+#progress_card {
+  section {
+    display: block;
+    padding: 10px 0px 10px 0px;
+    border-bottom: 1px solid $uc-sub-light;
+  }
+}
 
 .dropdownDivider {
   padding: 5px 0px 5px 0px;
