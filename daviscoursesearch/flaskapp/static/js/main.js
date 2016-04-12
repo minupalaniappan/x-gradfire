@@ -1,5 +1,8 @@
 var DCS = {
   common: {
+    termCodeFromArr: function(term) {
+      return term[0] + '' + term[1];
+    },
     refreshWithNewParam: function(key, value) {
       var params = DCS.common.getUrlParameters();
       params[key] = value;
@@ -1053,7 +1056,7 @@ var DCS = {
       }
       return false;
     },
-    uniqueIdentifier: function(sectionID) {
+    storeUniqueMeetingsInAltSections: function(sectionID) {
       var current_section = this.findCourseById(DCS.schedule.added_sections, sectionID);
       var altsections = current_section['alt_sections'];
       for(var idx in altsections) {
@@ -1658,22 +1661,26 @@ var DCS = {
       this.populateDesktopSchedule(sections_by_time_and_day);
       this.regenerateMobileScheduleBlocks(index, sections_by_time_and_day);
     },
+    setupScheduleForTerm: function(term) {
+      var term_code = DCS.common.termCodeFromArr(term);
+      var sections = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
+        return courses_by_term[0] == term_code;
+      })[1];
+
+      DCS.schedule.added_sections = sections;
+      this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(sections);
+      this.populateSchedule(0, this.sections_by_time_and_day);
+      this.handleToggleButtons(this.sections_by_time_and_day);
+      this.buildListOfClasses(sections);
+      for(var i = 0; i < sections.length; i++) {
+        this.storeUniqueMeetingsInAltSections(sections[i]['id'])
+      }
+    },
     /*  COME HERE  */
     _init: function() {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
-      for(var section_id in window.ADDED_COURSES['sections']) {
-        this.added_sections.push(window.ADDED_COURSES['sections'][section_id]);
-      }
-      if(this.added_sections.length) {
-        this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(this.added_sections);
-        this.populateSchedule(0, this.sections_by_time_and_day);
-        this.handleToggleButtons(this.sections_by_time_and_day);
-        this.buildListOfClasses(this.added_sections);
-        for(var i = 0; i < this.added_sections.length; i++) {
-          this.uniqueIdentifier(this.added_sections[i]['id'])
-        }
-      }
+      this.setupScheduleForTerm(window.CURRENT_TERM);
     }
   },
   profile: {

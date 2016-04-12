@@ -48,7 +48,7 @@
               <div class = "arrow-up"></div>
                   <div class = "dropdown" id = "schedule_dropdown">
                     <p class = "text-large"><a href = "/schedule">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections'][current_term]|length }}</span><span class = "text-small"> added classes</span></p>
-                    {% for section_id, section in added_courses['sections'][current_term] %}
+                    {% for section in added_courses['sections'][current_term] %}
                       <div class = "wrapper-block">
                         <div class = "inner-wrapper-block">
                           <a href = "{{ section['url'] }}" class = "text-medium">{{ section['subject'] ~ ' ' ~ section['number'] }}

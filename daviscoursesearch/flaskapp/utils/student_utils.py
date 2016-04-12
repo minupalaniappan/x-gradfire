@@ -187,11 +187,11 @@ def added_courses_for_student(user_id):
   query = query.merge(meetings_course_query())
   sections = sections_for_query(*query.sql_and_values())
 
-  sections_by_id = {section['id']: normalize_section_meetings(section) for section in sections}
-  sections_sorted_by_term = sorted(sections_by_id.items(), key=lambda section: (section[1]['term_year'], section[1]['term_month']))
-  sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section[1]['term_year'], section[1]['term_month']))
+  sections = [normalize_section_meetings(section) for section in sections]
+  sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
+  sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section['term_year'], section['term_month']))
   sections_by_term = [(term, list(sections)) for term, sections in sections_by_term]
-  sections_by_term_stringified = [(term, [(section_id, stringify_course_for_json(section)) for section_id, section in sections])
+  sections_by_term_stringified = [(term, [stringify_course_for_json(section) for section in sections])
     for term, sections in sections_by_term]
   sections_by_term = OrderedDict(sections_by_term)
 

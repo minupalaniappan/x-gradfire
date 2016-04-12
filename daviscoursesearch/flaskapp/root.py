@@ -496,7 +496,7 @@ def paginate_link(page):
 @auth_required
 def schedule():
     context = template_context()
-    for section_id, section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
+    for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 
         section['alt_sections'] = [stringify_course_for_json(alt_section)
@@ -506,7 +506,7 @@ def schedule():
 
     # can't json encode tuple term key; use term code
     sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
-    sections_without_tuple_key = [(term, [(section_id, stringify_course_for_json(section)) for section_id, section in sections])
+    sections_without_tuple_key = [(term, [(stringify_course_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
     context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")

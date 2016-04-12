@@ -1,19 +1,20 @@
 {% set page = 'schedule' %}
-{% set header_scripts = ['jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['jquery-2.2.0.min.js', 'underscore.js'] %}
 {% set title = 'Schedule' %}
 {%- include 'header.html' %}
 {% import 'common/schedule.html' as schedule with context %}
   <script type="text/javascript">
-    window.ADDED_COURSES = {{ added_courses['json'] | safe }};
+    window.ADDED_COURSES_BY_TERM = {{ added_courses['json'] | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
-    if(window.ADDED_COURSES['json'] === '{}') {
+    window.CURRENT_TERM = {{ current_term|tojson }};
+    if(JSON.stringify(window.ADDED_COURSES_BY_TERM) === '{}') {
         $('#day_table').remove();
         var textContainer = document.getElementById('schedule_content');
         var scheduleText = document.getElementsByClassName('header-medium pad');
         var scheduleTextDetail = document.createElement('p');
         scheduleText[0].style.className = "defaultText text-medium center_text";
-        scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
+        scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣';
         scheduleTextDetail.className = 'text-medium center_text';
         textContainer.appendChild(scheduleTextDetail);
         $('.document_wrapper').remove();
