@@ -900,6 +900,7 @@ footer {
     #results_content #searchContent #filters ul {
       padding-top: 10px; }
       #results_content #searchContent #filters ul li {
+        /* push */
         padding: 2px 0px 2px 0px; }
   #results_content #searchContent div.inlineOnMobile:nth-child(2) {
     border-bottom: 1px solid #D1D1D1; }
