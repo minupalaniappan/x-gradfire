@@ -1,32 +1,52 @@
 #student_summary{
-  min-width: 1000px;
-  padding: 15px 0px 25px 0px;
-  margin: 0 auto;
-  border-bottom: 1px solid $uc-light-header;
-  p {
-    padding: 5px 0px 5px 0px;
-  }
-  .text-large {
-    font-size: 25px;
-    color: $uc-darkest;
-  }
-  .text-medium{
-    padding-right: 5px;
-    color: $uc-dark-header;
-  }
-  .verification_block{
-    float: right;
-    width: 400px;
-    padding: 10px;
-    border-radius: 3px;
+  border-bottom: 1px solid $uc-sub-light;
+  padding: 30px 20px 30px 20px;
+  .studentContainer {
+    display: inline-block;
     vertical-align: middle;
-    border: 1px solid $uc-sub-light;
-    img {
-      width: 20px;
-      vertical-align: middle;
+  }
+  #userprofile {
+    @extend .studentContainer;
+    p {
+      padding-bottom: 5px;
+    }
+    p:first-child {
+      font-family: Semibold;
+      font-size: 35px;
+      text-align: left;
+      color: $uc-dark-header;
+    }
+    p:nth-child(2) {
+      font-family: Regular;
+      font-size: 20px;
+      text-align: left;
+      color: $uc-sub-light;
+    }
+    .verification_block {
+      section:first-child {
+        font-family: Semibold;
+        a {
+          color: $uc-blue;
+        }
+      }
+    }
+  }
+  #uploadTranscript {
+    @extend .studentContainer;
+    float: right;
+    line-height: 80px;
+    button {
+      padding: 15px 15px 15px 15px;
+      border: none;
+      background-color: $uc-green;
+      color: white;
+      font-family: Semibold;
+      font-size: 20px;
+      border-radius: 3px;
     }
   }
 }
+
 .dropdownDivider {
   padding: 5px 0px 5px 0px;
   border-bottom: 1px solid $uc-light-sub;
@@ -37,8 +57,6 @@
 }
 #progress_card {
   vertical-align: text-top;
-  width: 700px;
-  padding: 10px 0px 10px 0px;
   display: inline-block;
   .linkCourse {
     color: $uc-darkest;

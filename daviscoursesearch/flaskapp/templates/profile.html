@@ -2,41 +2,43 @@
 {% set page = 'profile' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
-<div id="padded_content" class = "sectionwidthwrapper">
+<div class = "sectionwidthwrapper">
   <section id="student_summary">
-    <div class = "inline-text mobileView">
-    <p class = "text-large inline-text">{{ user_meta['name'] }}</p>
-    <p class = "text-medium inline-text"> ({{ user_meta['email'] }})</p>
-    {% if user_meta['majors'] %}
-      <p class = "text-medium blocked"> Majoring in
-      {% for major in user_meta['majors'] %}
-        {{- major['name'] -}}
-        {{- ', ' if loop.index != (user_meta['majors'] | length) -}}
-      {% endfor %}
-    {% endif %}
-    </p>
-    </div>
-    <div class = "verification_block inline-text">
-        {% if not user_meta['verified'] and not request.args['resent_verification'] %}
-          <section class = "text-medium">Please verify your account. <a href="{{ url_for('profile', resend_verification=1) }}">Resend confirmation</a></section>
-        {% elif request.args['resent_verification'] %}
-          <section class = "text-medium">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
-        {% elif request.args['verified'] %}
-          <img src="{{ url_for('static',filename='imgs/verified.png') }}">
-          <section class = "text-medium">Verified</section>
-        {% endif %}
-        <p class="text-small">Progress is in beta and should be considered as an estimate. Always consult with your adviser to verify progress.</p>
-    </div>
-  </section>
-  <div id = "wrapperContainer">
-    <section id = "progress_card">
-      {% if not progress_up_to_date %}
-      <div id="update_transcript_warning">
-        <p class="text-medium"><a href="/transcript_upload">Update your transcript</a> to see your latest graduation progress.</p>
+    <div id = 'userprofile'>
+      <div class = "inline-text mobileView">
+        <p>{{ user_meta['name'] }}</p>
+        <p>{{ user_meta['email'] }}</p>
       </div>
-      {% endif %}
-    </section>
-    <section class = "list_block">
+      <div class = "verification_block">
+          {% if not user_meta['verified'] and not request.args['resent_verification'] %}
+            <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
+          {% elif request.args['resent_verification'] %}
+            <section class = "text-medium">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
+          {% elif request.args['verified'] %}
+            <section class = "text-medium">Verified</section>
+          {% endif %}
+      </div>
+    </div>
+    {% if not progress_up_to_date %}
+      <div id = 'uploadTranscript'>
+        <a href = '/transcript_upload'><button>Upload Transcript</button></a>
+      </div>
+    {% endif %}
+  </section>
+  <section id = "progress_card">
+
+  </section>
+</div>
+<script type="text/javascript">
+  window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
+  window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
+  window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
+</script>
+{% include 'footer.html' %}
+
+<!--
+
+<section class = "list_block">
       <div class = "course_list" id = "total">
         <div id = "course_header">
           <p class = "header-large">All courses</p>
@@ -50,11 +52,4 @@
         </div>
       </div>
     </section>
-  </div>
-</div>
-<script type="text/javascript">
-  window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
-  window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
-  window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
-</script>
-{% include 'footer.html' %}
+-->
