@@ -27,15 +27,6 @@ input[type="submit"] { border: none; }
 .small, .light {
 	font-family: Light;
 }
-.logopt1 {
-	font-family: LogoRegular;
-	font-size: 25px;
-	color: #1F1F1F;
-}
-.logopt2 {
-	font-family: LogoBold;
-	color: #5AA3E8;
-}
 .header-large{
 	@extend .large;
 	font-size: 24px;

@@ -30,8 +30,8 @@
             {% endif %}
 
             <div id="query_input_container">
-              <input type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box" placeholder = "Search classes or professors">
-              <input type = "submit" value = "Search" class = "text-large">
+              <input type = "image" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
+              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input" class = "input-box" >
             </div>
           </form>
         </div>

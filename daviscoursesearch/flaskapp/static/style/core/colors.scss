@@ -1,6 +1,6 @@
 $uc-blue: #5AA3E8;
 $uc-green: #86DB5E;
-$uc-gray: #B5B5B5;
+$uc-gray: #808080;
 $uc-red: #ED4561;
 $uc-light-header: #B0B0B0;
 $uc-dark-header: #6E6E6E;
@@ -179,22 +179,8 @@ body {
     background-color: $uc-blue;
     color: white;
 }
-.input-box {
-	background-color: #f4f4f4;
-    border: 1px solid #e2e2e2;
-    box-shadow: inset 0 1px 1px rgba(200,200,200,0.3);
-}
 .selectform select {
 	background-color: transparent;
-}
-header {
-	border-bottom: 1px solid $uc-sub-light;
-	background-color: white;
-	.nav_bar {
-		p, a {
-			color: $uc-blue;
-		}
-	}
 }
 footer {
 	border-top: 1px solid $uc-ultra-light;

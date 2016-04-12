@@ -1,5 +1,5 @@
 $layout-width: 1000px;
-$header-height: 45px;
+$header-height: 70px;
 $total-header-height: $header-height + 10;
 $page-left-padding: 10px;
 #page_transcript_upload {
@@ -32,92 +32,6 @@ body, html{
     overflow-x: hidden;
     overflow-y: scroll;
     background-color: white;
-}
-@media screen and (max-width: $layout-width + $page-left-padding) {
-  #header_frame {
-    padding-left: $page-left-padding;
-  }
-}
-#branding {
-  padding: 5px 0px 5px 0px;
-  float: left;
-  line-height: $header-height;
-  @include col(1.3);
-  h1 {
-    margin: 0;
-    a {
-      font-size: inherit;
-    }
-  }
-  img {
-    width: 100px;
-  }
-}
-
-#search {
-  padding: 5px 0px 5px 0px;
-  margin-left: 20px;
-  @include col(5);
-  float: left;
-  #query_input_container {
-    @include col(5);
-    padding-left: 10px;
-    display: inline-block;
-    width: 100%;
-    #query_input {
-      height: 32px;
-      width: 75%;
-      border: none;
-      border-radius: 3px;
-    }
-    input[type="submit"] {
-      border-radius: 2px;
-      padding: 4.8px 21px 5.5px 21px;
-      margin-left: -8px;
-      font-size: 15px;
-    }
-    #query_input:focus
-    {
-      outline: none;
-    }
-  }
-}
-#user_actions {
-  padding: 5px 0px 5px 0px;
-  min-width: 235px;
-  float: right;
-  position: relative;
-  text-align: right;
-  .nav_bar {
-    margin-right: 15px;
-    cursor: pointer;
-    p {
-      display: inline-block;
-      padding-left: 10px;
-      font-family: Semibold;
-    }
-    #login {
-      font-family: Regular;
-      font-size: 15px;
-    }
-    #signup {
-      font-family: Semibold;
-      font-size: 15px;
-      color: white;
-      border-radius: 2px;
-      padding: 0px 13px 0px 13px;
-
-    }
-  }
-  img {
-    width: 20px;
-    height: 20px;
-    display: inline-block;
-    vertical-align: middle;
-  }
-  a {
-    text-align: left;
-  }
 }
 
 body {

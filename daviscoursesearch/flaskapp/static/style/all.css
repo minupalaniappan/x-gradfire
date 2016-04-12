@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, header:after, .courseContainer:after, #course_sections #course_section_container:after, #password_update:after {
+.clearfix:after, .courseContainer:after, #course_sections #course_section_container:after, #password_update:after {
   content: "";
   display: table;
   clear: both; }
@@ -104,7 +104,7 @@ body {
 /* INSTRUCTOR */
 /* LOGIN */
 #page_login #form_wrap a {
-  color: #B5B5B5; }
+  color: #808080; }
 #page_login .header-medium {
   color: #6E6E6E; }
 #page_login .header-small {
@@ -164,19 +164,8 @@ body {
   background-color: #5AA3E8;
   color: white; }
 
-.input-box {
-  background-color: #f4f4f4;
-  border: 1px solid #e2e2e2;
-  box-shadow: inset 0 1px 1px rgba(200, 200, 200, 0.3); }
-
 .selectform select {
   background-color: transparent; }
-
-header {
-  border-bottom: 1px solid #D1D1D1;
-  background-color: white; }
-  header .nav_bar p, header .nav_bar a {
-    color: #5AA3E8; }
 
 footer {
   border-top: 1px solid #fafafa; }
@@ -185,7 +174,7 @@ footer {
   background-color: white;
   border: 1px solid #D1D1D1; }
   .dropdown .wrapper-block .text-small {
-    color: #B5B5B5; }
+    color: #808080; }
   .dropdown #dropdownchange {
     color: #CC301F; }
   .dropdown a {
@@ -198,7 +187,7 @@ footer {
 
 /* LAYOUT */
 .nav_bar #login {
-  color: #B5B5B5; }
+  color: #808080; }
 .nav_bar #signup {
   background-color: #5AA3E8; }
 
@@ -268,15 +257,6 @@ input[type="submit"] {
 .small, .header-small, .form-header-small, .text-small, .light {
   font-family: Light; }
 
-.logopt1 {
-  font-family: LogoRegular;
-  font-size: 25px;
-  color: #1F1F1F; }
-
-.logopt2 {
-  font-family: LogoBold;
-  color: #5AA3E8; }
-
 .header-large {
   font-size: 24px; }
 
@@ -327,74 +307,6 @@ body, html {
   overflow-y: scroll;
   background-color: white; }
 
-@media screen and (max-width: 1010px) {
-  #header_frame {
-    padding-left: 10px; } }
-#branding {
-  padding: 5px 0px 5px 0px;
-  float: left;
-  line-height: 45px;
-  width: 10.83333%; }
-  #branding h1 {
-    margin: 0; }
-    #branding h1 a {
-      font-size: inherit; }
-  #branding img {
-    width: 100px; }
-
-#search {
-  padding: 5px 0px 5px 0px;
-  margin-left: 20px;
-  width: 41.66667%;
-  float: left; }
-  #search #query_input_container {
-    width: 41.66667%;
-    padding-left: 10px;
-    display: inline-block;
-    width: 100%; }
-    #search #query_input_container #query_input {
-      height: 32px;
-      width: 75%;
-      border: none;
-      border-radius: 3px; }
-    #search #query_input_container input[type="submit"] {
-      border-radius: 2px;
-      padding: 4.8px 21px 5.5px 21px;
-      margin-left: -8px;
-      font-size: 15px; }
-    #search #query_input_container #query_input:focus {
-      outline: none; }
-
-#user_actions {
-  padding: 5px 0px 5px 0px;
-  min-width: 235px;
-  float: right;
-  position: relative;
-  text-align: right; }
-  #user_actions .nav_bar {
-    margin-right: 15px;
-    cursor: pointer; }
-    #user_actions .nav_bar p {
-      display: inline-block;
-      padding-left: 10px;
-      font-family: Semibold; }
-    #user_actions .nav_bar #login {
-      font-family: Regular;
-      font-size: 15px; }
-    #user_actions .nav_bar #signup {
-      font-family: Semibold;
-      font-size: 15px;
-      color: white;
-      border-radius: 2px;
-      padding: 0px 13px 0px 13px; }
-  #user_actions img {
-    width: 20px;
-    height: 20px;
-    display: inline-block;
-    vertical-align: middle; }
-  #user_actions a {
-    text-align: left; }
-
 body {
   height: 100%; }
 
@@ -403,7 +315,7 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  padding-top: 55px;
+  padding-top: 80px;
   max-width: 1000px; }
 
 .center_text, #schedule_content .header-medium {
@@ -466,7 +378,7 @@ body {
   #branding {
     vertical-align: middle;
     padding: 5px 0px 5px 5px;
-    line-height: 45px;
+    line-height: 70px;
     width: auto; }
     #branding h1 {
       margin: 0; }
@@ -545,14 +457,6 @@ button {
   padding: 8px 50px 8px 50px;
   margin-top: 10px; }
 
-.input-box {
-  border-radius: 1px;
-  box-sizing: border-box;
-  padding-left: 10px;
-  padding: 10px;
-  font-family: Regular;
-  font-size: 14px; }
-
 .selectform {
   border-radius: 1px;
   width: 200px; }
@@ -568,14 +472,81 @@ button {
   width: 208px; }
 
 header {
-  line-height: 45px;
   z-index: 99;
   position: fixed;
-  width: 100%; }
+  width: 100%;
+  height: 70px;
+  border-bottom: 1px solid #D1D1D1;
+  background-color: white; }
   header #header_frame {
-    line-height: 45px;
-    width: 1000px;
-    margin: 0 auto; }
+    height: 70px; }
+    header #header_frame #headerElements, header #header_frame #branding, header #header_frame #search, header #header_frame #user_actions {
+      line-height: 70px;
+      vertical-align: middle;
+      padding: 0px 20px 0px 20px; }
+    header #header_frame #branding {
+      border-right: 1px solid #EBEBEB; }
+      header #header_frame #branding .logopt1 {
+        font-family: LogoRegular;
+        font-size: 25px;
+        color: #1F1F1F; }
+        @media screen and (min-width: 590px) and (max-width: 903px) {
+          header #header_frame #branding .logopt1 {
+            font-size: 20px; } }
+        @media screen and (max-width: 590px) {
+          header #header_frame #branding .logopt1 {
+            font-size: 14px; } }
+      header #header_frame #branding .logopt2 {
+        font-family: LogoBold;
+        color: #5AA3E8; }
+    header #header_frame #search {
+      width: 400px; }
+      header #header_frame #search #query_input_container input {
+        vertical-align: middle; }
+      header #header_frame #search #query_input_container input[type="text"] {
+        font-family: Regular;
+        font-size: 20px;
+        color: #808080;
+        border: none;
+        width: 93%; }
+        @media screen and (min-width: 590px) and (max-width: 903px) {
+          header #header_frame #search #query_input_container input[type="text"] {
+            font-size: 15px;
+            width: 78%; } }
+        @media screen and (max-width: 590px) {
+          header #header_frame #search #query_input_container input[type="text"] {
+            font-size: 12px;
+            width: 78%; } }
+      header #header_frame #search #query_input_container input[type="image"] {
+        width: 5%; }
+        @media screen and (min-width: 590px) and (max-width: 903px) {
+          header #header_frame #search #query_input_container input[type="image"] {
+            width: 15%; } }
+        @media screen and (max-width: 590px) {
+          header #header_frame #search #query_input_container input[type="image"] {
+            width: 10%; } }
+      @media screen and (min-width: 590px) and (max-width: 903px) {
+        header #header_frame #search {
+          width: 100px; } }
+      @media screen and (max-width: 590px) {
+        header #header_frame #search {
+          width: 50px; } }
+    header #header_frame #user_actions {
+      padding-right: 0px;
+      float: right; }
+      header #header_frame #user_actions .nav_bar p {
+        padding: 0px 10px 0px 10px;
+        border-left: 1px solid #EBEBEB;
+        font-family: Semibold;
+        color: #5AA3E8; }
+        @media screen and (min-width: 590px) and (max-width: 903px) {
+          header #header_frame #user_actions .nav_bar p {
+            font-size: 12px;
+            padding: 0px 7px 0px 7px; } }
+        @media screen and (max-width: 590px) {
+          header #header_frame #user_actions .nav_bar p {
+            font-size: 10px;
+            padding: 0px 2px 0px 2px; } }
 
 footer {
   height: 2em;
@@ -667,13 +638,13 @@ footer {
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   header {
-    line-height: 45px;
+    line-height: 70px;
     z-index: 99;
     position: fixed;
     width: 100%;
     padding: 10px 0px 10px 0px; }
     header #header_frame {
-      line-height: 45px;
+      line-height: 70px;
       margin: 0 auto; }
       header #header_frame #user_actions {
         margin-left: 30px; }
@@ -1131,7 +1102,7 @@ footer {
       font-size: 12px;
       color: #86DB5E; }
     #progression_section .progressContainer .notComplete {
-      color: #B5B5B5; }
+      color: #808080; }
 
 #course_sections {
   border-top: 1px solid #EBEBEB;
@@ -1176,7 +1147,7 @@ footer {
       font-size: 13px; }
     #course_sections .lecturechild .text-small {
       padding: 1px 0px 1px 0px;
-      color: #B5B5B5;
+      color: #808080;
       font-size: 13px; }
     #course_sections .lecturechild .text-italic {
       color: #6E6E6E;
@@ -2038,7 +2009,7 @@ select.major_select {
         text-align: center;
         cursor: pointer; }
   #schedule_table #schedule_table tr:nth-child(2n+1), .day_table #schedule_table tr:nth-child(2n+1) {
-    border-bottom: dotted #B5B5B5; }
+    border-bottom: dotted #808080; }
 
 .taggedForprevious {
   max-width: 380px; }
@@ -2156,7 +2127,7 @@ select.major_select {
             font-size: 35px; }
 
   #schedule_table tr:nth-child(2n+1) {
-    border-bottom: dotted #B5B5B5; }
+    border-bottom: dotted #808080; }
 
   .drop_span {
     font-size: 30px; }
