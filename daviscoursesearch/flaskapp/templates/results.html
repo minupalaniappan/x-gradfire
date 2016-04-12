@@ -7,7 +7,25 @@
 {% set page = 'results' %}
 {% set title = request.args.get('q') %}
 {% include 'header.html' %}
-	<section id="filters">
+	<section id = 'toggleContent'>
+		<div id = 'fwd'>
+			{% if next_term_link %}
+				<a class="term_nav" href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
+			{% endif %}
+		</div>
+		<div id = 'content'>
+			{% if next_term_link or prev_term_link %}
+				<span class="text-small"> ({{ term_session ~ ' ' ~ term_year }})</span>
+			{% endif %}
+		</div>
+		<div id = 'bwd'>
+			{% if prev_term_link %}
+				<a class="term_nav" href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
+			{% endif %}
+		</div>
+	</section>
+	<div id = 'searchContent'>
+		<section id="filters">
 				{% if instructors %}
 					<p id = "instructor_total" class = "text-large">{{ instructors | length }} instructors</p>
 				{% endif %}
@@ -62,59 +80,50 @@
 					{% endfor %}
 					</ul>
 				</div>
-	</section>
-	<section id="results">
-			<p id="results_header" class="text-medium">
-				Results for <span class="text-medium">{{ request.args.get('q') }}</span>
-				{% if next_term_link or prev_term_link %}
-					<span class="text-small"> ({{ term_session ~ ' ' ~ term_year }})</span>
-					{% if next_term_link %}
-						<a class="term_nav" href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
-					{% endif %}
-
-					{% if prev_term_link %}
-						<a class="term_nav" href="{{ prev_term_link }}"><img src="{{ url_for('static',filename='imgs/backward.png') }}" /></a>
-					{% endif %}
-				{% endif %}
-			</p>
-			<ul id="results_list">
-				{% for id, name, teaching_relevant_term, url in instructors %}
-				<li>
-					<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }} text-large">{{ name }}</a>
-				</li>
-				{% endfor %}
-				{% for course in courses %}
-				<li>
-					<div class = 'wrapblock'>
-						<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
-								{{ course['title_headline']|safe }}
-							 {% else %}
-								{{ course['title'] }}
-							 {% endif %}</a>
-						{{ '<span class="text-medium badge" style = "color: white; float: right">Major</span>'|safe if course['student_major_hard_req'] }}
-						{{ '<span class="text-medium badge" style = "color: white; float: right">Major Option</span>'|safe if course['student_major_option'] }}
-						{{ '<span class="text-medium badge" style = "color: white; float: right">GE</span>'|safe if course['student_unsatisfied_ge'] }}
-					</div>
-					<p class = "text-medium unitlabel">
-						{{ course['units_frmt'] }} units
-					</p>
-					{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
-					<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
-					{% elif course['total_max_enrollment'] != None %}
-					<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
-					{% endif %}
-					{% if course['total_max_enrollment'] %}
-						<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
-					{% endif %}
-					<p class = "text-medium" id = 'mobileSmall'>
-					{% if course['desc_headline'] %}
-						{{ course['desc_headline']|safe }}
-					{% else %}
-						{{ course['description'] }}
-					{% endif %}
-					</p>
-				</li>
-				{% endfor %}
-			</ul>
-	</section>
+		</section>
+		<section id="results">
+				<p id="results_header" class="text-medium">
+					Results for <span class="text-medium">{{ request.args.get('q') }}</span>
+				</p>
+				<ul id="results_list">
+					{% for id, name, teaching_relevant_term, url in instructors %}
+					<li>
+						<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }} text-large">{{ name }}</a>
+					</li>
+					{% endfor %}
+					{% for course in courses %}
+					<li>
+						<div class = 'wrapblock'>
+							<a class="text-large" href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
+									{{ course['title_headline']|safe }}
+								 {% else %}
+									{{ course['title'] }}
+								 {% endif %}</a>
+							{{ '<span class="text-medium badge" style = "color: white; float: right">Major</span>'|safe if course['student_major_hard_req'] }}
+							{{ '<span class="text-medium badge" style = "color: white; float: right">Major Option</span>'|safe if course['student_major_option'] }}
+							{{ '<span class="text-medium badge" style = "color: white; float: right">GE</span>'|safe if course['student_unsatisfied_ge'] }}
+						</div>
+						<p class = "text-medium unitlabel">
+							{{ course['units_frmt'] }} units
+						</p>
+						{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
+						<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
+						{% elif course['total_max_enrollment'] != None %}
+						<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
+						{% endif %}
+						{% if course['total_max_enrollment'] %}
+							<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
+						{% endif %}
+						<p class = "text-medium" id = 'mobileSmall'>
+						{% if course['desc_headline'] %}
+							{{ course['desc_headline']|safe }}
+						{% else %}
+							{{ course['description'] }}
+						{% endif %}
+						</p>
+					</li>
+					{% endfor %}
+				</ul>
+		</section>
+	</div>
 {% include 'footer.html' %}

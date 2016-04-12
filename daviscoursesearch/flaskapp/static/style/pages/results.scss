@@ -1,8 +1,36 @@
+#main {
+  max-width: none;
+}
 #results_content {
-  @extend #padded_content;
-  padding-top: 30px;
-  width: 1000px;
-  margin: 0 auto;
+  #toggleContent {
+    background-color: white;
+    border-bottom: 1px solid $uc-sub-light;
+    .containers {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+    }
+    #fwd, #bwd {
+      @extend .containers;
+      display: inline-block;
+      vertical-align: middle;
+      width: 25%;
+      p {
+        font-family: Semibold;
+        color: $uc-dark-gray;
+      }
+    }
+    #content {
+      @extend .containers;
+      width: 50%;
+      border-left: 1px solid $uc-sub-light;
+      border-right: 1px solid $uc-sub-light;
+    }
+  }
+  #searchContent {
+    width: 1000px;
+    margin: 0 auto;
+  }
   #filters {
     ul > li {
       padding: 5px 0px 5px 0px;

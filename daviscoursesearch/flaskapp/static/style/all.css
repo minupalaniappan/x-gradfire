@@ -186,11 +186,6 @@ footer {
   border-bottom: 1px solid #D1D1D1; }
 
 /* LAYOUT */
-.nav_bar #login {
-  color: #808080; }
-.nav_bar #signup {
-  background-color: #5AA3E8; }
-
 #branding h1 a {
   color: #5AA3E8; }
 
@@ -315,13 +310,13 @@ body {
   overflow-y: hidden;
   margin: 0 auto;
   z-index: 50;
-  padding-top: 80px;
+  padding-top: 70px;
   max-width: 1000px; }
 
 .center_text, #schedule_content .header-medium {
   text-align: center; }
 
-#padded_content, #results_content {
+#padded_content {
   padding-top: 5px;
   padding-bottom: 5px; }
 
@@ -846,69 +841,89 @@ footer {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
-#results_content {
-  padding-top: 30px;
+#main {
+  max-width: none; }
+
+#results_content #toggleContent {
+  background-color: white;
+  border-bottom: 1px solid #D1D1D1; }
+  #results_content #toggleContent .containers, #results_content #toggleContent #fwd, #results_content #toggleContent #bwd, #results_content #toggleContent #content {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center; }
+  #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
+    display: inline-block;
+    vertical-align: middle;
+    width: 25%; }
+    #results_content #toggleContent #fwd p, #results_content #toggleContent #bwd p {
+      font-family: Semibold;
+      color: #efefef; }
+  #results_content #toggleContent #content {
+    width: 50%;
+    border-left: 1px solid #D1D1D1;
+    border-right: 1px solid #D1D1D1; }
+#results_content #searchContent {
   width: 1000px;
   margin: 0 auto; }
-  #results_content #filters {
-    display: inline-block;
-    width: 250px;
-    padding-right: 50px;
-    clear: left; }
-    #results_content #filters ul > li {
-      padding: 5px 0px 5px 0px; }
-    #results_content #filters .filter .text-medium {
-      font-size: 15px;
-      color: #6E6E6E; }
-    #results_content #filters div {
-      padding: 5px 0px 5px 0px; }
-      #results_content #filters div a {
-        display: inline-block;
-        vertical-align: middle; }
-    #results_content #filters .header-medium {
-      font-size: 18px;
-      padding-bottom: 8px; }
-    #results_content #filters .text-medium {
-      font-size: 15px; }
-    #results_content #filters #course_total, #results_content #filters #instructor_total {
-      border-bottom: none;
-      display: inline-block; }
-    #results_content #filters .header-small {
-      width: 180px;
-      padding: 10px 0px 10px 0px; }
-    #results_content #filters li, #results_content #filters div {
-      margin: 10px 0px 10px 0px; }
-      #results_content #filters li .wrapblock, #results_content #filters div .wrapblock {
-        display: block; }
-  #results_content #results {
-    display: inline-block;
-    vertical-align: top;
-    width: 695px; }
-    #results_content #results .text-large:hover {
-      text-decoration: underline; }
-    #results_content #results #results_header {
-      margin: 0 0px 2px 0px;
-      padding: 0px 0px 10px 0px; }
-    #results_content #results .term_nav {
-      float: right; }
-      #results_content #results .term_nav .session {
-        line-height: 20px; }
-      #results_content #results .term_nav img {
-        width: 17px;
-        vertical-align: middle; }
-  #results_content #results_list > li:first-child {
-    margin-top: 10px; }
-  #results_content #results_list > li {
-    padding: 8px 0px 8px 0px; }
-    #results_content #results_list > li .text-medium {
-      font-size: 14px;
-      line-height: 1.5em; }
-    #results_content #results_list > li .text-small {
-      line-height: 1.5em;
-      font-size: 13px;
-      font-family: Semibold;
-      color: #B0B0B0;
-      padding-right: 3px; }
+#results_content #filters {
+  display: inline-block;
+  width: 250px;
+  padding-right: 50px;
+  clear: left; }
+  #results_content #filters ul > li {
+    padding: 5px 0px 5px 0px; }
+  #results_content #filters .filter .text-medium {
+    font-size: 15px;
+    color: #6E6E6E; }
+  #results_content #filters div {
+    padding: 5px 0px 5px 0px; }
+    #results_content #filters div a {
+      display: inline-block;
+      vertical-align: middle; }
+  #results_content #filters .header-medium {
+    font-size: 18px;
+    padding-bottom: 8px; }
+  #results_content #filters .text-medium {
+    font-size: 15px; }
+  #results_content #filters #course_total, #results_content #filters #instructor_total {
+    border-bottom: none;
+    display: inline-block; }
+  #results_content #filters .header-small {
+    width: 180px;
+    padding: 10px 0px 10px 0px; }
+  #results_content #filters li, #results_content #filters div {
+    margin: 10px 0px 10px 0px; }
+    #results_content #filters li .wrapblock, #results_content #filters div .wrapblock {
+      display: block; }
+#results_content #results {
+  display: inline-block;
+  vertical-align: top;
+  width: 695px; }
+  #results_content #results .text-large:hover {
+    text-decoration: underline; }
+  #results_content #results #results_header {
+    margin: 0 0px 2px 0px;
+    padding: 0px 0px 10px 0px; }
+  #results_content #results .term_nav {
+    float: right; }
+    #results_content #results .term_nav .session {
+      line-height: 20px; }
+    #results_content #results .term_nav img {
+      width: 17px;
+      vertical-align: middle; }
+#results_content #results_list > li:first-child {
+  margin-top: 10px; }
+#results_content #results_list > li {
+  padding: 8px 0px 8px 0px; }
+  #results_content #results_list > li .text-medium {
+    font-size: 14px;
+    line-height: 1.5em; }
+  #results_content #results_list > li .text-small {
+    line-height: 1.5em;
+    font-size: 13px;
+    font-family: Semibold;
+    color: #B0B0B0;
+    padding-right: 3px; }
 
 .seats {
   display: inline-block; }
