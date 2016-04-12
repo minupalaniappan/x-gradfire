@@ -850,51 +850,59 @@ footer {
   #results_content #toggleContent .containers, #results_content #toggleContent #fwd, #results_content #toggleContent #bwd, #results_content #toggleContent #content {
     display: inline-block;
     vertical-align: middle;
-    text-align: center; }
+    text-align: center;
+    height: 80px; }
   #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
     display: inline-block;
     vertical-align: middle;
-    width: 25%; }
+    position: relative;
+    width: 24.5%; }
+    #results_content #toggleContent #fwd img, #results_content #toggleContent #bwd img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 15px; }
     #results_content #toggleContent #fwd p, #results_content #toggleContent #bwd p {
       font-family: Semibold;
-      color: #efefef; }
+      color: #2E2E2E;
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 80px; }
+  #results_content #toggleContent #fwd > p {
+    margin-right: 80px; }
+  #results_content #toggleContent #bwd > p {
+    margin-left: 80px; }
   #results_content #toggleContent #content {
-    width: 50%;
-    border-left: 1px solid #D1D1D1;
-    border-right: 1px solid #D1D1D1; }
+    line-height: 80px;
+    width: 50%; }
+    #results_content #toggleContent #content span {
+      font-family: Bold;
+      color: #2E2E2E;
+      font-size: 23px; }
 #results_content #searchContent {
   width: 1000px;
-  margin: 0 auto; }
-#results_content #filters {
-  display: inline-block;
-  width: 250px;
-  padding-right: 50px;
-  clear: left; }
-  #results_content #filters ul > li {
-    padding: 5px 0px 5px 0px; }
-  #results_content #filters .filter .text-medium {
-    font-size: 15px;
-    color: #6E6E6E; }
-  #results_content #filters div {
-    padding: 5px 0px 5px 0px; }
-    #results_content #filters div a {
-      display: inline-block;
-      vertical-align: middle; }
-  #results_content #filters .header-medium {
-    font-size: 18px;
-    padding-bottom: 8px; }
-  #results_content #filters .text-medium {
-    font-size: 15px; }
-  #results_content #filters #course_total, #results_content #filters #instructor_total {
-    border-bottom: none;
-    display: inline-block; }
-  #results_content #filters .header-small {
-    width: 180px;
-    padding: 10px 0px 10px 0px; }
-  #results_content #filters li, #results_content #filters div {
-    margin: 10px 0px 10px 0px; }
-    #results_content #filters li .wrapblock, #results_content #filters div .wrapblock {
-      display: block; }
+  margin: 0 auto;
+  padding-top: 20px; }
+  #results_content #searchContent #filters {
+    display: inline-block;
+    width: 250px;
+    padding-right: 30px;
+    clear: left; }
+    #results_content #searchContent #filters .inlineOnMobile {
+      padding: 10px 0px 10px 0px; }
+      #results_content #searchContent #filters .inlineOnMobile .filter {
+        padding: 3px 0px 3px 0px; }
+        #results_content #searchContent #filters .inlineOnMobile .filter .text-medium {
+          font-size: 15px;
+          color: #6E6E6E; }
+    #results_content #searchContent #filters ul {
+      padding-top: 10px; }
+      #results_content #searchContent #filters ul li {
+        padding: 2px 0px 2px 0px; }
+  #results_content #searchContent div.inlineOnMobile:nth-child(2) {
+    border-bottom: 1px solid #D1D1D1; }
 #results_content #results {
   display: inline-block;
   vertical-align: top;
@@ -904,13 +912,6 @@ footer {
   #results_content #results #results_header {
     margin: 0 0px 2px 0px;
     padding: 0px 0px 10px 0px; }
-  #results_content #results .term_nav {
-    float: right; }
-    #results_content #results .term_nav .session {
-      line-height: 20px; }
-    #results_content #results .term_nav img {
-      width: 17px;
-      vertical-align: middle; }
 #results_content #results_list > li:first-child {
   margin-top: 10px; }
 #results_content #results_list > li {
