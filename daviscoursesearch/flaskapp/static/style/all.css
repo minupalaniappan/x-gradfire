@@ -381,10 +381,6 @@ button {
   padding: 8px 50px 8px 50px;
   margin-top: 10px; }
 
-.selectform {
-  border-radius: 1px;
-  width: 200px; }
-
 .selectform select {
   padding: 5px 8px;
   border: none;
@@ -1193,20 +1189,17 @@ footer {
 #enrollment_canvas {
   width: 100%; }
 
-.selectform {
-  width: 300px; }
-
 .selectform select {
-  background-color: #EBEBEB;
-  padding: 10px 15px 10px 15px;
+  background-color: #fafafa;
+  padding: 5px 10px 5px 10px;
   border: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   border-radius: 2px;
-  border: 2px solid #B0B0B0;
+  border: 1px solid #B0B0B0;
   color: #6E6E6E;
-  font-family: Semibold;
+  font-family: Regular;
   font-size: 13px; }
 
 .select_form_container {
@@ -1703,6 +1696,8 @@ footer {
     color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
+    #main_form .form_row #major_row {
+      padding: 10px 0px 10px 0px; }
     #main_form .form_row .input-box {
       width: 66.66667%;
       padding: 10px 0px 10px 10px;
@@ -1739,23 +1734,24 @@ footer {
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
-    width: 300px;
     display: inline-block;
-    float: left;
-    margin: 5px 0px 5px 80px; }
+    margin-bottom: 10px; }
   #main_form #add_major_container {
     margin-left: 165px; }
     #main_form #add_major_container #add_major {
-      cursor: pointer; }
+      cursor: pointer;
+      color: #5AA3E8;
+      font-family: Semibold; }
   #main_form .remove_major {
     width: 20px;
-    display: inline-block;
-    float: right;
-    margin: 10px 70px 5px 0px;
-    cursor: pointer; }
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: -21px; }
+  #main_form .major_select:first-child {
+    margin-left: -20px; }
   #main_form .major_select {
     display: inline-block;
-    width: 300px; }
+    width: 330px; }
 
 .transcript_wrapper {
   width: 900px;
@@ -1892,6 +1888,8 @@ footer {
       color: #B0B0B0; }
     #major_form #main_form .form_row {
       padding: 5px 0px 5px 0px; }
+      #major_form #main_form .form_row #major_row {
+        padding: 10px 0px 10px 0px; }
       #major_form #main_form .form_row .input-box {
         width: 66.66667%;
         padding: 10px 0px 10px 10px;
@@ -1928,23 +1926,24 @@ footer {
     #major_form #main_form .input_container .major_select_container:first-child .remove_major {
       display: none; }
     #major_form #main_form .input_container .major_select_container {
-      width: 300px;
       display: inline-block;
-      float: left;
-      margin: 5px 0px 5px 80px; }
+      margin-bottom: 10px; }
     #major_form #main_form #add_major_container {
       margin-left: 165px; }
       #major_form #main_form #add_major_container #add_major {
-        cursor: pointer; }
+        cursor: pointer;
+        color: #5AA3E8;
+        font-family: Semibold; }
     #major_form #main_form .remove_major {
       width: 20px;
-      display: inline-block;
-      float: right;
-      margin: 10px 70px 5px 0px;
-      cursor: pointer; }
+      cursor: pointer;
+      vertical-align: middle;
+      margin-right: -21px; }
+    #major_form #main_form .major_select:first-child {
+      margin-left: -20px; }
     #major_form #main_form .major_select {
       display: inline-block;
-      width: 300px; }
+      width: 330px; }
   #major_form .transcript_wrapper {
     width: 900px;
     margin: 0 auto;
@@ -2346,6 +2345,8 @@ select.major_select {
     color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
+    #main_form .form_row #major_row {
+      padding: 10px 0px 10px 0px; }
     #main_form .form_row .input-box {
       width: 66.66667%;
       padding: 10px 0px 10px 10px;
@@ -2382,23 +2383,24 @@ select.major_select {
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
-    width: 300px;
     display: inline-block;
-    float: left;
-    margin: 5px 0px 5px 80px; }
+    margin-bottom: 10px; }
   #main_form #add_major_container {
     margin-left: 165px; }
     #main_form #add_major_container #add_major {
-      cursor: pointer; }
+      cursor: pointer;
+      color: #5AA3E8;
+      font-family: Semibold; }
   #main_form .remove_major {
     width: 20px;
-    display: inline-block;
-    float: right;
-    margin: 10px 70px 5px 0px;
-    cursor: pointer; }
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: -21px; }
+  #main_form .major_select:first-child {
+    margin-left: -20px; }
   #main_form .major_select {
     display: inline-block;
-    width: 300px; }
+    width: 330px; }
 
 .transcript_wrapper {
   width: 900px;

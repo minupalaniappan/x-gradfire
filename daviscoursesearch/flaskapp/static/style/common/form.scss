@@ -21,6 +21,9 @@
   }
   .form_row {
     padding: 5px 0px 5px 0px;
+    #major_row {
+      padding: 10px 0px 10px 0px;
+    }
     .input-box {
       @include col(8);
       padding: 10px 0px 10px 10px;
@@ -66,28 +69,30 @@
       display: none;
     }
     .major_select_container {
-      width: 300px;
       display: inline-block;
-      float: left;
-      margin: 5px 0px 5px 80px;
+      margin-bottom: 10px;
     }
   }
   #add_major_container {
     margin-left: 165px;
     #add_major {
       cursor: pointer;
+      color: $uc-blue;
+      font-family: Semibold;
     }
   }
   .remove_major {
     width: 20px;
-    display: inline-block;
-    float: right;
-    margin: 10px 70px 5px 0px;
     cursor: pointer;
+    vertical-align: middle;
+    margin-right: -21px;
+  }
+  .major_select:first-child {
+    margin-left: -20px;
   }
   .major_select {
     display: inline-block;
-    width: 300px;
+    width: 330px;
   }
 }
 .transcript_wrapper {

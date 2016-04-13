@@ -247,21 +247,17 @@
 #enrollment_canvas {
   width: 100%;
 }
-
-.selectform {
-    width: 300px;
-}
 .selectform select {
-  background-color: $uc-light-sub;
-  padding: 10px 15px 10px 15px;
+  background-color: #fafafa;
+  padding: 5px 10px 5px 10px;
   border: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   border-radius: 2px;
-  border: 2px solid $uc-light-header;
+  border: 1px solid $uc-light-header;
   color: $uc-dark-header;
-  font-family: Semibold;
+  font-family: Regular;
   font-size: 13px;
 }
 .select_form_container {
