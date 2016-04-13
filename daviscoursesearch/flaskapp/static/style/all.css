@@ -613,6 +613,9 @@ footer {
       color: white;
       font-size: 50px;
       padding-bottom: 10px; }
+      @media screen and (min-width: 400px) and (max-width: 580px) {
+        #page_index #herobanner #heropadding p:first-child {
+          font-size: 30px; } }
     #page_index #herobanner #heropadding p:nth-child(2) {
       font-family: Regular;
       color: white;
@@ -621,9 +624,16 @@ footer {
       margin: 0 auto;
       line-height: 1.5em;
       padding-bottom: 10px; }
+      @media screen and (min-width: 400px) and (max-width: 580px) {
+        #page_index #herobanner #heropadding p:nth-child(2) {
+          font-size: 13px;
+          width: 300px; } }
     #page_index #herobanner #heropadding #searchform {
       width: 480px;
       margin: 0 auto; }
+      @media screen and (min-width: 400px) and (max-width: 580px) {
+        #page_index #herobanner #heropadding #searchform {
+          width: 300px; } }
       #page_index #herobanner #heropadding #searchform .searchterm input {
         vertical-align: middle;
         height: 15px; }
@@ -642,6 +652,9 @@ footer {
         color: #808080;
         border-top-right-radius: 3px;
         border-bottom-right-radius: 3px; }
+        @media screen and (min-width: 400px) and (max-width: 580px) {
+          #page_index #herobanner #heropadding #searchform .searchterm input[type='text'] {
+            width: 200px; } }
 #page_index #featurebanner {
   padding: 20px 0px 20px 0px; }
   #page_index #featurebanner div {
