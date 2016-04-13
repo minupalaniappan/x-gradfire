@@ -523,11 +523,11 @@ footer {
   font-family: Semibold;
   font-size: 13px; }
 
-#page_login, #page_signup {
+#page_login, #page_signup, #page_user_settings {
   background-color: #fafafa; }
-  #page_login header #search, #page_signup header #search {
+  #page_login header #search, #page_signup header #search, #page_user_settings header #search {
     display: none; }
-  #page_login header #user_actions, #page_signup header #user_actions {
+  #page_login header #user_actions, #page_signup header #user_actions, #page_user_settings header #user_actions {
     display: none; }
 
 /* ----------- iPhone 4 and 4S ----------- */

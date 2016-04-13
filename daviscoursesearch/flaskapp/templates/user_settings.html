@@ -4,7 +4,7 @@
 {% set title = 'Preferences' %}
 {% include 'header.html' %}
 <div id="padded_content">
-  <form action="" method="POST" id="main_form">
+  <form action="" method="POST" id="main_form" style = 'display: inline-block'>
     <div class="form_row">
       <p class = "text-large">Preferences</p>
     </div>
@@ -30,5 +30,17 @@
     <div class="form_row">
       <input type="submit" value="Update" class = "submit"/>
     </div>
+  </form>
+  <form action="" method="POST" id="main_form" style = 'display: inline-block'>
+    <div class="form_row">
+      <p class = "text-large">Update Transcript</p>
+    </div>
+    <form action="" method="post">
+      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" style="display:block" class="input-box">
+        {{- 'Paste transcript here' -}}
+      </textarea>
+      <input type="submit" class = "submit" value = "Submit"/>
+    </form>
+  </form>
 </div>
 {% include 'footer.html' %}
