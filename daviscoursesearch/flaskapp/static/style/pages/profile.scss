@@ -49,7 +49,6 @@
 #progress_card {
   section {
     display: block;
-    padding: 10px 0px 10px 0px;
     border-bottom: 1px solid $uc-sub-light;
   }
 }
@@ -69,13 +68,12 @@
     color: $uc-darkest;
   }
   .subject_card{
+    padding: 30px 0px 30px 0px;
+    width: 24.9%;
     position: relative;
-    padding: 10px 0px 10px 0px;
-    .header-medium {
-      font-size: 13px;
-    }
-    width: 300px;
+    text-align: center;
     display: inline-block;
+    border-right: 1px solid $uc-sub-light;
     canvas, .data_section {
       .viewbtn
       {
@@ -88,15 +86,17 @@
         border: 1px solid $uc-blue;
         margin-top: 5px;
       }
-      .header-medium {
-        text-decoration: underline;
-        color: $uc-dark-header;
+    }
+    .data_section {
+      p:first-child {
+        font-family: Semibold;
+        font-size: 25px;
+        color: $uc-darkest;
+        padding: 10px 0px 10px 0px;
       }
-      display:inline-block;
-      vertical-align: middle;
-      p {
-        display: block;
-        padding: 2px 0px 2px 0px;
+      p:nth-child(2) {
+        font-family: Semibold;
+        font-size: 15px;
       }
     }
     .complete {
@@ -106,9 +106,52 @@
         color: #CC2543;
     }
     canvas {
-      width: 150px;
+      width: 200px;
     }
-
+  }
+  #topical_breath_row {
+    .subject_card {
+      width: 33.25%;
+    }
+  }
+  #topical_breath_row_added_units {
+    background-color: $uc-ultra-light;
+    border-bottom: 1px solid $uc-sub-light;
+    height: 50px;
+    div {
+      height: 50px;
+      width: 33.05%;
+      position: relative;
+      text-align: center;
+      display: inline-block;
+      border-right: 1px solid $uc-sub-light;
+      p {
+        font-family: Semibold;
+        color: $uc-darkest;
+        font-size: 20px;
+        line-height: 50px;
+      }
+    }
+  }
+  #ext_ge_row_added_units {
+    @extend #topical_breath_row_added_units;
+    text-align: center;
+    p {
+      font-family: Semibold;
+      color: $uc-darkest;
+      font-size: 20px;
+      line-height: 50px;
+    }
+  }
+  #topical_breath_row_title {
+    @extend #ext_ge_row_added_units;
+    background-color: $uc-ultra-light-2;
+    border-bottom: none;
+  }
+  #ext_ge_row {
+    .subject_card {
+      border-bottom: 1px solid $uc-sub-light;
+    }
   }
 }
 #update_transcript_warning a, #update_transcript_warning a:visited {

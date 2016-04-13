@@ -1753,6 +1753,7 @@ var DCS = {
       return (courseContainer);
     },
     getData: function () {
+      var totalTopicalBreathUnits = 0;
       var p = 0;
       for (key in window.MAJOR_PROGRESS){
         var major = window.USER_META['majors'].filter(function(major_option) {
@@ -1767,11 +1768,14 @@ var DCS = {
           url = url + '&ud=0';
           console.log(name);
           if(name === 'Arts & Humanities' || name === 'Science & Engineering' || name === 'Social Sciences') {
+            totalTopicalBreathUnits += window.GE_PROGRESS[i][1]['units'];
             this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, true);
           } else {
             this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, false);
           }
       }
+      var totalUnitsTopicalDOM = document.getElementById('addTotalbreathUnits');
+      totalUnitsTopicalDOM.textContent += " (" + totalTopicalBreathUnits + "/52) ";
     },
     buildProgressCard: function(units_min, units_completed, id, name, completion, url, majorBool, topBool) {
       var options = {
@@ -1821,7 +1825,7 @@ var DCS = {
       }
       var name_style = '';
       if(name === "American Cultures, Governance & History") {
-        name_style = 'font-size: 12px; width: 150px';
+        name_style = 'font-size: 12px; width: 150px; margin: 0 auto';
       }
       var nameNoSpace = name.replace(/\s/g, '');
       var card_html =  "<div class = 'subject_card' data-ge="+ nameNoSpace +"><canvas id = "+ id + "></canvas>";
@@ -1853,6 +1857,25 @@ var DCS = {
           $("#ext_ge_row").append(card_html);
         }
       }
+      switch (name) {
+        case 'Arts & Humanities': {
+          $('#ah').append('<p>'+ units_completed +' units </p>');
+          break;
+        }
+        case 'Science & Engineering': {
+          $('#se').append('<p>'+ units_completed +' units </p>');
+          break;
+        }
+        case 'Social Sciences': {
+          $('#ss').append('<p>'+ units_completed +' units </p>');
+          break;
+        }
+        default: {
+          break;
+        }
+
+      }
+
       var ctx = $("#" + String(id)).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
     },
