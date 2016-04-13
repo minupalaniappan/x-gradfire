@@ -2,69 +2,52 @@
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' with context %}
 <div id = "herobanner">
-	<div class = "pbanner">
-		<div id = "bannerctrleftalign">
-			<p class = "logopt1">dis<span class = "logopt2">course</span></p>
-		</div>
-		<div id = "useractionsctrrightalign">
-			<a href = '/signup'><button id = "signuprightalign">Sign Up</button></a>
-			<a href = '/login'><button id = "loginrightalign">Login</button></a>
-		</div>
+	<div id = "heropadding">
+		<p>Get the latest on Davis</p>
+		<p>Find the latest on course and proffessor information. Track your progress, and build personalized schedules.</p>
+		<form id="searchform" action="/search">
+			<div class = "searchterm">
+				 <input type = "image" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
+		         <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
+			</div>
+		</form>
 	</div>
-	<div class = "pbanner">
-		<p class = "header-medium">Get the latest on UC Davis courses. Visualize grades, enrollment, and graduation progress.</p>
-	</div>
-	<form id="searchform" action="/search">
-		<div class = "searchterm">
-			 <div style = "margin-top: 20px;">
-	            <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
-	            <input type = "submit" value = "Search" class = "text-medium submit">
-	         </div>
-		</div>
-	</form>
-	<a href = "/signup" class = 'hideOnMobile'><input type = "submit" value = "Check your graduation progress" id = "accountcreation"></a>
 </div>
 <div id = "featurebanner">
 	<div>
-		<p class = "header-medium">What you can do with Discourse</p>
-		<div class="feature_table">
-			<div class = "ftrcontainer">
-				<p class = "text-large">Five professors teach Math 17C in the Spring</p>
-				<a href = '/course/2016/spring/MAT/017C'><button class = 'btnViewMode'><p class = 'text-medium'>Compare professors</p></button></a>
-			</div>
-			<div class = "ftrcontainer">
-				<p class = "text-large">Oral Literacy is one of the least completed GE areas</p>
-				<a href = '/search?q=oral+literacy'><button class = 'btnViewMode'><p class = 'text-medium'>Find a GE class</p></button></a>
-			</div>
-			<div class = "ftrcontainer">
-				<p class = "text-large">NPB 102 filled up in 3 days</p>
-				<a href = '/course/2016/spring/NPB/102'><button class = 'btnViewMode'><p class = 'text-medium'>View enrollment graph</p></button></a>
-			</div>
+		<p>What you can search for</p>
+		<div class = 'ftr'>
+			<a href="">View the 5 proffessors teaching</a>
+			<p>Compare all the proffessors teaching MAT 17C this quarter, Spring 2016</p>
+		</div>
+		<div class = 'ftr'>
+			<a href="">Oral Literacy is one of the least completed GE areas</a>
+			<p>Find the best Oral Literacy classes to fullfil your major or minor requirements. Filter based on classes that fit in your schedule. </p>
+		</div>
+		<div class = 'ftr'>
+			<a href="">NPB 102 filled up in 3 days</a>
+			<p>We produce enrollment statistics real time to let you know when a class is filled up or below the maximum seat level. Follow classes that you are interested with our enrollment data.</p>
 		</div>
 	</div>
-	<div id = "secondfeaturefolder">
-		<p class = "header-medium">What you can do with an account</p>
-		<div class="feature_table">
-			<div class = "ftrcontainer has_screenshot">
-				<p class = "text-large">Estimate your progress towards graduation</p>
-				<img src="{{ url_for('static',filename='imgs/progress.png') }}">
-				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>See your progress</p></button></a>
-			</div>
-			<div class = "ftrcontainer has_screenshot">
-				<p class = "text-large">Save sections & view them later</p>
-				<img src="{{ url_for('static',filename='imgs/section.png') }}">
-				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Save a section</p></button></a>
-			</div>
-			<div class = "ftrcontainer has_screenshot">
-				<p class = "text-large">Build a schedule & manage conflicts</p>
-				<img src="{{ url_for('static',filename='imgs/schedule.png') }}">
-				<a href = '/signup'><button class = 'btnViewMode'><p class = 'text-medium'>Build your spring schedule</p></button></a>
-			</div>
+	<div>
+		<p>With an account</p>
+		<div class = 'ftr'>
+			<a href="">Save specific class sections</a>
+			<p>Save and pocket your favorite classes. You can even bookmark classes per section to remember your favorite times and most convenient gaps in your schedule. Just simply add a section and it shows up on a quick dropdown!</p>
+		</div>
+		<div class = 'ftr'>
+			<a href="">See your progress in specific fullfilments</a>
+			<p>Know which GEs to take based on how far you are in specfic fullfilments. Never get lost again in the plethora of classes to take. Simply, Discourse it.</p>
+		</div>
+		<div class = 'ftr'>
+			<a href="">Measure progress for majors, minors & double majors</a>
+			<p>Now you can measure your own graduation progress. Put the pencil and paper away; by using Discourse, everything is quickly done after you upload your transcript.</p>
+		</div>
+		<div class = 'ftr'>
+			<a href="">Build your spring schedule</a>
+			<p>Look forward to your next quarter and plan accordingly on Discourse. We fetch the latest schedule builder data to ensure that you can build a complete schedule going into the next quarter. Always plan ahead on Discourse.</p>
 		</div>
 	</div>
-</div>
-<div id = "createaccountbanner">
-	<button><a href = '/signup'><p class = "text-medium">Create an Account</p></button>
 </div>
 <script type="application/ld+json">
 {

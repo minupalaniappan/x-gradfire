@@ -59,48 +59,6 @@ button {
 body {
   background-color: #fafafa; }
 
-/* INDEX */
-#page_index #main {
-  background-color: #F5F5F5; }
-#page_index .logopt1, #page_index .logopt2 {
-  color: white; }
-#page_index #herobanner {
-  border-top: 3px solid #5AA3E8; }
-  #page_index #herobanner .pbanner .header-medium {
-    color: white; }
-  #page_index #herobanner .searchterm input[type="submit"] {
-    background-color: #5AA3E8; }
-  #page_index #herobanner #accountcreation {
-    background-color: transparent;
-    border: 1px solid white;
-    color: white; }
-#page_index #featurebanner {
-  background-color: white; }
-  #page_index #featurebanner .header-medium {
-    color: #6E6E6E; }
-  #page_index #featurebanner div .header-small {
-    color: #B0B0B0; }
-  #page_index #featurebanner #secondfeaturefolder {
-    border-bottom: 1px solid #fafafa; }
-  #page_index #featurebanner .feature_table {
-    border: 1px solid #B0B0B0; }
-  #page_index #featurebanner .ftrcontainer:nth-child(even) {
-    border-left: 1px solid #B0B0B0;
-    border-right: 1px solid #B0B0B0; }
-  #page_index #featurebanner .ftrcontainer {
-    background-color: #fafafa; }
-    #page_index #featurebanner .ftrcontainer .text-large {
-      color: #6E6E6E; }
-  #page_index #featurebanner .btnViewMode {
-    background-color: #5AA3E8;
-    color: white; }
-#page_index #createaccountbanner {
-  background-color: white; }
-  #page_index #createaccountbanner button {
-    background-color: #50E3C2; }
-    #page_index #createaccountbanner button p {
-      color: white; }
-
 /* INSTRUCTOR */
 /* LOGIN */
 #page_login #form_wrap a {
@@ -595,36 +553,6 @@ footer {
   font-family: Semibold;
   font-size: 13px; }
 
-#page_index input[type="text"] {
-  width: 400px;
-  border: none;
-  padding: 10px 15px 10px 15px;
-  font-family: Semibold;
-  font-size: 16px;
-  border-radius: 3px; }
-#page_index input[type="submit"] {
-  font-family: Semibold;
-  font-size: 16px;
-  padding: 10px 15px 10px 15px;
-  margin-left: -10px;
-  border-radius: 2px;
-  cursor: pointer; }
-
-/*INDEX PAGE*/
-.btnViewMode {
-  width: 200px;
-  height: 40px;
-  border-radius: 3px;
-  border: none; }
-
-#createaccountbanner button {
-  width: 200px;
-  padding: 10px 0px 10px 0px;
-  border: none;
-  border-radius: 3px; }
-  #createaccountbanner button p {
-    font-size: 20px; }
-
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
 /* Portrait */
@@ -669,93 +597,78 @@ footer {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
-#page_index header {
+#main {
+  padding-top: 70px; }
+
+#page_index header #search {
   display: none; }
 #page_index #herobanner {
-  max-width: 1180px;
-  margin: 0 auto;
-  position: relative;
-  height: 500px;
-  box-sizing: border-box;
-  text-align: center;
-  background: url("/static/imgs/demo_splash.jpg") no-repeat;
-  background-size: cover;
-  background-position: center center; }
-  #page_index #herobanner .pbanner {
-    margin: 0 auto; }
-    #page_index #herobanner .pbanner .header-medium {
-      font-size: 25px;
-      width: 700px;
-      line-height: 1.5em;
-      margin: 0 auto; }
-    #page_index #herobanner .pbanner #bannerctrleftalign, #page_index #herobanner .pbanner #useractionsctrrightalign {
-      display: inline-block;
-      width: 300px;
-      padding: 20px;
-      float: left; }
-    #page_index #herobanner .pbanner #useractionsctrrightalign {
-      vertical-align: middle;
-      float: right; }
-  #page_index #herobanner .pbanner:nth-child(2) {
-    padding-top: 150px; }
-  #page_index #herobanner #accountcreation {
-    font-size: 14px;
-    margin-top: 100px; }
-#page_index #main {
-  overflow-x: auto;
-  margin: 0px;
-  z-index: 50;
-  max-width: none;
-  min-width: 1100px;
-  padding-top: 0px; }
-#page_index #search {
-  display: none; }
-#page_index #featurebanner {
-  text-align: center;
-  max-width: 1180px;
-  margin: 0 auto; }
-  #page_index #featurebanner .feature_table {
-    margin-top: 30px;
-    border-radius: 2px;
-    padding: 0px;
-    display: table;
-    table-layout: fixed;
-    width: 1100px; }
-    #page_index #featurebanner .feature_table img {
-      height: 70px;
-      display: block; }
-  #page_index #featurebanner div {
-    padding: 30px 0px 30px 0px;
-    margin: 0 auto; }
-    #page_index #featurebanner div .header-small {
-      padding: 15px 0px 15px 0px; }
-    #page_index #featurebanner div .ftrcontainer {
-      display: table-cell;
-      vertical-align: text-top;
-      text-align: center;
-      width: 100%;
-      height: 90px;
-      position: relative;
-      padding: 30px; }
-      #page_index #featurebanner div .ftrcontainer a {
-        position: absolute;
-        bottom: 20px;
-        left: 0;
-        right: 0;
-        margin: auto; }
-      #page_index #featurebanner div .ftrcontainer img {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 100px;
-        margin: auto; }
-    #page_index #featurebanner div .has_screenshot {
-      height: 190px; }
-#page_index #createaccountbanner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 25px 0px 25px 0px;
+  background-color: #5AA3E8;
+  height: 90vh;
   text-align: center; }
+  #page_index #herobanner #heropadding {
+    padding-top: 15%; }
+    #page_index #herobanner #heropadding p:first-child {
+      font-family: LogoBold;
+      color: white;
+      font-size: 50px;
+      padding-bottom: 10px; }
+    #page_index #herobanner #heropadding p:nth-child(2) {
+      font-family: Regular;
+      color: white;
+      font-size: 17px;
+      width: 500px;
+      margin: 0 auto;
+      line-height: 1.5em;
+      padding-bottom: 10px; }
+    #page_index #herobanner #heropadding #searchform {
+      width: 480px;
+      margin: 0 auto; }
+      #page_index #herobanner #heropadding #searchform .searchterm input {
+        vertical-align: middle;
+        height: 15px; }
+      #page_index #herobanner #heropadding #searchform .searchterm input[type='image'] {
+        background-color: white;
+        padding: 20px 0px 20px 20px;
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px; }
+      #page_index #herobanner #heropadding #searchform .searchterm input[type='text'] {
+        padding: 20px;
+        border: none;
+        margin-left: -5px;
+        width: 400px;
+        font-family: Regular;
+        font-size: 20px;
+        color: #808080;
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px; }
+#page_index #featurebanner {
+  padding: 20px 0px 20px 0px; }
+  #page_index #featurebanner div {
+    margin: 0px 20px 0px 20px; }
+    #page_index #featurebanner div p:first-child {
+      font-family: Regular;
+      font-size: 25px;
+      color: #D1D1D1;
+      text-align: left;
+      padding: 15px 0px 15px 0px;
+      border-bottom: 1px solid #D1D1D1; }
+    #page_index #featurebanner div .ftr {
+      padding: 20px 0px 10px 0px;
+      margin-left: 0px; }
+      #page_index #featurebanner div .ftr a:first-child {
+        font-family: Semibold;
+        font-size: 20px;
+        text-align: left;
+        color: #2E2E2E;
+        text-decoration: underline; }
+      #page_index #featurebanner div .ftr p {
+        padding-top: 10px;
+        font-family: Regular;
+        font-size: 18px;
+        text-align: left;
+        line-height: 1.5em;
+        color: #D1D1D1; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
@@ -782,16 +695,16 @@ footer {
     text-align: left;
     width: 1000px; }
 
-  #page_index #herobanner .pbanner #bannerctrleftalign, #page_index #herobanner .pbanner #useractionsctrrightalign,
+  #page_index #herobanner .pbanner #bannerctrleftalign,
   #page_index #herobanner .pbanner #useractionsctrrightalign {
     float: none;
     width: auto;
     padding-top: 20%;
     vertical-align: middle; }
-    #page_index #herobanner .pbanner #bannerctrleftalign p, #page_index #herobanner .pbanner #useractionsctrrightalign p,
+    #page_index #herobanner .pbanner #bannerctrleftalign p,
     #page_index #herobanner .pbanner #useractionsctrrightalign p {
       font-size: 80px; }
-    #page_index #herobanner .pbanner #bannerctrleftalign #signuprightalign, #page_index #herobanner .pbanner #useractionsctrrightalign #signuprightalign, #page_index #herobanner .pbanner #bannerctrleftalign #loginrightalign, #page_index #herobanner .pbanner #useractionsctrrightalign #loginrightalign,
+    #page_index #herobanner .pbanner #bannerctrleftalign #signuprightalign, #page_index #herobanner .pbanner #bannerctrleftalign #loginrightalign,
     #page_index #herobanner .pbanner #useractionsctrrightalign #signuprightalign,
     #page_index #herobanner .pbanner #useractionsctrrightalign #loginrightalign {
       width: 200px;
@@ -1490,7 +1403,7 @@ footer {
       padding: 30px 0px 30px 0px;
       text-align: center; } }
   #student_summary .studentContainer, #student_summary #userprofile, #student_summary #uploadTranscript {
-    display: block;
+    display: inline-block;
     vertical-align: middle; }
     @media screen and (min-width: 400px) and (max-width: 1185px) {
       #student_summary .studentContainer, #student_summary #userprofile, #student_summary #uploadTranscript {
