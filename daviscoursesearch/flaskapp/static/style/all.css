@@ -1684,7 +1684,8 @@ footer {
   border: 1px solid #DEDEDE;
   border-radius: 2px;
   text-align: center;
-  padding: 40px 0px 20px 0px; }
+  padding: 40px 0px 20px 0px;
+  vertical-align: middle; }
   #main_form p:first-child {
     font-family: LogoRegular;
     font-size: 25px;
@@ -1706,14 +1707,6 @@ footer {
       color: #6E6E6E;
       border-radius: 1px;
       border: 1px solid #DEDEDE; }
-    #main_form .form_row .submit {
-      -webkit-appearance: none;
-      -webkit-border-radius: 2px;
-      font-size: 19px;
-      background-color: #50E3C2;
-      color: white;
-      font-family: Semibold;
-      width: 350px; }
     #main_form .form_row #form_wrap {
       width: 200px;
       margin-left: 50px; }
@@ -1754,7 +1747,6 @@ footer {
     width: 330px; }
 
 .transcript_wrapper {
-  width: 900px;
   margin: 0 auto;
   padding: 30px 0px 30px 0px; }
   .transcript_wrapper p {
@@ -1763,11 +1755,19 @@ footer {
     width: 400px; }
   .transcript_wrapper div {
     float: left;
-    width: 450px;
     text-align: left; }
     .transcript_wrapper div textarea {
       width: 400px;
       height: 200px; }
+
+.submit {
+  -webkit-appearance: none;
+  -webkit-border-radius: 2px;
+  font-size: 19px;
+  background-color: #50E3C2;
+  color: white;
+  font-family: Semibold;
+  width: 350px; }
 
 /* Portrait and Landscape */
 /* Portrait */
@@ -1876,7 +1876,8 @@ footer {
     border: 1px solid #DEDEDE;
     border-radius: 2px;
     text-align: center;
-    padding: 40px 0px 20px 0px; }
+    padding: 40px 0px 20px 0px;
+    vertical-align: middle; }
     #major_form #main_form p:first-child {
       font-family: LogoRegular;
       font-size: 25px;
@@ -1898,14 +1899,6 @@ footer {
         color: #6E6E6E;
         border-radius: 1px;
         border: 1px solid #DEDEDE; }
-      #major_form #main_form .form_row .submit {
-        -webkit-appearance: none;
-        -webkit-border-radius: 2px;
-        font-size: 19px;
-        background-color: #50E3C2;
-        color: white;
-        font-family: Semibold;
-        width: 350px; }
       #major_form #main_form .form_row #form_wrap {
         width: 200px;
         margin-left: 50px; }
@@ -1945,7 +1938,6 @@ footer {
       display: inline-block;
       width: 330px; }
   #major_form .transcript_wrapper {
-    width: 900px;
     margin: 0 auto;
     padding: 30px 0px 30px 0px; }
     #major_form .transcript_wrapper p {
@@ -1954,11 +1946,18 @@ footer {
       width: 400px; }
     #major_form .transcript_wrapper div {
       float: left;
-      width: 450px;
       text-align: left; }
       #major_form .transcript_wrapper div textarea {
         width: 400px;
         height: 200px; }
+  #major_form .submit {
+    -webkit-appearance: none;
+    -webkit-border-radius: 2px;
+    font-size: 19px;
+    background-color: #50E3C2;
+    color: white;
+    font-family: Semibold;
+    width: 350px; }
   @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
     #major_form .header-medium {
       font-size: 55px; }
@@ -2333,7 +2332,8 @@ select.major_select {
   border: 1px solid #DEDEDE;
   border-radius: 2px;
   text-align: center;
-  padding: 40px 0px 20px 0px; }
+  padding: 40px 0px 20px 0px;
+  vertical-align: middle; }
   #main_form p:first-child {
     font-family: LogoRegular;
     font-size: 25px;
@@ -2355,14 +2355,6 @@ select.major_select {
       color: #6E6E6E;
       border-radius: 1px;
       border: 1px solid #DEDEDE; }
-    #main_form .form_row .submit {
-      -webkit-appearance: none;
-      -webkit-border-radius: 2px;
-      font-size: 19px;
-      background-color: #50E3C2;
-      color: white;
-      font-family: Semibold;
-      width: 350px; }
     #main_form .form_row #form_wrap {
       width: 200px;
       margin-left: 50px; }
@@ -2403,7 +2395,6 @@ select.major_select {
     width: 330px; }
 
 .transcript_wrapper {
-  width: 900px;
   margin: 0 auto;
   padding: 30px 0px 30px 0px; }
   .transcript_wrapper p {
@@ -2412,11 +2403,19 @@ select.major_select {
     width: 400px; }
   .transcript_wrapper div {
     float: left;
-    width: 450px;
     text-align: left; }
     .transcript_wrapper div textarea {
       width: 400px;
       height: 200px; }
+
+.submit {
+  -webkit-appearance: none;
+  -webkit-border-radius: 2px;
+  font-size: 19px;
+  background-color: #50E3C2;
+  color: white;
+  font-family: Semibold;
+  width: 350px; }
 
 /* Portrait and Landscape */
 /* Portrait */
