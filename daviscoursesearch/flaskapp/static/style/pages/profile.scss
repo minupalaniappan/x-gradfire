@@ -1,9 +1,22 @@
 #student_summary{
   border-bottom: 1px solid $uc-sub-light;
   padding: 30px 20px 30px 20px;
+  display: block;
+  @media screen and (min-width: 800px) and (max-width: 1185px) {
+    padding: 30px 10px 30px 10px;
+    text-align: center;
+  }
+  @media screen and (min-width: 400px) and (max-width: 799px) {
+    padding: 30px 0px 30px 0px;
+    text-align: center;
+  }
   .studentContainer {
-    display: inline-block;
+    display: block;
     vertical-align: middle;
+    @media screen and (min-width: 400px) and (max-width: 1185px) {
+      display: block;
+    }
+
   }
   #userprofile {
     @extend .studentContainer;
@@ -15,12 +28,28 @@
       font-size: 35px;
       text-align: left;
       color: $uc-dark-header;
+      @media screen and (min-width: 800px) and (max-width: 1185px) {
+        font-size: 28px;
+        text-align: center;
+      }
+      @media screen and (min-width: 400px) and (max-width: 799px) {
+        font-size: 20px;
+        text-align: center;
+      }
     }
     p:nth-child(2) {
       font-family: Regular;
       font-size: 20px;
       text-align: left;
       color: $uc-sub-light;
+      @media screen and (min-width: 800px) and (max-width: 1185px) {
+        font-size: 15px;
+        text-align: center;
+      }
+      @media screen and (min-width: 400px) and (max-width: 799px) {
+        font-size: 13px;
+        text-align: center;
+      }
     }
     .verification_block {
       section:first-child {
@@ -34,6 +63,9 @@
   #uploadTranscript {
     @extend .studentContainer;
     float: right;
+    @media screen and (min-width: 400px) and (max-width: 1185px) {
+      float: none;
+    }
     line-height: 80px;
     button {
       padding: 15px 15px 15px 15px;
@@ -42,6 +74,14 @@
       color: white;
       font-family: Semibold;
       font-size: 20px;
+      @media screen and (min-width: 800px) and (max-width: 1185px) {
+        font-size: 15px;
+        text-align: center;
+      }
+      @media screen and (min-width: 400px) and (max-width: 799px) {
+        font-size: 12px;
+        text-align: center;
+      }
       border-radius: 3px;
     }
   }
@@ -93,10 +133,24 @@
         font-size: 25px;
         color: $uc-darkest;
         padding: 10px 0px 10px 0px;
+        @media screen and (min-width: 800px) and (max-width: 1185px) {
+          font-size: 20px;
+        }
+        @media screen and (min-width: 400px) and (max-width: 799px) {
+          font-size: 15px;
+          text-align: center;
+        }
       }
       p:nth-child(2) {
         font-family: Semibold;
         font-size: 15px;
+        @media screen and (min-width: 800px) and (max-width: 1185px) {
+          font-size: 12px;
+        }
+        @media screen and (min-width: 400px) and (max-width: 799px) {
+          font-size: 10px;
+          text-align: center;
+        }
       }
     }
     .complete {
@@ -109,21 +163,35 @@
       width: 200px;
     }
   }
-  #topical_breath_row {
+  #major_row {
     .subject_card {
-      width: 33.25%;
+      @media screen and (min-width: 850px) and (max-width: 1185px) {
+        width: 49.8%;
+      }
+      @media screen and (min-width: 400px) and (max-width: 849px) {
+        width: 100%;
+        display: block;
+      }
+    }
+  }
+  #topical_breath_row {
+    width: 100%;
+    display: table;
+    .subject_card {
+      display: table-cell;
     }
   }
   #topical_breath_row_added_units {
     background-color: $uc-ultra-light;
     border-bottom: 1px solid $uc-sub-light;
     height: 50px;
+    width: 100%;
+    display: table;
     div {
       height: 50px;
-      width: 33.05%;
       position: relative;
       text-align: center;
-      display: inline-block;
+      display: table-cell;
       border-right: 1px solid $uc-sub-light;
       p {
         font-family: Semibold;
@@ -131,6 +199,9 @@
         font-size: 20px;
         line-height: 50px;
       }
+    }
+    div:nth-child(3) {
+      width: auto;
     }
   }
   #ext_ge_row_added_units {
@@ -151,6 +222,13 @@
   #ext_ge_row {
     .subject_card {
       border-bottom: 1px solid $uc-sub-light;
+      @media screen and (min-width: 850px) and (max-width: 1185px) {
+        width: 49.8%;
+      }
+      @media screen and (min-width: 400px) and (max-width: 849px) {
+        width: 100%;
+        display: block;
+      }
     }
   }
 }

@@ -2,7 +2,6 @@
 {% set page = 'profile' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
-<div class = "sectionwidthwrapper">
   <section id="student_summary">
     <div id = 'userprofile'>
       <div class = "inline-text mobileView">
@@ -42,7 +41,6 @@
     </section>
     <section id = "ext_ge_row"></section>
   </section>
-</div>
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
   window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
