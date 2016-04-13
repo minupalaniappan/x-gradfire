@@ -59,24 +59,6 @@ button {
 body {
   background-color: #fafafa; }
 
-/* INSTRUCTOR */
-/* LOGIN */
-#page_login #form_wrap a {
-  color: #808080; }
-#page_login .header-medium {
-  color: #6E6E6E; }
-#page_login .header-small {
-  color: #B0B0B0; }
-
-/* SENDPASSWORD */
-/* SIGNUP */
-#page_signup .header-medium {
-  color: #6E6E6E; }
-#page_signup .header-small {
-  color: #B0B0B0; }
-#page_signup #main_form #major_row .text-medium {
-  color: #B0B0B0; }
-
 /* SCHEDULE */
 #page_schedule .main_header_container .sticky_header_font {
   color: #4D4D4D; }
@@ -116,11 +98,6 @@ body {
 #signuprightalign {
   background-color: transparent;
   border: 1px solid white; }
-
-.submit {
-  border-bottom: 1px solid #fafafa;
-  background-color: #5AA3E8;
-  color: white; }
 
 .selectform select {
   background-color: transparent; }
@@ -236,9 +213,6 @@ input[type="submit"] {
 
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
-
-#page_login #search, #page_signup #search {
-  display: none; }
 
 #schedule_container, #settings_container {
   display: none;
@@ -553,6 +527,13 @@ footer {
   font-family: Semibold;
   font-size: 13px; }
 
+#page_login, #page_signup {
+  background-color: #fafafa; }
+  #page_login header #search, #page_signup header #search {
+    display: none; }
+  #page_login header #user_actions, #page_signup header #user_actions {
+    display: none; }
+
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
 /* Portrait */
@@ -673,7 +654,7 @@ footer {
         font-family: Semibold;
         font-size: 20px;
         text-align: left;
-        color: #2E2E2E;
+        color: #282828;
         text-decoration: underline; }
       #page_index #featurebanner div .ftr p {
         padding-top: 10px;
@@ -797,7 +778,7 @@ footer {
       width: 15px; }
     #results_content #toggleContent #fwd p, #results_content #toggleContent #bwd p {
       font-family: Semibold;
-      color: #2E2E2E;
+      color: #282828;
       display: inline-block;
       vertical-align: middle;
       text-align: center;
@@ -820,7 +801,7 @@ footer {
         width: 50%; } }
     #results_content #toggleContent #content span {
       font-family: Bold;
-      color: #2E2E2E;
+      color: #282828;
       font-size: 23px; }
 #results_content #searchContent {
   width: 1000px;
@@ -1492,7 +1473,7 @@ footer {
   vertical-align: text-top;
   display: inline-block; }
   #progress_card .linkCourse {
-    color: #2E2E2E; }
+    color: #282828; }
   #progress_card .subject_card {
     padding: 30px 0px 30px 0px;
     width: 24.9%;
@@ -1512,7 +1493,7 @@ footer {
     #progress_card .subject_card .data_section p:first-child {
       font-family: Semibold;
       font-size: 25px;
-      color: #2E2E2E;
+      color: #282828;
       padding: 10px 0px 10px 0px; }
       @media screen and (min-width: 800px) and (max-width: 1185px) {
         #progress_card .subject_card .data_section p:first-child {
@@ -1563,7 +1544,7 @@ footer {
       border-right: 1px solid #D1D1D1; }
       #progress_card #topical_breath_row_added_units div p, #progress_card #ext_ge_row_added_units div p, #progress_card #topical_breath_row_title div p {
         font-family: Semibold;
-        color: #2E2E2E;
+        color: #282828;
         font-size: 20px;
         line-height: 50px; }
     #progress_card #topical_breath_row_added_units div:nth-child(3), #progress_card #ext_ge_row_added_units div:nth-child(3), #progress_card #topical_breath_row_title div:nth-child(3) {
@@ -1572,7 +1553,7 @@ footer {
     text-align: center; }
     #progress_card #ext_ge_row_added_units p, #progress_card #topical_breath_row_title p {
       font-family: Semibold;
-      color: #2E2E2E;
+      color: #282828;
       font-size: 20px;
       line-height: 50px; }
   #progress_card #topical_breath_row_title {
@@ -1702,25 +1683,57 @@ footer {
 /* Portrait */
 /* Landscape */
 #main_form {
+  background-color: white;
+  height: auto;
   width: 500px;
   margin: 0 auto;
-  margin-top: 20px;
+  margin-top: 50px;
   border: 1px solid #DEDEDE;
   border-radius: 2px;
-  padding: 10px 15px 10px 15px;
-  text-align: center; }
-  #main_form .header-medium, #main_form .header-small {
-    margin: 10px 0px 10px 0px; }
+  text-align: center;
+  padding: 40px 0px 20px 0px; }
+  #main_form p:first-child {
+    font-family: LogoRegular;
+    font-size: 25px;
+    color: #282828; }
+  #main_form p:nth-child(2) {
+    font-family: Regular;
+    padding: 10px 0px 10px 0px;
+    font-size: 20px;
+    color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row .input-box {
-      width: 66.66667%; }
+      width: 66.66667%;
+      padding: 10px 0px 10px 10px;
+      font-family: Regular;
+      font-size: 15px;
+      color: #6E6E6E;
+      border-radius: 1px;
+      border: 1px solid #DEDEDE; }
+    #main_form .form_row .submit {
+      -webkit-appearance: none;
+      -webkit-border-radius: 2px;
+      font-size: 19px;
+      background-color: #50E3C2;
+      color: white;
+      font-family: Semibold;
+      width: 350px; }
     #main_form .form_row #form_wrap {
       width: 200px;
       margin-left: 50px; }
+    #main_form .form_row label {
+      font-family: Regular;
+      font-size: 15px;
+      color: #808080; }
     #main_form .form_row a {
       display: block;
-      width: 170px; }
+      width: 170px;
+      font-family: Semibold;
+      font-size: 15px;
+      color: #5AA3E8;
+      margin-left: 3px;
+      margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
     width: 100%; }
   #main_form .input_container .major_select_container:first-child .remove_major {
@@ -1783,12 +1796,6 @@ footer {
     font-size: 35px;
     padding: 20px 15px 20px 15px;
     margin-top: 20px; }
-
-  .submit {
-    -webkit-appearance: none;
-    -webkit-border-radius: 8px;
-    font-size: 35px;
-    padding: 10px 30px 10px 30px; }
 
   #major_row .text-medium {
     font-size: 35px; }
@@ -1865,25 +1872,57 @@ footer {
   /* Portrait */
   /* Landscape */ }
   #major_form #main_form {
+    background-color: white;
+    height: auto;
     width: 500px;
     margin: 0 auto;
-    margin-top: 20px;
+    margin-top: 50px;
     border: 1px solid #DEDEDE;
     border-radius: 2px;
-    padding: 10px 15px 10px 15px;
-    text-align: center; }
-    #major_form #main_form .header-medium, #major_form #main_form .header-small {
-      margin: 10px 0px 10px 0px; }
+    text-align: center;
+    padding: 40px 0px 20px 0px; }
+    #major_form #main_form p:first-child {
+      font-family: LogoRegular;
+      font-size: 25px;
+      color: #282828; }
+    #major_form #main_form p:nth-child(2) {
+      font-family: Regular;
+      padding: 10px 0px 10px 0px;
+      font-size: 20px;
+      color: #B0B0B0; }
     #major_form #main_form .form_row {
       padding: 5px 0px 5px 0px; }
       #major_form #main_form .form_row .input-box {
-        width: 66.66667%; }
+        width: 66.66667%;
+        padding: 10px 0px 10px 10px;
+        font-family: Regular;
+        font-size: 15px;
+        color: #6E6E6E;
+        border-radius: 1px;
+        border: 1px solid #DEDEDE; }
+      #major_form #main_form .form_row .submit {
+        -webkit-appearance: none;
+        -webkit-border-radius: 2px;
+        font-size: 19px;
+        background-color: #50E3C2;
+        color: white;
+        font-family: Semibold;
+        width: 350px; }
       #major_form #main_form .form_row #form_wrap {
         width: 200px;
         margin-left: 50px; }
+      #major_form #main_form .form_row label {
+        font-family: Regular;
+        font-size: 15px;
+        color: #808080; }
       #major_form #main_form .form_row a {
         display: block;
-        width: 170px; }
+        width: 170px;
+        font-family: Semibold;
+        font-size: 15px;
+        color: #5AA3E8;
+        margin-left: 3px;
+        margin-top: 5px; }
     #major_form #main_form .input_container .major_select_and_remove {
       width: 100%; }
     #major_form #main_form .input_container .major_select_container:first-child .remove_major {
@@ -1932,11 +1971,6 @@ footer {
       font-size: 35px;
       padding: 20px 15px 20px 15px;
       margin-top: 20px; }
-    #major_form .submit {
-      -webkit-appearance: none;
-      -webkit-border-radius: 8px;
-      font-size: 35px;
-      padding: 10px 30px 10px 30px; }
     #major_form #major_row .text-medium {
       font-size: 35px; }
     #major_form #main_form .input_container .major_select_container {
@@ -2292,25 +2326,57 @@ select.major_select {
 /* Portrait */
 /* Landscape */
 #main_form {
+  background-color: white;
+  height: auto;
   width: 500px;
   margin: 0 auto;
-  margin-top: 20px;
+  margin-top: 50px;
   border: 1px solid #DEDEDE;
   border-radius: 2px;
-  padding: 10px 15px 10px 15px;
-  text-align: center; }
-  #main_form .header-medium, #main_form .header-small {
-    margin: 10px 0px 10px 0px; }
+  text-align: center;
+  padding: 40px 0px 20px 0px; }
+  #main_form p:first-child {
+    font-family: LogoRegular;
+    font-size: 25px;
+    color: #282828; }
+  #main_form p:nth-child(2) {
+    font-family: Regular;
+    padding: 10px 0px 10px 0px;
+    font-size: 20px;
+    color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row .input-box {
-      width: 66.66667%; }
+      width: 66.66667%;
+      padding: 10px 0px 10px 10px;
+      font-family: Regular;
+      font-size: 15px;
+      color: #6E6E6E;
+      border-radius: 1px;
+      border: 1px solid #DEDEDE; }
+    #main_form .form_row .submit {
+      -webkit-appearance: none;
+      -webkit-border-radius: 2px;
+      font-size: 19px;
+      background-color: #50E3C2;
+      color: white;
+      font-family: Semibold;
+      width: 350px; }
     #main_form .form_row #form_wrap {
       width: 200px;
       margin-left: 50px; }
+    #main_form .form_row label {
+      font-family: Regular;
+      font-size: 15px;
+      color: #808080; }
     #main_form .form_row a {
       display: block;
-      width: 170px; }
+      width: 170px;
+      font-family: Semibold;
+      font-size: 15px;
+      color: #5AA3E8;
+      margin-left: 3px;
+      margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
     width: 100%; }
   #main_form .input_container .major_select_container:first-child .remove_major {
@@ -2373,12 +2439,6 @@ select.major_select {
     font-size: 35px;
     padding: 20px 15px 20px 15px;
     margin-top: 20px; }
-
-  .submit {
-    -webkit-appearance: none;
-    -webkit-border-radius: 8px;
-    font-size: 35px;
-    padding: 10px 30px 10px 30px; }
 
   #major_row .text-medium {
     font-size: 35px; }

@@ -9,42 +9,10 @@ $uc-ultra-light: #fafafa;
 $uc-ultra-light-2: #f5f5f5;
 $uc-light-sub: #EBEBEB;
 $uc-sub-light: #D1D1D1;
-$uc-darkest: #2E2E2E;
+$uc-darkest: #282828;
 
 body {
 	background-color: $uc-ultra-light;
-}
-/* INSTRUCTOR */
-/* LOGIN */
-#page_login {
-	#form_wrap {
-		a {
-			color: $uc-gray;
-		}
-	}
-	.header-medium {
-		color: $uc-dark-header;
-	}
-	.header-small {
-		color: $uc-light-header;
-	}
-}
-/* SENDPASSWORD */
-/* SIGNUP */
-#page_signup {
-	.header-medium {
-		color: $uc-dark-header;
-	}
-	.header-small {
-		color: $uc-light-header;
-	}
-	#main_form {
-		#major_row {
-			.text-medium {
-				color: $uc-light-header;
-			}
-		}
-	}
 }
 /* SCHEDULE */
 #page_schedule {
@@ -106,11 +74,6 @@ body {
 #signuprightalign {
 	background-color: transparent;
 	border: 1px solid white;
-}
-.submit {
-	border-bottom: 1px solid $uc-ultra-light;
-    background-color: $uc-blue;
-    color: white;
 }
 .selectform select {
 	background-color: transparent;

@@ -1,27 +1,61 @@
 #main_form {
+  background-color: white;
+  height: auto;
   width: 500px;
   margin: 0 auto;
-  margin-top: 20px;
+  margin-top: 50px;
   border: 1px solid #DEDEDE;
   border-radius: 2px;
-  padding: 10px 15px 10px 15px;
   text-align: center;
-  .header-medium, .header-small {
-    margin: 10px 0px 10px 0px;
+  padding: 40px 0px 20px 0px;
+  p:first-child {
+    font-family: LogoRegular;
+    font-size: 25px;
+    color: $uc-darkest;
+  }
+  p:nth-child(2) {
+    font-family: Regular;
+    padding: 10px 0px 10px 0px;
+    font-size: 20px;
+    color: $uc-light-header;
   }
   .form_row {
     padding: 5px 0px 5px 0px;
     .input-box {
       @include col(8);
+      padding: 10px 0px 10px 10px;
+      font-family: Regular;
+      font-size: 15px;
+      color: $uc-dark-header;
+      border-radius: 1px;
+      border: 1px solid #DEDEDE;
+    }
+    .submit {
+      -webkit-appearance: none;
+      -webkit-border-radius: 2px;
+      font-size: 19px;
+      background-color: $uc-green;
+      color: white;
+      font-family: Semibold;
+      width: 350px;
     }
     #form_wrap{
       width: 200px;
       margin-left: 50px;
-
+    }
+    label {
+      font-family: Regular;
+      font-size: 15px;
+      color: $uc-gray;
     }
     a{
       display: block;
       width: 170px;
+      font-family: Semibold;
+      font-size: 15px;
+      color: $uc-blue;
+      margin-left: 3px;
+      margin-top: 5px;
     }
   }
   .input_container {
@@ -144,12 +178,6 @@
       font-size: 35px;
       padding: 20px 15px 20px 15px;
       margin-top: 20px;
-    }
-    .submit {
-      -webkit-appearance: none;
-      -webkit-border-radius: 8px;
-      font-size: 35px;
-      padding: 10px 30px 10px 30px;
     }
     #major_row {
       .text-medium {

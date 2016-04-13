@@ -202,6 +202,18 @@ left: 16px;
     font-size: 13px;
 }
 
+#page_login, #page_signup {
+  background-color: #fafafa;
+  header {
+    #search {
+      display: none;
+    }
+    #user_actions {
+      display: none;
+    }
+  }
+}
+
 /* ----------- iPhone 4 and 4S ----------- */
 
 /* Portrait and Landscape */
