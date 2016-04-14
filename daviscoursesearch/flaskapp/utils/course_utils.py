@@ -229,6 +229,7 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
       AND course_agg.term_month = courses.term_month""", term_year, term_month),)
 
 def average_grade(letters, counts):
+  letters = [letter for letter in letters if letter != 'Y']
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
     for idx, letter in enumerate(letters)])
   letter_orders = list(letter_orders)
@@ -266,7 +267,7 @@ def grade_stats_for_course(subject, number, title):
     FROM courses_grades
     JOIN instructors ON instructors.id = courses_grades.instructor_id
     WHERE subject = %s AND number = %s AND title = %s
-    AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04' AND letter != 'Y'
+    AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04'
     GROUP BY term_year, term_month, instructors.name ORDER BY term_year DESC, term_month DESC""", (subject, number, title))
 
   rows = cur.fetchall()
