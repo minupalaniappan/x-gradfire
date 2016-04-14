@@ -29,18 +29,24 @@
   </li>
 {% endmacro %}
 <div id = "course_object">
-  <p id = 'courseTitle'>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
-  <p id = 'courseSubHeader'>{{ course['title'] }}</p>
+  <div id = 'courseData'>
+    <p>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
+    <p>{{ course['title'] }}</p>
+  </div>
+  <div id = 'courseOfferings'>
+  {% if course['latest_offering'] %}
+    <a id="also_offered" class="text-small" href="{{ course['latest_offering']['url'] }}" title="{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ course['latest_offering']['session'] ~ ' ' ~ course['latest_offering']['term_year'] }}">
+        <button>Offered {{ course['latest_offering']['session'] }}</button>
+    </a>
+  {% else %}
+    <button style = 'background-color: #FF4F4F'>Not Offered</button>
+  {% endif %}
+  </div>
 </div>
 <div class = 'courseContainer'>
     <div class = "sectionwidthwrapper" style = "max-width: 1000px">
       <div class = "infopart">
         <div id = "course-meta-details">
-          {% if course['latest_offering'] %}
-            <a id="also_offered" class="text-small" href="{{ course['latest_offering']['url'] }}" title="{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ course['latest_offering']['session'] ~ ' ' ~ course['latest_offering']['term_year'] }}">
-              Also offered {{ course['latest_offering']['session'] }}
-            </a>
-          {% endif %}
           <p class="course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
           <p class = "course_meta">{{ course['total_max_enrollment'] }} seats</p>
           <p class = "course_meta">{{ course['units_frmt'] }} units</p>

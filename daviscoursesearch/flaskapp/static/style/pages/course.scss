@@ -1,37 +1,47 @@
 #course_content {
   background-color: $uc-dark-gray;
 }
-#page_course {
-  #main {
-    max-width: none;
-    overflow: scroll;
-  }
-
-}
-#databacking {
-  background-color: $uc-light-sub;
-}
-.sectionwidthwrapper {
-  min-width: 1000px;
-  margin: 0 auto;
-}
 #course_object {
-  min-width: 1000px;
-  text-align: center;
-  padding-bottom: 30px;
-  #courseTitle {
-    @extend .large;
-    color: white;
-    font-size: 40px;
-    padding-top: 30px;
-  }
-  #courseSubHeader {
-    @extend .medium;
-    color: white;
-    font-size: 20px;
-    padding-top: 10px;
-  }
   background-color: $uc-blue;
+  display: table;
+  width: 100%;
+  .block {
+    display: table-cell;
+    width: 50%;
+    padding: 10px 20px 10px 20px;
+    vertical-align: middle;
+  }
+  #courseData {
+    @extend .block;
+    p {
+      padding: 5px 0px 5px 0px;
+    }
+    p:first-child {
+      font-family: LogoBold;
+      font-size: 35px;
+      color: white;
+      text-align: left;
+    }
+    p:nth-child(2) {
+      font-family: LogoRegular;
+      font-size: 20px;
+      color: white;
+      text-align: left;
+    }
+  }
+  #courseOfferings {
+    @extend .block;
+    button {
+      background-color: $uc-green;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      float: right;
+      border: none;
+      border-radius: 2px;
+      padding: 10px 15px;
+    }
+  }
 }
 .courseContainer {
   background-color: white;
