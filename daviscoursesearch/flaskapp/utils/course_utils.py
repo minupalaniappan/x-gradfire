@@ -276,7 +276,7 @@ def grade_stats_for_course(subject, number, title):
       ('instructor', row[2]),
       ('letters', row[3]),
       ('counts', row[4]),
-      ('distributions', [str(round(100 * count / sum(row[4]), 1)) for count in row[4]]),
+      ('distributions', [100 * count / sum(row[4]) for count in row[4]]),
       ('avg_letter_grade', average_grade(row[3], row[4]))
       ])
     for row in rows]

@@ -512,7 +512,7 @@ def schedule():
 
 @app.route('/sitemap')
 def sitemap():
-    term_range = list(utils.term_range(const.LOWEST_TERM, const.ACTIVE_TERM))
+    term_range = list(utils.term_range(const.LOWEST_TERM, const.MAX_TERM))
     term_range.reverse()
 
     return render_template('sitemap.html',

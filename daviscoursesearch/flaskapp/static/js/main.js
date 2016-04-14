@@ -788,11 +788,12 @@ var DCS = {
               };
               var ctx = $("#display_grade_spread").get(0).getContext("2d");
               Chart.defaults.global.scaleLabel = "   <%=value%>";
+              window.grade_plot_count = window.COURSE['grades'][grade_spread]['counts'].reduce(function(a, b) { return a + b; });
               var finalspread = new Chart(ctx).Bar(bar_chart_data, {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
                 barStrokeWidth: 1,
-                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_max_enrollment']) + ' students)'%>",
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.grade_plot_count) + ' students)'%>",
 
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
