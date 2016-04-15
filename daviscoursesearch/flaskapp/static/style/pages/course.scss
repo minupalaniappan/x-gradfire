@@ -48,37 +48,104 @@
   width: 100%;
   border-bottom: 1px solid $uc-light-sub;
   display: table;
-  @extend .clearfix;
-  .infopart {
-    display: inline-block;
-    width: 470px;
-    padding: 10px;
+  .courseContainerBlock {
+    display: table-cell;
+    padding: 10px 20px 10px 20px;
     vertical-align: middle;
-    #also_offered {
-      display: block
+  }
+  #courseResources {
+    @extend .courseContainerBlock;
+    border-right: 1px solid $uc-light-sub;
+    width: 70%;
+    .courseResourcesBlock {
+      border-bottom: 1px solid $uc-light-sub;
+      padding: 10px 0px 10px 0px;
     }
-    .course_meta {
-      @extend .large;
-      font-size: 23px;
-      display: inline-block;
-      padding: 3px 0px 3px 0px;
-      color: $uc-dark-header;
-      margin-right: 5px;
+    .titleFonts {
+      font-family: Semibold;
+      font-size: 18px;
+      color: $uc-darkest;
+      text-align: left;
+      padding: 5px 0px 5px 0px;
     }
-    .course_meta_fullfillment {
-      @extend .medium;
-      display: inline-block;
-      padding: 3px 0px 3px 0px;
-      color: $uc-light-header;
-      font-size: 16px;
-      line-height: 1.3em;
+    #description {
+      @extend .courseResourcesBlock;
+      p:first-child {
+        @extend .titleFonts;
+      }
+      p:nth-child(2) {
+        font-family: Regular;
+        font-size: 14px;
+        line-height: 1.5em;
+        color: $uc-dark-header;
+        text-align: left;
+      }
     }
-    .detail {
-      @extend .course_meta_fullfillment;
-      line-height: 2em;
+    #textbooks {
+      @extend .courseResourcesBlock;
+      p:first-child {
+        @extend .titleFonts;
+      }
+
+    }
+    #enrollment {
+      @extend .courseResourcesBlock;
+      border-bottom: none;
+      p:first-child {
+        @extend .titleFonts;
+      }
+    }
+  }
+  #courseMetaData {
+    @extend .courseContainerBlock;
+    width: 30%;
+    .courseMetaDataBlock {
+      padding: 10px 0px 10px 0px;
+      border-bottom: 1px solid $uc-light-sub;
+    }
+    .publicHeaderFont {
+      font-family: Regular;
+      color: $uc-gray;
       font-size: 15px;
-      padding-left: 50px;
     }
+    #quarter {
+      @extend .courseMetaDataBlock;
+      p {
+        @extend .publicHeaderFont;
+      }
+      span {
+        @extend .publicHeaderFont;
+        font-family: Semibold;
+      }
+    }
+    #metaNumbers {
+      @extend .courseMetaDataBlock;
+      p:first-child {
+        @extend .publicHeaderFont;
+        font-family: Semibold;
+      }
+      div {
+        display: table-cell;
+        padding-top: 5px;
+        padding-right: 10px;
+        p {
+          display: block;
+        }
+        span {
+          @extend .publicHeaderFont;
+        }
+      }
+
+    }
+    #fulfillments {
+      @extend .courseMetaDataBlock;
+
+
+    }
+    #prerequisites {
+      @extend .courseMetaDataBlock;
+    }
+
   }
 }
 #progression_section {
@@ -223,12 +290,6 @@
   text-align: left;
   display: inline-block;
   padding-bottom: 20px;
-}
-#enrollment{
-  display: inline-block;
-  vertical-align: top;
-  width: 450px;
-  padding: 10px;
 }
 #grades{
   padding: 10px;

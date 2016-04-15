@@ -44,37 +44,51 @@
   </div>
 </div>
 <div class = 'courseContainer'>
-    <div class = "sectionwidthwrapper" style = "max-width: 1000px">
-      <div class = "infopart">
-        <div id = "course-meta-details">
-          <p class="course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
-          <p class = "course_meta">{{ course['total_max_enrollment'] }} seats</p>
-          <p class = "course_meta">{{ course['units_frmt'] }} units</p>
+  <div id = 'courseResources'>
+    <div id = 'description'>
+      <p>The course</p>
+      <p>{{ course['description'] }}</p>
+    </div>
+    <div id = 'textbooks'>
+      <p>Textbooks</p>
+    </div>
+    <div id = 'enrollment'>
+      <p>Enrollment</p>
+    </div>
+  </div>
+  <div id = 'courseMetaData'>
+    <div id = 'quarter'>
+      <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
+    </div>
+    <div id = 'metaNumbers'>
+      <p>Course Info</p>
+      <div id = 'metaNumbersColumn'>
+        <div>
+          <p>Units: <span>{{ course['units_frmt'] }}</span></p>
         </div>
-        {% if course['ge_areas'] %}
-          <p class="course_meta_fullfillment inline-text">GE:</p>
-        {% endif %}
-        {% for fulfillment in course['ge_areas'] %}
-          <p class="course_meta_fullfillment inline-text">{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
-        {% endfor %}
-        {% if course['prerequisites']: %}
-          <section id="course_meta">
-            <div id="course_meta_container">
-              <div id="prerequisites">
-                {% if course['prerequisites'] %}
-                <p class="course_meta_fullfillment">Prerequisites: {{ course['prerequisites'] }}</p>
-                {% else %}
-                <p class="course_meta_fullfillment">No prerequisites!</p>
-                {% endif %}
-              </div>
-            </div>
-          </section>
-        {% endif %}
-      </div>
-      <div class = "infopart">
-        <p class="detail">{{ course['description'] }}</p>
+        <div>
+          <p>Seats: <span>{{ course['total_max_enrollment'] }}</span></p>
+        </div>
+        <div>
+          <p>Fullfilments: <span>{{ course['ge_areas']|length }}</span></p>
+        </div>
       </div>
     </div>
+    <div id = 'fulfillments'>
+      {% for fulfillment in course['ge_areas'] %}
+        <div>
+          <p>{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <div id = 'prerequisites'>
+      {% if course['prerequisites'] %}
+        <p class="course_meta_fullfillment">Prerequisites: {{ course['prerequisites'] }}</p>
+      {% else %}
+        <p class="course_meta_fullfillment">No prerequisites!</p>
+      {% endif %}
+    </div>
+  </div>
 </div>
 <div class = 'courseContainer' id = "databacking">
   <div class = "sectionwidthwrapper" style="max-width: 1000px">
