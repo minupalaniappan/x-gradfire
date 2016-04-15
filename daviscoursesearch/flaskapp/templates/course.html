@@ -75,17 +75,18 @@
       </div>
     </div>
     <div id = 'fulfillments'>
+      <span>Fullfilments</span>
       {% for fulfillment in course['ge_areas'] %}
         <div>
-          <p>{{ fulfillment }}{{ ',' if loop.index != course['ge_areas'] | length }}</p>
+          <p>{{ fulfillment }}</p>
         </div>
       {% endfor %}
     </div>
     <div id = 'prerequisites'>
       {% if course['prerequisites'] %}
-        <p class="course_meta_fullfillment">Prerequisites: {{ course['prerequisites'] }}</p>
+        <p class="course_meta_fullfillment"><span>Prerequisites:</span> {{ course['prerequisites'] }}</p>
       {% else %}
-        <p class="course_meta_fullfillment">No prerequisites!</p>
+        <p class="course_meta_fullfillment"><span>Prerequisites:</span> none</p>
       {% endif %}
     </div>
   </div>

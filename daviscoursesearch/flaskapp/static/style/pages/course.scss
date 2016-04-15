@@ -51,7 +51,6 @@
   .courseContainerBlock {
     display: table-cell;
     padding: 10px 20px 10px 20px;
-    vertical-align: middle;
   }
   #courseResources {
     @extend .courseContainerBlock;
@@ -139,13 +138,24 @@
     }
     #fulfillments {
       @extend .courseMetaDataBlock;
-
+      p {
+        @extend .publicHeaderFont;
+        padding: 5px 0px 5px 0px;
+      }
+      span {
+        @extend .publicHeaderFont;
+        font-family: Semibold;
+      }
 
     }
     #prerequisites {
       @extend .courseMetaDataBlock;
+      @extend #quarter;
+      border-bottom: none;
+      p {
+        line-height: 1.5em;
+      }
     }
-
   }
 }
 #progression_section {
@@ -314,9 +324,6 @@
 }
 .update_added_courses {
   cursor: pointer;
-}
-#enrollment_canvas {
-  width: 100%;
 }
 .selectform select {
   background-color: #fafafa;

@@ -1041,8 +1041,7 @@ footer {
   display: table; }
   .courseContainer .courseContainerBlock, #course_sections #course_section_container .courseContainerBlock, .courseContainer #courseResources, #course_sections #course_section_container #courseResources, .courseContainer #courseMetaData, #course_sections #course_section_container #courseMetaData {
     display: table-cell;
-    padding: 10px 20px 10px 20px;
-    vertical-align: middle; }
+    padding: 10px 20px 10px 20px; }
   .courseContainer #courseResources, #course_sections #course_section_container #courseResources {
     border-right: 1px solid #EBEBEB;
     width: 70%; }
@@ -1065,14 +1064,14 @@ footer {
       border-bottom: none; }
   .courseContainer #courseMetaData, #course_sections #course_section_container #courseMetaData {
     width: 30%; }
-    .courseContainer #courseMetaData .courseMetaDataBlock, #course_sections #course_section_container #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, #course_sections #course_section_container #courseMetaData #quarter, .courseContainer #courseMetaData #metaNumbers, #course_sections #course_section_container #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments, #course_sections #course_section_container #courseMetaData #fulfillments, .courseContainer #courseMetaData #prerequisites, #course_sections #course_section_container #courseMetaData #prerequisites {
+    .courseContainer #courseMetaData .courseMetaDataBlock, #course_sections #course_section_container #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, #course_sections #course_section_container #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, #course_sections #course_section_container #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, #course_sections #course_section_container #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments, #course_sections #course_section_container #courseMetaData #fulfillments {
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB; }
-    .courseContainer #courseMetaData .publicHeaderFont, #course_sections #course_section_container #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, #course_sections #course_section_container #courseMetaData #quarter p, .courseContainer #courseMetaData #quarter span, #course_sections #course_section_container #courseMetaData #quarter span, .courseContainer #courseMetaData #metaNumbers p:first-child, #course_sections #course_section_container #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers div span, #course_sections #course_section_container #courseMetaData #metaNumbers div span {
+    .courseContainer #courseMetaData .publicHeaderFont, #course_sections #course_section_container #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, #course_sections #course_section_container #courseMetaData #quarter p, .courseContainer #courseMetaData #prerequisites p, #course_sections #course_section_container #courseMetaData #prerequisites p, .courseContainer #courseMetaData #quarter span, #course_sections #course_section_container #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, #course_sections #course_section_container #courseMetaData #prerequisites span, .courseContainer #courseMetaData #metaNumbers p:first-child, #course_sections #course_section_container #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers div span, #course_sections #course_section_container #courseMetaData #metaNumbers div span, .courseContainer #courseMetaData #fulfillments p, #course_sections #course_section_container #courseMetaData #fulfillments p, .courseContainer #courseMetaData #fulfillments span, #course_sections #course_section_container #courseMetaData #fulfillments span {
       font-family: Regular;
       color: #808080;
       font-size: 15px; }
-    .courseContainer #courseMetaData #quarter span, #course_sections #course_section_container #courseMetaData #quarter span {
+    .courseContainer #courseMetaData #quarter span, #course_sections #course_section_container #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, #course_sections #course_section_container #courseMetaData #prerequisites span {
       font-family: Semibold; }
     .courseContainer #courseMetaData #metaNumbers p:first-child, #course_sections #course_section_container #courseMetaData #metaNumbers p:first-child {
       font-family: Semibold; }
@@ -1082,6 +1081,14 @@ footer {
       padding-right: 10px; }
       .courseContainer #courseMetaData #metaNumbers div p, #course_sections #course_section_container #courseMetaData #metaNumbers div p {
         display: block; }
+    .courseContainer #courseMetaData #fulfillments p, #course_sections #course_section_container #courseMetaData #fulfillments p {
+      padding: 5px 0px 5px 0px; }
+    .courseContainer #courseMetaData #fulfillments span, #course_sections #course_section_container #courseMetaData #fulfillments span {
+      font-family: Semibold; }
+    .courseContainer #courseMetaData #prerequisites, #course_sections #course_section_container #courseMetaData #prerequisites {
+      border-bottom: none; }
+      .courseContainer #courseMetaData #prerequisites p, #course_sections #course_section_container #courseMetaData #prerequisites p {
+        line-height: 1.5em; }
 
 #progression_section {
   background-color: #f5f5f5;
@@ -1205,9 +1212,6 @@ footer {
 
 .update_added_courses {
   cursor: pointer; }
-
-#enrollment_canvas {
-  width: 100%; }
 
 .selectform select {
   background-color: #fafafa;
