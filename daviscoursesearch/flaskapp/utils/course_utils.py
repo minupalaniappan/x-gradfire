@@ -27,7 +27,16 @@ def url_for_section(section):
 def get_courses_by_instructor_id(instr_id):
   valid_term_months = ','.join([str(month) for month in const.TERM_SESSION_BY_MONTH.keys()])
   cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
-  return course_query(*cq.sql_and_values())
+  courses = course_query(*cq.sql_and_values())
+  for course in courses:
+    try:
+      grades = grade_stats_for_course(course['subject'], course['number'], course['title'])
+      course['grades'] = next(term for term in grades
+        if term['term_year'] == course['term_year'] and term['term_month'] == course['term_month'])
+    except StopIteration:
+      pass
+
+  return courses
 
 from .instructor_utils import instructor_name_for_id
 
@@ -257,6 +266,7 @@ def average_grade(letters, counts):
 
   return avg_letter
 
+@utils.redis_lru()
 def grade_stats_for_course(subject, number, title):
   cur = db_conn.cursor()
   cur.execute("""SELECT term_year, term_month,

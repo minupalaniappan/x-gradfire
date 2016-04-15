@@ -18,6 +18,7 @@
 			<ul class="courses_by_term">
 				{% for course in courses %}
 					<li class = "text-medium"><a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}</a></li>
+					{{ course['grades']['avg_letter_grade'] if course['grades'] }}
 				{% endfor %}
 			</ul>
 		</div>
