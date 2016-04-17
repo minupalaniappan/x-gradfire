@@ -91,6 +91,12 @@
     </div>
   </div>
 </div>
+{% if 'user_id' in session and course['impacted_areas'] %}
+  <div class = 'progressContainer'>
+    <p>How this course helps you</p>
+    <div id = "progressContainer"></div>
+  </div>
+{% endif %}
 <div class = 'courseContainer' id = "databacking">
   <div class = "sectionwidthwrapper" style="max-width: 1000px">
     {% if course['grades'] %}

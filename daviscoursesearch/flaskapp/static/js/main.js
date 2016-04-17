@@ -293,11 +293,10 @@ var DCS = {
               label: "Missing units"
           });
       }
-      var divContainer = document.getElementById('progression_graphs');
+      var divContainer = document.getElementById('progressContainer');
       var fullfilmentContainer = document.createElement('div');
       var fullfilmentCanvas = document.createElement('canvas');
-      fullfilmentCanvas.className = 'progressCanvas';
-      fullfilmentContainer.className = 'progressContainer';
+      fullfilmentContainer.className = 'progressBlocks';
       fullfilmentContainer.id = obj['field'].replace(/\s/g, '');
       fullfilmentContainer.appendChild(fullfilmentCanvas);
       divContainer.appendChild(fullfilmentContainer);
@@ -305,8 +304,8 @@ var DCS = {
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
       var fieldName = document.createElement('p');
       var completion = document.createElement('p');
+      fieldName.className = 'progressTitle';
       fieldName.textContent = obj['field'];
-      fieldName.className = 'headerField';
       if (!obj['added'] && !obj['missing']) {
         completion.textContent = 'Complete';
         completion.className = 'complete';

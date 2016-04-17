@@ -1090,6 +1090,42 @@ footer {
       .courseContainer #courseMetaData #prerequisites p, #course_sections #course_section_container #courseMetaData #prerequisites p {
         line-height: 1.5em; }
 
+.progressContainer {
+  background-color: #f5f5f5;
+  width: 100%;
+  border-bottom: 1px solid #EBEBEB;
+  display: table;
+  text-align: center;
+  padding: 10px 0px 0px 0px; }
+  .progressContainer p:first-child {
+    font-family: Semibold;
+    font-size: 18px;
+    color: #282828;
+    text-align: center;
+    padding: 10px 0px 15px 0px;
+    margin-left: 20px;
+    border-bottom: 1px solid #EBEBEB; }
+  .progressContainer .progressBlocks {
+    display: table-cell;
+    border-right: 1px solid #EBEBEB;
+    width: 33%;
+    padding: 15px 0px 15px 0px; }
+    .progressContainer .progressBlocks .progressCanvas {
+      width: 120px;
+      height: 120px; }
+    .progressContainer .progressBlocks .progressTitle {
+      font-family: Regular;
+      font-size: 14px;
+      color: #282828;
+      text-align: center;
+      padding: 5px 0px 5px 0px; }
+    .progressContainer .progressBlocks .complete, .progressContainer .progressBlocks .notComplete, #progression_section .progressContainer .progressBlocks .notComplete {
+      font-family: Semibold;
+      font-size: 12px;
+      color: #50E3C2; }
+    .progressContainer .progressBlocks .notComplete {
+      color: #808080; }
+
 #progression_section {
   background-color: #f5f5f5;
   padding: 10px; }
@@ -1529,7 +1565,7 @@ footer {
         #progress_card .subject_card .data_section p:nth-child(2) {
           font-size: 10px;
           text-align: center; } }
-    #progress_card .subject_card .complete, #progress_card .subject_card #progression_section .progressContainer .notComplete, #progression_section .progressContainer #progress_card .subject_card .notComplete {
+    #progress_card .subject_card .complete, #progress_card .subject_card .progressContainer .progressBlocks .notComplete, .progressContainer .progressBlocks #progress_card .subject_card .notComplete, #progress_card .subject_card #progression_section .progressContainer .notComplete, #progression_section .progressContainer #progress_card .subject_card .notComplete {
       color: #3FBF41; }
     #progress_card .subject_card .not_complete {
       color: #CC2543; }
@@ -1702,6 +1738,9 @@ footer {
 #padded_content {
   width: 1010px;
   margin: 0 auto; }
+
+#page_signup #padded_content, #page_login #padded_content {
+  width: 500px; }
 
 #main_form {
   background-color: white;
@@ -1912,6 +1951,8 @@ footer {
   #major_form #padded_content {
     width: 1010px;
     margin: 0 auto; }
+  #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
+    width: 500px; }
   #major_form #main_form {
     background-color: white;
     height: auto;
@@ -2385,6 +2426,9 @@ select.major_select {
 #padded_content {
   width: 1010px;
   margin: 0 auto; }
+
+#page_signup #padded_content, #page_login #padded_content {
+  width: 500px; }
 
 #main_form {
   background-color: white;

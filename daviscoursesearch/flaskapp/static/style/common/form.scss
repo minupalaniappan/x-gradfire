@@ -2,6 +2,12 @@
   width: 1010px;
   margin: 0 auto;
 }
+#page_signup, #page_login {
+  #padded_content {
+    width: 500px;
+  }
+}
+
 #main_form {
   background-color: white;
   height: auto;

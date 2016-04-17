@@ -158,6 +158,51 @@
     }
   }
 }
+.progressContainer {
+  background-color: $uc-ultra-light-2;
+  width: 100%;
+  border-bottom: 1px solid $uc-light-sub;
+  display: table;
+  text-align: center;
+  padding: 10px 0px 0px 0px;
+  p:first-child {
+    font-family: Semibold;
+    font-size: 18px;
+    color: $uc-darkest;
+    text-align: center;
+    padding: 10px 0px 15px 0px;
+    margin-left: 20px;
+    border-bottom: 1px solid $uc-light-sub;
+  }
+  .progressBlocks {
+    display: table-cell;
+    border-right: 1px solid $uc-light-sub;
+    width: 33%;
+    padding: 15px 0px 15px 0px;
+    .progressCanvas {
+      width: 120px;
+      height: 120px;
+    }
+    .progressTitle {
+      font-family: Regular;
+      font-size: 14px;
+      color: $uc-darkest;
+      text-align: center;
+      padding: 5px 0px 5px 0px;
+    }
+    .complete {
+      font-family: Semibold;
+      font-size: 12px;
+      color: $uc-green;
+    }
+    .notComplete {
+      @extend .complete;
+      color: $uc-gray;
+    }
+  }
+}
+
+
 #progression_section {
   background-color: $uc-ultra-light-2;
   padding: 10px;
