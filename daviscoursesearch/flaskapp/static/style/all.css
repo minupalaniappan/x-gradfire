@@ -1212,9 +1212,6 @@ footer {
     padding: 5px 0px 5px 0px; }
     #course_sections .sec_ctr p, #course_sections .sec_ctr ul {
       padding-top: 5px; }
-  #course_sections ul > li {
-    width: 180px;
-    display: inline-block; }
 
 .headerForData, #progression_section .header-medium, #course_sections .header-medium {
   color: #6E6E6E;

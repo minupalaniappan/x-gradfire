@@ -349,27 +349,38 @@ var DCS = {
       ele_btn.dataset.courseid = section_id;
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
-    build_section_card: function(section, meetingToBold) {
+    build_section_card: function(section, meetingToBold, showInstructorAndLocation) {
       var section_template = document.getElementById('section_card_template');
       var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
-      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
+      sectionCardItem.getElementsByClassName('section_code')[0].innerText = 'Section ' + section['section'] + " (" + section['available_seats'] + ' open seats)';
       sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
       var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
         var meeting_item = document.createElement('li');
+        var meeting_desc = document.createElement('p');
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
-        if(meeting['type'] === meetingToBold) {
+        if(meeting['type'] === meetingToBold && !showInstructorAndLocation) {
           meeting_item.style.fontFamily = 'Bold';
           meeting_item.style.color = '#44CF5E';
           meeting_time.style.fontFamily = 'Bold';
           meeting_time.style.color = '#44CF5E';
         }
-        var meetingFormat = this.mapMeetingType(meeting['type']);
-        meeting_item.innerText = meetingFormat + ' @ ' + meeting['days'].join(', ');
+        if(showInstructorAndLocation && m_idx == 0) {
+            var meeting_instructor = document.createElement('p');
+            meeting_instructor.innerText = 'Taught by: ' + section['instructor'];
+            meeting_item.appendChild(meeting_instructor);
+        }
+
+        meeting_desc.innerText = this.mapMeetingType(meeting['type']);
+        if(showInstructorAndLocation) {
+          meeting_desc.innerText += ' at ' + meeting['location'];
+        }
+        meeting_desc.innerText += ' on ' + meeting['days'].join(', ');
         meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meeting_time.className = 'text-small';
+        meeting_item.appendChild(meeting_desc);
         meeting_item.appendChild(meeting_time);
         meetings_list.appendChild(meeting_item);
       }
@@ -522,7 +533,7 @@ var DCS = {
         var columnContainer = document.getElementById(filteredList['id']);
         columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
+          this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey'); // why "hey" ??
         }
       }
     },
@@ -544,7 +555,7 @@ var DCS = {
       }
       return false;
     },
-    addMeetingToDOM: function (container, meeting, meetingFuture) {
+    addMeetingToDOM: function (container, meeting, futureMeetingType) {
       for (obj in meeting['content']) {
         if(typeof(meeting['content'][obj]) === 'undefined') {
           meeting['content'][obj] = 'TBA';
@@ -562,7 +573,7 @@ var DCS = {
       var meetingFormatted = this.mapMeetingType(meeting['type']);
       timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = "On: " + cOfMeet['days'].join(', ');
-      totalMeetings.textContent = "Total possible "+ meetingFuture +": " + meeting['crn'].length;
+      totalMeetings.textContent = this.mapMeetingType(futureMeetingType) +"s: " + meeting['crn'].length;
       location.textContent = "@ " + cOfMeet['location'];
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
@@ -590,6 +601,8 @@ var DCS = {
       switch(meeting) {
         case ("LEC"):
           return ("Lecture");
+        case ("LED"):
+          return ("Lecture/Discussion");
         case ("L/D"):
           return ("Lab/Discussion");
         case ("LAB"):
@@ -659,7 +672,7 @@ var DCS = {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           var crn = meetings[0]['obj'][i]['crn'][0];
           var section = this.fetchSectionByCRN(crn);
-          section = this.build_section_card(section, columnContainer.id);
+          section = this.build_section_card(section, columnContainer.id, true);
           columnContainer.appendChild(section);
         }
         sectionContainer.appendChild(columnContainer);
