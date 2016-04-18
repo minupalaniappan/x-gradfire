@@ -34,7 +34,7 @@ input[type="submit"] { border: none; }
 }
 .logopt2 {
 	font-family: LogoBold;
-	color: #5AA3E8;
+	color: $uc-blue;
 }
 .header-large{
 	@extend .large;

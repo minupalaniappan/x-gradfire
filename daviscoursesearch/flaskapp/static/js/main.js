@@ -807,7 +807,7 @@ var DCS = {
                 scaleLabel: "<%=value%>%",
                 barStrokeWidth: 1,
                 tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= Math.round(value) + '%' %><%= ' (' + Math.round((value/100)*window.grade_plot_count) + ' students)'%>",
-
+                scaleFontSize: 14
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {
@@ -926,11 +926,19 @@ var DCS = {
         scaleStartValue: 0
       });
     },
-    patch_css: function() {
+    fixSectionBorders: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
       if(!(window.COURSE['sections'].length%2)) {
         $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
       }
+    },
+    showGrades: function() {
+      this.initialpopulateTeacher();
+      if($("#instructor_analytics").css('display') != 'none') {
+        this.populateTeacher();
+      }
+      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
+      $("#per_term_data").change(this.populateTerm.bind(this));
     },
     _init: function() {
 
@@ -938,14 +946,14 @@ var DCS = {
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
-      this.initialpopulateTeacher();
-      if($("#instructor_analytics").css('display') != 'none') {
-        this.populateTeacher();
-      }
-      this.patch_css();
-      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
-      $("#per_term_data").change(this.populateTerm.bind(this));
+      this.fixSectionBorders();
+      this.showGrades();
     },
+  },
+  course_ad: {
+    _init: function() {
+      DCS.course.showGrades();
+    }
   },
   results: {
     onFilterChange: function(e) {

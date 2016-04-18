@@ -486,3 +486,49 @@
   and (orientation: landscape) {
 
 }
+
+#page_course_ad {
+  header, footer {
+    display: none
+  }
+  #main {
+    padding: 0;
+    width: 11in;
+    height: 8.5in;
+  }
+}
+#course_ad_content {
+  .courseContainer {
+    border: none
+  }
+  h1 {
+    padding: 10px 0;
+    text-align: center;
+    font-family: Bold;
+    font-size: 36px;
+    .domain {
+      color: $uc-blue;
+    }
+  }
+  overflow: hidden;
+  #grades {
+    width: 100%;
+    padding: 0 10%;
+    .canvas_map {
+      width: 80%;
+    }
+  }
+  #enrollment {
+    display: none;
+  }
+  #databacking {
+    background-color: white
+  }
+  #logofooter {
+    width: 100%;
+    text-align: center;
+    div, a, p {
+      text-align: center
+    }
+  }
+}

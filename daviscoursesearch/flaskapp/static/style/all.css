@@ -1379,6 +1379,39 @@ footer {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
+#page_course_ad header, #page_course_ad footer {
+  display: none; }
+#page_course_ad #main {
+  padding: 0;
+  width: 11in;
+  height: 8.5in; }
+
+#course_ad_content {
+  overflow: hidden; }
+  #course_ad_content .courseContainer, #course_ad_content #course_sections #course_section_container, #course_sections #course_ad_content #course_section_container {
+    border: none; }
+  #course_ad_content h1 {
+    padding: 10px 0;
+    text-align: center;
+    font-family: Bold;
+    font-size: 36px; }
+    #course_ad_content h1 .domain {
+      color: #5AA3E8; }
+  #course_ad_content #grades {
+    width: 100%;
+    padding: 0 10%; }
+    #course_ad_content #grades .canvas_map {
+      width: 80%; }
+  #course_ad_content #enrollment {
+    display: none; }
+  #course_ad_content #databacking {
+    background-color: white; }
+  #course_ad_content #logofooter {
+    width: 100%;
+    text-align: center; }
+    #course_ad_content #logofooter div, #course_ad_content #logofooter a, #course_ad_content #logofooter p {
+      text-align: center; }
+
 #course_content {
   background-color: #efefef; }
 
