@@ -54,6 +54,19 @@
     </div>
     <div id = 'enrollment'>
       <p>Enrollment</p>
+      {% if course['live_enrollment'] or course['historical_enrollment'] %}
+        <section id="enrollment">
+          <div id = "enrollmentcontainer">
+            <p class = "headerForData" id = 'enrollmenttextcontainer'>{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
+
+            <canvas id="enrollment_canvas"></canvas>
+          </div>
+        </section>
+      {% else %}
+        <section id="enrollment">
+            <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
+        </section>
+      {% endif %}
     </div>
   </div>
   <div id = 'courseMetaData'>
@@ -118,39 +131,15 @@
   {% endif %}
   <div id = 'sectionDistribution'>
     <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
-  </div>
-</div>
-<div class = 'courseContainer' id = "databacking">
-  <div class = "sectionwidthwrapper" style="max-width: 1000px">
-    {% if course['grades'] %}
-    {% endif %}
-    {% if course['live_enrollment'] or course['historical_enrollment'] %}
-    <section id="enrollment">
-      <div id = "enrollmentcontainer">
-        <p class = "headerForData" id = 'enrollmenttextcontainer'>{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
-
-        <canvas id="enrollment_canvas"></canvas>
-      </div>
-    </section>
-  {% else %}
-    <section id="enrollment">
-        <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
-    </section>
-    {% endif %}
-  </div>
-</div>
-<section id="course_sections">
-  <div id = "course_section_container" class = "sectionwidthwrapper" style="max-width: 1000px">
-    <p class = "header-medium padded_content">Sections</p>
-    <p class = "text-medium inline-text" id = "storyline"></p>
-    <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
-    <div id = "marginAlignAuto">
+    <div id = "course_section_container">
+      <div id = "marginAlignAuto">
           <div id="section_card_template" style="display: none">
-            {{ section_card({}) }}
+                {{ section_card({}) }}
           </div>
+      </div>
     </div>
   </div>
-</section>
+</div>
 
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');

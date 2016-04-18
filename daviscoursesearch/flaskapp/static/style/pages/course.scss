@@ -224,7 +224,6 @@
     @extend .dataBlock;
     #gradeFormContainer {
       padding: 10px 20px 10px 20px;
-      border-bottom: 1px solid $uc-light-sub;
       text-align: center;
       p, .select_container, .selectform, form, select {
         display: inline-block;
@@ -276,6 +275,14 @@
       border-bottom: 1px solid $uc-light-sub;
       margin-left: 0px;
     }
+    .threectable {
+      p:first-child {
+        border-bottom: none;
+      }
+      .lecturechild {
+        border-bottom: 1px solid $uc-light-sub;
+      }
+    }
   }
 }
 
@@ -316,102 +323,6 @@
       @extend .complete;
       color: $uc-gray;
     }
-  }
-}
-#course_sections{
-  border-top: 1px solid $uc-light-sub;
-  border-bottom: 1px solid $uc-light-sub;
-  .header-medium {
-    @extend .headerForData;
-  }
-  padding: 10px 0px 10px 0px;
-  background-color: white;
-  #course_section_container {
-    @extend .courseContainer;
-    border: none;
-  }
-  .header-medium {
-    color: $uc-dark-header;
-  }
-  .padded_content {
-    padding: 10px 0px 10px 0px;
-  }
-  #textToClear, #sectionTextToClear {
-    text-align: center;
-    color: $uc-dark-header;
-    padding: 40px 0px 40px 0px;
-  }
-  .threectable {
-    width: 300px;
-    overflow: scroll;
-    display: inline-block;
-    border: 1px solid $uc-light-sub;
-    margin-right: -1px;
-    vertical-align: middle;
-    height: 400px;
-    .centerTextForMeeting {
-      text-align: center;
-      padding-top: 150px;
-      font-size: 20px;
-      font-family: Semibold;
-      color: $uc-dark-header;
-    }
-  }
-  .lecturechild {
-    cursor: pointer;
-    padding: 12px 8px 15px 8px;
-    border-bottom: 1px solid $uc-light-sub;
-    list-style-type: none;
-    .text-large {
-      @extend .extraLarge;
-      color: $uc-dark-header;
-      font-size: 16px;
-    }
-    .text-medium {
-      @extend .large;
-      color: $uc-light-header;
-      padding: 8px 0px 5px 0px;
-      font-size: 13px;
-
-    }
-    .text-small {
-      @extend .medium;
-      padding: 1px 0px 1px 0px;
-      color: $uc-gray;
-      font-size: 13px;
-    }
-    .text-italic {
-      color: $uc-dark-header;
-      font-size: 12px;
-    }
-    .bordernone {
-      border-bottom: none;
-    }
-    span#colorAdd {
-      color: $uc-blue;
-    }
-    span#colorDel {
-      color: $uc-red;
-    }
-    .section_add_delete {
-      padding-bottom: 5px;
-    }
-    .section_meetings {
-      li {
-        padding: 3px 0px 3px 0px;
-      }
-    }
-  }
-  .sec_ctr {
-    p, ul {
-      padding-top: 5px;
-    }
-    width: 49%;
-    padding: 5px 0px 5px 0px;
-  }
-  ul > li {
-    width: 180px;
-    display: inline-block;
   }
 }
 .headerForData {

@@ -458,11 +458,13 @@ var DCS = {
       var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
       var meetingObject = meetings[indexOfType+1];
       var newMeetingID = meetingObject['type'];
-      for (var i = indexOfType+1; i < meetings.length; i++) {
+      var sectionContainer = document.getElementById('course_section_container');
+      $(".threectable").empty();
+      /*for (var i = indexOfType+1; i < meetings.length; i++) {
         if(document.getElementById(meetings[i]['type'])) {
           $(document.getElementById(meetings[i]['type'])).empty();
         }
-      }
+      }*/
       var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
       var filteredList = [];
       for (var i = 0; i < meetingObject['obj'].length; i++) {
@@ -474,10 +476,8 @@ var DCS = {
       if(crnLength > 1) {
         return ({'obj': filteredList, 'id': newMeetingID});
       } else {
-        var sectionContainer = document.getElementById('course_section_container');
-        var columnContainer = document.getElementById(newMeetingID);
-        columnContainer.className = 'threectable';
-
+        var columnContainer = document.getElementsByClassName('threectable')[0];
+        //columnContainer.className = 'threectable';
         var filteredList = _.uniq(filteredList, function(item, key, a) {
             return item['crn'][0];
         });
@@ -522,8 +522,8 @@ var DCS = {
       var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
       if (filteredList && filteredList['obj']) {
         var sectionContainer = document.getElementById('course_section_container');
-        var columnContainer = document.getElementById(filteredList['id']);
-        columnContainer.className = 'threectable';
+        var columnContainer = document.getElementsByClassName('threectable')[0];
+        //columnContainer.className = 'threectable';
         for (var i = 0; i < filteredList['obj'].length; i++) {
           this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
         }
@@ -667,12 +667,14 @@ var DCS = {
         }
         sectionContainer.appendChild(columnContainer);
         return;
+      } else {
+        for (var i = 0; i < meetings[0]['obj'].length; i++) {
+          this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
+        }
+        sectionContainer.appendChild(columnContainer);
       }
-      for (var i = 0; i < meetings[0]['obj'].length; i++) {
-        this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
-      }
-      sectionContainer.appendChild(columnContainer);
-      for (var i = 1; i < columnContainerArray.length; i++) {
+      //sectionContainer.appendChild(columnContainer);
+      /*for (var i = 1; i < columnContainerArray.length; i++) {
         var columnContainer = document.createElement('div');
         columnContainer.className = 'threectable';
         columnContainer.id = columnContainerArray[i];
@@ -681,7 +683,7 @@ var DCS = {
         detailText.className = 'text-medium centerTextForMeeting';
         columnContainer.appendChild(detailText);
         sectionContainer.appendChild(columnContainer);
-      }
+      }*/
     },
     loadSectionsDriver: function () {
       var meetings = this.buildSortedMeetingList();
@@ -796,50 +798,6 @@ var DCS = {
                 gradeBlock.appendChild(gradeStats);
                 appendGradesHere.appendChild(gradeBlock);
               }
-              /*var bar_chart_data = {
-                labels : grade_letters,
-                datasets : [
-                  {
-                    fillColor : "#5AA3E8" ,
-                    strokeColor : "#5AA3E8",
-                    highlightFill: "#447DB3",
-                    highlightStroke: "#447DB3",
-                    data : window.COURSE['grades'][grade_spread]['distributions']
-                  },
-                ],
-                highlightLetterIdx: window.COURSE['grades'][grade_spread]['letters'].indexOf(window.COURSE['grades'][grade_spread]['avg_letter_grade'])
-              };
-              var ctx = $("#display_grade_spread").get(0).getContext("2d");
-              Chart.defaults.global.scaleLabel = "   <%=value%>";
-              var finalspread = new Chart(ctx).Bar(bar_chart_data, {
-                responsive : true,
-                scaleLabel: "<%=value%>%",
-                barStrokeWidth: 1,
-                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.COURSE['total_max_enrollment']) + ' students)'%>",
-
-              });
-              var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
-              if(avg_bar_idx in finalspread.datasets[0].bars) {
-                finalspread.datasets[0].bars[avg_bar_idx].fillColor = "#42D680";
-                finalspread.datasets[0].bars[avg_bar_idx].strokeColor = "#42D680";
-                finalspread.datasets[0].bars[avg_bar_idx].highlightFill = "#30B065";
-                finalspread.datasets[0].bars[avg_bar_idx].highlightStroke = "#30B065";
-                finalspread.datasets[0].bars[avg_bar_idx].label = "Avg: " + finalspread.datasets[0].bars[avg_bar_idx].label;
-                finalspread.update();
-              }
-              $(".canvas_map_2").empty();
-              for (distrib_idx in window.COURSE['grades'][grade_spread]['distributions']) {
-                var letter = window.COURSE['grades'][grade_spread]['letters'][distrib_idx];
-                var indefinite_article = 'a';
-                if(letter.charAt(0) in DCS.common.indefiniteArticleByLetter) {
-                  indefinite_article = DCS.common.indefiniteArticleByLetter[letter.charAt(0)];
-                }
-
-                $(".canvas_map_2").append("<p class = 'text-medium'>"
-                  + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx])
-                  + " students got " + indefinite_article + " "
-                  + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
-              }*/
           }
         }
     },
@@ -942,6 +900,7 @@ var DCS = {
       }
     },
     _init: function() {
+      this.sectionPath = [];
       this.loadSectionsDriver();
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
