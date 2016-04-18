@@ -1435,6 +1435,9 @@ var DCS = {
         var newSection = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current);
         newSection['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
         newSection['alt_sections'].push(sectionInitial);
+        DCS.schedule.added_sections = DCS.schedule.added_sections.filter(function(section) {
+          return section['id'] != sectionInitial['id'];
+        });
         DCS.schedule.added_sections.push(newSection);
         var removeIndex = DCS.schedule.added_sections.map(function(item) {
           return item.id;
@@ -1535,11 +1538,25 @@ var DCS = {
     numericalSort: function(a, b) {
       return a - b;
     },
+<<<<<<< Updated upstream
     populateDesktopSchedule: function(sections_by_time_and_day) {
+=======
+    populateSchedule: function(sections_by_time_and_day, flagForInit) {
+      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
+>>>>>>> Stashed changes
       var schedule_table = document.getElementById('schedule_table');
       var row_count = schedule_table['rows'].length;
       for(var i = 0; i < row_count; i++) {
         schedule_table.deleteRow(0);
+<<<<<<< Updated upstream
+=======
+      }
+      if (!flagForInit) {
+        var row_count = day_table['rows'].length;
+        for(var i = 0; i < row_count; i++) {
+          day_table.deleteRow(0);
+        }
+>>>>>>> Stashed changes
       }
       Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
         var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];
