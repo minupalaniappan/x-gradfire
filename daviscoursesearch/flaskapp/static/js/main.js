@@ -767,16 +767,36 @@ var DCS = {
       this.loadGraph();
     },
     loadGraph: function() {
-        $('#display_grade_spread').remove();
-        $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
+        var appendGradesHere = document.getElementById('appendGrades');
+        appendGradesHere.innerHTML = "";
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
         var term = term_spec.val();
         var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
         for (grade_spread in window.COURSE['grades']){
           if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
-              var grade_letters = window.COURSE['grades'][grade_spread]['letters'];
-              var bar_chart_data = {
+              var letters = window.COURSE['grades'][grade_spread]['letters'];
+              var percentages = window.COURSE['grades'][grade_spread]['distributions'];
+              var counts = window.COURSE['grades'][grade_spread]['counts'];
+              for (var i = 0; i < letters.length; i++) {
+                var gradeBlock = document.createElement('div');
+                var bigLetter = document.createElement('p');
+                var gradeStats = document.createElement('p');
+                gradeBlock.className = 'gradeBlock';
+                bigLetter.className = 'gradeText';
+                gradeStats.className = 'gradeDataText';
+                bigLetter.textContent = letters[i];
+                gradeStats.textContent = counts[i] + " students (" + percentages[i] + "%) ";
+                if(letters[i] === window.COURSE['grades'][grade_spread]['avg_letter_grade']) {
+                  bigLetter.style.color = '#50E3C2';
+                  gradeStats.style.color = '#50E3C2';
+                  gradeBlock.style.backgroundColor = '#303030';
+                }
+                gradeBlock.appendChild(bigLetter);
+                gradeBlock.appendChild(gradeStats);
+                appendGradesHere.appendChild(gradeBlock);
+              }
+              /*var bar_chart_data = {
                 labels : grade_letters,
                 datasets : [
                   {
@@ -819,7 +839,7 @@ var DCS = {
                   + parseInt(window.COURSE['grades'][grade_spread]['counts'][distrib_idx])
                   + " students got " + indefinite_article + " "
                   + window.COURSE['grades'][grade_spread]['letters'][distrib_idx] + "</p>")
-              }
+              }*/
           }
         }
     },
@@ -1435,9 +1455,6 @@ var DCS = {
         var newSection = DCS.schedule.findCourseById(sectionInitial['alt_sections'], current);
         newSection['alt_sections'] = DCS.schedule.onFilterArrayNegate(sectionInitial['alt_sections'], current);
         newSection['alt_sections'].push(sectionInitial);
-        DCS.schedule.added_sections = DCS.schedule.added_sections.filter(function(section) {
-          return section['id'] != sectionInitial['id'];
-        });
         DCS.schedule.added_sections.push(newSection);
         var removeIndex = DCS.schedule.added_sections.map(function(item) {
           return item.id;
@@ -1538,25 +1555,11 @@ var DCS = {
     numericalSort: function(a, b) {
       return a - b;
     },
-<<<<<<< Updated upstream
     populateDesktopSchedule: function(sections_by_time_and_day) {
-=======
-    populateSchedule: function(sections_by_time_and_day, flagForInit) {
-      var day_table = document.getElementsByClassName('day_table_on_mobile')[0];
->>>>>>> Stashed changes
       var schedule_table = document.getElementById('schedule_table');
       var row_count = schedule_table['rows'].length;
       for(var i = 0; i < row_count; i++) {
         schedule_table.deleteRow(0);
-<<<<<<< Updated upstream
-=======
-      }
-      if (!flagForInit) {
-        var row_count = day_table['rows'].length;
-        for(var i = 0; i < row_count; i++) {
-          day_table.deleteRow(0);
-        }
->>>>>>> Stashed changes
       }
       Object.keys(sections_by_time_and_day).sort(this.numericalSort).forEach(function(time) {
         var sections_by_day = sections_by_time_and_day[time]['sections_by_day'];

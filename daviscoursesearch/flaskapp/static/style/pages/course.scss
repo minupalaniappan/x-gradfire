@@ -173,6 +173,7 @@
     padding: 10px 0px 15px 0px;
     margin-left: 20px;
     border-bottom: 1px solid $uc-light-sub;
+    margin-left: 0px;
   }
   .progressBlocks {
     display: table-cell;
@@ -201,7 +202,82 @@
     }
   }
 }
-
+.dataContainer {
+  background-color: white;
+  width: 100%;
+  border-bottom: 1px solid $uc-light-sub;
+  display: table;
+  .dataBlock {
+    display: table-cell;
+    border-right: 1px solid $uc-light-sub;
+    width: 50%;
+    p:first-child {
+      font-family: Semibold;
+      font-size: 18px;
+      color: $uc-darkest;
+      text-align: center;
+      padding: 10px 0px 15px 0px;
+      margin-left: 20px;
+    }
+  }
+  #gradeDistribution {
+    @extend .dataBlock;
+    #gradeFormContainer {
+      padding: 10px 20px 10px 20px;
+      border-bottom: 1px solid $uc-light-sub;
+      text-align: center;
+      p, .select_container, .selectform, form, select {
+        display: inline-block;
+      }
+      p:nth-child(2) {
+        @extend p:first-child;
+        margin-left: 0px;
+      }
+    }
+    #appendGrades {
+      display: table;
+      width: 100%;
+      .gradeBlock {
+        display: inline-block;
+        /* float: left; */
+        border: 1px solid #EBEBEB;
+        padding: 5%;
+        /* border-top: none; */
+        /* padding: 30px; */
+        text-align: center;
+        /* margin: 0px; */
+        .gradeText {
+          font-family: LogoBold;
+          font-size: 25px;
+          color: $uc-darkest;
+          margin-left: 0px;
+          display: block;
+        }
+        .gradeDataText {
+          font-family: Semibold;
+          font-size: 18px;
+          color: $uc-gray;
+        }
+      }
+      .gradeBlock:nth-child(2n+1) {
+        width: calc(40% - 1px);
+        border-left: none;
+      }
+      .gradeBlock:nth-child(2n) {
+        width: 40%;
+        border-right: none;
+        border-left: none;
+      }
+    }
+  }
+  #sectionDistribution {
+    @extend .dataBlock;
+    p:first-child {
+      border-bottom: 1px solid $uc-light-sub;
+      margin-left: 0px;
+    }
+  }
+}
 
 #progression_section {
   background-color: $uc-ultra-light-2;
