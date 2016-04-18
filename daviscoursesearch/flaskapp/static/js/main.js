@@ -777,6 +777,9 @@ var DCS = {
       this.loadGraph();
     },
     loadGraph: function() {
+        if(this.barChart) {
+          this.barChart.destroy();
+        }
         $('#display_grade_spread').remove();
         $('.canvas_map').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
@@ -809,6 +812,7 @@ var DCS = {
                 tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= Math.round(value) + '%' %><%= ' (' + Math.round((value/100)*window.grade_plot_count) + ' students)'%>",
                 scaleFontSize: 14
               });
+              this.barChart = finalspread;
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
               if(avg_bar_idx in finalspread.datasets[0].bars) {
                 finalspread.datasets[0].bars[avg_bar_idx].fillColor = "#42D680";
