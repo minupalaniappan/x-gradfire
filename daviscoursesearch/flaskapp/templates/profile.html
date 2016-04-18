@@ -1,6 +1,6 @@
 {% set title = user_meta['name'] %}
 {% set page = 'profile' %}
-{% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js', 'underscore.js'] %}
 {% include 'header.html' %}
   <section id="student_summary">
     <div id = 'userprofile'>
@@ -26,10 +26,10 @@
   </section>
   <section id = "progress_card">
     <section id = "major_row"></section>
-    <section id = 'topical_breath_row_title'>
+    <!-- <section id = 'topical_breath_row_title'>
       <p id = 'addTotalbreathUnits'>Topical Breadth units</p>
-    </section>
-    <section id = 'topical_breath_row_added_units'>
+    </section> -->
+    <!-- <section id = 'topical_breath_row_added_units'>
       <div id = 'ah'></div>
       <div id = 'se'></div>
       <div id = 'ss'></div>
@@ -39,7 +39,7 @@
     <section id = 'ext_ge_row_added_units'>
       <p>Other GE units</p>
     </section>
-    <section id = "ext_ge_row"></section>
+    <section id = "ext_ge_row"></section> -->
   </section>
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');

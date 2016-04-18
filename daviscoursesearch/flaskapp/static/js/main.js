@@ -1727,12 +1727,14 @@ var DCS = {
 
           this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100), '', true, false);
       }
+      var geProgressByCat = _.groupBy(window.GE_PROGRESS, function(area) {
+        return area[1]['category'];
+      });
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
           var name = window.GE_PROGRESS[i][0];
           var url = DCS.common.searchUrlForText(name);
           url = url + '&ud=0';
           if(name === 'Arts & Humanities' || name === 'Science & Engineering' || name === 'Social Sciences') {
-            totalTopicalBreathUnits += window.GE_PROGRESS[i][1]['units'];
             this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, true);
           } else {
             this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, false);

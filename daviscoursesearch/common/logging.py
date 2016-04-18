@@ -12,6 +12,7 @@ exception_logger.setLevel(logging.ERROR)
 exception_log_file = os.path.join(config.logging_dir, config.exception_log_file)
 exception_log_handler = logging.FileHandler(exception_log_file)
 exception_logger.addHandler(exception_log_handler)
+exception_logger.addHandler(logging.StreamHandler(sys.stderr))
 
 js_exception_logger = logging.getLogger(__name__ + '-js')
 js_exception_logger.setLevel(logging.ERROR)
@@ -41,7 +42,8 @@ def log_js_exception(message, url, linecol):
         'linecol': linecol
     })
     js_exception_logger.error(exception_json)
-    sc.api_call("chat.postMessage",
-        channel=config.slack_exception_channel,
-        text=exception_json,
-        username='discourse')
+    if config.db_name == 'dcs_dev':
+      sc.api_call("chat.postMessage",
+          channel=config.slack_exception_channel,
+          text=exception_json,
+          username='discourse')

@@ -368,7 +368,8 @@ def ge_completion_by_area(user_id):
       'min': min_units,
       'completion': completion,
       'color': _progress_color(completion),
-      'courses': courses
+      'courses': courses,
+      'category': next(cat for cat, areas in const.GE_AREAS_BY_CATEGORY.items() if area in areas)
     }
 
   return ge_req_progress
