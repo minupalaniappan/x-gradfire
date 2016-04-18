@@ -4,7 +4,7 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li class = "lecturechild" style = "padding: 5px 8px 5px 8px">
+  <div class = "lecturechild" style = "padding: 15px">
     <div class = "inline-text">
       <p class = "text-large section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
     </div>
@@ -22,11 +22,12 @@
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
           <span class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
         </div>
-        <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
+        <div class = "add_btn"
+         {{ 'style="display: none"' | safe if section_is_added }} >
           <span class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
         </div>
       </div>
-  </li>
+  </div>
 {% endmacro %}
 <div id = "course_object">
   <div id = 'courseData'>
@@ -57,8 +58,6 @@
       {% if course['live_enrollment'] or course['historical_enrollment'] %}
         <section id="enrollment">
           <div id = "enrollmentcontainer">
-            <p class = "headerForData" id = 'enrollmenttextcontainer'>{{ 'Live' if course['live_enrollment'] else course['historical_enrollment']['session'].title() ~ ' ' ~ course['historical_enrollment']['term_year'] }} Enrollment</p>
-
             <canvas id="enrollment_canvas"></canvas>
           </div>
         </section>
@@ -130,7 +129,10 @@
   </div>
   {% endif %}
   <div id = 'sectionDistribution'>
-    <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
+    <div id = 'sectionHeader'>
+      <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
+      <button id = 'resetButton'>Reset</button>
+    </div>
     <div id = "course_section_container">
       <div id = "marginAlignAuto">
           <div id="section_card_template" style="display: none">

@@ -178,7 +178,7 @@ input[type="submit"] {
 .italic, .text-italic {
   font-family: Italic; }
 
-.large, .header-large, .text-large, .headerForData, #progression_section .header-medium {
+.large, .header-large, .text-large {
   font-family: Semibold; }
 
 .medium, .header-medium, .text-medium {
@@ -1120,7 +1120,7 @@ footer {
       color: #282828;
       text-align: center;
       padding: 5px 0px 5px 0px; }
-    .progressContainer .progressBlocks .complete, .progressContainer .progressBlocks .notComplete, #progression_section .progressContainer .progressBlocks .notComplete {
+    .progressContainer .progressBlocks .complete, .progressContainer .progressBlocks .notComplete {
       font-family: Semibold;
       font-size: 12px;
       color: #50E3C2; }
@@ -1179,69 +1179,68 @@ footer {
       width: 40%;
       border-right: none;
       border-left: none; }
-  .dataContainer #sectionDistribution p:first-child, .dataContainer #sectionDistribution #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #sectionDistribution p:nth-child(2) {
+  .dataContainer #sectionDistribution #sectionHeader {
     border-bottom: 1px solid #EBEBEB;
-    margin-left: 0px; }
+    margin-left: 0px;
+    width: 100%;
+    display: table; }
+    .dataContainer #sectionDistribution #sectionHeader p {
+      display: table-cell;
+      text-align: left;
+      padding-left: 20px; }
+    .dataContainer #sectionDistribution #sectionHeader button {
+      display: table-cell;
+      /* margin: 7px; */
+      padding: 10px;
+      border: none;
+      background-color: #5AA3E8;
+      color: white;
+      border-radius: 2px;
+      font-family: Semibold;
+      font-size: 15px;
+      margin-bottom: 5px;
+      width: 90%; }
   .dataContainer #sectionDistribution .threectable p:first-child, .dataContainer #sectionDistribution .threectable #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #sectionDistribution .threectable p:nth-child(2) {
     border-bottom: none; }
   .dataContainer #sectionDistribution .threectable .lecturechild {
-    border-bottom: 1px solid #EBEBEB; }
-
-#progression_section {
-  background-color: #f5f5f5;
-  padding: 10px; }
-  #progression_section .progressContainer {
-    width: 150px;
-    border-radius: 2px;
-    border: 1px solid #B0B0B0;
-    display: inline-block;
-    vertical-align: middle;
-    background-color: #fafafa;
-    margin-right: 20px;
-    text-align: center;
-    padding: 10px; }
-    #progression_section .progressContainer .progressCanvas {
-      width: 120px;
-      height: 120px; }
-    #progression_section .progressContainer p {
-      padding: 5px 0px 2px 0px; }
-    #progression_section .progressContainer .headerField {
-      font-family: Semibold;
-      color: #6E6E6E;
-      font-size: 14px; }
-    #progression_section .progressContainer .complete, #progression_section .progressContainer .notComplete {
-      font-family: Semibold;
-      font-size: 12px;
-      color: #50E3C2; }
-    #progression_section .progressContainer .notComplete {
-      color: #808080; }
-
-.headerForData, #progression_section .header-medium {
-  color: #6E6E6E;
-  font-size: 18px;
-  text-align: left;
-  display: inline-block;
-  padding-bottom: 20px; }
-
-#grades {
-  padding: 10px;
-  display: inline-block;
-  width: 450px;
-  vertical-align: middle; }
-  #grades .selectform, #grades #select_teacher_per_term_data, #grades #per_term_data {
-    width: 150px; }
-  #grades .canvas_map {
-    width: 400px; }
-  #grades .select_container {
-    width: 350px;
-    margin: 0 auto;
-    padding: 15px 0px 15px 0px;
-    display: inline-block; }
-  #grades .selectform {
-    display: inline-block; }
-
-.update_added_courses {
-  cursor: pointer; }
+    border-bottom: 1px solid #EBEBEB;
+    padding: 15px; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .add_btn span {
+      color: #5AA3E8;
+      font-family: Semibold; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .del_btn span {
+      color: #ED4561;
+      font-family: Semibold; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .text-large {
+      text-align: left;
+      font-size: 20px;
+      padding: 0px;
+      margin-left: 0px; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .text-medium {
+      color: #808080;
+      font-family: Regular;
+      font-size: 17px;
+      padding: 0px;
+      padding: 5px 0px 5px 0px;
+      display: inline-block;
+      margin-left: 0px; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .text-small {
+      font-family: Regular;
+      color: #B0B0B0;
+      padding: 0px;
+      font-size: 15px;
+      display: inline-block;
+      padding-bottom: 5px;
+      padding-left: 5px;
+      margin-left: 0px; }
+    .dataContainer #sectionDistribution .threectable .lecturechild #blockLeft {
+      padding-left: 0px;
+      padding: 6px;
+      background-color: #5AA3E8;
+      color: white;
+      width: 150px;
+      display: block;
+      border-radius: 2px; }
 
 .selectform select {
   background-color: #fafafa;
@@ -1307,7 +1306,7 @@ footer {
   #grades .canvas_map {
     width: auto; }
 
-  .headerForData, #progression_section .header-medium {
+  .headerForData {
     font-size: 35px;
     display: block; }
 
@@ -1559,7 +1558,7 @@ footer {
         #progress_card .subject_card .data_section p:nth-child(2) {
           font-size: 10px;
           text-align: center; } }
-    #progress_card .subject_card .complete, #progress_card .subject_card .progressContainer .progressBlocks .notComplete, .progressContainer .progressBlocks #progress_card .subject_card .notComplete, #progress_card .subject_card #progression_section .progressContainer .notComplete, #progression_section .progressContainer #progress_card .subject_card .notComplete {
+    #progress_card .subject_card .complete, #progress_card .subject_card .progressContainer .progressBlocks .notComplete, .progressContainer .progressBlocks #progress_card .subject_card .notComplete {
       color: #3FBF41; }
     #progress_card .subject_card .not_complete {
       color: #CC2543; }

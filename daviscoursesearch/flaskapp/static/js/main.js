@@ -354,13 +354,13 @@ var DCS = {
     },
     build_section_card: function(section, meetingToBold) {
       var section_template = document.getElementById('section_card_template');
-      var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
+      var sectionCardItem = section_template.getElementsByTagName('div')[0].cloneNode(true);
       sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
       sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
       var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
       for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
         var meeting = section['meetings'][m_idx];
-        var meeting_item = document.createElement('li');
+        var meeting_item = document.createElement('div');
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
         if(meeting['type'] === meetingToBold) {
@@ -564,19 +564,17 @@ var DCS = {
       instructor.textContent = "Taught by: " + teacher;
       var meetingFormatted = this.mapMeetingType(meeting['type']);
       timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = "On: " + cOfMeet['days'].join(', ');
+      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " @ " + cOfMeet['location'];
       totalMeetings.textContent = "Total possible "+ meetingFuture +": " + meeting['crn'].length;
-      location.textContent = "@ " + cOfMeet['location'];
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
       daysOfWeek.className = 'text-small';
       totalMeetings.className = 'text-small';
-      location.className = 'text-small';
+      totalMeetings.id = 'blockLeft';
       meetingBlock.appendChild(timeSpan);
       meetingBlock.appendChild(instructor);
       meetingBlock.appendChild(daysOfWeek);
-      meetingBlock.appendChild(location);
       meetingBlock.appendChild(totalMeetings);
       meetingBlock.dataset.startTime = cOfMeet['start_time'];
       meetingBlock.dataset.endTime = cOfMeet['end_time'];
@@ -651,6 +649,9 @@ var DCS = {
       return (meetings);
     },
     initializeMeetings: function (meetings) {
+      if(document.getElementsByClassName('threectable')[0]) {
+        $('.threectable').remove();
+      }
       var sectionContainer = document.getElementById('course_section_container');
       var columnContainer = document.createElement('div');
       columnContainer.className = 'threectable';
@@ -906,6 +907,10 @@ var DCS = {
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.initialpopulateTeacher();
+      var resetButton = document.getElementById('resetButton');
+      resetButton.addEventListener("click", function() {
+        DCS.course.loadSectionsDriver();
+      }, false);
       if($("#instructor_analytics").css('display') != 'none') {
         this.populateTeacher();
       }

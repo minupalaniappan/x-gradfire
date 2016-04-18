@@ -271,91 +271,87 @@
   }
   #sectionDistribution {
     @extend .dataBlock;
-    p:first-child {
+    #sectionHeader {
       border-bottom: 1px solid $uc-light-sub;
       margin-left: 0px;
+      width: 100%;
+      display: table;
+      p {
+        display: table-cell;
+        text-align: left;
+        padding-left: 20px;
+      }
+      button {
+        display: table-cell;
+        /* margin: 7px; */
+        padding: 10px;
+        border: none;
+        background-color: $uc-blue;
+        color: white;
+        border-radius: 2px;
+        font-family: Semibold;
+        font-size: 15px;
+        margin-bottom: 5px;
+        width: 90%;
+      }
     }
     .threectable {
       p:first-child {
         border-bottom: none;
       }
       .lecturechild {
+        .add_btn{
+          span {
+            color: $uc-blue;
+            font-family: Semibold;
+          }
+        }
+        .del_btn {
+          span {
+            color: $uc-red;
+            font-family: Semibold;
+          }
+        }
         border-bottom: 1px solid $uc-light-sub;
+        padding: 15px;
+        .text-large {
+          text-align: left;
+          font-size: 20px;
+          padding: 0px;
+          margin-left: 0px;
+        }
+        .text-medium {
+          color: $uc-gray;
+          font-family: Regular;
+          font-size: 17px;
+          padding: 0px;
+          padding: 5px 0px 5px 0px;
+          display: inline-block;
+          margin-left: 0px;
+        }
+        .text-small {
+          font-family: Regular;
+          color: $uc-light-header;
+          padding: 0px;
+          font-size: 15px;
+          display: inline-block;
+          padding-bottom: 5px;
+          padding-left: 5px;
+          margin-left: 0px;
+
+        }
+        #blockLeft {
+          padding-left: 0px;
+          padding: 6px;
+          background-color: $uc-blue;
+          color: white;
+          width: 150px;
+          display: block;
+          border-radius: 2px;
+        }
       }
     }
   }
-}
-
-#progression_section {
-  background-color: $uc-ultra-light-2;
-  padding: 10px;
-  .header-medium {
-    @extend .headerForData;
-  }
-  .progressContainer {
-    width: 150px;
-    border-radius: 2px;
-    border: 1px solid $uc-light-header;
-    display: inline-block;
-    vertical-align: middle;
-    background-color: $uc-ultra-light;
-    margin-right: 20px;
-    text-align: center;
-    padding: 10px;
-    .progressCanvas {
-      width: 120px;
-      height: 120px;
-    }
-    p {
-      padding: 5px 0px 2px 0px;
-    }
-    .headerField {
-      font-family: Semibold;
-      color: $uc-dark-header;
-      font-size: 14px;
-    }
-    .complete {
-      font-family: Semibold;
-      font-size: 12px;
-      color: $uc-green;
-    }
-    .notComplete {
-      @extend .complete;
-      color: $uc-gray;
-    }
-  }
-}
-.headerForData {
-  @extend .large;
-  color: $uc-dark-header;
-  font-size: 18px;
-  text-align: left;
-  display: inline-block;
-  padding-bottom: 20px;
-}
-#grades{
-  padding: 10px;
-  display: inline-block;
-  width: 450px;
-  vertical-align: middle;
-  .selectform, #select_teacher_per_term_data, #per_term_data{
-    width: 150px;
-  }
-  .canvas_map {
-    width: 400px;
-  }
-  .select_container {
-    width: 350px;
-    margin: 0 auto;
-    padding: 15px 0px 15px 0px;
-    display: inline-block;
-  }
-  .selectform {
-    display: inline-block;
-  }
-}
-.update_added_courses {
-  cursor: pointer;
 }
 .selectform select {
   background-color: #fafafa;
