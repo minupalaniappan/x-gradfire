@@ -793,7 +793,7 @@ var DCS = {
                 responsive : true,
                 scaleLabel: "<%=value%>%",
                 barStrokeWidth: 1,
-                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= value + '%' %><%= ' (' + Math.round((value/100)*window.grade_plot_count) + ' students)'%>",
+                tooltipTemplate: "<%if (label){%><%=label %> <%}%><%= Math.round(value) + '%' %><%= ' (' + Math.round((value/100)*window.grade_plot_count) + ' students)'%>",
 
               });
               var avg_bar_idx = bar_chart_data['highlightLetterIdx'];
