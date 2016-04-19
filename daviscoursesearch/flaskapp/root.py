@@ -383,6 +383,7 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         return redirect('/search?q={}+{}'.format(subject, number))
 
     context = template_context(term_year=term_year, term_month=term_month)
+    context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
     if not course_detail:
         return abort(404)
@@ -414,7 +415,7 @@ def course_ad(term_year=None, term_session=None, subject=None, number=None, titl
     if not course_detail:
         return abort(404)
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
+    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
     try:
         return render_template('course_ad.html',
             course=course_detail,

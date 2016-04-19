@@ -42,7 +42,9 @@
             </a>
           {% endif %}
           <p class="course_meta">{{ term_session ~ ' ' ~ course['term_year'] }}</p>
-          <p class = "course_meta">{{ course['total_max_enrollment'] }} seats</p>
+          {% if course['total_max_enrollment'] %}
+            <p class = "course_meta">{{ course['total_max_enrollment'] ~ ' seats' }}</p>
+          {% endif %}
           <p class = "course_meta">{{ course['units_frmt'] }} units</p>
         </div>
         {% if course['ge_areas'] %}
@@ -111,29 +113,31 @@
     {% endif %}
   </div>
 </div>
-{% if 'user_id' in session and course['impacted_areas'] %}
-  <section id = "progression_section">
-    <div class = "sectionwidthwrapper" style="max-width: 1000px">
-      <div id = "progress_section_container">
-        <p class = "header-medium">GE progression</p>
-        <div id = "progression_graphs"></div>
+
+{% if (course['term_year'], course['term_month']) >= current_term %}
+  {% if 'user_id' in session and course['impacted_areas'] %}
+    <section id = "progression_section">
+      <div class = "sectionwidthwrapper" style="max-width: 1000px">
+        <div id = "progress_section_container">
+          <p class = "header-medium">GE progression</p>
+          <div id = "progression_graphs"></div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  <section id="course_sections">
+    <div id = "course_section_container" class = "sectionwidthwrapper" style="max-width: 1000px">
+      <p class = "header-medium padded_content">Sections</p>
+      <p class = "text-medium inline-text" id = "storyline"></p>
+      <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
+      <div id = "marginAlignAuto">
+            <div id="section_card_template" style="display: none">
+              {{ section_card({}) }}
+            </div>
       </div>
     </div>
   </section>
 {% endif %}
-<section id="course_sections">
-  <div id = "course_section_container" class = "sectionwidthwrapper" style="max-width: 1000px">
-    <p class = "header-medium padded_content">Sections</p>
-    <p class = "text-medium inline-text" id = "storyline"></p>
-    <p class = "text-medium inline-text" id = "storylineforDiscussion"></p>
-    <div id = "marginAlignAuto">
-          <div id="section_card_template" style="display: none">
-            {{ section_card({}) }}
-          </div>
-    </div>
-  </div>
-</section>
-
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');

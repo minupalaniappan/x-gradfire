@@ -351,6 +351,7 @@ var DCS = {
     },
     build_section_card: function(section, meetingToBold, showInstructorAndLocation) {
       var section_template = document.getElementById('section_card_template');
+
       var sectionCardItem = section_template.getElementsByTagName('li')[0].cloneNode(true);
       sectionCardItem.getElementsByClassName('section_code')[0].innerText = 'Section ' + section['section'] + " (" + section['available_seats'] + ' open seats)';
       sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
@@ -482,7 +483,6 @@ var DCS = {
       if(crnLength > 1) {
         return ({'obj': filteredList, 'id': newMeetingID});
       } else {
-        var sectionContainer = document.getElementById('course_section_container');
         var columnContainer = document.getElementById(newMeetingID);
         columnContainer.className = 'threectable';
 
@@ -945,9 +945,12 @@ var DCS = {
       $("#per_term_data").change(this.populateTerm.bind(this));
     },
     _init: function() {
-
-      this.loadSectionsDriver();
-      this.loadCourseProgression();
+      if(document.getElementById('course_section_container')) {
+        this.loadSectionsDriver();
+      }
+      if(document.getElementById('progression_graphs')) {
+        this.loadCourseProgression();
+      }
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.fixSectionBorders();
