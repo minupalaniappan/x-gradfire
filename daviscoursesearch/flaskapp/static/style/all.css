@@ -1372,63 +1372,72 @@ footer {
 #course_content {
   background-color: #efefef; }
 
-#page_instructor #main {
-  max-width: none; }
-#page_instructor .sectionwidthwrapper {
-  max-width: 1000px;
-  margin: 0 auto; }
-
-#instructor_content {
-  background-color: white;
-  min-width: 960px; }
-
 .teacher_block {
-  padding: 30px;
   background-color: #5AA3E8;
-  text-align: center; }
-  .teacher_block .header-large {
-    font-family: Semibold;
-    font-size: 35px;
-    color: white; }
-  .teacher_block .text-medium {
-    font-family: Regular;
-    font-size: 20px;
-    color: white;
-    padding: 10px 0px 10px 0px; }
-  .teacher_block .header-medium {
-    padding: 5px 0px 5px 0px;
-    color: #B0B0B0;
-    font-size: 18px; }
+  display: table;
+  width: 100%;
+  padding: 30px 0px 30px 0px; }
+  .teacher_block .headerContainer, .teacher_block div:first-child, .teacher_block div:nth-child(2) {
+    display: table-cell;
+    width: 70%;
+    vertical-align: middle; }
+  .teacher_block div:first-child {
+    padding-left: 20px; }
+    .teacher_block div:first-child p {
+      padding: 5px 0px 5px 0px; }
+    .teacher_block div:first-child p:first-child, .teacher_block div:first-child .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .teacher_block div:first-child p:nth-child(2) {
+      font-family: LogoBold;
+      color: white;
+      font-size: 30px; }
+    .teacher_block div:first-child p:nth-child(2) {
+      font-family: LogoRegular;
+      color: white;
+      font-size: 20px; }
+  .teacher_block div:nth-child(2) {
+    text-align: right;
+    padding-right: 20px; }
+    .teacher_block div:nth-child(2) button {
+      background-color: #50E3C2;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      border: none;
+      border-radius: 2px;
+      padding: 10px 15px; }
 
-.courses_block {
-  width: 960px;
-  padding: 40px 0px 40px 0px;
-  margin: 0 auto; }
-  .courses_block .course_block {
-    border: 1px solid #EBEBEB;
-    border-radius: 2px;
-    width: 205px;
-    min-height: 100px;
-    overflow: scroll;
-    display: inline-block;
-    vertical-align: text-top;
-    background-color: #fafafa;
-    margin: 5px;
-    padding: 10px; }
-    .courses_block .course_block .text-large {
+.course_block p {
+  padding: 10px 0px 10px 20px;
+  border-bottom: 1px solid #EBEBEB;
+  font-family: LogoRegular;
+  font-size: 23px;
+  color: #1F1F1F; }
+.course_block ul div {
+  display: table;
+  width: 100%;
+  border-bottom: 1px solid #E6E6E6; }
+  .course_block ul div li {
+    padding: 10px 0px 10px 20px;
+    vertical-align: middle; }
+  .course_block ul div li:first-child {
+    display: table-cell;
+    width: 80%;
+    border-right: 1px solid #E6E6E6; }
+    .course_block ul div li:first-child a {
+      font-family: Semibold;
       color: #6E6E6E;
-      border-bottom: 1px solid #D1D1D1;
-      padding-bottom: 5px; }
-    .courses_block .course_block .text-medium {
-      margin: 5px 0px 5px 0px; }
-    .courses_block .course_block a {
-      color: #B0B0B0; }
-    .courses_block .course_block a:hover {
-      text-decoration: underline; }
-
-.courses_block .current {
-  border: 2px solid #5AA3E8;
-  width: 444px; }
+      font-size: 18px; }
+  .course_block ul div li:nth-child(2) {
+    display: table-cell;
+    width: 20%; }
+    .course_block ul div li:nth-child(2) p {
+      font-family: LogoBold;
+      color: #6E6E6E;
+      font-size: 22px;
+      border-bottom: none; }
+    .course_block ul div li:nth-child(2) a {
+      color: #5AA3E8;
+      text-decoration: underline;
+      font-size: 25px; }
 
 #student_summary {
   border-bottom: 1px solid #D1D1D1;
