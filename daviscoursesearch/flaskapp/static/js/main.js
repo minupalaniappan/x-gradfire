@@ -128,33 +128,15 @@ var DCS = {
           e.stopPropagation();
           return false;
       });
-      $('#settings_dropdown').click(function(e) {
-          e.stopPropagation();
-          return false;
-      });
       $(document).click(function(e) {
-          if(!$(e.target).parents('#schedule_container, #settings_container').length) {
+          if(!$(e.target).parents('#schedule_container').length) {
             $('#schedule_container').fadeOut();
-            $('#settings_container').fadeOut();
           }
       });
 
 
       $( "#calendar_dropdown" ).click(function() {
         $( "#schedule_container" ).toggle();
-        if($( "#settings_container" ).is(":visible")) {
-          $( "#settings_container" ).fadeOut( "fast", function() {
-            // Animation complete.
-          });
-        }
-      });
-      $( "#settings_dropdown" ).click(function() {
-        $( "#settings_container" ).toggle();
-        if($( "#schedule_container" ).is(":visible")) {
-          $( "#schedule_container" ).fadeOut( "fast", function() {
-            // Animation complete.
-          });
-        }
       });
     },
     addCourse: function(course_id, callback) {
@@ -1749,7 +1731,6 @@ var DCS = {
           var name = window.GE_PROGRESS[i][0];
           var url = DCS.common.searchUrlForText(name);
           url = url + '&ud=0';
-          console.log(name);
           if(name === 'Arts & Humanities' || name === 'Science & Engineering' || name === 'Social Sciences') {
             totalTopicalBreathUnits += window.GE_PROGRESS[i][1]['units'];
             this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, true);

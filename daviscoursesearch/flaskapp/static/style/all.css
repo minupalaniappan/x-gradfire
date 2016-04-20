@@ -1596,7 +1596,8 @@ footer {
       position: relative;
       text-align: center;
       display: table-cell;
-      border-right: 1px solid #D1D1D1; }
+      border-right: 1px solid #D1D1D1;
+      width: 33.4%; }
       #progress_card #topical_breath_row_added_units div p, #progress_card #ext_ge_row_added_units div p, #progress_card #topical_breath_row_title div p {
         font-family: Semibold;
         color: #282828;

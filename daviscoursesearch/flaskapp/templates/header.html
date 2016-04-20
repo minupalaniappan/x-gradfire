@@ -38,7 +38,7 @@
         <div id="user_actions">
           {% if 'user_id' in session %}
             <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
-              <a class = "nav_bar" id = "settings_dropdown"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
+              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" id = "logout_header" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
             {% else %}
               <a class = "nav_bar" href="/login"><p id="login">Login</p></a>
@@ -59,13 +59,6 @@
                       </div>
                     {% endfor %}
                   </div>
-          </div>
-          <div id = "settings_container">
-                <div class = "arrow-up"></div>
-                <div class = "dropdown" id="settings_dropdown">
-                  <a href = "/transcript_upload" class = "text-medium displayShow">Upload Transcript</a>
-                  <a href = "/preferences" class = "text-medium displayShow">Settings</a>
-                </div>
           </div>
         </div>
     </div>
