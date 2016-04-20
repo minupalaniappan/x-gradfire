@@ -165,7 +165,7 @@ def session_token_checksums_for_user(user_id):
   try:
     return cur.fetchone()[0]
   except TypeError:
-    return None
+    return []
 
 def salt_and_checksum_for_user(user_id):
   cur = db_conn.cursor()
