@@ -217,15 +217,12 @@ input[type="submit"] {
 #schedule_container, #settings_container {
   display: none;
   z-index: 999;
-  position: absolute; }
+  position: relative; }
   #schedule_container .text-large, #settings_container .text-large {
     text-align: left; }
 
 #schedule_container {
-  left: 40px; }
-
-#settings_container {
-  left: 128px; }
+  left: 20px; }
 
 body, html {
   height: 100%;
@@ -454,7 +451,8 @@ header {
           width: 50px; } }
     header #header_frame #user_actions {
       padding-right: 0px;
-      float: right; }
+      float: right;
+      cursor: pointer; }
       header #header_frame #user_actions .nav_bar p {
         display: inline-block;
         padding: 0px 10px 0px 10px;
@@ -489,9 +487,8 @@ footer {
 
 .dropdown {
   font-family: Regular;
-  width: 200px;
   border-radius: 3px;
-  padding: 5px 10px 5px 10px; }
+  width: 150px; }
   .dropdown .text-medium:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {

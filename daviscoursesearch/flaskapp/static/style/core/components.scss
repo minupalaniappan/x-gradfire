@@ -118,6 +118,7 @@ header {
       @extend #headerElements;
       padding-right: 0px;
       float: right;
+      cursor: pointer;
       .nav_bar {
         p {
           display: inline-block;
@@ -159,9 +160,8 @@ footer {
 }
 .dropdown {
   font-family: Regular;
-  width: 200px;
   border-radius: 3px;
-  padding: 5px 10px 5px 10px;
+  width: 150px;
   .text-medium:hover{
     text-decoration: underline;
   }

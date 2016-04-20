@@ -10,16 +10,13 @@ $page-left-padding: 10px;
 #schedule_container, #settings_container {
   display: none;
   z-index: 999;
-  position: absolute;
+  position: relative;;
   .text-large {
     text-align: left;
   }
 }
 #schedule_container {
-  left: 40px;
-}
-#settings_container {
-  left: 128px;
+  left: 20px;
 }
 body, html{
     height: 100%;
