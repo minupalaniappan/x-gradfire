@@ -30,7 +30,7 @@
 		<section id="filters">
 			<p class = "header-medium">Filters</p>
 			{% if user_meta %}
-				<div class = "inlineOnMobile">
+				<div class = "inlineOnMobile" id = "userFilters">
 					<div class='filter'>
 						{{ filter_checkbox('pslz_major') }}
 						<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-medium">My Major Reqs</a>
