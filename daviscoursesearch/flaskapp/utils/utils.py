@@ -134,8 +134,8 @@ def redis_lru(capacity=5000, slice=slice(None)):
         def add(key, value):
             try:
                 eject()
-            except redis.exceptions.ResponseError as e:
-                logging.exception_logger.exception('Redis response error')
+            except redis.exceptions.RedisError as e:
+                logging.exception_logger.exception('Redis error')
                 return value
             redis_conn.incr(cache_miss)
             redis_conn.hset(cache_vals, key, pickle.dumps(value))
@@ -143,7 +143,11 @@ def redis_lru(capacity=5000, slice=slice(None)):
             return value
 
         def get(key):
-            value = redis_conn.hget(cache_vals, key)
+            try:
+                value = redis_conn.hget(cache_vals, key)
+            except redis.exceptions.RedisError as e:
+                logging.exception_logger.exception('Redis error')
+                return None
             if value:
                 redis_conn.incr(cache_hits)
                 redis_conn.zincrby(cache_keys, key, 1.0)
