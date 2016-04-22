@@ -53,7 +53,7 @@ def send_verification_email(email, name, user_id, code):
   message.set_html(
     """
     {},
-    Thank you for signing up for Discourse. Please <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">click here to verify your email</a>.
+    Thank you for signing up for Discourse. Please <a href="https://www.ucdiscourse.com/verify_email?user_id={}&code={}">click here to verify your email</a>.
     """.format(name, user_id, quote_plus(code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
