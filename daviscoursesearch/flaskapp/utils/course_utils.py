@@ -436,6 +436,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
       'url': url_for_section(latest_course)
     }
 
+  course['textbooks'] = [{'title': "Thomas' Calculus: Early Transcendentals (13th Edition)", 'url': 'http://www.amazon.com/Thomas-Calculus-Early-Transcendentals-Edition/dp/0321884078', 'conditions': 'Used & New', 'lowest_price': '$10.00'}]
   return course
 
 def get_courses(**filters):

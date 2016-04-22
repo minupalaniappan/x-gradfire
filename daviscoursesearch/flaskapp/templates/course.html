@@ -52,6 +52,14 @@
     </div>
     <div id = 'textbooks'>
       <p>Textbooks</p>
+      <ul>
+      {% for book in course['textbooks'] %}
+        <li>
+          <p>{{ book['title'] }}</p>
+          <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
+        </li>
+      {% endfor %}
+      </ul>
     </div>
     <div id = 'enrollment'>
       <p>Enrollment</p>

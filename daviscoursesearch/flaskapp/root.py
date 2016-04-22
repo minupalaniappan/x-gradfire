@@ -394,6 +394,9 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         context['student_completion']['json'] = json.dumps(context['student_completion'])
 
     course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'")
+    if request.args.get('nbooks'):
+        book = course_detail['textbooks'][0]
+        course_detail['textbooks'] = [book for x in range(int(request.args.get('nbooks')))]
     try:
         return render_template('course.html',
             course=course_detail,
