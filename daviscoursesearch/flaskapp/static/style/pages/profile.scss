@@ -205,18 +205,8 @@
       width: auto;
     }
   }
-  #ext_ge_row_added_units {
-    @extend #topical_breath_row_added_units;
-    text-align: center;
-    p {
-      font-family: Semibold;
-      color: $uc-darkest;
-      font-size: 20px;
-      line-height: 50px;
-    }
-  }
-  #topical_breath_row_title {
-    @extend #ext_ge_row_added_units;
+
+  .category_title_row {
     background-color: $uc-ultra-light-2;
     border-bottom: none;
   }

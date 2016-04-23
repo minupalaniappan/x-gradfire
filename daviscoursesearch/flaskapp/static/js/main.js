@@ -1,5 +1,6 @@
 var DCS = {
   common: {
+    GE_CATEGORY_ORDER: ['Topical Breadth', 'Core Literacies'],
     termCodeFromArr: function(term) {
       return term[0] + '' + term[1];
     },
@@ -1653,7 +1654,7 @@ var DCS = {
       var cards = document.getElementsByClassName('subject_card');
       for (var i = 0; i < window.GE_PROGRESS.length; i++) {
         var card = Array.prototype.map.call(cards, function(obj, index) {
-           if(obj.getAttribute("data-ge") === window.GE_PROGRESS[i][0].replace(/\s/g, '')) {
+           if(obj.dataset.ge === window.GE_PROGRESS[i][0].replace(/\s/g, '')) {
             ind = index;
             return (obj);
            }
@@ -1717,33 +1718,53 @@ var DCS = {
       courseContainer.appendChild(courseText);
       return (courseContainer);
     },
-    getData: function () {
-      var totalTopicalBreathUnits = 0;
-      var p = 0;
-      for (key in window.MAJOR_PROGRESS){
-        var major = window.USER_META['majors'].filter(function(major_option) {
-          return major_option['id'] == key;
-        })[0];
+    addProgressCategory: function(cat, areas) {
+      var categoryRow = this.addProgressCategoryRow(cat);
+      areas.forEach(function(area) {
+        var name = area[0];
+        var url = DCS.common.searchUrlForText(name);
 
-          this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], p++, major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100), '', true, false);
-      }
-      var geProgressByCat = _.groupBy(window.GE_PROGRESS, function(area) {
+        var areaDetail = area[1];
+        areaDetail['completion'] = parseInt(areaDetail['completion']*100);
+        areaDetail['name'] = name;
+        url = url + '&ud=0';
+        this.buildProgressCard(areaDetail, url, categoryRow);
+      }, this);
+    },
+    addProgressCategoryRow: function(cat) {
+      var catTitle = document.createElement('p');
+      catTitle.innerText = cat;
+
+      var catRow = document.createElement('div');
+      catRow.className = 'category_title_row';
+      catRow.appendChild(catTitle);
+
+      document.getElementById('progress_card').appendChild(catRow);
+      return catRow;
+    },
+    showProgressCards: function () {
+      var totalTopicalBreathUnits = 0;
+      // for (key in window.MAJOR_PROGRESS){
+      //   var major = window.USER_META['majors'].filter(function(major_option) {
+      //     return major_option['id'] == key;
+      //   })[0];
+
+      //   this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100), '', true, false);
+      // }
+      var geAreasByCat = _.groupBy(window.GE_PROGRESS, function(area) {
         return area[1]['category'];
       });
-      for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-          var name = window.GE_PROGRESS[i][0];
-          var url = DCS.common.searchUrlForText(name);
-          url = url + '&ud=0';
-          if(name === 'Arts & Humanities' || name === 'Science & Engineering' || name === 'Social Sciences') {
-            this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, true);
-          } else {
-            this.buildProgressCard(window.GE_PROGRESS[i][1]['min'], window.GE_PROGRESS[i][1]['units'], i+p, name, parseInt(window.GE_PROGRESS[i][1]['completion']*100), url, false, false);
-          }
-      }
-      var totalUnitsTopicalDOM = document.getElementById('addTotalbreathUnits');
-      totalUnitsTopicalDOM.textContent += " (" + totalTopicalBreathUnits + "/52) ";
+      var sortedGeAreasByCat = _.sortBy(_.pairs(geAreasByCat), function(areasByCat){
+        return DCS.common.GE_CATEGORY_ORDER.indexOf(areasByCat[0]);
+      });
+
+      sortedGeAreasByCat.forEach(function(areasByCat) {
+        var cat = areasByCat[0];
+        var areas = areasByCat[1];
+        this.addProgressCategory(cat, areas);
+      }, this);
     },
-    buildProgressCard: function(units_min, units_completed, id, name, completion, url, majorBool, topBool) {
+    buildProgressCard: function(area, url, categoryRow) {
       var options = {
           //Boolean - Whether we should show a stroke on each segment
           segmentShowStroke : true,
@@ -1770,31 +1791,32 @@ var DCS = {
           animateScale : false,
 
           //String - A legend template
-          legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
+          legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
 
       }
       var data = [
           {
-              value: units_completed,
+              value: area['units'],
               color:"#389897",
               highlight: "#469393",
               label: "Units finished"
           }
       ];
-      if (units_min-units_completed > 0) {
+      var unitsLeft = area['min'] - area['units'];
+      if (unitsLeft > 0) {
           data.push({
-              value: units_min-units_completed,
+              value: unitsLeft,
               color: "#7dd2d0",
               highlight: "#A4DFDE",
               label: "Units left"
           });
       }
       var name_style = '';
-      if(name === "American Cultures, Governance & History") {
+      if(area['name'] === "American Cultures, Governance & History") { // need a better way to handle text width
         name_style = 'font-size: 12px; width: 150px; margin: 0 auto';
       }
-      var nameNoSpace = name.replace(/\s/g, '');
-      var card_html =  "<div class = 'subject_card' data-ge="+ nameNoSpace +"><canvas id = "+ id + "></canvas>";
+      var id = area['name'].replace(/[^A-Za-z]/g, '');
+      var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
       if(url || url !== '') {
         card_html += '<a href="' + url + '">';
@@ -1803,26 +1825,19 @@ var DCS = {
       if(url) {
         card_html += "</a>";
       }
-      if(units_min != 0) {
-        if(completion == 100) {
-          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #3FBF41'>You are "+ completion +"% done</p>";
+      if(area['min'] != 0) {
+        if(area['completion'] == 100) {
+          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #3FBF41'>You are "+ area['completion'] +"% done</p>";
         } else {
-          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #CC2543'>You are "+ completion +"% done</p>";
+          card_html += "<p class = 'text-medium' id = "+ id +" style = 'color: #CC2543'>You are "+ area['completion'] +"% done</p>";
         }
       }
       else {
         card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>";
       }
       card_html += "</div></div>";
-      if(majorBool) {
-        $("#major_row").append(card_html);
-      } else {
-        if(topBool) {
-          $("#topical_breath_row").append(card_html);
-        } else {
-          $("#ext_ge_row").append(card_html);
-        }
-      }
+      $(categoryRow).append(card_html);
+
       switch (name) {
         case 'Arts & Humanities': {
           $('#ah').append('<p>'+ units_completed +' units </p>');
@@ -1846,8 +1861,7 @@ var DCS = {
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
     },
     _init: function() {
-      this.getData();
-      this.constructGEprogressMap();
+      this.showProgressCards();
     }
   },
   transcript_upload: {

@@ -1606,34 +1606,27 @@ footer {
     display: table; }
     #progress_card #topical_breath_row .subject_card {
       display: table-cell; }
-  #progress_card #topical_breath_row_added_units, #progress_card #ext_ge_row_added_units, #progress_card #topical_breath_row_title {
+  #progress_card #topical_breath_row_added_units {
     background-color: #fafafa;
     border-bottom: 1px solid #D1D1D1;
     height: 50px;
     width: 100%;
     display: table; }
-    #progress_card #topical_breath_row_added_units div, #progress_card #ext_ge_row_added_units div, #progress_card #topical_breath_row_title div {
+    #progress_card #topical_breath_row_added_units div {
       height: 50px;
       position: relative;
       text-align: center;
       display: table-cell;
       border-right: 1px solid #D1D1D1;
       width: 33.4%; }
-      #progress_card #topical_breath_row_added_units div p, #progress_card #ext_ge_row_added_units div p, #progress_card #topical_breath_row_title div p {
+      #progress_card #topical_breath_row_added_units div p {
         font-family: Semibold;
         color: #282828;
         font-size: 20px;
         line-height: 50px; }
-    #progress_card #topical_breath_row_added_units div:nth-child(3), #progress_card #ext_ge_row_added_units div:nth-child(3), #progress_card #topical_breath_row_title div:nth-child(3) {
+    #progress_card #topical_breath_row_added_units div:nth-child(3) {
       width: auto; }
-  #progress_card #ext_ge_row_added_units, #progress_card #topical_breath_row_title {
-    text-align: center; }
-    #progress_card #ext_ge_row_added_units p, #progress_card #topical_breath_row_title p {
-      font-family: Semibold;
-      color: #282828;
-      font-size: 20px;
-      line-height: 50px; }
-  #progress_card #topical_breath_row_title {
+  #progress_card .category_title_row {
     background-color: #f5f5f5;
     border-bottom: none; }
   #progress_card #ext_ge_row .subject_card {
