@@ -816,7 +816,7 @@ var DCS = {
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
-      google.charts.load('current', {'packages':['corechart']});
+      google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
       var dataSet = [['Day', 'Seats', 'Max', 'Waitlist']];
       for (var i = 0; i < times_formatted.length; i++) {
@@ -845,7 +845,9 @@ var DCS = {
           },
           vAxis: {minValue: 0}
         };
-        var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
+
+
+        var chart = new google.charts.Line(document.getElementById('chart_div'));
         chart.draw(data, options);
       }
     },
