@@ -223,7 +223,7 @@ var DCS = {
       }
     },
     buildProgressPie: function (obj) {
-    var options =  {
+    var chartOptions =  {
       //Boolean - Whether we should show a stroke on each segment
       segmentShowStroke : true,
 
@@ -284,7 +284,7 @@ var DCS = {
       fullfilmentContainer.appendChild(fullfilmentCanvas);
       divContainer.appendChild(fullfilmentContainer);
       var ctx = fullfilmentContainer.childNodes[0].getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
+      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
       var fieldName = document.createElement('p');
       var completion = document.createElement('p');
       fieldName.className = 'progressTitle';
@@ -1783,7 +1783,7 @@ var DCS = {
       progressCard.appendChild(viewBtn);
     },
     buildProgressCard: function(area, url, categoryRow) {
-      var options = {
+      var chartOptions = {
           segmentShowStroke : true,
           segmentStrokeColor : "#fff",
           segmentStrokeWidth : 2,
@@ -1839,12 +1839,13 @@ var DCS = {
       this.addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
       $(categoryRow).append(area_card);
 
-      var ctx = $("#" + String(id)).get(0).getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
+      var ctx = $("#" + id).get(0).getContext("2d");
+      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
     },
     _init: function() {
       this.showMajorProgress();
-      this.showGeProgress();    }
+      this.showGeProgress();
+    }
   },
   transcript_upload: {
     _init: function() {
