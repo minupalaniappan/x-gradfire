@@ -50,17 +50,19 @@
       <p>The course</p>
       <p>{{ course['description'] }}</p>
     </div>
+    {% if course['textbooks'] %}
     <div id = 'textbooks'>
-      <p>Textbooks</p>
+      <p id = "headerTextbooks">Textbooks</p>
       <ul>
       {% for book in course['textbooks'] %}
         <li>
           <p>{{ book['title'] }}</p>
-          <a href="{{ book['url'] }}">{{ book['conditions'] }} from {{ book['lowest_price'] }}</a>
+          <a href="{{ book['url'] }}"><button>{{ book['conditions'] }} from {{ book['lowest_price'] }}</button></a>
         </li>
       {% endfor %}
       </ul>
     </div>
+    {% endif %}
     <div id = 'enrollment'>
       <p>Enrollment</p>
       {% if course['live_enrollment'] or course['historical_enrollment'] %}

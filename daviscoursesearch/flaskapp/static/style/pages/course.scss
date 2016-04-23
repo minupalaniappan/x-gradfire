@@ -82,10 +82,37 @@
     }
     #textbooks {
       @extend .courseResourcesBlock;
-      p:first-child {
+      #headerTextbooks {
         @extend .titleFonts;
       }
-
+      li {
+        display: table;
+        width: 100%;
+        padding: 5px 0px 5px 0px;
+        p {
+          display: table-cell;
+          width: 70%;
+          font-family: Regular;
+          color: $uc-gray;
+          font-size: 18px;
+          vertical-align: middle;
+        }
+        a {
+          display: table-cell;
+          width: 30%;
+          vertical-align: middle;
+          button {
+            background-color: #50E3C2;
+            color: white;
+            font-family: Semibold;
+            font-size: 14px;
+            float: right;
+            border: none;
+            border-radius: 2px;
+            padding: 10px 15px;
+          }
+        }
+      }
     }
     #enrollment {
       @extend .courseResourcesBlock;
@@ -216,7 +243,7 @@
       font-size: 18px;
       color: $uc-darkest;
       text-align: center;
-      padding: 10px 0px 15px 0px;
+      padding: 5px 0px 10px 0px;
       margin-left: 20px;
     }
   }
@@ -240,7 +267,7 @@
         display: inline-block;
         /* float: left; */
         border: 1px solid #EBEBEB;
-        padding: 5%;
+        padding: 1% 5% 1% 5%;
         /* border-top: none; */
         /* padding: 30px; */
         text-align: center;
