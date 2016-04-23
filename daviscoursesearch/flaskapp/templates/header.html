@@ -49,7 +49,7 @@
                   <div class = "dropdown" id = "schedule_dropdown">
                     <div class = "wrapper-block">
                       <div class = "inner-wrapper-block" style = 'padding: 10px 0px 5px 0px;'>
-                        <a href = "/schedule">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections'][current_term]|length }}</span><span class = "text-small"> added classes</span>
+                        <a href = "/schedule/{{ current_term[0] }}/{{ sessions[current_term[1]] }} ">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections'][current_term]|length }}</span><span class = "text-small"> added classes</span>
                         </div>
                     </div>
                     {% for section in added_courses['sections'][current_term] %}

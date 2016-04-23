@@ -7,7 +7,7 @@
     window.ADDED_COURSES_BY_TERM = {{ added_courses['json'] | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
-    window.CURRENT_TERM = {{ current_term|tojson }};
+    window.TERM = {{ schedule_term|tojson }};
     if(JSON.stringify(window.ADDED_COURSES_BY_TERM) === '{}') {
         $('#day_table').remove();
         var textContainer = document.getElementById('schedule_content');
@@ -20,7 +20,7 @@
         $('.document_wrapper').remove();
     }
   </script>
-  <p class = "header-medium pad">Your schedule</p>
+  <p class = "header-medium pad">{{ sessions[schedule_term[1]].title() ~ ' ' ~ schedule_term[0] }} Schedule</p>
   <div class = "all_document_wrapper">
     <div class = "document_wrapper" id = "onMobileShow">
       <div class = "blockContainer">

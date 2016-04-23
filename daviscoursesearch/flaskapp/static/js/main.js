@@ -946,50 +946,7 @@ var DCS = {
     }
   },
   schedule: {
-    handleToggleButtons: function (sections) {
-      var quarters = [
-        'SPR',
-        'SUM1',
-        'SUM2',
-        'FAL',
-      ];
-      var forward = document.getElementById('quarterfwd');
-      var backward = document.getElementById('quarterbcwd');
-      var quarterInsertContainer = document.getElementById('quarterInsert');
-      forward.addEventListener("click", function(){
-        var idx = quarterInsertContainer.getAttribute("quarterIndex");
-        idx = parseInt(idx);
-        $('#quarterInsert').empty();
-        if((idx+1) > 3) {
-          var quarterToAppend = document.createTextNode(String(quarters[0]));
-          quarterInsertContainer.appendChild(quarterToAppend);
-          quarterInsertContainer.setAttribute("quarterIndex", 0);
-        } else {
-          var quarterToAppend = document.createTextNode(String(quarters[idx+1]));
-          quarterInsertContainer.appendChild(quarterToAppend);
-          quarterInsertContainer.setAttribute("quarterIndex", idx+1);
-        }
-      });
-      backward.addEventListener("click", function(){
-        var idx = quarterInsertContainer.getAttribute("quarterIndex");
-        idx = parseInt(idx);
-        $('#quarterInsert').empty();
-        if(idx == 0) {
-          var quarterToAppend = document.createTextNode(String(days[4]));
-          quarterInsertContainer.setAttribute("quarterIndex", 4);
-          quarterInsertContainer.appendChild(quarterToAppend);
-        } else if (idx == 1) {
-          var quarterToAppend = document.createTextNode(String(days[0]));
-          quarterInsertContainer.appendChild(quarterToAppend);
-          quarterInsertContainer.setAttribute("quarterIndex", 0);
-        } else {
-          var quarterToAppend = document.createTextNode(String(days[idx-1]));
-          quarterInsertContainer.appendChild(quarterToAppend);
-          quarterInsertContainer.setAttribute("quarterIndex", idx-1);
-        }
 
-      });
-    },
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
         var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));
@@ -1625,7 +1582,7 @@ var DCS = {
     _init: function() {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
-      this.setupScheduleForTerm(window.CURRENT_TERM);
+      this.setupScheduleForTerm(window.TERM);
     }
   },
   profile: {

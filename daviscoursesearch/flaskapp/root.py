@@ -520,8 +520,10 @@ def paginate_link(page):
 
 @app.route('/schedule/<int:term_year>/<term_session>')
 @auth_required
-def schedule():
+def schedule(term_year, term_session):
     context = template_context()
+    term_month = const.TERM_MONTH_BY_SESSION[term_session]
+
     for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 
@@ -539,7 +541,7 @@ def schedule():
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
 
-    return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), **context)
+    return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
 def sitemap():
