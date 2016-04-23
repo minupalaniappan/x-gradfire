@@ -808,7 +808,6 @@ var DCS = {
           }
         }
       }
-
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
         return enrollment['enrolled_seats'] + enrollment['waitlist_length'];
       });
@@ -817,65 +816,38 @@ var DCS = {
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
-      var line_chart_data = {
-        labels: times_formatted,
-        datasets: [
-          {
-            fillColor: "rgba(220,220,220,0.15)",
-            strokeColor: "#63a2c3",
-            pointColor: "rgba(220,220,220,1)",
-            pointStrokeColor: "#fff",
-            pointHighlightFill: "#fff",
-            pointHighlightStroke: "rgba(220,220,220,1)",
-            data: enrollment_counts,
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+      var dataSet = [['Day', 'Seats', 'Max', 'Waitlist']];
+      for (var i = 0; i < times_formatted.length; i++) {
+        if(times_formatted[i] != "") {
+          temp = times_formatted[i].slice(0, times_formatted[i].length-4);
+          temp2 = times_formatted[i].slice(times_formatted[i].length-2, times_formatted[i].length);
+          temp += temp2;
+          var wl;
+          if(window.COURSE['total_max_enrollment'] >= enrollment_counts[i]) {
+            wl = 0
+          } else {
+            wl = enrollment_counts[i] - window.COURSE['total_max_enrollment'];
           }
-        ]
-      };
-
-      var enrollment_canvas = document.getElementById('enrollment_canvas');
-      var ctx = enrollment_canvas.getContext("2d");
-      Chart.defaults.global.scaleLabel = "   <%=value%>";
-
-      Chart.types.Line.extend({
-        name: "EnrollmentLine",
-        draw: function() {
-          Chart.types.Line.prototype.draw.apply(this, arguments);
-          var x_0 = this.scale.xScalePaddingLeft;
-          var text_x_0 = this.scale.width - 10;
-          var y_0 = this.scale.calculateY(this.options.max_enrollment);
-          this.chart.ctx.fillStyle = '#3f5464';
-          this.chart.ctx.font = this.scale.font;
-          this.chart.ctx.textAlign = 'right';
-          this.chart.ctx.textBaseline = 'bottom';
-          var text = 'Max';
-          if(this.options.waitlist_length != 0) {
-            text = this.options.waitlist_length + ' on waitlist';
-          }
-          this.chart.ctx.fillText(text, text_x_0, y_0 );
-          this.chart.ctx.lineWidth = this.scale.gridLineWidth;
-          this.chart.ctx.strokeStyle = 'rgba(18, 149, 216, 0.5)';
-          this.chart.ctx.beginPath();
-          this.chart.ctx.moveTo(x_0, y_0);
-          this.chart.ctx.lineTo(this.scale.width, y_0);
-          this.chart.ctx.stroke()
-          this.chart.ctx.closePath();
+          dataSet.push([temp, enrollment_counts[i], window.COURSE['total_max_enrollment'], wl]);
         }
-      });
-      var steps = 10;
-      window.enrollment_chart = new Chart(ctx).EnrollmentLine(line_chart_data, {
-        max_enrollment: window.COURSE['total_max_enrollment'],
-        waitlist_length: window.COURSE['total_waitlist_length'],
-        responsive: false,
-        showTooltips: false,
-        pointDot: false,
-        animation: false,
-        datasetStroke: false,
-        scaleShowGridLines: false,
-        scaleOverride: true,
-        scaleSteps: steps,
-        scaleStepWidth: peak_enrollment  / steps,
-        scaleStartValue: 0
-      });
+      }
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable(
+          dataSet
+        );
+        var options = {
+          hAxis: {title: 'Day',  textStyle: {
+              color: '#333',
+              fontSize: 10
+            }
+          },
+          vAxis: {minValue: 0}
+        };
+        var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+      }
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');

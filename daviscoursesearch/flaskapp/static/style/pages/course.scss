@@ -120,6 +120,11 @@
       p:first-child {
         @extend .titleFonts;
       }
+      canvas {
+        text[text-anchor="middle"] {
+          font-size: 12px;
+        }
+      }
     }
   }
   #courseMetaData {
