@@ -308,7 +308,7 @@ MEETING_DAYS_BY_CHAR = {
 }
 
 CAT_MINIMUMS = {'Topical Breadth': 52,
-                'Core Literacies': 35}
+                'Core Literacies': 27} # 35 is actual, but english req differs by college and is not supported yet
 
 CAT_HAS_EXACT_MINIMUM = {
     'Topical Breadth': False,

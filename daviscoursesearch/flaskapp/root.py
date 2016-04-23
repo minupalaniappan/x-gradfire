@@ -483,7 +483,8 @@ def profile():
         ge_req_progress=sorted_progress,
         major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
         ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
-        course_url_for_section=course_url_for_section)
+        course_url_for_section=course_url_for_section,
+        ge_category_minimums=const.CAT_MINIMUMS)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

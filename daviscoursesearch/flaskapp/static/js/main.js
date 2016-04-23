@@ -1650,29 +1650,6 @@ var DCS = {
     }
   },
   profile: {
-    constructGEprogressMap: function () {
-      var cards = document.getElementsByClassName('subject_card');
-      for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-        var card = Array.prototype.map.call(cards, function(obj, index) {
-           if(obj.dataset.ge === window.GE_PROGRESS[i][0].replace(/\s/g, '')) {
-            ind = index;
-            return (obj);
-           }
-        })[ind];
-        if (card && window.GE_PROGRESS[i][1]['courses'].length) {
-          var viewBTN = document.createElement('button');
-          viewBTN.id = i;
-          viewBTN.addEventListener("click", function() {
-            DCS.profile.loadSpecificClasses(this, window.GE_PROGRESS[this.getAttribute('id')][1]['courses']);
-          }, false);
-          var btnText = document.createElement('p');
-          btnText.textContent = 'Details';
-          viewBTN.appendChild(btnText);
-          viewBTN.className = 'viewbtn';
-          card.childNodes[1].appendChild(viewBTN);
-        }
-      }
-    },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');
       if(!currentDOMs.length) {
@@ -1719,7 +1696,8 @@ var DCS = {
       return (courseContainer);
     },
     addProgressCategory: function(cat, areas) {
-      var categoryRow = this.addProgressCategoryRow(cat);
+      var categoryRow = this.addProgressCategoryRow(cat, areas);
+
       areas.forEach(function(area) {
         var name = area[0];
         var url = DCS.common.searchUrlForText(name);
@@ -1731,26 +1709,50 @@ var DCS = {
         this.buildProgressCard(areaDetail, url, categoryRow);
       }, this);
     },
-    addProgressCategoryRow: function(cat) {
+    categoryUnitRequirement: function(cat, areas) {
+      areas = _.filter(areas, function(area) { return area[0] != 'Domestic Diversity'; }); // prevent double counting; todo standardize
+      var areaMinimums = _.map(areas, function(a) { return a[1]['min']; });
+      var areaMinimumTotal = _.reduce(areaMinimums, function(a, b) { return a + b }, 0);
+      var catMinimum = window.CATEGORY_MINIMUMS[cat];
+      if(areaMinimumTotal < catMinimum) {
+        var areaUnits = _.map(areas, function(a) { return a[1]['units']; });
+        var areaUnitTotal = _.reduce(areaUnits, function(a, b) { return a + b }, 0);
+        console.log(areaUnits);
+        console.log(areaUnitTotal);
+        if(areaUnitTotal >= catMinimum) {
+          areaUnitTotal = catMinimum;
+        }
+        return ', ' + areaUnitTotal + ' / ' + catMinimum + ' units';
+      }
+      return '';
+    },
+    addProgressCategoryRow: function(cat, areas) {
       var catTitle = document.createElement('p');
-      catTitle.innerText = cat;
+      var catUnitRequirement = this.categoryUnitRequirement(cat, areas);
+      var numCompletedAreas = _.filter(areas, function(area) { return area[1]['completion'] >= 1; }).length ;
+      catTitle.className = 'category_title';
+      catTitle.innerText = cat + ': ' + numCompletedAreas + ' / ' + areas.length + ' areas' + catUnitRequirement;
 
       var catRow = document.createElement('div');
-      catRow.className = 'category_title_row';
+      catRow.className = 'category_row';
       catRow.appendChild(catTitle);
 
       document.getElementById('progress_card').appendChild(catRow);
       return catRow;
     },
-    showProgressCards: function () {
-      var totalTopicalBreathUnits = 0;
-      // for (key in window.MAJOR_PROGRESS){
-      //   var major = window.USER_META['majors'].filter(function(major_option) {
-      //     return major_option['id'] == key;
-      //   })[0];
-
-      //   this.buildProgressCard(window.MAJOR_PROGRESS[key]['total_units'], window.MAJOR_PROGRESS[key]['completed_units'], major['name'], parseInt(window.MAJOR_PROGRESS[key]['completion']*100), '', true, false);
-      // }
+    showMajorProgress: function () {
+      var categoryRow = document.getElementById('major_row');
+      for (key in window.MAJOR_PROGRESS){
+        var major = window.USER_META['majors'].filter(function(major_option) {
+          return major_option['id'] == key;
+        })[0];
+        var majorProgress = window.MAJOR_PROGRESS[key];
+        majorProgress['name'] = major['name'];
+        majorProgress['completion'] = parseInt(majorProgress['completion'] * 100);
+        this.buildProgressCard(majorProgress, '', categoryRow);
+      }
+    },
+    showGeProgress: function() {
       var geAreasByCat = _.groupBy(window.GE_PROGRESS, function(area) {
         return area[1]['category'];
       });
@@ -1764,35 +1766,32 @@ var DCS = {
         this.addProgressCategory(cat, areas);
       }, this);
     },
+    addDetailToProgressCard: function(areaName, progressCard) {
+      var viewBtn = document.createElement('button');
+      var areaDetail = _.find(window.GE_PROGRESS, function(area) { return area[0] == areaName; });
+      if(!areaDetail) {
+        return;
+      }
+      var courses = areaDetail[1]['courses'];
+      viewBtn.addEventListener("click", function() {
+        DCS.profile.loadSpecificClasses(this, courses);
+      }, false);
+      var btnText = document.createElement('p');
+      btnText.textContent = 'Details';
+      viewBtn.appendChild(btnText);
+      viewBtn.className = 'viewBtn';
+      progressCard.appendChild(viewBtn);
+    },
     buildProgressCard: function(area, url, categoryRow) {
       var options = {
-          //Boolean - Whether we should show a stroke on each segment
           segmentShowStroke : true,
-
-          //String - The colour of each segment stroke
           segmentStrokeColor : "#fff",
-
-          //Number - The width of each segment stroke
           segmentStrokeWidth : 2,
-
-          //Number - The percentage of the chart that we cut out of the middle
           percentageInnerCutout : 50, // This is 0 for Pie charts
-
-          //Number - Amount of animation steps
           animationSteps : 100,
-
-          //String - Animation easing effect
           animationEasing : "easeOutBounce",
-
-          //Boolean - Whether we animate the rotation of the Doughnut
           animateRotate : false,
-
-          //Boolean - Whether we animate scaling the Doughnut from the centre
-          animateScale : false,
-
-          //String - A legend template
           legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
-
       }
       var data = [
           {
@@ -1811,17 +1810,17 @@ var DCS = {
               label: "Units left"
           });
       }
-      var name_style = '';
-      if(area['name'] === "American Cultures, Governance & History") { // need a better way to handle text width
-        name_style = 'font-size: 12px; width: 150px; margin: 0 auto';
-      }
+
       var id = area['name'].replace(/[^A-Za-z]/g, '');
-      var card_html =  "<div class = 'subject_card'><canvas id = "+ id + "></canvas>";
+      var area_card = document.createElement('div');
+      area_card.className = 'area_card';
+
+      var card_html =  "<canvas id = "+ id + "></canvas>";
       card_html += "<div class = 'data_section'>";
       if(url || url !== '') {
         card_html += '<a href="' + url + '">';
       }
-      card_html += "<p class = 'header-medium' style='" + name_style + "'>"+ name +"</p>";
+      card_html += "<p class = 'header-medium'>"+ area['name'] +"</p>";
       if(url) {
         card_html += "</a>";
       }
@@ -1835,34 +1834,17 @@ var DCS = {
       else {
         card_html += "<p class = 'text-medium'>Major not yet supported. Stay tuned!</p>";
       }
-      card_html += "</div></div>";
-      $(categoryRow).append(card_html);
-
-      switch (name) {
-        case 'Arts & Humanities': {
-          $('#ah').append('<p>'+ units_completed +' units </p>');
-          break;
-        }
-        case 'Science & Engineering': {
-          $('#se').append('<p>'+ units_completed +' units </p>');
-          break;
-        }
-        case 'Social Sciences': {
-          $('#ss').append('<p>'+ units_completed +' units </p>');
-          break;
-        }
-        default: {
-          break;
-        }
-
-      }
+      card_html += "</div>";
+      area_card.innerHTML = card_html;
+      this.addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
+      $(categoryRow).append(area_card);
 
       var ctx = $("#" + String(id)).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,options);
     },
     _init: function() {
-      this.showProgressCards();
-    }
+      this.showMajorProgress();
+      this.showGeProgress();    }
   },
   transcript_upload: {
     _init: function() {

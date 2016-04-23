@@ -114,8 +114,8 @@ def compute_major_progress(major_reqs, completed_courses):
   courses, completion, total = calc_node_completion(major_reqs, False)
   return {
     'courses': courses,
-    'completed_units': completion,
-    'total_units': total
+    'units': completion,
+    'min': total
   }
 
 def add_major(name, variant):

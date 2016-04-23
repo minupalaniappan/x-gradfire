@@ -1550,14 +1550,14 @@ footer {
   display: inline-block; }
   #progress_card .linkCourse {
     color: #282828; }
-  #progress_card .subject_card {
+  #progress_card .area_card {
     padding: 30px 0px 30px 0px;
     width: 24.9%;
     position: relative;
     text-align: center;
     display: inline-block;
     border-right: 1px solid #D1D1D1; }
-    #progress_card .subject_card canvas .viewbtn, #progress_card .subject_card .data_section .viewbtn {
+    #progress_card .area_card canvas .viewBtn, #progress_card .area_card .data_section .viewBtn {
       border-radius: 2px;
       background-color: transparent;
       color: #6E6E6E;
@@ -1566,76 +1566,66 @@ footer {
       border: none;
       border: 1px solid #5AA3E8;
       margin-top: 5px; }
-    #progress_card .subject_card .data_section p:first-child, #progress_card .subject_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .subject_card .data_section p:nth-child(2) {
+    #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
       font-family: Semibold;
       font-size: 25px;
       color: #282828;
       padding: 10px 0px 10px 0px; }
       @media screen and (min-width: 800px) and (max-width: 1185px) {
-        #progress_card .subject_card .data_section p:first-child, #progress_card .subject_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .subject_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 20px; } }
       @media screen and (min-width: 400px) and (max-width: 799px) {
-        #progress_card .subject_card .data_section p:first-child, #progress_card .subject_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .subject_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 15px;
           text-align: center; } }
-    #progress_card .subject_card .data_section p:nth-child(2) {
+    #progress_card .area_card .data_section p:nth-child(2) {
       font-family: Semibold;
       font-size: 15px; }
       @media screen and (min-width: 800px) and (max-width: 1185px) {
-        #progress_card .subject_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 12px; } }
       @media screen and (min-width: 400px) and (max-width: 799px) {
-        #progress_card .subject_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 10px;
           text-align: center; } }
-    #progress_card .subject_card .complete, #progress_card .subject_card .progressContainer .progressBlocks .notComplete, .progressContainer .progressBlocks #progress_card .subject_card .notComplete {
+    #progress_card .area_card .complete, #progress_card .area_card .progressContainer .progressBlocks .notComplete, .progressContainer .progressBlocks #progress_card .area_card .notComplete {
       color: #3FBF41; }
-    #progress_card .subject_card .not_complete {
+    #progress_card .area_card .not_complete {
       color: #CC2543; }
-    #progress_card .subject_card canvas {
+    #progress_card .area_card canvas {
       width: 200px; }
   @media screen and (min-width: 850px) and (max-width: 1185px) {
-    #progress_card #major_row .subject_card {
+    #progress_card #major_row .area_card {
       width: 49.8%; } }
   @media screen and (min-width: 400px) and (max-width: 849px) {
-    #progress_card #major_row .subject_card {
+    #progress_card #major_row .area_card {
       width: 100%;
       display: block; } }
   #progress_card #topical_breath_row {
     width: 100%;
     display: table; }
-    #progress_card #topical_breath_row .subject_card {
+    #progress_card #topical_breath_row .area_card {
       display: table-cell; }
-  #progress_card #topical_breath_row_added_units {
+  #progress_card .category_title {
     background-color: #fafafa;
     border-bottom: 1px solid #D1D1D1;
     height: 50px;
     width: 100%;
-    display: table; }
-    #progress_card #topical_breath_row_added_units div {
-      height: 50px;
-      position: relative;
-      text-align: center;
-      display: table-cell;
-      border-right: 1px solid #D1D1D1;
-      width: 33.4%; }
-      #progress_card #topical_breath_row_added_units div p {
-        font-family: Semibold;
-        color: #282828;
-        font-size: 20px;
-        line-height: 50px; }
-    #progress_card #topical_breath_row_added_units div:nth-child(3) {
-      width: auto; }
-  #progress_card .category_title_row {
+    text-align: center;
+    font-family: Semibold;
+    color: #282828;
+    font-size: 20px;
+    line-height: 50px; }
+  #progress_card .category_row {
     background-color: #f5f5f5;
     border-bottom: none; }
-  #progress_card #ext_ge_row .subject_card {
+  #progress_card #ext_ge_row .area_card {
     border-bottom: 1px solid #D1D1D1; }
     @media screen and (min-width: 850px) and (max-width: 1185px) {
-      #progress_card #ext_ge_row .subject_card {
+      #progress_card #ext_ge_row .area_card {
         width: 49.8%; } }
     @media screen and (min-width: 400px) and (max-width: 849px) {
-      #progress_card #ext_ge_row .subject_card {
+      #progress_card #ext_ge_row .area_card {
         width: 100%;
         display: block; } }
 
@@ -1705,19 +1695,19 @@ footer {
 
   #progress_card {
     width: auto; }
-    #progress_card .subject_card {
+    #progress_card .area_card {
       display: block;
       width: auto; }
-      #progress_card .subject_card canvas {
+      #progress_card .area_card canvas {
         width: 500px;
         height: 250px; }
-      #progress_card .subject_card .data_section .header-medium {
+      #progress_card .area_card .data_section .header-medium {
         font-size: 45px; }
-      #progress_card .subject_card .data_section .text-medium {
+      #progress_card .area_card .data_section .text-medium {
         font-size: 35px; }
-      #progress_card .subject_card .viewbtn p {
+      #progress_card .area_card .viewBtn p {
         font-size: 50px; }
-    #progress_card .subject_card[target="_blank"] {
+    #progress_card .area_card[target="_blank"] {
       background-color: yellow; }
 
   .list_block {

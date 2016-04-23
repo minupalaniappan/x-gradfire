@@ -107,7 +107,7 @@
   .linkCourse {
     color: $uc-darkest;
   }
-  .subject_card{
+  .area_card{
     padding: 30px 0px 30px 0px;
     width: 24.9%;
     position: relative;
@@ -115,7 +115,7 @@
     display: inline-block;
     border-right: 1px solid $uc-sub-light;
     canvas, .data_section {
-      .viewbtn
+      .viewBtn
       {
         border-radius: 2px;
         background-color: transparent;
@@ -164,7 +164,7 @@
     }
   }
   #major_row {
-    .subject_card {
+    .area_card {
       @media screen and (min-width: 850px) and (max-width: 1185px) {
         width: 49.8%;
       }
@@ -177,41 +177,28 @@
   #topical_breath_row {
     width: 100%;
     display: table;
-    .subject_card {
+    .area_card {
       display: table-cell;
     }
   }
-  #topical_breath_row_added_units {
+  .category_title {
     background-color: $uc-ultra-light;
     border-bottom: 1px solid $uc-sub-light;
     height: 50px;
     width: 100%;
-    display: table;
-    div {
-      height: 50px;
-      position: relative;
-      text-align: center;
-      display: table-cell;
-      border-right: 1px solid $uc-sub-light;
-      width: 33.4%;
-      p {
-        font-family: Semibold;
-        color: $uc-darkest;
-        font-size: 20px;
-        line-height: 50px;
-      }
-    }
-    div:nth-child(3) {
-      width: auto;
-    }
+    text-align: center;
+    font-family: Semibold;
+    color: $uc-darkest;
+    font-size: 20px;
+    line-height: 50px;
   }
 
-  .category_title_row {
+  .category_row {
     background-color: $uc-ultra-light-2;
     border-bottom: none;
   }
   #ext_ge_row {
-    .subject_card {
+    .area_card {
       border-bottom: 1px solid $uc-sub-light;
       @media screen and (min-width: 850px) and (max-width: 1185px) {
         width: 49.8%;
@@ -355,7 +342,7 @@
   }
   #progress_card {
     width: auto;
-    .subject_card {
+    .area_card {
       display: block;
       width: auto;
       canvas {
@@ -370,13 +357,13 @@
           font-size: 35px;
         }
       }
-      .viewbtn {
+      .viewBtn {
         p {
           font-size: 50px;
         }
       }
     }
-    .subject_card[target="_blank"] {
+    .area_card[target="_blank"] {
       background-color: yellow;
     }
   }

@@ -381,8 +381,8 @@ def major_completion_by_major_id(user_id):
 
   for major_id, progress in major_progress_by_id.copy().items():
       completion = 0
-      if progress and progress['total_units'] > 0:
-          completion = progress['completed_units'] / progress['total_units']
+      if progress and progress['min'] > 0:
+          completion = progress['units'] / progress['min']
           if completion > 1:
               completion = 1
       else:
