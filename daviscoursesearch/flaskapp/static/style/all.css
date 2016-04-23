@@ -1083,6 +1083,8 @@ footer {
           padding: 10px 15px; }
     .courseContainer #courseResources #enrollment {
       border-bottom: none; }
+      .courseContainer #courseResources #enrollment canvas text[text-anchor="middle"] {
+        font-size: 12px; }
   .courseContainer #courseMetaData {
     width: 30%; }
     .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
