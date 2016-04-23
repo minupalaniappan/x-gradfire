@@ -55,7 +55,7 @@ def send_verification_email(email, name, user_id, code):
   message.set_html(
     """
     {},
-    Thank you for signing up for Discourse. Please <a href="http://daviscourse.club:5000/verify_email?user_id={}&code={}">click here to verify your email</a>.
+    Thank you for signing up for Discourse. Please <a href="https://www.ucdiscourse.com/verify_email?user_id={}&code={}">click here to verify your email</a>.
     """.format(name, user_id, quote_plus(code)))
   message.set_from(config.from_header)
   status, msg = sg.send(message)
@@ -137,28 +137,37 @@ def add_user(email, password, name, major_ids):
   return user_id
 
 def verify_session(user_id, token):
-  stored_token_checksum = session_token_checksum_for_user(user_id)
+  return token and session_token_checksum(token) in session_token_checksums_for_user(user_id)
 
-  if not token or session_token_checksum(token) != stored_token_checksum:
-    return False
-  else:
-    return True
+def remove_session_token(user_id, token):
+  cur = db_conn.cursor()
+  cur.execute("UPDATE students SET session_token_checksums = array_remove(session_token_checksums, %s) WHERE id = %s",
+    (session_token_checksum(token), user_id))
 
+MAX_SESSION_COUNT = 3
 def update_session_token(user_id):
   new_token = random_base64_string()
   token_checksum = session_token_checksum(new_token)
+
+  existing_checksums = session_token_checksums_for_user(user_id)
+
+  if len(existing_checksums) > MAX_SESSION_COUNT:
+    # pop last checksum
+    token_checksums = [token_checksum] + existing_checksums[:2]
+  else:
+    token_checksums = [token_checksum] + existing_checksums
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET session_token_checksum = %s WHERE id = %s", (token_checksum, user_id))
+  cur.execute("UPDATE students SET session_token_checksums = %s WHERE id = %s", (token_checksums, user_id))
 
   return new_token
 
-def session_token_checksum_for_user(user_id):
+def session_token_checksums_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT session_token_checksum FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT session_token_checksums FROM students WHERE id = %s", (user_id,))
   try:
     return cur.fetchone()[0]
   except TypeError:
-    return None
+    return []
 
 def salt_and_checksum_for_user(user_id):
   cur = db_conn.cursor()

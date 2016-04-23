@@ -21,7 +21,7 @@ $page-left-padding: 10px;
 body, html{
     height: 100%;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: scroll;
     overflow-y: scroll;
     background-color: white;
 }

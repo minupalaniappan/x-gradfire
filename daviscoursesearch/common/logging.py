@@ -19,7 +19,7 @@ js_exception_logger.setLevel(logging.ERROR)
 js_exception_log_file = os.path.join(config.logging_dir, config.js_exception_log_file)
 js_exception_log_handler = logging.FileHandler(js_exception_log_file)
 js_exception_log_handler = js_exception_logger.addHandler(js_exception_log_handler)
-
+js_exception_logger.addHandler(logging.StreamHandler(sys.stderr))
 from slackclient import SlackClient
 sc = SlackClient(config.slack_api_token)
 
