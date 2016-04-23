@@ -1668,11 +1668,12 @@ var DCS = {
       catTitle.innerText = cat + ': ' + numCompletedAreas + ' / ' + areas.length + ' areas' + catUnitRequirement;
 
       var catRow = document.createElement('div');
-      catRow.className = 'category_row';
+      catRow.className = 'category_row ';
       catRow.appendChild(catTitle);
 
       var catAreas = document.createElement('div');
       catAreas.className = 'category_areas';
+      catAreas.id = cat.toLowerCase().split(' ').join('_');
       catRow.appendChild(catAreas);
 
       document.getElementById('progress_card').appendChild(catRow);
