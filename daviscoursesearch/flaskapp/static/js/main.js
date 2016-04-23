@@ -1676,6 +1676,7 @@ var DCS = {
     },
     addProgressCategory: function(cat, areas) {
       var categoryRow = this.addProgressCategoryRow(cat, areas);
+      var areaContainer = categoryRow.getElementsByClassName('category_areas')[0];
       areas.forEach(function(area) {
         var name = area[0];
         var url = DCS.common.searchUrlForText(name);
@@ -1684,7 +1685,7 @@ var DCS = {
         areaDetail['completion'] = parseInt(areaDetail['completion']*100);
         areaDetail['name'] = name;
         url = url + '&ud=0';
-        this.buildProgressCard(areaDetail, url, categoryRow);
+        this.buildProgressCard(areaDetail, url, areaContainer);
       }, this);
     },
     categoryUnitRequirement: function(cat, areas) {
@@ -1695,8 +1696,6 @@ var DCS = {
       if(areaMinimumTotal < catMinimum) {
         var areaUnits = _.map(areas, function(a) { return a[1]['units']; });
         var areaUnitTotal = _.reduce(areaUnits, function(a, b) { return a + b }, 0);
-        console.log(areaUnits);
-        console.log(areaUnitTotal);
         if(areaUnitTotal >= catMinimum) {
           areaUnitTotal = catMinimum;
         }
@@ -1714,6 +1713,10 @@ var DCS = {
       var catRow = document.createElement('div');
       catRow.className = 'category_row';
       catRow.appendChild(catTitle);
+
+      var catAreas = document.createElement('div');
+      catAreas.className = 'category_areas';
+      catRow.appendChild(catAreas);
 
       document.getElementById('progress_card').appendChild(catRow);
       return catRow;
@@ -1760,7 +1763,7 @@ var DCS = {
       viewBtn.className = 'viewBtn';
       progressCard.appendChild(viewBtn);
     },
-    buildProgressCard: function(area, url, categoryRow) {
+    buildProgressCard: function(area, url, areaContainer) {
       var chartOptions = {
           segmentShowStroke : true,
           segmentStrokeColor : "#fff",
@@ -1815,7 +1818,7 @@ var DCS = {
       card_html += "</div>";
       area_card.innerHTML = card_html;
       this.addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
-      $(categoryRow).append(area_card);
+      $(areaContainer).append(area_card);
 
       var ctx = $("#" + id).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);

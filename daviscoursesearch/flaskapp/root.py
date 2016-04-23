@@ -518,7 +518,7 @@ def paginate_link(page):
     else:
         return request.url + '?page={}'.format(page)
 
-@app.route('/schedule')
+@app.route('/schedule/<int:term_year>/<term_session>')
 @auth_required
 def schedule():
     context = template_context()
