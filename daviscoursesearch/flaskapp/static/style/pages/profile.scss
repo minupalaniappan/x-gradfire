@@ -103,7 +103,6 @@
 }
 #progress_card {
   vertical-align: text-top;
-  display: inline-block;
   .linkCourse {
     color: $uc-darkest;
   }
@@ -174,18 +173,28 @@
       }
     }
   }
-  #topical_breath_row {
+  .category_areas {
     width: 100%;
     display: table;
     .area_card {
+      height: 50px;
+      position: relative;
+      text-align: center;
       display: table-cell;
+      border-right: 1px solid $uc-sub-light;
+      width: 33.4%;
+      .subjectCardTitle {
+        font-family: Semibold;
+        color: black;
+        font-size: 18px;
+      }
     }
   }
+
   .category_title {
     background-color: $uc-ultra-light;
     border-bottom: 1px solid $uc-sub-light;
     height: 50px;
-    width: 100%;
     text-align: center;
     font-family: Semibold;
     color: $uc-darkest;

@@ -1549,8 +1549,7 @@ footer {
   padding: 20px 0px 40px 0px; }
 
 #progress_card {
-  vertical-align: text-top;
-  display: inline-block; }
+  vertical-align: text-top; }
   #progress_card .linkCourse {
     color: #282828; }
   #progress_card .area_card {
@@ -1603,16 +1602,24 @@ footer {
     #progress_card #major_row .area_card {
       width: 100%;
       display: block; } }
-  #progress_card #topical_breath_row {
+  #progress_card .category_areas {
     width: 100%;
     display: table; }
-    #progress_card #topical_breath_row .area_card {
-      display: table-cell; }
+    #progress_card .category_areas .area_card {
+      height: 50px;
+      position: relative;
+      text-align: center;
+      display: table-cell;
+      border-right: 1px solid #D1D1D1;
+      width: 33.4%; }
+      #progress_card .category_areas .area_card .subjectCardTitle {
+        font-family: Semibold;
+        color: black;
+        font-size: 18px; }
   #progress_card .category_title {
     background-color: #fafafa;
     border-bottom: 1px solid #D1D1D1;
     height: 50px;
-    width: 100%;
     text-align: center;
     font-family: Semibold;
     color: #282828;

@@ -1801,7 +1801,7 @@ var DCS = {
       if(url || url !== '') {
         card_html += '<a href="' + url + '">';
       }
-      card_html += "<p class = 'header-medium'>"+ area['name'] +"</p>";
+      card_html += "<p class = 'subjectCardTitle'>"+ area['name'] +"</p>";
       if(url) {
         card_html += "</a>";
       }
