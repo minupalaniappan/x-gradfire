@@ -227,7 +227,7 @@ input[type="submit"] {
 body, html {
   height: 100%;
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: scroll;
   overflow-y: scroll;
   background-color: white; }
 
@@ -435,13 +435,14 @@ header {
           header #header_frame #search #query_input_container input[type="text"] {
             font-size: 12px;
             width: 78%; } }
-      header #header_frame #search #query_input_container input[type="image"] {
+      header #header_frame #search #query_input_container input[type="submit"] {
+        cursor: pointer;
         width: 5%; }
         @media screen and (min-width: 590px) and (max-width: 903px) {
-          header #header_frame #search #query_input_container input[type="image"] {
+          header #header_frame #search #query_input_container input[type="submit"] {
             width: 15%; } }
         @media screen and (max-width: 590px) {
-          header #header_frame #search #query_input_container input[type="image"] {
+          header #header_frame #search #query_input_container input[type="submit"] {
             width: 10%; } }
       @media screen and (min-width: 590px) and (max-width: 903px) {
         header #header_frame #search {

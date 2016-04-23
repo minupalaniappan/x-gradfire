@@ -96,7 +96,8 @@ header {
             width: 78%;
           }
         }
-        input[type="image"] {
+        input[type="submit"] {
+          cursor: pointer;
           width: 5%;
           @media screen and (min-width: 590px) and (max-width: 903px) {
             width: 15%;

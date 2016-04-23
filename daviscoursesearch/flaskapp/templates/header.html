@@ -30,7 +30,7 @@
             {% endif %}
 
             <div id="query_input_container">
-              <input type = "image" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
+              <input type="submit" value="" style="background: url({{ url_for('static',filename='imgs/search.png') }}) no-repeat; background-size: contain; border: solid 0px #000000; " />
               <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input" class = "input-box" >
             </div>
           </form>
