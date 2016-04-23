@@ -849,6 +849,11 @@ var DCS = {
 
         var chart = new google.charts.Line(document.getElementById('chart_div'));
         chart.draw(data, options);
+        $(window).resize(function(){
+          var container = document.getElementById("chart_div").firstChild;
+          container.style.width = "100%";
+          chart.draw(data, options);
+        });
       }
     },
     patch_css: function() {
@@ -1671,7 +1676,6 @@ var DCS = {
     },
     addProgressCategory: function(cat, areas) {
       var categoryRow = this.addProgressCategoryRow(cat, areas);
-
       areas.forEach(function(area) {
         var name = area[0];
         var url = DCS.common.searchUrlForText(name);
