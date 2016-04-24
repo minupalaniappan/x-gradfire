@@ -197,7 +197,8 @@
       text-align: center;
       display: inline-block;
       border-right: 1px solid $uc-sub-light;
-      width: 24.8%;
+      box-sizing: border-box;
+      width: 25%;
       vertical-align: middle;
       .subjectCardTitle {
         font-family: Semibold;
@@ -207,9 +208,6 @@
       .smallerFont {
         font-size: 10px;
       }
-    }
-    .area_card:nth-child(4n) {
-      width: auto;
     }
   }
   .category_title {
