@@ -44,6 +44,7 @@ def _course_query_for_search(search_query, tokens, instructors):
         query = query.merge(CourseQuery(
           fields=(('subjects.subject_rank subject_rank'),),
           joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
+        query.group_by += ('subjects.subject_rank',)
         ordering.append(('subject_rank', False)) # (key, reverse)
 
     if unmatched_keywords:
@@ -56,6 +57,7 @@ def _course_query_for_search(search_query, tokens, instructors):
           ts_headline('english', courses.description, tsquery)
           ELSE courses.description END) desc_headline""")
       ordering = [('rank', True)] + query.order_by
+      query.group_by += ('rank', 'title_headline', 'desc_headline')
 
     if not tokens and not subject_candidates:
       query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
@@ -241,7 +243,10 @@ def add_major_requirements_to_search(course_query, user_id):
       courses.number = mrc.number""",),
     ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
       AND sgp.is_complete = false
-      AND courses.ge_areas @> ARRAY[sgp.ge_area]::text[]""", user_id),)
+      AND ARRAY[sgp.ge_area] <@ courses.ge_areas""", user_id),)
+
+  if course_query.group_by:
+    course_query.group_by += ('mrc.is_hard_requirement, sgp.ge_area',)
 
 @redis_lru(slice=slice(2))
 @timeit
@@ -267,7 +272,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   if sql_query == CourseQuery():
     return []
-
+  sql_query.group_by = ('courses.id',) + sql_query.group_by
   if user_meta:
     add_major_requirements_to_search(sql_query, user_meta['id'])
   sql_query.order_by += ['total_max_enrollment DESC NULLS LAST', 'subject', 'number', 'title']

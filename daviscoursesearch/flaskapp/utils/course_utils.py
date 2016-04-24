@@ -226,16 +226,23 @@ def course_query(query, *args, **kwargs):
 def add_enrollment_aggregates(course_query, term_year, term_month):
   course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
   course_query.joins += (
-    ('JOIN', """(SELECT subject, number, title, min(term_year) term_year, min(term_month) term_month,
+    ('JOIN', """(SELECT subject, number, title, term_year, term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE term_year = %s and term_month = %s GROUP BY subject, number, title) course_agg
+    FROM courses WHERE term_year = %s and term_month = %s GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""", term_year, term_month),)
+
+  if course_query.group_by:
+    course_query.group_by += ('total_max_enrollment, total_available_seats, total_waitlist_length',)
+
+def average_grade_from_avg_order(avg_order):
+  return next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()
+    if order > avg_order)
 
 def average_grade(letters, counts):
   letters = [letter for letter in letters if letter != 'Y']

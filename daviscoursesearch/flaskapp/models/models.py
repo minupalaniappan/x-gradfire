@@ -235,8 +235,8 @@ class FilterConditions(object):
       if field == 'avg_grade':
         return CourseQuery(fields=('(sum(grade_order * count)::float / sum(count)) avg_grade_order',),
           joins=(('join', 'courses_grades on courses_grades.subject = courses.subject and courses_grades.number = courses.number'),),
-          order_by=['avg_grade_order DESC NULLS LAST'],
-          group_by=('courses.*, courses_grades.subject, courses_grades.number',))
+          order_by=['avg_grade_order'],
+          group_by=('courses_grades.subject, courses_grades.number',))
 
       return CourseQuery(), [('total_max_enrollment', True)] # order_by=['total_max_enrollment desc nulls last']
 
@@ -365,7 +365,7 @@ class TokenQueries(object):
 
     @classmethod
     def ge_area(cls, token):
-      return CourseQuery(where_conditions=[('courses.ge_areas @> ARRAY[%s]', token.normalized_value)])
+      return CourseQuery(where_conditions=[('%s = ANY(courses.ge_areas)', token.normalized_value)])
 
 query_by_token_type = {
     'crn': TokenQueries.crn,
