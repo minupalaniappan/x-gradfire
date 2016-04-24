@@ -946,7 +946,6 @@ var DCS = {
     }
   },
   schedule: {
-
     sectionHasMeeting: function(section, alt_meeting) {
       for(var idx in section['meetings']) {
         var meeting_2 = JSON.parse(JSON.stringify(section['meetings'][idx]));

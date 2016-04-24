@@ -1,13 +1,5 @@
 /* dynamic CSS for main.js */
-#schedule_content {
-  padding: 30px 0px 30px 0px;
-  .header-medium {
-    @extend .center_text;
-  }
-}
 .all_document_wrapper {
-  width: 1000px;
-  margin: 0 auto;
   #onMobileShow {
     display: none;
   }
@@ -16,12 +8,6 @@
     font-size: 25px;
     padding-top: 50px;
   }
-}
-.pad {
-  padding: 40px 0px 20px 20px;
-}
-.document_wrapper{
-  padding: 5px 0px 5px 20px;
 }
 .main_header_container {
   display: block;
@@ -146,14 +132,6 @@ $schedule-cell-padding: 10px;
 .taggedForprevious {
   max-width: 380px;
 }
-// .taggedForprevious:focus {
-//   max-width:
-// }
-.document_wrapper {
-  float: left;
-  vertical-align: middle;
-}
-
 /* ----------- iPhone 4 and 4S ----------- */
 
 /* Portrait and Landscape */

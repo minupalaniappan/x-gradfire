@@ -238,14 +238,14 @@ body {
   padding-top: 70px;
   max-width: 1000px; }
 
-.center_text, #schedule_content .header-medium {
+.center_text {
   text-align: center; }
 
 #padded_content {
   padding-top: 5px;
   padding-bottom: 5px; }
 
-.center_text, #schedule_content .header-medium {
+.center_text {
   text-align: center;
   margin: 0 auto; }
 
@@ -2193,24 +2193,12 @@ select.major_select {
   font-size: 12px; }
 
 /* dynamic CSS for main.js */
-#schedule_content {
-  padding: 30px 0px 30px 0px; }
-
-.all_document_wrapper {
-  width: 1000px;
-  margin: 0 auto; }
-  .all_document_wrapper #onMobileShow {
-    display: none; }
-  .all_document_wrapper .defaultText {
-    text-align: center;
-    font-size: 25px;
-    padding-top: 50px; }
-
-.pad {
-  padding: 40px 0px 20px 20px; }
-
-.document_wrapper {
-  padding: 5px 0px 5px 20px; }
+.all_document_wrapper #onMobileShow {
+  display: none; }
+.all_document_wrapper .defaultText {
+  text-align: center;
+  font-size: 25px;
+  padding-top: 50px; }
 
 .main_header_container {
   display: block; }
@@ -2311,10 +2299,6 @@ select.major_select {
 
 .taggedForprevious {
   max-width: 380px; }
-
-.document_wrapper {
-  float: left;
-  vertical-align: middle; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
