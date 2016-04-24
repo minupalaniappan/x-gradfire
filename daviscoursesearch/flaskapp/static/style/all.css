@@ -1606,6 +1606,7 @@ footer {
     width: 100%;
     display: table; }
     #progress_card .category_areas .area_card {
+      border-bottom: 1px solid #D1D1D1;
       height: 50px;
       position: relative;
       text-align: center;

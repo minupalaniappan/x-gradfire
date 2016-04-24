@@ -1759,11 +1759,7 @@ var DCS = {
       if(url || url !== '') {
         card_html += '<a href="' + url + '">';
       }
-      if(id === 'AmericanCulturesGovernanceHistory') {
-        card_html += "<p class = 'subjectCardTitle smallerFont'>"+ area['name'] +"</p>";
-      } else {
-        card_html += "<p class = 'subjectCardTitle'>"+ area['name'] +"</p>";
-      }
+      card_html += "<p class = 'subjectCardTitle'>"+ area['name'] +"</p>";
       if(url) {
         card_html += "</a>";
       }
