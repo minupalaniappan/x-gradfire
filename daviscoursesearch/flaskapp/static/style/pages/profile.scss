@@ -113,23 +113,10 @@
     text-align: center;
     display: inline-block;
     border-right: 1px solid $uc-sub-light;
-    canvas, .data_section {
-      .viewBtn
-      {
-        border-radius: 2px;
-        background-color: transparent;
-        color: $uc-dark-header;
-        font-family: Regular;
-        padding: 1px 3px 1px 3px;
-        border: none;
-        border: 1px solid $uc-blue;
-        margin-top: 5px;
-      }
-    }
     .data_section {
       p:first-child {
         font-family: Semibold;
-        font-size: 25px;
+        font-size: 20px;
         color: $uc-darkest;
         padding: 10px 0px 10px 0px;
         @media screen and (min-width: 800px) and (max-width: 1185px) {
@@ -161,6 +148,23 @@
     canvas {
       width: 200px;
     }
+    canvas, .data_section {
+      .viewBtn
+      {
+        border-radius: 2px;
+        background-color: transparent;
+        color: $uc-dark-header;
+        font-family: Regular;
+        padding: 1px 3px 1px 3px;
+        border: none;
+        border: 1px solid $uc-gray;
+        margin-top: 8px;
+        p {
+          font-size: 12px;
+          padding: 5px;
+        }
+      }
+    }
   }
   #major_row {
     .area_card {
@@ -178,16 +182,22 @@
     display: table;
     .area_card {
       border-bottom: 1px solid $uc-sub-light;
-      height: 50px;
       position: relative;
       text-align: center;
-      display: table-cell;
+      display: inline-block;
       border-right: 1px solid $uc-sub-light;
-      width: 33.4%;
+      box-sizing: border-box;
+      width: 33.3%;
+      @media screen and (min-width: 550px) and (max-width: 750px) {
+        width: 50%;
+      }
+      @media screen and (min-width: 400px) and (max-width: 550px) {
+        width: 100%;
+      }
       .subjectCardTitle {
         font-family: Semibold;
         color: black;
-        font-size: 18px;
+        font-size: 12px;
       }
     }
   }
@@ -199,12 +209,21 @@
       display: inline-block;
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
+      @media screen and (min-width: 600px) and (max-width: 1000px) {
+        width: 33.3%;
+      }
+      @media screen and (min-width: 550px) and (max-width: 750px) {
+        width: 50%;
+      }
+      @media screen and (min-width: 400px) and (max-width: 550px) {
+        width: 100%;
+      }
       width: 25%;
       vertical-align: middle;
       .subjectCardTitle {
         font-family: Semibold;
         color: black;
-        font-size: 17px;
+        font-size: 12px;
       }
       .smallerFont {
         font-size: 10px;
@@ -388,7 +407,8 @@
       }
       .viewBtn {
         p {
-          font-size: 50px;
+          padding: 5px 5px 5px 5px;
+          font-size: 25px;
         }
       }
     }

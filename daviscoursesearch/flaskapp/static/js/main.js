@@ -809,7 +809,7 @@ var DCS = {
         }
       }
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
-        return enrollment['enrolled_seats'] + enrollment['waitlist_length'];
+        return enrollment['enrolled_seats'];
       });
 
       var peak_enrollment = Math.max.apply(null, enrollment_counts);

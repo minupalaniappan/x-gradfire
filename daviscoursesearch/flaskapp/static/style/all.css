@@ -433,8 +433,8 @@ header {
             width: 78%; } }
         @media screen and (max-width: 590px) {
           header #header_frame #search #query_input_container input[type="text"] {
-            font-size: 12px;
-            width: 78%; } }
+            font-size: 10px;
+            width: 50%; } }
       header #header_frame #search #query_input_container input[type="submit"] {
         cursor: pointer;
         width: 5%; }
@@ -1133,7 +1133,6 @@ footer {
   .progressContainer .progressBlocks {
     display: table-cell;
     border-right: 1px solid #EBEBEB;
-    width: 33%;
     padding: 15px 0px 15px 0px; }
     .progressContainer .progressBlocks .progressCanvas {
       width: 120px;
@@ -1558,18 +1557,9 @@ footer {
     text-align: center;
     display: inline-block;
     border-right: 1px solid #D1D1D1; }
-    #progress_card .area_card canvas .viewBtn, #progress_card .area_card .data_section .viewBtn {
-      border-radius: 2px;
-      background-color: transparent;
-      color: #6E6E6E;
-      font-family: Regular;
-      padding: 1px 3px 1px 3px;
-      border: none;
-      border: 1px solid #5AA3E8;
-      margin-top: 5px; }
     #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
       font-family: Semibold;
-      font-size: 25px;
+      font-size: 20px;
       color: #282828;
       padding: 10px 0px 10px 0px; }
       @media screen and (min-width: 800px) and (max-width: 1185px) {
@@ -1595,6 +1585,18 @@ footer {
       color: #CC2543; }
     #progress_card .area_card canvas {
       width: 200px; }
+    #progress_card .area_card canvas .viewBtn, #progress_card .area_card .data_section .viewBtn {
+      border-radius: 2px;
+      background-color: transparent;
+      color: #6E6E6E;
+      font-family: Regular;
+      padding: 1px 3px 1px 3px;
+      border: none;
+      border: 1px solid #808080;
+      margin-top: 8px; }
+      #progress_card .area_card canvas .viewBtn p, #progress_card .area_card .data_section .viewBtn p {
+        font-size: 12px;
+        padding: 5px; }
   @media screen and (min-width: 850px) and (max-width: 1185px) {
     #progress_card #major_row .area_card {
       width: 49.8%; } }
@@ -1607,16 +1609,22 @@ footer {
     display: table; }
     #progress_card .category_areas .area_card {
       border-bottom: 1px solid #D1D1D1;
-      height: 50px;
       position: relative;
       text-align: center;
-      display: table-cell;
+      display: inline-block;
       border-right: 1px solid #D1D1D1;
-      width: 33.4%; }
+      box-sizing: border-box;
+      width: 33.3%; }
+      @media screen and (min-width: 550px) and (max-width: 750px) {
+        #progress_card .category_areas .area_card {
+          width: 50%; } }
+      @media screen and (min-width: 400px) and (max-width: 550px) {
+        #progress_card .category_areas .area_card {
+          width: 100%; } }
       #progress_card .category_areas .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;
-        font-size: 18px; }
+        font-size: 12px; }
   #progress_card #core_literacies .area_card {
     height: auto;
     position: relative;
@@ -1626,10 +1634,19 @@ footer {
     box-sizing: border-box;
     width: 25%;
     vertical-align: middle; }
+    @media screen and (min-width: 600px) and (max-width: 1000px) {
+      #progress_card #core_literacies .area_card {
+        width: 33.3%; } }
+    @media screen and (min-width: 550px) and (max-width: 750px) {
+      #progress_card #core_literacies .area_card {
+        width: 50%; } }
+    @media screen and (min-width: 400px) and (max-width: 550px) {
+      #progress_card #core_literacies .area_card {
+        width: 100%; } }
     #progress_card #core_literacies .area_card .subjectCardTitle {
       font-family: Semibold;
       color: black;
-      font-size: 17px; }
+      font-size: 12px; }
     #progress_card #core_literacies .area_card .smallerFont {
       font-size: 10px; }
   #progress_card .category_title {
@@ -1731,7 +1748,8 @@ footer {
       #progress_card .area_card .data_section .text-medium {
         font-size: 35px; }
       #progress_card .area_card .viewBtn p {
-        font-size: 50px; }
+        padding: 5px 5px 5px 5px;
+        font-size: 25px; }
     #progress_card .area_card[target="_blank"] {
       background-color: yellow; }
 
