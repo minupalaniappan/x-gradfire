@@ -1616,6 +1616,22 @@ footer {
         font-family: Semibold;
         color: black;
         font-size: 18px; }
+  #progress_card #core_literacies .area_card {
+    height: auto;
+    position: relative;
+    text-align: center;
+    display: inline-block;
+    border-right: 1px solid #D1D1D1;
+    width: 24.8%;
+    vertical-align: middle; }
+    #progress_card #core_literacies .area_card .subjectCardTitle {
+      font-family: Semibold;
+      color: black;
+      font-size: 17px; }
+    #progress_card #core_literacies .area_card .smallerFont {
+      font-size: 10px; }
+  #progress_card #core_literacies .area_card:nth-child(4n) {
+    width: auto; }
   #progress_card .category_title {
     background-color: #fafafa;
     border-bottom: 1px solid #D1D1D1;

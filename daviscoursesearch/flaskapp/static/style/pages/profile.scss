@@ -190,7 +190,28 @@
       }
     }
   }
-
+  #core_literacies {
+    .area_card {
+      height: auto;
+      position: relative;
+      text-align: center;
+      display: inline-block;
+      border-right: 1px solid $uc-sub-light;
+      width: 24.8%;
+      vertical-align: middle;
+      .subjectCardTitle {
+        font-family: Semibold;
+        color: black;
+        font-size: 17px;
+      }
+      .smallerFont {
+        font-size: 10px;
+      }
+    }
+    .area_card:nth-child(4n) {
+      width: auto;
+    }
+  }
   .category_title {
     background-color: $uc-ultra-light;
     border-bottom: 1px solid $uc-sub-light;
