@@ -106,8 +106,7 @@ footer {
   border-top: 1px solid #fafafa; }
 
 .dropdown {
-  background-color: white;
-  border: 1px solid #D1D1D1; }
+  background-color: white; }
   .dropdown .wrapper-block .text-small {
     color: #808080; }
   .dropdown #dropdownchange {
@@ -220,9 +219,6 @@ input[type="submit"] {
   position: relative; }
   #schedule_container .text-large, #settings_container .text-large {
     text-align: left; }
-
-#schedule_container {
-  left: 20px; }
 
 body, html {
   height: 100%;
@@ -488,31 +484,32 @@ footer {
 
 .dropdown {
   font-family: Regular;
-  border-radius: 3px;
-  width: 150px; }
+  width: 150px;
+  border-right: 1px solid #EBEBEB;
+  border-left: 1px solid #EBEBEB;
+  border-bottom: 1px solid #EBEBEB;
+  padding: 15px; }
   .dropdown .text-medium:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
     text-align: left;
-    line-height: 25px; }
+    line-height: 25px;
+    padding: 5px 0px 5px 0px; }
   .dropdown .inner-wrapper-block {
     display: block; }
+    .dropdown .inner-wrapper-block .viewText {
+      font-family: LogoRegular;
+      font-size: 15px;
+      color: #5AA3E8; }
+    .dropdown .inner-wrapper-block .lengthText {
+      font-family: Regular;
+      font-size: 12px;
+      color: #808080; }
   .dropdown span {
     cursor: pointer; }
 
 #settings_dropdown a {
   display: block; }
-
-.dropdown:after {
-  content: '';
-  display: block;
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  top: -10px;
-  left: 16px;
-  -moz-transform: rotate(-135deg);
-  -webkit-transform: rotate(-135deg); }
 
 #signuprightalign, #loginrightalign {
   width: 100px;
