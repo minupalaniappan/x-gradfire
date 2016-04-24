@@ -270,10 +270,9 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   if user_meta:
     add_major_requirements_to_search(sql_query, user_meta['id'])
-  sql_query.order_by = ['subject', 'number', 'title']
+  sql_query.order_by += ['total_max_enrollment DESC NULLS LAST', 'subject', 'number', 'title']
   term = term_for_search(tokens, request_args)
   add_enrollment_aggregates(sql_query, *term)
-
   sql_query.where_conditions += (('from_transcript = false',),)
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:

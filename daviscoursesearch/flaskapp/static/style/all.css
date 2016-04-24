@@ -749,7 +749,7 @@ footer {
     display: inline-block;
     vertical-align: middle;
     text-align: center;
-    height: 80px; }
+    height: 40px; }
   #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
     display: inline-block;
     vertical-align: middle;
@@ -773,7 +773,7 @@ footer {
       display: inline-block;
       vertical-align: middle;
       text-align: center;
-      line-height: 80px; }
+      line-height: 40px; }
   #results_content #toggleContent #fwd > p {
     margin-right: 80px; }
     @media screen and (min-width: 300px) and (max-width: 607px) {
@@ -785,7 +785,7 @@ footer {
       #results_content #toggleContent #bwd > p {
         margin-left: 50px; } }
   #results_content #toggleContent #content {
-    line-height: 80px;
+    line-height: 40px;
     width: 50%; }
     @media screen and (min-width: 600px) and (max-width: 800px) {
       #results_content #toggleContent #content {
@@ -844,7 +844,7 @@ footer {
       height: 30px;
       display: inline-block;
       vertical-align: middle; }
-      #results_content #results .topResults div .sortSelect {
+      #results_content #results .topResults div #sortSelect {
         width: 150px;
         height: 35px;
         background-color: #EBEBEB;

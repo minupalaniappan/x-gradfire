@@ -901,6 +901,12 @@ var DCS = {
       for(var i = 0; i < filter_checkboxes.length; i++) {
         filter_checkboxes[i].addEventListener('change', this.onFilterChange);
       }
+
+      var sortSelect = document.getElementById('sortSelect');
+      sortSelect.addEventListener('change', function(e) {
+        var attr = sortSelect.value;
+        DCS.common.refreshWithNewParam('sort', attr);
+      });
     }
   },
   user_settings: {

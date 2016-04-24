@@ -19,12 +19,14 @@
 				<span> {{ term_session ~ ' ' ~ term_year }}</span>
 			{% endif %}
 		</div>
-		<div id = 'fwd'>
-			{% if next_term_link %}
-				<a class="term_nav" href="{{ next_term_link }}"><img src="{{ url_for('static',filename='imgs/forward.png') }}" /></a>
+		{% if next_term_link %}
+		<a class="term_nav" href="{{ next_term_link }}">
+			<div id = 'fwd'>
+				<img src="{{ url_for('static',filename='imgs/forward.png') }}" />
 				<p>Next</p>
-			{% endif %}
-		</div>
+			</div>
+		</a>
+		{% endif %}
 	</section>
 	<div id = 'searchContent'>
 		<section id="filters">
@@ -87,11 +89,11 @@
 						<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
 					</div>
 					<div id = 'floatedRight'>
-						<select class = 'sortSelect'>
-							<option value="volvo">Popularity</option>
-						    <option value="saab">Grades</option>
-						    <option value="mercedes">Seats Filled</option>
-						    <option value="audi">CRN</option>
+					{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('Course Number', 'number')] %}
+						<select id = 'sortSelect'>
+							{% for display, value in sort_options %}
+								<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
+						    {% endfor %}
 						</select>
 					</div>
 				</div>
