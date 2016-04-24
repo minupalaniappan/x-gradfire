@@ -233,10 +233,11 @@ class FilterConditions(object):
         return CourseQuery()
 
       if field == 'avg_grade':
-        return CourseQuery(fields=('(sum(grade_order * count)::float / sum(count)) avg_grade_order',),
-          joins=(('join', 'courses_grades on courses_grades.subject = courses.subject and courses_grades.number = courses.number'),),
-          order_by=['avg_grade_order'],
-          group_by=('courses_grades.subject, courses_grades.number',))
+        return CourseQuery(fields=('(select (sum(grade_order * count)::float / sum(count)) avg_grade_order from courses_grades cg where cg.subject = courses.subject and cg.number = courses.number group by cg.subject, cg.number) avg_grade_order',),
+          order_by=['avg_grade_order'])
+
+      if field == 'number':
+        return CourseQuery(order_by=['subject, number'])
 
       return CourseQuery(), [('total_max_enrollment', True)] # order_by=['total_max_enrollment desc nulls last']
 
