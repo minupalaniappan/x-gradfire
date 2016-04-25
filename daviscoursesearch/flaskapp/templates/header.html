@@ -33,7 +33,7 @@
             <div id="query_input_container">
               <input type="submit" value="" style="background: url({{ url_for('static',filename='imgs/search.png') }}) no-repeat; background-size: contain; border: solid 0px #000000; " />
               <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input_large" class = "input-box" >
-              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes" name="q" id="query_input_small" class = "input-box" >
+              <!-- <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes" name="q" id="query_input_small" class = "input-box" > -->
             </div>
           </form>
         </div>

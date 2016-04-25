@@ -90,17 +90,17 @@ header {
         input {
           vertical-align: middle;
         }
-        #query_input_small {
-          display: none;
-          @media screen and (max-width: 590px) {
-            display: inline-block;
-          }
-        }
-        #query_input_large {
-          @media screen and (max-width: 590px) {
-            display: none;
-          }
-        }
+        // #query_input_small {
+        //   display: none;
+        //   @media screen and (max-width: 590px) {
+        //     display: inline-block;
+        //   }
+        // }
+        // #query_input_large {
+        //   @media screen and (max-width: 590px) {
+        //     display: none;
+        //   }
+        // }
         input[type="text"] {
           $font-size: 20px;
           font-family: Regular;
@@ -112,6 +112,7 @@ header {
           border: none;
           width: calc(100% - #{$search-icon-width} - 5px); // - 5px because there is some phantom space...
         }
+
         input[type="submit"] {
           padding: 0;
           margin: 0;

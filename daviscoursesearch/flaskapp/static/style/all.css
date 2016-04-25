@@ -56,6 +56,16 @@ a {
 button {
   -webkit-appearance: none; }
 
+input[placeholder] {
+  text-overflow: ellipsis; }
+
+::-moz-placeholder {
+  text-overflow: ellipsis; }
+
+/* firefox 19+ */
+input:-moz-placeholder {
+  text-overflow: ellipsis; }
+
 body {
   background-color: #fafafa; }
 
@@ -417,14 +427,6 @@ header {
       width: 50%; }
       header #header_frame #search #query_input_container input {
         vertical-align: middle; }
-      header #header_frame #search #query_input_container #query_input_small {
-        display: none; }
-        @media screen and (max-width: 590px) {
-          header #header_frame #search #query_input_container #query_input_small {
-            display: inline-block; } }
-      @media screen and (max-width: 590px) {
-        header #header_frame #search #query_input_container #query_input_large {
-          display: none; } }
       header #header_frame #search #query_input_container input[type="text"] {
         font-family: Regular;
         padding: 0;
