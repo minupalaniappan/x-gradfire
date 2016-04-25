@@ -1427,16 +1427,11 @@ footer {
 
 #student_summary {
   border-bottom: 1px solid #D1D1D1;
-  padding: 30px 20px 30px 20px;
+  padding: 30px 20px;
   display: block; }
-  @media screen and (min-width: 800px) and (max-width: 1185px) {
+  @media screen and (max-width: 375px) {
     #student_summary {
-      padding: 30px 10px 30px 10px;
-      text-align: center; } }
-  @media screen and (min-width: 400px) and (max-width: 799px) {
-    #student_summary {
-      padding: 30px 0px 30px 0px;
-      text-align: center; } }
+      padding: 10px 10px; } }
   #student_summary .studentContainer, #student_summary #userprofile, #student_summary #uploadTranscript {
     display: inline-block;
     vertical-align: middle; }
