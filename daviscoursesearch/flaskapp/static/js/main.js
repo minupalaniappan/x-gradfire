@@ -1811,6 +1811,9 @@ var DCS = {
         return;
       }
       var courses = areaDetail[1]['courses'];
+      if(courses.length == 0) {
+        return;
+      }
       viewBtn.addEventListener("click", function() {
         DCS.profile.loadSpecificClasses(this, courses);
       }, false);
@@ -1829,6 +1832,7 @@ var DCS = {
           animationSteps : 100,
           animationEasing : "easeOutBounce",
           animateRotate : false,
+          responsive: true,
           legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
       }
       var data = [

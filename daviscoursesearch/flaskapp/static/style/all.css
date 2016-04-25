@@ -534,10 +534,8 @@ footer {
     left: auto;
     right: 40px;
     top: 230px;
-    max-height: 150px;
-    width: 400px; }
+    max-height: 150px; }
     .rightSideDrawer .text-medium {
-      font-size: 45px;
       padding: 10px 0px 10px 0px; } }
 #main {
   padding-top: 70px; }
@@ -1564,42 +1562,22 @@ footer {
         padding: 5px; }
   #progress_card .area_container {
     width: 100%;
-    display: table; }
+    display: table;
+    table-layout: fixed; }
     #progress_card .area_container .area_card {
       border-bottom: 1px solid #D1D1D1;
       position: relative;
       text-align: center;
       border-right: 1px solid #D1D1D1;
       box-sizing: border-box;
+      vertical-align: middle;
       width: 33.33333%; }
+      #progress_card .area_container .area_card canvas {
+        max-height: 100px; }
       #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;
         font-size: 12px; }
-  #progress_card #core_literacies .area_card {
-    height: auto;
-    position: relative;
-    text-align: center;
-    display: inline-block;
-    border-right: 1px solid #D1D1D1;
-    box-sizing: border-box;
-    width: 25%;
-    vertical-align: middle; }
-    @media screen and (min-width: 600px) and (max-width: 1000px) {
-      #progress_card #core_literacies .area_card {
-        width: 33.3%; } }
-    @media screen and (min-width: 550px) and (max-width: 750px) {
-      #progress_card #core_literacies .area_card {
-        width: 50%; } }
-    @media screen and (min-width: 400px) and (max-width: 550px) {
-      #progress_card #core_literacies .area_card {
-        width: 100%; } }
-    #progress_card #core_literacies .area_card .subjectCardTitle {
-      font-family: Semibold;
-      color: black;
-      font-size: 12px; }
-    #progress_card #core_literacies .area_card .smallerFont {
-      font-size: 10px; }
   #progress_card .category_title {
     background-color: #fafafa;
     border-bottom: 1px solid #D1D1D1;
@@ -1609,18 +1587,12 @@ footer {
     color: #282828;
     font-size: 20px;
     line-height: 50px; }
+    @media screen and (max-width: 375px) {
+      #progress_card .category_title {
+        font-size: 16px; } }
   #progress_card .category_row {
     background-color: #f5f5f5;
     border-bottom: none; }
-  #progress_card #ext_ge_row .area_card {
-    border-bottom: 1px solid #D1D1D1; }
-    @media screen and (min-width: 850px) and (max-width: 1185px) {
-      #progress_card #ext_ge_row .area_card {
-        width: 49.8%; } }
-    @media screen and (min-width: 400px) and (max-width: 849px) {
-      #progress_card #ext_ge_row .area_card {
-        width: 100%;
-        display: block; } }
 
 #update_transcript_warning a, #update_transcript_warning a:visited {
   text-decoration: underline;
@@ -1658,13 +1630,6 @@ footer {
       text-decoration: underline;
       font-family: Semibold; }
 
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
