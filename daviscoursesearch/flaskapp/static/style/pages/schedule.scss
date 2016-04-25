@@ -1,138 +1,33 @@
-/* dynamic CSS for main.js */
-.all_document_wrapper {
-  #onMobileShow {
-    display: none;
-  }
-  .defaultText {
-    text-align: center;
-    font-size: 25px;
-    padding-top: 50px;
-  }
-}
-.main_header_container {
-  display: block;
-  .sticky_header_font {
-    padding-bottom: 10px;
-    font-size: 25px;
-    display: inline-block;
-    .drop_span {
-      padding-left: 5px;
+#courseList {
+  .dayContainer {
+    width: 100%;
+    padding: 5px 0px 5px 20px;
+    border-bottom: 1px solid $uc-gray;
+    display: block;
+    p {
+      font-family: LogoRegular;
+      color: $uc-gray;
       font-size: 15px;
-      display: inline-block;
+      text-align: left;
     }
   }
-  .class_description {
-    line-height: 1.5em;
-  }
-}
-.overhead_container {
-  #text_medium_for_course_detail {
-    text-align: center;
-    padding: 0px 0px 50px 0px;
-  }
-  width:400px;
-  margin-left:20px;
-  padding:10px;
-  border-radius:3px;
-  margin-bottom: 10px;
-  .courseSpecContainer {
-    padding: 10px 0px 10px 0px;
-    border-radius:3px;
-  }
-  .courseoverviewPill {
-    font-size:20px;
-    padding:10px 0px 10px 0px;
-  }
-  .courseSpecText {
-    font-size: 18px;
-  }
-  .courseSpecTextDetail {
-    font-size:17px;
-    padding-top:10px;
-  }
-}
-.per_meeting {
-  padding: 5px 0px 5px 0px;
-  display: inline-block;
-  margin-right: 10px;
-}
-.per_meeting_location {
-  display: inline-block;
-  margin-right: 8px;
-}
-/* end of JS CSS files */
-$schedule-cell-padding: 10px;
-#table-scroll {
-  width: 500px;
-  overflow:auto;
-  margin-top:1px;
-}
-#schedule_table, .day_table {
-  width: 500px;
-  th {
-    width: 16.67%;
-    padding: 5px 0px 5px 0px;
-  }
-  .days_row {
-    th {
-      font-weight: 900;
-      background-color: #F7F7F7;
-      border: 1px solid #D6D6D6;
-      color: #4A4A4A;
+  .classContainer {
+    width: 100%;
+    display: table;
+    border-bottom: 1px solid $uc-light-sub;
+    .classContent {
+      display: table-cell;
+      padding: 10px 0px 10px 10px;
+      width: 70%;
+      border-right: 1px solid $uc-light-sub;
+    }
+    .classTime {
+      padding: 10px 0px 10px 10px;
+      display: table-cell;
+      width: 30%;
     }
   }
-  th:first-child {
-      width: 10%;
-  }
-  th:nth-child(2) {
-      width: 16.7%;
-      border-left:none;
-  }
-
-  .time_cell {
-    height: 30px;
-    width: 1.5%;
-    text-align: right;
-    font-weight: 900;
-    font-size: 12px;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    color: #4A4A4A;
-  }
-
-  .meeting_cell {
-    z-index: -1;
-    padding: 0;
-    font-size: 13px;
-    box-sizing: border-box;
-    width: 16.7%;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    .meetings_container {
-      position: relative;
-    }
-    .meeting {
-      background-color: rgba($uc-blue, 0.1);
-      border: 2px solid $uc-blue;
-      z-index: 2;
-      position: absolute;
-      width: 100%;
-      box-sizing: border-box;
-      border-radius: 1px;
-      .meeting_metadata {
-        text-align: center;
-        cursor: pointer;
-      }
-    }
-  }
-  #schedule_table tr:nth-child(2n+1) {
-      border-bottom: dotted $uc-gray;
-  }
 }
-.taggedForprevious {
-  max-width: 380px;
-}
-/* ----------- iPhone 4 and 4S ----------- */
 
 /* Portrait and Landscape */
 @media only screen

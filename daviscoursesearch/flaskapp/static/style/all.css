@@ -2195,115 +2195,30 @@ select.major_select {
   line-height: 1.5em;
   font-size: 12px; }
 
-/* dynamic CSS for main.js */
-.all_document_wrapper #onMobileShow {
-  display: none; }
-.all_document_wrapper .defaultText {
-  text-align: center;
-  font-size: 25px;
-  padding-top: 50px; }
-
-.main_header_container {
+#courseList .dayContainer {
+  width: 100%;
+  padding: 5px 0px 5px 20px;
+  border-bottom: 1px solid #808080;
   display: block; }
-  .main_header_container .sticky_header_font {
-    padding-bottom: 10px;
-    font-size: 25px;
-    display: inline-block; }
-    .main_header_container .sticky_header_font .drop_span {
-      padding-left: 5px;
-      font-size: 15px;
-      display: inline-block; }
-  .main_header_container .class_description {
-    line-height: 1.5em; }
+  #courseList .dayContainer p {
+    font-family: LogoRegular;
+    color: #808080;
+    font-size: 15px;
+    text-align: left; }
+#courseList .classContainer {
+  width: 100%;
+  display: table;
+  border-bottom: 1px solid #EBEBEB; }
+  #courseList .classContainer .classContent {
+    display: table-cell;
+    padding: 10px 0px 10px 10px;
+    width: 70%;
+    border-right: 1px solid #EBEBEB; }
+  #courseList .classContainer .classTime {
+    padding: 10px 0px 10px 10px;
+    display: table-cell;
+    width: 30%; }
 
-.overhead_container {
-  width: 400px;
-  margin-left: 20px;
-  padding: 10px;
-  border-radius: 3px;
-  margin-bottom: 10px; }
-  .overhead_container #text_medium_for_course_detail {
-    text-align: center;
-    padding: 0px 0px 50px 0px; }
-  .overhead_container .courseSpecContainer {
-    padding: 10px 0px 10px 0px;
-    border-radius: 3px; }
-  .overhead_container .courseoverviewPill {
-    font-size: 20px;
-    padding: 10px 0px 10px 0px; }
-  .overhead_container .courseSpecText {
-    font-size: 18px; }
-  .overhead_container .courseSpecTextDetail {
-    font-size: 17px;
-    padding-top: 10px; }
-
-.per_meeting {
-  padding: 5px 0px 5px 0px;
-  display: inline-block;
-  margin-right: 10px; }
-
-.per_meeting_location {
-  display: inline-block;
-  margin-right: 8px; }
-
-/* end of JS CSS files */
-#table-scroll {
-  width: 500px;
-  overflow: auto;
-  margin-top: 1px; }
-
-#schedule_table, .day_table {
-  width: 500px; }
-  #schedule_table th, .day_table th {
-    width: 16.67%;
-    padding: 5px 0px 5px 0px; }
-  #schedule_table .days_row th, .day_table .days_row th {
-    font-weight: 900;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    color: #4A4A4A; }
-  #schedule_table th:first-child, .day_table th:first-child {
-    width: 10%; }
-  #schedule_table th:nth-child(2), .day_table th:nth-child(2) {
-    width: 16.7%;
-    border-left: none; }
-  #schedule_table .time_cell, .day_table .time_cell {
-    height: 30px;
-    width: 1.5%;
-    text-align: right;
-    font-weight: 900;
-    font-size: 12px;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6;
-    color: #4A4A4A; }
-  #schedule_table .meeting_cell, .day_table .meeting_cell {
-    z-index: -1;
-    padding: 0;
-    font-size: 13px;
-    box-sizing: border-box;
-    width: 16.7%;
-    background-color: #F7F7F7;
-    border: 1px solid #D6D6D6; }
-    #schedule_table .meeting_cell .meetings_container, .day_table .meeting_cell .meetings_container {
-      position: relative; }
-    #schedule_table .meeting_cell .meeting, .day_table .meeting_cell .meeting {
-      background-color: rgba(90, 163, 232, 0.1);
-      border: 2px solid #5AA3E8;
-      z-index: 2;
-      position: absolute;
-      width: 100%;
-      box-sizing: border-box;
-      border-radius: 1px; }
-      #schedule_table .meeting_cell .meeting .meeting_metadata, .day_table .meeting_cell .meeting .meeting_metadata {
-        text-align: center;
-        cursor: pointer; }
-  #schedule_table #schedule_table tr:nth-child(2n+1), .day_table #schedule_table tr:nth-child(2n+1) {
-    border-bottom: dotted #808080; }
-
-.taggedForprevious {
-  max-width: 380px; }
-
-/* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */

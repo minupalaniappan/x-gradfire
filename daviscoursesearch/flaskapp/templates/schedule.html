@@ -20,33 +20,7 @@
         $('.document_wrapper').remove();
     }
   </script>
-  <p class = "header-medium pad">{{ sessions[schedule_term[1]].title() ~ ' ' ~ schedule_term[0] }} Schedule</p>
-  <div class = "all_document_wrapper">
-    <div class = "document_wrapper" id = "onMobileShow">
-      <div class = "blockContainer">
-        <button id = 'quarterbcwd'>Backward</button>
-        <button id = 'quarterfwd'>Forward</button>
-      </div>
-      <table class = "day_template">
-        <tr>
-          <th id = 'quarterInsert'></th>
-        </tr>
-      </table>
-    </div>
-  <div class = "document_wrapper" id ="onMobileHideSchedule">
-    <table id="day_table">
-      <tr class="days_row">
-        <th></th>
-          {% for day in schedule_days %}
-          <th class = "text-medium">{{ day }}</th>
-          {% endfor %}
-      </tr>
-    </table>
-    <div id="table-scroll">
-      <table id="schedule_table" class = "text-large"></table>
-    </div>
-  </div>
-  <div class = "document_wrapper" style = "" id = "coursedetail">
-  </div>
+<div id = "courseList">
+
 </div>
 {% include 'footer.html' %}
