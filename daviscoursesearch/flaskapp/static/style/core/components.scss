@@ -170,6 +170,12 @@ footer {
     padding-bottom: 25px;
     font-family: Regular;
   }
+  .mobile_footer_link {
+    display: none;
+    @media screen and (max-width: $narrow-width) {
+      display: inline;
+    }
+  }
 }
 .dropdown {
   font-family: Regular;

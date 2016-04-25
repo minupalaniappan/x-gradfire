@@ -25,16 +25,13 @@
     {% endif %}
   </section>
   <section id = "progress_card">
-    <section id = "major_row"></section>
+    <section id = "major_row" class="area_container"></section>
   </section>
-<script type="text/javascript">
-  window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
-  window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
-  window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
-  window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
-</script>
-{% include 'footer.html' %}
-
+  <ul id="classes">
+    {% for course in completed_courses %}
+      <li><a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a></li>
+    {% endfor %}
+  </ul>
 <!--
 
 <section class = "list_block">
@@ -52,3 +49,10 @@
       </div>
     </section>
 -->
+<script type="text/javascript">
+  window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
+  window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
+  window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
+  window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
+</script>
+{% include 'footer.html' %}

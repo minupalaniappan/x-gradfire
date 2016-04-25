@@ -1767,7 +1767,7 @@ var DCS = {
       catTitle.innerText = cat + ': ' + numCompletedAreas + ' / ' + areas.length + ' areas' + catUnitRequirement;
 
       var catRow = document.createElement('div');
-      catRow.className = 'category_row ';
+      catRow.className = 'category_row area_container';
       catRow.appendChild(catTitle);
 
       var catAreas = document.createElement('div');

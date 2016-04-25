@@ -479,6 +479,11 @@ footer {
     padding-top: 25px;
     padding-bottom: 25px;
     font-family: Regular; }
+  footer .mobile_footer_link {
+    display: none; }
+    @media screen and (max-width: 375px) {
+      footer .mobile_footer_link {
+        display: inline; } }
 
 .dropdown {
   font-family: Regular;
@@ -1438,6 +1443,8 @@ footer {
     @media screen and (min-width: 400px) and (max-width: 1185px) {
       #student_summary .studentContainer, #student_summary #userprofile, #student_summary #uploadTranscript {
         display: block; } }
+  #student_summary #major_row .area_card {
+    width: 33.33333%; }
   #student_summary #userprofile p {
     padding-bottom: 5px; }
   #student_summary #userprofile p:first-child, #student_summary #userprofile .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #student_summary #userprofile p:nth-child(2) {
@@ -1542,7 +1549,7 @@ footer {
     #progress_card .area_card .not_complete {
       color: #CC2543; }
     #progress_card .area_card canvas {
-      width: 200px; }
+      width: 100%; }
     #progress_card .area_card canvas .viewBtn, #progress_card .area_card .data_section .viewBtn {
       border-radius: 2px;
       background-color: transparent;
@@ -1555,31 +1562,17 @@ footer {
       #progress_card .area_card canvas .viewBtn p, #progress_card .area_card .data_section .viewBtn p {
         font-size: 12px;
         padding: 5px; }
-  @media screen and (min-width: 850px) and (max-width: 1185px) {
-    #progress_card #major_row .area_card {
-      width: 49.8%; } }
-  @media screen and (min-width: 400px) and (max-width: 849px) {
-    #progress_card #major_row .area_card {
-      width: 100%;
-      display: block; } }
-  #progress_card .category_areas {
+  #progress_card .area_container {
     width: 100%;
     display: table; }
-    #progress_card .category_areas .area_card {
+    #progress_card .area_container .area_card {
       border-bottom: 1px solid #D1D1D1;
       position: relative;
       text-align: center;
-      display: inline-block;
       border-right: 1px solid #D1D1D1;
       box-sizing: border-box;
-      width: 33.3%; }
-      @media screen and (min-width: 550px) and (max-width: 750px) {
-        #progress_card .category_areas .area_card {
-          width: 50%; } }
-      @media screen and (min-width: 400px) and (max-width: 550px) {
-        #progress_card .category_areas .area_card {
-          width: 100%; } }
-      #progress_card .category_areas .area_card .subjectCardTitle {
+      width: 33.33333%; }
+      #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;
         font-size: 12px; }
@@ -1669,62 +1662,6 @@ footer {
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
-/* Portrait and Landscape */
-@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  #student_summary {
-    padding-top: 100px; }
-    #student_summary .verification_block {
-      float: none; }
-    #student_summary .mobileView {
-      padding-bottom: 10px; }
-      #student_summary .mobileView .text-large {
-        font-size: 45px; }
-      #student_summary .mobileView .text-medium {
-        font-size: 35px; }
-      #student_summary .mobileView .text-large, #student_summary .mobileView .text-medium {
-        text-align: center; }
-    #student_summary .verification_block {
-      margin: 0 auto; }
-
-  #progress_card, .list_block {
-    display: block; }
-
-  #progress_card {
-    width: auto; }
-    #progress_card .area_card {
-      display: block;
-      width: auto; }
-      #progress_card .area_card canvas {
-        width: 500px;
-        height: 250px; }
-      #progress_card .area_card .data_section .header-medium {
-        font-size: 45px; }
-      #progress_card .area_card .data_section .text-medium {
-        font-size: 35px; }
-      #progress_card .area_card .viewBtn p {
-        padding: 5px 5px 5px 5px;
-        font-size: 25px; }
-    #progress_card .area_card[target="_blank"] {
-      background-color: yellow; }
-
-  .list_block {
-    width: auto; }
-    .list_block #course_header .header-large {
-      font-size: 50px; }
-    .list_block #overflowscroll .course_container {
-      padding: 15px 0px 15px 0px; }
-      .list_block #overflowscroll .course_container .text-medium {
-        font-size: 40px; }
-
-  .list_block .course_list #course_header p, .list_block .course_container #course_header p, .list_block .course_container #course_header p {
-    font-size: 60px; } }
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6+ ----------- */
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */

@@ -21,6 +21,11 @@
     }
 
   }
+  #major_row {
+    .area_card {
+      @include col(4);
+    }
+  }
   #userprofile {
     @extend .studentContainer;
     p {
@@ -110,7 +115,6 @@
     color: $uc-darkest;
   }
   .area_card{
-
     padding: 30px 0px 30px 0px;
     position: relative;
     text-align: center;
@@ -149,7 +153,7 @@
         color: #CC2543;
     }
     canvas {
-      width: 200px;
+      width: 100%;
     }
     canvas, .data_section {
       .viewBtn
@@ -169,41 +173,26 @@
       }
     }
   }
-  #major_row {
-    .area_card {
-      @media screen and (min-width: 850px) and (max-width: 1185px) {
-        width: 49.8%;
-      }
-      @media screen and (min-width: 400px) and (max-width: 849px) {
-        width: 100%;
-        display: block;
-      }
-    }
-  }
-  .category_areas {
+
+  .area_container {
     width: 100%;
     display: table;
     .area_card {
       border-bottom: 1px solid $uc-sub-light;
       position: relative;
       text-align: center;
-      display: inline-block;
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
-      width: 33.3%;
-      @media screen and (min-width: 550px) and (max-width: 750px) {
-        width: 50%;
-      }
-      @media screen and (min-width: 400px) and (max-width: 550px) {
-        width: 100%;
-      }
+      @include col(4);
+
       .subjectCardTitle {
         font-family: Semibold;
         color: black;
         font-size: 12px;
       }
-    }
-  }
+   }
+}
+
   #core_literacies {
     .area_card {
       height: auto;
@@ -355,133 +344,6 @@
   and (min-device-width: 320px)
   and (max-device-width: 568px)
   and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: landscape) {
-
-}
-
-/* ----------- iPhone 6 ----------- */
-
-/* Portrait and Landscape */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2) {
-  #student_summary {
-    padding-top: 100px;
-    .verification_block {
-      float: none;
-    }
-    .mobileView {
-      padding-bottom: 10px;
-      .text-large {
-        font-size: 45px;
-      }
-      .text-medium {
-        font-size: 35px;
-      }
-      .text-large, .text-medium {
-        text-align: center;
-      }
-    }
-    .verification_block {
-      margin: 0 auto;
-
-    }
-  }
-  #progress_card, .list_block {
-    display: block;
-  }
-  #progress_card {
-    width: auto;
-    .area_card {
-      display: block;
-      width: auto;
-      canvas {
-        width: 500px;
-        height: 250px;
-      }
-      .data_section {
-        .header-medium {
-          font-size: 45px;
-        }
-        .text-medium {
-          font-size: 35px;
-        }
-      }
-      .viewBtn {
-        p {
-          padding: 5px 5px 5px 5px;
-          font-size: 25px;
-        }
-      }
-    }
-    .area_card[target="_blank"] {
-      background-color: yellow;
-    }
-  }
-  .list_block {
-    width: auto;
-    #course_header {
-      .header-large {
-        font-size: 50px;
-      }
-    }
-    #overflowscroll {
-      .course_container {
-        padding: 15px 0px 15px 0px;
-        .text-medium {
-          font-size: 40px;
-        }
-      }
-    }
-  }
-  .list_block .course_list #course_header p, .list_block .course_container #course_header p {
-    font-size: 60px;
-  }
-}
-
-/* Portrait */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: portrait) {
-
-}
-
-/* Landscape */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: landscape) {
-
-}
-
-/* ----------- iPhone 6+ ----------- */
-
-/* Portrait and Landscape */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3) {
-
-}
-
-/* Portrait */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3)
-  and (orientation: portrait) {
-
-}
-
-/* Landscape */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3)
   and (orientation: landscape) {
 
 }
