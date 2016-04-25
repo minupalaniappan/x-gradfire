@@ -2197,27 +2197,67 @@ select.major_select {
 
 #courseList .dayContainer {
   width: 100%;
-  padding: 5px 0px 5px 20px;
-  border-bottom: 1px solid #808080;
+  padding: 15px 0px 15px 0px;
+  border-bottom: 1px solid #EBEBEB;
   display: block; }
   #courseList .dayContainer p {
     font-family: LogoRegular;
-    color: #808080;
-    font-size: 15px;
-    text-align: left; }
+    color: #282828;
+    font-size: 25px;
+    text-align: center; }
 #courseList .classContainer {
   width: 100%;
   display: table;
   border-bottom: 1px solid #EBEBEB; }
   #courseList .classContainer .classContent {
     display: table-cell;
-    padding: 10px 0px 10px 10px;
+    padding: 10px 0px 10px 20px;
     width: 70%;
     border-right: 1px solid #EBEBEB; }
+    #courseList .classContainer .classContent .courseTitle {
+      font-family: Regular;
+      color: #808080;
+      display: inline-block;
+      font-size: 18px;
+      float: right;
+      padding-right: 10px; }
+    #courseList .classContainer .classContent .courseCode {
+      font-family: LogoRegular;
+      color: #5AA3E8;
+      display: inline-block;
+      text-decoration: underline;
+      font-size: 24px; }
+    #courseList .classContainer .classContent .courseSection {
+      font-family: Semibold;
+      display: inline-block;
+      color: #808080;
+      font-size: 18px;
+      float: right;
+      padding-right: 10px; }
+    #courseList .classContainer .classContent .courseLocation {
+      font-family: Semibold;
+      color: #808080;
+      font-size: 16px;
+      padding: 8px 0px 8px 0px; }
+    #courseList .classContainer .classContent .courseType {
+      font-family: Regular;
+      color: #808080;
+      font-size: 16px; }
   #courseList .classContainer .classTime {
     padding: 10px 0px 10px 10px;
     display: table-cell;
-    width: 30%; }
+    width: 30%;
+    position: relative; }
+    #courseList .classContainer .classTime .courseTime {
+      font-family: LogoRegular;
+      font-size: 19px;
+      text-align: center;
+      line-height: 19px;
+      color: #D1D1D1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); }
 
 /* Portrait and Landscape */
 /* Portrait */

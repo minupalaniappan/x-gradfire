@@ -1552,26 +1552,31 @@ var DCS = {
           meetingsList.push(item);
         }
       }
-      meetingsList = _.groupBy(meetingsList, function(item) {
-        return item['days'];
-      });
-      for (dayGroup in meetingsList) {
+      var newMeetingsList = _.indexBy(meetingsList, 'days');
+      for (dayGroup in newMeetingsList) {
+        var tempObj = newMeetingsList[dayGroup];
+        newMeetingsList[dayGroup] = [];
+        newMeetingsList[dayGroup].push(tempObj);
+      }
+      for (dayGroup in newMeetingsList) {
         if(dayGroup.length > 1) {
-          for (var z = 0; z < meetingsList[dayGroup].length; z++) {
-            for (var p = 0; p < meetingsList[dayGroup][z]['days'].length; p++) {
-              meetingsList[meetingsList[dayGroup][z]['days'][p]] = meetingsList[dayGroup];
+          for (var p = 0; p < newMeetingsList[dayGroup].length; p++) {
+            for (var z = 0; z < newMeetingsList[dayGroup][p]['days'].length; z++) {
+              if(!newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]]) {
+                newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]] = [];
+              }
+              newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]].push(newMeetingsList[dayGroup][p]);
             }
           }
-          delete meetingsList[dayGroup];
         }
       }
-      for (dayGroup in meetingsList) {
-        meetingsList[dayGroup] = _.sortBy(meetingsList[dayGroup], function(item){
-          return meetingsList[dayGroup]['start_time_minutes'];
+      for (dayGroup in newMeetingsList) {
+        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], function(item){
+          return newMeetingsList[dayGroup]['start_time_minutes'];
         });
-        meetingsList[dayGroup].reverse();
-        return (meetingsList);
+        newMeetingsList[dayGroup].reverse();
       }
+      return (newMeetingsList);
       //this.sections_by_time_and_day = this.organizeSectionsByTimeAndDay(sections);
       //this.populateSchedule(0, this.sections_by_time_and_day);
       //this.handleToggleButtons(this.sections_by_time_and_day);
@@ -1581,7 +1586,6 @@ var DCS = {
       //}
     },
     fetchCourseName: function(obj) {
-      console.log(obj);
       for (var i = 0; i <DCS.schedule.added_sections.length; i++) {
         for (var p = 0; p < DCS.schedule.added_sections[i]['meetings'].length; p++) {
           var objToCompare = DCS.schedule.added_sections[i]['meetings'][p];
@@ -1607,7 +1611,9 @@ var DCS = {
         return dayOrder[day] - dayOrder[otherDay];
       });
       calendarSorted.forEach(function(dayChar) {
-        DCS.schedule.appendEvents(dayChar, calendar[dayChar]);
+        if(dayChar.length == 1) {
+          DCS.schedule.appendEvents(dayChar, calendar[dayChar]);
+        }
       });
     },
     appendEvents(day, calendarItem) {
@@ -1640,33 +1646,33 @@ var DCS = {
         var courseCode = document.createElement('a');
         var courseSection = document.createElement('p');
         courseTitle.textContent = course['title'];
+        courseTitle.className = 'courseTitle';
         courseCode.textContent = course['subject'] + " " + course['number'];
+        courseCode.className = 'courseCode';
         courseCode.href = course['url'];
-        courseSection.textContent = course['section'];
-        courseContentContainer.appendChild(courseTitle);
+        courseSection.textContent = "(" + course['section'] + ")";
+        courseSection.className = 'courseSection';
         courseContentContainer.appendChild(courseCode);
         courseContentContainer.appendChild(courseSection);
+        courseContentContainer.appendChild(courseTitle);
 
         var courseEventDetails = document.createElement('div');
         var courseLocation = document.createElement('p');
         var courseType = document.createElement('p');
-        courseLocation.textContent = calendarItem[i]['location'];
-        courseType.textContent = calendarItem[i]['type'];
+        courseLocation.textContent = "Location: " + calendarItem[i]['location'];
+        courseLocation.className = 'courseLocation';
+        courseType.textContent = "Meeting: " + calendarItem[i]['type'];
+        courseType.className = 'courseType';
         courseEventDetails.appendChild(courseLocation);
         courseEventDetails.appendChild(courseType);
 
-        var courseTimeDetails = document.createElement('div');
-        var courseStartTime = document.createElement('p');
-        var courseEndTime = document.createElement('p');
-        courseStartTime.textContent = calendarItem[i]['start_time'];
-        courseEndTime.textContent = calendarItem[i]['end_time'];
-        courseTimeDetails.appendChild(courseStartTime);
-        courseTimeDetails.appendChild(courseEndTime);
-
+        var courseTime = document.createElement('p');
+        courseTime.textContent = calendarItem[i]['start_time'] + " - " + calendarItem[i]['end_time'];
+        courseTime.className = 'courseTime';
 
         eventDetails.appendChild(courseContentContainer);
         eventDetails.appendChild(courseEventDetails);
-        eventTimeSpan.appendChild(courseTimeDetails);
+        eventTimeSpan.appendChild(courseTime);
 
         eventContainer.appendChild(eventDetails);
         eventContainer.appendChild(eventTimeSpan);
