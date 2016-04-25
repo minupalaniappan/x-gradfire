@@ -763,16 +763,17 @@ def completed_courses_and_urls(user_id):
   completed_courses = list()
 
   cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
-  cur.execute("""SELECT term_year, term_month, subject, number, title_url_component FROM courses
-    JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s;""", (user_id,))
+  cur.execute("""SELECT term_year, term_month, subject, number, title, title_url_component FROM courses
+    JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s
+    ORDER BY term_year DESC, term_month DESC;""", (user_id,))
   courses = cur.fetchall()
   for course in courses:
     completed_courses.append({
-      'course': '{} {}'.format(course['subject'], course['number']),
+      'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
       'url': url_for_section(course)
     })
 
-  cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s", (user_id,))
+  cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s ORDER BY term_year DESC, term_month DESC", (user_id,))
   for equivalence in cur.fetchall():
     completed_courses.append({
       'course': equivalence['description'],

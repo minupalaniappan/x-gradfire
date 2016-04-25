@@ -22,6 +22,15 @@ button {
     font-family: Semibold;
     font-size: 11px;
   }
+  @media screen and (max-width: $narrow-width) {
+    left: auto;
+    right: 40px;
+    top: 230px;
+    max-height: 150px;
+    .text-medium {
+      padding: 10px 0px 10px 0px;
+    }
+  }
 }
 .submit {
     border-radius: 2px;
@@ -54,7 +63,7 @@ header {
     height: $header-height;
     #headerElements {
       vertical-align: middle;
-      display: inline-block;
+      display: block;
       padding: 0 20px;
       box-sizing: border-box;
       @media screen and (max-width: $narrow-width) {
@@ -63,6 +72,7 @@ header {
     }
     #branding {
       @extend #headerElements;
+      float: left;
       line-height: $header-height;
       border-right: 1px solid $uc-light-sub;
       .logopt1 {
@@ -83,8 +93,10 @@ header {
     }
     #search {
       @extend #headerElements;
+      float: left;
       box-sizing: border-box;
       #query_input_container {
+        line-height: $header-height;
         $search-icon-width: 18px;
         $search-icon-height: 16px;
         input {
@@ -128,15 +140,15 @@ header {
     }
     #user_actions {
       @extend #headerElements;
-      @include col(3);
       padding-right: 0px;
       text-align: right;
-      float: right;
+      position: relative;
       cursor: pointer;
+      overflow: auto;
       line-height: $header-height;
       .nav_bar {
+        display: inline-block;
         p {
-          display: inline-block;
           padding: 0px 10px 0px 10px;
           border-left: 1px solid $uc-light-sub;
           font-family: Semibold;
@@ -151,7 +163,12 @@ header {
           }
         }
       }
-      #logout_header, #settings_dropdown {
+      #logout_header {
+        @media screen and (max-width: $medium-width) {
+          display: none
+        }
+      }
+      #settings_dropdown {
         @media screen and (max-width: $narrow-width) {
           display: none
         }
@@ -241,14 +258,5 @@ footer {
   and (-webkit-min-device-pixel-ratio: 2) {
 
 
-    .rightSideDrawer {
-      left: auto;
-      right: 40px;
-      top: 230px;
-      max-height: 150px;
-      .text-medium {
-        padding: 10px 0px 10px 0px;
-      }
-    }
 
 }
