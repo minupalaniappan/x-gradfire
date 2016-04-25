@@ -12,6 +12,7 @@
     <link href="{{ course['latest_offering']['url'] }}" rel="canonical" />
   {% endif %}
 	<title>{{ title ~ ' - ' if title -}} discourse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
   <header>
@@ -31,15 +32,16 @@
 
             <div id="query_input_container">
               <input type="submit" value="" style="background: url({{ url_for('static',filename='imgs/search.png') }}) no-repeat; background-size: contain; border: solid 0px #000000; " />
-              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input" class = "input-box" >
+              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input_large" class = "input-box" >
+              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes" name="q" id="query_input_small" class = "input-box" >
             </div>
           </form>
         </div>
         <div id="user_actions">
           {% if 'user_id' in session %}
-            <a class = "nav_bar" id = "calendar_dropdown"><img src="{{ url_for('static',filename='imgs/calendar.png') }}" /><p class = "text-medium">Schedule</p></a>
-              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><img src="{{ url_for('static',filename='imgs/settings.png') }}" /><p class = "text-medium">Settings</p></a>
-              <a class = "nav_bar" id = "logout_header" href="/logout"><img src="{{ url_for('static',filename='imgs/logout.png') }}" /><p class = "text-medium">Sign Out</p></a>
+              <a class = "nav_bar" id = "calendar_dropdown" href="/schedule"><p class = "text-medium">Schedule</p></a>
+              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p class = "text-medium">Settings</p></a>
+              <a class = "nav_bar" id = "logout_header" href="/logout"><p class = "text-medium">Sign Out</p></a>
             {% else %}
               <a class = "nav_bar" href="/login"><p id="login">Login</p></a>
               <a class = "nav_bar" href="/signup"><p id="signup">Create Account</p></a>

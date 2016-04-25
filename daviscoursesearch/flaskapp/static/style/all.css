@@ -224,7 +224,7 @@ body, html {
   height: 100%;
   margin: 0;
   overflow-x: scroll;
-  overflow-y: scroll;
+  overflow-y: auto;
   background-color: white; }
 
 body {
@@ -304,9 +304,6 @@ body {
     #branding p {
       font-size: 40px; }
 
-  #search {
-    width: 400px; }
-
   #user_actions, #search, #branding {
     display: inline-block;
     vertical-align: middle;
@@ -320,11 +317,7 @@ body {
 
   #search #query_input_container #query_input {
     width: 100%;
-    font-size: 28px;
-    height: 70px; }
-
-  #search #query_input_container input[type="submit"] {
-    display: none; }
+    font-size: 28px; }
 
   #schedule_container, #settings_container {
     display: none;
@@ -390,15 +383,21 @@ header {
   width: 100%;
   height: 70px;
   border-bottom: 1px solid #D1D1D1;
-  background-color: white; }
+  background-color: white;
+  box-sizing: border-box;
+  white-space: nowrap; }
   header #header_frame {
     height: 70px; }
     header #header_frame #headerElements, header #header_frame #branding, header #header_frame #search, header #header_frame #user_actions {
-      line-height: 70px;
       vertical-align: middle;
       display: inline-block;
-      padding: 0px 20px 0px 20px; }
+      padding: 0 20px;
+      box-sizing: border-box; }
+      @media screen and (max-width: 375px) {
+        header #header_frame #headerElements, header #header_frame #branding, header #header_frame #search, header #header_frame #user_actions {
+          padding: 0 5px; } }
     header #header_frame #branding {
+      line-height: 70px;
       border-right: 1px solid #EBEBEB; }
       header #header_frame #branding .logopt1 {
         font-family: LogoRegular;
@@ -414,42 +413,43 @@ header {
         font-family: LogoBold;
         color: #5AA3E8; }
     header #header_frame #search {
-      width: 400px; }
+      box-sizing: border-box;
+      width: 50%; }
       header #header_frame #search #query_input_container input {
         vertical-align: middle; }
+      header #header_frame #search #query_input_container #query_input_small {
+        display: none; }
+        @media screen and (max-width: 590px) {
+          header #header_frame #search #query_input_container #query_input_small {
+            display: inline-block; } }
+      @media screen and (max-width: 590px) {
+        header #header_frame #search #query_input_container #query_input_large {
+          display: none; } }
       header #header_frame #search #query_input_container input[type="text"] {
         font-family: Regular;
+        padding: 0;
+        margin: 0;
+        text-align: left;
         font-size: 20px;
         color: #808080;
         border: none;
-        width: 93%; }
-        @media screen and (min-width: 590px) and (max-width: 903px) {
-          header #header_frame #search #query_input_container input[type="text"] {
-            font-size: 15px;
-            width: 78%; } }
-        @media screen and (max-width: 590px) {
-          header #header_frame #search #query_input_container input[type="text"] {
-            font-size: 10px;
-            width: 50%; } }
+        width: calc(100% - 18px - 5px); }
       header #header_frame #search #query_input_container input[type="submit"] {
+        padding: 0;
+        margin: 0;
         cursor: pointer;
-        width: 5%; }
-        @media screen and (min-width: 590px) and (max-width: 903px) {
+        width: 18px;
+        height: 16px; }
+        @media screen and (max-width: 320px) {
           header #header_frame #search #query_input_container input[type="submit"] {
-            width: 15%; } }
-        @media screen and (max-width: 590px) {
-          header #header_frame #search #query_input_container input[type="submit"] {
-            width: 10%; } }
-      @media screen and (min-width: 590px) and (max-width: 903px) {
-        header #header_frame #search {
-          width: 100px; } }
-      @media screen and (max-width: 590px) {
-        header #header_frame #search {
-          width: 50px; } }
+            display: none; } }
     header #header_frame #user_actions {
+      width: 25%;
       padding-right: 0px;
+      text-align: right;
       float: right;
-      cursor: pointer; }
+      cursor: pointer;
+      line-height: 70px; }
       header #header_frame #user_actions .nav_bar p {
         display: inline-block;
         padding: 0px 10px 0px 10px;
@@ -464,11 +464,9 @@ header {
           header #header_frame #user_actions .nav_bar p {
             font-size: 10px;
             padding: 0px 2px 0px 2px; } }
-      header #header_frame #user_actions .nav_bar img {
-        display: none;
-        width: 20px;
-        height: 20px;
-        vertical-align: middle; }
+      @media screen and (max-width: 375px) {
+        header #header_frame #user_actions #logout_header, header #header_frame #user_actions #settings_dropdown {
+          display: none; } }
 
 footer {
   height: 2em;
@@ -525,35 +523,8 @@ footer {
   #page_login header #user_actions, #page_signup header #user_actions, #page_user_settings header #user_actions {
     display: none; }
 
-/* ----------- iPhone 4 and 4S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  header {
-    line-height: 70px;
-    z-index: 99;
-    position: fixed;
-    width: 100%;
-    padding: 10px 0px 10px 0px; }
-    header #header_frame {
-      line-height: 70px;
-      margin: 0 auto; }
-      header #header_frame #user_actions {
-        margin-left: 30px; }
-        header #header_frame #user_actions #calendar_dropdown, header #header_frame #user_actions #settings_dropdown, header #header_frame #user_actions #logout_header {
-          margin-right: 30px; }
-          header #header_frame #user_actions #calendar_dropdown .text-medium, header #header_frame #user_actions #settings_dropdown .text-medium, header #header_frame #user_actions #logout_header .text-medium {
-            display: none; }
-          header #header_frame #user_actions #calendar_dropdown .displayShow, header #header_frame #user_actions #settings_dropdown .displayShow, header #header_frame #user_actions #logout_header .displayShow {
-            display: block; }
-
   .rightSideDrawer {
     left: auto;
     right: 40px;
@@ -563,12 +534,6 @@ footer {
     .rightSideDrawer .text-medium {
       font-size: 45px;
       padding: 10px 0px 10px 0px; } }
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6+ ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
 #main {
   padding-top: 70px; }
 
@@ -739,9 +704,6 @@ footer {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
-#main {
-  max-width: none; }
-
 #results_content #toggleContent {
   background-color: white;
   border-bottom: 1px solid #D1D1D1;
@@ -1922,8 +1884,7 @@ footer {
 
   .input-box {
     font-size: 35px;
-    padding: 20px 15px 20px 15px;
-    margin-top: 20px; }
+    padding: 20px 0; }
 
   #major_row .text-medium {
     font-size: 35px; }
@@ -2118,8 +2079,7 @@ footer {
       width: 900px; }
     #major_form .input-box {
       font-size: 35px;
-      padding: 20px 15px 20px 15px;
-      margin-top: 20px; }
+      padding: 20px 0; }
     #major_form #major_row .text-medium {
       font-size: 35px; }
     #major_form #main_form .input_container .major_select_container {
@@ -2549,8 +2509,7 @@ select.major_select {
 
   .input-box {
     font-size: 35px;
-    padding: 20px 15px 20px 15px;
-    margin-top: 20px; }
+    padding: 20px 0; }
 
   #major_row .text-medium {
     font-size: 35px; }

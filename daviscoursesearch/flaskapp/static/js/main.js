@@ -127,17 +127,14 @@ var DCS = {
     headerDropdown: function() {
       $('#calendar_dropdown').click(function(e) {
           e.stopPropagation();
+          $( "#schedule_container" ).toggle();
+
           return false;
       });
       $(document).click(function(e) {
           if(!$(e.target).parents('#schedule_container').length) {
             $('#schedule_container').fadeOut();
           }
-      });
-
-
-      $( "#calendar_dropdown" ).click(function() {
-        $( "#schedule_container" ).toggle();
       });
     },
     addCourse: function(course_id, callback) {
@@ -759,7 +756,7 @@ var DCS = {
                 bigLetter.className = 'gradeLetter';
                 gradeStats.className = 'gradeDataText';
                 bigLetter.textContent = letters[i];
-                gradeStats.textContent = counts[i] + " students (" + percentages[i] + "%) ";
+                gradeStats.textContent = counts[i] + " students (" + percentages[i].toFixed(0) + "%) ";
                 if(letters[i] === window.COURSE['grades'][grade_spread]['avg_letter_grade']) {
                   gradeBlock.className += ' avgGrade';
                 }

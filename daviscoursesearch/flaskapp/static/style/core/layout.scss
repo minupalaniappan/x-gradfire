@@ -1,3 +1,8 @@
+$tiny-width: 320px; // iPhone 5
+$narrow-width: 375px; // iPhone 6
+$medium-width: 768px; // iPad
+$wide-width: 1000px; // Desktops
+
 $layout-width: 1000px;
 $header-height: 70px;
 $total-header-height: $header-height + 10;
@@ -19,7 +24,7 @@ body, html{
     height: 100%;
     margin: 0;
     overflow-x: scroll;
-    overflow-y: scroll;
+    overflow-y: auto;
     background-color: white;
 }
 
@@ -158,9 +163,6 @@ body {
 
       }
     }
-    #search {
-      width: 400px;
-    }
     #user_actions, #search, #branding {
       display: inline-block;
       vertical-align: middle;
@@ -180,12 +182,6 @@ body {
     #search #query_input_container #query_input {
       width: 100%;
       font-size: 28px;
-      height: 70px;
-
-
-    }
-    #search #query_input_container input[type="submit"] {
-      display: none;
     }
 
     #schedule_container, #settings_container {

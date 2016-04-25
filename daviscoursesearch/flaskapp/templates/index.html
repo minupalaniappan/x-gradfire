@@ -3,11 +3,11 @@
 {% include 'header.html' with context %}
 <div id = "herobanner">
 	<div id = "heropadding">
-		<p>Get the latest on Davis</p>
-		<p>Find the latest on course and proffessor information. Track your progress, and build personalized schedules.</p>
+		<h1>Search UC Davis</h1>
+		<p>Course and professor. Track your progress, and build personalized schedules.</p>
 		<form id="searchform" action="/search">
 			<div class = "searchterm">
-				 <input type = "image" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
+				 <input type = "submit" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
 		         <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
 			</div>
 		</form>
@@ -17,8 +17,8 @@
 	<div>
 		<p>What you can search for</p>
 		<div class = 'ftr'>
-			<a href="">View the 5 proffessors teaching</a>
-			<p>Compare all the proffessors teaching MAT 17C this quarter, Spring 2016</p>
+			<a href="">View the 5 professors teaching</a>
+			<p>Compare all the professors teaching MAT 17C this quarter, Spring 2016</p>
 		</div>
 		<div class = 'ftr'>
 			<a href="">Oral Literacy is one of the least completed GE areas</a>
