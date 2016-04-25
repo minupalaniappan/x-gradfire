@@ -1175,14 +1175,10 @@ footer {
     width: 100%; }
     .dataContainer #gradeDistribution #appendGrades .gradeBlock {
       display: inline-block;
-      /* float: left; */
       border: 1px solid #EBEBEB;
       padding: 1% 5% 1% 5%;
-      /* border-top: none; */
-      /* padding: 30px; */
-      text-align: center;
-      /* margin: 0px; */ }
-      .dataContainer #gradeDistribution #appendGrades .gradeBlock .gradeText {
+      text-align: center; }
+      .dataContainer #gradeDistribution #appendGrades .gradeBlock .gradeLetter {
         font-family: LogoBold;
         font-size: 25px;
         color: #282828;
@@ -1192,6 +1188,10 @@ footer {
         font-family: Semibold;
         font-size: 18px;
         color: #808080; }
+    .dataContainer #gradeDistribution #appendGrades .avgGrade {
+      background-color: #5AA3E8; }
+      .dataContainer #gradeDistribution #appendGrades .avgGrade .gradeLetter, .dataContainer #gradeDistribution #appendGrades .avgGrade .gradeDataText {
+        color: white; }
     .dataContainer #gradeDistribution #appendGrades .gradeBlock:nth-child(2n+1) {
       width: calc(40% - 1px);
       border-left: none; }
@@ -1222,7 +1222,10 @@ footer {
       width: 90%; }
   .dataContainer #sectionDistribution .threectable p:first-child, .dataContainer #sectionDistribution .threectable #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #sectionDistribution .threectable p:nth-child(2) {
     border-bottom: none; }
+  .dataContainer #sectionDistribution .threectable .lecturechild:hover {
+    background-color: rgba(128, 128, 128, 0.1); }
   .dataContainer #sectionDistribution .threectable .lecturechild {
+    cursor: pointer;
     border-bottom: 1px solid #EBEBEB;
     padding: 15px; }
     .dataContainer #sectionDistribution .threectable .lecturechild .add_btn span {

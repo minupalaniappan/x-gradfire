@@ -269,14 +269,10 @@
       width: 100%;
       .gradeBlock {
         display: inline-block;
-        /* float: left; */
         border: 1px solid #EBEBEB;
         padding: 1% 5% 1% 5%;
-        /* border-top: none; */
-        /* padding: 30px; */
         text-align: center;
-        /* margin: 0px; */
-        .gradeText {
+        .gradeLetter {
           font-family: LogoBold;
           font-size: 25px;
           color: $uc-darkest;
@@ -287,6 +283,12 @@
           font-family: Semibold;
           font-size: 18px;
           color: $uc-gray;
+        }
+      }
+      .avgGrade {
+        background-color: $uc-blue;
+        .gradeLetter, .gradeDataText {
+          color: white;
         }
       }
       .gradeBlock:nth-child(2n+1) {
@@ -330,7 +332,11 @@
       p:first-child {
         border-bottom: none;
       }
+      .lecturechild:hover {
+        background-color: rgba($uc-gray, 0.1)
+      }
       .lecturechild {
+        cursor: pointer;
         .add_btn{
           span {
             color: $uc-blue;

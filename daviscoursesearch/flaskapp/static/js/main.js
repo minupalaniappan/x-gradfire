@@ -443,11 +443,7 @@ var DCS = {
       var newMeetingID = meetingObject['type'];
       var sectionContainer = document.getElementById('course_section_container');
       $(".threectable").empty();
-      /*for (var i = indexOfType+1; i < meetings.length; i++) {
-        if(document.getElementById(meetings[i]['type'])) {
-          $(document.getElementById(meetings[i]['type'])).empty();
-        }
-      }*/
+
       var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
       var filteredList = [];
       for (var i = 0; i < meetingObject['obj'].length; i++) {
@@ -511,6 +507,7 @@ var DCS = {
           this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
         }
       }
+      document.getElementById('resetButton').style.display = '';
     },
     compareSectionToMeeting: function (section, meeting, type) {
       var CRN = meeting['crn'][0];
@@ -548,7 +545,7 @@ var DCS = {
       var meetingFormatted = this.mapMeetingType(meeting['type']);
       timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = cOfMeet['days'].join(', ') + " @ " + cOfMeet['location'];
-      totalMeetings.textContent = "Total possible "+ meetingFuture +": " + meeting['crn'].length;
+      totalMeetings.textContent =  meeting['crn'].length + ' ' + meetingFormatted + (meeting['crn'].length > 1 ? 's' : '');
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
@@ -657,21 +654,11 @@ var DCS = {
         }
         sectionContainer.appendChild(columnContainer);
       }
-      //sectionContainer.appendChild(columnContainer);
-      /*for (var i = 1; i < columnContainerArray.length; i++) {
-        var columnContainer = document.createElement('div');
-        columnContainer.className = 'threectable';
-        columnContainer.id = columnContainerArray[i];
-        var detailText = document.createElement('p');
-        detailText.textContent = "Choose a " + this.mapMeetingType(columnContainerArray[i-1]);
-        detailText.className = 'text-medium centerTextForMeeting';
-        columnContainer.appendChild(detailText);
-        sectionContainer.appendChild(columnContainer);
-      }*/
     },
     loadSectionsDriver: function () {
       var meetings = this.buildSortedMeetingList();
       this.initializeMeetings(meetings);
+      document.getElementById('resetButton').style.display = 'none';
     },
     onInstructorChange: function() {
       $("#section_list li").each(function() {
@@ -769,14 +756,12 @@ var DCS = {
                 var bigLetter = document.createElement('p');
                 var gradeStats = document.createElement('p');
                 gradeBlock.className = 'gradeBlock';
-                bigLetter.className = 'gradeText';
+                bigLetter.className = 'gradeLetter';
                 gradeStats.className = 'gradeDataText';
                 bigLetter.textContent = letters[i];
                 gradeStats.textContent = counts[i] + " students (" + percentages[i] + "%) ";
                 if(letters[i] === window.COURSE['grades'][grade_spread]['avg_letter_grade']) {
-                  bigLetter.style.color = '#50E3C2';
-                  gradeStats.style.color = '#50E3C2';
-                  gradeBlock.style.backgroundColor = '#303030';
+                  gradeBlock.className += ' avgGrade';
                 }
                 gradeBlock.appendChild(bigLetter);
                 gradeBlock.appendChild(gradeStats);
@@ -797,46 +782,42 @@ var DCS = {
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
         var date = new Date(enrollment['timestamp'] * 1000);
-        return date.toLocaleDateString();
+        return [date.getMonth() + 1, date.getDate(), date.getFullYear().toString().slice(2)].join('/');
       });
 
-      var step = Math.floor(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
-      if (step > 1) {
-        for(var i = 0; i < times_formatted.length; i++) {
-          if(i % step != 0) {
-            times_formatted[i] = '';
-          }
-        }
-      }
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
-        return enrollment['enrolled_seats'];
+        if(enrollment['enrolled_seats'] > 0)
+          return enrollment['enrolled_seats'];
       });
+      var waitlist_samples = enrollment_samples.map(function(enrollment) {
+        var wl = enrollment['waitlist_length'];
+        if(wl > 0) {
+          return enrollment['waitlist_length'] + enrollment['enrolled_seats'];
+        }
+      });
+      var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
 
       var peak_enrollment = Math.max.apply(null, enrollment_counts);
       if(peak_enrollment < window.COURSE['total_max_enrollment']) {
         peak_enrollment = window.COURSE['total_max_enrollment'];
       }
+
+      var dataSet = [['Day', 'Seats', 'Max']];
+      if(waitlistHasNonzeroSamples) { // Only show waitlist if it exists
+        dataSet[0].push('Waitlist');
+      }
+      for (var i = 0; i < times_formatted.length; i++) {
+        var sample = [times_formatted[i], enrollment_counts[i], window.COURSE['total_max_enrollment']];
+        if(waitlistHasNonzeroSamples) {
+          sample.push(waitlist_samples[i]);
+        }
+        dataSet.push(sample);
+      }
+
       google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
-      var dataSet = [['Day', 'Seats', 'Max', 'Waitlist']];
-      for (var i = 0; i < times_formatted.length; i++) {
-        if(times_formatted[i] != "") {
-          temp = times_formatted[i].slice(0, times_formatted[i].length-4);
-          temp2 = times_formatted[i].slice(times_formatted[i].length-2, times_formatted[i].length);
-          temp += temp2;
-          var wl;
-          if(window.COURSE['total_max_enrollment'] >= enrollment_counts[i]) {
-            wl = 0
-          } else {
-            wl = enrollment_counts[i] - window.COURSE['total_max_enrollment'];
-          }
-          dataSet.push([temp, enrollment_counts[i], window.COURSE['total_max_enrollment'], wl]);
-        }
-      }
       function drawChart() {
-        var data = google.visualization.arrayToDataTable(
-          dataSet
-        );
+        var data = google.visualization.arrayToDataTable(dataSet);
         var options = {
           hAxis: {title: 'Day',  textStyle: {
               color: '#333',
