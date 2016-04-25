@@ -744,7 +744,8 @@ footer {
 
 #results_content #toggleContent {
   background-color: white;
-  border-bottom: 1px solid #D1D1D1; }
+  border-bottom: 1px solid #D1D1D1;
+  padding: 15px 0px 15px 0px; }
   #results_content #toggleContent .containers, #results_content #toggleContent #fwd, #results_content #toggleContent #bwd, #results_content #toggleContent #content {
     display: inline-block;
     vertical-align: middle;
