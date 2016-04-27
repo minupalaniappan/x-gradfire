@@ -60,6 +60,12 @@
       }
     }
     .verification_block {
+      @media screen and (max-width: $narrow-width) {
+        text-align: center;
+      }
+      @media screen and (max-width: $medium-width) {
+        text-align: center;
+      }
       section:first-child {
         font-family: Semibold;
         a {

@@ -1455,6 +1455,12 @@ footer {
       #student_summary #userprofile p:nth-child(2) {
         font-size: 13px;
         text-align: center; } }
+  @media screen and (max-width: 375px) {
+    #student_summary #userprofile .verification_block {
+      text-align: center; } }
+  @media screen and (max-width: 768px) {
+    #student_summary #userprofile .verification_block {
+      text-align: center; } }
   #student_summary #userprofile .verification_block section:first-child {
     font-family: Semibold; }
     #student_summary #userprofile .verification_block section:first-child a {
@@ -1632,9 +1638,21 @@ footer {
 #padded_content {
   width: 1010px;
   margin: 0 auto; }
+  @media screen and (max-width: 375px) {
+    #padded_content {
+      width: auto; } }
+  @media screen and (max-width: 768px) {
+    #padded_content {
+      width: auto; } }
 
 #page_signup #padded_content, #page_login #padded_content {
   width: 500px; }
+  @media screen and (max-width: 375px) {
+    #page_signup #padded_content, #page_login #padded_content {
+      width: auto; } }
+  @media screen and (max-width: 768px) {
+    #page_signup #padded_content, #page_login #padded_content {
+      width: auto; } }
 
 #main_form {
   background-color: white;
@@ -1699,6 +1717,12 @@ footer {
       margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
     width: 100%; }
+    @media screen and (max-width: 375px) {
+      #main_form .input_container .major_select_and_remove {
+        width: auto; } }
+    @media screen and (max-width: 768px) {
+      #main_form .input_container .major_select_and_remove {
+        width: auto; } }
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
@@ -1717,9 +1741,21 @@ footer {
     margin-right: -21px; }
   #main_form .major_select:first-child {
     margin-left: -20px; }
+    @media screen and (max-width: 375px) {
+      #main_form .major_select:first-child {
+        margin-left: -90px; } }
+    @media screen and (max-width: 768px) {
+      #main_form .major_select:first-child {
+        margin-left: -90px; } }
   #main_form .major_select {
     display: inline-block;
     width: 330px; }
+    @media screen and (max-width: 375px) {
+      #main_form .major_select {
+        width: 200px; } }
+    @media screen and (max-width: 768px) {
+      #main_form .major_select {
+        width: 200px; } }
 
 .transcript_wrapper {
   margin: 0 auto;
@@ -1761,15 +1797,29 @@ footer {
     font-size: 45px; }
 
   #main_form {
-    width: 900px; }
+    width: 900px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #main_form {
+      width: auto; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #main_form {
+      width: auto; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   .input-box {
     font-size: 35px;
     padding: 20px 0; }
 
   #major_row .text-medium {
-    font-size: 35px; }
+    font-size: 35px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #major_row .text-medium {
+      font-size: 20px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #major_row .text-medium {
+      font-size: 20px; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   #main_form .input_container .major_select_container {
     width: auto;
     display: inline-block;
@@ -1789,8 +1839,17 @@ footer {
 
   #main_form .major_select {
     width: 600px;
-    display: inline-block; }
+    display: inline-block; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   #main_form .remove_major {
     float: none;
     margin: 0px;
@@ -1814,7 +1873,7 @@ footer {
         vertical-align: middle; }
       #page_login div#login_content .form_row #form_wrap .text-medium {
         width: 500px;
-        font-size: 40px;
+        font-size: 20px;
         padding: 10px 0px 10px 0px;
         vertical-align: middle; } }
 /* Portrait */
@@ -1844,8 +1903,20 @@ footer {
   #major_form #padded_content {
     width: 1010px;
     margin: 0 auto; }
+    @media screen and (max-width: 375px) {
+      #major_form #padded_content {
+        width: auto; } }
+    @media screen and (max-width: 768px) {
+      #major_form #padded_content {
+        width: auto; } }
   #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
     width: 500px; }
+    @media screen and (max-width: 375px) {
+      #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
+        width: auto; } }
+    @media screen and (max-width: 768px) {
+      #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
+        width: auto; } }
   #major_form #main_form {
     background-color: white;
     height: auto;
@@ -1909,6 +1980,12 @@ footer {
         margin-top: 5px; }
     #major_form #main_form .input_container .major_select_and_remove {
       width: 100%; }
+      @media screen and (max-width: 375px) {
+        #major_form #main_form .input_container .major_select_and_remove {
+          width: auto; } }
+      @media screen and (max-width: 768px) {
+        #major_form #main_form .input_container .major_select_and_remove {
+          width: auto; } }
     #major_form #main_form .input_container .major_select_container:first-child .remove_major {
       display: none; }
     #major_form #main_form .input_container .major_select_container {
@@ -1927,9 +2004,21 @@ footer {
       margin-right: -21px; }
     #major_form #main_form .major_select:first-child {
       margin-left: -20px; }
+      @media screen and (max-width: 375px) {
+        #major_form #main_form .major_select:first-child {
+          margin-left: -90px; } }
+      @media screen and (max-width: 768px) {
+        #major_form #main_form .major_select:first-child {
+          margin-left: -90px; } }
     #major_form #main_form .major_select {
       display: inline-block;
       width: 330px; }
+      @media screen and (max-width: 375px) {
+        #major_form #main_form .major_select {
+          width: 200px; } }
+      @media screen and (max-width: 768px) {
+        #major_form #main_form .major_select {
+          width: 200px; } }
   #major_form .transcript_wrapper {
     margin: 0 auto;
     padding: 30px 0px 30px 0px; }
@@ -1957,12 +2046,26 @@ footer {
     #major_form .header-small {
       font-size: 45px; }
     #major_form #main_form {
-      width: 900px; }
+      width: 900px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #major_form #main_form {
+      width: auto; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #major_form #main_form {
+      width: auto; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
     #major_form .input-box {
       font-size: 35px;
       padding: 20px 0; }
     #major_form #major_row .text-medium {
-      font-size: 35px; }
+      font-size: 35px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #major_form #major_row .text-medium {
+      font-size: 20px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #major_form #major_row .text-medium {
+      font-size: 20px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
     #major_form #main_form .input_container .major_select_container {
       width: auto;
       display: inline-block;
@@ -1978,7 +2081,16 @@ footer {
       margin-left: 150px; }
     #major_form #main_form .major_select {
       width: 600px;
-      display: inline-block; }
+      display: inline-block; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #major_form #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #major_form #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
     #major_form #main_form .remove_major {
       float: none;
       margin: 0px;
@@ -2001,7 +2113,7 @@ footer {
           vertical-align: middle; }
         #major_form #page_login div#login_content .form_row #form_wrap .text-medium {
           width: 500px;
-          font-size: 40px;
+          font-size: 20px;
           padding: 10px 0px 10px 0px;
           vertical-align: middle; } }
 
@@ -2257,9 +2369,21 @@ select.major_select {
 #padded_content {
   width: 1010px;
   margin: 0 auto; }
+  @media screen and (max-width: 375px) {
+    #padded_content {
+      width: auto; } }
+  @media screen and (max-width: 768px) {
+    #padded_content {
+      width: auto; } }
 
 #page_signup #padded_content, #page_login #padded_content {
   width: 500px; }
+  @media screen and (max-width: 375px) {
+    #page_signup #padded_content, #page_login #padded_content {
+      width: auto; } }
+  @media screen and (max-width: 768px) {
+    #page_signup #padded_content, #page_login #padded_content {
+      width: auto; } }
 
 #main_form {
   background-color: white;
@@ -2324,6 +2448,12 @@ select.major_select {
       margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
     width: 100%; }
+    @media screen and (max-width: 375px) {
+      #main_form .input_container .major_select_and_remove {
+        width: auto; } }
+    @media screen and (max-width: 768px) {
+      #main_form .input_container .major_select_and_remove {
+        width: auto; } }
   #main_form .input_container .major_select_container:first-child .remove_major {
     display: none; }
   #main_form .input_container .major_select_container {
@@ -2342,9 +2472,21 @@ select.major_select {
     margin-right: -21px; }
   #main_form .major_select:first-child {
     margin-left: -20px; }
+    @media screen and (max-width: 375px) {
+      #main_form .major_select:first-child {
+        margin-left: -90px; } }
+    @media screen and (max-width: 768px) {
+      #main_form .major_select:first-child {
+        margin-left: -90px; } }
   #main_form .major_select {
     display: inline-block;
     width: 330px; }
+    @media screen and (max-width: 375px) {
+      #main_form .major_select {
+        width: 200px; } }
+    @media screen and (max-width: 768px) {
+      #main_form .major_select {
+        width: 200px; } }
 
 .transcript_wrapper {
   margin: 0 auto;
@@ -2386,15 +2528,29 @@ select.major_select {
     font-size: 45px; }
 
   #main_form {
-    width: 900px; }
+    width: 900px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #main_form {
+      width: auto; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #main_form {
+      width: auto; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   .input-box {
     font-size: 35px;
     padding: 20px 0; }
 
   #major_row .text-medium {
-    font-size: 35px; }
+    font-size: 35px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #major_row .text-medium {
+      font-size: 20px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #major_row .text-medium {
+      font-size: 20px; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   #main_form .input_container .major_select_container {
     width: auto;
     display: inline-block;
@@ -2414,8 +2570,17 @@ select.major_select {
 
   #main_form .major_select {
     width: 600px;
-    display: inline-block; }
+    display: inline-block; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 375px) {
+    #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
+  @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+    #main_form .major_select {
+      width: auto;
+      font-size: 15px; } }
 
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
   #main_form .remove_major {
     float: none;
     margin: 0px;
@@ -2439,7 +2604,7 @@ select.major_select {
         vertical-align: middle; }
       #page_login div#login_content .form_row #form_wrap .text-medium {
         width: 500px;
-        font-size: 40px;
+        font-size: 20px;
         padding: 10px 0px 10px 0px;
         vertical-align: middle; } }
 /* Portrait */
