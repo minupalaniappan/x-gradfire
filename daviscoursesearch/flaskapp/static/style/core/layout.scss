@@ -1,21 +1,6 @@
-$tiny-width: 320px; // iPhone 5
-$narrow-width: 375px; // iPhone 6
-$medium-width: 768px; // iPad
-$layout-width: 1000px;
-$header-height: 70px;
-$total-header-height: $header-height + 10;
-$page-left-padding: 10px;
 #page_transcript_upload {
   #main {
     padding: 60px 0px 30px 0px;
-  }
-}
-#schedule_container, #settings_container {
-  display: none;
-  z-index: 999;
-  position: relative;;
-  .text-large {
-    text-align: left;
   }
 }
 body, html{

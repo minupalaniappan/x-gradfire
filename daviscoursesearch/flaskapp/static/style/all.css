@@ -223,13 +223,6 @@ input[type="submit"] {
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
 
-#schedule_container, #settings_container {
-  display: none;
-  z-index: 999;
-  position: relative; }
-  #schedule_container .text-large, #settings_container .text-large {
-    text-align: left; }
-
 body, html {
   height: 100%;
   margin: 0;
@@ -462,12 +455,11 @@ header {
     header #header_frame #user_actions {
       padding-right: 0px;
       text-align: right;
-      position: relative;
       cursor: pointer;
-      overflow: auto;
       line-height: 70px; }
       header #header_frame #user_actions .nav_bar {
-        display: inline-block; }
+        display: inline-block;
+        position: relative; }
         header #header_frame #user_actions .nav_bar p {
           padding: 0px 10px 0px 10px;
           border-left: 1px solid #EBEBEB;
@@ -481,6 +473,12 @@ header {
             header #header_frame #user_actions .nav_bar p {
               font-size: 10px;
               padding: 0px 2px 0px 2px; } }
+      header #header_frame #user_actions #schedule_container, header #header_frame #user_actions #settings_container {
+        display: none;
+        z-index: 999;
+        position: absolute; }
+        header #header_frame #user_actions #schedule_container .text-large, header #header_frame #user_actions #settings_container .text-large {
+          text-align: left; }
       @media screen and (max-width: 768px) {
         header #header_frame #user_actions #logout_header {
           display: none; } }

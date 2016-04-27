@@ -1,5 +1,19 @@
 var DCS = {
   common: {
+    loadSassVariables: function() {
+      if(this.sassVariables) {
+        return;
+      }
+      var callback = function(resp) {
+        this.sassVariables = JSON.parse(resp);
+      };
+      this.getWithCallback('/static/style/variables.json', callback.bind(this));
+    },
+    getWithCallback: function(endpoint, callback) {
+      var xhr = this.requestWithCallback(callback);
+      xhr.open('GET', endpoint);
+      xhr.send();
+    },
     GE_CATEGORY_ORDER: ['Topical Breadth', 'Core Literacies'],
     termCodeFromArr: function(term) {
       return term[0] + '' + term[1];
@@ -125,11 +139,12 @@ var DCS = {
       return vars;
     },
     headerDropdown: function() {
-      $('#calendar_dropdown').click(function(e) {
-          e.stopPropagation();
-          $( "#schedule_container" ).toggle();
-
-          return false;
+      $('#calendar_dropdown > a').click(function(e) {
+          if(DCS.common.sassVariables && document.documentElement.clientWidth > parseInt(DCS.common.sassVariables['medium-width'])) {
+            e.stopPropagation();
+            $( "#schedule_container" ).toggle();
+            return false;
+          }
       });
       $(document).click(function(e) {
           if(!$(e.target).parents('#schedule_container').length) {
@@ -142,16 +157,16 @@ var DCS = {
 
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      this.requestWithCallback(endpoint, form_data, callback);
+      this.postFormData(endpoint, form_data, callback);
     },
     delCourse: function(course_id, callback) {
       endpoint = '/api/del_course';
 
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      this.requestWithCallback(endpoint, form_data, callback);
+      this.postFormData(endpoint, form_data, callback);
     },
-    requestWithCallback: function(endpoint, form_data, callback) {
+    requestWithCallback: function(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
         if (xhr.readyState == XMLHttpRequest.DONE) {
@@ -160,9 +175,13 @@ var DCS = {
             return;
           }
           if(callback)
-            callback();
+            callback(xhr.response);
         }
       };
+      return xhr;
+    },
+    postFormData: function(endpoint, form_data, callback) {
+      var xhr = this.requestWithCallback(callback);
       xhr.open('POST', endpoint);
       xhr.send(form_data);
     }
@@ -1911,6 +1930,7 @@ var DCS = {
       this.common.headerDropdown();
       this[active_page]._init();
     }
+    DCS.common.loadSassVariables();
   }
 };
 DCS.start();

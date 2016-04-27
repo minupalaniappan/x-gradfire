@@ -1,7 +1,3 @@
-$layout-width: 1000px;
-$header-height: 70px;
-$total-header-height: $header-height + 5;
-$page-left-padding: 10px;
 button {
     cursor: pointer;
 }
@@ -142,12 +138,11 @@ header {
       @extend #headerElements;
       padding-right: 0px;
       text-align: right;
-      position: relative;
       cursor: pointer;
-      overflow: auto;
       line-height: $header-height;
       .nav_bar {
         display: inline-block;
+        position: relative;
         p {
           padding: 0px 10px 0px 10px;
           border-left: 1px solid $uc-light-sub;
@@ -161,6 +156,14 @@ header {
             font-size: 10px;
             padding: 0px 2px 0px 2px;
           }
+        }
+      }
+      #schedule_container, #settings_container {
+        display: none;
+        z-index: 999;
+        position: absolute;
+        .text-large {
+          text-align: left;
         }
       }
       #logout_header {
