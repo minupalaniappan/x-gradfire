@@ -934,11 +934,11 @@ footer {
     padding: 10px 20px 10px 20px; }
     @media screen and (max-width: 375px) {
       .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
-        padding: 0px;
+        padding: 10px;
         display: block; } }
     @media screen and (max-width: 768px) {
       .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
-        padding: 0px;
+        padding: 10px;
         display: block; } }
   .courseContainer #courseResources {
     border-right: 1px solid #EBEBEB;
@@ -946,14 +946,16 @@ footer {
     @media screen and (max-width: 375px) {
       .courseContainer #courseResources {
         display: block;
-        width: 100%; } }
+        width: auto;
+        padding: 10px 0px 10px 10px; } }
     @media screen and (max-width: 768px) {
       .courseContainer #courseResources {
         display: block;
-        width: 100%; } }
+        width: auto;
+        padding: 10px 0px 10px 10px; } }
     .courseContainer #courseResources .courseResourcesBlock, .courseContainer #courseResources #description, .courseContainer #courseResources #textbooks, .courseContainer #courseResources #enrollment {
       border-bottom: 1px solid #EBEBEB;
-      padding: 10px 0px 10px 0px; }
+      width: auto; }
     .courseContainer #courseResources .titleFonts, .courseContainer #courseResources #description p:first-child, .courseContainer #courseResources #description .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseResources #description p:nth-child(2), .courseContainer #courseResources #textbooks #headerTextbooks, .courseContainer #courseResources #enrollment p:first-child, .courseContainer #courseResources #enrollment .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseResources #enrollment p:nth-child(2) {
       font-family: Semibold;
       font-size: 18px;
@@ -999,15 +1001,15 @@ footer {
     @media screen and (max-width: 375px) {
       .courseContainer #courseMetaData {
         display: block;
-        width: 100%;
+        width: auto;
         text-align: center; } }
     @media screen and (max-width: 768px) {
       .courseContainer #courseMetaData {
         display: block;
-        width: 100%;
+        width: auto;
         text-align: center; } }
     .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
-      padding: 10px 0px 10px 0px;
+      padding: 10px 0px 10px 10px;
       border-bottom: 1px solid #EBEBEB; }
     .courseContainer #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, .courseContainer #courseMetaData #prerequisites p, .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2), .courseContainer #courseMetaData #metaNumbers div span, .courseContainer #courseMetaData #fulfillments p, .courseContainer #courseMetaData #fulfillments span {
       font-family: Regular;

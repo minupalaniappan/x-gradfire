@@ -64,29 +64,31 @@
     display: table-cell;
     padding: 10px 20px 10px 20px;
     @media screen and (max-width: $narrow-width) {
-      padding: 0px;
+      padding: 10px;
       display: block;
     }
     @media screen and (max-width: $medium-width) {
-      padding: 0px;
+      padding: 10px;
       display: block;
     }
   }
   #courseResources {
     @media screen and (max-width: $narrow-width) {
       display: block;
-      width: 100%;
+      width: auto;
+      padding: 10px 0px 10px 10px;
     }
     @media screen and (max-width: $medium-width) {
       display: block;
-      width: 100%;
+      width: auto;
+      padding: 10px 0px 10px 10px;
     }
     @extend .courseContainerBlock;
     border-right: 1px solid $uc-light-sub;
     width: 70%;
     .courseResourcesBlock {
       border-bottom: 1px solid $uc-light-sub;
-      padding: 10px 0px 10px 0px;
+      width: auto;
     }
     .titleFonts {
       font-family: Semibold;
@@ -160,16 +162,16 @@
     width: 30%;
     @media screen and (max-width: $narrow-width) {
       display: block;
-      width: 100%;
+      width: auto;
       text-align: center;
     }
     @media screen and (max-width: $medium-width) {
       display: block;
-      width: 100%;
+      width: auto;
       text-align: center;
     }
     .courseMetaDataBlock {
-      padding: 10px 0px 10px 0px;
+      padding: 10px 0px 10px 10px;
       border-bottom: 1px solid $uc-light-sub;
     }
     .publicHeaderFont {
