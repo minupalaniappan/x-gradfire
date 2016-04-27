@@ -1,5 +1,11 @@
 #course_content {
   background-color: $uc-dark-gray;
+  @media screen and (max-width: $narrow-width) {
+    padding: 0px;
+  }
+  @media screen and (max-width: $medium-width) {
+    padding: 0px;
+  }
 }
 #course_object {
   background-color: $uc-blue;
@@ -8,6 +14,12 @@
   .block {
     display: table-cell;
     width: 50%;
+    @media screen and (max-width: $narrow-width) {
+      padding: 10px;
+    }
+    @media screen and (max-width: $medium-width) {
+      padding: 10px;
+    }
     padding: 10px 20px 10px 20px;
     vertical-align: middle;
   }
@@ -51,8 +63,24 @@
   .courseContainerBlock {
     display: table-cell;
     padding: 10px 20px 10px 20px;
+    @media screen and (max-width: $narrow-width) {
+      padding: 0px;
+      display: block;
+    }
+    @media screen and (max-width: $medium-width) {
+      padding: 0px;
+      display: block;
+    }
   }
   #courseResources {
+    @media screen and (max-width: $narrow-width) {
+      display: block;
+      width: 100%;
+    }
+    @media screen and (max-width: $medium-width) {
+      display: block;
+      width: 100%;
+    }
     @extend .courseContainerBlock;
     border-right: 1px solid $uc-light-sub;
     width: 70%;
@@ -130,6 +158,16 @@
   #courseMetaData {
     @extend .courseContainerBlock;
     width: 30%;
+    @media screen and (max-width: $narrow-width) {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    @media screen and (max-width: $medium-width) {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
     .courseMetaDataBlock {
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid $uc-light-sub;
@@ -157,6 +195,12 @@
       }
       div {
         display: table-cell;
+        @media screen and (max-width: $narrow-width) {
+          display: block;
+        }
+        @media screen and (max-width: $medium-width) {
+          display: block;
+        }
         padding-top: 5px;
         padding-right: 10px;
         p {
@@ -209,6 +253,12 @@
   }
   .progressBlocks {
     display: table-cell;
+    @media screen and (max-width: $narrow-width) {
+      display: block;
+    }
+    @media screen and (max-width: $medium-width) {
+      display: block;
+    }
     border-right: 1px solid $uc-light-sub;
     padding: 15px 0px 15px 0px;
     .progressCanvas {
@@ -242,6 +292,14 @@
     display: table-cell;
     border-right: 1px solid $uc-light-sub;
     width: 50%;
+    @media screen and (max-width: $narrow-width) {
+      display: block;
+      width: 100%;
+    }
+    @media screen and (max-width: $medium-width) {
+      display: block;
+      width: 100%;
+    }
     p:first-child {
       font-family: Semibold;
       font-size: 18px;
@@ -258,6 +316,12 @@
       text-align: center;
       p, .select_container, .selectform, form, select {
         display: inline-block;
+        @media screen and (max-width: $narrow-width) {
+          font-size: 15px;
+        }
+        @media screen and (max-width: $medium-width) {
+          font-size: 15px;
+        }
       }
       p:nth-child(2) {
         @extend p:first-child;
@@ -313,6 +377,16 @@
         display: table-cell;
         text-align: left;
         padding-left: 20px;
+        @media screen and (max-width: $narrow-width) {
+          display: block;
+          text-align: center;
+          padding: 0px;
+        }
+        @media screen and (max-width: $medium-width) {
+          display: block;
+          text-align: center;
+          padding: 0px;
+        }
       }
       button {
         display: table-cell;
@@ -468,18 +542,6 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
-    #course_content {
-      padding-top: 40px;
-      #course_object {
-        min-width: 0px;
-        #courseTitle {
-          font-size: 100px;
-        }
-        #courseSubHeader {
-          font-size: 80px;
-        }
-      }
-    }
     .courseContainer .infopart .course_meta_fullfillment {
       font-size: 30px;
     }

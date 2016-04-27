@@ -880,6 +880,12 @@ footer {
 
 #course_content {
   background-color: #efefef; }
+  @media screen and (max-width: 375px) {
+    #course_content {
+      padding: 0px; } }
+  @media screen and (max-width: 768px) {
+    #course_content {
+      padding: 0px; } }
 
 #course_object {
   background-color: #5AA3E8;
@@ -890,6 +896,12 @@ footer {
     width: 50%;
     padding: 10px 20px 10px 20px;
     vertical-align: middle; }
+    @media screen and (max-width: 375px) {
+      #course_object .block, #course_object #courseData, #course_object #courseOfferings {
+        padding: 10px; } }
+    @media screen and (max-width: 768px) {
+      #course_object .block, #course_object #courseData, #course_object #courseOfferings {
+        padding: 10px; } }
   #course_object #courseData p {
     padding: 5px 0px 5px 0px; }
   #course_object #courseData p:first-child, #course_object #courseData .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #course_object #courseData p:nth-child(2) {
@@ -920,9 +932,25 @@ footer {
   .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
     display: table-cell;
     padding: 10px 20px 10px 20px; }
+    @media screen and (max-width: 375px) {
+      .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
+        padding: 0px;
+        display: block; } }
+    @media screen and (max-width: 768px) {
+      .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
+        padding: 0px;
+        display: block; } }
   .courseContainer #courseResources {
     border-right: 1px solid #EBEBEB;
     width: 70%; }
+    @media screen and (max-width: 375px) {
+      .courseContainer #courseResources {
+        display: block;
+        width: 100%; } }
+    @media screen and (max-width: 768px) {
+      .courseContainer #courseResources {
+        display: block;
+        width: 100%; } }
     .courseContainer #courseResources .courseResourcesBlock, .courseContainer #courseResources #description, .courseContainer #courseResources #textbooks, .courseContainer #courseResources #enrollment {
       border-bottom: 1px solid #EBEBEB;
       padding: 10px 0px 10px 0px; }
@@ -968,6 +996,16 @@ footer {
         font-size: 12px; }
   .courseContainer #courseMetaData {
     width: 30%; }
+    @media screen and (max-width: 375px) {
+      .courseContainer #courseMetaData {
+        display: block;
+        width: 100%;
+        text-align: center; } }
+    @media screen and (max-width: 768px) {
+      .courseContainer #courseMetaData {
+        display: block;
+        width: 100%;
+        text-align: center; } }
     .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB; }
@@ -983,6 +1021,12 @@ footer {
       display: table-cell;
       padding-top: 5px;
       padding-right: 10px; }
+      @media screen and (max-width: 375px) {
+        .courseContainer #courseMetaData #metaNumbers div {
+          display: block; } }
+      @media screen and (max-width: 768px) {
+        .courseContainer #courseMetaData #metaNumbers div {
+          display: block; } }
       .courseContainer #courseMetaData #metaNumbers div p {
         display: block; }
     .courseContainer #courseMetaData #fulfillments p {
@@ -1014,6 +1058,12 @@ footer {
     display: table-cell;
     border-right: 1px solid #EBEBEB;
     padding: 15px 0px 15px 0px; }
+    @media screen and (max-width: 375px) {
+      .progressContainer .progressBlocks {
+        display: block; } }
+    @media screen and (max-width: 768px) {
+      .progressContainer .progressBlocks {
+        display: block; } }
     .progressContainer .progressBlocks .progressCanvas {
       width: 120px;
       height: 120px; }
@@ -1039,6 +1089,14 @@ footer {
     display: table-cell;
     border-right: 1px solid #EBEBEB;
     width: 50%; }
+    @media screen and (max-width: 375px) {
+      .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
+        display: block;
+        width: 100%; } }
+    @media screen and (max-width: 768px) {
+      .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
+        display: block;
+        width: 100%; } }
     .dataContainer .dataBlock p:first-child, .dataContainer #gradeDistribution p:first-child, .dataContainer #sectionDistribution p:first-child, .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2) {
       font-family: Semibold;
       font-size: 18px;
@@ -1051,6 +1109,12 @@ footer {
     text-align: center; }
     .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
       display: inline-block; }
+      @media screen and (max-width: 375px) {
+        .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
+          font-size: 15px; } }
+      @media screen and (max-width: 768px) {
+        .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
+          font-size: 15px; } }
     .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2) {
       margin-left: 0px; }
   .dataContainer #gradeDistribution #appendGrades {
@@ -1091,6 +1155,16 @@ footer {
       display: table-cell;
       text-align: left;
       padding-left: 20px; }
+      @media screen and (max-width: 375px) {
+        .dataContainer #sectionDistribution #sectionHeader p {
+          display: block;
+          text-align: center;
+          padding: 0px; } }
+      @media screen and (max-width: 768px) {
+        .dataContainer #sectionDistribution #sectionHeader p {
+          display: block;
+          text-align: center;
+          padding: 0px; } }
     .dataContainer #sectionDistribution #sectionHeader button {
       display: table-cell;
       /* margin: 7px; */
@@ -1175,15 +1249,6 @@ footer {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  #course_content {
-    padding-top: 40px; }
-    #course_content #course_object {
-      min-width: 0px; }
-      #course_content #course_object #courseTitle {
-        font-size: 100px; }
-      #course_content #course_object #courseSubHeader {
-        font-size: 80px; }
-
   .courseContainer .infopart .course_meta_fullfillment {
     font-size: 30px; }
 
