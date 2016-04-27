@@ -37,8 +37,12 @@ body {
   margin: 0 auto;
   z-index: 50;
   padding-top: $header-height;
-  max-width: 1000px;
 }
+
+.main_wide_fixed {
+  max-width: $layout-width;
+}
+
 .center_text {
   text-align: center
 }
