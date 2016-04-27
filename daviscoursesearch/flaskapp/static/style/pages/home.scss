@@ -39,7 +39,8 @@ $banner-height: 500px;
           $search-icon-height: 21px;
           border: none;
           border-radius: 3px;
-          padding: 0 10px;
+          padding: 10px 20px;
+
           input {
             display: inline-block;
             vertical-align: middle;
@@ -52,9 +53,7 @@ $banner-height: 500px;
             margin: 0;
           }
           input[type='text'] {
-            height: 15px;
             width: calc(100% - #{$search-icon-width} - 5px);
-            padding: 20px 20px 20px 10px;
             border: none;
             font-family: Regular;
             font-size: 20px;
