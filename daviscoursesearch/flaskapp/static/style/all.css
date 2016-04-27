@@ -555,56 +555,45 @@ footer {
 #page_index #herobanner {
   background-color: #5AA3E8;
   height: 90vh;
-  text-align: center; }
-  #page_index #herobanner #heropadding {
-    padding-top: 15%; }
-    #page_index #herobanner #heropadding p:first-child, #page_index #herobanner #heropadding .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #page_index #herobanner #heropadding p:nth-child(2) {
-      font-family: LogoBold;
-      color: white;
-      font-size: 50px;
-      padding-bottom: 10px; }
-      @media screen and (min-width: 400px) and (max-width: 580px) {
-        #page_index #herobanner #heropadding p:first-child, #page_index #herobanner #heropadding .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #page_index #herobanner #heropadding p:nth-child(2) {
-          font-size: 30px; } }
-    #page_index #herobanner #heropadding p:nth-child(2) {
-      font-family: Regular;
-      color: white;
-      font-size: 17px;
-      width: 500px;
-      margin: 0 auto;
-      line-height: 1.5em;
-      padding-bottom: 10px; }
-      @media screen and (min-width: 400px) and (max-width: 580px) {
-        #page_index #herobanner #heropadding p:nth-child(2) {
-          font-size: 13px;
-          width: 300px; } }
-    #page_index #herobanner #heropadding #searchform {
-      width: 480px;
-      margin: 0 auto; }
-      @media screen and (min-width: 400px) and (max-width: 580px) {
-        #page_index #herobanner #heropadding #searchform {
-          width: 300px; } }
-      #page_index #herobanner #heropadding #searchform .searchterm input {
+  text-align: center;
+  padding: 15% 10px 0 10px; }
+  #page_index #herobanner h1 {
+    font-family: LogoBold;
+    color: white;
+    font-size: 50px;
+    padding-bottom: 10px; }
+  #page_index #herobanner p {
+    font-family: Regular;
+    color: white;
+    font-size: 17px;
+    margin: 0 auto;
+    line-height: 1.5em;
+    padding-bottom: 10px; }
+  #page_index #herobanner #searchform {
+    max-width: 400px;
+    margin: 0 auto; }
+    #page_index #herobanner #searchform .searchterm {
+      background-color: white;
+      border: none;
+      border-radius: 3px;
+      padding: 0 10px; }
+      #page_index #herobanner #searchform .searchterm input {
+        display: inline-block;
         vertical-align: middle;
-        height: 15px; }
-      #page_index #herobanner #heropadding #searchform .searchterm input[type='image'] {
-        background-color: white;
-        padding: 20px 0px 20px 20px;
-        border-top-left-radius: 3px;
-        border-bottom-left-radius: 3px; }
-      #page_index #herobanner #heropadding #searchform .searchterm input[type='text'] {
-        padding: 20px;
+        box-sizing: border-box; }
+      #page_index #herobanner #searchform .searchterm input[type='submit'] {
+        width: 22px;
+        height: 21px;
+        padding: 0 0 0 5px;
+        margin: 0; }
+      #page_index #herobanner #searchform .searchterm input[type='text'] {
+        height: 15px;
+        width: calc(100% - 22px - 5px);
+        padding: 20px 20px 20px 10px;
         border: none;
-        margin-left: -5px;
-        width: 400px;
         font-family: Regular;
         font-size: 20px;
-        color: #808080;
-        border-top-right-radius: 3px;
-        border-bottom-right-radius: 3px; }
-        @media screen and (min-width: 400px) and (max-width: 580px) {
-          #page_index #herobanner #heropadding #searchform .searchterm input[type='text'] {
-            width: 200px; } }
+        color: #808080; }
 #page_index #featurebanner {
   padding: 20px 0px 20px 0px; }
   #page_index #featurebanner div {
@@ -638,82 +627,6 @@ footer {
 /* Portrait */
 /* Landscape */
 /* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
-/* Portrait and Landscape */
-@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  #page_index #herobanner {
-    background-image: none;
-    background-color: #5AA3E8;
-    height: 100vh; }
-  #page_index #featurebanner {
-    display: none; }
-
-  #createaccountbanner {
-    display: none; }
-
-  .pbanner {
-    text-align: left;
-    width: 1000px; }
-
-  #page_index #herobanner .pbanner #bannerctrleftalign,
-  #page_index #herobanner .pbanner #useractionsctrrightalign {
-    float: none;
-    width: auto;
-    padding-top: 20%;
-    vertical-align: middle; }
-    #page_index #herobanner .pbanner #bannerctrleftalign p,
-    #page_index #herobanner .pbanner #useractionsctrrightalign p {
-      font-size: 80px; }
-    #page_index #herobanner .pbanner #bannerctrleftalign #signuprightalign, #page_index #herobanner .pbanner #bannerctrleftalign #loginrightalign,
-    #page_index #herobanner .pbanner #useractionsctrrightalign #signuprightalign,
-    #page_index #herobanner .pbanner #useractionsctrrightalign #loginrightalign {
-      width: 200px;
-      border-radius: 3px;
-      padding: 15px 15px 15px 15px;
-      font-family: Semibold;
-      font-size: 35px;
-      background-color: white;
-      color: #5AA3E8; }
-
-  #page_index #herobanner .pbanner .header-medium {
-    font-size: 40px;
-    width: 1000px;
-    text-align: left;
-    padding: 20px;
-    font-family: Semibold; }
-
-  #page_index #herobanner .pbanner:nth-child(2) {
-    padding-top: 150px; }
-
-  div.searchterm {
-    width: 1000px; }
-
-  #page_index input[type="text"] {
-    width: 600px;
-    border: none;
-    padding: 30px;
-    font-family: Semibold;
-    font-size: 40px;
-    border-radius: 3px;
-    vertical-align: middle; }
-
-  #page_index #herobanner .searchterm input[type="submit"] {
-    -webkit-appearance: none;
-    background-color: #50E3C2;
-    padding: 30px;
-    margin-left: 0px;
-    vertical-align: middle;
-    margin-top: 0px;
-    font-size: 40px; }
-
-  .hideOnMobile {
-    display: none; } }
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6+ ----------- */
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */

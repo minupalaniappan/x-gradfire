@@ -15,64 +15,54 @@ $banner-height: 500px;
     background-color: $uc-blue;
     height: 90vh;
     text-align: center;
-    #heropadding {
-      padding-top: 15%;
-      p:first-child {
-        font-family: LogoBold;
-        color: white;
-        font-size: 50px;
-        padding-bottom: 10px;
-        @media screen and (min-width: 400px) and (max-width: 580px) {
-          font-size: 30px;
-        }
-      }
-      p:nth-child(2) {
-        font-family: Regular;
-        color: white;
-        font-size: 17px;
-        width: 500px;
-        margin: 0 auto;
-        line-height: 1.5em;
-        padding-bottom: 10px;
-        @media screen and (min-width: 400px) and (max-width: 580px) {
-          font-size: 13px;
-          width: 300px;
-        }
-      }
-      #searchform {
-          width: 480px;
-          @media screen and (min-width: 400px) and (max-width: 580px) {
-            width: 300px;
-          }
-          margin: 0 auto;
-          .searchterm {
-            input {
-              vertical-align: middle;
-              height: 15px;
-            }
-            input[type='image'] {
-              background-color: white;
-              padding: 20px 0px 20px 20px;
-              border-top-left-radius: 3px;
-              border-bottom-left-radius: 3px;
-            }
-            input[type='text'] {
-              padding: 20px;
-              border: none;
-              margin-left: -5px;
-              width: 400px;
-              @media screen and (min-width: 400px) and (max-width: 580px) {
-                width: 200px;
-              }
-              font-family: Regular;
-              font-size: 20px;
-              color: $uc-gray;
-              border-top-right-radius: 3px;
-              border-bottom-right-radius: 3px;
-            }
-          }
-      }
+    padding: 15% 10px 0 10px;
+    h1 {
+      font-family: LogoBold;
+      color: white;
+      font-size: 50px;
+      padding-bottom: 10px;
     }
+    p {
+      font-family: Regular;
+      color: white;
+      font-size: 17px;
+      margin: 0 auto;
+      line-height: 1.5em;
+      padding-bottom: 10px;
+    }
+    #searchform {
+        max-width: 400px;
+        margin: 0 auto;
+        .searchterm {
+          background-color: white;
+          $search-icon-width: 22px;
+          $search-icon-height: 21px;
+          border: none;
+          border-radius: 3px;
+          padding: 0 10px;
+          input {
+            display: inline-block;
+            vertical-align: middle;
+            box-sizing: border-box;
+          }
+          input[type='submit'] {
+            width: $search-icon-width;
+            height: $search-icon-height;
+            padding: 0 0 0 5px;
+            margin: 0;
+          }
+          input[type='text'] {
+            height: 15px;
+            width: calc(100% - #{$search-icon-width} - 5px);
+            padding: 20px 20px 20px 10px;
+            border: none;
+            font-family: Regular;
+            font-size: 20px;
+            color: $uc-gray;
+          }
+        }
+    }
+
   }
   #featurebanner {
     padding: 20px 0px 20px 0px;
@@ -160,132 +150,6 @@ $banner-height: 500px;
   and (min-device-width: 320px)
   and (max-device-width: 568px)
   and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: landscape) {
-
-}
-
-/* ----------- iPhone 6 ----------- */
-
-/* Portrait and Landscape */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2) {
-    #page_index {
-      #herobanner {
-        background-image: none;
-        background-color: $uc-blue;
-        height: 100vh;
-      }
-      #featurebanner {
-        display: none;
-      }
-    }
-    #createaccountbanner {
-      display: none;
-    }
-    .pbanner {
-      text-align: left;
-      width: 1000px;
-    }
-    #page_index #herobanner .pbanner #bannerctrleftalign,
-    #page_index #herobanner .pbanner #useractionsctrrightalign {
-      float: none;
-      width: auto;
-      padding-top: 20%;
-      vertical-align: middle;
-      p {
-        font-size: 80px;
-      }
-      #signuprightalign, #loginrightalign {
-          width: 200px;
-          border-radius: 3px;
-          padding: 15px 15px 15px 15px;
-          font-family: Semibold;
-          font-size: 35px;
-          background-color: white;
-          color: $uc-blue;
-      }
-    }
-    #page_index #herobanner .pbanner .header-medium {
-      font-size: 40px;
-      width: 1000px;
-      text-align: left;
-      padding: 20px;
-      font-family: Semibold;
-    }
-    #page_index #herobanner .pbanner:nth-child(2) {
-      padding-top: 150px;
-    }
-    div.searchterm {
-      width: 1000px;
-    }
-    #page_index input[type="text"] {
-      width: 600px;
-      border: none;
-      padding: 30px;
-      font-family: Semibold;
-      font-size: 40px;
-      border-radius: 3px;
-            vertical-align: middle;
-
-    }
-    #page_index #herobanner .searchterm input[type="submit"] {
-      -webkit-appearance:none;
-      background-color: $uc-green;
-      padding: 30px;
-      margin-left: 0px;
-      vertical-align: middle;
-      margin-top: 0px;
-      font-size: 40px;
-    }
-    .hideOnMobile {
-      display: none;
-    }
-}
-
-/* Portrait */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: portrait) {
-
-}
-
-/* Landscape */
-@media only screen
-  and (min-device-width: 375px)
-  and (max-device-width: 667px)
-  and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: landscape) {
-
-}
-
-/* ----------- iPhone 6+ ----------- */
-
-/* Portrait and Landscape */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3) {
-
-}
-
-/* Portrait */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3)
-  and (orientation: portrait) {
-
-}
-
-/* Landscape */
-@media only screen
-  and (min-device-width: 414px)
-  and (max-device-width: 736px)
-  and (-webkit-min-device-pixel-ratio: 3)
   and (orientation: landscape) {
 
 }

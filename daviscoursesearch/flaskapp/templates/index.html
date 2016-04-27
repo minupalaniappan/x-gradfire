@@ -2,16 +2,14 @@
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' with context %}
 <div id = "herobanner">
-	<div id = "heropadding">
-		<h1>Search UC Davis</h1>
-		<p>Course and professor. Track your progress, and build personalized schedules.</p>
+		<h1>Search UC Davis Classes</h1>
+		<p>See grade distributions and build your schedule around degree progress</p>
 		<form id="searchform" action="/search">
 			<div class = "searchterm">
-				 <input type = "submit" src = '{{ url_for('static',filename='imgs/search.png') }}' class = "text-large" alt = 'Submit'>
+				 <input type="submit" value="" style="background: url(/static/imgs/search.png) no-repeat; background-size: contain; border: solid 0px #000000; ">
 		         <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
 			</div>
 		</form>
-	</div>
 </div>
 <div id = "featurebanner">
 	<div>
@@ -22,7 +20,7 @@
 		</div>
 		<div class = 'ftr'>
 			<a href="">Oral Literacy is one of the least completed GE areas</a>
-			<p>Find the best Oral Literacy classes to fullfil your major or minor requirements. Filter based on classes that fit in your schedule. </p>
+			<p>Find the best Oral Literacy classes to fullfil your major or minor requirements.</p>
 		</div>
 		<div class = 'ftr'>
 			<a href="">NPB 102 filled up in 3 days</a>

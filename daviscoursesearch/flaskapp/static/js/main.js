@@ -140,7 +140,9 @@ var DCS = {
     },
     headerDropdown: function() {
       $('#calendar_dropdown > a').click(function(e) {
-          if(DCS.common.sassVariables && document.documentElement.clientWidth > parseInt(DCS.common.sassVariables['medium-width'])) {
+          // Only show dropdown at size > medium
+          if(DCS.common.sassVariables
+            && document.documentElement.clientWidth > parseInt(DCS.common.sassVariables['medium-width'])) {
             e.stopPropagation();
             $( "#schedule_container" ).toggle();
             return false;
