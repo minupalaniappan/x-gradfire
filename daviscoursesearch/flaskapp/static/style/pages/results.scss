@@ -1,57 +1,61 @@
 #results_content {
+  padding: 0 5px;
   #toggleContent {
     background-color: white;
     border-bottom: 1px solid $uc-sub-light;
+    @media screen and (max-width: $narrow-width) {
+      border: none;
+      padding: 0;
+    }
     padding: 15px 0px 15px 0px;
+    text-align: center;
     .containers {
       display: inline-block;
       vertical-align: middle;
       text-align: center;
       height: 40px;
     }
+    #fwd {
+      text-align: right;
+    }
+
+    #bwd {
+      text-align: left;
+    }
+
     #fwd, #bwd {
       @extend .containers;
       display: inline-block;
       vertical-align: middle;
       position: relative;
-      width: 24.5%;
-      @media screen and (min-width: 607px) and (max-width: 800px) {
-          width: 23.5%;
-      }
-      @media screen and (min-width: 300px) and (max-width: 607px) {
-          width: 21.5%;
-      }
+      line-height: 40px;
+      // width: 24.5%;
+      // @media screen and (min-width: 607px) and (max-width: 800px) {
+      //     width: 23.5%;
+      // }
+      // @media screen and (min-width: 300px) and (max-width: 607px) {
+      //     width: 21.5%;
+      // }
       img {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
+        line-height: 40px;
+        vertical-align: middle;
         width: 15px;
       }
+      //  position: absolute;
+      //  left: 50%;
+      //  top: 50%;
+      //  transform: translate(-50%, -50%);
+      //  width: 15px;
+      // }
       p {
         font-family: Semibold;
         color: $uc-darkest;
-        display: inline-block;
-        vertical-align: middle;
+        display: inline;
         text-align: center;
-        line-height: 40px;
       }
     }
-    #fwd > p {
-      margin-right: 80px;
-      @media screen and (min-width: 300px) and (max-width: 607px) {
-          margin-right: 50px;
-      }
-    }
-    #bwd > p {
-      margin-left: 80px;
-      @media screen and (min-width: 300px) and (max-width: 607px) {
-          margin-left: 50px;
-      }
-    }
-    #content {
+    #termContext {
       @extend .containers;
-      line-height: 40px;
       width: 50%;
       @media screen and (min-width: 600px) and (max-width: 800px) {
           width: 50%;
@@ -75,22 +79,24 @@
       }
     }
     #filters {
-      width: 250px;
+      @extend .clearfix;
       height: 100%;
-      padding-right: 30px;
-      clear: both;
-      @media screen and (max-width: $narrow-width) {
-
+      @media screen and(max-width: $narrow-width) {
+        height: auto;
       }
-      .inlineOnMobile {
-
-        padding: 10px 0px 10px 0px;
-        .filter {
-          padding: 3px 0px 3px 0px;
-          .text-medium {
-            font-size: 15px;
-            color: $uc-dark-header;
-          }
+      clear: both;
+      > div {
+        white-space: nowrap;
+        width: 50%;
+        @media screen and (max-width: $narrow-width) {
+          float: left;
+        }
+      }
+      .filter {
+        padding: 3px 0px 3px 0px;
+        .text-medium {
+          font-size: 15px;
+          color: $uc-dark-header;
         }
       }
       ul {
