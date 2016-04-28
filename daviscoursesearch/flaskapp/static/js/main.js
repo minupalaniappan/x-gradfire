@@ -141,8 +141,7 @@ var DCS = {
     headerDropdown: function() {
       $('#calendar_dropdown > a').click(function(e) {
           // Only show dropdown at size > medium
-          if(DCS.common.sassVariables
-            && document.documentElement.clientWidth > parseInt(DCS.common.sassVariables['medium-width'])) {
+          if(document.documentElement.clientWidth > parseInt(SASS_VARIABLES['medium-width'])) {
             e.stopPropagation();
             $( "#schedule_container" ).toggle();
             return false;
@@ -1233,6 +1232,12 @@ var DCS = {
       viewBtn.className = 'viewBtn';
       progressCard.appendChild(viewBtn);
     },
+    addRowToAreaContainer: function(areaContainer) {
+      var row = document.createElement('div');
+      row.className = 'area_row';
+      areaContainer.appendChild(row);
+      return row;
+    },
     buildProgressCard: function(area, url, areaContainer) {
       var chartOptions = {
           segmentShowStroke : true,
@@ -1289,8 +1294,12 @@ var DCS = {
       card_html += "</div>";
       area_card.innerHTML = card_html;
       this.addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
-      $(areaContainer).append(area_card);
-
+      var areaRows = areaContainer.getElementsByClassName('area_row');
+      var row = areaRows.item(areaRows.length - 1);
+      if(areaContainer.getElementsByClassName('area_card').length % SASS_VARIABLES['profile-card-columns'] == 0) {
+        row = this.addRowToAreaContainer(areaContainer);
+      }
+      $(row).append(area_card);
       var ctx = $("#" + id).get(0).getContext("2d");
       var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
     },
@@ -1321,7 +1330,6 @@ var DCS = {
       this.common.headerDropdown();
       this[active_page]._init();
     }
-    DCS.common.loadSassVariables();
   }
 };
 DCS.start();

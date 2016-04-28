@@ -24,7 +24,7 @@
   }
   #major_row {
     .area_card {
-      @include col(4);
+      @include col(12 / $profile-card-columns);
     }
   }
   #userprofile {
@@ -184,7 +184,9 @@
   .area_container {
     width: 100%;
     display: table;
-    table-layout: fixed;
+    .area_row {
+      display: table-row;
+    }
     .area_card {
       border-bottom: 1px solid $uc-sub-light;
       position: relative;
@@ -192,7 +194,7 @@
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
       vertical-align: middle;
-      @include col(4);
+      @include col(12 / $profile-card-columns);
 
       .subjectCardTitle {
         font-family: Semibold;

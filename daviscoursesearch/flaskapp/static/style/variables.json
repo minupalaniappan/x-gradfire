@@ -22,5 +22,6 @@
     "layout-width": "1000px",
     "header-height": "70px",
     "total-header-height": "$header-height + 10",
-    "page-left-padding": "10px"
+    "page-left-padding": "10px",
+    "profile-card-columns": 3
 }
