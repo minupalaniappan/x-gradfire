@@ -456,7 +456,7 @@ header {
       padding-right: 0px;
       text-align: right;
       cursor: pointer;
-      line-height: 70px; }
+      line-height: 68px; }
       header #header_frame #user_actions .nav_bar {
         display: inline-block;
         position: relative; }
@@ -1551,7 +1551,7 @@ footer {
       width: auto; } }
 
 #page_signup #padded_content, #page_login #padded_content {
-  width: 500px; }
+  max-width: 500px; }
   @media screen and (max-width: 375px) {
     #page_signup #padded_content, #page_login #padded_content {
       width: auto; } }
@@ -1560,6 +1560,7 @@ footer {
       width: auto; } }
 
 #main_form {
+  box-sizing: border-box;
   background-color: white;
   height: auto;
   width: 500px;
@@ -1571,11 +1572,14 @@ footer {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  @media screen and (max-width: 768px) {
+    #main_form {
+      width: 100%; } }
   @media screen and (min-width: 400px) and (max-width: 1038px) {
     #main_form {
       display: block; } }
   #main_form textarea {
-    width: 345px;
+    max-width: 345px;
     margin: 0 auto;
     border: 1px solid #DEDEDE;
     font-family: Regular;
@@ -1683,7 +1687,7 @@ footer {
   background-color: #50E3C2;
   color: white;
   font-family: Semibold;
-  width: 350px; }
+  max-width: 350px; }
 
 /* Portrait and Landscape */
 /* Portrait */
@@ -1815,7 +1819,7 @@ footer {
       #major_form #padded_content {
         width: auto; } }
   #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
-    width: 500px; }
+    max-width: 500px; }
     @media screen and (max-width: 375px) {
       #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
         width: auto; } }
@@ -1823,6 +1827,7 @@ footer {
       #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
         width: auto; } }
   #major_form #main_form {
+    box-sizing: border-box;
     background-color: white;
     height: auto;
     width: 500px;
@@ -1834,11 +1839,14 @@ footer {
     padding: 40px 0px 20px 0px;
     vertical-align: top;
     display: inline-block; }
+    @media screen and (max-width: 768px) {
+      #major_form #main_form {
+        width: 100%; } }
     @media screen and (min-width: 400px) and (max-width: 1038px) {
       #major_form #main_form {
         display: block; } }
     #major_form #main_form textarea {
-      width: 345px;
+      max-width: 345px;
       margin: 0 auto;
       border: 1px solid #DEDEDE;
       font-family: Regular;
@@ -1944,7 +1952,7 @@ footer {
     background-color: #50E3C2;
     color: white;
     font-family: Semibold;
-    width: 350px; }
+    max-width: 350px; }
   @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
     #major_form .header-medium {
       font-size: 55px; }
@@ -2284,7 +2292,7 @@ select.major_select {
       width: auto; } }
 
 #page_signup #padded_content, #page_login #padded_content {
-  width: 500px; }
+  max-width: 500px; }
   @media screen and (max-width: 375px) {
     #page_signup #padded_content, #page_login #padded_content {
       width: auto; } }
@@ -2293,6 +2301,7 @@ select.major_select {
       width: auto; } }
 
 #main_form {
+  box-sizing: border-box;
   background-color: white;
   height: auto;
   width: 500px;
@@ -2304,11 +2313,14 @@ select.major_select {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  @media screen and (max-width: 768px) {
+    #main_form {
+      width: 100%; } }
   @media screen and (min-width: 400px) and (max-width: 1038px) {
     #main_form {
       display: block; } }
   #main_form textarea {
-    width: 345px;
+    max-width: 345px;
     margin: 0 auto;
     border: 1px solid #DEDEDE;
     font-family: Regular;
@@ -2416,7 +2428,7 @@ select.major_select {
   background-color: #50E3C2;
   color: white;
   font-family: Semibold;
-  width: 350px; }
+  max-width: 350px; }
 
 /* Portrait and Landscape */
 /* Portrait */

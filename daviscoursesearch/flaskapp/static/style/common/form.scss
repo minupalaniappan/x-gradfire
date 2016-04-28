@@ -10,7 +10,7 @@
 }
 #page_signup, #page_login {
   #padded_content {
-    width: 500px;
+    max-width: 500px;
     @media screen and (max-width: $narrow-width) {
       width: auto;
     }
@@ -19,11 +19,17 @@
     }
   }
 }
+#page_user_settings {
 
+}
 #main_form {
+  box-sizing: border-box;
   background-color: white;
   height: auto;
   width: 500px;
+  @media screen and (max-width: $medium-width) {
+    width: 100%;
+  }
   margin: 0 auto;
   margin-top: 50px;
   border: 1px solid #DEDEDE;
@@ -36,7 +42,7 @@
     display: block;
   }
   textarea {
-    width: 345px;
+    max-width: 345px;
     margin: 0 auto;
     border: 1px solid #DEDEDE;
     font-family: Regular;
@@ -163,7 +169,7 @@
   background-color: $uc-green;
   color: white;
   font-family: Semibold;
-  width: 350px;
+  max-width: 350px;
 }
 
 /* Portrait and Landscape */

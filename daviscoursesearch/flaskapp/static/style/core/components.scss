@@ -139,7 +139,7 @@ header {
       padding-right: 0px;
       text-align: right;
       cursor: pointer;
-      line-height: $header-height;
+      line-height: $header-height - 2;
       .nav_bar {
         display: inline-block;
         position: relative;

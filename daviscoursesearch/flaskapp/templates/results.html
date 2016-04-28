@@ -90,6 +90,7 @@
 					</div>
 					<div id = 'floatedRight'>
 					{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('Course Number', 'number')] %}
+						<span class="text-medium">Sort by: </span>
 						<select id = 'sortSelect'>
 							{% for display, value in sort_options %}
 								<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
