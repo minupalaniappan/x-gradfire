@@ -204,7 +204,7 @@ def added_courses_for_student(user_id):
     for term, sections in sections_by_term]
   sections_by_term = OrderedDict(sections_by_term)
 
-  return {'sections': sections_by_term, 'json': json.dumps(sections_by_term_stringified).replace("'", "\\'")}
+  return {'sections': sections_by_term, 'json': json.dumps(sections_by_term_stringified).replace("'", "\\'").replace('\\"', '\\\\"')}
 
 def add_course_for_student(user_id, course_id):
   cur = db_conn.cursor()
