@@ -115,6 +115,9 @@
 							{{ '<span class="text-medium badge" style = "color: white; float: right">Major Option</span>'|safe if course['student_major_option'] }}
 							{{ '<span class="text-medium badge" style = "color: white; float: right">GE</span>'|safe if course['student_unsatisfied_ge'] }}
 						</div>
+						<p class="text-medium">
+						Average grade: {{ course['avg_grade_order'] }}
+						</p>
 						<p class = "text-medium unitlabel">
 							{{ course['units_frmt'] }} units
 						</p>

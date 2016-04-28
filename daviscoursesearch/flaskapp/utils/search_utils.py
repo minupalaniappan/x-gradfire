@@ -243,6 +243,13 @@ def add_major_requirements_to_search(course_query, user_id):
       AND sgp.is_complete = false
       AND ARRAY[sgp.ge_area] <@ courses.ge_areas""", user_id),)
 
+def add_average_grade_to_search(course_query):
+  course_query.fields += ("""(select (select letter from courses_grades
+              where grade_order = round(avg_grade_order) limit 1) letter FROM
+                (SELECT (sum(grade_order * count)::float / sum(count)) avg_grade_letter
+                  FROM courses_grades cg
+                  WHERE cg.subject = courses.subject and cg.number = courses.number AND letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
+                as cg(avg_grade_order)) avg_grade_order""",)
 @redis_lru(slice=slice(2))
 @timeit
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
@@ -273,6 +280,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   term = term_for_search(tokens, request_args)
   add_enrollment_aggregates(sql_query, *term)
   sql_query.where_conditions += (('from_transcript = false',),)
+  add_average_grade_to_search(sql_query)
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
