@@ -240,7 +240,7 @@ body {
   z-index: 50;
   padding-top: 70px; }
 
-.main_wide_fixed, #results_content #searchContent, #page_schedule #main {
+.main_wide_fixed, #results_content #searchContent {
   max-width: 1000px; }
 
 .center_text {
@@ -2076,6 +2076,10 @@ select.major_select {
       font-size: 18px;
       float: right;
       padding-right: 10px; }
+      @media screen and (max-width: 800px) {
+        #courseList .classContainer .classContent .courseTitle {
+          float: none;
+          display: block; } }
     #courseList .classContainer .classContent .courseCode {
       font-family: LogoRegular;
       color: #5AA3E8;
@@ -2089,6 +2093,10 @@ select.major_select {
       font-size: 18px;
       float: right;
       padding-right: 10px; }
+      @media screen and (max-width: 800px) {
+        #courseList .classContainer .classContent .courseSection {
+          float: none;
+          display: block; } }
     #courseList .classContainer .classContent .courseLocation {
       font-family: Semibold;
       color: #808080;

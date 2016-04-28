@@ -1,5 +1,4 @@
 #page_schedule #main {
-  @extend .main_wide_fixed;
 }
 
 #courseList {
@@ -30,6 +29,10 @@
         display: inline-block;
         font-size: 18px;
         float: right;
+        @media screen and (max-width: 800px) {
+          float: none;
+          display: block;
+        }
         padding-right: 10px;
       }
       .courseCode {
@@ -45,6 +48,10 @@
         color: $uc-gray;
         font-size: 18px;
         float: right;
+        @media screen and (max-width: 800px) {
+          float: none;
+          display: block;
+        }
         padding-right: 10px;
       }
       .courseLocation {
