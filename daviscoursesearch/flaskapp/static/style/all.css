@@ -755,7 +755,8 @@ footer {
   color: #6E6E6E;
   border-bottom: 1px solid #D1D1D1;
   font-family: Semibold;
-  font-size: 15px; }
+  font-size: 15px;
+  width: 160px; }
 #page_results #filters .text-medium {
   color: #B0B0B0; }
 #page_results #results #results_header {
