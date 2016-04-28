@@ -371,7 +371,7 @@ var DCS = {
           meeting_time.style.color = '#44CF5E';
         }
         var meetingFormat = this.mapMeetingType(meeting['type']);
-        meeting_item.innerText = meetingFormat + ' @ ' + meeting['days'].join(', ');
+        meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
         meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meeting_time.className = 'text-small';
         meeting_item.appendChild(meeting_time);
@@ -561,8 +561,8 @@ var DCS = {
       var instructor = document.createElement('p');
       instructor.textContent = "Taught by: " + teacher;
       var meetingFormatted = this.mapMeetingType(meeting['type']);
-      timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " @ " + cOfMeet['location'];
+      timeSpan.textContent = meetingFormatted + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
       totalMeetings.textContent =  meeting['crn'].length + ' ' + meetingFormatted + (meeting['crn'].length > 1 ? 's' : '');
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
