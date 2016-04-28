@@ -7,9 +7,6 @@
 		<p>{{ instructor['name'] }}</p>
 		<p>Teaching <a href = '/search?q=ecs' style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</p>
 	</div>
-	<div>
-		<button>Email</button>
-	</div>
 </div>
 <div>
 	{% for term, courses in courses_by_term %}

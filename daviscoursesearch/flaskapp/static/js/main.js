@@ -1222,6 +1222,9 @@ var DCS = {
       }
       var courses = areaDetail[1]['courses'];
       if(courses.length == 0) {
+        var spacer = document.createElement('div');
+        spacer.className = 'area_card_spacer';
+        progressCard.appendChild(spacer);
         return;
       }
       viewBtn.addEventListener("click", function() {

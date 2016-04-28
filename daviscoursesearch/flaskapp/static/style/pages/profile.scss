@@ -163,6 +163,10 @@
       width: 100%;
     }
     canvas, .data_section {
+      .area_card_spacer {
+        height: 39px;
+        width: 58px;
+      }
       .viewBtn
       {
         border-radius: 2px;
@@ -193,7 +197,9 @@
       box-sizing: border-box;
       vertical-align: middle;
       @include col(4);
-
+      canvas {
+        max-height: 100px;
+      }
       .subjectCardTitle {
         font-family: Semibold;
         color: black;
