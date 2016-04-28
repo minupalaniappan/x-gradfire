@@ -1454,9 +1454,8 @@ footer {
         padding: 5px; }
   #progress_card .area_container {
     width: 100%;
-    display: table; }
-    #progress_card .area_container .area_row {
-      display: table-row; }
+    display: table;
+    table-layout: fixed; }
     #progress_card .area_container .area_card {
       border-bottom: 1px solid #D1D1D1;
       position: relative;

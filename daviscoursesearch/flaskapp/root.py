@@ -13,7 +13,6 @@ from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 from itertools import chain
-import os.path
 import json
 import urllib.parse
 import math
@@ -75,7 +74,6 @@ def url_toggle_filter(filter_name, default=False):
 
     return request.base_url + '?' + urllib.parse.urlencode(args)
 
-SASS_JSON = open(os.path.join(config.project_root, 'daviscoursesearch/flaskapp/static/style/variables.json'), 'r').read().replace('\n', '')
 def template_context(user_meta=None, term_year=None, term_month=None):
     if term_year and term_month:
         session['term_year'], session['term_month'] = (term_year, int(term_month))
@@ -105,8 +103,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
             'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
-            'current_term': const.CURRENT_TERM,
-            'sass_json': SASS_JSON
+            'current_term': const.CURRENT_TERM
         }
 
 @app.route("/")
