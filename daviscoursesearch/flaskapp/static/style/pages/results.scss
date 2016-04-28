@@ -78,6 +78,7 @@
     #filters {
       @extend .clearfix;
       height: 100%;
+      padding-right: 15px;
       @media screen and(max-width: $narrow-width) {
         height: auto;
       }

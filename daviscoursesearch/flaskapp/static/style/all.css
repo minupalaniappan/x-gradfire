@@ -679,6 +679,7 @@ footer {
           display: block; } }
     #results_content #searchContent #filters {
       height: 100%;
+      padding-right: 15px;
       clear: both; }
       @media screen and (max-width: 375px) {
         #results_content #searchContent #filters {
