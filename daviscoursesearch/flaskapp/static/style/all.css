@@ -1465,14 +1465,11 @@ footer {
       border-right: 1px solid #D1D1D1;
       box-sizing: border-box;
       vertical-align: text-top;
-      height: 400px;
       width: 33.33333%; }
-      @media screen and (min-width: 700px) and (max-width: 1000px) {
-        #progress_card .area_container .area_card {
-          height: 300px; } }
-      @media screen and (min-width: 400px) and (max-width: 699px) {
-        #progress_card .area_container .area_card {
-          height: 250px; } }
+      #progress_card .area_container .area_card canvas {
+        max-height: 150px;
+        height: 50vh;
+        width: 50vw; }
       #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;

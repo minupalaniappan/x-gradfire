@@ -194,16 +194,11 @@
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
       vertical-align: text-top;
-      height: 400px;
-      @media screen and (min-width: 700px) and (max-width: 1000px) {
-        height: 300px;
-      }
-      @media screen and (min-width: 400px) and (max-width: 699px) {
-        height: 250px;
-      }
       @include col(4);
       canvas {
-
+        max-height: 150px;
+        height: 50vh;
+        width: 50vw;
       }
       .subjectCardTitle {
         font-family: Semibold;
