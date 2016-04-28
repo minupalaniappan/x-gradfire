@@ -846,21 +846,12 @@ var DCS = {
         };
         var chart = new google.charts.Line(document.getElementById('chart_div'));
         chart.draw(data, options);
-
-        //create trigger to resizeEnd event
-        $(window).resize(function() {
-            if(this.resizeTO) clearTimeout(this.resizeTO);
-            this.resizeTO = setTimeout(function() {
-                $(this).trigger('resizeEnd');
-            }, 500);
-        });
-
-        //redraw graph when window resize is completed
-        $(window).on('resizeEnd', function() {
-          console.log("hit");
-          chart.draw(data, options);
-        });
       }
+      //create trigger to resizeEnd event
+      $(window).resize(function(){
+        drawChart();
+      });
+
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
