@@ -844,15 +844,8 @@ var DCS = {
           },
           vAxis: {minValue: 0}
         };
-
-
         var chart = new google.charts.Line(document.getElementById('chart_div'));
         chart.draw(data, options);
-        $(window).resize(function(){
-          var container = document.getElementById("chart_div").firstChild;
-          container.style.width = "100%";
-          chart.draw(data, options);
-        });
       }
     },
     patch_css: function() {

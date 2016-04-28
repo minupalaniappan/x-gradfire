@@ -20,12 +20,6 @@
       display: block;
       text-align: center;
     }
-
-  }
-  #major_row {
-    .area_card {
-      @include col(4);
-    }
   }
   #userprofile {
     @extend .studentContainer;
@@ -106,6 +100,14 @@
   section {
     display: block;
   }
+  #topical_breadth, .area_container {
+    border-bottom: 1px solid $uc-light-sub;
+  }
+  #core_literacies {
+    .area_card {
+      border-bottom: 1px solid $uc-light-sub;
+    }
+  }
 }
 
 .dropdownDivider {
@@ -159,10 +161,7 @@
     .not_complete {
         color: #CC2543;
     }
-    canvas {
-      width: 100%;
-    }
-    canvas, .data_section {
+    .data_section {
       .area_card_spacer {
         height: 39px;
         width: 58px;
@@ -190,15 +189,21 @@
     display: table;
     table-layout: fixed;
     .area_card {
-      border-bottom: 1px solid $uc-sub-light;
       position: relative;
       text-align: center;
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
-      vertical-align: middle;
+      vertical-align: text-top;
+      height: 400px;
+      @media screen and (min-width: 700px) and (max-width: 1000px) {
+        height: 300px;
+      }
+      @media screen and (min-width: 400px) and (max-width: 699px) {
+        height: 250px;
+      }
       @include col(4);
       canvas {
-        max-height: 100px;
+
       }
       .subjectCardTitle {
         font-family: Semibold;
