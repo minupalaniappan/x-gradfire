@@ -18,9 +18,10 @@
           {% endif %}
       </div>
     </div>
-    {% if not progress_up_to_date %}
+    {% if true or not progress_up_to_date %}
       <div id = 'uploadTranscript'>
-        <a href = '/transcript_upload'><button>Upload Transcript</button></a>
+        <span class="text-medium">Your progress is out of date!</span>
+        <a href = '/preferences'><button>Update Transcript</button></a>
       </div>
     {% endif %}
   </section>

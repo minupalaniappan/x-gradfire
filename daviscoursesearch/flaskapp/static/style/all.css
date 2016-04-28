@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, #results_content #searchContent #filters:after, #password_update:after {
+.clearfix:after, #results_content #searchContent #filters:after, #password_update:after, .transcript_wrapper:after {
   content: "";
   display: table;
   clear: both; }
@@ -1618,7 +1618,7 @@ footer {
       font-family: Regular;
       font-size: 15px;
       color: #808080; }
-    #main_form .form_row a {
+    #main_form .form_row #forgot_password {
       display: block;
       width: 170px;
       font-family: Semibold;
@@ -1667,20 +1667,6 @@ footer {
     @media screen and (max-width: 768px) {
       #main_form .major_select {
         width: 200px; } }
-
-.transcript_wrapper {
-  margin: 0 auto;
-  padding: 30px 0px 30px 0px; }
-  .transcript_wrapper p {
-    margin: 0 auto;
-    margin-bottom: 10px;
-    width: 400px; }
-  .transcript_wrapper div {
-    float: left;
-    text-align: left; }
-    .transcript_wrapper div textarea {
-      width: 400px;
-      height: 200px; }
 
 .submit {
   -webkit-appearance: none;
@@ -1885,7 +1871,7 @@ footer {
         font-family: Regular;
         font-size: 15px;
         color: #808080; }
-      #major_form #main_form .form_row a {
+      #major_form #main_form .form_row #forgot_password {
         display: block;
         width: 170px;
         font-family: Semibold;
@@ -1934,19 +1920,6 @@ footer {
       @media screen and (max-width: 768px) {
         #major_form #main_form .major_select {
           width: 200px; } }
-  #major_form .transcript_wrapper {
-    margin: 0 auto;
-    padding: 30px 0px 30px 0px; }
-    #major_form .transcript_wrapper p {
-      margin: 0 auto;
-      margin-bottom: 10px;
-      width: 400px; }
-    #major_form .transcript_wrapper div {
-      float: left;
-      text-align: left; }
-      #major_form .transcript_wrapper div textarea {
-        width: 400px;
-        height: 200px; }
   #major_form .submit {
     -webkit-appearance: none;
     -webkit-border-radius: 2px;
@@ -2063,6 +2036,28 @@ select.major_select {
   font-family: Semibold;
   line-height: 1.5em;
   font-size: 12px; }
+
+.transcript_wrapper {
+  margin: 0 auto;
+  padding: 30px 15px; }
+  .transcript_wrapper #transcript_upload {
+    box-sizing: border-box; }
+  .transcript_wrapper p {
+    margin: 0 auto;
+    margin-bottom: 10px;
+    width: 400px; }
+  .transcript_wrapper div {
+    float: left;
+    text-align: left; }
+    .transcript_wrapper div textarea {
+      width: 400px;
+      height: 200px; }
+
+a.visit_oasis {
+  text-align: center;
+  display: inline;
+  color: #5AA3E8;
+  font-family: Semibold; }
 
 #courseList .dayContainer {
   width: 100%;
@@ -2359,7 +2354,7 @@ select.major_select {
       font-family: Regular;
       font-size: 15px;
       color: #808080; }
-    #main_form .form_row a {
+    #main_form .form_row #forgot_password {
       display: block;
       width: 170px;
       font-family: Semibold;
@@ -2408,20 +2403,6 @@ select.major_select {
     @media screen and (max-width: 768px) {
       #main_form .major_select {
         width: 200px; } }
-
-.transcript_wrapper {
-  margin: 0 auto;
-  padding: 30px 0px 30px 0px; }
-  .transcript_wrapper p {
-    margin: 0 auto;
-    margin-bottom: 10px;
-    width: 400px; }
-  .transcript_wrapper div {
-    float: left;
-    text-align: left; }
-    .transcript_wrapper div textarea {
-      width: 400px;
-      height: 200px; }
 
 .submit {
   -webkit-appearance: none;

@@ -16,3 +16,28 @@
 		font-size: 12px;
 	}
 }
+.transcript_wrapper {
+	@extend .clearfix;
+  #transcript_upload {
+  	box-sizing: border-box;
+  }
+  margin: 0 auto;
+
+  padding: 30px 15px;
+  p { margin: 0 auto; margin-bottom: 10px; width: 400px; }
+  div {
+    float: left;
+    text-align: left;
+    textarea {
+      width: 400px;
+      height: 200px;
+    }
+  }
+}
+
+a.visit_oasis {
+	text-align: center;
+	display: inline;
+	color: $uc-blue;
+	font-family: Semibold;
+}

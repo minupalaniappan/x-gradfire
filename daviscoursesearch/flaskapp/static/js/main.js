@@ -591,6 +591,8 @@ var DCS = {
           return ("Lecture");
         case ("L/D"):
           return ("Lab/Discussion");
+        case ("D/L"):
+          return ("Discussion/Lab");
         case ("LAB"):
           return ("Lab");
         case ("WRK"):

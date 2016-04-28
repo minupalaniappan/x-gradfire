@@ -87,7 +87,7 @@
       font-size: 15px;
       color: $uc-gray;
     }
-    a{
+    #forgot_password{
       display: block;
       width: 170px;
       font-family: Semibold;
@@ -149,19 +149,7 @@
     }
   }
 }
-.transcript_wrapper {
-  margin: 0 auto;
-  padding: 30px 0px 30px 0px;
-  p { margin: 0 auto; margin-bottom: 10px; width: 400px; }
-  div {
-    float: left;
-    text-align: left;
-    textarea {
-      width: 400px;
-      height: 200px;
-    }
-  }
-}
+
 .submit {
   -webkit-appearance: none;
   -webkit-border-radius: 2px;
