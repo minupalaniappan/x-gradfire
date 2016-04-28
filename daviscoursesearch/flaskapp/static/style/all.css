@@ -1325,7 +1325,8 @@ footer {
     vertical-align: middle; }
     @media screen and (min-width: 400px) and (max-width: 1185px) {
       #student_summary .studentContainer, #student_summary #userprofile, #student_summary #uploadTranscript {
-        display: block; } }
+        display: block;
+        text-align: center; } }
   #student_summary #major_row .area_card {
     width: 33.33333%; }
   #student_summary #userprofile p {
@@ -1346,8 +1347,8 @@ footer {
   #student_summary #userprofile p:nth-child(2) {
     font-family: Regular;
     font-size: 20px;
-    text-align: left;
-    color: #D1D1D1; }
+    color: #D1D1D1;
+    text-align: left; }
     @media screen and (min-width: 800px) and (max-width: 1185px) {
       #student_summary #userprofile p:nth-child(2) {
         font-size: 15px;
@@ -1390,8 +1391,7 @@ footer {
           text-align: center; } }
 
 #progress_card section {
-  display: block;
-  border-bottom: 1px solid #D1D1D1; }
+  display: block; }
 
 .dropdownDivider {
   padding: 5px 0px 5px 0px;
@@ -1463,8 +1463,6 @@ footer {
       box-sizing: border-box;
       vertical-align: middle;
       width: 33.33333%; }
-      #progress_card .area_container .area_card canvas {
-        max-height: 100px; }
       #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;

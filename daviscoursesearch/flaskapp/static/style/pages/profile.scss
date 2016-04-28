@@ -18,6 +18,7 @@
     vertical-align: middle;
     @media screen and (min-width: 400px) and (max-width: 1185px) {
       display: block;
+      text-align: center;
     }
 
   }
@@ -48,8 +49,9 @@
     p:nth-child(2) {
       font-family: Regular;
       font-size: 20px;
-      text-align: left;
       color: $uc-sub-light;
+      text-align: left;
+
       @media screen and (min-width: 800px) and (max-width: 1185px) {
         font-size: 15px;
         text-align: center;
@@ -103,7 +105,6 @@
 #progress_card {
   section {
     display: block;
-    border-bottom: 1px solid $uc-sub-light;
   }
 }
 
@@ -191,9 +192,6 @@
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
       vertical-align: middle;
-      canvas {
-        max-height: 100px;
-      }
       @include col(4);
 
       .subjectCardTitle {
