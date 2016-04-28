@@ -641,16 +641,12 @@ footer {
         padding: 0; } }
     #results_content #toggleContent .containers, #results_content #toggleContent #fwd, #results_content #toggleContent #bwd, #results_content #toggleContent #termContext {
       display: inline-block;
-      vertical-align: middle;
-      text-align: center;
-      height: 40px; }
+      vertical-align: middle; }
     #results_content #toggleContent #fwd {
       text-align: right; }
     #results_content #toggleContent #bwd {
       text-align: left; }
     #results_content #toggleContent #fwd, #results_content #toggleContent #bwd {
-      display: inline-block;
-      vertical-align: middle;
       position: relative;
       line-height: 40px; }
       #results_content #toggleContent #fwd img, #results_content #toggleContent #bwd img {
@@ -667,10 +663,11 @@ footer {
       @media screen and (min-width: 600px) and (max-width: 800px) {
         #results_content #toggleContent #termContext {
           width: 50%; } }
-      #results_content #toggleContent #termContext span {
+      #results_content #toggleContent #termContext p {
         font-family: Bold;
         color: #282828;
-        font-size: 23px; }
+        font-size: 23px;
+        line-height: 40px; }
   #results_content #searchContent {
     margin: 0 auto;
     padding-top: 20px;

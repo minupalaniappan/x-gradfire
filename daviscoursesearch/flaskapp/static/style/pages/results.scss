@@ -12,8 +12,6 @@
     .containers {
       display: inline-block;
       vertical-align: middle;
-      text-align: center;
-      height: 40px;
     }
     #fwd {
       text-align: right;
@@ -25,8 +23,6 @@
 
     #fwd, #bwd {
       @extend .containers;
-      display: inline-block;
-      vertical-align: middle;
       position: relative;
       line-height: 40px;
       // width: 24.5%;
@@ -60,10 +56,11 @@
       @media screen and (min-width: 600px) and (max-width: 800px) {
           width: 50%;
       }
-      span {
+      p {
         font-family: Bold;
         color: $uc-darkest;
         font-size: 23px;
+        line-height: 40px;
       }
     }
   }
