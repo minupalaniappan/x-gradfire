@@ -6,7 +6,7 @@
       {% if is_admin %}
         <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a></li>
       {% endif %}
-        <a class="mobile_footer_link" href="/logout">Sign out <span>•</span></a>
+        {% if user_meta %} <a class="mobile_footer_link" href="/logout">Sign out <span>•</span></a> {% endif %}
         <a class="mobile_footer_link" href="/preferences">Settings <span>•</span></a>
         <a href="mailto:team@ucdiscourse.com">Contact</a>
         <span>•</span>
