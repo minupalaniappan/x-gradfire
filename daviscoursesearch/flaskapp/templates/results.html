@@ -7,29 +7,8 @@
 {% set page = 'results' %}
 {% set title = request.args.get('q') %}
 {% include 'header.html' %}
-	<section id = 'toggleContent'>
-		<a class="term_nav" href="{{ prev_term_link }}">
-		<div id = 'bwd'>
-			{% if prev_term_link %}
-					<img src="{{ url_for('static',filename='imgs/backward.png') }}" />
-					<p>Back</p>
-			{% endif %}
-		</div>
-		</a>
-		<div id = 'termContext'>
-			{% if next_term_link or prev_term_link %}
-				<p> {{ term_session ~ ' ' ~ term_year }}</p>
-			{% endif %}
-		</div>
-		{% if next_term_link %}
-		<a class="term_nav" href="{{ next_term_link }}">
-			<div id = 'fwd'>
-				<p>Next</p>
-				<img src="{{ url_for('static',filename='imgs/forward.png') }}" />
-			</div>
-		</a>
-		{% endif %}
-	</section>
+{% import 'common/term_navigation.html' as term_nav with context %}
+{{ term_nav.termNavigation(prev_term_link, next_term_link) }}
 	<div id = 'searchContent'>
 		<section id="filters">
 			<div>

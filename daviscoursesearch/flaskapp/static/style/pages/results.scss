@@ -1,69 +1,69 @@
-#results_content {
-  padding: 0 5px;
-  #toggleContent {
-    background-color: white;
-    border-bottom: 1px solid $uc-sub-light;
-    @media screen and (max-width: $narrow-width) {
-      border: none;
-      padding: 0;
-    }
-    padding: 15px 0px 15px 0px;
-    text-align: center;
-    .containers {
-      display: inline-block;
-      vertical-align: middle;
-    }
-    #fwd {
-      text-align: right;
-    }
+#toggleContent {
+  background-color: white;
+  border-bottom: 1px solid $uc-sub-light;
+  @media screen and (max-width: $narrow-width) {
+    border: none;
+    padding: 0;
+  }
+  padding: 15px 0px 15px 0px;
+  text-align: center;
+  .containers {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  #fwd {
+    text-align: right;
+  }
 
-    #bwd {
-      text-align: left;
-    }
+  #bwd {
+    text-align: left;
+  }
 
-    #fwd, #bwd {
-      @extend .containers;
-      position: relative;
+  #fwd, #bwd {
+    @extend .containers;
+    position: relative;
+    line-height: 40px;
+    // width: 24.5%;
+    // @media screen and (min-width: 607px) and (max-width: 800px) {
+    //     width: 23.5%;
+    // }
+    // @media screen and (min-width: 300px) and (max-width: 607px) {
+    //     width: 21.5%;
+    // }
+    img {
       line-height: 40px;
-      // width: 24.5%;
-      // @media screen and (min-width: 607px) and (max-width: 800px) {
-      //     width: 23.5%;
-      // }
-      // @media screen and (min-width: 300px) and (max-width: 607px) {
-      //     width: 21.5%;
-      // }
-      img {
-        line-height: 40px;
-        vertical-align: middle;
-        width: 15px;
-      }
-      //  position: absolute;
-      //  left: 50%;
-      //  top: 50%;
-      //  transform: translate(-50%, -50%);
-      //  width: 15px;
-      // }
-      p {
-        font-family: Semibold;
-        color: $uc-darkest;
-        display: inline;
-        text-align: center;
-      }
+      vertical-align: middle;
+      width: 15px;
     }
-    #termContext {
-      @extend .containers;
-      width: 50%;
-      @media screen and (min-width: 600px) and (max-width: 800px) {
-          width: 50%;
-      }
-      p {
-        font-family: Bold;
-        color: $uc-darkest;
-        font-size: 23px;
-        line-height: 40px;
-      }
+    //  position: absolute;
+    //  left: 50%;
+    //  top: 50%;
+    //  transform: translate(-50%, -50%);
+    //  width: 15px;
+    // }
+    p {
+      font-family: Semibold;
+      color: $uc-darkest;
+      display: inline;
+      text-align: center;
     }
   }
+  #termContext {
+    @extend .containers;
+    width: 50%;
+    @media screen and (min-width: 600px) and (max-width: 800px) {
+        width: 50%;
+    }
+    p {
+      font-family: Bold;
+      color: $uc-darkest;
+      font-size: 23px;
+      line-height: 40px;
+    }
+  }
+}
+#results_content {
+  padding: 0 5px;
   #searchContent {
     @extend .main_wide_fixed;
     margin: 0 auto;

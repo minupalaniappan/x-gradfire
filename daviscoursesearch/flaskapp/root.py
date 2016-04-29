@@ -348,6 +348,7 @@ def search():
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
+
     if term_year and term_month:
         if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
@@ -516,12 +517,26 @@ def paginate_link(page):
     else:
         return request.url + '?page={}'.format(page)
 
+def add_prev_term_to_context(context, term_year, term_month):
+    prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
+    context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
+    context['prev_session_short'] = const.TERM_SESSION_BY_MONTH[prev_term_month]
+
+def add_next_term_to_context(context, term_year, term_month):
+    next_term_year, next_term_month = utils.next_term(term_year, term_month)
+    context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
+    context['next_session_short'] = const.TERM_SESSION_BY_MONTH[next_term_month]
+
 @app.route('/schedule/<int:term_year>/<term_session>')
 @auth_required
 def schedule(term_year, term_session):
     context = template_context()
     term_month = const.TERM_MONTH_BY_SESSION[term_session]
-
+    context['term_session'] = const.PRETTY_SESSION_BY_MONTH[term_month]
+    if (term_year, term_month) < const.MAX_TERM:
+        add_next_term_to_context(context, term_year, term_month)
+    if (term_year, term_month) > const.CURRENT_TERM:
+        add_prev_term_to_context(context, term_year, term_month)
     for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 

@@ -969,9 +969,14 @@ var DCS = {
   schedule: {
     setupScheduleForTerm: function(term) {
       var term_code = DCS.common.termCodeFromArr(term);
+
       var sections = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
         return courses_by_term[0] == term_code;
-      })[1];
+      });
+      if(!sections) {
+        return;
+      }
+      sections = sections[1];
       var courseList = document.getElementById('courseList');
       var meetingsList = [];
       DCS.schedule.added_sections = sections;
@@ -1105,7 +1110,8 @@ var DCS = {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
       var calendarList = this.setupScheduleForTerm(window.TERM);
-      this.sortAndAppendCalendar(calendarList);
+      if(calendarList)
+        this.sortAndAppendCalendar(calendarList);
     }
   },
   profile: {
