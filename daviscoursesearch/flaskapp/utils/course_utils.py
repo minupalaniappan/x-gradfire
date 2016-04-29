@@ -3,6 +3,7 @@ from .db_utils import conn as db_conn
 from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
+from ...common import config
 from ...common import logging
 from flask import url_for
 from datetime import datetime
@@ -11,6 +12,19 @@ from math import ceil
 import re
 import psycopg2
 import sys
+
+def add_average_grade_to_course_query(course_query, term_sensitive=False):
+  subquery_condition = "WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP'"
+  if term_sensitive:
+    subquery_condition += " AND cg.term_year = courses.term_year AND cg.term_month = courses.term_month"
+
+  course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
+  course_query.joins += (('left join lateral', """(select subject, number, avg_grade_order, (select letter from courses_grades
+              where grade_order = round(avg_grade_order) limit 1) letter FROM
+                (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
+                  FROM courses_grades cg
+                  {0} group by cg.subject, cg.number)
+                as cg(subject, number, avg_grade_order)) avg_grade ON true""".format(subquery_condition)),)
 
 def url_for_section(section):
   title = None
@@ -26,15 +40,10 @@ def url_for_section(section):
 
 def get_courses_by_instructor_id(instr_id):
   valid_term_months = ','.join([str(month) for month in const.TERM_SESSION_BY_MONTH.keys()])
-  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
+  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id)],
+    order_by=('term_year, term_month, subject, number, title',))
+  add_average_grade_to_course_query(cq, term_sensitive=True)
   courses = course_query(*cq.sql_and_values())
-  for course in courses:
-    try:
-      grades = grade_stats_for_course(course['subject'], course['number'], course['title'])
-      course['grades'] = next(term for term in grades
-        if term['term_year'] == course['term_year'] and term['term_month'] == course['term_month'])
-    except StopIteration:
-      pass
 
   return courses
 
@@ -148,7 +157,8 @@ def sections_for_query(query, *args, **kwargs):
   except psycopg2.InternalError as e:
     db_conn.rollback()
     cur.execute(query, *args, **kwargs)
-
+  if config.debug:
+    print(cur.query)
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
@@ -179,6 +189,10 @@ def honors_equivalents(subject, number):
   return equivalences
 
 def course_query(query, *args, **kwargs):
+  """
+  For grouping to occur, query must be ordered by
+  term_year, term_month, subject, number, title
+  """
   sections = sections_for_query(query, *args, **kwargs)
 
   sections_by_course = groupby(sections, lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
@@ -419,7 +433,6 @@ def add_enrollment_to_course(course):
   else:
     course['historical_enrollment'] = []
 
-@utils.timeit
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
