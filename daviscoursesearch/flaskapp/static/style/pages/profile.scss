@@ -198,12 +198,11 @@
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
       vertical-align: text-top;
-      @include col(4);
-      min-height: 200px;
+      width: 33.3%;
+      height: 400px;
       canvas {
-        max-height: 150px;
-        width: 45vw;
-        height: 45vh;
+        //width: 45vw;
+        //height: 45vh;
       }
       .subjectCardTitle {
         font-family: Semibold;
