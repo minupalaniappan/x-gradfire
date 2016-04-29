@@ -184,7 +184,7 @@ def instructors_for_query(query):
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
-  area_completion = OrderedDict([(area, False) for area in aggregate_areas])
+  area_completion = OrderedDict([(const.GE_AREA_SHORTNAMES.get(area, area), False) for area in aggregate_areas])
 
   if user_meta:
     cur = db_conn.cursor()
@@ -192,6 +192,7 @@ def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
     relevant_completed_areas = [row[0] for row in cur.fetchall() if row[0] in area_completion]
     for area in relevant_completed_areas:
       area_completion[area] = True
+
 
   return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
 

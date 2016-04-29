@@ -355,6 +355,9 @@ GE_AREAS_BY_CATEGORY = {
 
 GE_AREAS = list(chain(*GE_AREAS_BY_CATEGORY.values()))
 
+GE_AREA_SHORTNAMES = {
+    'American Cultures, Governance & History': 'ACG&H'
+}
 QUERY_TIMEOUT = 15
 
 GE_AREAS_BY_OASIS_ABBRV = OrderedDict([
