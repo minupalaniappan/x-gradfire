@@ -1412,7 +1412,8 @@ footer {
     display: inline-block;
     border-right: 1px solid #D1D1D1; }
     #progress_card .area_card .data_section a {
-      text-decoration: underline; }
+      text-decoration: underline;
+      color: #808080; }
     #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
       font-family: Semibold;
       font-size: 20px;
