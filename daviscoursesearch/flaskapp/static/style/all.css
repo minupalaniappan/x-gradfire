@@ -1132,22 +1132,6 @@ footer {
       display: block;
       border-radius: 2px; }
 
-.selectform select {
-  background-color: #fafafa;
-  padding: 5px 10px 5px 10px;
-  border: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  border-radius: 2px;
-  border: 1px solid #B0B0B0;
-  color: #6E6E6E;
-  font-family: Regular;
-  font-size: 13px; }
-
-.select_form_container {
-  width: 208px; }
-
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
 /* Portrait */
@@ -1673,37 +1657,25 @@ footer {
   font-family: Semibold;
   max-width: 350px; }
 
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6+ ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
+.selectform select {
+  background-color: #fafafa;
+  padding: 5px 10px 5px 10px;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+  border: 1px solid #B0B0B0;
+  color: #6E6E6E;
+  font-family: Regular;
+  font-size: 13px; }
+
+.select_form_container {
+  width: 208px; }
+
 #major_form {
   width: 500px;
-  margin: 0 auto;
-  /* Portrait and Landscape */
-  /* Portrait */
-  /* Landscape */
-  /* ----------- iPhone 5 and 5S ----------- */
-  /* Portrait and Landscape */
-  /* Portrait */
-  /* Landscape */
-  /* ----------- iPhone 6 ----------- */
-  /* Portrait */
-  /* Landscape */
-  /* ----------- iPhone 6+ ----------- */
-  /* Portrait and Landscape */
-  /* Portrait */
-  /* Landscape */ }
+  margin: 0 auto; }
   #major_form #padded_content {
     width: 1010px;
     margin: 0 auto; }
@@ -1835,6 +1807,20 @@ footer {
     color: white;
     font-family: Semibold;
     max-width: 350px; }
+  #major_form .selectform select {
+    background-color: #fafafa;
+    padding: 5px 10px 5px 10px;
+    border: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 2px;
+    border: 1px solid #B0B0B0;
+    color: #6E6E6E;
+    font-family: Regular;
+    font-size: 13px; }
+  #major_form .select_form_container {
+    width: 208px; }
 
 #password_update {
   width: 66.66667%;
@@ -2249,19 +2235,20 @@ h1 {
   font-family: Semibold;
   max-width: 350px; }
 
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 5 and 5S ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6 ----------- */
-/* Portrait */
-/* Landscape */
-/* ----------- iPhone 6+ ----------- */
-/* Portrait and Landscape */
-/* Portrait */
-/* Landscape */
+.selectform select {
+  background-color: #fafafa;
+  padding: 5px 10px 5px 10px;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+  border: 1px solid #B0B0B0;
+  color: #6E6E6E;
+  font-family: Regular;
+  font-size: 13px; }
+
+.select_form_container {
+  width: 208px; }
 
 /*# sourceMappingURL=all.css.map */
