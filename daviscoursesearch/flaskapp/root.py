@@ -32,7 +32,7 @@ def handle_exception(error):
         'user_id': session.get('user_id')
     }
     if config.db_name == 'dcs_dev':
-        slack_log_exception()
+        slack_log_exception(exception_summary)
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
