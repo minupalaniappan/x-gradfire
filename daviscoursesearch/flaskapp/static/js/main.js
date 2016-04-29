@@ -869,6 +869,7 @@ var DCS = {
         $(window).resize(function() {
             chart.draw(data, options);
         });
+      }
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
