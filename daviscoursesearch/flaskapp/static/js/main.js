@@ -816,7 +816,8 @@ var DCS = {
       });
       var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
 
-      var maxSeats = Math.max.apply(null, waitlist_samples);
+      var maxSeats = Math.max.apply(null, waitlist_samples) || Math.max.apply(null, enrollment_counts);
+
       if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
         maxSeats = window.COURSE['total_max_enrollment'];
       }

@@ -226,7 +226,7 @@ class FilterConditions(object):
     def has_grade_data(cls, *args):
       return CourseQuery(where_conditions=[('EXISTS (SELECT 1 FROM courses_grades cg WHERE cg.subject = courses.subject AND cg.number = courses.number AND cg.title = courses.title)',)])
 
-    SORT_FIELDS = ['size', 'avg_grade', 'number']
+    SORT_FIELDS = ['size', 'avg_grade', 'number', 'seats_avail']
     @classmethod
     def sort(cls, field):
       if field not in cls.SORT_FIELDS:
@@ -238,6 +238,9 @@ class FilterConditions(object):
 
       if field == 'number':
         return CourseQuery(order_by=['subject, number'])
+
+      if field == 'seats_avail':
+        return CourseQuery(order_by=['(total_available_seats::float / total_max_enrollment) DESC NULLS LAST'])
 
       return CourseQuery(), [('total_max_enrollment', True)] # order_by=['total_max_enrollment desc nulls last']
 

@@ -282,6 +282,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   add_enrollment_aggregates(sql_query, *term)
   sql_query.where_conditions += (('from_transcript = false',),)
   add_average_grade_to_search(sql_query)
+  print(sql_query.sql_and_values())
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
