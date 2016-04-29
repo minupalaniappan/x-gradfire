@@ -290,6 +290,7 @@
   border-bottom: 1px solid $uc-light-sub;
   display: table;
   .dataBlock {
+    box-sizing: border-box;
     display: table-cell;
     border-right: 1px solid $uc-light-sub;
     width: 50%;
@@ -312,6 +313,7 @@
   }
   #gradeDistribution {
     @extend .dataBlock;
+
     #gradeFormContainer {
       padding: 10px 20px 10px 20px;
       text-align: center;
@@ -370,7 +372,6 @@
   #sectionDistribution {
     @extend .dataBlock;
     #sectionHeader {
-      border-bottom: 1px solid $uc-light-sub;
       margin-left: 0px;
       width: 100%;
       display: table;
