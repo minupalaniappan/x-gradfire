@@ -35,11 +35,12 @@ def slack_log_exception(summary):
     text=json.dumps(summary) + exception_text,
     username='discourse')
 
-def log_js_exception(message, url, linecol):
+def log_js_exception(message, url, linecol, user_id):
     exception_json = json.dumps({
         'message': message,
         'url': url,
-        'linecol': linecol
+        'linecol': linecol,
+        'user_id': user_id
     })
     js_exception_logger.error(exception_json)
     if config.db_name == 'dcs_dev':
