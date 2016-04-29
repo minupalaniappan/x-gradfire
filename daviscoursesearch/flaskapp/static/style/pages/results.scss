@@ -23,24 +23,12 @@
     @extend .containers;
     position: relative;
     line-height: 40px;
-    // width: 24.5%;
-    // @media screen and (min-width: 607px) and (max-width: 800px) {
-    //     width: 23.5%;
-    // }
-    // @media screen and (min-width: 300px) and (max-width: 607px) {
-    //     width: 21.5%;
-    // }
     img {
       line-height: 40px;
       vertical-align: middle;
       width: 15px;
     }
-    //  position: absolute;
-    //  left: 50%;
-    //  top: 50%;
-    //  transform: translate(-50%, -50%);
-    //  width: 15px;
-    // }
+
     p {
       font-family: Semibold;
       color: $uc-darkest;
@@ -102,13 +90,7 @@
         padding-top: 10px;
         li {
           /* push */
-          @media screen and (max-width: $tiny-width) {
-            overflow: hidden;
-          }
           @media screen and (max-width: $narrow-width) {
-            overflow: hidden;
-          }
-          @media screen and (max-width: $medium-width) {
             overflow: hidden;
           }
           padding: 2px 0px 2px 0px;
