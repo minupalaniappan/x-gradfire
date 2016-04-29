@@ -121,7 +121,7 @@
     <div id = 'appendGrades'></div>
   </div>
   {% endif %}
-  <div id = 'sectionDistribution'>
+  <div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
     <div id = 'sectionHeader'>
       <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
       <button id = 'resetButton' style='display: none'>Back</button>
