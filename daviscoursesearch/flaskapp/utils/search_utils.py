@@ -245,12 +245,12 @@ def add_major_requirements_to_search(course_query, user_id):
 
 def add_average_grade_to_search(course_query):
   course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
-  course_query.joins += (('left join', """(select subject, number, avg_grade_order, (select letter from courses_grades
+  course_query.joins += (('left join lateral', """(select subject, number, avg_grade_order, (select letter from courses_grades
               where grade_order = round(avg_grade_order) limit 1) letter FROM
                 (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
                   FROM courses_grades cg
-                  WHERE letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
-                as cg(subject, number, avg_grade_order)) avg_grade ON avg_grade.subject = courses.subject AND avg_grade.number = courses.number """),)
+                  WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
+                as cg(subject, number, avg_grade_order)) avg_grade ON true"""),)
 @redis_lru(slice=slice(2))
 @timeit
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
@@ -282,7 +282,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   add_enrollment_aggregates(sql_query, *term)
   sql_query.where_conditions += (('from_transcript = false',),)
   add_average_grade_to_search(sql_query)
-  print(sql_query.sql_and_values())
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
