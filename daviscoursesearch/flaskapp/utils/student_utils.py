@@ -808,7 +808,7 @@ def student_major_completion(user_id):
 
       major_progress_by_id[major['id']] = progress
     except json.decoder.JSONDecodeError:
-      major_progress_by_id[major['id']] = None
+      pass
 
   return major_progress_by_id
 

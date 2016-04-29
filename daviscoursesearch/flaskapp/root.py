@@ -83,7 +83,6 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
     elif isinstance(session.get('term_month'), str): # Patch 1/30/16
         session['term_month'] = int(session.get('term_month'))
-
     user_id = session.get('user_id', 0)
     added_courses = added_courses_for_student(user_id)
 
