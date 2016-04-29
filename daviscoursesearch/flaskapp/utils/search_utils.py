@@ -245,7 +245,7 @@ def add_major_requirements_to_search(course_query, user_id):
 
 def add_average_grade_to_search(course_query):
   course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
-  course_query.joins += (('join', """(select subject, number, avg_grade_order, (select letter from courses_grades
+  course_query.joins += (('left join', """(select subject, number, avg_grade_order, (select letter from courses_grades
               where grade_order = round(avg_grade_order) limit 1) letter FROM
                 (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
                   FROM courses_grades cg
