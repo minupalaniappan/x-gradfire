@@ -241,24 +241,31 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
   """
   Aggregates course query to class level from section level. Any WHERE conditions in the provided
   course_query are added onto a new JOIN which performs the aggregation.
+  Conditions that refer to an aggregate are preserved in the original course query
   """
-  existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in course_query.where_conditions])
-  existing_values = [condition[1:] for condition in course_query.where_conditions if isinstance(condition, tuple) and len(condition) > 1]
+  where_conditions_non_agg = [condition for condition in course_query.where_conditions if 'courses.' in condition[0]]
+  where_conditions_aggregate = [condition for condition in course_query.where_conditions if condition not in where_conditions_non_agg]
+  existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in where_conditions_non_agg])
+  existing_values = [condition[1:] for condition in where_conditions_non_agg if isinstance(condition, tuple) and len(condition) > 1]
   existing_values = list(chain(*existing_values))
-  print(existing_where_conditions)
+
+  course_query.where_conditions = where_conditions_aggregate
   course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  if any('tsquery' in join[0] for join in course_query.joins):
+    where_conditions_non_agg += ('ts_rank(title_desc_tsv, tsquery) > 1e-20',)
   course_query.joins += (
-    ('JOIN', """(SELECT subject, number, title, term_year, term_month,
+    ('JOIN LATERAL', """(SELECT subject, number, title, term_year, term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE term_year = %s and term_month = %s {} GROUP BY term_year, term_month, subject, number, title) course_agg
+    FROM courses WHERE  term_year = %s and term_month = %s {} GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
       AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), term_year, term_month, *existing_values),)
-  course_query.where_conditions = []
+
+  # Remove all where conditions except aggregates
   if course_query.group_by:
     course_query.group_by += ('total_max_enrollment, total_available_seats, total_waitlist_length',)
 

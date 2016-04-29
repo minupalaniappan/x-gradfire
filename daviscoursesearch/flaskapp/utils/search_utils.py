@@ -59,7 +59,7 @@ def _course_query_for_search(search_query, tokens, instructors):
 
     if unmatched_keywords:
       query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
-      query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
+      query.joins += (('join lateral', "to_tsquery('english', %s) tsquery on true", ' | '.join(unmatched_keywords)),)
       query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
         ts_headline('english', courses.title, tsquery)
         ELSE courses.title END) title_headline""",
@@ -69,9 +69,8 @@ def _course_query_for_search(search_query, tokens, instructors):
       ordering = [('rank', True)] + query.order_by
 
     if not tokens and not subject_candidates:
-      query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
+      query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 0.1',),)
 
-  query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
@@ -248,12 +247,12 @@ def add_major_requirements_to_search(course_query, user_id):
   course_query.joins += (
     ('JOIN', """students ON students.id = %s""", user_id),
     ('LEFT JOIN', """majors_required_courses mrc ON
-      ARRAY[mrc.major_id] <@ students.major_ids AND
+      mrc.major_id =  ANY(students.major_ids) AND
       courses.subject = mrc.subject AND
       courses.number = mrc.number""",),
     ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
       AND sgp.is_complete = false
-      AND ARRAY[sgp.ge_area] <@ courses.ge_areas""", user_id),)
+      AND sgp.ge_area = ANY(courses.ge_areas)""", user_id),)
 
 @redis_lru(slice=slice(2))
 @timeit
@@ -263,7 +262,6 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
     return [], []
 
   tokens = tokenize(query)
-  print(tokens)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   for arg, value in request_args.items():
@@ -280,14 +278,14 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   if sql_query == CourseQuery():
     return []
-  if user_meta:
-    add_major_requirements_to_search(sql_query, user_meta['id'])
   sql_query.order_by += ['total_max_enrollment DESC NULLS LAST', 'subject', 'number', 'title']
 
   term = term_for_search(tokens, request_args)
-  sql_query.where_conditions += (('from_transcript = false',),)
+  sql_query.where_conditions += (('courses.from_transcript = false',),)
   add_average_grade_to_course_query(sql_query)
   add_enrollment_aggregates(sql_query, *term)
+  if user_meta:
+    add_major_requirements_to_search(sql_query, user_meta['id'])
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
