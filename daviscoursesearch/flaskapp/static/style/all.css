@@ -906,13 +906,10 @@ footer {
       .courseContainer #courseResources #enrollment canvas text[text-anchor="middle"] {
         font-size: 12px; }
   .courseContainer #courseMetaData {
-    width: 30%; }
-    @media screen and (max-width: 375px) {
-      .courseContainer #courseMetaData {
-        display: block;
-        text-align: center; } }
+    width: 33.33333%; }
     @media screen and (max-width: 768px) {
       .courseContainer #courseMetaData {
+        width: 100%;
         display: block;
         text-align: center; } }
     .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
@@ -1406,6 +1403,8 @@ footer {
     text-align: center;
     display: inline-block;
     border-right: 1px solid #D1D1D1; }
+    #progress_card .area_card .data_section a {
+      text-decoration: underline; }
     #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
       font-family: Semibold;
       font-size: 20px;
@@ -1414,7 +1413,7 @@ footer {
       @media screen and (min-width: 800px) and (max-width: 1185px) {
         #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 20px; } }
-      @media screen and (min-width: 400px) and (max-width: 799px) {
+      @media screen and (max-width: 375px) {
         #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
           font-size: 15px;
           text-align: center; } }
@@ -1459,13 +1458,10 @@ footer {
       vertical-align: text-top;
       width: 33.33333%;
       min-height: 200px; }
-      @media screen and (max-width: 768px) {
-        #progress_card .area_container .area_card {
-          height: 100px; } }
       #progress_card .area_container .area_card canvas {
         max-height: 150px;
-        width: 50vw;
-        height: 50vh; }
+        width: 45vw;
+        height: 45vh; }
       #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;

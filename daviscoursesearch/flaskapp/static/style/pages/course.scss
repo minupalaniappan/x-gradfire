@@ -163,12 +163,9 @@
   }
   #courseMetaData {
     @extend .courseContainerBlock;
-    width: 30%;
-    @media screen and (max-width: $narrow-width) {
-      display: block;
-      text-align: center;
-    }
+    @include col(4);
     @media screen and (max-width: $medium-width) {
+      width: 100%;
       display: block;
       text-align: center;
     }

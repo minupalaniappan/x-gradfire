@@ -349,11 +349,9 @@ def normalize_section_meetings(section):
   return section
 
 def reduce_enrollment_samples_to_day(enrollment_samples):
-  print(enrollment_samples)
   seen = set()
   last_samples = enrollment_samples[-5:]
   sample_per_day = [seen.add(sample['date']) or sample for sample in enrollment_samples if sample['date'] not in seen]
-  print(len(sample_per_day))
   return sample_per_day + [sample for sample in last_samples if sample not in sample_per_day]
 
 def enrollment_samples_for_course(term_year, term_month, subject, number):
@@ -370,7 +368,7 @@ def enrollment_samples_for_course(term_year, term_month, subject, number):
     'waitlist_length': row[3]} for row in cur.fetchall()]
 
   return enrollment_samples
-  return reduce_enrollment_samples_to_day(enrollment_samples)
+
 def previous_term(term_year, term_month):
   term_month = int(term_month)
   session_numbers = list(const.TERM_SESSION_BY_MONTH.keys())

@@ -130,6 +130,9 @@
     display: inline-block;
     border-right: 1px solid $uc-sub-light;
     .data_section {
+      a {
+        text-decoration: underline;
+      }
       p:first-child {
         font-family: Semibold;
         font-size: 20px;
@@ -138,7 +141,7 @@
         @media screen and (min-width: 800px) and (max-width: 1185px) {
           font-size: 20px;
         }
-        @media screen and (min-width: 400px) and (max-width: 799px) {
+        @media screen and (max-width: $narrow-width) {
           font-size: 15px;
           text-align: center;
         }
@@ -196,13 +199,10 @@
       vertical-align: text-top;
       @include col(4);
       min-height: 200px;
-      @media screen and (max-width: $medium-width) {
-        height: 100px;
-      }
       canvas {
         max-height: 150px;
-        width: 50vw;
-        height: 50vh;
+        width: 45vw;
+        height: 45vh;
       }
       .subjectCardTitle {
         font-family: Semibold;

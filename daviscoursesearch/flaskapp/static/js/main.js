@@ -816,9 +816,9 @@ var DCS = {
       });
       var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
 
-      var peak_enrollment = Math.max.apply(null, enrollment_counts);
-      if(peak_enrollment < window.COURSE['total_max_enrollment']) {
-        peak_enrollment = window.COURSE['total_max_enrollment'];
+      var maxSeats = Math.max.apply(null, waitlist_samples);
+      if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
+        maxSeats = window.COURSE['total_max_enrollment'];
       }
 
       var dataSet = [['Day', 'Seats', 'Max']];
@@ -840,24 +840,29 @@ var DCS = {
           ticks.push(times_formatted[i]);
         }
       }
-      console.log(ticks);
 
       google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
       function drawChart() {
         var data = google.visualization.arrayToDataTable(dataSet);
         var options = {
+          series: {
+            2: {
+              enableInteractivity: false,
+              tooltip: 'none'
+            }
+          },
           hAxis: {
-            title: 'Day',
             textStyle: {
               color: '#333',
               fontSize: 10
             },
             gridlines: {
               count: 10
-            }
+            },
           },
-          vAxis: {minValue: 0}
+          vAxis: {viewWindow: {min: 0, max: maxSeats + 1}},
+          legend: 'top'
         };
         var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
         chart.draw(data, options);
