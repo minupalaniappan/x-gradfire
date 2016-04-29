@@ -239,6 +239,9 @@ body {
   margin: 0 auto;
   z-index: 50;
   padding-top: 70px; }
+  @media screen and (max-width: 375px) {
+    #main {
+      overflow-x: hidden; } }
 
 .main_wide_fixed, #results_content #searchContent {
   max-width: 1000px; }
@@ -997,6 +1000,7 @@ footer {
   border-bottom: 1px solid #EBEBEB;
   display: table; }
   .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
+    box-sizing: border-box;
     display: table-cell;
     border-right: 1px solid #EBEBEB;
     width: 50%; }
@@ -1058,7 +1062,6 @@ footer {
       border-right: none;
       border-left: none; }
   .dataContainer #sectionDistribution #sectionHeader {
-    border-bottom: 1px solid #EBEBEB;
     margin-left: 0px;
     width: 100%;
     display: table; }
