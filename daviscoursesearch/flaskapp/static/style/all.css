@@ -1464,7 +1464,11 @@ footer {
       box-sizing: border-box;
       vertical-align: text-top;
       width: 33.3%;
-      height: 400px; }
+      min-height: 200px; }
+      #progress_card .area_container .area_card canvas {
+        max-height: 150px;
+        width: 45vw;
+        height: 45vh; }
       #progress_card .area_container .area_card .subjectCardTitle {
         font-family: Semibold;
         color: black;
