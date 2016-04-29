@@ -203,7 +203,6 @@ def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
     for area in relevant_completed_areas:
       area_completion[area] = True
 
-
   return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
 
 def _course_query_for_instructors(instructors):
