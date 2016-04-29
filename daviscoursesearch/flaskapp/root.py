@@ -470,7 +470,7 @@ def log_error():
     err_message = request.form['message']
     url = request.form['url']
     linecol = request.form['linecol']
-    log_js_exception(err_message, url, linecol)
+    log_js_exception(err_message, url, linecol, session.get('user_id'))
     return '1'
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
