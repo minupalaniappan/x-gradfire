@@ -998,13 +998,11 @@ var DCS = {
               newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]].push(newMeetingsList[dayGroup][p]);
             }
           }
+          delete newMeetingsList[dayGroup];
         }
       }
       for (dayGroup in newMeetingsList) {
-        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], function(item){
-          return newMeetingsList[dayGroup]['start_time_minutes'];
-        });
-        newMeetingsList[dayGroup].reverse();
+        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], 'start_time_minutes');
       }
       return (newMeetingsList);
 
