@@ -1,0 +1,25 @@
+{% macro termNavigation(prev_term_link = None, next_term_link = None) %}
+<section id = 'toggleContent'>
+            {% if prev_term_link %}
+        <a class="term_nav" href="{{ prev_term_link }}">
+        <div id = 'bwd'>
+                    <img src="{{ url_for('static',filename='imgs/backward.png') }}" />
+                    <p>Back</p>
+        </div>
+        </a>
+            {% endif %}
+        <div id = 'termContext'>
+            {% if next_term_link or prev_term_link %}
+                <p> {{ term_session ~ ' ' ~ term_year }}</p>
+            {% endif %}
+        </div>
+        {% if next_term_link %}
+        <a class="term_nav" href="{{ next_term_link }}">
+            <div id = 'fwd'>
+                <p>Next</p>
+                <img src="{{ url_for('static',filename='imgs/forward.png') }}" />
+            </div>
+        </a>
+        {% endif %}
+    </section>
+{% endmacro %}
