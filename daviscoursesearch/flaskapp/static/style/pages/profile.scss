@@ -20,12 +20,6 @@
       display: block;
       text-align: center;
     }
-
-  }
-  #major_row {
-    .area_card {
-      @include col(4);
-    }
   }
   #userprofile {
     @extend .studentContainer;
@@ -106,6 +100,14 @@
   section {
     display: block;
   }
+  #topical_breadth, .area_container {
+    border-bottom: 1px solid $uc-light-sub;
+  }
+  #core_literacies {
+    .area_card {
+      border-bottom: 1px solid $uc-light-sub;
+    }
+  }
 }
 
 .dropdownDivider {
@@ -128,6 +130,10 @@
     display: inline-block;
     border-right: 1px solid $uc-sub-light;
     .data_section {
+      a {
+        text-decoration: underline;
+        color: $uc-gray;
+      }
       p:first-child {
         font-family: Semibold;
         font-size: 20px;
@@ -136,7 +142,7 @@
         @media screen and (min-width: 800px) and (max-width: 1185px) {
           font-size: 20px;
         }
-        @media screen and (min-width: 400px) and (max-width: 799px) {
+        @media screen and (max-width: $narrow-width) {
           font-size: 15px;
           text-align: center;
         }
@@ -159,10 +165,7 @@
     .not_complete {
         color: #CC2543;
     }
-    canvas {
-      width: 100%;
-    }
-    canvas, .data_section {
+    .data_section {
       .area_card_spacer {
         height: 39px;
         width: 58px;
@@ -190,15 +193,17 @@
     display: table;
     table-layout: fixed;
     .area_card {
-      border-bottom: 1px solid $uc-sub-light;
       position: relative;
       text-align: center;
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
-      vertical-align: middle;
+      vertical-align: text-top;
       @include col(4);
+      min-height: 200px;
       canvas {
-        max-height: 100px;
+        max-height: 150px;
+        width: 45vw;
+        height: 45vh;
       }
       .subjectCardTitle {
         font-family: Semibold;

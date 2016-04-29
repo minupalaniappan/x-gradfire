@@ -7,6 +7,10 @@
     padding: 0px;
   }
 }
+#chart_div {
+  height: 300px;
+  width: 100%;
+}
 #course_object {
   background-color: $uc-blue;
   display: table;
@@ -60,6 +64,7 @@
   width: 100%;
   border-bottom: 1px solid $uc-light-sub;
   display: table;
+  table-layout: fixed;
   .courseContainerBlock {
     display: table-cell;
     padding: 10px 20px 10px 20px;
@@ -75,20 +80,19 @@
   #courseResources {
     @media screen and (max-width: $narrow-width) {
       display: block;
-      width: auto;
+
       padding: 10px 0px 10px 10px;
     }
     @media screen and (max-width: $medium-width) {
       display: block;
-      width: auto;
+
       padding: 10px 0px 10px 10px;
     }
     @extend .courseContainerBlock;
     border-right: 1px solid $uc-light-sub;
-    width: 70%;
     .courseResourcesBlock {
       border-bottom: 1px solid $uc-light-sub;
-      width: auto;
+
     }
     .titleFonts {
       font-family: Semibold;
@@ -159,15 +163,10 @@
   }
   #courseMetaData {
     @extend .courseContainerBlock;
-    width: 30%;
-    @media screen and (max-width: $narrow-width) {
-      display: block;
-      width: auto;
-      text-align: center;
-    }
+    @include col(4);
     @media screen and (max-width: $medium-width) {
+      width: 100%;
       display: block;
-      width: auto;
       text-align: center;
     }
     .courseMetaDataBlock {
@@ -550,7 +549,6 @@
     .courseContainer {
       .infopart {
         display: block;
-        width: auto;
         text-align: center;
         padding: 0px;
         #course-meta-details {
@@ -565,26 +563,26 @@
       }
       #grades, #enrollment {
         display: block;
-        width: auto;
+
       }
     }
     .sectionwidthwrapper {
       min-width: 0px;
-      width: auto;
+
     }
     canvas#display_grade_spread {
-      width: auto;
+
       height: auto;
     }
     #grades .canvas_map {
-      width: auto;
+
     }
     .headerForData {
       font-size: 35px;
       display: block;
     }
     #grades #select_teacher_per_term_data, #grades #per_term_data {
-      width: auto;
+
       display: block;
     }
     #grades .selectform {
@@ -609,7 +607,7 @@
       width: 100%;
     }
     #course_sections .threectable {
-      width: auto;
+
       display: block;
       height: auto;
     }
@@ -627,13 +625,13 @@
         }
         ul {
           li {
-            width: auto;
+
             display: block;
           }
         }
     }
     li.text-medium {
-      width: auto;
+
     }
     .inline-text {
       display: block;

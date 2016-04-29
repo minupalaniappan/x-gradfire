@@ -295,7 +295,7 @@ def grade_stats_for_course(subject, number, title):
       ('instructor', row[2]),
       ('letters', row[3]),
       ('counts', row[4]),
-      ('distributions', [100 * count / sum(row[4]) for count in row[4]]),
+      ('distributions', [float(100 * count / sum(row[4])) for count in row[4]]),
       ('avg_letter_grade', average_grade(row[3], row[4]))
       ])
     for row in rows]
@@ -348,6 +348,18 @@ def normalize_section_meetings(section):
   section['meetings_sorted_time'] = sorted(section['meetings'], key=lambda meeting: meeting['start_time_minutes'])
   return section
 
+MAX_SAMPLES = 50
+def reduce_enrollment_samples_to_day(enrollment_samples):
+  seen = set()
+  step = int(len(enrollment_samples) / MAX_SAMPLES)
+  if step < 1:
+    return enrollment_samples
+  reduced_samples = enrollment_samples[0::step]
+  return reduced_samples + [sample for sample in enrollment_samples[-5:] if sample not in reduced_samples]
+  # last_samples = enrollment_samples[-5:]
+  # sample_per_day = [seen.add(sample['date']) or sample for sample in enrollment_samples if sample['date'] not in seen]
+  # return sample_per_day + [sample for sample in last_samples if sample not in sample_per_day]
+
 def enrollment_samples_for_course(term_year, term_month, subject, number):
   cur = db_conn.cursor()
 
@@ -355,11 +367,13 @@ def enrollment_samples_for_course(term_year, term_month, subject, number):
     WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
     ORDER BY timestamp ASC""",
     (term_year, term_month, subject, number))
-
-  return [{'timestamp': row[0],
+  enrollment_samples = [{'timestamp': row[0],
+    'date': datetime.fromtimestamp(row[0]).strftime('%m-%d'),
     'available_seats': row[1],
     'enrolled_seats': row[2],
     'waitlist_length': row[3]} for row in cur.fetchall()]
+
+  return reduce_enrollment_samples_to_day(enrollment_samples)
 
 def previous_term(term_year, term_month):
   term_month = int(term_month)

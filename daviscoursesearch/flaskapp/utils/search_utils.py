@@ -244,12 +244,13 @@ def add_major_requirements_to_search(course_query, user_id):
       AND ARRAY[sgp.ge_area] <@ courses.ge_areas""", user_id),)
 
 def add_average_grade_to_search(course_query):
-  course_query.fields += ("""(select (select letter from courses_grades
+  course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
+  course_query.joins += (('join', """(select subject, number, avg_grade_order, (select letter from courses_grades
               where grade_order = round(avg_grade_order) limit 1) letter FROM
-                (SELECT (sum(grade_order * count)::float / sum(count)) avg_grade_letter
+                (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
                   FROM courses_grades cg
-                  WHERE cg.subject = courses.subject and cg.number = courses.number AND letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
-                as cg(avg_grade_order)) avg_grade_order""",)
+                  WHERE letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
+                as cg(subject, number, avg_grade_order)) avg_grade ON avg_grade.subject = courses.subject AND avg_grade.number = courses.number """),)
 @redis_lru(slice=slice(2))
 @timeit
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):

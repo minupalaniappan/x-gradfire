@@ -371,7 +371,7 @@ var DCS = {
           meeting_time.style.color = '#44CF5E';
         }
         var meetingFormat = this.mapMeetingType(meeting['type']);
-        meeting_item.innerText = meetingFormat + ' @ ' + meeting['days'].join(', ');
+        meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
         meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
         meeting_time.className = 'text-small';
         meeting_item.appendChild(meeting_time);
@@ -561,8 +561,8 @@ var DCS = {
       var instructor = document.createElement('p');
       instructor.textContent = "Taught by: " + teacher;
       var meetingFormatted = this.mapMeetingType(meeting['type']);
-      timeSpan.textContent = meetingFormatted + " @ " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " @ " + cOfMeet['location'];
+      timeSpan.textContent = meetingFormatted + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
       totalMeetings.textContent =  meeting['crn'].length + ' ' + meetingFormatted + (meeting['crn'].length > 1 ? 's' : '');
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
@@ -801,8 +801,7 @@ var DCS = {
         }
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
-        var date = new Date(enrollment['timestamp'] * 1000);
-        return [date.getMonth() + 1, date.getDate(), date.getFullYear().toString().slice(2)].join('/');
+        return new Date(enrollment['timestamp'] * 1000);
       });
 
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
@@ -817,9 +816,9 @@ var DCS = {
       });
       var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
 
-      var peak_enrollment = Math.max.apply(null, enrollment_counts);
-      if(peak_enrollment < window.COURSE['total_max_enrollment']) {
-        peak_enrollment = window.COURSE['total_max_enrollment'];
+      var maxSeats = Math.max.apply(null, waitlist_samples);
+      if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
+        maxSeats = window.COURSE['total_max_enrollment'];
       }
 
       var dataSet = [['Day', 'Seats', 'Max']];
@@ -834,26 +833,41 @@ var DCS = {
         dataSet.push(sample);
       }
 
+      var step = parseInt(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
+      var ticks = [];
+      for(var i = 0; i < times_formatted.length; i++) {
+        if(i % step == 0) {
+          ticks.push(times_formatted[i]);
+        }
+      }
+
       google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
       function drawChart() {
         var data = google.visualization.arrayToDataTable(dataSet);
         var options = {
-          hAxis: {title: 'Day',  textStyle: {
-              color: '#333',
-              fontSize: 10
+          series: {
+            2: {
+              enableInteractivity: false,
+              tooltip: 'none'
             }
           },
-          vAxis: {minValue: 0}
+          hAxis: {
+            textStyle: {
+              color: '#333',
+              fontSize: 10
+            },
+            gridlines: {
+              count: 10
+            },
+          },
+          vAxis: {viewWindow: {min: 0, max: maxSeats + 1}},
+          legend: 'top'
         };
-
-
-        var chart = new google.charts.Line(document.getElementById('chart_div'));
+        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
         chart.draw(data, options);
-        $(window).resize(function(){
-          var container = document.getElementById("chart_div").firstChild;
-          container.style.width = "100%";
-          chart.draw(data, options);
+        $(window).resize(function() {
+            chart.draw(data, options);
         });
       }
     },
@@ -954,9 +968,14 @@ var DCS = {
   schedule: {
     setupScheduleForTerm: function(term) {
       var term_code = DCS.common.termCodeFromArr(term);
+
       var sections = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
         return courses_by_term[0] == term_code;
-      })[1];
+      });
+      if(!sections) {
+        return;
+      }
+      sections = sections[1];
       var courseList = document.getElementById('courseList');
       var meetingsList = [];
       DCS.schedule.added_sections = sections;
@@ -983,13 +1002,11 @@ var DCS = {
               newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]].push(newMeetingsList[dayGroup][p]);
             }
           }
+          delete newMeetingsList[dayGroup];
         }
       }
       for (dayGroup in newMeetingsList) {
-        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], function(item){
-          return newMeetingsList[dayGroup]['start_time_minutes'];
-        });
-        newMeetingsList[dayGroup].reverse();
+        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], 'start_time_minutes');
       }
       return (newMeetingsList);
 
@@ -1092,7 +1109,8 @@ var DCS = {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
       var calendarList = this.setupScheduleForTerm(window.TERM);
-      this.sortAndAppendCalendar(calendarList);
+      if(calendarList)
+        this.sortAndAppendCalendar(calendarList);
     }
   },
   profile: {

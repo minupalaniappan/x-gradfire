@@ -1,6 +1,8 @@
-#page_schedule #main {
+h1 {
+  text-align: center;
+  font-family: Semibold;
+  font-size: 25px;
 }
-
 #courseList {
   .dayContainer {
     width: 100%;
@@ -10,7 +12,7 @@
     p {
       font-family: LogoRegular;
       color: $uc-darkest;
-      font-size: 25px;
+      font-size: 20px;
       text-align: center;
     }
   }

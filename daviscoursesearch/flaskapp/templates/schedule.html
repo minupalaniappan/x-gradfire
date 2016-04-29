@@ -20,6 +20,9 @@
         $('.document_wrapper').remove();
     }
   </script>
+  {% import 'common/term_navigation.html' as term_nav with context %}
+  {{ term_nav.termNavigation('/' ~ '/'.join(['schedule', schedule_term[0] | string, prev_session_short]) if prev_session,
+    '/' ~ '/'.join(['schedule', schedule_term[0] | string, next_session_short]) if next_session) }}
 <div id = "courseList">
 
 </div>
