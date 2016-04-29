@@ -274,7 +274,13 @@ def average_grade_from_avg_order(avg_order):
     if order > avg_order)
 
 def average_grade(letters, counts):
-  letters = [letter for letter in letters if letter != 'Y']
+  try:
+    y_idx = letters.index('Y')
+    letters = letters[:y_idx] + letters[y_idx +1:]
+    counts = counts[:y_idx] + counts[y_idx+1:]
+  except ValueError:
+    pass
+
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
     for idx, letter in enumerate(letters)])
   letter_orders = list(letter_orders)
