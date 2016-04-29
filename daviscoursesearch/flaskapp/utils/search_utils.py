@@ -1,5 +1,5 @@
 from ...common import constants as const
-from ...common.tokenizer import tokenize
+from ...common.tokenizer import tokenize, match_course_number
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
 from .course_utils import course_query, add_enrollment_aggregates, add_average_grade_to_course_query
 from .db_utils import conn as db_conn
@@ -19,6 +19,13 @@ logger.setLevel(logging.DEBUG)
 log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
+
+def _course_number_token_from_keywords(keywords):
+  tokens = [match_course_number(kw, starting_with_subject=False) for kw in keywords]
+  try:
+    return next(token for token in tokens if token)
+  except StopIteration:
+    return None
 
 def _course_query_for_search(search_query, tokens, instructors):
   """
@@ -45,6 +52,10 @@ def _course_query_for_search(search_query, tokens, instructors):
           fields=(('subjects.subject_rank subject_rank'),),
           joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
         ordering.append(('subject_rank', False)) # (key, reverse)
+
+        course_number = _course_number_token_from_keywords(unmatched_keywords)
+        if course_number:
+          tokens.append(course_number)
 
     if unmatched_keywords:
       query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
@@ -252,6 +263,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
     return [], []
 
   tokens = tokenize(query)
+  print(tokens)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   for arg, value in request_args.items():
