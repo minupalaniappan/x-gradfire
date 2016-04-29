@@ -2058,6 +2058,11 @@ a.visit_oasis {
   color: #5AA3E8;
   font-family: Semibold; }
 
+h1 {
+  text-align: center;
+  font-family: Semibold;
+  font-size: 25px; }
+
 #courseList .dayContainer {
   width: 100%;
   padding: 15px 0px 15px 0px;
@@ -2066,7 +2071,7 @@ a.visit_oasis {
   #courseList .dayContainer p {
     font-family: LogoRegular;
     color: #282828;
-    font-size: 25px;
+    font-size: 20px;
     text-align: center; }
 #courseList .classContainer {
   width: 100%;

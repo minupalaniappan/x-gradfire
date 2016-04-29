@@ -539,7 +539,7 @@ def schedule(term_year, term_session):
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
 
-    return render_template('schedule.html', days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
+    return render_template('schedule.html', term_session_pretty=const.PRETTY_SESSION_BY_MONTH, days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
 def sitemap():
