@@ -39,8 +39,6 @@
     <a id="also_offered" class="text-small" href="{{ course['latest_offering']['url'] }}" title="{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ course['latest_offering']['session'] ~ ' ' ~ course['latest_offering']['term_year'] }}">
         <button>Offered {{ course['latest_offering']['session'] }}</button>
     </a>
-  {% else %}
-    <button style = 'background-color: #FF4F4F'>Not Offered</button>
   {% endif %}
   </div>
 </div>
@@ -50,7 +48,18 @@
       <p>Description</p>
       <p>{{ course['description'] }}</p>
     </div>
-
+    <div id = 'enrollment'>
+          <p>Enrollment</p>
+          {% if course['live_enrollment'] or course['historical_enrollment'] %}
+            <section id="enrollment">
+              <div id="chart_div"></div>
+            </section>
+          {% else %}
+            <section id="enrollment">
+                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
+        </section>
+      {% endif %}
+    </div>
   </div>
   <div id = 'courseMetaData'>
     <div id = 'quarter'>

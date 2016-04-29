@@ -195,10 +195,14 @@
       box-sizing: border-box;
       vertical-align: text-top;
       @include col(4);
+      min-height: 200px;
+      @media screen and (max-width: $medium-width) {
+        height: 100px;
+      }
       canvas {
         max-height: 150px;
-        height: 50vh;
         width: 50vw;
+        height: 50vh;
       }
       .subjectCardTitle {
         font-family: Semibold;

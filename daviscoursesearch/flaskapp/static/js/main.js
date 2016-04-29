@@ -801,8 +801,7 @@ var DCS = {
         }
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
-        var date = new Date(enrollment['timestamp'] * 1000);
-        return [date.getMonth() + 1, date.getDate(), date.getFullYear().toString().slice(2)].join('/');
+        return new Date(enrollment['timestamp'] * 1000);
       });
 
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
@@ -834,26 +833,37 @@ var DCS = {
         dataSet.push(sample);
       }
 
+      var step = parseInt(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
+      var ticks = [];
+      for(var i = 0; i < times_formatted.length; i++) {
+        if(i % step == 0) {
+          ticks.push(times_formatted[i]);
+        }
+      }
+      console.log(ticks);
+
       google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
       function drawChart() {
         var data = google.visualization.arrayToDataTable(dataSet);
         var options = {
-          hAxis: {title: 'Day',  textStyle: {
+          hAxis: {
+            title: 'Day',
+            textStyle: {
               color: '#333',
               fontSize: 10
+            },
+            gridlines: {
+              count: 10
             }
           },
           vAxis: {minValue: 0}
         };
-        var chart = new google.charts.Line(document.getElementById('chart_div'));
+        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
         chart.draw(data, options);
-      }
-      //create trigger to resizeEnd event
-      $(window).resize(function(){
-        drawChart();
-      });
-
+        $(window).resize(function() {
+            chart.draw(data, options);
+        });
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
@@ -866,6 +876,7 @@ var DCS = {
       this.loadSectionsDriver();
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
+      this.setupEnrollment();
       this.initialpopulateTeacher();
       var resetButton = document.getElementById('resetButton');
       resetButton.addEventListener("click", function() {

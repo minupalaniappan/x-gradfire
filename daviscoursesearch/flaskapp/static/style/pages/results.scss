@@ -79,8 +79,9 @@
       @extend .clearfix;
       height: 100%;
       padding-right: 15px;
-      @media screen and(max-width: $narrow-width) {
+      @media screen and (max-width: $narrow-width) {
         height: auto;
+        padding-right: 0;
       }
       clear: both;
       > div {
@@ -101,6 +102,7 @@
         padding-top: 10px;
         li {
           /* push */
+          overflow: hidden;
           padding: 2px 0px 2px 0px;
         }
       }
@@ -117,7 +119,7 @@
         height: 30px;
         display: inline-block;
         #sortSelect {
-          width: 150px;
+          max-width: 150px;
           height: 35px;
           background-color: $uc-light-sub;
           border: 1px solid $uc-sub-light;
@@ -128,6 +130,9 @@
         vertical-align: middle;
       }
       #floatedRight {
+        @media screen and (max-width: $tiny-width) {
+          float: none;
+        }
         float: right;
       }
     }
