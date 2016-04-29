@@ -102,7 +102,15 @@
         padding-top: 10px;
         li {
           /* push */
-          overflow: hidden;
+          @media screen and (max-width: $tiny-width) {
+            overflow: hidden;
+          }
+          @media screen and (max-width: $narrow-width) {
+            overflow: hidden;
+          }
+          @media screen and (max-width: $medium-width) {
+            overflow: hidden;
+          }
           padding: 2px 0px 2px 0px;
         }
       }

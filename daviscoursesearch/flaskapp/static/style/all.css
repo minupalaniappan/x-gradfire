@@ -700,8 +700,16 @@ footer {
         padding-top: 10px; }
         #results_content #searchContent #filters ul li {
           /* push */
-          overflow: hidden;
           padding: 2px 0px 2px 0px; }
+          @media screen and (max-width: 320px) {
+            #results_content #searchContent #filters ul li {
+              overflow: hidden; } }
+          @media screen and (max-width: 375px) {
+            #results_content #searchContent #filters ul li {
+              overflow: hidden; } }
+          @media screen and (max-width: 768px) {
+            #results_content #searchContent #filters ul li {
+              overflow: hidden; } }
     #results_content #searchContent #userFilters {
       border-bottom: 1px solid #D1D1D1; }
   #results_content #results {
