@@ -17,6 +17,9 @@ body {
 #main {
   overflow-x: auto;
   overflow-y: hidden;
+  @media screen and (max-width: $narrow-width) {
+    overflow-x: hidden;
+  }
   margin: 0 auto;
   z-index: 50;
   padding-top: $header-height;
