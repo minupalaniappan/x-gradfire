@@ -448,7 +448,7 @@ def add_enrollment_to_course(course):
     course['number'])
 
   term = most_recent_term_with_course_enrollment(course['subject'], course['number'])
-  if (course['term_year'], course['term_month']) > term:
+  if term and (course['term_year'], course['term_month']) > term:
     previous_enrollment_samples = enrollment_samples_for_course(*term, course['subject'], course['number'])
     course['historical_enrollment'] = {
       'term_year': const.CURRENT_TERM[0],
