@@ -262,7 +262,7 @@ var DCS = {
       animationEasing : "easeOutBounce",
 
       //Boolean - Whether we animate the rotation of the Doughnut
-      animateRotate : true,
+      animateRotate : false,
 
       //Boolean - Whether we animate scaling the Doughnut from the centre
       animateScale : false,
