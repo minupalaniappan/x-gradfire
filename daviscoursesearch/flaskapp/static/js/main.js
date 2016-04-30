@@ -22,7 +22,8 @@ var DCS = {
       var params = DCS.common.getUrlParameters();
       params[key] = value;
       var current_url = [location.protocol, '//', location.host, location.pathname].join('');
-      window.location = current_url + '?' + $.param(params);
+      var params_plus_preserved = $.param(params).replace(new RegExp('%2B', 'g'), '+');
+      window.location = current_url + '?' + params_plus_preserved;
     },
     searchUrlForText: function(text) {
       return [location.protocol, '//', location.host, '/search', '?q=', encodeURIComponent(text).replace('%20', '+')].join('');
