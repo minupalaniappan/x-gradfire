@@ -39,10 +39,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   query = CourseQuery()
   ordering = list()
 
-  if instructors:
-    query = query.merge(_course_query_for_instructors(instructors))
-  else:
-    if not any(token.type == 'subject_code' for token in tokens):
+  if not any(token.type == 'subject_code' for token in tokens):
       subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
       unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
       unmatched_keywords = [kw for kw in unmatched_keywords if kw]
@@ -56,21 +53,22 @@ def _course_query_for_search(search_query, tokens, instructors):
         course_number = _course_number_token_from_keywords(unmatched_keywords)
         if course_number:
           tokens.append(course_number)
-
-    if unmatched_keywords:
-      query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
-      query.joins += (('join lateral', "to_tsquery('english', %s) tsquery on true", ' | '.join(unmatched_keywords)),)
-      query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-        ts_headline('english', courses.title, tsquery)
-        ELSE courses.title END) title_headline""",
-        """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-          ts_headline('english', courses.description, tsquery)
-          ELSE courses.description END) desc_headline""")
-      ordering = [('rank', True)] + query.order_by
+  if instructors:
+    hard_filter = len(subject_candidates) == 0
+    query = query.merge(_course_query_for_instructors(instructors, hard_filter=hard_filter))
+  elif unmatched_keywords:
+    query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
+    query.joins += (('join lateral', "to_tsquery('english', %s) tsquery on true", ' | '.join(unmatched_keywords)),)
+    query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+      ts_headline('english', courses.title, tsquery)
+      ELSE courses.title END) title_headline""",
+      """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+        ts_headline('english', courses.description, tsquery)
+        ELSE courses.description END) desc_headline""")
+    ordering = [('rank', True)] + query.order_by
 
     if not tokens and not subject_candidates:
       query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 0.1',),)
-
   return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
@@ -186,10 +184,10 @@ def instructors_for_query(query):
       break
 
   if has_top_choice:
-    instr_id, name, _ = instructors_and_count[0]
-    return [(instr_id, name)]
+    instr_id, name, matched_kw_count = instructors_and_count[0]
+    return [(instr_id, name, matched_kw_count == len(name.split()))]
   else:
-    instructor_list = [(instr_id, name) for instr_id, name, count in instructors_and_count]
+    instructor_list = [(instr_id, name, count == len(name.split())) for instr_id, name, count in instructors_and_count]
     return sorted(instructor_list, key=lambda instr: instr[1])
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
@@ -205,12 +203,12 @@ def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
 
   return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
 
-def _course_query_for_instructors(instructors):
+def _course_query_for_instructors(instructors, hard_filter=True):
   instructor_ids = [instructor[0] for instructor in instructors]
-
-  return CourseQuery(joins=(('JOIN',
-    "instructors ON courses.instructor_id = instructors.id AND instructors.id = ANY(ARRAY{})".format(instructor_ids)),)
-    )
+  if hard_filter:
+    return CourseQuery(where_conditions=[('courses.instructor_id = ANY(ARRAY{})'.format(instructor_ids),)])
+  else:
+    return CourseQuery(order_by=['courses.instructor_id = ANY(ARRAY{}) DESC NULLS LAST'.format(instructor_ids)])
 
 def term_for_search(tokens, request_args):
   year, month = const.ACTIVE_TERM
@@ -285,12 +283,12 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   add_enrollment_aggregates(sql_query, *term)
   if user_meta:
     add_major_requirements_to_search(sql_query, user_meta['id'])
+  print(sql_query.sql_and_values())
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:
       courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
-
   # look up to two terms backwards if 0 results
   if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*const.ACTIVE_TERM))))))
     and not any(token.type == 'term_year' or token.type == 'term_month' for token in tokens)):

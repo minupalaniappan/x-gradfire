@@ -1343,9 +1343,12 @@ var DCS = {
       update_btns[i].addEventListener('click', this.common.updatedDelCourses.bind(this));
     }
     var active_page = document.body.dataset.page;
-    if(active_page in this) {
+    if(active_page && active_page in this) {
       this.common.headerDropdown();
-      this[active_page]._init();
+      var page = this[active_page];
+      $(document).ready(function() {
+        if(page) page._init();
+      });
     }
     DCS.common.loadSassVariables();
   }

@@ -325,11 +325,10 @@ def search():
     instructors = []
     if not any(kw in [subject.lower() for subject in const.SUBJECTS] for kw in request_args['q'].split()):
         instructors = instructors_for_query(request_args.get('q'))
-
-        if len(instructors) == 1:
+        if len(instructors) == 1 and instructors[0][2]:
             return redirect(url_for('instructor', instructor_id=instructors[0][0]))
         for idx, instructor_detail in enumerate(instructors):
-            instr_id, name = instructor_detail
+            instr_id, name, is_exact_match = instructor_detail
             instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
     fall_back = True
     if request.args.get('term_year'):
