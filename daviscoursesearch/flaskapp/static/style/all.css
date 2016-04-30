@@ -48,7 +48,7 @@ table {
 a {
   text-decoration: none; }
 
-.clearfix:after, #results_content #searchContent #filters:after, #password_update:after, .transcript_wrapper:after {
+.clearfix:after, #toggleContent:after, #results_content #searchContent #filters:after, #password_update:after, .transcript_wrapper:after {
   content: "";
   display: table;
   clear: both; }
@@ -634,21 +634,29 @@ footer {
 #toggleContent {
   background-color: white;
   border-bottom: 1px solid #D1D1D1;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
   padding: 15px 0px 15px 0px;
   text-align: center; }
   @media screen and (max-width: 375px) {
     #toggleContent {
       border: none;
       padding: 0; } }
-  #toggleContent .containers, #toggleContent #fwd, #toggleContent #bwd, #toggleContent #termContext {
-    display: inline-block;
-    vertical-align: middle; }
   #toggleContent #fwd {
-    text-align: right; }
+    text-align: right;
+    float: right;
+    right: 25%; }
   #toggleContent #bwd {
+    float: left;
+    left: 25%;
     text-align: left; }
   #toggleContent #fwd, #toggleContent #bwd {
-    position: relative;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
     line-height: 40px; }
     #toggleContent #fwd img, #toggleContent #bwd img {
       line-height: 40px;
@@ -660,7 +668,7 @@ footer {
       display: inline;
       text-align: center; }
   #toggleContent #termContext {
-    width: 50%; }
+    text-align: center; }
     @media screen and (min-width: 600px) and (max-width: 800px) {
       #toggleContent #termContext {
         width: 50%; } }
