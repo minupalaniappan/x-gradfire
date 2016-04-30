@@ -4,7 +4,7 @@ from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 
 COURSES_PER_PAGE = 15
 MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
-ACTIVE_TERM = (2016, 3) # default term for search
+ACTIVE_TERM = (2016, 10) # default term for search
 CURRENT_TERM = (2016, 3) # term for courses currently being taught
 LOWEST_TERM = (2008, 1)
 
