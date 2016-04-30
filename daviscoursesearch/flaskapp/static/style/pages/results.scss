@@ -26,9 +26,9 @@
   #fwd, #bwd {
     position: absolute;
     top: 50%;
-      -webkit-transform: translateY(-50%);
-      -ms-transform: translateY(-50%);
-      transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
     line-height: 40px;
     img {
       line-height: 40px;
@@ -113,7 +113,6 @@
       display: block;
       padding: 5px 0px 5px 0px;
       div {
-        height: 30px;
         display: inline-block;
         #sortSelect {
           max-width: 150px;
