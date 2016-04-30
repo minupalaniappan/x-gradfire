@@ -292,7 +292,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
       courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
 
   # look up to two terms backwards if 0 results
-  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
+  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*const.ACTIVE_TERM))))))
     and not any(token.type == 'term_year' or token.type == 'term_month' for token in tokens)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
