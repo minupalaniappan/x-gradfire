@@ -49,7 +49,7 @@
       <p>{{ course['description'] }}</p>
     </div>
     <div id = 'enrollment'>
-          <p>Enrollment</p>
+          <p>{{ 'Live' if course['live_enrollment'] }}{{ '{} {}'.format(course['historical_enrollment']['session'], course['historical_enrollment']['term_year']) if course['historical_enrollment'] }} Enrollment</p>
           {% if course['live_enrollment'] or course['historical_enrollment'] %}
             <section id="enrollment">
               <div id="chart_div"></div>
