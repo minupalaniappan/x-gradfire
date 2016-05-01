@@ -14,12 +14,12 @@
   #fwd {
     text-align: right;
     float: right;
-    right: 25%;
+    right: 10px;
   }
 
   #bwd {
     float: left;
-    left: 25%;
+    left: 10px;
     text-align: left;
   }
 
@@ -45,15 +45,18 @@
   }
   #termContext {
     text-align: center;
-
-    @media screen and (min-width: 600px) and (max-width: 800px) {
-        width: 50%;
-    }
+    margin: 0 auto;
     p {
       font-family: Bold;
       color: $uc-darkest;
       font-size: 23px;
       line-height: 40px;
+    }
+    @media screen and (max-width: $medium-width) {
+        width: 50%;
+        p {
+          font-size: 3vw;
+        }
     }
   }
 }

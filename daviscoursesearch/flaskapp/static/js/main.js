@@ -664,9 +664,6 @@ var DCS = {
       var columnContainer = document.createElement('div');
       columnContainer.className = 'threectable';
       columnContainer.id = meetings[0]['type'];
-      columnContainerArray = meetings.map(function(obj) {
-        return obj['type'];
-      });
       if(meetings.length == 1) {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           var crn = meetings[0]['obj'][i]['crn'][0];
@@ -675,7 +672,6 @@ var DCS = {
           columnContainer.appendChild(section);
         }
         sectionContainer.appendChild(columnContainer);
-        return;
       } else {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);

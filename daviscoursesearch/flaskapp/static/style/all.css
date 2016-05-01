@@ -646,10 +646,10 @@ footer {
   #toggleContent #fwd {
     text-align: right;
     float: right;
-    right: 25%; }
+    right: 10px; }
   #toggleContent #bwd {
     float: left;
-    left: 25%;
+    left: 10px;
     text-align: left; }
   #toggleContent #fwd, #toggleContent #bwd {
     position: absolute;
@@ -668,15 +668,18 @@ footer {
       display: inline;
       text-align: center; }
   #toggleContent #termContext {
-    text-align: center; }
-    @media screen and (min-width: 600px) and (max-width: 800px) {
-      #toggleContent #termContext {
-        width: 50%; } }
+    text-align: center;
+    margin: 0 auto; }
     #toggleContent #termContext p {
       font-family: Bold;
       color: #282828;
       font-size: 23px;
       line-height: 40px; }
+    @media screen and (max-width: 768px) {
+      #toggleContent #termContext {
+        width: 50%; }
+        #toggleContent #termContext p {
+          font-size: 3vw; } }
 
 #results_content {
   padding: 0 5px; }
