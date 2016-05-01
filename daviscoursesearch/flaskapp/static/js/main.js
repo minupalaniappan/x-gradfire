@@ -1346,11 +1346,12 @@ var DCS = {
     if(active_page && active_page in this) {
       this.common.headerDropdown();
       var page = this[active_page];
-      $(document).ready(function() {
-        if(page) page._init();
-      });
+      if(page)
+        page._init();
     }
     DCS.common.loadSassVariables();
   }
 };
-DCS.start();
+$(document).ready(function() {
+  DCS.start();
+});
