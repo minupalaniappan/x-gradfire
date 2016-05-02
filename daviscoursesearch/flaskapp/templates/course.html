@@ -73,13 +73,10 @@
         <div>
           <p>Seats: <span>{{ course['total_max_enrollment'] }}</span></p>
         </div>
-        <div>
-          <p>Fullfilments: <span>{{ course['ge_areas']|length }}</span></p>
-        </div>
       </div>
     </div>
     <div id = 'fulfillments'>
-      <span>Fullfilments</span>
+      <span>Fulfillments</span>
       {% for fulfillment in course['ge_areas'] %}
         <div>
           <p>{{ fulfillment }}</p>
