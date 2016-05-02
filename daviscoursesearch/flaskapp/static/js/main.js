@@ -381,11 +381,16 @@ var DCS = {
 
       var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
       var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
-      this.wire_add_del_btn(add_btn, section['id']);
-      this.wire_add_del_btn(del_btn, section['id']);
-      if(section['id'] in window.ADDED_COURSES) {
+      if(Object(window.STUDENT_COMPLETION).keys().length > 0) {
+        this.wire_add_del_btn(add_btn, section['id']);
+        this.wire_add_del_btn(del_btn, section['id']);
+        if(section['id'] in window.ADDED_COURSES) {
+          add_btn.style.display = 'none';
+          del_btn.style.display = '';
+        }
+      }
+      else {
         add_btn.style.display = 'none';
-        del_btn.style.display = '';
       }
       return sectionCardItem;
     },

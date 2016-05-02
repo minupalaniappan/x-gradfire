@@ -130,6 +130,31 @@ def remove_major(major_id):
   cur = db_conn.cursor()
   cur.execute("DELETE FROM majors WHERE id = %s", (major_id,))
 
+def get_major_detail(major_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT name, variant, requirements_json FROM majors WHERE id = %s", (major_id,))
+  major = cur.fetchone()
+
+  return major[:2] + (flatten_relationships(json.loads(major[2])),)
+
+def flatten_relationships(requirements, parent=None):
+  """
+  Flattens relationships in requirements tree by removing redundant
+  and empty relationships.
+  """
+  if 'children' in requirements:
+    children_flattened = list()
+    for child in requirements['children']:
+      child = flatten_relationships(child)
+      if 'children' in child and child['rel'] == 'AND' and requirements['rel'] == child['rel']:
+        children_flattened += child['children']
+      else:
+        children_flattened.append(child)
+
+    requirements['children'] = children_flattened
+
+  return requirements
+
 def get_major_req_json(major_id):
   cur = db_conn.cursor()
   cur.execute("SELECT requirements_json FROM majors WHERE id=%s", (major_id,))
