@@ -812,9 +812,10 @@ var DCS = {
           return enrollment['waitlist_length'] + enrollment['enrolled_seats'];
         }
       });
-      var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
+      var waitlist_samples_no_nulls = waitlist_samples.filter(function(count) { return count > 0; });
+      var waitlistHasNonzeroSamples = (waitlist_samples_no_nulls.length > 0);
 
-      var maxSeats = Math.max.apply(null, waitlist_samples) || Math.max.apply(null, enrollment_counts);
+      var maxSeats = Math.max.apply(null, waitlist_samples_no_nulls) || Math.max.apply(null, enrollment_counts);
 
       if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
         maxSeats = window.COURSE['total_max_enrollment'];

@@ -35,7 +35,6 @@ def _course_query_for_search(search_query, tokens, instructors):
   matched_keywords = list(chain(*[token.keywords for token in tokens]))
   query_lower = split_and_strip_nonalpha(search_query)
   unmatched_keywords = [kw for kw in query_lower if kw not in matched_keywords]
-
   query = CourseQuery()
   ordering = list()
 
@@ -54,7 +53,7 @@ def _course_query_for_search(search_query, tokens, instructors):
         if course_number:
           tokens.append(course_number)
   if instructors:
-    hard_filter = len(subject_candidates) == 0
+    hard_filter = (len(subject_candidates) == 0 and not tokens)
     query = query.merge(_course_query_for_instructors(instructors, hard_filter=hard_filter))
   elif unmatched_keywords:
     query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
@@ -259,6 +258,8 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
     return [], []
 
   tokens = tokenize(query)
+  if config.debug:
+    print(tokens)
   _log_search_query(query, tokens)
   keyword_sql_query, ordering = _course_query_for_search(query, tokens, instructors)
   for arg, value in request_args.items():
