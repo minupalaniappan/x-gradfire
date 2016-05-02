@@ -824,7 +824,7 @@ var DCS = {
         maxSeats = maxEnrollment;
       }
 
-      var dataSet = [['Day', 'Seats', 'Max']];
+      var dataSet = [['Day', 'Enrolled', 'Max']];
       if(waitlistHasNonzeroSamples) { // Only show waitlist if it exists
         dataSet[0].push('Waitlist');
       }
