@@ -1,0 +1,12 @@
+{% macro print_requirements(req_tree, parent=None) %}
+    {% if 'children' in req_tree %}
+        {{ req_tree['rel'] }}
+        {% for child in req_tree['children'] %}
+            {{ print_requirements(child, req_tree) }}
+        {% endfor %}
+    {% else %}
+        <p>{{ req_tree['subject'] ~ req_tree['number'] ~ ' part of a ' ~ parent['rel'] }}</p>
+    {% endif %}
+{% endmacro %}
+
+{{ print_requirements(major[2]) }}
