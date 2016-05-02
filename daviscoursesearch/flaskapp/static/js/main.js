@@ -1,4 +1,5 @@
 var DCS = {
+  //adding major page
   common: {
     loadSassVariables: function() {
       if(this.sassVariables) {
