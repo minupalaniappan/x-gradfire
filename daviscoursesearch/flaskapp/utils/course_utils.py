@@ -435,10 +435,18 @@ def latest_term_course_offered(subject, number, title_url_component=None):
   cur.execute(query, args)
   return cur.fetchone()
 
-def most_recent_term_with_course_enrollment(subject, number):
+def most_recent_term_with_course_enrollment(subject, number, reference_term):
   cur = db_conn.cursor()
+  year, month = reference_term
+  if 5 <= month <= 7:
+    term_conditions = ' term_month <@ int4range(5, 8)'
+  else:
+    term_conditions = ' NOT term_month <@ int4range(5, 8) '
+
   cur.execute("""SELECT term_year, term_month from courses_enrollment
-    WHERE subject = %s and number = %s order by term_year desc ,term_month desc limit 1""", (subject, number))
+    WHERE subject = %s and number = %s AND {}
+    ORDER BY term_year desc, term_month desc limit 1""".format(term_conditions),
+    (subject, number))
   return cur.fetchone()
 
 def add_enrollment_to_course(course):
@@ -447,12 +455,13 @@ def add_enrollment_to_course(course):
     course['subject'],
     course['number'])
 
-  term = most_recent_term_with_course_enrollment(course['subject'], course['number'])
-  if term and (course['term_year'], course['term_month']) > term:
-    previous_enrollment_samples = enrollment_samples_for_course(*term, course['subject'], course['number'])
+  most_recent_term = most_recent_term_with_course_enrollment(course['subject'], course['number'],
+    (course['term_year'], course['term_month']))
+  if most_recent_term and (course['term_year'], course['term_month']) > most_recent_term:
+    previous_enrollment_samples = enrollment_samples_for_course(*most_recent_term, course['subject'], course['number'])
     course['historical_enrollment'] = {
-      'term_year': const.CURRENT_TERM[0],
-      'session': const.PRETTY_SESSION_BY_MONTH[const.CURRENT_TERM[1]],
+      'term_year': most_recent_term[0],
+      'session': const.PRETTY_SESSION_BY_MONTH[most_recent_term[1]],
       'samples': previous_enrollment_samples}
   else:
     course['historical_enrollment'] = []
