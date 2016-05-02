@@ -13,6 +13,18 @@
   {% endif %}
 	<title>{{ title ~ ' - ' if title -}} discourse</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "url": "https://www.ucdiscourse.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://www.ucdiscourse.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
   <header>
