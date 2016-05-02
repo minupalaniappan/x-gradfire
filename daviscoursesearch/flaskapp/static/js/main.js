@@ -790,12 +790,15 @@ var DCS = {
     },
     setupEnrollment: function() {
       var enrollment_samples = window.COURSE['live_enrollment'];
+      var maxEnrollment = window.COURSE['total_max_enrollment'];
       if(window.COURSE['live_enrollment'].length == 0) {
         if(window.COURSE['historical_enrollment'].length == 0){
           return;
         }
         else {
           enrollment_samples = window.COURSE['historical_enrollment']['samples'];
+          var lastSample = enrollment_samples[enrollment_samples.length - 1];
+          maxEnrollment = lastSample['enrolled_seats'] + lastSample['available_seats'];
         }
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
@@ -817,8 +820,8 @@ var DCS = {
 
       var maxSeats = Math.max.apply(null, waitlist_samples_no_nulls) || Math.max.apply(null, enrollment_counts);
 
-      if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
-        maxSeats = window.COURSE['total_max_enrollment'];
+      if(!maxSeats || maxSeats < maxEnrollment) {
+        maxSeats = maxEnrollment;
       }
 
       var dataSet = [['Day', 'Seats', 'Max']];
@@ -826,7 +829,7 @@ var DCS = {
         dataSet[0].push('Waitlist');
       }
       for (var i = 0; i < times_formatted.length; i++) {
-        var sample = [times_formatted[i], enrollment_counts[i], window.COURSE['total_max_enrollment']];
+        var sample = [times_formatted[i], enrollment_counts[i], maxEnrollment];
         if(waitlistHasNonzeroSamples) {
           sample.push(waitlist_samples[i]);
         }
