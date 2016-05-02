@@ -1,3 +1,7 @@
+{% set page = 'major' %}
+{% set title = major[0] ~ ' ' ~ major[1] %}
+{% include 'header.html' %}
+
 {% macro print_requirements(req_tree, parent=None) %}
     {% if 'children' in req_tree %}
         {{ req_tree['rel'] }}
