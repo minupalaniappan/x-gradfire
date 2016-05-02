@@ -68,6 +68,7 @@ def _course_query_for_search(search_query, tokens, instructors):
 
     if not tokens and not subject_candidates:
       query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 0.1',),)
+  query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
