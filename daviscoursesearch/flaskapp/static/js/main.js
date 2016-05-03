@@ -304,7 +304,26 @@ var DCS = {
       fullfilmentContainer.appendChild(fullfilmentCanvas);
       divContainer.appendChild(fullfilmentContainer);
       var ctx = fullfilmentContainer.childNodes[0].getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
+      var dataToChart = {};
+      dataToChart['labels'] = [];
+      dataToChart['datasets'] = [
+        {
+          data: [],
+          backgroundColor: [],
+          hoverBackgroundColor: []
+        }
+      ];
+      for (var i = 0; i < data.length; i++) {
+        dataToChart['labels'].push(data[i]['label']);
+        dataToChart['datasets'][0]['data'].push(data[i]['value']);
+        dataToChart['datasets'][0]['backgroundColor'].push(data[i]['color']);
+        dataToChart['datasets'][0]['hoverBackgroundColor'].push(data[i]['highlight']);
+      }
+      var myDoughnutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: dataToChart,
+          options: chartOptions
+      });
       var fieldName = document.createElement('p');
       var completion = document.createElement('p');
       fieldName.className = 'progressTitle';
@@ -1321,7 +1340,26 @@ var DCS = {
       $(areaContainer).append(area_card);
 
       var ctx = $("#" + id).get(0).getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
+      var dataToChart = {};
+      dataToChart['labels'] = [];
+      dataToChart['datasets'] = [
+        {
+          data: [],
+          backgroundColor: [],
+          hoverBackgroundColor: []
+        }
+      ];
+      for (var i = 0; i < data.length; i++) {
+        dataToChart['labels'].push(data[i]['label']);
+        dataToChart['datasets'][0]['data'].push(data[i]['value']);
+        dataToChart['datasets'][0]['backgroundColor'].push(data[i]['color']);
+        dataToChart['datasets'][0]['hoverBackgroundColor'].push(data[i]['highlight']);
+      }
+      var myDoughnutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: dataToChart,
+          options: chartOptions
+      });
     },
     _init: function() {
       this.showMajorProgress();
