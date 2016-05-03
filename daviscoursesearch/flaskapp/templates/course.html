@@ -93,6 +93,14 @@
         <p class="course_meta_fullfillment"><span>Prerequisites:</span> none</p>
       {% endif %}
     </div>
+    <div id = 'teachers'>
+      <span>Teachers teaching this quarter</span>
+      {% for fulfillment in course['ge_areas'] %}
+        <div>
+          <p>{{ fulfillment }}</p>
+        </div>
+      {% endfor %}
+    </div>
   </div>
 </div>
 {% if 'user_id' in session and course['impacted_areas'] %}

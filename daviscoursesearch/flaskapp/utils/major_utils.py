@@ -134,8 +134,9 @@ def get_major_detail(major_id):
   cur = db_conn.cursor()
   cur.execute("SELECT name, variant, requirements_json FROM majors WHERE id = %s", (major_id,))
   major = cur.fetchone()
+  req = flatten_relationships(json.loads(major[2]))
 
-  return major[:2] + (flatten_relationships(json.loads(major[2])),)
+  return major[:2] + (req,)
 
 def flatten_relationships(requirements, parent=None):
   """

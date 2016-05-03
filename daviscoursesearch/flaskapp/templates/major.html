@@ -13,27 +13,32 @@
 </div>
 <div id = "majorStats">
 	<div class = "majorBlock">
-		<p class = "regular"><span class = "semibold"></span></p>
+		<p class = "regular">College: <span class = "semibold">Letters & Sciences</span></p>
 	</div>
 	<div class = "majorBlock">
-		<p class = "regular"><span class = "semibold"></span></p>
+		<p class = "regular">Total units: <span class = "semibold">100-107</span></p>
 	</div>
 	<div class = "majorBlock">
-		<p class = "regular"><span class = "semibold"></span></p>
+		<p class = "regular">Demographic: <span class = "semibold">50% male, 50% female</span></p>
 	</div>
 
 </div>
 
-
-{% macro print_requirements(req_tree, parent=None) %}
+{% macro print_requirements(req_tree, level=0, parent=None) %}
     {% if 'children' in req_tree %}
-        {{ req_tree['rel'] }}
-        {% for child in req_tree['children'] %}
-            {{ print_requirements(child, req_tree) }}
-        {% endfor %}
+    	<div class = "group">
+		        {% for child in req_tree['children'] %}
+		           	{{ print_requirements(child, level + 1, req_tree) }}
+		        {% endfor %}
+        </div>
     {% else %}
-        <p>{{ req_tree['subject'] ~ req_tree['number'] ~ ' part of a ' ~ parent['rel'] }}</p>
+    	<div class = 'course' >
+    		<p>{{ req_tree['subject'] ~ req_tree['number'] ~ ' part of a ' ~ parent['rel'] }}</p>
+    	</div>
     {% endif %}
 {% endmacro %}
 
-{{ print_requirements(major[2]) }}
+<div id = "majorNavigation">
+	{{ print_requirements(major[2]) }}
+</div>
+{% include 'footer.html' %}

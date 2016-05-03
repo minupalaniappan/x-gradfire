@@ -228,6 +228,13 @@
     #prerequisites {
       @extend .courseMetaDataBlock;
       @extend #quarter;
+      p {
+        line-height: 1.5em;
+      }
+    }
+    #teachers {
+      @extend .courseMetaDataBlock;
+      @extend #quarter;
       border-bottom: none;
       p {
         line-height: 1.5em;

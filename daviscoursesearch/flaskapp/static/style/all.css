@@ -915,14 +915,14 @@ footer {
         width: 100%;
         display: block;
         text-align: center; } }
-    .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
+    .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #teachers, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
       padding: 10px 0px 10px 10px;
       border-bottom: 1px solid #EBEBEB; }
-    .courseContainer #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, .courseContainer #courseMetaData #prerequisites p, .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2), .courseContainer #courseMetaData #metaNumbers div span, .courseContainer #courseMetaData #fulfillments p, .courseContainer #courseMetaData #fulfillments span {
+    .courseContainer #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, .courseContainer #courseMetaData #prerequisites p, .courseContainer #courseMetaData #teachers p, .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #teachers span, .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2), .courseContainer #courseMetaData #metaNumbers div span, .courseContainer #courseMetaData #fulfillments p, .courseContainer #courseMetaData #fulfillments span {
       font-family: Regular;
       color: #808080;
       font-size: 15px; }
-    .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span {
+    .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #teachers span {
       font-family: Semibold; }
     .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2) {
       font-family: Semibold; }
@@ -942,9 +942,11 @@ footer {
       padding: 5px 0px 5px 0px; }
     .courseContainer #courseMetaData #fulfillments span {
       font-family: Semibold; }
-    .courseContainer #courseMetaData #prerequisites {
+    .courseContainer #courseMetaData #prerequisites p {
+      line-height: 1.5em; }
+    .courseContainer #courseMetaData #teachers {
       border-bottom: none; }
-      .courseContainer #courseMetaData #prerequisites p {
+      .courseContainer #courseMetaData #teachers p {
         line-height: 1.5em; }
 
 .progressContainer {
@@ -2318,7 +2320,8 @@ h1 {
   #majorStats .majorBlock {
     display: table-cell;
     width: 33.3%;
-    border-right: 1px solid #EBEBEB; }
+    border-right: 1px solid #EBEBEB;
+    padding: 20px; }
     #majorStats .majorBlock .regular {
       font-family: Regular;
       font-size: 17px;
@@ -2327,6 +2330,24 @@ h1 {
       font-family: Semibold;
       font-size: 17px;
       color: #808080; }
+
+#majorNavigation {
+  display: table;
+  width: 100%; }
+  #majorNavigation .group {
+    width: 100%;
+    display: table;
+    padding: 10px;
+    border: 1px solid black; }
+    #majorNavigation .group .group {
+      display: table-cell;
+      width: 50%; }
+  #majorNavigation .groupChild {
+    width: 50%;
+    display: table-cell; }
+  #majorNavigation .course {
+    width: 50%;
+    display: inline-block; }
 
 #padded_content {
   width: 1010px;

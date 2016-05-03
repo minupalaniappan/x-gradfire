@@ -54,6 +54,7 @@
     display: table-cell;
     width: 33.3%;
     border-right: 1px solid $uc-light-sub;
+    padding: 20px;
     .regular {
       font-family: Regular;
       font-size: 17px;
@@ -65,5 +66,26 @@
       color: $uc-gray;
     }
   }
-
+}
+#majorNavigation {
+  display: table;
+  width: 100%;
+  .group {
+    width: 100%;
+    display: table;
+    padding: 10px;
+    border: 1px solid black;
+    .group {
+      display: table-cell;
+      width: 50%;
+    }
+  }
+  .groupChild {
+    width: 50%;
+    display: table-cell;
+  }
+  .course {
+    width: 50%;
+    display: inline-block;
+  }
 }
