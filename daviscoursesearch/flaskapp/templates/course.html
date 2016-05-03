@@ -82,7 +82,7 @@
       <span>Fullfilments</span>
       {% for fulfillment in course['ge_areas'] %}
         <div>
-          <p>{{ fulfillment }}</p>
+          <a href = "/search?q={{ fulfillment.replace(' ', '+') }}&ud=0"><p>{{ fulfillment }}</p></a>
         </div>
       {% endfor %}
     </div>
@@ -95,9 +95,9 @@
     </div>
     <div id = 'teachers'>
       <span>Teachers teaching this quarter</span>
-      {% for fulfillment in course['ge_areas'] %}
+      {% for instructor in course['instructors'] %}
         <div>
-          <p>{{ fulfillment }}</p>
+          <a href = "{{ instructor['url'] }}"><p>{{ instructor['name'] }}</p></a>
         </div>
       {% endfor %}
     </div>

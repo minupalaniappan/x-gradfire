@@ -218,6 +218,8 @@
       p {
         @extend .publicHeaderFont;
         padding: 5px 0px 5px 0px;
+        text-decoration-color: $uc-gray;
+        text-decoration: underline;
       }
       span {
         @extend .publicHeaderFont;
@@ -237,7 +239,9 @@
       @extend #quarter;
       border-bottom: none;
       p {
+        text-decoration: underline;
         line-height: 1.5em;
+        text-decoration-color: $uc-gray;
       }
     }
   }

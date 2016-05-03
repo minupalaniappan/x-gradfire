@@ -950,7 +950,9 @@ footer {
       .courseContainer #courseMetaData #metaNumbers div p {
         display: block; }
     .courseContainer #courseMetaData #fulfillments p {
-      padding: 5px 0px 5px 0px; }
+      padding: 5px 0px 5px 0px;
+      text-decoration-color: #808080;
+      text-decoration: underline; }
     .courseContainer #courseMetaData #fulfillments span {
       font-family: Semibold; }
     .courseContainer #courseMetaData #prerequisites p {
@@ -958,7 +960,9 @@ footer {
     .courseContainer #courseMetaData #teachers {
       border-bottom: none; }
       .courseContainer #courseMetaData #teachers p {
-        line-height: 1.5em; }
+        text-decoration: underline;
+        line-height: 1.5em;
+        text-decoration-color: #808080; }
 
 .progressContainer {
   background-color: #f5f5f5;
