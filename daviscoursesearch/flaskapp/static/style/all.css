@@ -1104,13 +1104,13 @@ footer {
       font-family: Semibold; }
     .dataContainer #sectionDistribution .threectable .lecturechild .text-large {
       text-align: left;
-      font-size: 20px;
+      font-size: 15px;
       padding: 0px;
       margin-left: 0px; }
     .dataContainer #sectionDistribution .threectable .lecturechild .text-medium {
       color: #808080;
       font-family: Regular;
-      font-size: 17px;
+      font-size: 14px;
       padding: 0px;
       padding: 5px 0px 5px 0px;
       display: inline-block;
@@ -1119,19 +1119,19 @@ footer {
       font-family: Regular;
       color: #B0B0B0;
       padding: 0px;
-      font-size: 15px;
-      display: inline-block;
+      font-size: 14px;
       padding-bottom: 5px;
-      padding-left: 5px;
       margin-left: 0px; }
     .dataContainer #sectionDistribution .threectable .lecturechild #blockLeft {
       padding-left: 0px;
       padding: 6px;
-      background-color: #5AA3E8;
+      background-color: #50E3C2;
       color: white;
-      width: 150px;
       display: block;
-      border-radius: 2px; }
+      border-radius: 2px;
+      text-align: center;
+      padding-top: 10px;
+      padding-bottom: 10px; }
 
 .selectform select {
   background-color: #fafafa;

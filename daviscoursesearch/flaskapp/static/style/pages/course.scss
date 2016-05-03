@@ -435,14 +435,14 @@
         padding: 15px;
         .text-large {
           text-align: left;
-          font-size: 20px;
+          font-size: 15px;
           padding: 0px;
           margin-left: 0px;
         }
         .text-medium {
           color: $uc-gray;
           font-family: Regular;
-          font-size: 17px;
+          font-size: 14px;
           padding: 0px;
           padding: 5px 0px 5px 0px;
           display: inline-block;
@@ -450,23 +450,22 @@
         }
         .text-small {
           font-family: Regular;
-          color: $uc-light-header;
+          color: #B0B0B0;
           padding: 0px;
-          font-size: 15px;
-          display: inline-block;
+          font-size: 14px;
           padding-bottom: 5px;
-          padding-left: 5px;
           margin-left: 0px;
-
         }
         #blockLeft {
           padding-left: 0px;
           padding: 6px;
-          background-color: $uc-blue;
+          background-color: $uc-green;
           color: white;
-          width: 150px;
           display: block;
           border-radius: 2px;
+          text-align: center;
+          padding-top: 10px;
+          padding-bottom: 10px;
         }
       }
     }
