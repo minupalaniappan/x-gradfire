@@ -1,27 +1,34 @@
 #toggleContent {
   background-color: white;
   border-bottom: 1px solid $uc-sub-light;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  @extend .clearfix;
   @media screen and (max-width: $narrow-width) {
     border: none;
     padding: 0;
   }
   padding: 15px 0px 15px 0px;
   text-align: center;
-  .containers {
-    display: inline-block;
-    vertical-align: middle;
-  }
   #fwd {
     text-align: right;
+    float: right;
+    right: 10px;
   }
 
   #bwd {
+    float: left;
+    left: 10px;
     text-align: left;
   }
 
   #fwd, #bwd {
-    @extend .containers;
-    position: relative;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
     line-height: 40px;
     img {
       line-height: 40px;
@@ -37,16 +44,19 @@
     }
   }
   #termContext {
-    @extend .containers;
-    width: 50%;
-    @media screen and (min-width: 600px) and (max-width: 800px) {
-        width: 50%;
-    }
+    text-align: center;
+    margin: 0 auto;
     p {
       font-family: Bold;
       color: $uc-darkest;
       font-size: 23px;
       line-height: 40px;
+    }
+    @media screen and (max-width: $medium-width) {
+        width: 50%;
+        p {
+          font-size: 3vw;
+        }
     }
   }
 }
@@ -106,7 +116,6 @@
       display: block;
       padding: 5px 0px 5px 0px;
       div {
-        height: 30px;
         display: inline-block;
         #sortSelect {
           max-width: 150px;
@@ -135,9 +144,6 @@
       margin: 0 0px 2px 0px;
       padding: 0px 0px 10px 0px;
     }
-  }
-  #results_list > li:first-child {
-    margin-top: 10px;
   }
   #results_list > li {
     padding: 8px 0px 8px 0px;

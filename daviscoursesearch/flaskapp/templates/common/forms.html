@@ -16,7 +16,7 @@
                   {% endfor %}
                 </select>
             </div>
-            <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" {{ 'style="display: none"' | safe if loop.index == 1 }}>
+            <img class="remove_major" src="{{ url_for('static',filename='svg/delete.svg') }}" >
           </div>
           {% endfor %}
       {% else %}

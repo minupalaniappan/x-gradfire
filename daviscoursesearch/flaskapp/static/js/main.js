@@ -23,7 +23,8 @@ var DCS = {
       var params = DCS.common.getUrlParameters();
       params[key] = value;
       var current_url = [location.protocol, '//', location.host, location.pathname].join('');
-      window.location = current_url + '?' + $.param(params);
+      var params_plus_preserved = $.param(params).replace(new RegExp('%2B', 'g'), '+');
+      window.location = current_url + '?' + params_plus_preserved;
     },
     searchUrlForText: function(text) {
       return [location.protocol, '//', location.host, '/search', '?q=', encodeURIComponent(text).replace('%20', '+')].join('');
@@ -262,7 +263,7 @@ var DCS = {
       animationEasing : "easeOutBounce",
 
       //Boolean - Whether we animate the rotation of the Doughnut
-      animateRotate : true,
+      animateRotate : false,
 
       //Boolean - Whether we animate scaling the Doughnut from the centre
       animateScale : false,
@@ -567,10 +568,11 @@ var DCS = {
       var location = document.createElement('p');
       var instructor = document.createElement('p');
       instructor.textContent = "Taught by: " + teacher;
-      var meetingFormatted = this.mapMeetingType(meeting['type']);
-      timeSpan.textContent = meetingFormatted + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
+      var meetingType = this.mapMeetingType(meeting['type']);
+      timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
-      totalMeetings.textContent =  'View ' + meeting['crn'].length + ' ' + meetingFormatted + (meeting['crn'].length > 1 ? 's' : '');
+      var futureMeetingType = this.mapMeetingType(meetingFuture['type']);
+      totalMeetings.textContent =  'View ' + meeting['crn'].length + ' ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '');
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
@@ -663,9 +665,6 @@ var DCS = {
       var columnContainer = document.createElement('div');
       columnContainer.className = 'threectable';
       columnContainer.id = meetings[0]['type'];
-      columnContainerArray = meetings.map(function(obj) {
-        return obj['type'];
-      });
       if(meetings.length == 1) {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           var crn = meetings[0]['obj'][i]['crn'][0];
@@ -674,7 +673,6 @@ var DCS = {
           columnContainer.appendChild(section);
         }
         sectionContainer.appendChild(columnContainer);
-        return;
       } else {
         for (var i = 0; i < meetings[0]['obj'].length; i++) {
           this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
@@ -823,7 +821,8 @@ var DCS = {
       });
       var waitlistHasNonzeroSamples = (waitlist_samples.filter(function(_) { return _ > 0; }).length > 0);
 
-      var maxSeats = Math.max.apply(null, waitlist_samples);
+      var maxSeats = Math.max.apply(null, waitlist_samples) || Math.max.apply(null, enrollment_counts);
+
       if(!maxSeats || maxSeats < window.COURSE['total_max_enrollment']) {
         maxSeats = window.COURSE['total_max_enrollment'];
       }
@@ -1347,11 +1346,15 @@ var DCS = {
       update_btns[i].addEventListener('click', this.common.updatedDelCourses.bind(this));
     }
     var active_page = document.body.dataset.page;
-    if(active_page in this) {
+    if(active_page && active_page in this) {
       this.common.headerDropdown();
-      this[active_page]._init();
+      var page = this[active_page];
+      if(page)
+        page._init();
     }
     DCS.common.loadSassVariables();
   }
 };
-DCS.start();
+$(document).ready(function() {
+  DCS.start();
+});

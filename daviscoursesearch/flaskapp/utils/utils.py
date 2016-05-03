@@ -2,6 +2,7 @@ from itertools import islice
 from functools import wraps
 from ...common import constants as const
 from ...common import logging
+from ...common import config
 from .db_utils import redis_conn
 import redis
 import re
@@ -143,11 +144,7 @@ def redis_lru(capacity=5000, slice=slice(None)):
             return value
 
         def get(key):
-            try:
-                value = redis_conn.hget(cache_vals, key)
-            except redis.exceptions.RedisError as e:
-                logging.exception_logger.exception('Redis error')
-                return None
+            value = redis_conn.hget(cache_vals, key)
             if value:
                 redis_conn.incr(cache_hits)
                 redis_conn.zincrby(cache_keys, key, 1.0)
@@ -155,7 +152,7 @@ def redis_lru(capacity=5000, slice=slice(None)):
             return value
 
         def eject():
-            count = min((capacity / 10) or 1, 1000)
+            count = min((capacity // 10) or 1, 1000)
             if redis_conn.zcard(cache_keys) >= capacity:
                 eject = redis_conn.zrange(cache_keys, 0, count)
                 redis_conn.zremrangebyrank(cache_keys, 0, count)
@@ -163,13 +160,14 @@ def redis_lru(capacity=5000, slice=slice(None)):
 
         @wraps(func)
         def wrapper(*args, **kwargs):
-            if redis_conn:
-                items = args + tuple(sorted(kwargs.items()))
-                key = pickle.dumps(items[slice])
-                return get(key) or add(key, func(*args, **kwargs))
-            else:
-                return func(*args, **kwargs)
-
+            try:
+                if not config.debug:
+                    items = args + tuple(sorted(kwargs.items()))
+                    key = pickle.dumps(items[slice])
+                    return get(key) or add(key, func(*args, **kwargs))
+            except redis.exceptions.RedisError as e:
+                pass
+            return func(*args, **kwargs)
         def info():
             size = int(redis_conn.zcard(cache_keys) or 0)
             hits, misses = int(redis_conn.get(cache_hits) or 0), int(redis_conn.get(cache_miss) or 0)

@@ -68,7 +68,7 @@
 						<p id = "course_total" class = "text-large">{{ courses | length }} courses</p>
 					</div>
 					<div id = 'floatedRight'>
-					{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('Course Number', 'number')] %}
+					{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
 						<span class="text-medium">Sort by: </span>
 						<select id = 'sortSelect'>
 							{% for display, value in sort_options %}
@@ -104,9 +104,9 @@
 							{{ course['units_frmt'] }} units
 						</p>
 						{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
-						<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' seats available' }}</p>
+							<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' (' ~  (100 * course['total_available_seats'] / course['total_max_enrollment']) | round(0) | int ~ '%)  seats available' }}</p>
 						{% elif course['total_max_enrollment'] != None %}
-						<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
+							<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
 						{% endif %}
 						{% if course['total_max_enrollment'] %}
 							<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>

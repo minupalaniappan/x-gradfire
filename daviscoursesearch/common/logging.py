@@ -23,7 +23,7 @@ js_exception_logger.addHandler(logging.StreamHandler(sys.stderr))
 from slackclient import SlackClient
 sc = SlackClient(config.slack_api_token)
 
-def slack_log_exception():
+def slack_log_exception(summary):
   ei = sys.exc_info()
   sio = StringIO()
   traceback.print_exception(ei[0], ei[1], ei[2], None, sio)
@@ -32,14 +32,15 @@ def slack_log_exception():
 
   sc.api_call("chat.postMessage",
     channel=config.slack_exception_channel,
-    text=exception_text,
+    text=json.dumps(summary) + exception_text,
     username='discourse')
 
-def log_js_exception(message, url, linecol):
+def log_js_exception(message, url, linecol, user_id):
     exception_json = json.dumps({
         'message': message,
         'url': url,
-        'linecol': linecol
+        'linecol': linecol,
+        'user_id': user_id
     })
     js_exception_logger.error(exception_json)
     if config.db_name == 'dcs_dev':

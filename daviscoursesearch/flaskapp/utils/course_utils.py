@@ -3,6 +3,7 @@ from .db_utils import conn as db_conn
 from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
+from ...common import config
 from ...common import logging
 from flask import url_for
 from datetime import datetime
@@ -12,11 +13,23 @@ import re
 import psycopg2
 import sys
 
+def add_average_grade_to_course_query(course_query, term_sensitive=False):
+  subquery_condition = "WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP'"
+  if term_sensitive:
+    subquery_condition += " AND cg.term_year = courses.term_year AND cg.term_month = courses.term_month"
+
+  course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
+  course_query.joins += (('left join lateral', """(select subject, number, avg_grade_order, (select letter from courses_grades
+              where grade_order = round(avg_grade_order) limit 1) letter FROM
+                (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
+                  FROM courses_grades cg
+                  {0} group by cg.subject, cg.number)
+                as cg(subject, number, avg_grade_order)) avg_grade ON true""".format(subquery_condition)),)
+
 def url_for_section(section):
   title = None
   if section['subject'] == 'PHE' and section['number'] == '001':
     title = section['title_url_component']
-
   return url_for('course',
     term_year=section['term_year'],
     term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
@@ -26,15 +39,10 @@ def url_for_section(section):
 
 def get_courses_by_instructor_id(instr_id):
   valid_term_months = ','.join([str(month) for month in const.TERM_SESSION_BY_MONTH.keys()])
-  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id), ('ARRAY[term_month] <@ ARRAY[{}]::smallint[]'.format(valid_term_months),)], order_by=['subject', 'number'])
+  cq = CourseQuery(where_conditions=[('instructor_id = %s', instr_id)],
+    order_by=('term_year, term_month, subject, number, title',))
+  add_average_grade_to_course_query(cq, term_sensitive=True)
   courses = course_query(*cq.sql_and_values())
-  for course in courses:
-    try:
-      grades = grade_stats_for_course(course['subject'], course['number'], course['title'])
-      course['grades'] = next(term for term in grades
-        if term['term_year'] == course['term_year'] and term['term_month'] == course['term_month'])
-    except StopIteration:
-      pass
 
   return courses
 
@@ -148,7 +156,8 @@ def sections_for_query(query, *args, **kwargs):
   except psycopg2.InternalError as e:
     db_conn.rollback()
     cur.execute(query, *args, **kwargs)
-
+  if config.debug:
+    print(cur.query)
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
@@ -178,8 +187,19 @@ def honors_equivalents(subject, number):
 
   return equivalences
 
-def course_query(query, *args, **kwargs):
+def course_metadata_for_term(term_year, term_month):
+  cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL AND term_year = %s AND term_month = %s AND subject IS NOT NULL AND NOT from_transcript', term_year, term_month)])
+  return course_query(*cq.sql_and_values(), sort=True)
+
+def course_query(query, *args, sort=False, **kwargs):
+  """
+  For grouping to occur, query must be ordered by
+  term_year, term_month, subject, number, title
+  or provide sort=True.
+  """
   sections = sections_for_query(query, *args, **kwargs)
+  if sort:
+    sections = sorted(sections, key=lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
 
   sections_by_course = groupby(sections, lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
   courses = list()
@@ -224,19 +244,34 @@ def course_query(query, *args, **kwargs):
   return courses
 
 def add_enrollment_aggregates(course_query, term_year, term_month):
+  """
+  Aggregates course query to class level from section level. Any WHERE conditions in the provided
+  course_query are added onto a new JOIN which performs the aggregation.
+  Conditions that refer to an aggregate are preserved in the original course query
+  """
+  where_conditions_non_agg = [condition for condition in course_query.where_conditions if 'courses.' in condition[0]]
+  where_conditions_aggregate = [condition for condition in course_query.where_conditions if condition not in where_conditions_non_agg]
+  existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in where_conditions_non_agg])
+  existing_values = [condition[1:] for condition in where_conditions_non_agg if isinstance(condition, tuple) and len(condition) > 1]
+  existing_values = list(chain(*existing_values))
+
+  course_query.where_conditions = where_conditions_aggregate
   course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  if any('tsquery' in join[0] for join in course_query.joins):
+    where_conditions_non_agg += ('ts_rank(title_desc_tsv, tsquery) > 1e-20',)
   course_query.joins += (
-    ('JOIN', """(SELECT subject, number, title, term_year, term_month,
+    ('JOIN LATERAL', """(SELECT subject, number, title, term_year, term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE term_year = %s and term_month = %s GROUP BY term_year, term_month, subject, number, title) course_agg
+    FROM courses WHERE  term_year = %s and term_month = %s {} GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""", term_year, term_month),)
+      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), term_year, term_month, *existing_values),)
 
+  # Remove all where conditions except aggregates
   if course_query.group_by:
     course_query.group_by += ('total_max_enrollment, total_available_seats, total_waitlist_length',)
 
@@ -245,7 +280,13 @@ def average_grade_from_avg_order(avg_order):
     if order > avg_order)
 
 def average_grade(letters, counts):
-  letters = [letter for letter in letters if letter != 'Y']
+  try:
+    y_idx = letters.index('Y')
+    letters = letters[:y_idx] + letters[y_idx +1:]
+    counts = counts[:y_idx] + counts[y_idx+1:]
+  except ValueError:
+    pass
+
   letter_orders = chain(*[[const.GRADE_ORDER_BY_LETTER[letter] for occurance in range(counts[idx])]
     for idx, letter in enumerate(letters)])
   letter_orders = list(letter_orders)
@@ -283,9 +324,9 @@ def grade_stats_for_course(subject, number, title):
     array_agg(count ORDER BY grade_order)
     FROM courses_grades
     JOIN instructors ON instructors.id = courses_grades.instructor_id
-    WHERE subject = %s AND number = %s AND title = %s
+    WHERE subject = %s AND number = %s
     AND letter != 'H' AND letter != 'I' AND letter != 'IP' AND letter != 'NG' AND letter != 'RD' AND letter != 'S' AND letter != 'U' AND letter != 'W04'
-    GROUP BY term_year, term_month, instructors.name ORDER BY term_year DESC, term_month DESC""", (subject, number, title))
+    GROUP BY term_year, term_month, instructors.name ORDER BY term_year DESC, term_month DESC""", (subject, number))
 
   rows = cur.fetchall()
   rows = [
@@ -400,21 +441,24 @@ def latest_term_course_offered(subject, number, title_url_component=None):
   cur.execute(query, args)
   return cur.fetchone()
 
+def most_recent_term_with_course_enrollment(subject, number):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT term_year, term_month from courses_enrollment
+    WHERE subject = %s and number = %s order by term_year desc ,term_month desc limit 1""", (subject, number))
+  return cur.fetchone()
+
 def add_enrollment_to_course(course):
   course['live_enrollment'] = enrollment_samples_for_course(course['term_year'],
     course['term_month'],
     course['subject'],
     course['number'])
 
-  previous_year, previous_month = previous_term(course['term_year'], course['term_month'])
-  previous_enrollment_samples = enrollment_samples_for_course(previous_year,
-      previous_month,
-      course['subject'],
-      course['number'])
-  if previous_enrollment_samples:
+  term = most_recent_term_with_course_enrollment(course['subject'], course['number'])
+  if term and (course['term_year'], course['term_month']) > term:
+    previous_enrollment_samples = enrollment_samples_for_course(*term, course['subject'], course['number'])
     course['historical_enrollment'] = {
-      'term_year': previous_year,
-      'session': const.PRETTY_SESSION_BY_MONTH[previous_month],
+      'term_year': const.CURRENT_TERM[0],
+      'session': const.PRETTY_SESSION_BY_MONTH[const.CURRENT_TERM[1]],
       'samples': previous_enrollment_samples}
   else:
     course['historical_enrollment'] = []
@@ -437,7 +481,11 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   except IndexError:
     return None
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
-  course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
+  instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
+     for section in course['sections']]
+  instructors = list(set(instructors))
+
+  course['instructors'] = [{'name': name, 'url': url} for name, url in instructors]
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   print(course['grades'][0]['distributions'])
   add_enrollment_to_course(course)

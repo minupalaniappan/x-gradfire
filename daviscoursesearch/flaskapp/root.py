@@ -4,7 +4,7 @@ from flask import Flask, abort, render_template, request, redirect, session, url
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
+from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course, course_metadata_for_term
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils import utils
@@ -32,7 +32,7 @@ def handle_exception(error):
         'user_id': session.get('user_id')
     }
     if config.db_name == 'dcs_dev':
-        slack_log_exception()
+        slack_log_exception(exception_summary)
     exception_logger.exception(json.dumps(exception_summary))
     return render_template('errors/500.html'), 500
 
@@ -83,7 +83,6 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
     elif isinstance(session.get('term_month'), str): # Patch 1/30/16
         session['term_month'] = int(session.get('term_month'))
-
     user_id = session.get('user_id', 0)
     added_courses = added_courses_for_student(user_id)
 
@@ -163,6 +162,13 @@ def admin_add_major():
         return render_template('admin/add_major.html',
             **template_context(), majors_by_id=majors_by_id())
 
+@app.route('/admin/prerequisites/<term_year>/<term_session>', methods=['GET', 'POST'])
+@auth_required
+def admin_prerequisites(term_year, term_session):
+    term_month = const.TERM_MONTH_BY_SESSION[term_session]
+    return render_template('admin/prerequisites.html',
+        courses=course_metadata_for_term(term_year, term_month),
+        **template_context())
 @app.route("/admin/update_major_reqs")
 @auth_required
 def admin_major_reqs():
@@ -328,12 +334,14 @@ def search():
     request_args['q'] = request_args['q'].lower()
 
     user_meta = user_meta_by_id(session.get('user_id'))
-    instructors = instructors_for_query(request_args.get('q'))
-    if len(instructors) == 1:
-        return redirect(url_for('instructor', instructor_id=instructors[0][0]))
-    for idx, instructor_detail in enumerate(instructors):
-        instr_id, name = instructor_detail
-        instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
+    instructors = []
+    if not any(kw in [subject.lower() for subject in const.SUBJECTS] for kw in request_args['q'].split()):
+        instructors = instructors_for_query(request_args.get('q'))
+        if len(instructors) == 1 and instructors[0][2]:
+            return redirect(url_for('instructor', instructor_id=instructors[0][0]))
+        for idx, instructor_detail in enumerate(instructors):
+            instr_id, name, is_exact_match = instructor_detail
+            instructors[idx] = (instr_id, name, url_for('instructor', instructor_id=instr_id))
     fall_back = True
     if request.args.get('term_year'):
         fall_back = False # Don't automatically produce alternate results if a specific term
@@ -348,7 +356,7 @@ def search():
         term_year = courses[0]['term_year']
         term_month = courses[0]['term_month']
 
-    if len(courses) == 1 and not instructors:
+    if len(courses) == 1 and not instructors and list(request.args.keys()) == ['q']:
         return redirect(courses[0]['url'])
 
     context = template_context(term_year=term_year, term_month=term_month)
@@ -448,6 +456,7 @@ def instructor(instructor_id=None):
     return render_template('instructor.html', instructor=instructor,
         courses_by_term=courses,
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
+        lowest_term=const.LOWEST_TERM,
         **template_context())
 
 @app.route('/api/add_course', methods=['POST'])
@@ -471,7 +480,7 @@ def log_error():
     err_message = request.form['message']
     url = request.form['url']
     linecol = request.form['linecol']
-    log_js_exception(err_message, url, linecol)
+    log_js_exception(err_message, url, linecol, session.get('user_id'))
     return '1'
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])

@@ -1,7 +1,7 @@
 from ...common import constants as const
-from ...common.tokenizer import tokenize
+from ...common.tokenizer import tokenize, match_course_number
 from ..models.models import CourseQuery, PersonalizedFilters, TokenQueries, filter_queries_by_name, personalized_filters_by_name
-from .course_utils import course_query, add_enrollment_aggregates
+from .course_utils import course_query, add_enrollment_aggregates, add_average_grade_to_course_query
 from .db_utils import conn as db_conn
 from .utils import previous_term, split_and_strip_nonalpha, redis_lru, timeit
 from ...common import config
@@ -20,6 +20,13 @@ log_file = os.path.join(config.logging_dir, 'query.log')
 log_handler = logging.FileHandler(log_file)
 logger.addHandler(log_handler)
 
+def _course_number_token_from_keywords(keywords):
+  tokens = [match_course_number(kw, starting_with_subject=False) for kw in keywords]
+  try:
+    return next(token for token in tokens if token)
+  except StopIteration:
+    return None
+
 def _course_query_for_search(search_query, tokens, instructors):
   """
   Returns CourseQuery object with conditions based on tokens matched in query,
@@ -32,10 +39,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   query = CourseQuery()
   ordering = list()
 
-  if instructors:
-    query = query.merge(_course_query_for_instructors(instructors))
-  else:
-    if not any(token.type == 'subject_code' for token in tokens):
+  if not any(token.type == 'subject_code' for token in tokens):
       subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
       unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
       unmatched_keywords = [kw for kw in unmatched_keywords if kw]
@@ -46,21 +50,25 @@ def _course_query_for_search(search_query, tokens, instructors):
           joins=(('join', '(values {0}) as subjects (subject, subject_rank) on subjects.subject = courses.subject'.format(subject_values)),),))
         ordering.append(('subject_rank', False)) # (key, reverse)
 
-    if unmatched_keywords:
-      query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
-      query.additonal_from = (("to_tsquery('english', %s) tsquery", ' | '.join(unmatched_keywords)),)
-      query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-        ts_headline('english', courses.title, tsquery)
-        ELSE courses.title END) title_headline""",
-        """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
-          ts_headline('english', courses.description, tsquery)
-          ELSE courses.description END) desc_headline""")
-      ordering = [('rank', True)] + query.order_by
+        course_number = _course_number_token_from_keywords(unmatched_keywords)
+        if course_number:
+          tokens.append(course_number)
+  if instructors:
+    hard_filter = len(subject_candidates) == 0
+    query = query.merge(_course_query_for_instructors(instructors, hard_filter=hard_filter))
+  elif unmatched_keywords:
+    query.fields += ("ts_rank(title_desc_tsv, tsquery) rank",)
+    query.joins += (('join lateral', "to_tsquery('english', %s) tsquery on true", ' | '.join(unmatched_keywords)),)
+    query.fields += ("""(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+      ts_headline('english', courses.title, tsquery)
+      ELSE courses.title END) title_headline""",
+      """(CASE WHEN ts_rank(title_desc_tsv, tsquery) > 1e-20 THEN
+        ts_headline('english', courses.description, tsquery)
+        ELSE courses.description END) desc_headline""")
+    ordering = [('rank', True)] + query.order_by
 
     if not tokens and not subject_candidates:
-      query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 1e-20',),)
-
-  query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
+      query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 0.1',),)
   return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
@@ -176,15 +184,15 @@ def instructors_for_query(query):
       break
 
   if has_top_choice:
-    instr_id, name, _ = instructors_and_count[0]
-    return [(instr_id, name)]
+    instr_id, name, matched_kw_count = instructors_and_count[0]
+    return [(instr_id, name, matched_kw_count == len(name.split()))]
   else:
-    instructor_list = [(instr_id, name) for instr_id, name, count in instructors_and_count]
+    instructor_list = [(instr_id, name, count == len(name.split())) for instr_id, name, count in instructors_and_count]
     return sorted(instructor_list, key=lambda instr: instr[1])
 
 def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
   aggregate_areas = set(list(chain(*[course['ge_areas'] for course in courses_and_sections])))
-  area_completion = OrderedDict([(area, False) for area in aggregate_areas])
+  area_completion = OrderedDict([(const.GE_AREA_SHORTNAMES.get(area, area), False) for area in aggregate_areas])
 
   if user_meta:
     cur = db_conn.cursor()
@@ -195,12 +203,12 @@ def ge_areas_for_query(courses_and_sections, user_meta, selected_area=None):
 
   return sorted(area_completion.items(), key=lambda kv: (kv[1], kv[0]))
 
-def _course_query_for_instructors(instructors):
+def _course_query_for_instructors(instructors, hard_filter=True):
   instructor_ids = [instructor[0] for instructor in instructors]
-
-  return CourseQuery(joins=(('JOIN',
-    "instructors ON courses.instructor_id = instructors.id AND ARRAY[instructors.id]::integer[] <@ ARRAY[{}]".format(instructor_ids)),)
-    )
+  if hard_filter:
+    return CourseQuery(where_conditions=[('courses.instructor_id = ANY(ARRAY{})'.format(instructor_ids),)])
+  else:
+    return CourseQuery(order_by=['courses.instructor_id = ANY(ARRAY{}) DESC NULLS LAST'.format(instructor_ids)])
 
 def term_for_search(tokens, request_args):
   year, month = const.ACTIVE_TERM
@@ -236,21 +244,13 @@ def add_major_requirements_to_search(course_query, user_id):
   course_query.joins += (
     ('JOIN', """students ON students.id = %s""", user_id),
     ('LEFT JOIN', """majors_required_courses mrc ON
-      ARRAY[mrc.major_id] <@ students.major_ids AND
+      mrc.major_id =  ANY(students.major_ids) AND
       courses.subject = mrc.subject AND
       courses.number = mrc.number""",),
     ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
       AND sgp.is_complete = false
-      AND ARRAY[sgp.ge_area] <@ courses.ge_areas""", user_id),)
+      AND sgp.ge_area = ANY(courses.ge_areas)""", user_id),)
 
-def add_average_grade_to_search(course_query):
-  course_query.fields += ('avg_grade.letter avg_grade_letter', 'avg_grade.avg_grade_order')
-  course_query.joins += (('join', """(select subject, number, avg_grade_order, (select letter from courses_grades
-              where grade_order = round(avg_grade_order) limit 1) letter FROM
-                (SELECT subject, number, (sum(grade_order * count)::float / sum(count)) avg_grade_letter
-                  FROM courses_grades cg
-                  WHERE letter != 'P' AND letter != 'NP' group by cg.subject, cg.number)
-                as cg(subject, number, avg_grade_order)) avg_grade ON avg_grade.subject = courses.subject AND avg_grade.number = courses.number """),)
 @redis_lru(slice=slice(2))
 @timeit
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
@@ -275,21 +275,22 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   if sql_query == CourseQuery():
     return []
+  sql_query.order_by += ['total_max_enrollment DESC NULLS LAST', 'subject', 'number', 'title']
+
+  term = term_for_search(tokens, request_args)
+  sql_query.where_conditions += (('courses.from_transcript = false',),)
+  add_average_grade_to_course_query(sql_query)
+  add_enrollment_aggregates(sql_query, *term)
   if user_meta:
     add_major_requirements_to_search(sql_query, user_meta['id'])
-  sql_query.order_by += ['total_max_enrollment DESC NULLS LAST', 'subject', 'number', 'title']
-  term = term_for_search(tokens, request_args)
-  add_enrollment_aggregates(sql_query, *term)
-  sql_query.where_conditions += (('from_transcript = false',),)
-  add_average_grade_to_search(sql_query)
+
   courses_and_sections = course_query(*sql_query.sql_and_values())
   if ordering:
     ordering.reverse()
     for key, reverse in ordering:
       courses_and_sections = sorted(courses_and_sections, key=lambda course: course[key], reverse=reverse)
-
   # look up to two terms backwards if 0 results
-  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*const.ACTIVE_TERM))
+  if fall_back and (not instructors and not courses_and_sections and term != previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*previous_term(*const.ACTIVE_TERM))))))
     and not any(token.type == 'term_year' or token.type == 'term_month' for token in tokens)):
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
