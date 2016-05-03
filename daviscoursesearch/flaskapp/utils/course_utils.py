@@ -482,7 +482,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
     return None
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
-     for section in course['sections']]
+     for section in course['sections'] if section['instructor_id']]
   instructors = list(set(instructors))
 
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors]
