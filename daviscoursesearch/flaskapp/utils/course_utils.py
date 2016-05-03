@@ -490,6 +490,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['questions'] = [
     {'asker': 'Discourse',
       'question': 'What advice do you have for students who want to take this class?',
+      'votable': False,
       'timestamp': datetime.now(),
      'answers': [
       {
@@ -529,7 +530,9 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   question = course['questions'][0]
   answers = question['answers']
   question['answers'] = list(chain(*[answers for x in range(2)]))
-  course['questions'] = [question for x in range(10)]
+  course['questions'] = [question.copy() for x in range(10)]
+  for question in course['questions'][1:]:
+    question['votable'] = True
 
   add_enrollment_to_course(course)
 
