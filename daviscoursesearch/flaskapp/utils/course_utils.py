@@ -487,7 +487,50 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
 
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors]
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
-  print(course['grades'][0]['distributions'])
+  course['questions'] = [
+    {'asker': 'Discourse',
+      'question': 'What advice do you have for students who want to take this class?',
+      'timestamp': datetime.now(),
+     'answers': [
+      {
+        'answerer': 'Andy',
+        'role': 'student',
+        'role_desc': 'Junior standing, computer science',
+        'answer': "Toto, I've a feeling we're not in Kansas any more.",
+        'votes': 5,
+        'timestamp': datetime.now(),
+        'endorsements': ['Sean Davis', 'Christopher Nitta']
+      },
+      {
+        'answerer': 'Minu',
+        'role': 'student',
+        'role_desc': 'Junior standing, computer science',
+        'answer': "Don't take this class if you want to live.",
+        'timestamp': datetime.now(),
+        'votes': 3
+      },
+      {
+        'answerer': 'Christopher Nitta',
+        'role': 'instructor',
+        'role_desc': 'Professor, Computer Science',
+        'answer': "Remember to take notes!",
+        'timestamp': datetime.now(),
+        'votes': 2
+      },
+      {
+        'answerer': 'Thao Pham',
+        'role': 'adviser',
+        'role_desc': 'Adviser, Computer Science',
+        'answer': "Students tell me that you don't need to go to class.",
+        'timestamp': datetime.now(),
+        'votes': 1
+      }
+      ]}]
+  question = course['questions'][0]
+  answers = question['answers']
+  question['answers'] = list(chain(*[answers for x in range(2)]))
+  course['questions'] = [question for x in range(10)]
+
   add_enrollment_to_course(course)
 
   latest_term_offered = latest_term_course_offered(subject, number, title)

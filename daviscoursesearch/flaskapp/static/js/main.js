@@ -553,7 +553,7 @@ var DCS = {
       }
       return false;
     },
-    addMeetingToDOM: function (container, meeting, meetingFuture) {
+    addMeetingToDOM: function (container, meeting, futureMeetingType) {
       for (obj in meeting['content']) {
         if(typeof(meeting['content'][obj]) === 'undefined') {
           meeting['content'][obj] = 'TBA';
@@ -571,7 +571,7 @@ var DCS = {
       var meetingType = this.mapMeetingType(meeting['type']);
       timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
-      var futureMeetingType = this.mapMeetingType(meetingFuture['type']);
+      var futureMeetingType = this.mapMeetingType(futureMeetingType);
       totalMeetings.textContent =  'View ' + meeting['crn'].length + ' ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '');
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
