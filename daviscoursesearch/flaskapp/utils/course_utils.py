@@ -463,6 +463,7 @@ def add_enrollment_to_course(course):
   else:
     course['historical_enrollment'] = []
 
+@utils.redis_lru()
 def get_course_detail(term_year, term_month, subject, number, title=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),

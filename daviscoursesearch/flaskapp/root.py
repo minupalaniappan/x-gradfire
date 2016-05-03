@@ -4,7 +4,7 @@ from flask import Flask, abort, render_template, request, redirect, session, url
 from functools import wraps
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
+from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course, course_metadata_for_term
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils import utils
@@ -162,6 +162,13 @@ def admin_add_major():
         return render_template('admin/add_major.html',
             **template_context(), majors_by_id=majors_by_id())
 
+@app.route('/admin/prerequisites/<term_year>/<term_session>', methods=['GET', 'POST'])
+@auth_required
+def admin_prerequisites(term_year, term_session):
+    term_month = const.TERM_MONTH_BY_SESSION[term_session]
+    return render_template('admin/prerequisites.html',
+        courses=course_metadata_for_term(term_year, term_month),
+        **template_context())
 @app.route("/admin/update_major_reqs")
 @auth_required
 def admin_major_reqs():
