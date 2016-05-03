@@ -350,7 +350,7 @@ var DCS = {
         }
     },
     wire_add_del_btn: function(ele, section_id) {
-      var ele_btn = ele.getElementsByTagName('span')[0];
+      var ele_btn = ele.getElementsByTagName('button')[0];
       ele_btn.dataset.courseid = section_id;
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
@@ -366,10 +366,11 @@ var DCS = {
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
         if(meeting['type'] === meetingToBold) {
-          meeting_item.style.fontFamily = 'Bold';
+          meeting_item.style.fontFamily = 'Semibold';
           meeting_item.style.color = '#44CF5E';
-          meeting_time.style.fontFamily = 'Bold';
+          meeting_time.style.fontFamily = 'Semibold';
           meeting_time.style.color = '#44CF5E';
+          meeting_time.style.padding = '0px';
         }
         var meetingFormat = this.mapMeetingType(meeting['type']);
         meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
@@ -381,7 +382,7 @@ var DCS = {
 
       var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
       var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
-      if(Object(window.STUDENT_COMPLETION).keys().length > 0) {
+      if(Object.keys(window.STUDENT_COMPLETION).length > 0) {
         this.wire_add_del_btn(add_btn, section['id']);
         this.wire_add_del_btn(del_btn, section['id']);
         if(section['id'] in window.ADDED_COURSES) {

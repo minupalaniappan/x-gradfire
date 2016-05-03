@@ -20,11 +20,11 @@
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <span class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
+          <button class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</button>
         </div>
         <div class = "add_btn"
          {{ 'style="display: none"' | safe if section_is_added }} >
-          <span class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
+          <button class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</button>
         </div>
       </div>
   </div>

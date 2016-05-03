@@ -419,16 +419,34 @@
       }
       .lecturechild {
         cursor: pointer;
+        .section_meetings {
+          .text-small {
+            text-align: left;
+          }
+        }
+        ._btn {
+          padding-left: 0px;
+          padding: 6px;
+          background-color: $uc-blue;
+          color: white;
+          display: block;
+          border-radius: 2px;
+          text-align: center;
+          padding-top: 10px;
+          padding-bottom: 10px;
+          border: none;
+          width: 100%;
+        }
         .add_btn{
-          span {
-            color: $uc-blue;
-            font-family: Semibold;
+          button {
+            @extend ._btn;
+            background-color: $uc-blue;
           }
         }
         .del_btn {
-          span {
-            color: $uc-red;
-            font-family: Semibold;
+          button {
+            @extend ._btn;
+            background-color: $uc-red;
           }
         }
         border-bottom: 1px solid $uc-light-sub;
@@ -444,7 +462,6 @@
           font-family: Regular;
           font-size: 14px;
           padding: 0px;
-          padding: 5px 0px 5px 0px;
           display: inline-block;
           margin-left: 0px;
         }
@@ -453,7 +470,6 @@
           color: #B0B0B0;
           padding: 0px;
           font-size: 14px;
-          padding-bottom: 5px;
           margin-left: 0px;
         }
         #blockLeft {

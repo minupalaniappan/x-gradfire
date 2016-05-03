@@ -1096,12 +1096,24 @@ footer {
     cursor: pointer;
     border-bottom: 1px solid #EBEBEB;
     padding: 15px; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .add_btn span {
-      color: #5AA3E8;
-      font-family: Semibold; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .del_btn span {
-      color: #ED4561;
-      font-family: Semibold; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .section_meetings .text-small {
+      text-align: left; }
+    .dataContainer #sectionDistribution .threectable .lecturechild ._btn, .dataContainer #sectionDistribution .threectable .lecturechild .add_btn button, .dataContainer #sectionDistribution .threectable .lecturechild .del_btn button {
+      padding-left: 0px;
+      padding: 6px;
+      background-color: #5AA3E8;
+      color: white;
+      display: block;
+      border-radius: 2px;
+      text-align: center;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      border: none;
+      width: 100%; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .add_btn button {
+      background-color: #5AA3E8; }
+    .dataContainer #sectionDistribution .threectable .lecturechild .del_btn button {
+      background-color: #ED4561; }
     .dataContainer #sectionDistribution .threectable .lecturechild .text-large {
       text-align: left;
       font-size: 15px;
@@ -1112,7 +1124,6 @@ footer {
       font-family: Regular;
       font-size: 14px;
       padding: 0px;
-      padding: 5px 0px 5px 0px;
       display: inline-block;
       margin-left: 0px; }
     .dataContainer #sectionDistribution .threectable .lecturechild .text-small {
@@ -1120,7 +1131,6 @@ footer {
       color: #B0B0B0;
       padding: 0px;
       font-size: 14px;
-      padding-bottom: 5px;
       margin-left: 0px; }
     .dataContainer #sectionDistribution .threectable .lecturechild #blockLeft {
       padding-left: 0px;
