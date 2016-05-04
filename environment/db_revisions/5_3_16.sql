@@ -31,3 +31,4 @@ ALTER TABLE course_votes ADD CONSTRAINT question_or_answer_only_one
 
 ALTER TABLE students ADD role text;
 UPDATE students SET role = 'students';
+ALTER TABLE course_questions ADD votable boolean DEFAULT true;

@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
+from .discussion_utils import questions_and_answers_for_course
 from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
@@ -464,7 +465,7 @@ def add_enrollment_to_course(course):
     course['historical_enrollment'] = []
 
 @utils.redis_lru()
-def get_course_detail(term_year, term_month, subject, number, title=None):
+def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
     ('courses.subject = %s', subject),
@@ -490,54 +491,57 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
     grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
-  course['questions'] = [
-    {'asker': 'Discourse',
-      'question': 'What advice do you have for students who want to take this class?',
-      'votable': False,
-      'votes': None,
-      'timestamp': datetime.now(),
-     'answers': [
-      {
-        'answerer': 'Andy',
-        'role': 'student',
-        'role_desc': 'Junior standing, computer science',
-        'answer': "Toto, I've a feeling we're not in Kansas any more.",
-        'votes': 5,
+
+  course['questions'] = questions_and_answers_for_course(course['subject'], course['number'])
+  if mock_questions:
+    course['questions'] = [
+      {'asker': 'Discourse',
+        'question': 'What advice do you have for students who want to take this class?',
+        'votable': False,
+        'votes': None,
         'timestamp': datetime.now(),
-        'endorsements': ['Sean Davis', 'Christopher Nitta']
-      },
-      {
-        'answerer': 'Minu',
-        'role': 'student',
-        'role_desc': 'Junior standing, computer science',
-        'answer': "Don't take this class if you want to live.",
-        'timestamp': datetime.now(),
-        'votes': 3
-      },
-      {
-        'answerer': 'Christopher Nitta',
-        'role': 'instructor',
-        'role_desc': 'Professor, Computer Science',
-        'answer': "Remember to take notes!",
-        'timestamp': datetime.now(),
-        'votes': 2
-      },
-      {
-        'answerer': 'Thao Pham',
-        'role': 'adviser',
-        'role_desc': 'Adviser, Computer Science',
-        'answer': "Students tell me that you don't need to go to class.",
-        'timestamp': datetime.now(),
-        'votes': 1
-      }
-      ]}]
-  question = course['questions'][0]
-  answers = question['answers']
-  question['answers'] = list(chain(*[answers for x in range(2)]))
-  course['questions'] = [question.copy() for x in range(10)]
-  for idx, question in enumerate(course['questions'][1:]):
-    question['votable'] = True
-    question['votes'] = 10 - idx
+       'answers': [
+        {
+          'answerer': 'Andy',
+          'role': 'student',
+          'role_desc': 'Junior standing, computer science',
+          'answer': "Toto, I've a feeling we're not in Kansas any more.",
+          'votes': 5,
+          'timestamp': datetime.now(),
+          'endorsements': ['Sean Davis', 'Christopher Nitta']
+        },
+        {
+          'answerer': 'Minu',
+          'role': 'student',
+          'role_desc': 'Junior standing, computer science',
+          'answer': "Don't take this class if you want to live.",
+          'timestamp': datetime.now(),
+          'votes': 3
+        },
+        {
+          'answerer': 'Christopher Nitta',
+          'role': 'instructor',
+          'role_desc': 'Professor, Computer Science',
+          'answer': "Remember to take notes!",
+          'timestamp': datetime.now(),
+          'votes': 2
+        },
+        {
+          'answerer': 'Thao Pham',
+          'role': 'adviser',
+          'role_desc': 'Adviser, Computer Science',
+          'answer': "Students tell me that you don't need to go to class.",
+          'timestamp': datetime.now(),
+          'votes': 1
+        }
+        ]}]
+    question = course['questions'][0]
+    answers = question['answers']
+    question['answers'] = list(chain(*[answers for x in range(2)]))
+    course['questions'] = [question.copy() for x in range(10)]
+    for idx, question in enumerate(course['questions'][1:]):
+      question['votable'] = True
+      question['votes'] = 10 - idx
 
   add_enrollment_to_course(course)
 

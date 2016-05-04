@@ -797,6 +797,9 @@ var DCS = {
           type: 'bar',
           data: data,
           options: {
+            legend: {
+              display: false
+            },
             animation: false,
             scales: {
               yAxes: [{
@@ -1299,8 +1302,13 @@ var DCS = {
           animationSteps : 100,
           animationEasing : "easeOutBounce",
           animateRotate : false,
+          maintainAspectRatio: true,
           responsive: true,
-          legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
+          legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>",
+          legend: {
+              display: false
+            },
+            animation: false
       }
       var data = [
           {

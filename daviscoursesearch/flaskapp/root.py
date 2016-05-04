@@ -2,6 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
+from .utils.discussion_utils import store_answer, store_question
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course, course_metadata_for_term
@@ -399,7 +400,7 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
-    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
+    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title, mock_questions=request.args.get('mock_q', False))
     if not course_detail:
         return abort(404)
 
@@ -458,6 +459,18 @@ def instructor(instructor_id=None):
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
         lowest_term=const.LOWEST_TERM,
         **template_context())
+
+@app.route('/api/add_question', methods=['POST'])
+@auth_required
+def add_question():
+    store_question(request.form['subject'], request.form['number'],
+        request.form['term_year'], request.form['term_month'],
+        request.form['question'], request.form['user_id'])
+
+@app.route('/api/add_answer', methods=['POST'])
+@auth_required
+def add_answer():
+    store_answer(request.form['question_id'], request.form['user_id'], request.form['answer'])
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
