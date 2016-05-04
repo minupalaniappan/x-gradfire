@@ -466,11 +466,13 @@ def add_question():
     store_question(request.form['subject'], request.form['number'],
         request.form['term_year'], request.form['term_month'],
         request.form['question'], request.form['user_id'])
+    return '1'
 
 @app.route('/api/add_answer', methods=['POST'])
 @auth_required
 def add_answer():
     store_answer(request.form['question_id'], request.form['user_id'], request.form['answer'])
+    return '1'
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required

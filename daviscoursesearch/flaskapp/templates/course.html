@@ -147,7 +147,7 @@
 <div id="discourseContainer">
   <div class = "discourseWrapper">
     {% for question in course['questions'] %}
-      <div class = "qabox">
+      <div class = "qabox" data-question-id="{{ question['id'] }}">
         <div class = "qaQuestion">
           {% if question['votable'] %}
             <div class = "votableContainer">
@@ -183,19 +183,16 @@
             </div>
           </div>
         {% endfor %}
+        <div class = "responseContainer">
         {% if question['votable'] %}
-          <div class = "responseContainer">
-            <input type="" name="" class = "responseBox" placeholder="Submit a response">
-          </div>
+            <input type="" name="" class = "responseBox addAnswer" placeholder="Submit a response">
         {% else %}
-          <div class = "responseContainer">
-            <input type="" name="" class = "responseBox" placeholder = "Submit advice">
-          </div>
+            <input type="" name="" class = "responseBox addAnswer" placeholder="Submit advice">
         {% endif %}
-      </div>
+        </div>
     {% endfor %}
     <div class = "askContainer">
-      <input type="" name="" class = "responseBox" placeholder = "Ask a question">
+      <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
     </div>
   </div>
   <div class = "infoWrapper"></div>

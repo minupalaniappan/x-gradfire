@@ -33,6 +33,7 @@ ga('send', 'pageview');
 </script>
 <script>
   {% if user_meta %}
+    window.USER_META = {{ user_meta | tojson }};
     window.intercomSettings = {
       app_id: "fiyo7fml",
       user_id: {{ user_meta['id'] }},

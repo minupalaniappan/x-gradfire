@@ -1,6 +1,10 @@
 var DCS = {
   //adding major page
   common: {
+    API: {
+      addQuestion: '/api/add_question',
+      addAnswer: '/api/add_answer'
+    },
     loadSassVariables: function() {
       if(this.sassVariables) {
         return;
@@ -191,6 +195,32 @@ var DCS = {
     }
   },
   course: {
+    addQuestion: function(e) {
+      if(e.keyCode == 13) {
+        console.log(e)
+        var question = e.target.value;
+        var form_data = new FormData();
+        form_data.append('subject', window.COURSE['subject']);
+        form_data.append('number', window.COURSE['number']);
+        form_data.append('term_year', window.COURSE['term_year']);
+        form_data.append('term_month', window.COURSE['term_month']);
+        form_data.append('question', question);
+        form_data.append('user_id', window.USER_META['id']);
+
+        DCS.common.postFormData(DCS.common.API.addQuestion, form_data);
+      }
+    },
+    addAnswer: function(e) {
+      if(e.keyCode == 13) {
+        var form_data = new FormData();
+        var question_id = $(e.target).closest('.qabox').data('question-id');
+        form_data.append('question_id', question_id);
+        form_data.append('answer', e.target.value);
+        form_data.append('user_id', window.USER_META['id']);
+
+        DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+      }
+    },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -710,6 +740,9 @@ var DCS = {
       });
     },
     initialpopulateTeacher: function() {
+      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
+      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
+      $("#per_term_data").change(this.populateTerm.bind(this));
       var instructors = window.COURSE['grades'].map(function(grade) {
         return grade['instructor'];
       });
@@ -914,6 +947,12 @@ var DCS = {
         $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
       }
     },
+    setupQuestions: function() {
+      document.getElementById('askQuestion').addEventListener('keydown', this.addQuestion.bind(this));
+      Array.prototype.slice.call(document.getElementsByClassName('addAnswer')).forEach(function(ele) {
+        ele.addEventListener('keydown', this.addAnswer.bind(this));
+      }.bind(this));
+    },
     _init: function() {
       this.sectionPath = [];
       this.loadSectionsDriver();
@@ -929,9 +968,7 @@ var DCS = {
         this.populateTeacher();
       }
       this.patch_css();
-      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
-      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
-      $("#per_term_data").change(this.populateTerm.bind(this));
+      this.setupQuestions();
     },
   },
   results: {
