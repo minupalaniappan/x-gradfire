@@ -485,8 +485,11 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
      for section in course['sections'] if section['instructor_id']]
   instructors = list(set(instructors))
 
-  course['instructors'] = [{'name': name, 'url': url} for name, url in instructors]
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
+  for grade in course['grades']:
+    grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
+  course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
+  course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
   course['questions'] = [
     {'asker': 'Discourse',
       'question': 'What advice do you have for students who want to take this class?',

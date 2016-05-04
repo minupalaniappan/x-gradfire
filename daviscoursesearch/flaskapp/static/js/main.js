@@ -710,23 +710,13 @@ var DCS = {
       });
     },
     initialpopulateTeacher: function() {
-      var selection_list = [];
-      for(var p = 0; p < window.COURSE['grades'].length; p++){
-        if (!selection_list.length){
-          selection_list.push(window.COURSE['grades'][p]['instructor']);
-        } else {
-            if (selection_list.indexOf(window.COURSE['grades'][p]['instructor']) == -1) {
-              selection_list.push(window.COURSE['grades'][p]['instructor']);
-            }
-        }
-      }
-      for (teacher in selection_list) {
-        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", selection_list[teacher]).text(selection_list[teacher]));
-      }
-      selection_list = [];
-      if(!$('#select_teacher_per_term_data').children('option').length){
-        $("#instructor_analytics").hide();
-      }
+      var instructors = window.COURSE['grades'].map(function(grade) {
+        return grade['instructor'];
+      });
+      var instructorsDeDuped = _.uniq(instructors);
+      instructorsDeDuped.forEach(function(teacher) {
+        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", teacher).text(teacher));
+      });
     },
     populateTeacher: function() {
       var flag = true;
