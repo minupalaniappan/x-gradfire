@@ -1,0 +1,36 @@
+from .db_utils import conn as db_conn
+import json
+def questions_and_answers_for_course(subject, number):
+    cur = db_conn.cursor()
+    cur.execute("""select row_to_json(question_and_answers) as questions from
+        (select q.*, sum(vote) votes, students.name asker, students.role as role_desc,
+        (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc, sum(vote) votes from course_answers a
+            join students on students.id = a.user_id
+            join course_votes votes on votes.answer_id = a.id  where a.question_id = q.id group by a.id, students.id) as ans) as answers
+        from course_questions as q
+        join course_votes votes on votes.question_id = q.id
+        left join students on students.id = q.user_id
+        WHERE q.subject = %s AND q.number = %s
+        group by q.id, students.id
+        ORDER BY votes DESC) question_and_answers""", (subject, number))
+
+    questions = [question[0] for question in cur.fetchall()]
+    print(questions)
+    return questions
+
+def store_question(subject, number, term_year, term_month, question, user_id):
+    cur = db_conn.cursor()
+    cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
+        VALUES (%s, %s, %s, %s, %s, %s)
+        RETURNING id""", (user_id, question, subject, number, term_year, term_month))
+    q_id = cur.fetchone()
+    cur.execute("INSERT INTO course_votes (user_id, question_id, vote) VALUES (%s, %s, %s)",
+        (user_id, q_id, 1))
+
+def store_answer(question_id, user_id, answer):
+    cur = db_conn.cursor()
+    cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
+        (user_id, question_id, answer))
+    a_id = cur.fetchone()
+    cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
+        (user_id, a_id, 1))
