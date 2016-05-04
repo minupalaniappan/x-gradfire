@@ -254,7 +254,7 @@ def parse_requirements(tree, initial_subject=None):
         elif child not in ignored_nodes:
           populate_requirements(child)
     else:
-      course_number_match = match_course_number(node)
+      course_number_match = match_course_number(node, starting_with_subject=False)
       if course_number_match:
         # Course numbers immediately follow subject names, so try to update
         # 'subject' when a course number is matched.
@@ -267,7 +267,6 @@ def parse_requirements(tree, initial_subject=None):
           subject = SUBJECT_CODES_BY_NAME.get(subject_phrase)
         elif len(subjects) == 1:
           subject = next(iter(subjects))
-
         if subject:
           # Reset subject candidate once a subject is identified
           subject_candidate = ([], set())
