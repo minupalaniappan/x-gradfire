@@ -808,6 +808,12 @@ var DCS = {
                   data: window.COURSE['grades'][grade_spread]['distributions']
                 }
               );
+              Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
+                return(window.COURSE['grades'][grade_spread]['counts'][tooltipItems[0]['index']] + " students");
+              }
+              Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
+                return("Percentage: " + window.COURSE['grades'][grade_spread]['distributions'][tooltipItems['index']].toFixed(2) + "%");
+              }
               var myBarChart = new Chart(ctx, {
                   type: 'bar',
                   data: data,
