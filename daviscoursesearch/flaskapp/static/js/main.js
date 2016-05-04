@@ -591,7 +591,7 @@ var DCS = {
       timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
       var futureMeetingType = this.mapMeetingType(futureMeetingType);
-      totalMeetings.textContent =  'View ' + meeting['crn'].length + ' ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '');
+      totalMeetings.textContent =  'View ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '') + ' (' + meeting['crn'].length + ')';
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
@@ -773,80 +773,55 @@ var DCS = {
       }
       this.loadGraph();
     },
+    showStatsOnGradeChart: function(instructorGradeStats) {
+      var ctx = $("#display_grade_spread").get(0).getContext("2d");
+      var data = {
+        labels: instructorGradeStats['letters'],
+        datasets: [{
+            label: "Grade Distributions for " + instructorGradeStats['instructor'],
+            backgroundColor: "rgba(255,99,132,0.2)",
+            borderColor: "rgba(255,99,132,1)",
+            borderWidth: 1,
+            hoverBackgroundColor: "rgba(255,99,132,0.4)",
+            hoverBorderColor: "rgba(255,99,132,1)",
+            data: instructorGradeStats['distributions']
+          }]
+      };
+      Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
+        return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
+      }
+      Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
+        return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+      }
+      var myBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: data,
+          options: {
+            animation: false,
+            scales: {
+              yAxes: [{
+                ticks: {
+                  callback: function(value) {
+                    return (value + '%');
+                  }
+                }
+              }]
+            }
+          }
+        });
+    },
     loadGraph: function() {
         $('#display_grade_spread').remove();
         $('#appendGrades').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
-        var term = term_spec.val();
-        var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
-        for (grade_spread in window.COURSE['grades']){
-          if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
-              var ctx = $("#display_grade_spread").get(0).getContext("2d");
-              var data = {
-                labels: window.COURSE['grades'][grade_spread]['letters'],
-                datasets:[]
-              };
-              data['datasets'].push(
-                {
-                  label: "Grade Distributions for " + instructor,
-                  backgroundColor: "rgba(255,99,132,0.2)",
-                  borderColor: "rgba(255,99,132,1)",
-                  borderWidth: 1,
-                  hoverBackgroundColor: "rgba(255,99,132,0.4)",
-                  hoverBorderColor: "rgba(255,99,132,1)",
-                  data: window.COURSE['grades'][grade_spread]['distributions']
-                }
-              );
-              Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
-                return(window.COURSE['grades'][grade_spread]['counts'][tooltipItems[0]['index']] + " students");
-              }
-              Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
-                return("Percentage: " + window.COURSE['grades'][grade_spread]['distributions'][tooltipItems['index']].toFixed(2) + "%");
-              }
-              var myBarChart = new Chart(ctx, {
-                  type: 'bar',
-                  data: data,
-                  options: {
-                    scales: {
-                      xAxes: [{
-                        scaleLabel: {
-                          display: true,
-                          labelString: "Letter grade"
-                        },
-                      }],
-                      yAxes: [{
-                        scaleLabel: {
-                          display: true,
-                          labelString: "% of Class"
-                        },
-                        ticks: {
-                          callback: function(value) {
-                            return ('%' + value);
-                          }
-                        }
-                      }]
-                    }
-                  }
-              });
-              /*for (var i = 0; i < letters.length; i++) {
-                var gradeBlock = document.createElement('div');
-                var bigLetter = document.createElement('p');
-                var gradeStats = document.createElement('p');
-                gradeBlock.className = 'gradeBlock';
-                bigLetter.className = 'gradeLetter';
-                gradeStats.className = 'gradeDataText';
-                bigLetter.textContent = letters[i];
-                gradeStats.textContent = counts[i] + " students (" + percentages[i].toFixed(0) + "%) ";
-                if(letters[i] === window.COURSE['grades'][grade_spread]['avg_letter_grade']) {
-                  gradeBlock.className += ' avgGrade';
-                }
-                gradeBlock.appendChild(bigLetter);
-                gradeBlock.appendChild(gradeStats);
-                appendGradesHere.appendChild(gradeBlock);
-              }*/
-          }
-        }
+        var term_month = term_spec.val();
+        var term_year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
+        var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
+          return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
+        })[0];
+
+        this.showStatsOnGradeChart(instructorGradeStats);
     },
     setupEnrollment: function() {
       var enrollment_samples = window.COURSE['live_enrollment'];

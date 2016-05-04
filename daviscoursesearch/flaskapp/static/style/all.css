@@ -599,7 +599,7 @@ footer {
   padding: 20px 0px 20px 0px; }
   #page_index #featurebanner div {
     margin: 0px 20px 0px 20px; }
-    #page_index #featurebanner div p:first-child, #page_index #featurebanner div .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #page_index #featurebanner div p:nth-child(2) {
+    #page_index #featurebanner div p:first-child {
       font-family: Regular;
       font-size: 25px;
       color: #D1D1D1;
@@ -819,7 +819,6 @@ footer {
   width: 100%; }
   #course_object .block, #course_object #courseData, #course_object #courseOfferings, #course_object #major_object #majorData, #major_object #course_object #majorData, #course_object #major_object #majorOfferings, #major_object #course_object #majorOfferings {
     display: table-cell;
-    width: 50%;
     padding: 10px 20px 10px 20px;
     vertical-align: middle; }
     @media screen and (max-width: 375px) {
@@ -830,7 +829,7 @@ footer {
         padding: 10px; } }
   #course_object #courseData p {
     padding: 5px 0px 5px 0px; }
-  #course_object #courseData p:first-child, #course_object #courseData .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #course_object #courseData p:nth-child(2) {
+  #course_object #courseData p:first-child {
     font-family: LogoBold;
     font-size: 35px;
     color: white;
@@ -850,119 +849,115 @@ footer {
     border-radius: 2px;
     padding: 10px 15px; }
 
-.courseContainer {
-  background-color: white;
-  width: 100%;
-  border-bottom: 1px solid #EBEBEB;
-  display: table;
-  table-layout: fixed; }
-  .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
-    display: table-cell;
-    padding: 10px 20px 10px 20px; }
-    @media screen and (max-width: 375px) {
-      .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
-        padding: 10px;
-        display: block; } }
-    @media screen and (max-width: 768px) {
-      .courseContainer .courseContainerBlock, .courseContainer #courseResources, .courseContainer #courseMetaData {
-        padding: 10px;
-        display: block; } }
-  .courseContainer #courseResources {
-    border-right: 1px solid #EBEBEB; }
-    @media screen and (max-width: 375px) {
-      .courseContainer #courseResources {
-        display: block;
-        padding: 10px 0px 10px 10px; } }
-    @media screen and (max-width: 768px) {
-      .courseContainer #courseResources {
-        display: block;
-        padding: 10px 0px 10px 10px; } }
-    .courseContainer #courseResources .courseResourcesBlock, .courseContainer #courseResources #description, .courseContainer #courseResources #textbooks, .courseContainer #courseResources #enrollment {
-      border-bottom: 1px solid #EBEBEB; }
-    .courseContainer #courseResources .titleFonts, .courseContainer #courseResources #description p:first-child, .courseContainer #courseResources #description .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseResources #description p:nth-child(2), .courseContainer #courseResources #textbooks #headerTextbooks, .courseContainer #courseResources #enrollment p:first-child, .courseContainer #courseResources #enrollment .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseResources #enrollment p:nth-child(2) {
-      font-family: Semibold;
-      font-size: 18px;
-      color: #282828;
-      text-align: left;
-      padding: 5px 0px 5px 0px; }
-    .courseContainer #courseResources #description p:nth-child(2) {
-      font-family: Regular;
-      font-size: 14px;
-      line-height: 1.5em;
-      color: #6E6E6E;
-      text-align: left; }
-    .courseContainer #courseResources #textbooks li {
-      display: table;
-      width: 100%;
-      padding: 5px 0px 5px 0px; }
-      .courseContainer #courseResources #textbooks li p {
-        display: table-cell;
-        width: 70%;
-        font-family: Regular;
-        color: #808080;
-        font-size: 18px;
-        vertical-align: middle; }
-      .courseContainer #courseResources #textbooks li a {
-        display: table-cell;
-        width: 30%;
-        vertical-align: middle; }
-        .courseContainer #courseResources #textbooks li a button {
-          background-color: #50E3C2;
-          color: white;
-          font-family: Semibold;
-          font-size: 14px;
-          float: right;
-          border: none;
-          border-radius: 2px;
-          padding: 10px 15px; }
-    .courseContainer #courseResources #enrollment {
-      border-bottom: none; }
-      .courseContainer #courseResources #enrollment canvas text[text-anchor="middle"] {
-        font-size: 12px; }
-  .courseContainer #courseMetaData {
-    width: 33.33333%; }
-    @media screen and (max-width: 768px) {
-      .courseContainer #courseMetaData {
-        width: 100%;
-        display: block;
-        text-align: center; } }
-    .courseContainer #courseMetaData .courseMetaDataBlock, .courseContainer #courseMetaData #quarter, .courseContainer #courseMetaData #prerequisites, .courseContainer #courseMetaData #teachers, .courseContainer #courseMetaData #metaNumbers, .courseContainer #courseMetaData #fulfillments {
-      padding: 10px 0px 10px 10px;
-      border-bottom: 1px solid #EBEBEB; }
-    .courseContainer #courseMetaData .publicHeaderFont, .courseContainer #courseMetaData #quarter p, .courseContainer #courseMetaData #prerequisites p, .courseContainer #courseMetaData #teachers p, .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #teachers span, .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2), .courseContainer #courseMetaData #metaNumbers div span, .courseContainer #courseMetaData #fulfillments p, .courseContainer #courseMetaData #fulfillments span {
+.courseContainerBlock, #courseResources, #courseMetaData {
+  display: table-cell;
+  padding: 10px 20px 10px 20px; }
+  @media screen and (max-width: 375px) {
+    .courseContainerBlock, #courseResources, #courseMetaData {
+      padding: 10px;
+      display: block; } }
+  @media screen and (max-width: 768px) {
+    .courseContainerBlock, #courseResources, #courseMetaData {
+      padding: 10px;
+      display: block; } }
+
+#courseResources {
+  border-right: 1px solid #EBEBEB; }
+  @media screen and (max-width: 375px) {
+    #courseResources {
+      display: block;
+      padding: 10px 0px 10px 10px; } }
+  @media screen and (max-width: 768px) {
+    #courseResources {
+      display: block;
+      padding: 10px 0px 10px 10px; } }
+  #courseResources .courseResourcesBlock, #courseResources #description, #courseResources #textbooks, #courseResources #enrollment {
+    border-bottom: 1px solid #EBEBEB; }
+  #courseResources .titleFonts, #courseResources #description p:first-child, #courseResources #textbooks #headerTextbooks, #courseResources #enrollment p:first-child {
+    font-family: Semibold;
+    font-size: 18px;
+    color: #282828;
+    text-align: left;
+    padding: 5px 0px 5px 0px; }
+  #courseResources #description p:nth-child(2) {
+    font-family: Regular;
+    font-size: 14px;
+    line-height: 1.5em;
+    color: #6E6E6E;
+    text-align: left; }
+  #courseResources #textbooks li {
+    display: table;
+    width: 100%;
+    padding: 5px 0px 5px 0px; }
+    #courseResources #textbooks li p {
+      display: table-cell;
+      width: 70%;
       font-family: Regular;
       color: #808080;
-      font-size: 15px; }
-    .courseContainer #courseMetaData #quarter span, .courseContainer #courseMetaData #prerequisites span, .courseContainer #courseMetaData #teachers span {
-      font-family: Semibold; }
-    .courseContainer #courseMetaData #metaNumbers p:first-child, .courseContainer #courseMetaData #metaNumbers .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .courseContainer #courseMetaData #metaNumbers p:nth-child(2) {
-      font-family: Semibold; }
-    .courseContainer #courseMetaData #metaNumbers div {
+      font-size: 18px;
+      vertical-align: middle; }
+    #courseResources #textbooks li a {
       display: table-cell;
-      padding-top: 5px;
-      padding-right: 10px; }
-      @media screen and (max-width: 375px) {
-        .courseContainer #courseMetaData #metaNumbers div {
-          display: block; } }
-      @media screen and (max-width: 768px) {
-        .courseContainer #courseMetaData #metaNumbers div {
-          display: block; } }
-      .courseContainer #courseMetaData #metaNumbers div p {
-        display: block; }
-    .courseContainer #courseMetaData #fulfillments p {
-      padding: 5px 0px 5px 0px;
-      text-decoration-color: #808080;
-      text-decoration: underline; }
-    .courseContainer #courseMetaData #fulfillments span {
-      font-family: Semibold; }
-    .courseContainer #courseMetaData #prerequisites p {
-      line-height: 1.5em; }
-    .courseContainer #courseMetaData #teachers {
-      border-bottom: none; }
-      .courseContainer #courseMetaData #teachers p {
-        text-decoration: underline;
-        line-height: 1.5em;
-        text-decoration-color: #808080; }
+      width: 30%;
+      vertical-align: middle; }
+      #courseResources #textbooks li a button {
+        background-color: #50E3C2;
+        color: white;
+        font-family: Semibold;
+        font-size: 14px;
+        float: right;
+        border: none;
+        border-radius: 2px;
+        padding: 10px 15px; }
+  #courseResources #enrollment {
+    border-bottom: none; }
+    #courseResources #enrollment canvas text[text-anchor="middle"] {
+      font-size: 12px; }
+
+#courseMetaData {
+  width: 33.33333%; }
+  @media screen and (max-width: 768px) {
+    #courseMetaData {
+      width: 100%;
+      display: block;
+      text-align: center; } }
+  #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #teachers, #courseMetaData #metaNumbers, #courseMetaData #fulfillments {
+    padding: 10px 0px 10px 10px;
+    border-bottom: 1px solid #EBEBEB; }
+  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #teachers p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments p, #courseMetaData #fulfillments span {
+    font-family: Regular;
+    color: #808080;
+    font-size: 15px; }
+  #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span {
+    font-family: Semibold; }
+  #courseMetaData #metaNumbers p:first-child {
+    font-family: Semibold; }
+  #courseMetaData #metaNumbers div {
+    display: table-cell;
+    padding-top: 5px;
+    padding-right: 10px; }
+    @media screen and (max-width: 375px) {
+      #courseMetaData #metaNumbers div {
+        display: block; } }
+    @media screen and (max-width: 768px) {
+      #courseMetaData #metaNumbers div {
+        display: block; } }
+    #courseMetaData #metaNumbers div p {
+      display: block; }
+  #courseMetaData #fulfillments p {
+    padding: 5px 0px 5px 0px;
+    text-decoration-color: #808080;
+    text-decoration: underline; }
+  #courseMetaData #fulfillments span {
+    font-family: Semibold; }
+  #courseMetaData #prerequisites p {
+    line-height: 1.5em; }
+  #courseMetaData #teachers {
+    border-bottom: none; }
+    #courseMetaData #teachers p {
+      text-decoration: underline;
+      line-height: 1.5em;
+      text-decoration-color: #808080; }
 
 .progressContainer {
   background-color: #f5f5f5;
@@ -971,7 +966,7 @@ footer {
   display: table;
   text-align: center;
   padding: 10px 0px 0px 0px; }
-  .progressContainer p:first-child, .progressContainer .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .progressContainer p:nth-child(2) {
+  .progressContainer p:first-child {
     font-family: Semibold;
     font-size: 18px;
     color: #282828;
@@ -1006,92 +1001,67 @@ footer {
     .progressContainer .progressBlocks .notComplete {
       color: #808080; }
 
-.dataContainer {
+.splitInfoRow {
   background-color: white;
   width: 100%;
   border-bottom: 1px solid #EBEBEB;
-  display: table; }
-  .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
-    box-sizing: border-box;
-    display: table-cell;
-    border-right: 1px solid #EBEBEB;
-    width: 50%; }
+  display: table;
+  table-layout: fixed; }
+
+.dataBlock, #gradeDistribution, #sectionDistribution {
+  box-sizing: border-box;
+  display: table-cell;
+  border-right: 1px solid #EBEBEB; }
+  @media screen and (max-width: 375px) {
+    .dataBlock, #gradeDistribution, #sectionDistribution {
+      display: block;
+      width: 100%; } }
+  @media screen and (max-width: 768px) {
+    .dataBlock, #gradeDistribution, #sectionDistribution {
+      display: block;
+      width: 100%; } }
+  .dataBlock .sectionTitle, #gradeDistribution .sectionTitle, #sectionDistribution .sectionTitle, .dataBlock p:first-child, #gradeDistribution p:first-child, #sectionDistribution p:first-child {
+    font-family: Semibold;
+    font-size: 18px;
+    color: #282828;
+    text-align: center;
+    padding: 5px 0px 10px 0px;
+    margin-left: 20px; }
+
+#gradeDistribution #gradeFormContainer {
+  padding: 10px 20px 10px 20px;
+  text-align: center;
+  font-family: Regular; }
+  #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+    display: inline-block; }
     @media screen and (max-width: 375px) {
-      .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
-        display: block;
-        width: 100%; } }
+      #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+        font-size: 15px; } }
     @media screen and (max-width: 768px) {
-      .dataContainer .dataBlock, .dataContainer #gradeDistribution, .dataContainer #sectionDistribution {
-        display: block;
-        width: 100%; } }
-    .dataContainer .dataBlock p:first-child, .dataContainer #gradeDistribution p:first-child, .dataContainer #sectionDistribution p:first-child, .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2) {
-      font-family: Semibold;
-      font-size: 18px;
-      color: #282828;
-      text-align: center;
-      padding: 5px 0px 10px 0px;
-      margin-left: 20px; }
-  .dataContainer #gradeDistribution #gradeFormContainer {
-    padding: 10px 20px 10px 20px;
-    text-align: center; }
-    .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
-      display: inline-block; }
-      @media screen and (max-width: 375px) {
-        .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
-          font-size: 15px; } }
-      @media screen and (max-width: 768px) {
-        .dataContainer #gradeDistribution #gradeFormContainer p, .dataContainer #gradeDistribution #gradeFormContainer .select_container, .dataContainer #gradeDistribution #gradeFormContainer .selectform, .dataContainer #gradeDistribution #gradeFormContainer form, .dataContainer #gradeDistribution #gradeFormContainer select {
-          font-size: 15px; } }
-    .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2) {
-      margin-left: 0px; }
-  .dataContainer #gradeDistribution #appendGrades {
-    display: table;
-    width: 100%; }
-    .dataContainer #gradeDistribution #appendGrades .gradeBlock {
-      display: inline-block;
-      border: 1px solid #EBEBEB;
-      padding: 1% 5% 1% 5%;
-      text-align: center; }
-      .dataContainer #gradeDistribution #appendGrades .gradeBlock .gradeLetter {
-        font-family: LogoBold;
-        font-size: 25px;
-        color: #282828;
-        margin-left: 0px;
-        display: block; }
-      .dataContainer #gradeDistribution #appendGrades .gradeBlock .gradeDataText {
-        font-family: Semibold;
-        font-size: 18px;
-        color: #808080; }
-    .dataContainer #gradeDistribution #appendGrades .avgGrade {
-      background-color: #5AA3E8; }
-      .dataContainer #gradeDistribution #appendGrades .avgGrade .gradeLetter, .dataContainer #gradeDistribution #appendGrades .avgGrade .gradeDataText {
-        color: white; }
-    .dataContainer #gradeDistribution #appendGrades .gradeBlock:nth-child(2n+1) {
-      width: calc(40% - 1px);
-      border-left: none; }
-    .dataContainer #gradeDistribution #appendGrades .gradeBlock:nth-child(2n) {
-      width: 40%;
-      border-right: none;
-      border-left: none; }
-  .dataContainer #sectionDistribution #sectionHeader {
+      #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+        font-size: 15px; } }
+
+#sectionDistribution {
+  width: 33.33333%; }
+  #sectionDistribution #sectionHeader {
     margin-left: 0px;
     width: 100%;
     display: table; }
-    .dataContainer #sectionDistribution #sectionHeader p {
+    #sectionDistribution #sectionHeader p {
       display: table-cell;
       text-align: left;
       padding-left: 20px; }
       @media screen and (max-width: 375px) {
-        .dataContainer #sectionDistribution #sectionHeader p {
+        #sectionDistribution #sectionHeader p {
           display: block;
           text-align: center;
           padding: 0px; } }
       @media screen and (max-width: 768px) {
-        .dataContainer #sectionDistribution #sectionHeader p {
+        #sectionDistribution #sectionHeader p {
           display: block;
           text-align: center;
           padding: 0px; } }
-    .dataContainer #sectionDistribution #sectionHeader button {
+    #sectionDistribution #sectionHeader button {
       display: table-cell;
       /* margin: 7px; */
       padding: 10px;
@@ -1103,17 +1073,17 @@ footer {
       font-size: 15px;
       margin-bottom: 5px;
       width: 90%; }
-  .dataContainer #sectionDistribution .threectable p:first-child, .dataContainer #sectionDistribution .threectable #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #sectionDistribution .threectable p:nth-child(2) {
+  #sectionDistribution .threectable p:first-child {
     border-bottom: none; }
-  .dataContainer #sectionDistribution .threectable .lecturechild:hover {
+  #sectionDistribution .threectable .lecturechild:hover {
     background-color: rgba(128, 128, 128, 0.1); }
-  .dataContainer #sectionDistribution .threectable .lecturechild {
+  #sectionDistribution .threectable .lecturechild {
     cursor: pointer;
     border-bottom: 1px solid #EBEBEB;
     padding: 15px; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .section_meetings .text-small {
+    #sectionDistribution .threectable .lecturechild .section_meetings .text-small {
       text-align: left; }
-    .dataContainer #sectionDistribution .threectable .lecturechild ._btn, .dataContainer #sectionDistribution .threectable .lecturechild .add_btn button, .dataContainer #sectionDistribution .threectable .lecturechild .del_btn button {
+    #sectionDistribution .threectable .lecturechild ._btn, #sectionDistribution .threectable .lecturechild .add_btn button, #sectionDistribution .threectable .lecturechild .del_btn button {
       padding-left: 0px;
       padding: 6px;
       background-color: #5AA3E8;
@@ -1125,29 +1095,29 @@ footer {
       padding-bottom: 10px;
       border: none;
       width: 100%; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .add_btn button {
+    #sectionDistribution .threectable .lecturechild .add_btn button {
       background-color: #5AA3E8; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .del_btn button {
+    #sectionDistribution .threectable .lecturechild .del_btn button {
       background-color: #ED4561; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .text-large {
+    #sectionDistribution .threectable .lecturechild .text-large {
       text-align: left;
       font-size: 15px;
       padding: 0px;
       margin-left: 0px; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .text-medium {
+    #sectionDistribution .threectable .lecturechild .text-medium {
       color: #808080;
       font-family: Regular;
       font-size: 14px;
       padding: 0px;
       display: inline-block;
       margin-left: 0px; }
-    .dataContainer #sectionDistribution .threectable .lecturechild .text-small {
+    #sectionDistribution .threectable .lecturechild .text-small {
       font-family: Regular;
       color: #B0B0B0;
       padding: 0px;
       font-size: 14px;
       margin-left: 0px; }
-    .dataContainer #sectionDistribution .threectable .lecturechild #blockLeft {
+    #sectionDistribution .threectable .lecturechild #blockLeft {
       padding-left: 0px;
       padding: 6px;
       background-color: #50E3C2;
@@ -1169,19 +1139,20 @@ footer {
 /* ----------- iPhone 6 ----------- */
 /* Portrait and Landscape */
 @media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
-  .courseContainer .infopart .course_meta_fullfillment {
+  .infopart .course_meta_fullfillment {
     font-size: 30px; }
 
-  .courseContainer .infopart {
+  .infopart {
     display: block;
     text-align: center;
     padding: 0px; }
-    .courseContainer .infopart #course-meta-details p {
+    .infopart #course-meta-details p {
       font-size: 45px;
       margin: 0px 10px 0px 10px; }
-    .courseContainer .infopart .detail {
+    .infopart .detail {
       padding-left: 0px; }
-  .courseContainer #grades, .courseContainer #enrollment {
+
+  #grades, #enrollment {
     display: block; }
 
   .sectionwidthwrapper {
@@ -1263,7 +1234,7 @@ footer {
     padding-left: 20px; }
     .teacher_block div:first-child p {
       padding: 5px 0px 5px 0px; }
-    .teacher_block div:first-child p:first-child, .teacher_block div:first-child .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer .teacher_block div:first-child p:nth-child(2) {
+    .teacher_block div:first-child p:first-child {
       font-family: LogoBold;
       color: white;
       font-size: 30px; }
@@ -1333,17 +1304,17 @@ footer {
         text-align: center; } }
   #student_summary #userprofile p {
     padding-bottom: 5px; }
-  #student_summary #userprofile p:first-child, #student_summary #userprofile .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #student_summary #userprofile p:nth-child(2) {
+  #student_summary #userprofile p:first-child {
     font-family: Semibold;
     font-size: 35px;
     text-align: left;
     color: #6E6E6E; }
     @media screen and (min-width: 800px) and (max-width: 1185px) {
-      #student_summary #userprofile p:first-child, #student_summary #userprofile .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #student_summary #userprofile p:nth-child(2) {
+      #student_summary #userprofile p:first-child {
         font-size: 28px;
         text-align: center; } }
     @media screen and (min-width: 400px) and (max-width: 799px) {
-      #student_summary #userprofile p:first-child, #student_summary #userprofile .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #student_summary #userprofile p:nth-child(2) {
+      #student_summary #userprofile p:first-child {
         font-size: 20px;
         text-align: center; } }
   #student_summary #userprofile p:nth-child(2) {
@@ -1420,16 +1391,16 @@ footer {
     #progress_card .area_card .data_section a {
       text-decoration: underline;
       color: #808080; }
-    #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
+    #progress_card .area_card .data_section p:first-child {
       font-family: Semibold;
       font-size: 20px;
       color: #282828;
       padding: 10px 0px 10px 0px; }
       @media screen and (min-width: 800px) and (max-width: 1185px) {
-        #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:first-child {
           font-size: 20px; } }
       @media screen and (max-width: 375px) {
-        #progress_card .area_card .data_section p:first-child, #progress_card .area_card .data_section .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #progress_card .area_card .data_section p:nth-child(2) {
+        #progress_card .area_card .data_section p:first-child {
           font-size: 15px;
           text-align: center; } }
     #progress_card .area_card .data_section p:nth-child(2) {
@@ -1596,7 +1567,7 @@ footer {
     margin-top: 15px; }
   #main_form textarea:focus {
     outline: none; }
-  #main_form p:first-child, #main_form .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #main_form p:nth-child(2) {
+  #main_form p:first-child {
     font-family: LogoRegular;
     font-size: 25px;
     color: #282828; }
@@ -1748,7 +1719,7 @@ footer {
       margin-top: 15px; }
     #major_form #main_form textarea:focus {
       outline: none; }
-    #major_form #main_form p:first-child, #major_form #main_form .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #major_form #main_form p:nth-child(2) {
+    #major_form #main_form p:first-child {
       font-family: LogoRegular;
       font-size: 25px;
       color: #282828; }
@@ -2143,7 +2114,7 @@ h1 {
         padding: 10px; } }
   #major_object #majorData p {
     padding: 5px 0px 5px 0px; }
-  #major_object #majorData p:first-child, #major_object #majorData .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #major_object #majorData p:nth-child(2) {
+  #major_object #majorData p:first-child {
     font-family: LogoBold;
     font-size: 35px;
     color: white;
@@ -2247,7 +2218,7 @@ h1 {
     margin-top: 15px; }
   #main_form textarea:focus {
     outline: none; }
-  #main_form p:first-child, #main_form .dataContainer #gradeDistribution #gradeFormContainer p:nth-child(2), .dataContainer #gradeDistribution #gradeFormContainer #main_form p:nth-child(2) {
+  #main_form p:first-child {
     font-family: LogoRegular;
     font-size: 25px;
     color: #282828; }
