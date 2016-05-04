@@ -1,6 +1,7 @@
 import json
 import psycopg2
 from daviscoursesearch.flaskapp.utils.db_utils import conn
+import daviscoursesearch.common.environment as env
 
 def populate_course_prerequisites(node, course_subject, course_id, parent_req_id, cur):
   try:
@@ -22,7 +23,7 @@ def populate_course_prerequisites(node, course_subject, course_id, parent_req_id
 
 def main():
   cur = conn.cursor()
-  cur.execute("SELECT id, subject, prerequisite_tree FROM courses WHERE prerequisite_tree IS NOT NULL")
+  cur.execute("SELECT id, subject, prerequisite_tree FROM courses WHERE prerequisite_tree IS NOT NULL AND NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id)")
   for record in cur:
     course_id, subject, prereq_json = record
     prereq_tree = json.loads(prereq_json)
