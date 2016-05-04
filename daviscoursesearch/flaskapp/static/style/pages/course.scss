@@ -448,82 +448,135 @@
 #discourseContainer {
   width: 100%;
   background-color: white;
-  .qabox {
-    width: 100%;
+  display: table;
+  .discourseWrapper {
+    width: 60%;
+    display: table-cell;
     border-bottom: 1px solid $uc-light-sub;
-    .qaQuestion {
-      display: table;
-      width: 80%;
-      margin: 0 auto;
-      padding: 5px 0px 5px 0px;
+    border-right: 1px solid $uc-light-sub;
+    box-sizing: border;
+    .qabox {
       border-bottom: 1px solid $uc-light-sub;
-      .votableContainer {
-        display: table-cell;
-        width: 2%;
-      }
-      .qaAuthorContent {
-        display: table-cell;
-        width: 60%;
-      }
-      .answerCount {
-        display: table-cell;
-        width: 25%;
-        p {
+      .qaQuestion {
+        display: table;
+        width: 95%;
+        margin: 0 auto;
+        padding: 5px 0px 5px 0px;
+        border-bottom: 1px solid $uc-light-sub;
+        .votableContainer {
+          display: table-cell;
+          width: 2%;
           text-align: center;
-        }
-      }
-    }
-    .qaResponse {
-      display: table;
-      width: 75%;
-      margin: 0 auto;
-      border-bottom: 1px solid $uc-light-sub;
-      padding: 5px 0px 5px 0px;
-      .responseVotable {
-        display: table-cell;
-        width: 2%;
-      }
-      .responseBody {
-        display: table-cell;
-        width: 60%;
-        .endorsements {
-          display: block;
+          vertical-align: middle;
           p {
-            display: inline-block;
+            font-family: Bold;
+            font-color: $uc-green;
+          }
+        }
+        .qaAuthorContent {
+          display: table-cell;
+          width: 60%;
+          padding: 10px 0px 10px 0px;
+          vertical-align: middle;
+          p:first-child {
+            font-family: Semibold;
+            color: $uc-gray;
+            padding-bottom: 2px;
+          }
+          p:nth-child(2) {
+            font-family: Regular;
+            color: $uc-dark-header;
+          }
+        }
+        .answerCount {
+          display: table-cell;
+          width: 25%;
+          height: 60px;
+          vertical-align: middle;
+          p {
+            text-align: center;
+            font-family: Regular;
+            color: $uc-sub-light;
           }
         }
       }
+      .qaResponse {
+        display: table;
+        width: 90%;
+        margin: 0 auto;
+        border-bottom: 1px solid $uc-light-sub;
+        padding: 10px 0px 10px 0px;
+        .responseVotable {
+          display: table-cell;
+          width: 5%;
+          text-align: center;
+          vertical-align: middle;
+          p {
+            font-family: Bold;
+            font-color: $uc-green;
+          }
+        }
+        .responseBody {
+          display: table-cell;
+          width: 85%;
+          vertical-align: middle;
+          p:first-child {
+            font-family: Semibold;
+            color: $uc-gray;
+          }
+          p:nth-child(2) {
+            font-family: Regular;
+            color: $uc-dark-header;
+          }
+          .endorsements {
+            display: block;
+            p {
+              font-family: Semibold;
+              color: $uc-blue;
+              display: inline-block;
+            }
+          }
+        }
+      }
+      .answeringBox {
+        width: 100%;
+        border: 1px solid $uc-light-sub;
+        border-radius: 2px;
+        padding: 5px 0px 20px 5px;
+        margin: 0 auto;
+        margin: 15px 0px 15px 0px;
+        font-family: Semibold;
+        color: $uc-gray;
+        font-size: 16px;
+      }
+      .responseContainer {
+        width: 90%;
+        margin: 0 auto;
+        .responseBox {
+          @extend .answeringBox;
+        }
+      }
     }
-    .answeringBox {
-      width: 100%;
-      border: 1px solid $uc-light-sub;
-      border-radius: 2px;
-      padding: 5px 0px 5px 0px;
-      margin: 10px 0px 10px 0px;
-      margin: 0 auto;
-    }
-    .responseContainer {
-      width: 75%;
+    .askContainer {
+      width: 90%;
       margin: 0 auto;
       .responseBox {
-        @extend .answeringBox;
+        width: 100%;
+        border: 1px solid $uc-light-sub;
+        border-radius: 2px;
+        padding: 5px 0px 5px 0px;
+        margin: 10px 0px 10px 0px;
+        margin: 0 auto;
       }
     }
   }
-  .askContainer {
-    width: 80%;
-    margin: 0 auto;
-    .responseBox {
-      width: 100%;
-      border: 1px solid $uc-light-sub;
-      border-radius: 2px;
-      padding: 5px 0px 5px 0px;
-      margin: 10px 0px 10px 0px;
-      margin: 0 auto;
-    }
+  .infoWrapper {
+    border-bottom: 1px solid $uc-light-sub;
+    box-sizing: border;
+    width: 40%;
+    display: table-cell;
   }
 }
-
 
 
 /* ----------- iPhone 4 and 4S ----------- */

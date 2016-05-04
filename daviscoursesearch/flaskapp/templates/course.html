@@ -145,57 +145,60 @@
   </div>
 </div>
 <div id="discourseContainer">
-  {% for question in course['questions'] %}
-    <div class = "qabox">
-      <div class = "qaQuestion">
+  <div class = "discourseWrapper">
+    {% for question in course['questions'] %}
+      <div class = "qabox">
+        <div class = "qaQuestion">
+          {% if question['votable'] %}
+            <div class = "votableContainer">
+              <img src="{{ url_for('static',filename='imgs/upvote.png') }}">
+              <p>{{ question['votes'] }}</p>
+            </div>
+          {% endif %}
+          <div class = "qaAuthorContent">
+            <p>{{ question['asker'] }}</p>
+            <p>Q: {{ question['question'] }}</p>
+          </div>
+          <div class = "answerCount">
+            <p>{{ question['answers']|length }} responses </p>
+          </div>
+        </div>
+        {% for response in question['answers'] %}
+          <div class = "qaResponse">
+            <div class = "responseVotable">
+              <img src="{{ url_for('static',filename='imgs/upvote.png') }}">
+              <p>{{ response['votes'] }}</p>
+            </div>
+            <div class = "responseBody">
+              <p>{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
+              <p>A: {{ response['answer'] }}</p>
+              {% if response['endorsements']|length %}
+                <div class = "endorsements">
+                  <p>Endorsed by </p>
+                  {% for endorsement in response['endorsements'] %}
+                    <p>{{ endorsement }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
         {% if question['votable'] %}
-          <div class = "votableContainer">
-            <img src="{{ url_for('static',filename='imgs/upvote.png') }}">
-            <p>{{ question['votes'] }}</p>
+          <div class = "responseContainer">
+            <input type="" name="" class = "responseBox" placeholder="Submit a response">
+          </div>
+        {% else %}
+          <div class = "responseContainer">
+            <input type="" name="" class = "responseBox" placeholder = "Submit advice">
           </div>
         {% endif %}
-        <div class = "qaAuthorContent">
-          <p>{{ question['asker'] }}</p>
-          <p>Q: {{ question['question'] }}</p>
-        </div>
-        <div class = "answerCount">
-          <p>{{ question['answers']|length }} responses </p>
-        </div>
       </div>
-      {% for response in question['answers'] %}
-        <div class = "qaResponse">
-          <div class = "responseVotable">
-            <img src="{{ url_for('static',filename='imgs/upvote.png') }}">
-            <p>{{ response['votes'] }}</p>
-          </div>
-          <div class = "responseBody">
-            <p>{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
-            <p>A: {{ response['answer'] }}</p>
-            {% if response['endorsements']|length %}
-              <div class = "endorsements">
-                <p>Endorsed by </p>
-                {% for endorsement in response['endorsements'] %}
-                  <p>{{ endorsement }}</p>
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-        </div>
-      {% endfor %}
-      {% if question['votable'] %}
-        <div class = "responseContainer">
-          <input type="" name="" class = "responseBox" placeholder="Submit a response">
-        </div>
-      {% else %}
-        <div class = "responseContainer">
-          <input type="" name="" class = "responseBox" placeholder = "Submit advice">
-        </div>
-      {% endif %}
+    {% endfor %}
+    <div class = "askContainer">
+      <input type="" name="" class = "responseBox" placeholder = "Ask a question">
     </div>
-  {% endfor %}
-  <div class = "askContainer">
-    <input type="" name="" class = "responseBox" placeholder = "Ask a question">
   </div>
+  <div class = "infoWrapper"></div>
 </div>
 
 <script type="text/javascript">

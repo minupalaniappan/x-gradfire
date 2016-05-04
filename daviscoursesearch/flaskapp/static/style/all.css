@@ -1130,63 +1130,109 @@ footer {
 
 #discourseContainer {
   width: 100%;
-  background-color: white; }
-  #discourseContainer .qabox {
-    width: 100%;
-    border-bottom: 1px solid #EBEBEB; }
-    #discourseContainer .qabox .qaQuestion {
-      display: table;
-      width: 80%;
-      margin: 0 auto;
-      padding: 5px 0px 5px 0px;
+  background-color: white;
+  display: table; }
+  #discourseContainer .discourseWrapper {
+    width: 60%;
+    display: table-cell;
+    border-bottom: 1px solid #EBEBEB;
+    border-right: 1px solid #EBEBEB;
+    box-sizing: border; }
+    #discourseContainer .discourseWrapper .qabox {
       border-bottom: 1px solid #EBEBEB; }
-      #discourseContainer .qabox .qaQuestion .votableContainer {
-        display: table-cell;
-        width: 2%; }
-      #discourseContainer .qabox .qaQuestion .qaAuthorContent {
-        display: table-cell;
-        width: 60%; }
-      #discourseContainer .qabox .qaQuestion .answerCount {
-        display: table-cell;
-        width: 25%; }
-        #discourseContainer .qabox .qaQuestion .answerCount p {
-          text-align: center; }
-    #discourseContainer .qabox .qaResponse {
-      display: table;
-      width: 75%;
-      margin: 0 auto;
-      border-bottom: 1px solid #EBEBEB;
-      padding: 5px 0px 5px 0px; }
-      #discourseContainer .qabox .qaResponse .responseVotable {
-        display: table-cell;
-        width: 2%; }
-      #discourseContainer .qabox .qaResponse .responseBody {
-        display: table-cell;
-        width: 60%; }
-        #discourseContainer .qabox .qaResponse .responseBody .endorsements {
-          display: block; }
-          #discourseContainer .qabox .qaResponse .responseBody .endorsements p {
-            display: inline-block; }
-    #discourseContainer .qabox .answeringBox, #discourseContainer .qabox .responseContainer .responseBox {
-      width: 100%;
-      border: 1px solid #EBEBEB;
-      border-radius: 2px;
-      padding: 5px 0px 5px 0px;
-      margin: 10px 0px 10px 0px;
+      #discourseContainer .discourseWrapper .qabox .qaQuestion {
+        display: table;
+        width: 95%;
+        margin: 0 auto;
+        padding: 5px 0px 5px 0px;
+        border-bottom: 1px solid #EBEBEB; }
+        #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer {
+          display: table-cell;
+          width: 2%;
+          text-align: center;
+          vertical-align: middle; }
+          #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer p {
+            font-family: Bold;
+            font-color: #50E3C2; }
+        #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent {
+          display: table-cell;
+          width: 60%;
+          padding: 10px 0px 10px 0px;
+          vertical-align: middle; }
+          #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent p:first-child {
+            font-family: Semibold;
+            color: #808080;
+            padding-bottom: 2px; }
+          #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(2) {
+            font-family: Regular;
+            color: #6E6E6E; }
+        #discourseContainer .discourseWrapper .qabox .qaQuestion .answerCount {
+          display: table-cell;
+          width: 25%;
+          height: 60px;
+          vertical-align: middle; }
+          #discourseContainer .discourseWrapper .qabox .qaQuestion .answerCount p {
+            text-align: center;
+            font-family: Regular;
+            color: #D1D1D1; }
+      #discourseContainer .discourseWrapper .qabox .qaResponse {
+        display: table;
+        width: 90%;
+        margin: 0 auto;
+        border-bottom: 1px solid #EBEBEB;
+        padding: 10px 0px 10px 0px; }
+        #discourseContainer .discourseWrapper .qabox .qaResponse .responseVotable {
+          display: table-cell;
+          width: 5%;
+          text-align: center;
+          vertical-align: middle; }
+          #discourseContainer .discourseWrapper .qabox .qaResponse .responseVotable p {
+            font-family: Bold;
+            font-color: #50E3C2; }
+        #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody {
+          display: table-cell;
+          width: 85%;
+          vertical-align: middle; }
+          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody p:first-child {
+            font-family: Semibold;
+            color: #808080; }
+          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody p:nth-child(2) {
+            font-family: Regular;
+            color: #6E6E6E; }
+          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody .endorsements {
+            display: block; }
+            #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody .endorsements p {
+              font-family: Semibold;
+              color: #5AA3E8;
+              display: inline-block; }
+      #discourseContainer .discourseWrapper .qabox .answeringBox, #discourseContainer .discourseWrapper .qabox .responseContainer .responseBox {
+        width: 100%;
+        border: 1px solid #EBEBEB;
+        border-radius: 2px;
+        padding: 5px 0px 20px 5px;
+        margin: 0 auto;
+        margin: 15px 0px 15px 0px;
+        font-family: Semibold;
+        color: #808080;
+        font-size: 16px; }
+      #discourseContainer .discourseWrapper .qabox .responseContainer {
+        width: 90%;
+        margin: 0 auto; }
+    #discourseContainer .discourseWrapper .askContainer {
+      width: 90%;
       margin: 0 auto; }
-    #discourseContainer .qabox .responseContainer {
-      width: 75%;
-      margin: 0 auto; }
-  #discourseContainer .askContainer {
-    width: 80%;
-    margin: 0 auto; }
-    #discourseContainer .askContainer .responseBox {
-      width: 100%;
-      border: 1px solid #EBEBEB;
-      border-radius: 2px;
-      padding: 5px 0px 5px 0px;
-      margin: 10px 0px 10px 0px;
-      margin: 0 auto; }
+      #discourseContainer .discourseWrapper .askContainer .responseBox {
+        width: 100%;
+        border: 1px solid #EBEBEB;
+        border-radius: 2px;
+        padding: 5px 0px 5px 0px;
+        margin: 10px 0px 10px 0px;
+        margin: 0 auto; }
+  #discourseContainer .infoWrapper {
+    border-bottom: 1px solid #EBEBEB;
+    box-sizing: border;
+    width: 40%;
+    display: table-cell; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
