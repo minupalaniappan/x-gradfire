@@ -1046,7 +1046,8 @@ footer {
   #sectionDistribution #sectionHeader {
     margin-left: 0px;
     width: 100%;
-    display: table; }
+    display: table;
+    border-bottom: 1px solid #EBEBEB; }
     #sectionDistribution #sectionHeader p {
       display: table-cell;
       text-align: left;
@@ -1148,7 +1149,7 @@ footer {
         border-bottom: 1px solid #EBEBEB; }
         #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer {
           display: table-cell;
-          width: 2%;
+          width: 5%;
           text-align: center;
           vertical-align: middle; }
           #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer p {

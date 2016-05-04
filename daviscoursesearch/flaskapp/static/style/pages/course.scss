@@ -340,6 +340,7 @@
     margin-left: 0px;
     width: 100%;
     display: table;
+    border-bottom: 1px solid $uc-light-sub;
     p {
       display: table-cell;
       text-align: left;
@@ -465,7 +466,7 @@
         border-bottom: 1px solid $uc-light-sub;
         .votableContainer {
           display: table-cell;
-          width: 2%;
+          width: 5%;
           text-align: center;
           vertical-align: middle;
           p {
