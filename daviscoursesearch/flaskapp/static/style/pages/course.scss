@@ -445,6 +445,57 @@
     }
   }
 }
+#discourseContainer {
+  width: 100%;
+  .qabox {
+    width: 100%;
+    border-bottom: 1px solid $uc-light-sub;
+    .qaQuestion {
+      display: table;
+      width: 100%;
+      padding: 5px 0px 5px 0px;
+      border-bottom: 1px solid $uc-light-sub;
+      .votableContainer {
+        display: table-cell;
+        width: 15%;
+      }
+      .qaAuthorContent {
+        display: table-cell;
+        width: 60%;
+      }
+      .answerCount {
+        display: table-cell;
+        width: 25%;
+      }
+    }
+    .qaResponse {
+      display: table;
+      width: 80%;
+      border-bottom: 1px solid $uc-light-sub;
+      padding: 5px 0px 5px 0px;
+      .responseVotable {
+        display: table-cell;
+        width: 15%;
+      }
+      .responseBody {
+        display: table-cell;
+        width: 60%;
+        .endorsements {
+          display: block;
+          p {
+            display: inline-block;
+          }
+        }
+      }
+    }
+    .responseBox {
+      width: 80%;
+      border: 1px solid $uc-light-sub;
+      border-radius: 2px;
+      padding: 5px 0px 5px 0px;
+    }
+  }
+}
 
 
 

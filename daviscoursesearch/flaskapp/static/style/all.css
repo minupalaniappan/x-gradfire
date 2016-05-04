@@ -1128,6 +1128,46 @@ footer {
       padding-top: 10px;
       padding-bottom: 10px; }
 
+#discourseContainer {
+  width: 100%; }
+  #discourseContainer .qabox {
+    width: 100%;
+    border-bottom: 1px solid #EBEBEB; }
+    #discourseContainer .qabox .qaQuestion {
+      display: table;
+      width: 100%;
+      padding: 5px 0px 5px 0px;
+      border-bottom: 1px solid #EBEBEB; }
+      #discourseContainer .qabox .qaQuestion .votableContainer {
+        display: table-cell;
+        width: 15%; }
+      #discourseContainer .qabox .qaQuestion .qaAuthorContent {
+        display: table-cell;
+        width: 60%; }
+      #discourseContainer .qabox .qaQuestion .answerCount {
+        display: table-cell;
+        width: 25%; }
+    #discourseContainer .qabox .qaResponse {
+      display: table;
+      width: 80%;
+      border-bottom: 1px solid #EBEBEB;
+      padding: 5px 0px 5px 0px; }
+      #discourseContainer .qabox .qaResponse .responseVotable {
+        display: table-cell;
+        width: 15%; }
+      #discourseContainer .qabox .qaResponse .responseBody {
+        display: table-cell;
+        width: 60%; }
+        #discourseContainer .qabox .qaResponse .responseBody .endorsements {
+          display: block; }
+          #discourseContainer .qabox .qaResponse .responseBody .endorsements p {
+            display: inline-block; }
+    #discourseContainer .qabox .responseBox {
+      width: 80%;
+      border: 1px solid #EBEBEB;
+      border-radius: 2px;
+      padding: 5px 0px 5px 0px; }
+
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
 /* Portrait */

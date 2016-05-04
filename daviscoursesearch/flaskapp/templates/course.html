@@ -144,6 +144,50 @@
     </div>
   </div>
 </div>
+<div id="discourseContainer">
+  {% for question in course['questions'] %}
+    <div class = "qabox">
+      <div class = "qaQuestion">
+        {% if question['votable'] %}
+          <div class = "votableContainer">
+            <p>{{ question['votes'] }}</p>
+          </div>
+        {% endif %}
+        <div class = "qaAuthorContent">
+          <p>{{ question['asker'] }}</p>
+          <p>{{ question['question'] }}</p>
+        </div>
+        <div class = "answerCount">
+          {{ question['answers']|length }}
+        </div>
+      </div>
+      {% for response in question['answers'] %}
+        <div class = "qaResponse">
+          <div class = "responseVotable">
+            <p>{{ response['votes'] }}</p>
+          </div>
+          <div class = "responseBody">
+            <p>{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
+            <p>{{ response['answer'] }}</p>
+            <div class = "endorsements">
+              {% for endorsement in response['endorsements'] %}
+                <p>{{ endorsement }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      {% if question['votable'] %}
+        <input type="" name="" class = "responseBox" placeholder="Submit a response">
+      {% else %}
+        <input type="" name="" class = "responseBox" placeholder = "Submit advice">
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div>
+    <input type="" name="" class = "responseBox" placeholder = "Ask a question">
+  </div>
+</div>
 
 <script type="text/javascript">
   window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
