@@ -784,18 +784,56 @@ var DCS = {
       this.loadGraph();
     },
     loadGraph: function() {
-        var appendGradesHere = document.getElementById('appendGrades');
-        appendGradesHere.innerHTML = "";
+        $('#display_grade_spread').remove();
+        $('#appendGrades').append('<canvas id="display_grade_spread"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
         var term = term_spec.val();
         var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
         for (grade_spread in window.COURSE['grades']){
           if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
-              var letters = window.COURSE['grades'][grade_spread]['letters'];
-              var percentages = window.COURSE['grades'][grade_spread]['distributions'];
-              var counts = window.COURSE['grades'][grade_spread]['counts'];
-              for (var i = 0; i < letters.length; i++) {
+              var ctx = $("#display_grade_spread").get(0).getContext("2d");
+              var data = {
+                labels: window.COURSE['grades'][grade_spread]['letters'],
+                datasets:[]
+              };
+              data['datasets'].push(
+                {
+                  label: "Grade Distributions for " + instructor,
+                  backgroundColor: "rgba(255,99,132,0.2)",
+                  borderColor: "rgba(255,99,132,1)",
+                  borderWidth: 1,
+                  hoverBackgroundColor: "rgba(255,99,132,0.4)",
+                  hoverBorderColor: "rgba(255,99,132,1)",
+                  data: window.COURSE['grades'][grade_spread]['distributions']
+                }
+              );
+              var myBarChart = new Chart(ctx, {
+                  type: 'bar',
+                  data: data,
+                  options: {
+                    scales: {
+                      xAxes: [{
+                        scaleLabel: {
+                          display: true,
+                          labelString: "Letter grade"
+                        },
+                      }],
+                      yAxes: [{
+                        scaleLabel: {
+                          display: true,
+                          labelString: "% of Class"
+                        },
+                        ticks: {
+                          callback: function(value) {
+                            return ('%' + value);
+                          }
+                        }
+                      }]
+                    }
+                  }
+              });
+              /*for (var i = 0; i < letters.length; i++) {
                 var gradeBlock = document.createElement('div');
                 var bigLetter = document.createElement('p');
                 var gradeStats = document.createElement('p');
@@ -810,7 +848,7 @@ var DCS = {
                 gradeBlock.appendChild(bigLetter);
                 gradeBlock.appendChild(gradeStats);
                 appendGradesHere.appendChild(gradeBlock);
-              }
+              }*/
           }
         }
     },
