@@ -447,17 +447,19 @@
 }
 #discourseContainer {
   width: 100%;
+  background-color: white;
   .qabox {
     width: 100%;
     border-bottom: 1px solid $uc-light-sub;
     .qaQuestion {
       display: table;
-      width: 100%;
+      width: 80%;
+      margin: 0 auto;
       padding: 5px 0px 5px 0px;
       border-bottom: 1px solid $uc-light-sub;
       .votableContainer {
         display: table-cell;
-        width: 15%;
+        width: 2%;
       }
       .qaAuthorContent {
         display: table-cell;
@@ -466,16 +468,20 @@
       .answerCount {
         display: table-cell;
         width: 25%;
+        p {
+          text-align: center;
+        }
       }
     }
     .qaResponse {
       display: table;
-      width: 80%;
+      width: 75%;
+      margin: 0 auto;
       border-bottom: 1px solid $uc-light-sub;
       padding: 5px 0px 5px 0px;
       .responseVotable {
         display: table-cell;
-        width: 15%;
+        width: 2%;
       }
       .responseBody {
         display: table-cell;
@@ -488,11 +494,32 @@
         }
       }
     }
-    .responseBox {
-      width: 80%;
+    .answeringBox {
+      width: 100%;
       border: 1px solid $uc-light-sub;
       border-radius: 2px;
       padding: 5px 0px 5px 0px;
+      margin: 10px 0px 10px 0px;
+      margin: 0 auto;
+    }
+    .responseContainer {
+      width: 75%;
+      margin: 0 auto;
+      .responseBox {
+        @extend .answeringBox;
+      }
+    }
+  }
+  .askContainer {
+    width: 80%;
+    margin: 0 auto;
+    .responseBox {
+      width: 100%;
+      border: 1px solid $uc-light-sub;
+      border-radius: 2px;
+      padding: 5px 0px 5px 0px;
+      margin: 10px 0px 10px 0px;
+      margin: 0 auto;
     }
   }
 }

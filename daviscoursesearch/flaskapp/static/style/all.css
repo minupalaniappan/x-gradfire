@@ -1129,32 +1129,37 @@ footer {
       padding-bottom: 10px; }
 
 #discourseContainer {
-  width: 100%; }
+  width: 100%;
+  background-color: white; }
   #discourseContainer .qabox {
     width: 100%;
     border-bottom: 1px solid #EBEBEB; }
     #discourseContainer .qabox .qaQuestion {
       display: table;
-      width: 100%;
+      width: 80%;
+      margin: 0 auto;
       padding: 5px 0px 5px 0px;
       border-bottom: 1px solid #EBEBEB; }
       #discourseContainer .qabox .qaQuestion .votableContainer {
         display: table-cell;
-        width: 15%; }
+        width: 2%; }
       #discourseContainer .qabox .qaQuestion .qaAuthorContent {
         display: table-cell;
         width: 60%; }
       #discourseContainer .qabox .qaQuestion .answerCount {
         display: table-cell;
         width: 25%; }
+        #discourseContainer .qabox .qaQuestion .answerCount p {
+          text-align: center; }
     #discourseContainer .qabox .qaResponse {
       display: table;
-      width: 80%;
+      width: 75%;
+      margin: 0 auto;
       border-bottom: 1px solid #EBEBEB;
       padding: 5px 0px 5px 0px; }
       #discourseContainer .qabox .qaResponse .responseVotable {
         display: table-cell;
-        width: 15%; }
+        width: 2%; }
       #discourseContainer .qabox .qaResponse .responseBody {
         display: table-cell;
         width: 60%; }
@@ -1162,11 +1167,26 @@ footer {
           display: block; }
           #discourseContainer .qabox .qaResponse .responseBody .endorsements p {
             display: inline-block; }
-    #discourseContainer .qabox .responseBox {
-      width: 80%;
+    #discourseContainer .qabox .answeringBox, #discourseContainer .qabox .responseContainer .responseBox {
+      width: 100%;
       border: 1px solid #EBEBEB;
       border-radius: 2px;
-      padding: 5px 0px 5px 0px; }
+      padding: 5px 0px 5px 0px;
+      margin: 10px 0px 10px 0px;
+      margin: 0 auto; }
+    #discourseContainer .qabox .responseContainer {
+      width: 75%;
+      margin: 0 auto; }
+  #discourseContainer .askContainer {
+    width: 80%;
+    margin: 0 auto; }
+    #discourseContainer .askContainer .responseBox {
+      width: 100%;
+      border: 1px solid #EBEBEB;
+      border-radius: 2px;
+      padding: 5px 0px 5px 0px;
+      margin: 10px 0px 10px 0px;
+      margin: 0 auto; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
