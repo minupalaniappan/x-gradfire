@@ -146,6 +146,9 @@
 </div>
 <div id="discourseContainer">
   <div class = "discourseWrapper">
+    <div class = "askContainer">
+      <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
+    </div>
     {% for question in course['questions'] %}
       <div class = "qabox" data-question-id="{{ question['id'] }}">
         <div class = "qaQuestion">
@@ -191,9 +194,6 @@
         {% endif %}
         </div>
     {% endfor %}
-    <div class = "askContainer">
-      <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
-    </div>
   </div>
   <div class = "infoWrapper"></div>
 </div>
