@@ -314,6 +314,16 @@ var DCS = {
       var question_id = answer.get('question_id');
       var answerContent = answer.get('question');
       var user_id = answer.get('user_id');
+
+      var qaResponse = document.createElement('div');
+      qaResponse.className = 'qaResponse';
+
+      var responseVotable = document.createElement('div');
+      responseVotable.classNAme = 'responseVotable';
+      var clickableVote = document.createElement('a');
+      clickableVote.id = 'responseUpvote';
+      var imgVote = document.createElement('img');
+      imgVote.className = ''
     },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
