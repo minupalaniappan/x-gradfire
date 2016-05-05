@@ -233,6 +233,7 @@ var DCS = {
         form_data.append('term_month', window.COURSE['term_month']);
         form_data.append('question', question);
         form_data.append('user_id', window.USER_META['id']);
+        DCS.course.addQuestionToDOM(form_data);
         DCS.common.postFormData(DCS.common.API.addQuestion, form_data);
       }
     },
@@ -243,9 +244,25 @@ var DCS = {
         form_data.append('question_id', question_id);
         form_data.append('answer', e.target.value);
         form_data.append('user_id', window.USER_META['id']);
-
+        DCS.course.addAnswerToDOM(form_data);
         DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
       }
+    },
+    addQuestionToDOM: function(question) {
+      var subject = question.get('subject');
+      var number = question.get('number');
+      var term_year = question.get('term_year');
+      var term_month = question.get('term_month');
+      var question_content = question.get('question');
+      var user_id = question.get('user_id');
+      var questionThread = document.getElementsByClassName('discourseWrapper')[0];
+
+
+    },
+    addAnswerToDOM: function(answer) {
+      var question_id = answer.get('question_id');
+      var answerContent = answer.get('question');
+      var user_id = answer.get('user_id');
     },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
