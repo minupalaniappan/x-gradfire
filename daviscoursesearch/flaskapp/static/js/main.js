@@ -311,6 +311,7 @@ var DCS = {
       questionThread.appendChild(qabox);
     },
     addAnswerToDOM: function(answer) {
+      var responseWrapper = document.getElementById('responseWrapperOut');
       var question_id = answer.get('question_id');
       var answerContent = answer.get('question');
       var user_id = answer.get('user_id');
@@ -323,7 +324,35 @@ var DCS = {
       var clickableVote = document.createElement('a');
       clickableVote.id = 'responseUpvote';
       var imgVote = document.createElement('img');
-      imgVote.className = ''
+      imgVote.src = 'imgs/upvote.png';
+      clickableVote.appendChild(imgVote);
+      var totalVotes = document.createElement('p');
+      totalVotes.textContent = 0;
+
+      responseVotable.appendChild(clickableVote);
+      responseVotable.appendChild(totalVotes);
+      qaResponse.appendChild(responseVotable);
+
+      var responseBody = document.createElement('div');
+      responseBody.className = 'responseBody';
+      responseBody.setAttribute("data-question-id", question_id);
+
+      var responseAuthorContent = document.createElement('p');
+      responseAuthorContent.setAttribute("data-author-id", user_id);
+      responseAuthorContent.textContent = user_id;
+      responseBody.appendChild(responseAuthorContent);
+
+      var responseContent = document.createElement('p');
+      responseContent.textContent = 'A: ' + answerContent;
+      responseBody.appendChild(responseContent);
+
+      var endorsementContainer = document.createElement('div');
+      endorsementContainer.className = 'endorsements';
+      responseBody.appendChild(endorsementContainer);
+
+      qaResponse.appendChild(responseBody);
+      responseWrapper.appendChild(qaResponse);
+
     },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];

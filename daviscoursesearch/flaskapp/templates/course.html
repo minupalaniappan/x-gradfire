@@ -166,26 +166,28 @@
             <p>{{ question['answers']|length }} responses </p>
           </div>
         </div>
-        {% for response in question['answers'] %}
-          <div class = "qaResponse">
-            <div class = "responseVotable">
-              <a id = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
-              <p>{{ response['votes'] }}</p>
+        <div id = "responseWrapperOut">
+          {% for response in question['answers'] %}
+            <div class = "qaResponse">
+              <div class = "responseVotable">
+                <a id = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
+                <p>{{ response['votes'] }}</p>
+              </div>
+              <div class = "responseBody" data-answer-id="{{ response['id'] }}">
+                <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
+                <p>A: {{ response['answer'] }}</p>
+                {% if response['endorsements']|length %}
+                  <div class = "endorsements">
+                    <p>Endorsed by </p>
+                    {% for endorsement in response['endorsements'] %}
+                      <p>{{ endorsement }}</p>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
             </div>
-            <div class = "responseBody" data-answer-id="{{ response['id'] }}">
-              <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
-              <p>A: {{ response['answer'] }}</p>
-              {% if response['endorsements']|length %}
-                <div class = "endorsements">
-                  <p>Endorsed by </p>
-                  {% for endorsement in response['endorsements'] %}
-                    <p>{{ endorsement }}</p>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
+          {% endfor %}
+        </div>
         <div class = "responseContainer">
         {% if question['votable'] %}
             <input type="" name="" class = "responseBox addAnswer" placeholder="Submit a response">
