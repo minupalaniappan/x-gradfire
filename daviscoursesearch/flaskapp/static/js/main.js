@@ -255,9 +255,60 @@ var DCS = {
       var term_month = question.get('term_month');
       var question_content = question.get('question');
       var user_id = question.get('user_id');
+      var question_id = Math.floor((Math.random() * 100) + 1);
       var questionThread = document.getElementsByClassName('discourseWrapper')[0];
+      var questionVotable = true;
+      var questionVotes = 0;
 
+      var qabox = document.createElement('div');
+      qabox.className = 'qabox';
+      qabox.setAttribute("data-question-id", question_id);
 
+      var qaQuestion = document.createElement('div');
+      qaQuestion.className = 'qaQuestion';
+
+      var qVotable = document.createElement('div');
+      qVotable.className = 'votableContainer';
+      var clickableVote = document.createElement('a');
+      clickableVote.id = 'questionUpvote';
+      clickableVote.href = '';
+      var voteImg = document.createElement('img');
+      voteImg.src = 'imgs/upvote.png';
+      var totalVotes = document.createElement('p');
+      p.textContent = questionVotes;
+      clickableVote.appendChild(voteImg);
+      qVotable.appendChild(clickableVote);
+      qVotable.appendChild(totalVotes);
+      qaQuestion.appendChild(qVotable);
+
+      var qAuthorContent = document.createElement('div');
+      qAuthorContent.className = 'qaAuthorContent';
+      var author = document.createElement('p');
+      var question = document.createElement('p');
+      author.textContent = user_id;
+      question.textContent = 'Q: ' + question_content;
+      qAuthorContent.appendChild(author);
+      qAuthorContent.appendChild(question);
+      qaQuestion.appendChild(qAuthorContent);
+
+      var qResponseCount = document.createElement('div');
+      qResponseCount.className = 'answerCount';
+      var count = document.createElement('p');
+      count.textContent = 0;
+      qResponseCount.appendChild(count);
+      qaQuestion.appendChild(qResponseCount);
+
+      var responseContainer = document.createElement('div');
+      responseContainer.className = 'responseContainer';
+      var responseInput = document.createElement('input');
+      responseInput.className = 'responseBox addAnswer';
+      responseInput.placeHolder = 'Submit a response';
+      responseContainer.appendChild(responseInput);
+
+      qabox.appendChild(qaQuestion);
+      qabox.appendChild(responseContainer);
+
+      questionThread.appendChild(qabox);
     },
     addAnswerToDOM: function(answer) {
       var question_id = answer.get('question_id');
