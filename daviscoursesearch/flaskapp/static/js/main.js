@@ -195,6 +195,33 @@ var DCS = {
     }
   },
   course: {
+    addQuestionVote: function() {
+      var questionVote = document.getElementById("questionUpvote");
+      questionVote.addEventListener("click", function() {
+        console.log(this.childNodes[0]);
+        if(this.childNodes[0].className == 'upvoted') {
+          this.childNodes[0].src = '/static/imgs/upvote.png';
+          this.childNodes[0].className = '';
+        } else {
+          this.childNodes[0].src = '/static/imgs/upvotedone.png';
+          this.childNodes[0].className += 'upvoted';
+        }
+      });
+
+    },
+    addResponseVote: function() {
+      var responseVote = document.getElementById("responseUpvote");
+      responseVote.addEventListener("click", function() {
+        console.log(this.childNodes[0]);
+        if(this.childNodes[0].className == 'upvotedAnswer') {
+          this.childNodes[0].src = '/static/imgs/upvote.png';
+          this.childNodes[0].className = '';
+        } else {
+          this.childNodes[0].src = '/static/imgs/upvotedone.png';
+          this.childNodes[0].className += 'upvotedAnswer';
+        }
+      });
+    },
     addQuestion: function(e) {
       if(e.keyCode == 13) {
         console.log(e)
@@ -206,7 +233,6 @@ var DCS = {
         form_data.append('term_month', window.COURSE['term_month']);
         form_data.append('question', question);
         form_data.append('user_id', window.USER_META['id']);
-
         DCS.common.postFormData(DCS.common.API.addQuestion, form_data);
       }
     },
@@ -956,6 +982,10 @@ var DCS = {
         ele.addEventListener('keydown', this.addAnswer.bind(this));
       }.bind(this));
     },
+    setupVotes: function () {
+      this.addQuestionVote();
+      this.addResponseVote();
+    },
     _init: function() {
       this.sectionPath = [];
       this.loadSectionsDriver();
@@ -972,6 +1002,7 @@ var DCS = {
       }
       this.patch_css();
       this.setupQuestions();
+      this.setupVotes();
     },
   },
   results: {
