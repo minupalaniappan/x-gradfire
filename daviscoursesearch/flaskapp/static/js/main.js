@@ -267,11 +267,10 @@ var DCS = {
       var clickableVote = document.createElement('a');
       clickableVote.className = 'questionUpvote';
       DCS.course.addQuestionVote(clickableVote);
-      clickableVote.href = '';
       var voteImg = document.createElement('img');
       voteImg.src = '/static/imgs/upvote.png';
       var totalVotes = document.createElement('p');
-      p.textContent = questionVotes;
+      totalVotes.textContent = questionVotes;
       clickableVote.appendChild(voteImg);
       qVotable.appendChild(clickableVote);
       qVotable.appendChild(totalVotes);
@@ -281,7 +280,7 @@ var DCS = {
       qAuthorContent.className = 'qaAuthorContent';
       var author = document.createElement('p');
       var question = document.createElement('p');
-      author.textContent = user_id;
+      author.textContent = 'UserID: ' + user_id;
       question.textContent = 'Q: ' + question_content;
       qAuthorContent.appendChild(author);
       qAuthorContent.appendChild(question);
@@ -290,7 +289,7 @@ var DCS = {
       var qResponseCount = document.createElement('div');
       qResponseCount.className = 'answerCount';
       var count = document.createElement('p');
-      count.textContent = 0;
+      count.textContent = 0 + " responses";
       qResponseCount.appendChild(count);
       qaQuestion.appendChild(qResponseCount);
 
