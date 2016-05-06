@@ -1597,6 +1597,11 @@ var DCS = {
     DCS.common.loadSassVariables();
   }
 };
-$(document).ready(function() {
-  DCS.start();
-});
+if($) {
+  $(document).ready(function() {
+    DCS.start();
+  });
+}
+else {
+  window.onload = DCS.start;
+}

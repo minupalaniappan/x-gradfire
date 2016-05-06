@@ -168,6 +168,7 @@ def redis_lru(capacity=5000, slice=slice(None)):
             except redis.exceptions.RedisError as e:
                 pass
             return func(*args, **kwargs)
+
         def info():
             size = int(redis_conn.zcard(cache_keys) or 0)
             hits, misses = int(redis_conn.get(cache_hits) or 0), int(redis_conn.get(cache_miss) or 0)
