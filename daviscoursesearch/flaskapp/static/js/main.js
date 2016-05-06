@@ -1093,7 +1093,7 @@ var DCS = {
     },
     setupVotes: function () {
       var allQuestions = document.getElementsByClassName('questionUpvote');
-      var allAnswers = document.getElementsByClassName('reponseUpvote');
+      var allAnswers = document.getElementsByClassName('responseUpvote');
       for (var i = 0; i < allQuestions.length; i++) {
         this.addQuestionVote(allQuestions[i]);
 
