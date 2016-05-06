@@ -1047,8 +1047,6 @@ var DCS = {
           ticks.push(times_formatted[i]);
         }
       }
-
-      console.log(dataSet);
       var days = [];
       var seats = [];
       var max = [];
@@ -1139,42 +1137,26 @@ var DCS = {
           }
         }
       };
+      Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
+        return(tooltipItems[0]['xLabel']);
+      }
+      Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
+        return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+      }
+      Chart.defaults.global.tooltips.callbacks.footer = function(tooltipItems, data) {
+        if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
+          return("Waitlist: " + 0);
+        } else {
+          var wList = data['datasets'][2]['data'][tooltipItems[0]['index']]-data['datasets'][1]['data'][tooltipItems[0]['index']];
+          return("Waitlist: " + wList);
+        }
+      }
       var myLineChart = new Chart(ctx, {
           type: 'line',
           data: data,
           options: options
       });
 
-
-      /*google.charts.load('current', {'packages':['corechart', 'line']});
-      google.charts.setOnLoadCallback(drawChart);
-      function drawChart() {
-        var data = google.visualization.arrayToDataTable(dataSet);
-        var options = {
-          series: {
-            2: {
-              enableInteractivity: false,
-              tooltip: 'none'
-            }
-          },
-          hAxis: {
-            textStyle: {
-              color: '#333',
-              fontSize: 10
-            },
-            gridlines: {
-              count: 10
-            },
-          },
-          vAxis: {viewWindow: {min: 0, max: maxSeats + 1}},
-          legend: 'top'
-        };
-        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
-        chart.draw(data, options);
-        $(window).resize(function() {
-            chart.draw(data, options);
-        });
-      }*/
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
