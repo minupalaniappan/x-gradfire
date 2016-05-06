@@ -154,7 +154,7 @@
         <div class = "qaQuestion">
           {% if question['votable'] %}
             <div class = "votableContainer" >
-              <a id = "questionUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
+              <a class = "questionUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
               <p>{{ question['votes'] }}</p>
             </div>
           {% endif %}
@@ -166,11 +166,11 @@
             <p>{{ question['answers']|length }} responses </p>
           </div>
         </div>
-        <div id = "responseWrapperOut">
+        <div class = "responseWrapperOut" data-question-id="{{ question['id'] }}">
           {% for response in question['answers'] %}
             <div class = "qaResponse">
               <div class = "responseVotable">
-                <a id = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
+                <a class = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
                 <p>{{ response['votes'] }}</p>
               </div>
               <div class = "responseBody" data-answer-id="{{ response['id'] }}">

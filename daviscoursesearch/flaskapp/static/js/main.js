@@ -195,30 +195,25 @@ var DCS = {
     }
   },
   course: {
-    addQuestionVote: function() {
-      var questionVote = document.getElementById("questionUpvote");
-      questionVote.addEventListener("click", function() {
-        console.log(this.childNodes[0]);
-        if(this.childNodes[0].className == 'upvoted') {
-          this.childNodes[0].src = '/static/imgs/upvote.png';
-          this.childNodes[0].className = '';
-        } else {
-          this.childNodes[0].src = '/static/imgs/upvotedone.png';
-          this.childNodes[0].className += 'upvoted';
-        }
-      });
-
+    addQuestionVote: function(answerobj) {
+        answerobj.addEventListener("click", function() {
+          if(this.childNodes[0].className == 'upvoted') {
+            this.childNodes[0].src = '/static/imgs/upvote.png';
+            this.childNodes[0].className = '';
+          } else {
+            this.childNodes[0].src = '/static/imgs/upvotedone.png';
+            this.childNodes[0].className = 'upvoted';
+          }
+        });
     },
-    addResponseVote: function() {
-      var responseVote = document.getElementById("responseUpvote");
-      responseVote.addEventListener("click", function() {
-        console.log(this.childNodes[0]);
+    addResponseVote: function(responseobj) {
+      responseobj.addEventListener("click", function() {
         if(this.childNodes[0].className == 'upvotedAnswer') {
           this.childNodes[0].src = '/static/imgs/upvote.png';
           this.childNodes[0].className = '';
         } else {
           this.childNodes[0].src = '/static/imgs/upvotedone.png';
-          this.childNodes[0].className += 'upvotedAnswer';
+          this.childNodes[0].className = 'upvotedAnswer';
         }
       });
     },
@@ -270,10 +265,11 @@ var DCS = {
       var qVotable = document.createElement('div');
       qVotable.className = 'votableContainer';
       var clickableVote = document.createElement('a');
-      clickableVote.id = 'questionUpvote';
+      clickableVote.className = 'questionUpvote';
+      DCS.course.addQuestionVote(clickableVote);
       clickableVote.href = '';
       var voteImg = document.createElement('img');
-      voteImg.src = 'imgs/upvote.png';
+      voteImg.src = '/static/imgs/upvote.png';
       var totalVotes = document.createElement('p');
       p.textContent = questionVotes;
       clickableVote.appendChild(voteImg);
@@ -311,26 +307,32 @@ var DCS = {
       questionThread.appendChild(qabox);
     },
     addAnswerToDOM: function(answer) {
-      var responseWrapper = document.getElementById('responseWrapperOut');
+      var responseWrapper = document.getElementsByClassName('responseWrapperOut');
       var question_id = answer.get('question_id');
-      var answerContent = answer.get('question');
+      var answerContent = answer.get('answer');
       var user_id = answer.get('user_id');
+      var selectedResponseWrapper;
+      for (var i = 0; i < responseWrapper.length; i++) {
+        if(question_id == responseWrapper[i].getAttribute("data-question-id")) {
+          selectedResponseWrapper = responseWrapper[i];
+        }
+      }
 
       var qaResponse = document.createElement('div');
       qaResponse.className = 'qaResponse';
 
       var responseVotable = document.createElement('div');
-      responseVotable.classNAme = 'responseVotable';
+      responseVotable.className = 'responseVotable';
       var clickableVote = document.createElement('a');
-      clickableVote.id = 'responseUpvote';
+      clickableVote.className = 'responseUpvote';
+      DCS.course.addResponseVote(clickableVote);
       var imgVote = document.createElement('img');
-      imgVote.src = 'imgs/upvote.png';
+      imgVote.src = '/static/imgs/upvote.png';
       clickableVote.appendChild(imgVote);
       var totalVotes = document.createElement('p');
-      totalVotes.textContent = 0;
-
       responseVotable.appendChild(clickableVote);
       responseVotable.appendChild(totalVotes);
+      totalVotes.textContent = 0;
       qaResponse.appendChild(responseVotable);
 
       var responseBody = document.createElement('div');
@@ -339,7 +341,7 @@ var DCS = {
 
       var responseAuthorContent = document.createElement('p');
       responseAuthorContent.setAttribute("data-author-id", user_id);
-      responseAuthorContent.textContent = user_id;
+      responseAuthorContent.textContent = 'UserID: ' + user_id;
       responseBody.appendChild(responseAuthorContent);
 
       var responseContent = document.createElement('p');
@@ -351,7 +353,7 @@ var DCS = {
       responseBody.appendChild(endorsementContainer);
 
       qaResponse.appendChild(responseBody);
-      responseWrapper.appendChild(qaResponse);
+      selectedResponseWrapper.appendChild(qaResponse);
 
     },
     calculateCourseProgression: function() {
@@ -1090,8 +1092,16 @@ var DCS = {
       }.bind(this));
     },
     setupVotes: function () {
-      this.addQuestionVote();
-      this.addResponseVote();
+      var allQuestions = document.getElementsByClassName('questionUpvote');
+      var allAnswers = document.getElementsByClassName('reponseUpvote');
+      for (var i = 0; i < allQuestions.length; i++) {
+        this.addQuestionVote(allQuestions[i]);
+
+      }
+      for (var i = 0; i < allAnswers.length; i++) {
+        this.addResponseVote(allAnswers[i]);
+
+      }
     },
     _init: function() {
       this.sectionPath = [];
