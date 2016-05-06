@@ -1,9 +1,13 @@
 var DCS = {
   //adding major page
+  constants: {
+    DATA_WAITING_RESPONSE: "awaitingResponse"
+  },
   common: {
     API: {
       addQuestion: '/api/add_question',
-      addAnswer: '/api/add_answer'
+      addAnswer: '/api/add_answer',
+      upvote: '/api/qa_upvote'
     },
     loadSassVariables: function() {
       if(this.sassVariables) {
@@ -195,31 +199,38 @@ var DCS = {
     }
   },
   course: {
-    addQuestionVote: function(answerobj) {
+    addVote: function(typeVoted, votedId) {
+      var form_data = new FormData();
+      form_data.append('item_id', votedId);
+      form_data.append('type', typeVoted);
+      DCS.common.postFormData(DCS.common.API.upvote, form_data);
+    },
+    addQuestionVote: function(answerobj) { // Instead of changing src below, I'd use an
+                                  // an <a> tag enclosing the upvote with a background image managed with :active
+                                  // instead of managing src and classname in js.
         answerobj.addEventListener("click", function() {
-          if(this.childNodes[0].className == 'upvoted') {
+          if(this.childNodes[0].className == '') {
+            DCS.course.addVote('question', $(answerobj).closest('.qabox').data("question-id"));
+            var votes = answerobj.parentNode.getElementsByClassName('votes')[0]
+            votes.innerText = parseInt(votes.innerText) + 1;
             this.childNodes[0].src = '/static/imgs/upvote.png';
-            this.childNodes[0].className = '';
-          } else {
-            this.childNodes[0].src = '/static/imgs/upvotedone.png';
             this.childNodes[0].className = 'upvoted';
           }
         });
     },
     addResponseVote: function(responseobj) {
       responseobj.addEventListener("click", function() {
-        if(this.childNodes[0].className == 'upvotedAnswer') {
+        if(this.childNodes[0].className == '') {
+          DCS.course.addVote('answer', $(responseobj).closest('.qaResponse').data("answer-id"));
+          var votes = responseobj.parentNode.getElementsByClassName('votes')[0]
+          votes.innerText = parseInt(votes.innerText) + 1;
           this.childNodes[0].src = '/static/imgs/upvote.png';
-          this.childNodes[0].className = '';
-        } else {
-          this.childNodes[0].src = '/static/imgs/upvotedone.png';
           this.childNodes[0].className = 'upvotedAnswer';
         }
       });
     },
     addQuestion: function(e) {
       if(e.keyCode == 13) {
-        console.log(e)
         var question = e.target.value;
         var form_data = new FormData();
         form_data.append('subject', window.COURSE['subject']);
@@ -228,32 +239,32 @@ var DCS = {
         form_data.append('term_month', window.COURSE['term_month']);
         form_data.append('question', question);
         form_data.append('user_id', window.USER_META['id']);
-        DCS.course.addQuestionToDOM(form_data);
-        DCS.common.postFormData(DCS.common.API.addQuestion, form_data);
+        DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
+          this.addQuestionToDOM.bind(this, form_data));
       }
     },
     addAnswer: function(e) {
+      var course = DCS.course;
       if(e.keyCode == 13) {
         var form_data = new FormData();
         var question_id = $(e.target).closest('.qabox').data('question-id');
         form_data.append('question_id', question_id);
         form_data.append('answer', e.target.value);
         form_data.append('user_id', window.USER_META['id']);
-        DCS.course.addAnswerToDOM(form_data);
-        DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+        DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
+          course.addAnswerToDOM.bind(this, form_data));
       }
     },
-    addQuestionToDOM: function(question) {
+    addQuestionToDOM: function(question, question_id) {
       var subject = question.get('subject');
       var number = question.get('number');
       var term_year = question.get('term_year');
       var term_month = question.get('term_month');
       var question_content = question.get('question');
       var user_id = question.get('user_id');
-      var question_id = Math.floor((Math.random() * 100) + 1);
       var questionThread = document.getElementsByClassName('discourseWrapper')[0];
       var questionVotable = true;
-      var questionVotes = 0;
+      var questionVotes = 1;
 
       var qabox = document.createElement('div');
       qabox.className = 'qabox';
@@ -270,6 +281,7 @@ var DCS = {
       var voteImg = document.createElement('img');
       voteImg.src = '/static/imgs/upvote.png';
       var totalVotes = document.createElement('p');
+      totalVotes.className = 'votes';
       totalVotes.textContent = questionVotes;
       clickableVote.appendChild(voteImg);
       qVotable.appendChild(clickableVote);
@@ -293,32 +305,41 @@ var DCS = {
       qResponseCount.appendChild(count);
       qaQuestion.appendChild(qResponseCount);
 
-      var responseContainer = document.createElement('div');
+      var responseList = document.createElement('div');
+      responseList.className = 'responseWrapperOut';
+      qaQuestion.appendChild(responseList);
+
+      var responseContainer = document.createElement('div'); // name conflict w/ above
+
       responseContainer.className = 'responseContainer';
       var responseInput = document.createElement('input');
       responseInput.className = 'responseBox addAnswer';
-      responseInput.placeHolder = 'Submit a response';
+      responseInput.setAttribute('placeholder', 'Respond');
       responseContainer.appendChild(responseInput);
 
       qabox.appendChild(qaQuestion);
       qabox.appendChild(responseContainer);
 
-      questionThread.appendChild(qabox);
+      questionThread.insertBefore(qabox, questionThread.getElementsByClassName('qabox')[0]);
+      DCS.course.setupVotes();
+      DCS.course.bindAddAnswer();
     },
-    addAnswerToDOM: function(answer) {
-      var responseWrapper = document.getElementsByClassName('responseWrapperOut');
+    qaBoxWithQuestionId: function(questionId) {
+      return Array.prototype.slice.call(document.getElementsByClassName('qabox')).filter(
+        function(qaBox) {
+          return qaBox.dataset.questionId == questionId;
+        })[0];
+    },
+    addAnswerToDOM: function(answer, answerId) {
+      console.log(answer);
       var question_id = answer.get('question_id');
       var answerContent = answer.get('answer');
       var user_id = answer.get('user_id');
-      var selectedResponseWrapper;
-      for (var i = 0; i < responseWrapper.length; i++) {
-        if(question_id == responseWrapper[i].getAttribute("data-question-id")) {
-          selectedResponseWrapper = responseWrapper[i];
-        }
-      }
 
       var qaResponse = document.createElement('div');
       qaResponse.className = 'qaResponse';
+      qaResponse.setAttribute("data-answer-id", answerId);
+
 
       var responseVotable = document.createElement('div');
       responseVotable.className = 'responseVotable';
@@ -329,14 +350,14 @@ var DCS = {
       imgVote.src = '/static/imgs/upvote.png';
       clickableVote.appendChild(imgVote);
       var totalVotes = document.createElement('p');
+      totalVotes.textContent = 1;
+      totalVotes.className = 'votes';
       responseVotable.appendChild(clickableVote);
       responseVotable.appendChild(totalVotes);
-      totalVotes.textContent = 0;
       qaResponse.appendChild(responseVotable);
 
       var responseBody = document.createElement('div');
       responseBody.className = 'responseBody';
-      responseBody.setAttribute("data-question-id", question_id);
 
       var responseAuthorContent = document.createElement('p');
       responseAuthorContent.setAttribute("data-author-id", user_id);
@@ -352,8 +373,10 @@ var DCS = {
       responseBody.appendChild(endorsementContainer);
 
       qaResponse.appendChild(responseBody);
-      selectedResponseWrapper.appendChild(qaResponse);
-
+      var qaBox = DCS.course.qaBoxWithQuestionId(question_id);
+      var parent = qaBox.getElementsByClassName('responseWrapperOut')[0];
+      $(parent).prepend(qaResponse);
+      DCS.course.setupVotes();
     },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
@@ -1084,22 +1107,24 @@ var DCS = {
         $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
       }
     },
+    bindAddAnswer: function() {
+      Array.prototype.slice.call(document.getElementsByClassName('addAnswer')).forEach(function(ele) {
+        ele.removeEventListener('keydown', DCS.course.addAnswer);
+        ele.addEventListener('keydown', DCS.course.addAnswer);
+      });
+    },
     setupQuestions: function() {
       document.getElementById('askQuestion').addEventListener('keydown', this.addQuestion.bind(this));
-      Array.prototype.slice.call(document.getElementsByClassName('addAnswer')).forEach(function(ele) {
-        ele.addEventListener('keydown', this.addAnswer.bind(this));
-      }.bind(this));
+      this.bindAddAnswer();
     },
     setupVotes: function () {
       var allQuestions = document.getElementsByClassName('questionUpvote');
       var allAnswers = document.getElementsByClassName('responseUpvote');
       for (var i = 0; i < allQuestions.length; i++) {
         this.addQuestionVote(allQuestions[i]);
-
       }
       for (var i = 0; i < allAnswers.length; i++) {
         this.addResponseVote(allAnswers[i]);
-
       }
     },
     _init: function() {

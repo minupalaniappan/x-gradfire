@@ -27,6 +27,9 @@ def store_question(subject, number, term_year, term_month, question, user_id):
     cur.execute("INSERT INTO course_votes (user_id, question_id, vote) VALUES (%s, %s, %s)",
         (user_id, q_id, 1))
 
+    return q_id[0]
+
+
 def store_answer(question_id, user_id, answer):
     cur = db_conn.cursor()
     cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
@@ -34,3 +37,16 @@ def store_answer(question_id, user_id, answer):
     a_id = cur.fetchone()
     cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
         (user_id, a_id, 1))
+
+    return a_id[0]
+
+def add_vote(user_id, item_id, item_type):
+    cur = db_conn.cursor()
+    question_id, answer_id = (None, None)
+    if item_type == 'question':
+        question_id = item_id
+    else:
+        answer_id = item_id
+
+    cur.execute("INSERT INTO course_votes (user_id, question_id, answer_id, vote) VALUES (%s, %s, %s, %s)",
+        (user_id, question_id, answer_id, 1))

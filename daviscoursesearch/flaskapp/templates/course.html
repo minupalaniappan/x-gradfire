@@ -147,7 +147,11 @@
 <div id="discourseContainer">
   <div class = "discourseWrapper">
     <div class = "askContainer">
+    {% if user_meta %}
       <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
+    {% else %}
+      <a href="/signup?ref=qna">Sign up to ask a question</a>
+    {% endif %}
     </div>
     {% for question in course['questions'] %}
       <div class = "qabox" data-question-id="{{ question['id'] }}">
@@ -155,7 +159,7 @@
           {% if question['votable'] %}
             <div class = "votableContainer" >
               <a class = "questionUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
-              <p>{{ question['votes'] }}</p>
+              <p class="votes">{{ question['votes'] }}</p>
             </div>
           {% endif %}
           <div class = "qaAuthorContent">
@@ -166,14 +170,14 @@
             <p>{{ question['answers']|length }} responses </p>
           </div>
         </div>
-        <div class = "responseWrapperOut" data-question-id="{{ question['id'] }}">
+        <div class = "responseWrapperOut">
           {% for response in question['answers'] %}
-            <div class = "qaResponse">
+            <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
               <div class = "responseVotable">
                 <a class = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
-                <p>{{ response['votes'] }}</p>
+                <p class="votes">{{ response['votes'] }}</p>
               </div>
-              <div class = "responseBody" data-answer-id="{{ response['id'] }}">
+              <div class = "responseBody" >
                 <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
                 <p>A: {{ response['answer'] }}</p>
                 {% if response['endorsements']|length %}
@@ -190,10 +194,11 @@
         </div>
         <div class = "responseContainer">
         {% if question['votable'] %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="Submit a response">
+            <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
         {% else %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="Submit advice">
+            <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
         {% endif %}
+        </div>
         </div>
     {% endfor %}
   </div>

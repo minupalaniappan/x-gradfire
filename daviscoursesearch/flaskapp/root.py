@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.discussion_utils import store_answer, store_question
+from .utils.discussion_utils import store_answer, store_question, add_vote
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
 from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course, course_metadata_for_term
@@ -463,16 +463,19 @@ def instructor(instructor_id=None):
 @app.route('/api/add_question', methods=['POST'])
 @auth_required
 def add_question():
-    store_question(request.form['subject'], request.form['number'],
+    user_meta = user_meta_by_id(session.get('user_id'))
+    question_id = store_question(request.form['subject'], request.form['number'],
         request.form['term_year'], request.form['term_month'],
-        request.form['question'], request.form['user_id'])
-    return '1'
+        request.form['question'], user_meta['id'])
+
+    return str(question_id)
 
 @app.route('/api/add_answer', methods=['POST'])
 @auth_required
 def add_answer():
-    store_answer(request.form['question_id'], request.form['user_id'], request.form['answer'])
-    return '1'
+    user_meta = user_meta_by_id(session.get('user_id'))
+    answer_id = store_answer(request.form['question_id'], user_meta['id'], request.form['answer'])
+    return str(answer_id)
 
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
@@ -480,6 +483,13 @@ def add_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
     add_course_for_student(user_id, course_id)
+    return '1'
+
+@app.route('/api/qa_upvote', methods=['POST'])
+@auth_required
+def qa_vote():
+    item_id = request.form['item_id']
+    add_vote(session.get('user_id'), item_id, request.form['type'])
     return '1'
 
 @app.route('/api/del_course', methods=['POST'])
