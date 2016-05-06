@@ -1070,36 +1070,116 @@ var DCS = {
           ticks.push(times_formatted[i]);
         }
       }
-
-      google.charts.load('current', {'packages':['corechart', 'line']});
-      google.charts.setOnLoadCallback(drawChart);
-      function drawChart() {
-        var data = google.visualization.arrayToDataTable(dataSet);
-        var options = {
-          series: {
-            2: {
-              enableInteractivity: false,
-              tooltip: 'none'
-            }
-          },
-          hAxis: {
-            textStyle: {
-              color: '#333',
-              fontSize: 10
-            },
-            gridlines: {
-              count: 10
-            },
-          },
-          vAxis: {viewWindow: {min: 0, max: maxSeats + 1}},
-          legend: 'top'
-        };
-        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
-        chart.draw(data, options);
-        $(window).resize(function() {
-            chart.draw(data, options);
-        });
+      var days = [];
+      var seats = [];
+      var max = [];
+      var waitlist = [];
+      for (var i = 1; i < dataSet.length; i++) {
+        var timeString = dataSet[i][0].getMonth()+1 + "/" + dataSet[i][0].getDate() + "/" + dataSet[i][0].getFullYear();
+        days.push(timeString);
+        seats.push(dataSet[i][1]);
+        max.push(dataSet[i][2]);
+        waitlist.push(dataSet[i][3]);
       }
+      var chart_canvas_container = document.getElementById('chart_div');
+      var canvas = document.createElement('canvas');
+      chart_canvas_container.appendChild(canvas);
+      var ctx = chart_canvas_container.childNodes[0].getContext("2d");
+      var data = {
+        labels: days,
+        datasets: [
+          {
+            label: "Seats",
+            fill: false,
+            lineTension: 0.1,
+            backgroundColor: "#50E3C2",
+            borderColor: "#50E3C2",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "#50E3C2",
+            pointBackgroundColor: "#50E3C2",
+            pointBorderWidth: 1,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: "#50E3C2",
+            pointHoverBorderColor: "#50E3C2",
+            pointHoverBorderWidth: 2,
+            pointRadius: 2,
+            pointHitRadius: 10,
+            data: seats,
+          },
+          {
+            label: "Max",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "#5AA3E8",
+            borderColor: "#5AA3E8",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: max,
+          },
+          {
+            label: "Waitlist",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "rgba(255,99,132,1)",
+            borderColor: "rgba(255,99,132,1)",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: waitlist,
+          }
+        ]
+      }
+      var options = {
+        elements: {
+          point: {
+            //radius: 0
+          }
+        }
+      };
+      Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
+        return(tooltipItems[0]['xLabel']);
+      }
+      Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
+        return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+      }
+      Chart.defaults.global.tooltips.callbacks.footer = function(tooltipItems, data) {
+        if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
+          return("Waitlist: " + 0);
+        } else {
+          var wList = data['datasets'][2]['data'][tooltipItems[0]['index']]-data['datasets'][1]['data'][tooltipItems[0]['index']];
+          return("Waitlist: " + wList);
+        }
+      }
+      var myLineChart = new Chart(ctx, {
+          type: 'line',
+          data: data,
+          options: options
+      });
+
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
