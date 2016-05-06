@@ -37,6 +37,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   unmatched_keywords = [kw for kw in query_lower if kw not in matched_keywords]
   query = CourseQuery()
   ordering = list()
+  subject_candidates = []
 
   if not any(token.type == 'subject_code' for token in tokens):
       subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)

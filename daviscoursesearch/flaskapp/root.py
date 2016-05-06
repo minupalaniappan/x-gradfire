@@ -344,7 +344,7 @@ def search():
         term_year = courses[0]['term_year']
         term_month = courses[0]['term_month']
 
-    if len(courses) == 1 and not instructors and list(request.args.keys()) == ['q']:
+    if len(courses) == 1 and (not instructors or all(instr[2] == False for instr in instructors)) and list(request.args.keys()) == ['q']:
         return redirect(courses[0]['url'])
 
     context = template_context(term_year=term_year, term_month=term_month)
