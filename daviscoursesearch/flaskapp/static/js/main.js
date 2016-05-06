@@ -305,9 +305,6 @@ var DCS = {
       qResponseCount.appendChild(count);
       qaQuestion.appendChild(qResponseCount);
 
-      var responseList = document.createElement('div');
-      responseList.className = 'responseWrapperOut';
-      qaQuestion.appendChild(responseList);
 
       var responseContainer = document.createElement('div'); // name conflict w/ above
 
@@ -318,6 +315,9 @@ var DCS = {
       responseContainer.appendChild(responseInput);
 
       qabox.appendChild(qaQuestion);
+      var responseList = document.createElement('div');
+      responseList.className = 'responseWrapperOut';
+      qabox.appendChild(responseList);
       qabox.appendChild(responseContainer);
 
       questionThread.insertBefore(qabox, questionThread.getElementsByClassName('qabox')[0]);
@@ -361,7 +361,7 @@ var DCS = {
 
       var responseAuthorContent = document.createElement('p');
       responseAuthorContent.setAttribute("data-author-id", user_id);
-      responseAuthorContent.textContent = 'UserID: ' + user_id;
+      responseAuthorContent.textContent = window.USER_META['name'] + ' | ' + window.USER_META['role'];
       responseBody.appendChild(responseAuthorContent);
 
       var responseContent = document.createElement('p');

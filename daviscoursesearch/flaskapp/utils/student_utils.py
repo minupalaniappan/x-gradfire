@@ -126,9 +126,9 @@ def add_user(email, password, name, major_ids):
   cur = db_conn.cursor()
   try:
     cur.execute("""INSERT INTO students
-      (name, salt, password_checksum, email, major_ids, verification_code, signup_time)
+      (name, salt, password_checksum, email, major_ids, verification_code, signup_time, role)
       VALUES (%s, %s, %s, %s, %s, %s, %s)
-      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now()))
+      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), 'student'))
   except psycopg2.IntegrityError:
     raise DuplicateUserError('{} is already registered'.format(email))
 
