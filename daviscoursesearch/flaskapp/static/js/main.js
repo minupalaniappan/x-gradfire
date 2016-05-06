@@ -1048,7 +1048,105 @@ var DCS = {
         }
       }
 
-      google.charts.load('current', {'packages':['corechart', 'line']});
+      console.log(dataSet);
+      var days = [];
+      var seats = [];
+      var max = [];
+      var waitlist = [];
+      for (var i = 1; i < dataSet.length; i++) {
+        var timeString = dataSet[i][0].getMonth()+1 + "/" + dataSet[i][0].getDate() + "/" + dataSet[i][0].getFullYear();
+        days.push(timeString);
+        seats.push(dataSet[i][1]);
+        max.push(dataSet[i][2]);
+        waitlist.push(dataSet[i][3]);
+      }
+      var chart_canvas_container = document.getElementById('chart_div');
+      var canvas = document.createElement('canvas');
+      chart_canvas_container.appendChild(canvas);
+      var ctx = chart_canvas_container.childNodes[0].getContext("2d");
+      var data = {
+        labels: days,
+        datasets: [
+          {
+            label: "Seats",
+            fill: false,
+            lineTension: 0.1,
+            backgroundColor: "#50E3C2",
+            borderColor: "#50E3C2",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "#50E3C2",
+            pointBackgroundColor: "#50E3C2",
+            pointBorderWidth: 1,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: "#50E3C2",
+            pointHoverBorderColor: "#50E3C2",
+            pointHoverBorderWidth: 2,
+            pointRadius: 2,
+            pointHitRadius: 10,
+            data: seats,
+          },
+          {
+            label: "Max",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "#5AA3E8",
+            borderColor: "#5AA3E8",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: max,
+          },
+          {
+            label: "Waitlist",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "rgba(255,99,132,1)",
+            borderColor: "rgba(255,99,132,1)",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: waitlist,
+          }
+        ]
+      }
+      var options = {
+        elements: {
+          point: {
+            //radius: 0
+          }
+        }
+      };
+      var myLineChart = new Chart(ctx, {
+          type: 'line',
+          data: data,
+          options: options
+      });
+
+
+      /*google.charts.load('current', {'packages':['corechart', 'line']});
       google.charts.setOnLoadCallback(drawChart);
       function drawChart() {
         var data = google.visualization.arrayToDataTable(dataSet);
@@ -1076,7 +1174,7 @@ var DCS = {
         $(window).resize(function() {
             chart.draw(data, options);
         });
-      }
+      }*/
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
