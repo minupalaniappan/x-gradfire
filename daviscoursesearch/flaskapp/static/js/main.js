@@ -1702,7 +1702,7 @@ var DCS = {
     DCS.common.loadSassVariables();
   }
 };
-if($) {
+if(typeof $ != 'undefined') {
   $(document).ready(function() {
     DCS.start();
   });

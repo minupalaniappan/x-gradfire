@@ -15,6 +15,10 @@
 				<p class = "header-medium">Filters</p>
 				{% if user_meta %}
 						<div class='filter'>
+							{{ filter_checkbox('pslz_prereq') }}
+							<a href="{{ url_toggle_filter('pslz_prereq') }}" class = "text-medium">Verify Prerequisites</a>
+						</div>
+						<div class='filter'>
 							{{ filter_checkbox('pslz_major') }}
 							<a href="{{ url_toggle_filter('pslz_major') }}" class = "text-medium">My Major Reqs</a>
 						</div>

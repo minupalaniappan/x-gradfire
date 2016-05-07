@@ -242,12 +242,11 @@ def normalize_major_reqs(major_req_json):
       return unit_total
     except KeyError:
       try:
-        nrml_components = [match_course_number(number).normalized_value
+        nrml_components = [match_course_number(number, starting_with_subject=False).normalized_value
           for number in node['number'].split('-') if number]
       except AttributeError:
         return None
       if len(nrml_components) == 2:
-
         # Select minimum units from valid courses
         node['number'] = '-'.join(nrml_components)
         course_numbers = expand_course_number_range(node['subject'], node['number'])

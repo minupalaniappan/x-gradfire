@@ -102,9 +102,11 @@ def units_for_course(subject, number):
   Returns unit range: (low, hi)
   """
   cur = db_conn.cursor()
-  cur.execute("""SELECT units_low, units_hi FROM courses WHERE subject = %s AND number = %s
+  cur.execute("""SELECT COALESCE(units_low, units_hi), COALESCE(units_hi, units_low) FROM courses
+    WHERE subject = %s AND number = %s AND (units_low IS NOT NULL OR units_hi IS NOT NULL) AND  NOT from_transcript
     ORDER BY term_year DESC, term_month DESC LIMIT 1""", (subject, number))
   row = cur.fetchone()
+  print(row)
   if row:
     return tuple([float(units) for units in row])
   else:
@@ -116,13 +118,15 @@ def courses_for_number_range(subject, number_range):
   cur.execute("""SELECT DISTINCT number FROM courses
     WHERE subject = %s and
       substring(number, 0, 4)::integer <@ int4range(%s, %s)
+      AND NOT from_transcript
   """, (subject, int(number_range[0]), int(number_range[1])))
   return [(subject, number) for number in cur.fetchall()]
 
 def units_for_course_range(subject, course_range):
   cur = db_conn.cursor()
   cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
-    WHERE subject = %s and substring(number, 0, %s) >= %s AND substring(number, 0, %s) <= %s""",
+    WHERE subject = %s and substring(number, 0, %s) >= %s AND substring(number, 0, %s) <= %s
+    AND NOT from_transcript""",
     (subject, len(course_range[0]) + 1, course_range[0], len(course_range[1]) + 1, course_range[1]))
   try:
     return tuple([float(units) for units in cur.fetchone()])
