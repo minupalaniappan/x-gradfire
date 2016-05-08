@@ -1,4 +1,23 @@
 #toggleContent {
+  ul {
+    list-style-type: none;
+    li {
+      display: inline-block;
+      font-family: Regular;
+    }
+    li + li::before {
+        content: " | ";
+    }
+    a {
+      color: $uc-blue;
+      :visited {
+        color: $uc-blue;
+      }
+    }
+    li.currentTerm {
+      font-family: Bold;
+    }
+  }
   background-color: white;
   border-bottom: 1px solid $uc-sub-light;
   position: relative;

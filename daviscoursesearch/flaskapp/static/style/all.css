@@ -639,6 +639,19 @@ footer {
   box-sizing: border-box;
   padding: 15px 0px 15px 0px;
   text-align: center; }
+  #toggleContent ul {
+    list-style-type: none; }
+    #toggleContent ul li {
+      display: inline-block;
+      font-family: Regular; }
+    #toggleContent ul li + li::before {
+      content: " | "; }
+    #toggleContent ul a {
+      color: #5AA3E8; }
+      #toggleContent ul a :visited {
+        color: #5AA3E8; }
+    #toggleContent ul li.currentTerm {
+      font-family: Bold; }
   @media screen and (max-width: 375px) {
     #toggleContent {
       border: none;

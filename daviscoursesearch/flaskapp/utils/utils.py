@@ -84,9 +84,9 @@ def previous_term(term_year, term_month):
 
 def term_range(start_term, end_term):
     term = start_term
-    while term < end_term:
-        term = next_term(*term)
+    while term <= end_term:
         yield term
+        term = next_term(*term)
 
 def format_units(units_low, units_hi):
     if not units_low and not units_hi:
