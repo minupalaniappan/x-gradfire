@@ -342,6 +342,7 @@
   @extend .dataBlock;
   border-left: 1px solid $uc-light-sub;
   @include col(4);
+
   #sectionHeader {
     margin-left: 0px;
     width: 100%;
@@ -375,6 +376,10 @@
       margin-bottom: 5px;
       width: 90%;
     }
+  }
+  #course_section_container {
+    max-height: 300px;
+    overflow-y: scroll;
   }
   .threectable {
     p:first-child {

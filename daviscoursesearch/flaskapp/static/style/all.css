@@ -1087,6 +1087,9 @@ footer {
       font-size: 15px;
       margin-bottom: 5px;
       width: 90%; }
+  #sectionDistribution #course_section_container {
+    max-height: 300px;
+    overflow-y: scroll; }
   #sectionDistribution .threectable p:first-child {
     border-bottom: none; }
   #sectionDistribution .threectable .lecturechild:hover {
