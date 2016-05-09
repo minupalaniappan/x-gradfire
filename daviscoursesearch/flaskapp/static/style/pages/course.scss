@@ -461,7 +461,7 @@
   width: 100%;
   background-color: #fafafa;
   display: table;
-  .discourseWrapper {
+  #discourseWrapper {
     width: 60%;
     display: table-cell;
     border-bottom: 1px solid $uc-light-sub;
@@ -577,7 +577,7 @@
         }
       }
     }
-    .askContainer {
+    #askContainer {
       width: 95%;
       margin: 0 auto;
       padding: 10px 0px 10px 0px;

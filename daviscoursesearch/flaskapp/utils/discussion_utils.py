@@ -1,5 +1,14 @@
 from .db_utils import conn as db_conn
 import json
+import psycopg2
+
+class DuplicateSubmissionError(Exception):
+    pass
+
+class LimitOneError(Exception):
+    pass
+
+
 def questions_and_answers_for_course(subject, number):
     cur = db_conn.cursor()
     cur.execute("""select row_to_json(question_and_answers) as questions from
@@ -12,7 +21,7 @@ def questions_and_answers_for_course(subject, number):
         left join students on students.id = q.user_id
         WHERE q.subject = %s AND q.number = %s
         group by q.id, students.id
-        ORDER BY votes DESC) question_and_answers""", (subject, number))
+        ORDER BY votes DESC, timestamp DESC) question_and_answers""", (subject, number))
 
     questions = [question[0] for question in cur.fetchall()]
     print(questions)
@@ -20,9 +29,13 @@ def questions_and_answers_for_course(subject, number):
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     cur = db_conn.cursor()
-    cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
-        VALUES (%s, %s, %s, %s, %s, %s)
-        RETURNING id""", (user_id, question, subject, number, term_year, term_month))
+    try:
+        cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id""", (user_id, question, subject, number, term_year, term_month))
+    except psycopg2.IntegrityError:
+        raise DuplicateSubmissionError()
+
     q_id = cur.fetchone()
     cur.execute("INSERT INTO course_votes (user_id, question_id, vote) VALUES (%s, %s, %s)",
         (user_id, q_id, 1))
@@ -32,8 +45,12 @@ def store_question(subject, number, term_year, term_month, question, user_id):
 
 def store_answer(question_id, user_id, answer):
     cur = db_conn.cursor()
-    cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
-        (user_id, question_id, answer))
+    try:
+        cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
+            (user_id, question_id, answer))
+    except psycopg2.IntegrityError:
+        raise LimitOneError()
+
     a_id = cur.fetchone()
     cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
         (user_id, a_id, 1))

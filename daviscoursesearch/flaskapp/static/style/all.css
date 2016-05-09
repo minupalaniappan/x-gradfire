@@ -1162,86 +1162,86 @@ footer {
   width: 100%;
   background-color: #fafafa;
   display: table; }
-  #discourseContainer .discourseWrapper {
+  #discourseContainer #discourseWrapper {
     width: 60%;
     display: table-cell;
     border-bottom: 1px solid #EBEBEB;
     border-right: 1px solid #EBEBEB;
     box-sizing: border; }
-    #discourseContainer .discourseWrapper .qabox {
+    #discourseContainer #discourseWrapper .qabox {
       border-bottom: 1px solid #EBEBEB; }
-      #discourseContainer .discourseWrapper .qabox .qaQuestion {
+      #discourseContainer #discourseWrapper .qabox .qaQuestion {
         display: table;
         width: 95%;
         margin: 0 auto;
         padding: 5px 0px 5px 0px;
         border-bottom: 1px solid #EBEBEB; }
-        #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer {
+        #discourseContainer #discourseWrapper .qabox .qaQuestion .votableContainer {
           display: table-cell;
           width: 1%;
           text-align: center;
           vertical-align: middle; }
-          #discourseContainer .discourseWrapper .qabox .qaQuestion .votableContainer p {
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .votableContainer p {
             font-family: Bold;
             font-color: #50E3C2; }
-        #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent {
+        #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent {
           display: table-cell;
           width: 60%;
           padding: 10px 0px 10px 0px;
           vertical-align: middle; }
-          #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent p {
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p {
             margin-left: 10px; }
-          #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent p:first-child {
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:first-child {
             font-family: Semibold;
             color: #808080;
             padding-bottom: 2px; }
-          #discourseContainer .discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(2) {
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(2) {
             font-family: Regular;
             color: #6E6E6E;
             padding: 5px 0px 5px 0px; }
-        #discourseContainer .discourseWrapper .qabox .qaQuestion .answerCount {
+        #discourseContainer #discourseWrapper .qabox .qaQuestion .answerCount {
           display: table-cell;
           width: 25%;
           height: 60px;
           vertical-align: middle; }
-          #discourseContainer .discourseWrapper .qabox .qaQuestion .answerCount p {
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .answerCount p {
             text-align: center;
             font-family: Regular;
             color: #D1D1D1; }
-      #discourseContainer .discourseWrapper .qabox .qaResponse {
+      #discourseContainer #discourseWrapper .qabox .qaResponse {
         display: table;
         width: 90%;
         margin: 0 auto;
         border-bottom: 1px solid #EBEBEB;
         padding: 10px 0px 10px 0px; }
-        #discourseContainer .discourseWrapper .qabox .qaResponse .responseVotable {
+        #discourseContainer #discourseWrapper .qabox .qaResponse .responseVotable {
           display: table-cell;
           width: 1%;
           text-align: center;
           vertical-align: middle; }
-          #discourseContainer .discourseWrapper .qabox .qaResponse .responseVotable p {
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseVotable p {
             font-family: Bold;
             font-color: #50E3C2; }
-        #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody {
+        #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody {
           display: table-cell;
           width: 85%;
           vertical-align: middle; }
-          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody p {
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p {
             margin-left: 10px; }
-          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody p:first-child {
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:first-child {
             font-family: Semibold;
             color: #808080; }
-          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody p:nth-child(2) {
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:nth-child(2) {
             font-family: Regular;
             color: #6E6E6E;
             padding: 5px 0px 5px 0px; }
-          #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody .endorsements {
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .endorsements {
             display: block; }
-            #discourseContainer .discourseWrapper .qabox .qaResponse .responseBody .endorsements p {
+            #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .endorsements p {
               font-family: Semibold;
               color: #5AA3E8;
               display: inline-block; }
-      #discourseContainer .discourseWrapper .qabox .answeringBox, #discourseContainer .discourseWrapper .qabox .responseContainer .responseBox {
+      #discourseContainer #discourseWrapper .qabox .answeringBox, #discourseContainer #discourseWrapper .qabox .responseContainer .responseBox {
         width: 100%;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
@@ -1251,15 +1251,15 @@ footer {
         font-family: Semibold;
         color: #808080;
         font-size: 16px; }
-      #discourseContainer .discourseWrapper .qabox .responseContainer {
+      #discourseContainer #discourseWrapper .qabox .responseContainer {
         width: 90%;
         margin: 0 auto; }
-    #discourseContainer .discourseWrapper .askContainer {
+    #discourseContainer #discourseWrapper #askContainer {
       width: 95%;
       margin: 0 auto;
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB; }
-      #discourseContainer .discourseWrapper .askContainer .responseBox {
+      #discourseContainer #discourseWrapper #askContainer .responseBox {
         width: 100%;
         border: 1px solid #EBEBEB;
         border-radius: 2px;

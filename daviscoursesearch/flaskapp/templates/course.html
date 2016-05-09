@@ -145,8 +145,8 @@
   </div>
 </div>
 <div id="discourseContainer">
-  <div class = "discourseWrapper">
-    <div class = "askContainer">
+  <div id = "discourseWrapper">
+    <div id = "askContainer">
     {% if user_meta %}
       <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
     {% else %}
@@ -158,7 +158,8 @@
         <div class = "qaQuestion">
           {% if question['votable'] %}
             <div class = "votableContainer" >
-              <a class = "questionUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
+              {% set upvote_img = 'imgs/upvote.png' if not question['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
+              <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}"></a>
               <p class="votes">{{ question['votes'] }}</p>
             </div>
           {% endif %}
@@ -174,7 +175,8 @@
           {% for response in question['answers'] %}
             <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
               <div class = "responseVotable">
-                <a class = "responseUpvote"><img src="{{ url_for('static',filename='imgs/upvote.png') }}"></a>
+                {% set upvote_img = 'imgs/upvote.png' if not response['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
+                <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}"></a>
                 <p class="votes">{{ response['votes'] }}</p>
               </div>
               <div class = "responseBody" >

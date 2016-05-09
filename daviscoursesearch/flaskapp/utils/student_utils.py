@@ -240,14 +240,14 @@ def get_all_users():
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur.execute("""SELECT students.name, role, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
     LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
+    GROUP BY students.name, role, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
 
   row = cur.fetchone()
   try:
-    name, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
+    name, role, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
     major_ids = [mid for mid in major_ids if mid]
     major_names = [name for name in major_names if name]
     major_variants = [variant for variant in major_variants if variant]
@@ -259,6 +259,7 @@ def user_meta_by_id(user_id):
 
   return { 'id': user_id,
            'name': name,
+           'role': role,
            'email': email,
            'is_admin': is_admin,
            'verified': verified,
