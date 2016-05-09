@@ -279,6 +279,10 @@ var DCS = {
       }
       else {
         this.addQuestionToDOM(form_data, resp['question_id']);
+        Array.prototype.slice.call(document.getElementsByClassName('responseBox')).forEach(
+          function(box) {
+            box.value = '';
+          });
       }
     },
     addAnswerCallback: function(form_data, json) {

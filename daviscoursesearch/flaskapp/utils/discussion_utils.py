@@ -1,6 +1,7 @@
 from .db_utils import conn as db_conn
 import json
 import psycopg2
+from datetime import datetime
 
 class DuplicateSubmissionError(Exception):
     pass
@@ -8,6 +9,17 @@ class DuplicateSubmissionError(Exception):
 class LimitOneError(Exception):
     pass
 
+class UnverifiedUserError(Exception):
+    pass
+
+def convert_timestamps(question):
+    # str->datetime on timestamps for questions and answers
+    # 2016-05-09 16:33:56.096404
+    question['timestamp'] = datetime.strptime(question['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
+    for answer in question['answers']:
+        answer['timestamp'] = datetime.strptime(answer['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
+
+    return question
 
 def questions_and_answers_for_course(subject, number):
     cur = db_conn.cursor()
@@ -23,11 +35,12 @@ def questions_and_answers_for_course(subject, number):
         group by q.id, students.id
         ORDER BY votes DESC, timestamp DESC) question_and_answers""", (subject, number))
 
-    questions = [question[0] for question in cur.fetchall()]
-    print(questions)
+    questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
+
     return questions
 
 def store_question(subject, number, term_year, term_month, question, user_id):
+
     cur = db_conn.cursor()
     try:
         cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
