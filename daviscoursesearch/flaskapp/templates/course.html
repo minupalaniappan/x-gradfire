@@ -167,6 +167,7 @@
           {% endif %}
           <div class = "qaAuthorContent">
             <p>{{ question['asker'] }}</p>
+            {{ question['timestamp'].strftime('%A') }}
             <p>Q: {{ question['question'] }}</p>
           </div>
           <div class = "answerCount">

@@ -14,6 +14,7 @@ from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 from itertools import chain
+import copy
 import json
 import urllib.parse
 import math
@@ -409,7 +410,7 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         context['student_completion'] = ge_completion_by_area(session['user_id'])
         context['student_completion']['json'] = json.dumps(context['student_completion'])
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = json.dumps(stringify_course_for_json(copy.deepcopy(course_detail))).replace("'", "\\'").replace('\\"', '\\\\"')
 
     try:
         return render_template('course.html',
