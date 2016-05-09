@@ -810,7 +810,7 @@ footer {
       padding: 0px; } }
 
 #chart_div {
-  height: 300px;
+  height: auto;
   width: 100%; }
 
 #course_object {
@@ -871,20 +871,22 @@ footer {
     #courseResources {
       display: block;
       padding: 10px 0px 10px 10px; } }
-  #courseResources .courseResourcesBlock, #courseResources #description, #courseResources #textbooks, #courseResources #enrollment {
+  #courseResources .courseResourcesBlock, #courseResources #description, #courseResources #textbooks {
     border-bottom: 1px solid #EBEBEB; }
-  #courseResources .titleFonts, #courseResources #description p:first-child, #courseResources #textbooks #headerTextbooks, #courseResources #enrollment p:first-child {
+  #courseResources .titleFonts, #courseResources #description p:first-child, #courseResources #textbooks #headerTextbooks {
     font-family: Semibold;
     font-size: 18px;
     color: #282828;
     text-align: left;
     padding: 5px 0px 5px 0px; }
-  #courseResources #description p:nth-child(2) {
-    font-family: Regular;
-    font-size: 14px;
-    line-height: 1.5em;
-    color: #6E6E6E;
-    text-align: left; }
+  #courseResources #description {
+    padding: 10px 0px 10px 0px; }
+    #courseResources #description p:nth-child(2) {
+      font-family: Regular;
+      font-size: 14px;
+      line-height: 1.5em;
+      color: #6E6E6E;
+      text-align: left; }
   #courseResources #textbooks li {
     display: table;
     width: 100%;
@@ -909,10 +911,6 @@ footer {
         border: none;
         border-radius: 2px;
         padding: 10px 15px; }
-  #courseResources #enrollment {
-    border-bottom: none; }
-    #courseResources #enrollment canvas text[text-anchor="middle"] {
-      font-size: 12px; }
 
 #courseMetaData {
   width: 33.33333%; }
@@ -1008,19 +1006,19 @@ footer {
   display: table;
   table-layout: fixed; }
 
-.dataBlock, #gradeDistribution, #sectionDistribution {
+.dataBlock, #sectionDistribution {
   box-sizing: border-box;
   display: table-cell;
   border-right: 1px solid #EBEBEB; }
   @media screen and (max-width: 375px) {
-    .dataBlock, #gradeDistribution, #sectionDistribution {
+    .dataBlock, #sectionDistribution {
       display: block;
       width: 100%; } }
   @media screen and (max-width: 768px) {
-    .dataBlock, #gradeDistribution, #sectionDistribution {
+    .dataBlock, #sectionDistribution {
       display: block;
       width: 100%; } }
-  .dataBlock .sectionTitle, #gradeDistribution .sectionTitle, #sectionDistribution .sectionTitle, .dataBlock p:first-child, #gradeDistribution p:first-child, #sectionDistribution p:first-child {
+  .dataBlock .sectionTitle, #sectionDistribution .sectionTitle, .dataBlock p:first-child, #sectionDistribution p:first-child {
     font-family: Semibold;
     font-size: 18px;
     color: #282828;
@@ -1041,7 +1039,18 @@ footer {
       #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
         font-size: 15px; } }
 
+#enrollment {
+  border-bottom: none; }
+  #enrollment p:first-child {
+    text-align: left; }
+  #enrollment canvas {
+    width: 100%;
+    height: auto; }
+    #enrollment canvas text[text-anchor="middle"] {
+      font-size: 12px; }
+
 #sectionDistribution {
+  border-left: 1px solid #EBEBEB;
   width: 33.33333%; }
   #sectionDistribution #sectionHeader {
     margin-left: 0px;

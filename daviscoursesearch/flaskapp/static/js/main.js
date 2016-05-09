@@ -972,20 +972,14 @@ var DCS = {
         labels: instructorGradeStats['letters'],
         datasets: [{
             label: "Grade Distributions for " + instructorGradeStats['instructor'],
-            backgroundColor: "rgba(255,99,132,0.2)",
-            borderColor: "rgba(255,99,132,1)",
+            backgroundColor: "#c6f6eb",
+            borderColor: "#50E3C2",
             borderWidth: 1,
-            hoverBackgroundColor: "rgba(255,99,132,0.4)",
-            hoverBorderColor: "rgba(255,99,132,1)",
+            hoverBackgroundColor: "#c6f6eb",
+            hoverBorderColor: "#50E3C2",
             data: instructorGradeStats['distributions']
-          }]
+          }],
       };
-      Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
-        return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
-      }
-      Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
-        return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
-      }
       var myBarChart = new Chart(ctx, {
           type: 'bar',
           data: data,
@@ -1002,13 +996,23 @@ var DCS = {
                   }
                 }
               }]
+            },
+            tooltips : {
+              callbacks: {
+                title: function(tooltipItems, data) {
+                  return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
+                },
+                label: function(tooltipItems, data) {
+                  return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+                }
+              }
             }
           }
         });
     },
     loadGraph: function() {
         $('#display_grade_spread').remove();
-        $('#appendGrades').append('<canvas id="display_grade_spread"></canvas>');
+        $('#appendGrades').append('<canvas id="display_grade_spread" style = "height: auto; width: 100%"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
         var term_month = term_spec.val();
@@ -1158,22 +1162,26 @@ var DCS = {
           point: {
             //radius: 0
           }
+        },
+        tooltips: {
+          callbacks:{
+            title: function(tooltipItems, data) {
+                return(tooltipItems[0]['xLabel']);
+            },
+            label: function(tooltipItems, data) {
+                return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+            },
+            footer: function(tooltipItems, data) {
+              if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
+                return("Waitlist: " + 0);
+              } else {
+                var wList = data['datasets'][2]['data'][tooltipItems[0]['index']]-data['datasets'][1]['data'][tooltipItems[0]['index']];
+                return("Waitlist: " + wList);
+              }
+            }
+          }
         }
       };
-      Chart.defaults.global.tooltips.callbacks.title = function(tooltipItems, data) {
-        return(tooltipItems[0]['xLabel']);
-      }
-      Chart.defaults.global.tooltips.callbacks.label = function(tooltipItems, data) {
-        return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
-      }
-      Chart.defaults.global.tooltips.callbacks.footer = function(tooltipItems, data) {
-        if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
-          return("Waitlist: " + 0);
-        } else {
-          var wList = data['datasets'][2]['data'][tooltipItems[0]['index']]-data['datasets'][1]['data'][tooltipItems[0]['index']];
-          return("Waitlist: " + wList);
-        }
-      }
       var myLineChart = new Chart(ctx, {
           type: 'line',
           data: data,

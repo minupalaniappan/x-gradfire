@@ -8,7 +8,7 @@
   }
 }
 #chart_div {
-  height: 300px;
+  height: auto;
   width: 100%;
 }
 #course_object {
@@ -96,6 +96,7 @@
   }
   #description {
     @extend .courseResourcesBlock;
+    padding: 10px 0px 10px 0px;
     p:first-child {
       @extend .titleFonts;
     }
@@ -138,18 +139,6 @@
           border-radius: 2px;
           padding: 10px 15px;
         }
-      }
-    }
-  }
-  #enrollment {
-    @extend .courseResourcesBlock;
-    border-bottom: none;
-    p:first-child {
-      @extend .titleFonts;
-    }
-    canvas {
-      text[text-anchor="middle"] {
-        font-size: 12px;
       }
     }
   }
@@ -331,10 +320,23 @@
     }
     font-family: Regular;
   }
-  @extend .dataBlock;
+}
+#enrollment {
+    border-bottom: none;
+    p:first-child {
+      text-align: left;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      text[text-anchor="middle"] {
+        font-size: 12px;
+      }
+    }
 }
 #sectionDistribution {
   @extend .dataBlock;
+  border-left: 1px solid $uc-light-sub;
   @include col(4);
   #sectionHeader {
     margin-left: 0px;

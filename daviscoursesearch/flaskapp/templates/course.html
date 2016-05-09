@@ -47,18 +47,26 @@
       <p>Description</p>
       <p>{{ course['description'] }}</p>
     </div>
-    <div id = 'enrollment'>
-          <p>{{ 'Live' if course['live_enrollment'] }}{{ '{} {}'.format(course['historical_enrollment']['session'], course['historical_enrollment']['term_year']) if course['historical_enrollment'] }} Enrollment</p>
-          {% if course['live_enrollment'] or course['historical_enrollment'] %}
-            <section id="enrollment">
-              <div id="chart_div"></div>
-            </section>
-          {% else %}
-            <section id="enrollment">
-                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
-        </section>
-      {% endif %}
-    </div>
+    {% if course['grades'] %}
+      <div id = 'gradeDistribution'>
+        <div id = 'gradeFormContainer'>
+          <p class="sectionTitle">Grade Distributions</p>
+          <p>for</p>
+          <div class = "select_container">
+            <div class = "selectform">
+              <select id = "select_teacher_per_term_data" name="historical_data_seperate">
+              </select>
+            </div>
+            <p>in</p>
+            <div class = "selectform">
+              <select id = "per_term_data" name = "fetch_per_term_data"></select>
+            </div>
+          </div>
+        </div>
+        <div id = 'appendGrades'>
+        </div>
+      </div>
+    {% endif %}
   </div>
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
@@ -110,26 +118,18 @@
   </div>
 {% endif %}
 <div class = 'splitInfoRow'>
-  {% if course['grades'] %}
-  <div id = 'gradeDistribution'>
-    <div id = 'gradeFormContainer'>
-      <p class="sectionTitle">Grade Distributions</p>
-      <p>for</p>
-      <div class = "select_container">
-        <div class = "selectform">
-          <select id = "select_teacher_per_term_data" name="historical_data_seperate">
-          </select>
-        </div>
-        <p>in</p>
-        <div class = "selectform">
-          <select id = "per_term_data" name = "fetch_per_term_data"></select>
-        </div>
-      </div>
-    </div>
-    <div id = 'appendGrades'>
-    </div>
+  <div id = 'enrollment'>
+          <p>{{ 'Live' if course['live_enrollment'] }}{{ '{} {}'.format(course['historical_enrollment']['session'], course['historical_enrollment']['term_year']) if course['historical_enrollment'] }} Enrollment</p>
+          {% if course['live_enrollment'] or course['historical_enrollment'] %}
+            <section id="enrollment">
+              <div id="chart_div"></div>
+            </section>
+          {% else %}
+            <section id="enrollment">
+                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
+        </section>
+      {% endif %}
   </div>
-  {% endif %}
   <div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
     <div id = 'sectionHeader'>
       <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
