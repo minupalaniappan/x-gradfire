@@ -214,24 +214,24 @@ var DCS = {
       form_data.append('type', typeVoted);
       DCS.common.postFormData(DCS.common.API.upvote, form_data);
     },
-    addQuestionVote: function(answerobj) { // Instead of changing src below, I'd use an
+    addQuestionVote: function(upvoteLink) { // Instead of changing src below, I'd use an
                                   // an <a> tag enclosing the upvote with a background image managed with :active
                                   // instead of managing src and classname in js.
-        answerobj.addEventListener("click", function() {
+        upvoteLink.addEventListener("click", function() {
           if(this.childNodes[0].className == '') {
-            DCS.course.addVote('question', $(answerobj).closest('.qabox').data("question-id"));
-            var votes = answerobj.parentNode.getElementsByClassName('votes')[0]
+            DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
+            var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0]
             votes.innerText = parseInt(votes.innerText) + 1;
             this.childNodes[0].src = '/static/imgs/upvote.png';
             this.childNodes[0].className = 'upvoted';
           }
         });
     },
-    addResponseVote: function(responseobj) {
-      responseobj.addEventListener("click", function() {
+    addResponseVote: function(upvoteLink) {
+      upvoteLink.addEventListener("click", function() {
         if(this.childNodes[0].className == '') {
-          DCS.course.addVote('answer', $(responseobj).closest('.qaResponse').data("answer-id"));
-          var votes = responseobj.parentNode.getElementsByClassName('votes')[0]
+          DCS.course.addVote('answer', $(upvoteLink).closest('.qaResponse').data("answer-id"));
+          var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0]
           votes.innerText = parseInt(votes.innerText) + 1;
           this.childNodes[0].src = '/static/imgs/upvote.png';
           this.childNodes[0].className = 'upvotedAnswer';

@@ -150,7 +150,7 @@
     {% if user_meta %}
       <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
     {% else %}
-      <a href="/signup?ref=qna">Sign up to ask a question</a>
+      <a href="/signup?ref=qna_q">Sign up to ask a question</a>
     {% endif %}
     </div>
     {% for question in course['questions'] %}
@@ -159,7 +159,9 @@
           {% if question['votable'] %}
             <div class = "votableContainer" >
               {% set upvote_img = 'imgs/upvote.png' if not question['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
-              <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}"></a>
+              {% if user_meta %}
+                <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if question['user_id'] == user_meta['id'] }}></a>
+              {% endif %}
               <p class="votes">{{ question['votes'] }}</p>
             </div>
           {% endif %}
@@ -176,7 +178,7 @@
             <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
               <div class = "responseVotable">
                 {% set upvote_img = 'imgs/upvote.png' if not response['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
-                <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}"></a>
+                <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if response['user_id'] == user_meta['id'] }}></a>
                 <p class="votes">{{ response['votes'] }}</p>
               </div>
               <div class = "responseBody" >
@@ -195,11 +197,15 @@
           {% endfor %}
         </div>
         <div class = "responseContainer">
-        {% if question['votable'] %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
-        {% else %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
-        {% endif %}
+          {% if user_meta %}
+            {% if question['votable'] %}
+                <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
+            {% else %}
+                <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
+            {% endif %}
+          {% else %}
+            <a href="/signup?ref=qna_a">Sign up to respond</a>
+          {% endif %}
         </div>
         </div>
     {% endfor %}
