@@ -396,9 +396,17 @@ var DCS = {
       responseBody.className = 'responseBody';
 
       var responseAuthorContent = document.createElement('p');
+      var studentRole = document.createElement('p');
+      var timeStampSpan = document.createElement('span');
+      timeStampSpan.className = 'timeStampText';
       responseAuthorContent.setAttribute("data-author-id", user_id);
-      responseAuthorContent.textContent = window.USER_META['name'] + ' | ' + window.USER_META['role'];
+      responseAuthorContent.textContent = window.USER_META['name']
+      timeStampSpan.innerHTML = Date(); //FORMAT DATE TIMEswe
+
+      responseAuthorContent.appendChild(timeStampSpan);
+      studentRole.textContent = window.USER_META['role'];
       responseBody.appendChild(responseAuthorContent);
+      responseBody.appendChild(studentRole);
 
       var responseContent = document.createElement('p');
       responseContent.textContent = 'A: ' + answerContent;

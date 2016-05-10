@@ -183,7 +183,7 @@
                 <p class="votes">{{ response['votes'] }}</p>
               </div>
               <div class = "responseBody" >
-                <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} <span class = "studentRole">{{ response['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}</span></p>
+                <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} <span class = "timeStampText">{{ response['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}</span></p>
                 <p>{{ response['role_desc'] }}</p>
                 <p>A: {{ response['answer'] }}</p>
                 {% if response['endorsements']|length %}
