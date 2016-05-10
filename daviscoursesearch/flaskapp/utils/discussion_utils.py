@@ -1,4 +1,5 @@
 from .db_utils import conn as db_conn
+from .student_utils import is_user_verified
 import json
 import psycopg2
 from datetime import datetime
@@ -40,6 +41,8 @@ def questions_and_answers_for_course(subject, number):
     return questions
 
 def store_question(subject, number, term_year, term_month, question, user_id):
+    if not is_user_verified(user_id):
+        raise UnverifiedUserError()
 
     cur = db_conn.cursor()
     try:
@@ -57,6 +60,9 @@ def store_question(subject, number, term_year, term_month, question, user_id):
 
 
 def store_answer(question_id, user_id, answer):
+    if not is_user_verified(user_id):
+        raise UnverifiedUserError()
+
     cur = db_conn.cursor()
     try:
         cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",

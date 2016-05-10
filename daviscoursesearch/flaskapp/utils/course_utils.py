@@ -1,6 +1,5 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
-from .discussion_utils import questions_and_answers_for_course
 from . import utils
 from ..models.models import CourseQuery
 from ...common import constants as const
@@ -48,21 +47,6 @@ def get_courses_by_instructor_id(instr_id):
   return courses
 
 from .instructor_utils import instructor_name_for_id
-
-def stringify_course_for_json(course):
-  for key, value in course.items():
-    if isinstance(value, datetime):
-      date = value
-      # Iso 8601
-      course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
-    elif isinstance(value, list):
-      for item in value:
-        if isinstance(item, dict):
-          stringify_course_for_json(item)
-    elif isinstance(value, dict):
-      course[key] = stringify_course_for_json(value)
-
-  return course
 
 def add_course_from_transcript(parsed_course):
   cur = db_conn.cursor()
@@ -496,7 +480,6 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
 
-  course['questions'] = questions_and_answers_for_course(course['subject'], course['number'])
   if mock_questions:
     course['questions'] = [
       {'asker': 'Discourse',

@@ -2,10 +2,10 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.discussion_utils import store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError
+from .utils.course_utils import get_course_detail, alternative_sections_for_course, course_metadata_for_term
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course, course_metadata_for_term
+from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils import utils
@@ -402,6 +402,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     context = template_context(term_year=term_year, term_month=term_month)
     context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
     course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title, mock_questions=request.args.get('mock_q', False))
+    course_detail['questions'] = questions_and_answers_for_course(course_detail['subject'], course_detail['number'])
+
     if not course_detail:
         return abort(404)
 
@@ -410,7 +412,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         context['student_completion'] = ge_completion_by_area(session['user_id'])
         context['student_completion']['json'] = json.dumps(context['student_completion'])
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(copy.deepcopy(course_detail))).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = utils.stringify_obj_for_json(copy.deepcopy(course_detail))
+    course_detail['json'] = json.dumps(course_detail['json']).replace("'", "\\'").replace('\\"', '\\\\"')
 
     try:
         return render_template('course.html',
@@ -433,7 +436,7 @@ def course_ad(term_year=None, term_session=None, subject=None, number=None, titl
     if not course_detail:
         return abort(404)
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = json.dumps(stringify_obj_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
     try:
         return render_template('course_ad.html',
             course=course_detail,
@@ -590,14 +593,14 @@ def schedule(term_year, term_session):
     for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 
-        section['alt_sections'] = [stringify_course_for_json(alt_section)
+        section['alt_sections'] = [stringify_obj_for_json(alt_section)
             for alt_section in alt_sections]
         for meeting in section['meetings']:
             meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
     # can't json encode tuple term key; use term code
     sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
-    sections_without_tuple_key = [(term, [(stringify_course_for_json(section)) for section in sections])
+    sections_without_tuple_key = [(term, [(stringify_obj_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
     context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")

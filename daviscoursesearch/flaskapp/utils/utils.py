@@ -1,3 +1,4 @@
+from datetime import datetime
 from itertools import islice
 from functools import wraps
 from ...common import constants as const
@@ -8,6 +9,21 @@ import redis
 import re
 import time
 import pickle
+
+def stringify_obj_for_json(course):
+  for key, value in course.items():
+    if isinstance(value, datetime):
+      date = value
+      # Iso 8601
+      course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+    elif isinstance(value, list):
+      for item in value:
+        if isinstance(item, dict):
+          stringify_obj_for_json(item)
+    elif isinstance(value, dict):
+      course[key] = stringify_obj_for_json(value)
+
+  return course
 
 def timeit(method):
 
