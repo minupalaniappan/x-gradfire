@@ -167,7 +167,7 @@
           {% endif %}
           <div class = "qaAuthorContent">
             <p>{{ question['asker'] }}</p>
-            {{ question['timestamp'].strftime('%A') }}
+            <p>{{ question['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}</p>
             <p>Q: {{ question['question'] }}</p>
           </div>
           <div class = "answerCount">
@@ -183,7 +183,8 @@
                 <p class="votes">{{ response['votes'] }}</p>
               </div>
               <div class = "responseBody" >
-                <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} | {{ response['role_desc'] }}</p>
+                <p data-author-id="{{ response['user_id'] }}">{{ response['answerer'] }} <span class = "studentRole">{{ response['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}</span></p>
+                <p>{{ response['role_desc'] }}</p>
                 <p>A: {{ response['answer'] }}</p>
                 {% if response['endorsements']|length %}
                   <div class = "endorsements">

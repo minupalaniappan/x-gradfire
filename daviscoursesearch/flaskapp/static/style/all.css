@@ -1196,6 +1196,11 @@ footer {
             color: #808080;
             padding-bottom: 2px; }
           #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(2) {
+            font-family: Light;
+            color: #808080;
+            padding: 5px 0px 5px 0px;
+            font-size: 13px; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(3) {
             font-family: Regular;
             color: #6E6E6E;
             padding: 5px 0px 5px 0px; }
@@ -1232,6 +1237,17 @@ footer {
             font-family: Semibold;
             color: #808080; }
           #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:nth-child(2) {
+            font-family: Regular;
+            color: #808080;
+            padding: 5px 0px 5px 0px;
+            font-size: 14px; }
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .studentRole {
+            font-family: Light;
+            color: #808080;
+            padding: 5px 0px 5px 0px;
+            font-size: 13px;
+            float: right; }
+          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:nth-child(3) {
             font-family: Regular;
             color: #6E6E6E;
             padding: 5px 0px 5px 0px; }
