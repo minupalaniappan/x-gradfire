@@ -28,11 +28,13 @@ def questions_and_answers_for_course(subject, number):
         (select q.*, sum(vote) votes, students.name asker, students.role as role_desc,
         (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc, sum(vote) votes from course_answers a
             join students on students.id = a.user_id
-            join course_votes votes on votes.answer_id = a.id  where a.question_id = q.id group by a.id, students.id) as ans) as answers
+            join course_votes votes on votes.answer_id = a.id
+            where a.question_id = q.id and NOT a.deleted
+            group by a.id, students.id) as ans) as answers
         from course_questions as q
         join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
-        WHERE q.subject = %s AND q.number = %s
+        WHERE q.subject = %s AND q.number = %s AND NOT q.deleted
         group by q.id, students.id
         ORDER BY votes DESC, timestamp DESC) question_and_answers""", (subject, number))
 
@@ -49,7 +51,8 @@ def store_question(subject, number, term_year, term_month, question, user_id):
         cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
             VALUES (%s, %s, %s, %s, %s, %s)
             RETURNING id""", (user_id, question, subject, number, term_year, term_month))
-    except psycopg2.IntegrityError:
+    except psycopg2.IntegrityError as e:
+        print(e)
         raise DuplicateSubmissionError()
 
     q_id = cur.fetchone()
@@ -86,3 +89,19 @@ def add_vote(user_id, item_id, item_type):
 
     cur.execute("INSERT INTO course_votes (user_id, question_id, answer_id, vote) VALUES (%s, %s, %s, %s)",
         (user_id, question_id, answer_id, 1))
+
+def deleteQuestion(user_id, question_id):
+    cur = db_conn.cursor()
+    try:
+        cur.execute("UPDATE course_questions SET deleted = true WHERE user_id = %s AND id = %s", (user_id, question_id))
+    except psycopg2.IntegrityError:
+        cur.execute("DELETE FROM course_votes WHERE question_id = %s; DELETE FROM course_questions WHERE id = %s ",
+            (question_id, question_id))
+
+def deleteAnswer(user_id, answer_id):
+    cur = db_conn.cursor()
+    try:
+        cur.execute("UPDATE course_answers SET deleted = true WHERE user_id = %s AND id = %s", (user_id, answer_id))
+    except psycopg2.IntegrityError:
+        cur.execute("DELETE FROM course_votes WHERE answer_id = %s; DELETE FROM course_answers WHERE id = %s",
+            (answer_id, answer_id))

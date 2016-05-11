@@ -1,3 +1,26 @@
+#prerequisite_table td {
+  border: 1px solid #000;
+  padding: 6px; }
+
+#major_panel > form {
+  display: block;
+  margin-bottom: 20px; }
+
+.children {
+  margin: 10px 10px 10px 30px; }
+
+.children_contents {
+  display: table;
+  border-left: 1px solid #000;
+  border-top: 1px solid #000; }
+
+.rel_on {
+  font-weight: bold;
+  color: #000; }
+
+.rel_off {
+  color: rgba(0, 0, 0, 0.5); }
+
 /* http://meyerweb.com/eric/tools/css/reset/
    v2.0 | 20110126
    License: none (public domain)
@@ -699,12 +722,20 @@ footer {
   #results_content #searchContent {
     margin: 0 auto;
     padding-top: 20px;
-    display: table; }
+    display: table;
+    width: 100%;
+    table-layout: fixed; }
     #results_content #searchContent section {
       display: table-cell; }
       @media screen and (max-width: 375px) {
         #results_content #searchContent section {
+          width: 100%;
           display: block; } }
+    #results_content #searchContent #filterSection {
+      width: 200px; }
+      @media screen and (max-width: 375px) {
+        #results_content #searchContent #filterSection {
+          width: 100%; } }
     #results_content #searchContent #filters {
       height: 100%;
       padding-right: 15px;
@@ -735,6 +766,8 @@ footer {
     #results_content #searchContent #userFilters {
       border-bottom: 1px solid #D1D1D1; }
   #results_content #results {
+    max-width: 800px;
+    width: calc(100% - 200px);
     vertical-align: top; }
     #results_content #results .topResults {
       display: block;
@@ -761,7 +794,8 @@ footer {
       margin: 0 0px 2px 0px;
       padding: 0px 0px 10px 0px; }
   #results_content #results_list > li {
-    padding: 8px 0px 8px 0px; }
+    padding: 8px 0px 8px 0px;
+    width: 100%; }
     #results_content #results_list > li .text-medium {
       font-size: 14px;
       line-height: 1.5em; }
@@ -774,6 +808,12 @@ footer {
 
 .seats {
   display: inline-block; }
+
+.description {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
 
 .badge {
   color: white;
@@ -1039,6 +1079,8 @@ footer {
     padding: 5px 0px 10px 0px;
     margin-left: 20px; }
 
+#gradeDistribution canvas {
+  max-height: 400px; }
 #gradeDistribution #gradeFormContainer {
   padding: 10px 20px 10px 20px;
   text-align: center;
@@ -1061,8 +1103,7 @@ footer {
     padding: 15px 0px 10px 0px;
     font-size: 18px; }
   #enrollment canvas {
-    width: 100%;
-    height: auto; }
+    max-height: 400px; }
     #enrollment canvas text[text-anchor="middle"] {
       font-size: 12px; }
 
@@ -1170,6 +1211,28 @@ footer {
     box-sizing: border; }
     #discourseContainer #discourseWrapper .qabox {
       border-bottom: 1px solid #EBEBEB; }
+      #discourseContainer #discourseWrapper .qabox .qaAuthorContent {
+        display: table-cell;
+        width: 60%;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent p {
+          margin-left: 10px; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .asker {
+          font-family: Semibold;
+          color: #808080;
+          padding-bottom: 2px; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .time {
+          font-family: Light;
+          color: #808080;
+          padding: 5px 0px 5px 0px;
+          font-size: 13px; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .questionText {
+          font-family: Regular;
+          color: #6E6E6E;
+          padding: 5px 0px 5px 0px; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .delete {
+          cursor: pointer; }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
         display: table;
         width: 95%;
@@ -1184,26 +1247,6 @@ footer {
           #discourseContainer #discourseWrapper .qabox .qaQuestion .votableContainer p {
             font-family: Bold;
             font-color: #50E3C2; }
-        #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent {
-          display: table-cell;
-          width: 60%;
-          padding: 10px 0px 10px 0px;
-          vertical-align: middle; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p {
-            margin-left: 10px; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:first-child {
-            font-family: Semibold;
-            color: #808080;
-            padding-bottom: 2px; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(2) {
-            font-family: Light;
-            color: #808080;
-            padding: 5px 0px 5px 0px;
-            font-size: 13px; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaAuthorContent p:nth-child(3) {
-            font-family: Regular;
-            color: #6E6E6E;
-            padding: 5px 0px 5px 0px; }
         #discourseContainer #discourseWrapper .qabox .qaQuestion .answerCount {
           display: table-cell;
           width: 25%;
@@ -1270,6 +1313,8 @@ footer {
       #discourseContainer #discourseWrapper .qabox .responseContainer {
         width: 90%;
         margin: 0 auto; }
+        #discourseContainer #discourseWrapper .qabox .responseContainer a {
+          color: #5AA3E8; }
     #discourseContainer #discourseWrapper #askContainer {
       width: 95%;
       margin: 0 auto;
@@ -1316,6 +1361,8 @@ footer {
 
   #grades, #enrollment {
     display: block; }
+    #grades canvas, #enrollment canvas {
+      max-height: 400px; }
 
   .sectionwidthwrapper {
     min-width: 0px; }

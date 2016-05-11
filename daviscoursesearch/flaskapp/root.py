@@ -5,9 +5,10 @@ from functools import wraps
 from .utils.course_utils import get_course_detail, alternative_sections_for_course, course_metadata_for_term
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError
+from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
+from .utils.prereq_utils import store_prereq_json
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
@@ -164,13 +165,22 @@ def admin_add_major():
         return render_template('admin/add_major.html',
             **template_context(), majors_by_id=majors_by_id())
 
+@app.route('/admin/api/store_prerequisites', methods=['POST'])
+@auth_required
+def store_prerequisites():
+    store_prereq_json(request.form['subject'], request.form['number'],
+        request.form['term_year'], request.form['term_month'], request.form['req_json'])
+    return '1'
+
 @app.route('/admin/prerequisites/<term_year>/<term_session>', methods=['GET', 'POST'])
 @auth_required
 def admin_prerequisites(term_year, term_session):
     term_month = const.TERM_MONTH_BY_SESSION[term_session]
     return render_template('admin/prerequisites.html',
-        courses=course_metadata_for_term(term_year, term_month),
+        courses=course_metadata_for_term(term_year, term_month)[:20],
+        subjects=const.SUBJECTS,
         **template_context())
+
 @app.route("/admin/update_major_reqs")
 @auth_required
 def admin_major_reqs():
@@ -463,6 +473,20 @@ def instructor(instructor_id=None):
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
         lowest_term=const.LOWEST_TERM,
         **template_context())
+
+@app.route('/api/del_question', methods=['POST'])
+@auth_required
+def apiDelQuestion():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    deleteQuestion(user_meta['id'], request.form['question_id'])
+    return '1'
+
+@app.route('/api/del_answer', methods=['POST'])
+@auth_required
+def apiDelAnswer():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    deleteAnswer(user_meta['id'], request.form['answer_id'])
+    return '1'
 
 @app.route('/api/add_question', methods=['POST'])
 @auth_required

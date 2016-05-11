@@ -44,7 +44,7 @@ def set_user_is_verified(user_id):
 
 def is_user_verified(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT verified FROM students WHERE user_id = %s", (user_id,))
+  cur.execute("SELECT verified FROM students WHERE id = %s", (user_id,))
   return cur.fetchone()[0]
 
 def verification_code_for_user(user_id):

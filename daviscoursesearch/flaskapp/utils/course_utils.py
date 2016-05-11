@@ -9,9 +9,29 @@ from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
+import json
 import re
 import psycopg2
 import sys
+
+def normalize_child(child, prereqs):
+    if child['req_subject']:
+        return {'subject': child['req_subject'], 'number': child['req_number']}
+    else:
+        children = next(group for group in prereqs if group[0]['parent_req'] == child['id'])
+        children = [normalize_child(child, prereqs) for child in children]
+        return {'rel': child['rel'], 'children': children}
+
+def get_serialized_prereqs(subject, number, term_year, term_month):
+    cur = db_conn.cursor()
+    cur.execute("""SELECT json_agg(prereq) FROM (SELECT * from courses_prerequisites
+        WHERE subject = %s and number = %s and term_year = %s and term_month = %s) AS prereq GROUP BY parent_req
+        ORDER BY parent_req DESC""", (subject, number, term_year, term_month))
+    groups = [row[0] for row in cur.fetchall()]
+    if groups:
+        return json.dumps(normalize_child(groups[0][0], groups)) # root is always first group with 'ORDER BY parent_req DESC'
+    else:
+        return None
 
 def add_average_grade_to_course_query(course_query, term_sensitive=False):
   subquery_condition = "WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP'"
@@ -176,9 +196,18 @@ def honors_equivalents(subject, number):
 
   return equivalences
 
-def course_metadata_for_term(term_year, term_month):
-  cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL AND term_year = %s AND term_month = %s AND subject IS NOT NULL AND NOT from_transcript', term_year, term_month)])
-  return course_query(*cq.sql_and_values(), sort=True)
+def course_metadata_for_term(term_year, term_month, limit='ALL', offset=0):
+  cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL',),
+    ('term_year = %s AND term_month = %s', term_year, term_month),
+    ('subject IS NOT NULL AND NOT from_transcript',),
+    ('EXISTS (SELECT 1 FROM courses_prerequisites pr WHERE pr.subject = courses.subject and pr.number = courses.number)',)],
+    limit=limit,
+    offset=offset)
+  courses = course_query(*cq.sql_and_values(), sort=True)
+  for course in courses:
+    course['prerequisite_tree'] = get_serialized_prereqs(course['subject'], course['number'],
+      course['term_year'], course['term_month'])
+  return courses
 
 def course_query(query, *args, sort=False, **kwargs):
   """
@@ -640,3 +669,21 @@ def courses_from_text(text):
       courses.append((subject.upper(), course_number))
     text = text[offset:]
   return courses
+
+def expand_course_number_range(subject, range_str):
+  number_split = range_str.split('-')
+  if len(number_split) == 1: # no split occurred
+    return range_str
+
+  cur = db_conn.cursor()
+  cur.execute("""SELECT DISTINCT(number) FROM courses
+
+      WHERE
+      subject = %s
+      AND substring(number, 0, %s) >= %s
+      AND substring(number, 0, %s) <= %s
+    ORDER BY number""", (subject,
+      len(number_split[0]) + 1, number_split[0],
+      len(number_split[1]) + 1, number_split[1]))
+
+  return [row[0] for row in cur.fetchall()]

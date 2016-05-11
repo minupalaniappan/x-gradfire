@@ -306,6 +306,9 @@
   }
 }
 #gradeDistribution {
+  canvas {
+    max-height: 400px;
+  }
   #gradeFormContainer {
     padding: 10px 20px 10px 20px;
     text-align: center;
@@ -331,8 +334,7 @@
       font-size: 18px;
     }
     canvas {
-      width: 100%;
-      height: auto;
+      max-height: 400px;
       text[text-anchor="middle"] {
         font-size: 12px;
       }
@@ -469,6 +471,34 @@
     box-sizing: border;
     .qabox {
       border-bottom: 1px solid $uc-light-sub;
+      .qaAuthorContent {
+        display: table-cell;
+        width: 60%;
+        padding: 10px 0px 10px 0px;
+        vertical-align: middle;
+        p {
+          margin-left: 10px;
+        }
+        .asker {
+          font-family: Semibold;
+          color: $uc-gray;
+          padding-bottom: 2px;
+        }
+        .time {
+          font-family: Light;
+          color: $uc-gray;
+          padding: 5px 0px 5px 0px;
+          font-size: 13px;
+        }
+        .questionText {
+          font-family: Regular;
+          color: $uc-dark-header;
+          padding: 5px 0px 5px 0px;
+        }
+        .delete {
+          cursor: pointer;
+        }
+      }
       .qaQuestion {
         display: table;
         width: 95%;
@@ -483,31 +513,6 @@
           p {
             font-family: Bold;
             font-color: $uc-green;
-          }
-        }
-        .qaAuthorContent {
-          display: table-cell;
-          width: 60%;
-          padding: 10px 0px 10px 0px;
-          vertical-align: middle;
-          p {
-            margin-left: 10px;
-          }
-          p:first-child {
-            font-family: Semibold;
-            color: $uc-gray;
-            padding-bottom: 2px;
-          }
-          p:nth-child(2) {
-            font-family: Light;
-            color: $uc-gray;
-            padding: 5px 0px 5px 0px;
-            font-size: 13px;
-          }
-          p:nth-child(3) {
-            font-family: Regular;
-            color: $uc-dark-header;
-            padding: 5px 0px 5px 0px;
           }
         }
         .answerCount {
@@ -591,6 +596,9 @@
       .responseContainer {
         width: 90%;
         margin: 0 auto;
+        a {
+          color: $uc-blue;
+        }
         .responseBox {
           @extend .answeringBox;
         }
@@ -702,7 +710,9 @@
       }
       #grades, #enrollment {
         display: block;
-
+        canvas {
+          max-height: 400px
+        }
       }
 
     .sectionwidthwrapper {

@@ -86,16 +86,26 @@
     margin: 0 auto;
     padding-top: 20px;
     display: table;
+    width:100%;
+    table-layout: fixed;
     section {
       display: table-cell;
       @media screen and (max-width: $narrow-width) {
+        width: 100%;
         display: block;
+      }
+    }
+    #filterSection {
+      width: 200px;
+      @media screen and (max-width: $narrow-width) {
+        width: 100%;
       }
     }
     #filters {
       @extend .clearfix;
       height: 100%;
       padding-right: 15px;
+
       @media screen and (max-width: $narrow-width) {
         height: auto;
         padding-right: 0;
@@ -131,6 +141,8 @@
     }
   }
   #results {
+    max-width: 800px;
+    width: calc(100% - 200px);
     .topResults {
       display: block;
       padding: 5px 0px 5px 0px;
@@ -166,6 +178,7 @@
   }
   #results_list > li {
     padding: 8px 0px 8px 0px;
+    width: 100%;
     .text-medium {
       font-size: 14px;
       line-height: 1.5em;
@@ -181,6 +194,12 @@
 }
 .seats {
   display: inline-block
+}
+.description {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .badge {
   color: white;

@@ -1,7 +1,8 @@
 import json
 import psycopg2
 from .db_utils import conn as db_conn
-from .course_utils import courses_from_text, courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range, honors_equivalents
+from .req_utils import expand_course_options, flatten_relationships
+from .course_utils import courses_from_text, courses_for_number_range, course_numbers_for_subject, units_for_course, units_for_course_range, expand_course_number_range
 from ...common.tokenizer import match_course_number
 from operator import add
 
@@ -12,24 +13,6 @@ def majors_by_id():
   cur = db_conn.cursor()
   cur.execute("SELECT id, name, variant FROM majors ORDER BY name ASC")
   return cur.fetchall()
-
-def expand_course_number_range(subject, range_str):
-  number_split = range_str.split('-')
-  if len(number_split) == 1: # no split occurred
-    return range_str
-
-  cur = db_conn.cursor()
-  cur.execute("""SELECT DISTINCT(number) FROM courses
-
-      WHERE
-      subject = %s
-      AND substring(number, 0, %s) >= %s
-      AND substring(number, 0, %s) <= %s
-    ORDER BY number""", (subject,
-      len(number_split[0]) + 1, number_split[0],
-      len(number_split[1]) + 1, number_split[1]))
-
-  return [row[0] for row in cur.fetchall()]
 
 def expand_major_req_ranges(req_node, parent):
   new_children = list()
@@ -138,23 +121,6 @@ def get_major_detail(major_id):
 
   return major[:2] + (req,)
 
-def flatten_relationships(requirements, parent=None):
-  """
-  Flattens relationships in requirements tree by removing redundant
-  and empty relationships.
-  """
-  if 'children' in requirements:
-    children_flattened = list()
-    for child in requirements['children']:
-      child = flatten_relationships(child)
-      if 'children' in child and child['rel'] == 'AND' and requirements['rel'] == child['rel']:
-        children_flattened += child['children']
-      else:
-        children_flattened.append(child)
-
-    requirements['children'] = children_flattened
-
-  return requirements
 
 def get_major_req_json(major_id):
   cur = db_conn.cursor()
@@ -170,40 +136,9 @@ def floatOrZero(s):
   except ValueError:
     return 0.0
 
+
 def normalize_major_reqs(major_req_json):
   req_tree = json.loads(major_req_json)
-
-  def expand_course_options(node, parent):
-    try:
-      for child in node['children'].copy():
-        expand_course_options(child, node)
-    except KeyError:
-      if node.get('course_options', None):
-        courses = courses_from_text(node['course_options'])
-        for course in courses:
-          course_obj = {
-            'subject': course[0],
-            'number': course[1]
-          }
-          parent['children'].append(course_obj)
-        parent['children'].remove(node) # Remove course options
-
-      if node.get('subject'):
-        honors_eq = honors_equivalents(node['subject'], node['number'].upper())
-        if honors_eq:
-          # import ipdb; ipdb.set_trace()
-          if parent['rel'] == 'OR':
-            parent['children'] += [course for course in honors_eq if course not in parent['children']]
-          else:
-            honors_equiv_or_group = dict.fromkeys(req_tree.keys())
-            for key, value in req_tree.items():
-              if key != 'children':
-                honors_equiv_or_group[key] = value
-            honors_equiv_or_group['name'] = '__honors__'
-            honors_equiv_or_group['rel'] = 'OR'
-            honors_equiv_or_group['children'] = [node] + honors_eq
-            parent['children'] += [honors_equiv_or_group]
-            parent['children'].remove(node)
 
     # return True
   expand_course_options(req_tree, None)
@@ -241,25 +176,8 @@ def normalize_major_reqs(major_req_json):
         unit_total = (node['min_units'], node['max_units'])
       return unit_total
     except KeyError:
-      try:
-        nrml_components = [match_course_number(number, starting_with_subject=False).normalized_value
-          for number in node['number'].split('-') if number]
-      except AttributeError:
-        return None
-      if len(nrml_components) == 2:
-        # Select minimum units from valid courses
-        node['number'] = '-'.join(nrml_components)
-        course_numbers = expand_course_number_range(node['subject'], node['number'])
-        parent['children'] += [{'subject': node['subject'], 'number': number} for number in course_numbers]
-        parent['children'].remove(node)
-        if parent['rel'] == 'AND':
-          units_for_courses = [units_for_course(node['subject'], number) for number in course_numbers]
-          return tuple([sum(units) for units in zip(*units_for_courses)]) # element-wise sum
-        else:
-          return units_for_course_range(node['subject'], nrml_components)
-      else:
-        node['number'] = ''.join(nrml_components)
-        return units_for_course(node['subject'], node['number'])
+      units_for_node = normalize_course_node(node, parent)
+      return units_for_node
 
   normalize_node(req_tree, None)
 
