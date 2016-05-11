@@ -169,7 +169,7 @@
             <p class="asker">{{ question['asker'] }}</p>
             <p class="time">{{ question['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
               {% if user_meta['id'] == question['user_id'] %}
-              <span class="delete">
+              <span class="delete deleteQuestion">
               - [Delete]
               </span>
               {% endif %}
@@ -195,7 +195,7 @@
                   <p class="asker">{{ response['answerer'] ~ ' | ' ~ response['role'] }}</p>
                   <p class="time">{{ response['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
                     {% if user_meta['id'] == question['user_id'] %}
-                    <span class="delete">
+                    <span class="delete deleteAnswer">
                     - [Delete]
                     </span>
                     {% endif %}

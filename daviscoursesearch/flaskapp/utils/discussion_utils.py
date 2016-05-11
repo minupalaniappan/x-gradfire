@@ -95,13 +95,12 @@ def deleteQuestion(user_id, question_id):
     try:
         cur.execute("UPDATE course_questions SET deleted = true WHERE user_id = %s AND id = %s", (user_id, question_id))
     except psycopg2.IntegrityError:
-        cur.execute("DELETE FROM course_votes WHERE question_id = %s; DELETE FROM course_questions WHERE id = %s ",
-            (question_id, question_id))
+        cur.execute("DELETE FROM course_questions WHERE id = %s ", (question_id,))
 
 def deleteAnswer(user_id, answer_id):
     cur = db_conn.cursor()
     try:
         cur.execute("UPDATE course_answers SET deleted = true WHERE user_id = %s AND id = %s", (user_id, answer_id))
     except psycopg2.IntegrityError:
-        cur.execute("DELETE FROM course_votes WHERE answer_id = %s; DELETE FROM course_answers WHERE id = %s",
-            (answer_id, answer_id))
+        cur.execute("DELETE FROM course_answers WHERE id = %s",
+            (answer_id))
