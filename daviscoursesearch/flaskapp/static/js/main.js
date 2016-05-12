@@ -237,10 +237,29 @@ var DCS = {
           }
         });
     },
+    addEndorsementIfNotStudent: function(qaResponse) {
+      if(window.USER_META['role'] == 'student') {
+        return;
+      } // only show endorsement to staff/faculty
+
+      var endorsements = qaResponse.find('.endorsements').get(0);
+      if(endorsements.innerText == '') {
+        var listPrefixEle = document.createElement('span');
+        listPrefixEle.innerText = 'Endorsed by ' + window.USER_META['name'];
+        endorsements.appendChild(listPrefixEle);
+      }
+      else {
+        var endorserEle = document.createElement('span');
+        endorserEle.innerText = ', ' + window.USER_META['name'];
+        endorsements.appendChild(endorserEle);
+      }
+    },
     addResponseVote: function(upvoteLink) {
       upvoteLink.addEventListener("click", function() {
         if(this.childNodes[0].className == '') {
-          DCS.course.addVote('answer', $(upvoteLink).closest('.qaResponse').data("answer-id"));
+          var answer = $(upvoteLink).closest('.qaResponse');
+          DCS.course.addVote('answer', answer.data("answer-id"));
+          DCS.course.addEndorsementIfNotStudent(answer);
           var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
           votes.innerText = parseInt(votes.innerText) + 1;
           this.childNodes[0].src = '/static/imgs/upvotedone.png';
@@ -347,20 +366,28 @@ var DCS = {
       qAuthorContent.className = 'qaAuthorContent';
       var author = document.createElement('p');
       author.className = 'asker';
+
       var timestamp = document.createElement('p');
       timestamp.className = 'time';
       timestamp.textContent = this.prettyDateAndTime();
+
       var deleteQ = document.createElement('span');
       deleteQ.className = 'delete';
       deleteQ.innerText  = ' - [Delete]';
       deleteQ.addEventListener('click', onDelete);
       timestamp.appendChild(deleteQ);
+
+      var endorsements = document.createElement('div');
+      endorsements.className = 'endorsements';
+
       var contentEle = document.createElement('p');
       contentEle.className = 'questionText';
       author.textContent = window.USER_META['name'] + ' | ' + window.USER_META['role'];
       contentEle.textContent = contentPrefix + ': ' + content;
+
       qAuthorContent.appendChild(author);
       qAuthorContent.appendChild(timestamp);
+      qAuthorContent.appendChild(endorsements);
       qAuthorContent.appendChild(contentEle);
 
       return qAuthorContent;

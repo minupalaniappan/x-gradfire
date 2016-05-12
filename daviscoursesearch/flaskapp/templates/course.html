@@ -200,14 +200,14 @@
                     </span>
                     {% endif %}
                   </p>
-                  {% if response['endorsements']|length %}
-                    <div class = "endorsements">
-                      <span>Endorsed by </span>
-                      {% for endorsement in response['endorsements'] %}
-                        <span>{{ endorsement }}</span>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
+                  <div class = "endorsements">
+                  {%- if response['endorsements']|length -%}
+                    <span>Endorsed by </span>
+                    {%- for endorsement in response['endorsements'] -%}
+                      <span>{{ endorsement }}{{ ', ' if loop.index != (response['endorsements'] | length) }}</span>
+                    {%- endfor -%}
+                  {%- endif -%}
+                  </div>
                   <p class="questionText">A: {{ response['answer'] }}</p>
                 </div>
             </div>
