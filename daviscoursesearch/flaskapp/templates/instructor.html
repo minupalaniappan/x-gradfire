@@ -5,7 +5,7 @@
 <div class = "teacher_block">
 	<div>
 		<p>{{ instructor['name'] }}</p>
-		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}" style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</p>
+		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}" style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
 	</div>
 </div>
 <div>

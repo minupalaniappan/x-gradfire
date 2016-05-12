@@ -1283,6 +1283,16 @@ var DCS = {
             //radius: 0
           }
         },
+        legend: {
+          onClick: function() {}
+        },
+        scales: {
+          xAxes: [{
+            ticks: {
+              maxTicksLimit: 10
+            },
+          }]
+        },
         tooltips: {
           callbacks:{
             title: function(tooltipItems, data) {
@@ -1295,8 +1305,9 @@ var DCS = {
               if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
                 return("Waitlist: " + 0);
               } else {
-                var wList = data['datasets'][2]['data'][tooltipItems[0]['index']]-data['datasets'][1]['data'][tooltipItems[0]['index']];
-                return("Waitlist: " + wList);
+                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
+                var wListAdjusted = data['datasets'][2]['data'][tooltipItems[0]['index']] - data['datasets'][1]['data'][tooltipItems[0]['index']];
+                return("Waitlist: " + wListAdjusted);
               }
             }
           }
