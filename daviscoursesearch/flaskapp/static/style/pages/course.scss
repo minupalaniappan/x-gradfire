@@ -474,11 +474,9 @@
       .qaAuthorContent {
         display: table-cell;
         width: 60%;
-        padding: 10px 0px 10px 0px;
+        padding: 10px 0px 10px 10px;
         vertical-align: middle;
-        p {
-          margin-left: 10px;
-        }
+
         .asker {
           font-family: Semibold;
           color: $uc-gray;
@@ -495,6 +493,12 @@
           color: $uc-dark-header;
           padding: 5px 0px 5px 0px;
         }
+        .endorsements {
+            display: block;
+            font-family: Semibold;
+            color: $uc-blue;
+            display: inline-block;
+          }
         .delete {
           cursor: pointer;
         }
@@ -549,36 +553,6 @@
           vertical-align: middle;
           p {
             margin-left: 10px;
-          }
-          p:first-child {
-            font-family: Semibold;
-            color: $uc-gray;
-          }
-          p:nth-child(2) {
-            font-family: Regular;
-            color: $uc-gray;
-            padding: 5px 0px 5px 0px;
-            font-size: 14px;
-          }
-          .timeStampText {
-            font-family: Light;
-            color: $uc-gray;
-            padding: 5px 0px 5px 0px;
-            font-size: 13px;
-            float: right;
-          }
-          p:nth-child(3) {
-            font-family: Regular;
-            color: $uc-dark-header;
-            padding: 5px 0px 5px 0px;
-          }
-          .endorsements {
-            display: block;
-            p {
-              font-family: Semibold;
-              color: $uc-blue;
-              display: inline-block;
-            }
           }
         }
       }

@@ -1214,10 +1214,8 @@ footer {
       #discourseContainer #discourseWrapper .qabox .qaAuthorContent {
         display: table-cell;
         width: 60%;
-        padding: 10px 0px 10px 0px;
+        padding: 10px 0px 10px 10px;
         vertical-align: middle; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent p {
-          margin-left: 10px; }
         #discourseContainer #discourseWrapper .qabox .qaAuthorContent .asker {
           font-family: Semibold;
           color: #808080;
@@ -1231,6 +1229,11 @@ footer {
           font-family: Regular;
           color: #6E6E6E;
           padding: 5px 0px 5px 0px; }
+        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .endorsements {
+          display: block;
+          font-family: Semibold;
+          color: #5AA3E8;
+          display: inline-block; }
         #discourseContainer #discourseWrapper .qabox .qaAuthorContent .delete {
           cursor: pointer; }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
@@ -1276,30 +1279,6 @@ footer {
           vertical-align: middle; }
           #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p {
             margin-left: 10px; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:first-child {
-            font-family: Semibold;
-            color: #808080; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:nth-child(2) {
-            font-family: Regular;
-            color: #808080;
-            padding: 5px 0px 5px 0px;
-            font-size: 14px; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .timeStampText {
-            font-family: Light;
-            color: #808080;
-            padding: 5px 0px 5px 0px;
-            font-size: 13px;
-            float: right; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p:nth-child(3) {
-            font-family: Regular;
-            color: #6E6E6E;
-            padding: 5px 0px 5px 0px; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .endorsements {
-            display: block; }
-            #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody .endorsements p {
-              font-family: Semibold;
-              color: #5AA3E8;
-              display: inline-block; }
       #discourseContainer #discourseWrapper .qabox .answeringBox, #discourseContainer #discourseWrapper .qabox .responseContainer .responseBox {
         width: 100%;
         border: 1px solid #EBEBEB;

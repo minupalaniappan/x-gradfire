@@ -14,16 +14,15 @@ CREATE INDEX courses_prerequisites_subj_num ON courses_prerequisites (subject, n
 
 ALTER TABLE course_answers DROP CONSTRAINT course_answers_question_id_fkey;
 ALTER TABLE course_answers ADD CONSTRAINT course_answers_question_id_fkey
-    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+    FOREIGN KEY (question_id) REFERENCES course_questions(id) ON DELETE CASCADE;
 
 ALTER TABLE course_votes DROP CONSTRAINT course_votes_answer_id_fkey;
 ALTER TABLE course_votes ADD CONSTRAINT course_votes_answer_id_fkey
-    FOREIGN KEY (answer_id) REFERENCES answers(id) ON DELETE CASCADE;
+    FOREIGN KEY (answer_id) REFERENCES course_answers(id) ON DELETE CASCADE;
 
 ALTER TABLE course_votes DROP CONSTRAINT course_votes_question_id_fkey;
 ALTER TABLE course_votes ADD CONSTRAINT course_votes_question_id_fkey
-    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+    FOREIGN KEY (question_id) REFERENCES course_questions(id) ON DELETE CASCADE;
 
-    "course_votes_answer_id_fkey" FOREIGN KEY (answer_id) REFERENCES course_answers(id)
-    "course_votes_question_id_fkey" FOREIGN KEY (question_id) REFERENCES course_questions(id)
-    "course_votes_user_id_fkey" FOREIGN KEY (user_id)
+ALTER TABLE course_answers DROP CONSTRAINT one_answer_per_user;
+ALTER TABLE course_answers ADD CONSTRAINT one_answer_per_user UNIQUE (question_id, user_id, deleted);

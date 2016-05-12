@@ -158,7 +158,7 @@
         <div class = "qaQuestion">
           {% if question['votable'] %}
             <div class = "votableContainer" >
-              {% set upvote_img = 'imgs/upvote.png' if not question['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
+              {% set upvote_img = 'imgs/upvote.png' if not question['user_voted'] else 'imgs/upvotedone.png' %}
               {% if user_meta %}
                 <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if question['user_id'] == user_meta['id'] }}></a>
               {% endif %}
@@ -184,10 +184,10 @@
           {% for response in question['answers'] %}
             <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
               <div class = "responseVotable">
-                {% set upvote_img = 'imgs/upvote.png' if not response['user_id'] == user_meta['id'] else 'imgs/upvotedone.png' %}
+                {% set upvote_img = 'imgs/upvote.png' if not response['user_voted'] else 'imgs/upvotedone.png' %}
 
                 {% if user_meta %}
-                  <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if response['user_id'] == user_meta['id'] }}></a>
+                  <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if response['user_voted'] }}></a>
                 {% endif %}
                 <p class="votes">{{ response['votes'] }}</p>
               </div>
@@ -202,9 +202,9 @@
                   </p>
                   {% if response['endorsements']|length %}
                     <div class = "endorsements">
-                      <p>Endorsed by </p>
+                      <span>Endorsed by </span>
                       {% for endorsement in response['endorsements'] %}
-                        <p>{{ endorsement }}</p>
+                        <span>{{ endorsement }}</span>
                       {% endfor %}
                     </div>
                   {% endif %}

@@ -232,7 +232,7 @@ var DCS = {
             DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
             var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0]
             votes.innerText = parseInt(votes.innerText) + 1;
-            this.childNodes[0].src = '/static/imgs/upvote.png';
+            this.childNodes[0].src = '/static/imgs/upvotedone.png';
             this.childNodes[0].className = 'upvoted';
           }
         });
@@ -243,7 +243,7 @@ var DCS = {
           DCS.course.addVote('answer', $(upvoteLink).closest('.qaResponse').data("answer-id"));
           var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
           votes.innerText = parseInt(votes.innerText) + 1;
-          this.childNodes[0].src = '/static/imgs/upvote.png';
+          this.childNodes[0].src = '/static/imgs/upvotedone.png';
           this.childNodes[0].className = 'upvotedAnswer';
         }
       });
@@ -291,7 +291,6 @@ var DCS = {
       if(e.keyCode == 13) {
         var form_data = new FormData();
         var question_id = $(e.target).closest('.qabox').data('question-id');
-        console.log(question_id);
         form_data.append('question_id', question_id);
         form_data.append('answer', e.target.value);
         form_data.append('user_id', window.USER_META['id']);
