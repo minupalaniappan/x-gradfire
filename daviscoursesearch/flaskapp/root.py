@@ -172,12 +172,12 @@ def store_prerequisites():
         request.form['term_year'], request.form['term_month'], request.form['req_json'])
     return '1'
 
-@app.route('/admin/prerequisites/<term_year>/<term_session>', methods=['GET', 'POST'])
+@app.route('/admin/prerequisites/<term_year>/<term_session>/<subject>', methods=['GET', 'POST'])
 @auth_required
-def admin_prerequisites(term_year, term_session):
+def admin_prerequisites(term_year, term_session, subject):
     term_month = const.TERM_MONTH_BY_SESSION[term_session]
     return render_template('admin/prerequisites.html',
-        courses=course_metadata_for_term(term_year, term_month)[:20],
+        courses=course_metadata_for_term(term_year, term_month, subject),
         subjects=const.SUBJECTS,
         **template_context())
 

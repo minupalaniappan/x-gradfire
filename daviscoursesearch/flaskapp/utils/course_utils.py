@@ -18,8 +18,11 @@ def normalize_child(child, prereqs):
     if child['req_subject']:
         return {'subject': child['req_subject'], 'number': child['req_number']}
     else:
-        children = next(group for group in prereqs if group[0]['parent_req'] == child['id'])
-        children = [normalize_child(child, prereqs) for child in children]
+        try:
+          children = next(group for group in prereqs if group[0]['parent_req'] == child['id'])
+          children = [normalize_child(child, prereqs) for child in children]
+        except StopIteration:
+          children = []
         return {'rel': child['rel'], 'children': children}
 
 def get_serialized_prereqs(subject, number, term_year, term_month):
@@ -196,9 +199,9 @@ def honors_equivalents(subject, number):
 
   return equivalences
 
-def course_metadata_for_term(term_year, term_month, limit='ALL', offset=0):
+def course_metadata_for_term(term_year, term_month, subject, limit='ALL', offset=0):
   cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL',),
-    ('term_year = %s AND term_month = %s', term_year, term_month),
+    ('term_year = %s AND term_month = %s AND subject = %s', term_year, term_month, subject),
     ('subject IS NOT NULL AND NOT from_transcript',),
     ('EXISTS (SELECT 1 FROM courses_prerequisites pr WHERE pr.subject = courses.subject and pr.number = courses.number)',)],
     limit=limit,
