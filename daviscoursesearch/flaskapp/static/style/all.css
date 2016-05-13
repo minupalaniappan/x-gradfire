@@ -1204,11 +1204,21 @@ footer {
   background-color: #fafafa;
   display: table; }
   #discourseContainer #discourseWrapper {
-    width: 60%;
+    width: 66.8%;
     display: table-cell;
     border-bottom: 1px solid #EBEBEB;
     border-right: 1px solid #EBEBEB;
-    box-sizing: border; }
+    box-sizing: border;
+    padding: 10px 0px 10px 0px; }
+    #discourseContainer #discourseWrapper #signupButtonComments {
+      text-align: center;
+      padding: 10px 10px 10px 10px;
+      border-radius: 3px;
+      background-color: #50E3C2;
+      border: none; }
+      #discourseContainer #discourseWrapper #signupButtonComments a {
+        color: white;
+        font-family: Semibold; }
     #discourseContainer #discourseWrapper .qabox {
       border-bottom: 1px solid #EBEBEB; }
       #discourseContainer #discourseWrapper .qabox .qaAuthorContent {

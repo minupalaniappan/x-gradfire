@@ -464,11 +464,24 @@
   background-color: #fafafa;
   display: table;
   #discourseWrapper {
-    width: 60%;
+    width: 66.8%;
     display: table-cell;
     border-bottom: 1px solid $uc-light-sub;
     border-right: 1px solid $uc-light-sub;
     box-sizing: border;
+    padding: 10px 0px 10px 0px;
+    #signupButtonComments {
+      text-align: center;
+      padding: 10px 10px 10px 10px;
+      border-radius: 3px;
+      background-color: $uc-green;
+      border: none;
+      a {
+        color: white;
+        font-family: Semibold;
+
+      }
+    }
     .qabox {
       border-bottom: 1px solid $uc-light-sub;
       .qaAuthorContent {

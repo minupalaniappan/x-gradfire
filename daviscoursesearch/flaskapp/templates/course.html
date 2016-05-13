@@ -150,7 +150,11 @@
     {% if user_meta %}
       <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
     {% else %}
-      <a class="text-medium" href="/signup?ref=qna_q">Sign up to ask a question</a>
+      <div style = "width: 100%; text-align: center">
+        <button id = "signupButtonComments">
+          <a class="text-medium" href="/signup?ref=qna_q">Sign up to ask a question</a>
+        </button>
+      </div>
     {% endif %}
     </div>
     {% for question in course['questions'] %}
