@@ -200,8 +200,8 @@ function pushPrerequisites(reqContainer) {
   formData.append('term_month', reqContainer.dataset.termMonth);
   formData.append('req_json', req_json);
 
-  DCS.common.postFormData('/admin/api/store_prerequisites', formData, function() {
-    console.log('200');
+  DCS.common.postFormData('/admin/api/store_prerequisites', formData, function(resp) {
+    update_requirements_from_node(JSON.parse(resp), reqContainer, pushPrerequisites.bind(this, reqContainer));
   });
 }
 

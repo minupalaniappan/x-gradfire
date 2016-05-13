@@ -14,6 +14,15 @@ import re
 import psycopg2
 import sys
 
+def subjectsWithPrequisitesForTerm(term_year, term_month):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT subject FROM courses
+    WHERE term_year = %s AND term_month = %s AND prerequisites IS NOT NULL
+      AND substring(number, 0, 4)::integer < 200
+    GROUP BY subject
+    ORDER BY subject""", (term_year, term_month))
+  return [row[0] for row in cur.fetchall()]
+
 def normalize_child(child, prereqs):
     if child['req_subject']:
         return {'subject': child['req_subject'], 'number': child['req_number']}
@@ -34,7 +43,7 @@ def get_serialized_prereqs(subject, number, term_year, term_month):
     if groups:
         return json.dumps(normalize_child(groups[0][0], groups)) # root is always first group with 'ORDER BY parent_req DESC'
     else:
-        return None
+        return json.dumps({'rel': 'AND', 'children': []})
 
 def add_average_grade_to_course_query(course_query, term_sensitive=False):
   subquery_condition = "WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP'"
@@ -202,8 +211,7 @@ def honors_equivalents(subject, number):
 def course_metadata_for_term(term_year, term_month, subject, limit='ALL', offset=0):
   cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL',),
     ('term_year = %s AND term_month = %s AND subject = %s', term_year, term_month, subject),
-    ('subject IS NOT NULL AND NOT from_transcript',),
-    ('EXISTS (SELECT 1 FROM courses_prerequisites pr WHERE pr.subject = courses.subject and pr.number = courses.number)',)],
+    ('subject IS NOT NULL AND NOT from_transcript',)],
     limit=limit,
     offset=offset)
   courses = course_query(*cq.sql_and_values(), sort=True)

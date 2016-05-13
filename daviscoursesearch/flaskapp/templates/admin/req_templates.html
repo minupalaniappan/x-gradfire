@@ -1,4 +1,4 @@
-
+{% import 'common/forms.html' as forms with context %}
 <div class="group req_item" id="group_template" style="display: none">
   <div>
     <a class="remove_self" href="javascript: void(0)">(-)</a>
@@ -26,11 +26,7 @@
 
 <div class="course req_item" id="course_template" style="display: none">
   <a class="remove_self" href="javascript: void(0)">(-)</a>
-  <select class="subject_selection">
-    {% for subject in subjects %}
-      <option>{{ subject }}</option>
-    {% endfor %}
-  </select>
+  {{ forms.subjectSelect() }}
   <input class="number_input" type="text" value="Number" size="6" />
 </div>
 

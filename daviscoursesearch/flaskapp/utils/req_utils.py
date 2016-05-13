@@ -67,7 +67,9 @@ def flatten_relationships(requirements, parent=None):
     children_flattened = list()
     for child in requirements['children']:
       child = flatten_relationships(child)
-      if 'children' in child and child['rel'] == 'AND' and requirements['rel'] == child['rel']:
+      flatten_by_and = ('children' in child and child['rel'] == 'AND' and requirements['rel'] == child['rel'])
+      flatten_by_or = ('children' in child and child['rel'] == 'OR' and len(requirements['children']) == 1)
+      if flatten_by_and or flatten_by_or:
         children_flattened += child['children']
       else:
         children_flattened.append(child)

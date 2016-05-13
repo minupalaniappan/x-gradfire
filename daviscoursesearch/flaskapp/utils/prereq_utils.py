@@ -29,7 +29,9 @@ def store_prereq_json(subject, number, term_year, term_month, req_json):
     cur = db_conn.cursor()
     deletePrereqs(subject, number, term_year, term_month)
     try:
-        store_prerequisites(reqDictFromJson(req_json), subject, number, term_year, term_month, None, cur)
+        normalizedReqs = reqDictFromJson(req_json)
+        store_prerequisites(normalizedReqs, subject, number, term_year, term_month, None, cur)
+        return json.dumps(normalizedReqs) # for frontend update
     except Exception as e:
         # Restore prereqs on exception so old data is not lost
         deletePrereqs(subject, number, term_year, term_month)
