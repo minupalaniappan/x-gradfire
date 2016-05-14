@@ -292,18 +292,21 @@ var DCS = {
         this.delAnswerCallback.bind(this, answer_id));
     },
     addQuestion: function(e) {
+      var question = '';
       if(e.keyCode == 13) {
-        var question = e.target.value;
-        var form_data = new FormData();
-        form_data.append('subject', window.COURSE['subject']);
-        form_data.append('number', window.COURSE['number']);
-        form_data.append('term_year', window.COURSE['term_year']);
-        form_data.append('term_month', window.COURSE['term_month']);
-        form_data.append('question', question);
-        form_data.append('user_id', window.USER_META['id']);
-        DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
-          this.addQuestionCallback.bind(this, form_data));
+        question = e.target.value;
+      } else {
+        question = document.getElementById('askQuestion').value;
       }
+      var form_data = new FormData();
+      form_data.append('subject', window.COURSE['subject']);
+      form_data.append('number', window.COURSE['number']);
+      form_data.append('term_year', window.COURSE['term_year']);
+      form_data.append('term_month', window.COURSE['term_month']);
+      form_data.append('question', question);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
+      this.addQuestionCallback.bind(this, form_data));
     },
     addAnswer: function(e) {
       var course = DCS.course;
@@ -1345,6 +1348,7 @@ var DCS = {
     },
     setupQuestions: function() {
       document.getElementById('askQuestion').addEventListener('keydown', this.addQuestion.bind(this));
+      document.getElementById('questionPrompt').addEventListener("click", DCS.course.addQuestion);
       this.bindAddAnswer();
       this.bindDelete();
     },
