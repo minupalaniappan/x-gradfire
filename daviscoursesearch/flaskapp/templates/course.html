@@ -29,6 +29,86 @@
       </div>
   </div>
 {% endmacro %}
+
+
+{% macro questionBox(content) %}
+  <div class = "qabox" data-question-id="{{ content['id'] }}">
+    <div class = "qaQuestion">
+      {% if content['votable'] %}
+        <div class = "votableContainer" >
+          {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
+          {% if user_meta %}
+            <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}></a>
+          {% endif %}
+          <p class="votes">{{ content['votes'] }}</p>
+        </div>
+      {% endif %}
+      <div class = "qaAuthorContent">
+        <p class="asker">{{ content['asker'] }}</p>
+        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
+          {% if user_meta['id'] == content['user_id'] %}
+          <span class="delete deleteQuestion">
+          - [Delete]
+          </span>
+          {% endif %}
+        </p>
+        <p class="questionText">Q: {{ content['question'] }}</p>
+      </div>
+      <div class = "answerCount">
+        <p>{{ content['answers']|length }} responses </p>
+      </div>
+    </div>
+
+    {% for response in content['answers'] %}
+      {{ answerBox(response, content['user_id']) }}
+    {% endfor %}
+
+    <div class = "responseContainer">
+      {% if user_meta %}
+        {% if content['votable'] %}
+            <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
+        {% else %}
+            <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
+        {% endif %}
+      {% else %}
+        <a class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
+      {% endif %}
+    </div>
+  </div>
+{% endmacro %}
+
+{% macro answerBox(content, userID) %}
+  <div class = "qaResponse" data-answer-id="{{ content['id'] }}">
+    <div class = "responseVotable">
+      {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
+
+      {% if user_meta %}
+        <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
+      {% endif %}
+      <p class="votes">{{ content['votes'] }}</p>
+    </div>
+    <div class = "qaAuthorContent">
+        <p class="asker">{{ content['answerer'] ~ ' | ' ~ content['role'] }}</p>
+        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
+          {% if user_meta['id'] == userID %}
+          <span class="delete deleteAnswer">
+          - [Delete]
+          </span>
+          {% endif %}
+        </p>
+        <div class = "endorsements">
+        {%- if content['endorsements']|length -%}
+          <span>Endorsed by </span>
+          {%- for endorsement in content['endorsements'] -%}
+            <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
+          {%- endfor -%}
+        {%- endif -%}
+        </div>
+        <p class="questionText">A: {{ content['answer'] }}</p>
+      </div>
+  </div>
+{% endmacro %}
+
 <div id = "course_object" ><div id = 'courseData'>
     <p>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
     <p>{{ course['title'] }}</p>
@@ -159,7 +239,8 @@
     {% endif %}
     </div>
     {% for question in course['questions'] %}
-      <div class = "qabox" data-question-id="{{ question['id'] }}">
+      {{ questionBox(question) }}
+      <!--<div class = "qabox" data-question-id="{{ question['id'] }}">
         <div class = "qaQuestion">
           {% if question['votable'] %}
             <div class = "votableContainer" >
@@ -185,6 +266,7 @@
             <p>{{ question['answers']|length }} responses </p>
           </div>
         </div>
+        {{ questionBox(question) }}
         <div class = "responseWrapperOut">
           {% for response in question['answers'] %}
             <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
@@ -229,7 +311,7 @@
             <a class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
           {% endif %}
         </div>
-        </div>
+        </div>-->
     {% endfor %}
   </div>
   <div class = "infoWrapper"></div>
