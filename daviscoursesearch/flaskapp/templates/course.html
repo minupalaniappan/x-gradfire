@@ -34,45 +34,37 @@
 {% macro questionBox(content) %}
   <div class = "qabox" data-question-id="{{ content['id'] }}">
     <div class = "qaQuestion">
-      {% if content['votable'] %}
-        <div class = "votableContainer" >
-          {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-          {% if user_meta %}
-            <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}></a>
-          {% endif %}
-          <p class="votes">{{ content['votes'] }}</p>
-        </div>
-      {% endif %}
+      <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] }}>
+        {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
+          <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
+            <img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>
+          </a>
+        <p class="votes">{{ content['votes'] }}</p>
+      </div>
       <div class = "qaAuthorContent">
-        <p class="asker">{{ content['asker'] }}</p>
-        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
-          {% if user_meta['id'] == content['user_id'] %}
-          <span class="delete deleteQuestion">
+        <!--<p class="asker">{{ content['asker'] }}</p>-->
+        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
+          <span class="delete deleteQuestion"  {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] }}>
           - [Delete]
           </span>
-          {% endif %}
         </p>
         <p class="questionText">Q: {{ content['question'] }}</p>
       </div>
       <div class = "answerCount">
-        <p>{{ content['answers']|length }} responses </p>
+        <p class = "answerContent">{{ content['answers']|length }} responses </p>
       </div>
     </div>
-
-    {% for response in content['answers'] %}
-      {{ answerBox(response, content['user_id']) }}
-    {% endfor %}
+    <div class = 'responseWrapperOut'>
+      {% for response in content['answers'] %}
+        {{ answerBox(response, content['user_id']) }}
+      {% endfor %}
+    </div>
 
     <div class = "responseContainer">
-      {% if user_meta %}
-        {% if content['votable'] %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
-        {% else %}
-            <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
-        {% endif %}
-      {% else %}
-        <a class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
-      {% endif %}
+        <a {{ 'style="display: none"' | safe if user_meta }} class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
+        <input type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
+        <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
+        <button class = "submitResponseToQuestion">Submit answer</button>
     </div>
   </div>
 {% endmacro %}
@@ -81,28 +73,21 @@
   <div class = "qaResponse" data-answer-id="{{ content['id'] }}">
     <div class = "responseVotable">
       {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-
-      {% if user_meta %}
-        <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
-      {% endif %}
+      <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
       <p class="votes">{{ content['votes'] }}</p>
     </div>
     <div class = "qaAuthorContent">
         <p class="asker">{{ content['answerer'] ~ ' | ' ~ content['role'] }}</p>
-        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
-          {% if user_meta['id'] == userID %}
-          <span class="delete deleteAnswer">
+        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
+          <span class="delete deleteAnswer" {{ 'display="none"' if user_meta['id'] != userID }}>
           - [Delete]
           </span>
-          {% endif %}
         </p>
-        <div class = "endorsements">
-        {%- if content['endorsements']|length -%}
-          <span>Endorsed by </span>
-          {%- for endorsement in content['endorsements'] -%}
-            <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
-          {%- endfor -%}
-        {%- endif -%}
+        <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>
+            <span>Endorsed by </span>
+            {%- for endorsement in content['endorsements'] -%}
+              <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
+            {%- endfor -%}
         </div>
         <p class="questionText">A: {{ content['answer'] }}</p>
       </div>
@@ -238,83 +223,16 @@
       </div>
     {% endif %}
     </div>
+    <div id="questionTemplate" style="display: none">
+      {{ questionBox({}) }}
+    </div>
+    <div id="answerTemplate" style="display: none">
+      {{ answerBox({}) }}
+    </div>
     {% for question in course['questions'] %}
       {{ questionBox(question) }}
-      <!--<div class = "qabox" data-question-id="{{ question['id'] }}">
-        <div class = "qaQuestion">
-          {% if question['votable'] %}
-            <div class = "votableContainer" >
-              {% set upvote_img = 'imgs/upvote.png' if not question['user_voted'] else 'imgs/upvotedone.png' %}
-              {% if user_meta %}
-                <a class = "questionUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if question['user_id'] == user_meta['id'] }}></a>
-              {% endif %}
-              <p class="votes">{{ question['votes'] }}</p>
-            </div>
-          {% endif %}
-          <div class = "qaAuthorContent">
-            <p class="asker">{{ question['asker'] }}</p>
-            <p class="time">{{ question['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
-              {% if user_meta['id'] == question['user_id'] %}
-              <span class="delete deleteQuestion">
-              - [Delete]
-              </span>
-              {% endif %}
-            </p>
-            <p class="questionText">Q: {{ question['question'] }}</p>
-          </div>
-          <div class = "answerCount">
-            <p>{{ question['answers']|length }} responses </p>
-          </div>
-        </div>
-        {{ questionBox(question) }}
-        <div class = "responseWrapperOut">
-          {% for response in question['answers'] %}
-            <div class = "qaResponse" data-answer-id="{{ response['id'] }}">
-              <div class = "responseVotable">
-                {% set upvote_img = 'imgs/upvote.png' if not response['user_voted'] else 'imgs/upvotedone.png' %}
-
-                {% if user_meta %}
-                  <a class = "responseUpvote"><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if response['user_voted'] }}></a>
-                {% endif %}
-                <p class="votes">{{ response['votes'] }}</p>
-              </div>
-              <div class = "qaAuthorContent">
-                  <p class="asker">{{ response['answerer'] ~ ' | ' ~ response['role'] }}</p>
-                  <p class="time">{{ response['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') }}
-                    {% if user_meta['id'] == question['user_id'] %}
-                    <span class="delete deleteAnswer">
-                    - [Delete]
-                    </span>
-                    {% endif %}
-                  </p>
-                  <div class = "endorsements">
-                  {%- if response['endorsements']|length -%}
-                    <span>Endorsed by </span>
-                    {%- for endorsement in response['endorsements'] -%}
-                      <span>{{ endorsement }}{{ ', ' if loop.index != (response['endorsements'] | length) }}</span>
-                    {%- endfor -%}
-                  {%- endif -%}
-                  </div>
-                  <p class="questionText">A: {{ response['answer'] }}</p>
-                </div>
-            </div>
-          {% endfor %}
-        </div>
-        <div class = "responseContainer">
-          {% if user_meta %}
-            {% if question['votable'] %}
-                <input type="" name="" class = "responseBox addAnswer" placeholder="Add a response">
-            {% else %}
-                <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?">
-            {% endif %}
-          {% else %}
-            <a class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
-          {% endif %}
-        </div>
-        </div>-->
     {% endfor %}
   </div>
-  <div class = "infoWrapper"></div>
 </div>
 
 <script type="text/javascript">
