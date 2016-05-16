@@ -47,14 +47,14 @@
         </div>
       </div>
       <div class = "qaStatsBox">
-        <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] }}>
+        <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] or not user_meta }}>
           {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
             <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-              <img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>
+              <button class = "notvoted" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>Vote</button>
             </a>
         </div>
         <div class = "voteCounts">
-          <p class="votes">{{ content['votes'] }}</p>
+          <p class="votes">{{ content['votes'] }} vote(s)</p>
         </div>
         <div class = "answerCount">
           <p class = "answerContent">{{ content['answers']|length }} responses </p>
@@ -77,7 +77,7 @@
         <div class = "adviceResponseBox" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
           <textarea type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?"></textarea>
         </div>
-        <div class = "submitResponseBox">
+        <div class = "submitResponseBox" {{ 'style="display: none"' | safe if not user_meta }}>
           <button class = "submitResponseToQuestion">Submit answer</button>
         </div>
     </div>
@@ -100,7 +100,9 @@
       </div>
       <div class = "responseVotable">
         {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-        <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
+        <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
+          <button class = "notvoted" {{ 'class="upvoted"' if content['user_voted'] }}>Vote</button>
+        </a>
       </div>
     </div>
     <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>

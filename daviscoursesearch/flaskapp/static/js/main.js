@@ -228,11 +228,10 @@ var DCS = {
                                   // an <a> tag enclosing the upvote with a background image managed with :active
                                   // instead of managing src and classname in js.
         upvoteLink.addEventListener("click", function() {
-          if(this.childNodes[0].className == '') {
+          if(this.childNodes[0].className == 'notvoted') {
             DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
             var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0]
             votes.innerText = parseInt(votes.innerText) + 1;
-            this.childNodes[0].src = '/static/imgs/upvotedone.png';
             this.childNodes[0].className = 'upvoted';
           }
         });
@@ -258,14 +257,13 @@ var DCS = {
     },
     addResponseVote: function(upvoteLink) {
       upvoteLink.addEventListener("click", function() {
-        if(this.childNodes[0].className == '') {
+        if(this.childNodes[0].className == 'notvoted') {
           var answer = $(upvoteLink).closest('.qaResponse');
           DCS.course.addVote('answer', answer.data("answer-id"));
           DCS.course.addEndorsementIfNotStudent(answer);
           var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
           votes.innerText = parseInt(votes.innerText) + 1;
-          this.childNodes[0].src = '/static/imgs/upvotedone.png';
-          this.childNodes[0].className = 'upvotedAnswer';
+          this.childNodes[0].className = 'upvoted';
         }
       });
     },
