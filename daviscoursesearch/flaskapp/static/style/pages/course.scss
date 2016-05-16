@@ -464,12 +464,7 @@
   background-color: #fafafa;
   display: table;
   #discourseWrapper {
-    width: 66.8%;
-    display: table-cell;
-    border-bottom: 1px solid $uc-light-sub;
-    border-right: 1px solid $uc-light-sub;
     box-sizing: border;
-    padding: 10px 0px 10px 0px;
     #signupButtonComments {
       text-align: center;
       padding: 10px 10px 10px 10px;
@@ -482,121 +477,14 @@
 
       }
     }
-    .qabox {
-      border-bottom: 1px solid $uc-light-sub;
-      .qaAuthorContent {
-        display: table-cell;
-        width: 60%;
-        padding: 10px 0px 10px 10px;
-        vertical-align: middle;
-
-        .asker {
-          font-family: Semibold;
-          color: $uc-gray;
-          padding-bottom: 2px;
-        }
-        .time {
-          font-family: Light;
-          color: $uc-gray;
-          padding: 5px 0px 5px 0px;
-          font-size: 13px;
-        }
-        .questionText {
-          font-family: Regular;
-          color: $uc-dark-header;
-          padding: 5px 0px 5px 0px;
-        }
-        .endorsements {
-            display: block;
-            font-family: Semibold;
-            color: $uc-blue;
-          }
-        .delete {
-          cursor: pointer;
-        }
-      }
-      .qaQuestion {
-        display: table;
-        width: 95%;
-        margin: 0 auto;
-        padding: 5px 0px 5px 0px;
-        border-bottom: 1px solid $uc-light-sub;
-        .votableContainer {
-          display: table-cell;
-          width: 1%;
-          text-align: center;
-          vertical-align: middle;
-          p {
-            font-family: Bold;
-            font-color: $uc-green;
-          }
-        }
-        .answerCount {
-          display: table-cell;
-          width: 25%;
-          height: 60px;
-          vertical-align: middle;
-          p {
-            text-align: center;
-            font-family: Regular;
-            color: $uc-sub-light;
-          }
-        }
-      }
-      .qaResponse {
-        display: table;
-        width: 90%;
-        margin: 0 auto;
-        border-bottom: 1px solid $uc-light-sub;
-        padding: 10px 0px 10px 0px;
-        .responseVotable {
-          display: table-cell;
-          width: 1%;
-          text-align: center;
-          vertical-align: middle;
-          p {
-            font-family: Bold;
-            font-color: $uc-green;
-          }
-        }
-        .responseBody {
-          display: table-cell;
-          width: 85%;
-          vertical-align: middle;
-          p {
-            margin-left: 10px;
-          }
-        }
-      }
-      .answeringBox {
-        width: 100%;
-        border: 1px solid $uc-light-sub;
-        border-radius: 2px;
-        padding: 5px 0px 20px 5px;
-        margin: 0 auto;
-        margin: 15px 0px 15px 0px;
-        font-family: Semibold;
-        color: $uc-gray;
-        font-size: 16px;
-      }
-      .responseContainer {
-        width: 90%;
-        margin: 0 auto;
-        a {
-          color: $uc-blue;
-        }
-        .responseBox {
-          @extend .answeringBox;
-        }
-      }
-    }
     #askContainer {
       margin: 0 auto;
-      width: 85%;
       padding: 10px 0px 10px 0px;
-      border-bottom: 1px solid $uc-light-sub;
+      border-bottom: 1px solid #EBEBEB;
+      display: table;
+      min-width: 800px;
       .responseBox {
-        width: 85%;
+        width: 80%;
         display: inline-block;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
@@ -606,44 +494,65 @@
         margin: 10px 0px 10px 0px;
         margin: 0 auto;
         vertical-align: text-top;
-
+        overflow: visible;
+        height: 22px;
       }
       .questionSubmit {
-        width: 10%;
+        width: 18.5%;
         display: inline-block;
         padding: 10px 0px 10px 0px;
         vertical-align: text-top;
         border: none;
-        border: 1px solid $uc-light-sub;
+        border: 1px solid #EBEBEB;
         border-radius: 1px;
         background-color: #fafafa;
         transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
-            border-radius: 3px;
-            box-shadow: 0 1px 1px 0 rgba(200,200,200,0.2);
-            font-weight: 500;
-            outline: 0;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            background: #fff;
-            color: #585a61;
-            border: 1px solid #ced1e1;
-            font-size: 13px;
-            line-height: normal;
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-
-
-
-
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        font-weight: 500;
+        outline: 0;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #fff;
+        color: #585a61;
+        border: 1px solid #ced1e1;
+        font-size: 13px;
+        line-height: normal;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
       }
     }
-  }
-  .infoWrapper {
-    border-bottom: 1px solid $uc-light-sub;
-    box-sizing: border;
-    width: 40%;
-    display: table-cell;
+    .qabox {
+      margin: 0 auto;
+      display: table;
+      min-width: 800px;
+      .qaQuestion {
+        .qAuthorContent {
+          display: table;
+          width: 100%;
+          .questionContentLarge {
+            display: table-cell;
+            width: 80%;
+          }
+          .timeStampDelete {
+            display: table-cell;
+            width: 20%;
+          }
+        }
+        .qaStatsBox {
+          display: table;
+          width: 60%;
+          .votableContainer, .voteCounts, .answerCount {
+            display: table-cell;
+            width: 20%;
+          }
+        }
+      }
+      .responseWrapperOut {
+        background-color: $uc-gray;
+      }
+    }
   }
 }
 

@@ -34,24 +34,31 @@
 {% macro questionBox(content) %}
   <div class = "qabox" data-question-id="{{ content['id'] }}">
     <div class = "qaQuestion">
-      <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] }}>
-        {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-          <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-            <img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>
-          </a>
-        <p class="votes">{{ content['votes'] }}</p>
+      <div class = "qaAuthorContent qAuthorContent">
+        <div class = "questionContentLarge">
+          <p class="questionText">Q: {{ content['question'] }}</p>
+        </div>
+        <div class = "timeStampDelete">
+          <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
+            <span class="delete deleteQuestion"  {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] }}>
+            - [Delete]
+            </span>
+          </p>
+        </div>
       </div>
-      <div class = "qaAuthorContent">
-        <!--<p class="asker">{{ content['asker'] }}</p>-->
-        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
-          <span class="delete deleteQuestion"  {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] }}>
-          - [Delete]
-          </span>
-        </p>
-        <p class="questionText">Q: {{ content['question'] }}</p>
-      </div>
-      <div class = "answerCount">
-        <p class = "answerContent">{{ content['answers']|length }} responses </p>
+      <div class = "qaStatsBox">
+        <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] }}>
+          {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
+            <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
+              <img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>
+            </a>
+        </div>
+        <div class = "voteCounts">
+          <p class="votes">{{ content['votes'] }}</p>
+        </div>
+        <div class = "answerCount">
+          <p class = "answerContent">{{ content['answers']|length }} responses </p>
+        </div>
       </div>
     </div>
     <div class = 'responseWrapperOut'>
@@ -71,26 +78,32 @@
 
 {% macro answerBox(content, userID) %}
   <div class = "qaResponse" data-answer-id="{{ content['id'] }}">
-    <div class = "responseVotable">
-      {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-      <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
-      <p class="votes">{{ content['votes'] }}</p>
-    </div>
-    <div class = "qaAuthorContent">
-        <p class="asker">{{ content['answerer'] ~ ' | ' ~ content['role'] }}</p>
-        <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
-          <span class="delete deleteAnswer" {{ 'display="none"' if user_meta['id'] != userID }}>
-          - [Delete]
-          </span>
-        </p>
-        <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>
-            <span>Endorsed by </span>
-            {%- for endorsement in content['endorsements'] -%}
-              <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
-            {%- endfor -%}
+    <div class = "responseHeader">
+      <div class = "qaAuthorContent">
+        <p class="asker">{{ content['answerer'] ~ ', ' ~ content['role'] }}</p>
+        <div class = "responseStats">
+          <p class="votes">{{ content['votes'] }}</p>
+          <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
+            <span class="delete deleteAnswer" {{ 'display="none"' if user_meta['id'] != userID }}>
+            - [Delete]
+            </span>
+          </p>
         </div>
-        <p class="questionText">A: {{ content['answer'] }}</p>
       </div>
+      <div class = "responseVotable">
+        {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
+        <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}><img src="{{ url_for('static',filename=upvote_img) }}" {{ 'class="upvoted"' if content['user_voted'] }}></a>
+      </div>
+    </div>
+    <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>
+      <span>Endorsed by </span>
+      {%- for endorsement in content['endorsements'] -%}
+        <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
+      {%- endfor -%}
+    </div>
+    <div class = "responseContent">
+      <p class="questionText">A: {{ content['answer'] }}</p>
+    </div>
   </div>
 {% endmacro %}
 
@@ -213,7 +226,7 @@
   <div id = "discourseWrapper">
     <div id = "askContainer">
     {% if user_meta %}
-      <input type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question">
+      <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
       <button class = "questionSubmit" id = "questionPrompt">Ask</button>
     {% else %}
       <div style = "width: 100%; text-align: center">
