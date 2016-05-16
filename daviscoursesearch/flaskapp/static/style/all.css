@@ -1281,6 +1281,33 @@ footer {
           width: 20%; }
       #discourseContainer #discourseWrapper .qabox .responseWrapperOut {
         background-color: #808080; }
+        #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader {
+          display: table;
+          width: 100%; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent {
+            display: table-cell;
+            width: 80%; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker {
+              display: block; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats {
+              display: table;
+              width: 100%; }
+              #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .time {
+                display: table-cell; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .responseVotable {
+            display: table-cell;
+            width: 20%; }
+        #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements {
+          display: block; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
+            display: inline-block; }
+        #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseContent {
+          display: block; }
+      #discourseContainer #discourseWrapper .qabox .responseContainer {
+        display: table;
+        width: 100%; }
+        #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond, #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+          display: table-cell; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */

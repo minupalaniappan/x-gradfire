@@ -68,10 +68,18 @@
     </div>
 
     <div class = "responseContainer">
-        <a {{ 'style="display: none"' | safe if user_meta }} class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
-        <input type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
-        <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
-        <button class = "submitResponseToQuestion">Submit answer</button>
+        <div class = "signupToRespond">
+          <a {{ 'style="display: none"' | safe if user_meta }} class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
+        </div>
+        <div class = "defResponseBox">
+          <input type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
+        </div>
+        <div class = "adviceResponseBox">
+          <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
+        </div>
+        <div class = "submitResponseBox">
+          <button class = "submitResponseToQuestion">Submit answer</button>
+        </div>
     </div>
   </div>
 {% endmacro %}

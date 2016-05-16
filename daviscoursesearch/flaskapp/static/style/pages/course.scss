@@ -551,6 +551,46 @@
       }
       .responseWrapperOut {
         background-color: $uc-gray;
+        .qaResponse {
+          .responseHeader {
+            display: table;
+            width: 100%;
+            .qaAuthorContent {
+              display: table-cell;
+              width: 80%;
+              .asker {
+                display: block;
+              }
+              .responseStats {
+                display: table;
+                width: 100%;
+                .votes, .time {
+                  display: table-cell;
+                }
+              }
+            }
+            .responseVotable {
+              display: table-cell;
+              width: 20%;
+            }
+          }
+          .endorsements {
+            display: block;
+            span {
+              display: inline-block;
+            }
+          }
+          .responseContent {
+            display: block;
+          }
+        }
+      }
+      .responseContainer {
+        display: table;
+        width: 100%;
+        .signupToRespond, .defResponseBox, .adviceResponseBox, .submitResponseBox {
+          display: table-cell;
+        }
       }
     }
   }
