@@ -68,14 +68,14 @@
     </div>
 
     <div class = "responseContainer">
-        <div class = "signupToRespond">
-          <a {{ 'style="display: none"' | safe if user_meta }} class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
+        <div class = "signupToRespond" {{ 'style="display: none"' | safe if user_meta }}>
+          <a class="text-medium" href="/signup?ref=qna_a">Sign up to respond</a>
         </div>
-        <div class = "defResponseBox">
-          <input type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
+        <div class = "defResponseBox" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
+          <textarea type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response"></textarea>
         </div>
-        <div class = "adviceResponseBox">
-          <input type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
+        <div class = "adviceResponseBox" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
+          <textarea type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?"></textarea>
         </div>
         <div class = "submitResponseBox">
           <button class = "submitResponseToQuestion">Submit answer</button>
