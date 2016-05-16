@@ -565,7 +565,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
     question = course['questions'][0]
     answers = question['answers']
     question['answers'] = list(chain(*[answers for x in range(2)]))
-    course['questions'] = [question.course_copy() for x in range(10)]
+    course['questions'] = [question.copy() for x in range(10)]
     for idx, question in enumerate(course['questions'][1:]):
       question['votable'] = True
       question['votes'] = 10 - idx
