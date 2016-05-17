@@ -1228,7 +1228,7 @@ footer {
       display: table;
       min-width: 700px; }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
-        width: 80%;
+        width: 79.7%;
         display: inline-block;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
@@ -1413,7 +1413,7 @@ footer {
               color: white;
               font-family: Semibold; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox {
-          width: 70%; }
+          width: 51%; }
           #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox textarea, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox textarea {
             width: 98.3%;
             border: 1px solid #EBEBEB;
