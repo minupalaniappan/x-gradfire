@@ -47,8 +47,7 @@
         <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] or not user_meta }}>
           {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
             <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-              {{ content['user_id'] == user_meta['id'] }}
-              <button class = "notvoted" {{ 'class="upvoted"' | safe if content['user_id'] == user_meta['id'] }}>Vote</button>
+              <button {{ 'class = "upvoted"' | safe if content['user_id'] == user_meta['id'] else 'class = "notvoted"' }}">Vote</button>
             </a>
         </div>
         <div class = "deleteContainer">
@@ -97,6 +96,10 @@
           <p>{{ content['answerer'] ~ ', ' }}</p>
           <span>{{ content['role'] }}</span>
         </div>
+        <div class = "timeStampResponse">
+          <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
+          </p>
+        </div>
         <div class = "responseStats">
           <div class = "responseDeleteContainer">
             <button class="delete deleteAnswer deleteBtn" id = "responseDelete" {{ 'display="none"' if user_meta['id'] != userID }}>
@@ -107,14 +110,12 @@
             <span >{{ content['votes'] }}</span>
             <p>upvotes</p>
           </div>
-          <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
-          </p>
         </div>
       </div>
       <div class = "responseVotable">
         {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
         <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-          <button class = "notvoted" {{ 'class="upvoted"' | safe if content['user_id'] == user_meta['id'] }}>Vote</button>
+          <button {{ 'class = "upvoted"' | safe if content['user_id'] == user_meta['id'] else 'class = "notvoted"' }}>Vote</button>
         </a>
       </div>
     </div>

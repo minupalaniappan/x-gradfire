@@ -618,13 +618,23 @@
                   vertical-align: middle;
                 }
               }
+              .timeStampResponse {
+                display: block;
+                padding: 5px 0px 0px 0px;
+                .time {
+                  font-family: Regular;
+                  color: #999;
+                  font-weight: 400;
+                  font-size: 12px;
+                }
+              }
               .responseStats {
                 padding: 8px 0px 8px 0px;
                 p {
                   font-family: Regular;
                   color: #999;
                 }
-                .votes, .time, .responseDeleteContainer {
+                .votes, .responseDeleteContainer {
                   display: table-cell;
                   vertical-align: middle;
                   padding-right: 10px;
@@ -640,6 +650,9 @@
                     font-size: 12px;
                     padding: 1px 3px;
                     font-family: Bold;
+                  }
+                  p {
+                    font-family: Semibold;
                   }
                 }
                 .votes {
@@ -751,7 +764,7 @@
     }
     .deleteBtn {
       @extend .upvoted;
-      background: #FFC2C2;
+      background: #FFDBDB;
       color: #F55F5F;
       border: 1px solid #FA3939;
       width: 110px;
