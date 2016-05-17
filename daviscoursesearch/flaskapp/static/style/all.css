@@ -1207,7 +1207,11 @@ footer {
   background-color: white;
   display: table; }
   #discourseContainer #discourseWrapper {
-    box-sizing: border; }
+    box-sizing: border;
+    display: table-cell;
+    width: 60.5%;
+    padding-left: 20px;
+    border-right: 1px solid #EBEBEB; }
     #discourseContainer #discourseWrapper #signupButtonComments {
       text-align: center;
       padding: 10px 10px 10px 10px;
@@ -1218,7 +1222,6 @@ footer {
         color: white;
         font-family: Semibold; }
     #discourseContainer #discourseWrapper #askContainer {
-      margin: 0 auto;
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB;
       display: table;
@@ -1261,7 +1264,6 @@ footer {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0; }
     #discourseContainer #discourseWrapper .qabox {
-      margin: 0 auto;
       display: table;
       min-width: 700px; }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
@@ -1505,6 +1507,9 @@ footer {
       width: 110px;
       padding: 7px 0px 7px 0px;
       font-size: 14px; }
+  #discourseContainer #relatedClasses {
+    display: table-cell;
+    width: 30%; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
