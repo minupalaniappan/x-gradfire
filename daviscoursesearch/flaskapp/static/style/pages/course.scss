@@ -528,51 +528,116 @@
       display: table;
       min-width: 800px;
       .qaQuestion {
+        padding: 10px 0px 10px 0px;
         .qAuthorContent {
+          padding: 10px 0px 10px 0px;
           display: table;
           width: 100%;
           .questionContentLarge {
             display: table-cell;
             width: 70%;
+            p {
+              font-size: 19px;
+              color: #333;
+              letter-spacing: -0.5px;
+              line-height: 1.25;
+              font-weight: bold;
+              text-align: left;
+              font-family: Semibold;
+            }
           }
           .timeStampDelete {
             display: table-cell;
             width: 30%;
             text-align: right;
+            font-family: Regular;
+            color: #999;
+            font-weight: 400;
+            font-size: 12px;
           }
         }
         .qaStatsBox {
-          display: table;
-          width: 30%;
-          .votableContainer, .voteCounts, .answerCount {
+          padding: 0px 0px 5px 0px;
+          .votableContainer, .voteCounts, .answerCount, .deleteContainer {
             display: table-cell;
-            width: 10%;
+            padding-right: 10px;
+            p {
+              font-family: Semibold;
+              color: #999;
+              font-weight: 400;
+              font-size: 15px;
+            }
+            span {
+              -webkit-font-smoothing: antialiased;
+              border-radius: 2px;
+              background: #eee;
+              color: #999;
+              font-weight: bold;
+              min-width: 10px;
+              padding: 2px 3px;
+              text-align: center;
+              font-size: 12px;
+              padding: 1px 3px;
+              font-family: Bold;
+            }
           }
         }
       }
       .responseWrapperOut {
-        background-color: $uc-gray;
+        background-color: #eee;
+        border-radius: 2px;
+        margin-bottom: 10px;
         .qaResponse {
+          padding: 10px;
           .responseHeader {
             display: table;
             width: 100%;
             .qaAuthorContent {
               display: table-cell;
               width: 80%;
+              vertical-align: middle;
               .asker {
                 display: block;
+                color: #333;
+                font-family: Regular;
+                font-size: 14px;
+                span {
+                  font-family: Regular;
+                  font-size: 13px;
+                  color: #999;
+                }
               }
               .responseStats {
-                display: table;
-                width: 100%;
-                .votes, .time {
+                padding: 8px 0px 8px 0px;
+                p {
+                  font-family: Regular;
+                  color: #999;
+                }
+                .votes, .time, .responseDeleteContainer {
                   display: table-cell;
+                  vertical-align: middle;
+                  padding-right: 10px;
+                  span {
+                    -webkit-font-smoothing: antialiased;
+                    border-radius: 2px;
+                    background: #BFBFBF;
+                    color: #999;
+                    font-weight: bold;
+                    min-width: 10px;
+                    padding: 2px 3px;
+                    text-align: center;
+                    font-size: 12px;
+                    padding: 1px 3px;
+                    font-family: Bold;
+                  }
                 }
               }
             }
             .responseVotable {
               display: table-cell;
               width: 20%;
+              vertical-align: top;
+              text-align: right;
             }
           }
           .endorsements {
@@ -582,6 +647,12 @@
             }
           }
           .responseContent {
+            p {
+              font-family: Regular;
+              font-size: 15px;
+              color: #333;
+              line-height: 1.5em;
+            }
             display: block;
           }
         }
@@ -657,6 +728,24 @@
       background: #f6f6f6;
       color: #919191;
       border: 1px solid #919191;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
+    }
+    .deleteBtn {
+      @extend .upvoted;
+      background: #FFC2C2;
+      color: #F55F5F;
+      border: 1px solid #FA3939;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
+    }
+    #responseDelete {
+      @extend .deleteBtn;
+      width: 80px;
+      font-size: 11px;
+      padding: 4px 0px 4px 0px;
     }
     .notvoted {
       -webkit-user-select: none;
@@ -679,7 +768,11 @@
       background: #f1f8fb;
       color: #2b6dad;
       border: 1px solid #bbcadc;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
     }
+
 
   }
 }
