@@ -287,6 +287,8 @@ var DCS = {
       var deleteEle = e.target;
       var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
       var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var responseBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      responseBox.style.display = "block";
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse -= 1;
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
@@ -319,6 +321,8 @@ var DCS = {
       var form_data = new FormData();
       var question_id = $(e.target).closest('.qabox').data('question-id');
       var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var responseBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      responseBox.style.display = "none";
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse += 1;
       closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
@@ -331,6 +335,7 @@ var DCS = {
           answ = inputFields[i].value;
         }
       }
+
       form_data.append('answer', answ);
       form_data.append('user_id', window.USER_META['id']);
       DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
