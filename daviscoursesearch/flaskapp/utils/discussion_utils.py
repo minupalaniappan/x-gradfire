@@ -68,7 +68,7 @@ def store_question(subject, number, term_year, term_month, question, user_id):
     try:
         cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
             VALUES (%s, %s, %s, %s, %s, %s)
-            RETURNING id""", (user_id, question, subject, number, term_year, term_month))
+            RETURNING id""", (user_id, question.strip(), subject, number, term_year, term_month))
     except psycopg2.IntegrityError as e:
         print(e)
         raise DuplicateSubmissionError()
@@ -87,7 +87,7 @@ def store_answer(question_id, user_id, answer):
     cur = db_conn.cursor()
     try:
         cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
-            (user_id, question_id, answer))
+            (user_id, question_id, answer.strip()))
     except psycopg2.IntegrityError:
         raise LimitOneError()
 

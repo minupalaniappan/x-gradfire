@@ -1299,10 +1299,10 @@ footer {
             display: table-cell;
             padding-right: 10px; }
             #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer p {
-              font-family: Semibold;
+              font-family: Regular;
               color: #999;
               font-weight: 400;
-              font-size: 15px; }
+              font-size: 12px; }
             #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer span {
               -webkit-font-smoothing: antialiased;
               border-radius: 2px;
@@ -1449,7 +1449,7 @@ footer {
             line-height: normal;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0; }
-    #discourseContainer #discourseWrapper .upvoted, #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
+    #discourseContainer #discourseWrapper .upvoteButton, #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;

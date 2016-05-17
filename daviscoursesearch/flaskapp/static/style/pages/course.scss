@@ -566,10 +566,10 @@
             display: table-cell;
             padding-right: 10px;
             p {
-              font-family: Semibold;
+              font-family: Regular;
               color: #999;
               font-weight: 400;
-              font-size: 15px;
+              font-size: 12px;
             }
             span {
               -webkit-font-smoothing: antialiased;
@@ -756,7 +756,7 @@
         }
       }
     }
-    .upvoted {
+    .upvoteButton {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -783,7 +783,7 @@
       font-size: 14px;
     }
     .deleteBtn {
-      @extend .upvoted;
+      @extend .upvoteButton;
       background: #FFDBDB;
       color: #F55F5F;
       border: 1px solid #FA3939;
