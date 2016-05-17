@@ -370,6 +370,9 @@ body {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
+textarea {
+  resize: none; }
+
 button {
   cursor: pointer; }
 
@@ -1204,12 +1207,7 @@ footer {
   background-color: #fafafa;
   display: table; }
   #discourseContainer #discourseWrapper {
-    width: 66.8%;
-    display: table-cell;
-    border-bottom: 1px solid #EBEBEB;
-    border-right: 1px solid #EBEBEB;
-    box-sizing: border;
-    padding: 10px 0px 10px 0px; }
+    box-sizing: border; }
     #discourseContainer #discourseWrapper #signupButtonComments {
       text-align: center;
       padding: 10px 10px 10px 10px;
@@ -1219,108 +1217,27 @@ footer {
       #discourseContainer #discourseWrapper #signupButtonComments a {
         color: white;
         font-family: Semibold; }
-    #discourseContainer #discourseWrapper .qabox {
-      border-bottom: 1px solid #EBEBEB; }
-      #discourseContainer #discourseWrapper .qabox .qaAuthorContent {
-        display: table-cell;
-        width: 60%;
-        padding: 10px 0px 10px 10px;
-        vertical-align: middle; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .asker {
-          font-family: Semibold;
-          color: #808080;
-          padding-bottom: 2px; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .time {
-          font-family: Light;
-          color: #808080;
-          padding: 5px 0px 5px 0px;
-          font-size: 13px; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .questionText {
-          font-family: Regular;
-          color: #6E6E6E;
-          padding: 5px 0px 5px 0px; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .endorsements {
-          display: block;
-          font-family: Semibold;
-          color: #5AA3E8; }
-        #discourseContainer #discourseWrapper .qabox .qaAuthorContent .delete {
-          cursor: pointer; }
-      #discourseContainer #discourseWrapper .qabox .qaQuestion {
-        display: table;
-        width: 95%;
-        margin: 0 auto;
-        padding: 5px 0px 5px 0px;
-        border-bottom: 1px solid #EBEBEB; }
-        #discourseContainer #discourseWrapper .qabox .qaQuestion .votableContainer {
-          display: table-cell;
-          width: 1%;
-          text-align: center;
-          vertical-align: middle; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .votableContainer p {
-            font-family: Bold;
-            font-color: #50E3C2; }
-        #discourseContainer #discourseWrapper .qabox .qaQuestion .answerCount {
-          display: table-cell;
-          width: 25%;
-          height: 60px;
-          vertical-align: middle; }
-          #discourseContainer #discourseWrapper .qabox .qaQuestion .answerCount p {
-            text-align: center;
-            font-family: Regular;
-            color: #D1D1D1; }
-      #discourseContainer #discourseWrapper .qabox .qaResponse {
-        display: table;
-        width: 90%;
-        margin: 0 auto;
-        border-bottom: 1px solid #EBEBEB;
-        padding: 10px 0px 10px 0px; }
-        #discourseContainer #discourseWrapper .qabox .qaResponse .responseVotable {
-          display: table-cell;
-          width: 1%;
-          text-align: center;
-          vertical-align: middle; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseVotable p {
-            font-family: Bold;
-            font-color: #50E3C2; }
-        #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody {
-          display: table-cell;
-          width: 85%;
-          vertical-align: middle; }
-          #discourseContainer #discourseWrapper .qabox .qaResponse .responseBody p {
-            margin-left: 10px; }
-      #discourseContainer #discourseWrapper .qabox .answeringBox, #discourseContainer #discourseWrapper .qabox .responseContainer .responseBox {
-        width: 100%;
-        border: 1px solid #EBEBEB;
-        border-radius: 2px;
-        padding: 5px 0px 20px 5px;
-        margin: 0 auto;
-        margin: 15px 0px 15px 0px;
-        font-family: Semibold;
-        color: #808080;
-        font-size: 16px; }
-      #discourseContainer #discourseWrapper .qabox .responseContainer {
-        width: 90%;
-        margin: 0 auto; }
-        #discourseContainer #discourseWrapper .qabox .responseContainer a {
-          color: #5AA3E8; }
     #discourseContainer #discourseWrapper #askContainer {
       margin: 0 auto;
-      width: 85%;
       padding: 10px 0px 10px 0px;
-      border-bottom: 1px solid #EBEBEB; }
+      border-bottom: 1px solid #EBEBEB;
+      display: table;
+      min-width: 800px; }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
-        width: 85%;
+        width: 80%;
         display: inline-block;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
-        padding: 5px 0px 8px 10px;
+        padding: 5px 0px 9px 10px;
         font-family: Regular;
         font-size: 16px;
         margin: 10px 0px 10px 0px;
         margin: 0 auto;
-        vertical-align: text-top; }
+        vertical-align: text-top;
+        overflow: visible;
+        height: 22px; }
       #discourseContainer #discourseWrapper #askContainer .questionSubmit {
-        width: 10%;
+        width: 18.5%;
         display: inline-block;
         padding: 10px 0px 10px 0px;
         vertical-align: text-top;
@@ -1343,11 +1260,238 @@ footer {
         line-height: normal;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0; }
-  #discourseContainer .infoWrapper {
-    border-bottom: 1px solid #EBEBEB;
-    box-sizing: border;
-    width: 40%;
-    display: table-cell; }
+    #discourseContainer #discourseWrapper .qabox {
+      margin: 0 auto;
+      display: table;
+      min-width: 800px; }
+      #discourseContainer #discourseWrapper .qabox .qaQuestion {
+        padding: 10px 0px 10px 0px; }
+        #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent {
+          padding: 10px 0px 10px 0px;
+          display: table;
+          width: 100%; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent .questionContentLarge {
+            display: table-cell;
+            width: 70%; }
+            #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent .questionContentLarge p {
+              font-size: 19px;
+              color: #333;
+              letter-spacing: -0.5px;
+              line-height: 1.25;
+              font-weight: bold;
+              text-align: left;
+              font-family: Semibold; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent .timeStampDelete {
+            display: table-cell;
+            width: 30%;
+            text-align: right;
+            font-family: Regular;
+            color: #999;
+            font-weight: 400;
+            font-size: 12px; }
+        #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox {
+          padding: 0px 0px 5px 0px; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer {
+            display: table-cell;
+            padding-right: 10px; }
+            #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer p {
+              font-family: Semibold;
+              color: #999;
+              font-weight: 400;
+              font-size: 15px; }
+            #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer span {
+              -webkit-font-smoothing: antialiased;
+              border-radius: 2px;
+              background: #eee;
+              color: #999;
+              font-weight: bold;
+              min-width: 10px;
+              padding: 2px 3px;
+              text-align: center;
+              font-size: 12px;
+              padding: 1px 3px;
+              font-family: Bold; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts span {
+            display: inline-block; }
+      #discourseContainer #discourseWrapper .qabox .responseWrapperOut {
+        background-color: #eee;
+        border-radius: 2px;
+        margin-bottom: 10px; }
+        #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse {
+          padding: 10px; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader {
+            display: table;
+            width: 100%; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent {
+              display: table-cell;
+              width: 80%;
+              vertical-align: middle; }
+              #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker {
+                display: block; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker p {
+                  display: inline-block;
+                  color: #333;
+                  font-family: Regular;
+                  font-size: 14px;
+                  vertical-align: middle; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker span {
+                  font-family: Regular;
+                  font-size: 13px;
+                  color: #999;
+                  display: inline-block;
+                  vertical-align: middle; }
+              #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .timeStampResponse {
+                display: block;
+                padding: 5px 0px 0px 0px; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .timeStampResponse .time {
+                  font-family: Regular;
+                  color: #999;
+                  font-weight: 400;
+                  font-size: 12px; }
+              #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats {
+                padding: 8px 0px 8px 0px; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats p {
+                  font-family: Regular;
+                  color: #999; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .responseDeleteContainer {
+                  display: table-cell;
+                  vertical-align: middle;
+                  padding-right: 10px; }
+                  #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes span, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .responseDeleteContainer span {
+                    -webkit-font-smoothing: antialiased;
+                    border-radius: 2px;
+                    background: #BFBFBF;
+                    color: #999;
+                    font-weight: bold;
+                    min-width: 10px;
+                    padding: 2px 3px;
+                    text-align: center;
+                    font-size: 12px;
+                    padding: 1px 3px;
+                    font-family: Bold; }
+                  #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes p, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .responseDeleteContainer p {
+                    font-family: Semibold; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes span, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes p {
+                  display: inline-block;
+                  vertical-align: middle; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .responseVotable {
+              display: table-cell;
+              width: 20%;
+              vertical-align: top;
+              text-align: right; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements {
+            display: block; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
+              display: inline-block; }
+          #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseContent {
+            display: block; }
+            #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseContent p {
+              font-family: Regular;
+              font-size: 15px;
+              color: #333;
+              line-height: 1.5em; }
+      #discourseContainer #discourseWrapper .qabox .responseContainer {
+        display: table;
+        width: 100%; }
+        #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond, #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+          display: table-cell; }
+        #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox {
+          width: 70%; }
+          #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox textarea, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox textarea {
+            width: 98.3%;
+            border: 1px solid #EBEBEB;
+            padding: 5px 0px 9px 10px;
+            border-radius: 2px;
+            font-family: Regular;
+            font-size: 16px;
+            vertical-align: text-top;
+            overflow: visible;
+            height: 22px; }
+        #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+          width: 10%; }
+          #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox button {
+            width: 100%;
+            padding: 10px 0px 10px 0px;
+            vertical-align: text-top;
+            border: none;
+            border: 1px solid #EBEBEB;
+            border-radius: 1px;
+            background-color: #fafafa;
+            transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+            font-weight: 500;
+            outline: 0;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            background: #fff;
+            color: #585a61;
+            border: 1px solid #ced1e1;
+            font-size: 13px;
+            line-height: normal;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0; }
+    #discourseContainer #discourseWrapper .upvoted, #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+      border-radius: 3px;
+      box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+      display: inline-block;
+      font-weight: 500;
+      outline: 0;
+      padding: 3px 7px 4px 7px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none;
+      background: #f6f6f6;
+      color: #919191;
+      border: 1px solid #919191;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px; }
+    #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
+      background: #FFDBDB;
+      color: #F55F5F;
+      border: 1px solid #FA3939;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px; }
+    #discourseContainer #discourseWrapper #responseDelete {
+      width: 80px;
+      font-size: 11px;
+      padding: 4px 0px 4px 0px; }
+    #discourseContainer #discourseWrapper .notvoted {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+      border-radius: 3px;
+      box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+      display: inline-block;
+      font-weight: 500;
+      outline: 0;
+      padding: 3px 7px 4px 7px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      background: #f1f8fb;
+      color: #2b6dad;
+      border: 1px solid #bbcadc;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
