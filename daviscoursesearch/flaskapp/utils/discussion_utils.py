@@ -1,5 +1,6 @@
 from .db_utils import conn as db_conn
 from .student_utils import is_user_verified
+import html
 import json
 import psycopg2
 from datetime import datetime
@@ -19,6 +20,19 @@ def convert_timestamps(question):
     question['timestamp'] = datetime.strptime(question['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
     for answer in question['answers']:
         answer['timestamp'] = datetime.strptime(answer['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
+
+    return question
+
+def escape_user_content(question):
+    if not isinstance(question, dict):
+        return question
+
+    for k, v in question.items():
+        if isinstance(v, str):
+            question[k] = html.escape(v)
+        elif isinstance(v, list):
+            for item in v:
+                escape_user_content(v)
 
     return question
 
@@ -42,6 +56,7 @@ def questions_and_answers_for_course(subject, number, user_id):
         ORDER BY votes DESC, timestamp DESC) question_and_answers;""", (user_id, user_id, subject, number))
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
+    questions = [escape_user_content(question) for question in questions]
 
     return questions
 

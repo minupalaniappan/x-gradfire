@@ -36,7 +36,7 @@
     <div class = "qaQuestion">
       <div class = "qaAuthorContent qAuthorContent">
         <div class = "questionContentLarge">
-          <p class="questionText">Q: {{ content['question'] }}</p>
+          <p class="questionText">Q: {{ content['question'] | safe }}</p>
         </div>
         <div class = "timeStampDelete">
           <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
@@ -47,7 +47,7 @@
         <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] or not user_meta }}>
           {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
             <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-              <button {{ 'class = "upvoted"' | safe if content['user_id'] == user_meta['id'] else 'class = "notvoted"' }}">Vote</button>
+              <button {{ 'class = "upvoted"' | safe if content['user_id'] == user_meta['id'] else 'class = "notvoted"' }}>Vote</button>
             </a>
         </div>
         <div class = "deleteContainer">
@@ -126,7 +126,7 @@
       {%- endfor -%}
     </div>
     <div class = "responseContent">
-      <p class="questionText">A: {{ content['answer'] }}</p>
+      <p class="questionText">A: {{ content['answer'] | safe }}</p>
     </div>
   </div>
 {% endmacro %}

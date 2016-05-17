@@ -122,7 +122,6 @@ def units_for_course(subject, number):
     WHERE subject = %s AND number = %s AND (units_low IS NOT NULL OR units_hi IS NOT NULL) AND  NOT from_transcript
     ORDER BY term_year DESC, term_month DESC LIMIT 1""", (subject, number))
   row = cur.fetchone()
-  print(row)
   if row:
     return tuple([float(units) for units in row])
   else:
@@ -174,11 +173,14 @@ def sections_for_query(query, *args, **kwargs):
   cur = db_conn.cursor()
   try:
     cur.execute(query, *args, **kwargs)
+    if config.debug:
+      print(cur.query.decode('utf-8'))
   except psycopg2.InternalError as e:
+    if config.debug:
+      print(cur.query)
     db_conn.rollback()
     cur.execute(query, *args, **kwargs)
-  if config.debug:
-    print(cur.query)
+
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
@@ -188,7 +190,8 @@ def sections_for_query(query, *args, **kwargs):
     try:
       section['url'] = url_for_section(section)
     except RuntimeError as e:
-      logging.exception_logger.exception('Non-fatal exception assigning url to section id {}'.format(section['id']))
+      if config.debug:
+        logging.exception_logger.exception('Non-fatal exception assigning url to section id {}'.format(section['id']))
 
   return sections
 
@@ -590,7 +593,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   course['textbooks'] = [{'title': "Thomas' Calculus: Early Transcendentals (13th Edition)", 'url': 'http://www.amazon.com/Thomas-Calculus-Early-Transcendentals-Edition/dp/0321884078', 'conditions': 'Used & New', 'lowest_price': '$10.00'}]
   return course
 
-def get_courses(**filters):
+def get_courses(groupSections=False, **filters):
   query = "SELECT * FROM courses"
 
   if filters:
@@ -603,7 +606,10 @@ def get_courses(**filters):
 
     query += ' AND '.join(comparisons) + ';'
 
-  yield from sections_for_query(query, filters)
+  if groupSections:
+    yield from course_query(query, filters, sort=True)
+  else:
+    yield from sections_for_query(query, filters)
 
 def match_course_number(text):
   matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?-?([0-9]{1,3})?([A-Za-z]{1,2})?', text)
