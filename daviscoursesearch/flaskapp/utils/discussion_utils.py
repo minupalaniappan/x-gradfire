@@ -42,7 +42,8 @@ def questions_and_answers_for_course(subject, number, user_id):
         (select q.*, sum(vote) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
         (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
-            array_remove(array_agg(CASE WHEN voters.role != 'student' THEN voters.name ELSE null END), null) endorsements, sum(vote) votes from course_answers a
+            array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements, sum(vote) votes
+            from course_answers a
             join students on students.id = a.user_id
             join course_votes votes on votes.answer_id = a.id
             left join students voters on voters.id = votes.user_id

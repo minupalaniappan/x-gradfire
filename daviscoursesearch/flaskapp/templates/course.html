@@ -125,7 +125,7 @@
     </div>
     <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>
       <span>Endorsed by </span>
-      {%- for endorsement in content['endorsements'] -%}
+      {% for endorsement in content['endorsements'] -%}
         <span>{{ endorsement }}{{ ', ' if loop.index != (content['endorsements'] | length) }}</span>
       {%- endfor -%}
     </div>
