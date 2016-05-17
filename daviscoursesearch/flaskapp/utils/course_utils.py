@@ -1,7 +1,7 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
 from . import utils
-from ..models.models import CourseQuery
+from ..models.models import CourseQuery, FilterConditions
 from ...common import constants as const
 from ...common import config
 from ...common import logging
@@ -223,7 +223,7 @@ def course_metadata_for_term(term_year, term_month, subject, limit='ALL', offset
       course['term_year'], course['term_month'])
   return courses
 
-def course_query(query, *args, sort=False, **kwargs):
+def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
   """
   For grouping to occur, query must be ordered by
   term_year, term_month, subject, number, title
@@ -257,11 +257,11 @@ def course_query(query, *args, sort=False, **kwargs):
     elif number < 200:
       course['upper_division'] = True
       course['lower_division'] = False
-
-    for section in chain((first_section,), sections):
-      section['instructor'] = instructor_name_for_id(section['instructor_id'])
-      section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
-      course['sections'].append(section)
+    if not omit_sections:
+      for section in chain((first_section,), sections):
+        section['instructor'] = instructor_name_for_id(section['instructor_id'])
+        section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
+        course['sections'].append(section)
 
     try:
       course['total_available_seats'] = correct_available_seats(
@@ -495,6 +495,26 @@ def add_enrollment_to_course(course):
   else:
     course['historical_enrollment'] = []
 
+def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
+  """
+  Looks up classes offered in the same term as the provided class
+  that share a subject and are lower/upper divs in the same class.
+
+  This is a basic implementation of related classes
+  that can be improved to show users classes
+  they still need for their requirements.
+  """
+  cur = db_conn.cursor()
+  query = CourseQuery(where_conditions=[('term_year = %s', term_year),
+    ('term_month = %s', term_month),
+    ('subject = %s', subject)])
+  if int(number[:3]) < 100:
+    query = query.merge(FilterConditions.lower_division(1))
+  else:
+    query = query.merge(FilterConditions.upper_division(1))
+
+  return course_query(*query.sql_and_values(), omit_sections=True, sort=True)
+
 @utils.redis_lru()
 def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
@@ -522,7 +542,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
     grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
-
+  course['related'] = similar_classes_by_subject_and_number(course['term_year'], course['term_month'], course['subject'], course['number'])
   if mock_questions:
     course['questions'] = [
       {'asker': 'Discourse',
