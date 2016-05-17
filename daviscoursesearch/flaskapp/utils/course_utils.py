@@ -505,15 +505,18 @@ def similar_classes_by_subject_and_number(term_year, term_month, subject, number
   they still need for their requirements.
   """
   cur = db_conn.cursor()
-  query = CourseQuery(where_conditions=[('term_year = %s', term_year),
-    ('term_month = %s', term_month),
-    ('subject = %s', subject)])
+  query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
+    ('courses.term_month = %s', term_month),
+    ('courses.subject = %s', subject),
+    ('courses.number != %s', number)])
   if int(number[:3]) < 100:
     query = query.merge(FilterConditions.lower_division(1))
   else:
     query = query.merge(FilterConditions.upper_division(1))
-
-  return course_query(*query.sql_and_values(), omit_sections=True, sort=True)
+  add_enrollment_aggregates(query, term_year, term_month)
+  return sorted(course_query(*query.sql_and_values(), omit_sections=True, sort=True),
+    key=lambda course: course['total_max_enrollment'],
+    reverse=True)
 
 @utils.redis_lru()
 def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False):

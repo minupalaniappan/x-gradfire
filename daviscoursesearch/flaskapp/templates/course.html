@@ -274,7 +274,13 @@
       {{ questionBox(question) }}
     {% endfor %}
   </div>
-  <div id = "relatedClasses"></div>
+  <div id = "relatedClasses">
+    <ul>
+    {% for relatedCourse in course['related'] %}
+      <li>{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}</li>
+    {% endfor %}
+    </ul>
+  </div>
 </div>
 
 <script type="text/javascript">
