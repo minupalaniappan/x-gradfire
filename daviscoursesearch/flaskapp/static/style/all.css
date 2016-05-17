@@ -1222,6 +1222,7 @@ footer {
         color: white;
         font-family: Semibold; }
     #discourseContainer #discourseWrapper #askContainer {
+      margin: 0 auto;
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB;
       display: table;
@@ -1264,6 +1265,7 @@ footer {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0; }
     #discourseContainer #discourseWrapper .qabox {
+      margin: 0 auto;
       display: table;
       min-width: 700px; }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
