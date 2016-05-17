@@ -47,7 +47,8 @@
         <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] or not user_meta }}>
           {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
             <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-              <button class = "notvoted" {{ 'class="upvoted"' if content['user_id'] == user_meta['id'] }}>Vote</button>
+              {{ content['user_id'] == user_meta['id'] }}
+              <button class = "notvoted" {{ 'class="upvoted"' | safe if content['user_id'] == user_meta['id'] }}>Vote</button>
             </a>
         </div>
         <div class = "deleteContainer">
@@ -113,7 +114,7 @@
       <div class = "responseVotable">
         {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
         <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-          <button class = "notvoted" {{ 'class="upvoted"' if content['user_voted'] }}>Vote</button>
+          <button class = "notvoted" {{ 'class="upvoted"' | safe if content['user_id'] == user_meta['id'] }}>Vote</button>
         </a>
       </div>
     </div>
