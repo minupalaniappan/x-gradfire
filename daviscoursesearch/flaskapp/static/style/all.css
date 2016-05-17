@@ -1311,6 +1311,8 @@ footer {
               font-size: 12px;
               padding: 1px 3px;
               font-family: Bold; }
+          #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts span {
+            display: inline-block; }
       #discourseContainer #discourseWrapper .qabox .responseWrapperOut {
         background-color: #eee;
         border-radius: 2px;
@@ -1325,14 +1327,19 @@ footer {
               width: 80%;
               vertical-align: middle; }
               #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker {
-                display: block;
-                color: #333;
-                font-family: Regular;
-                font-size: 14px; }
+                display: block; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker p {
+                  display: inline-block;
+                  color: #333;
+                  font-family: Regular;
+                  font-size: 14px;
+                  vertical-align: middle; }
                 #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker span {
                   font-family: Regular;
                   font-size: 13px;
-                  color: #999; }
+                  color: #999;
+                  display: inline-block;
+                  vertical-align: middle; }
               #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats {
                 padding: 8px 0px 8px 0px; }
                 #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats p {
@@ -1354,6 +1361,9 @@ footer {
                     font-size: 12px;
                     padding: 1px 3px;
                     font-family: Bold; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes span, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes p {
+                  display: inline-block;
+                  vertical-align: middle; }
             #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .responseVotable {
               display: table-cell;
               width: 20%;

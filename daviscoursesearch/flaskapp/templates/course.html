@@ -51,15 +51,17 @@
             </a>
         </div>
         <div class = "deleteContainer">
-          <button class="delete deleteQuestion deleteBtn"  {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] }}>
+          <button class="delete deleteQuestion deleteBtn"  {{ 'display="none"' if user_meta['id'] != userID }}>
             Delete
           </button>
         </div>
         <div class = "voteCounts">
-          <p class="votes"><span>{{ content['votes'] }}</span> upvotes</p>
+          <span class = "questionVoteSpan">{{ content['votes'] }}</span>
+          <p class="votes">upvotes</p>
         </div>
         <div class = "answerCount">
-          <p class = "answerContent" totalResponses = "{{ content['answers']|length }}"><span>{{ content['answers']|length }}</span> responses </p>
+          <span class = "questionLengthSpan">{{ content['answers']|length }}</span>
+          <p class = "answerContent" totalResponses = "{{ content['answers']|length }}"> responses</p>
         </div>
       </div>
     </div>
@@ -90,14 +92,20 @@
   <div class = "qaResponse" data-answer-id="{{ content['id'] }}">
     <div class = "responseHeader">
       <div class = "qaAuthorContent">
-        <p class="asker">{{ content['answerer'] ~ ', ' }}<span>{{ content['role'] }}</span></p>
+        <div class="asker">
+          <p>{{ content['answerer'] ~ ', ' }}</p>
+          <span>{{ content['role'] }}</span>
+        </div>
         <div class = "responseStats">
           <div class = "responseDeleteContainer">
             <button class="delete deleteAnswer deleteBtn" id = "responseDelete" {{ 'display="none"' if user_meta['id'] != userID }}>
             Delete
             </button>
           </div>
-          <p class="votes"><span>{{ content['votes'] }}</span> upvotes</p>
+          <div class = "votes">
+            <span >{{ content['votes'] }}</span>
+            <p>upvotes</p>
+          </div>
           <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
           </p>
         </div>

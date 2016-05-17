@@ -581,6 +581,11 @@
               font-family: Bold;
             }
           }
+          .answerCount, .voteCounts {
+            p, span {
+              display: inline-block;
+            }
+          }
         }
       }
       .responseWrapperOut {
@@ -598,13 +603,19 @@
               vertical-align: middle;
               .asker {
                 display: block;
-                color: #333;
-                font-family: Regular;
-                font-size: 14px;
+                p {
+                  display: inline-block;
+                  color: #333;
+                  font-family: Regular;
+                  font-size: 14px;
+                  vertical-align: middle;
+                }
                 span {
                   font-family: Regular;
                   font-size: 13px;
                   color: #999;
+                  display: inline-block;
+                  vertical-align: middle;
                 }
               }
               .responseStats {
@@ -629,6 +640,12 @@
                     font-size: 12px;
                     padding: 1px 3px;
                     font-family: Bold;
+                  }
+                }
+                .votes {
+                  span, p {
+                    display: inline-block;
+                    vertical-align: middle;
                   }
                 }
               }

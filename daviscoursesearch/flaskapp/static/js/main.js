@@ -286,11 +286,11 @@ var DCS = {
     delAnswer: function(e) {
       var deleteEle = e.target;
       var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
-      var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerContent')[0];
-      var totalResponse = parseInt(closestResponseContainer.getAttribute("totalResponses"));
+      var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse -= 1;
-      closestResponseContainer.textContent = "";
-      closestResponseContainer.textContent = String(totalResponse) + " responses";
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
 
       var form_data = new FormData();
       form_data.append('answer_id', answer_id);
@@ -318,12 +318,12 @@ var DCS = {
       var course = DCS.course;
       var form_data = new FormData();
       var question_id = $(e.target).closest('.qabox').data('question-id');
-      var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerContent')[0];
-      var totalResponse = parseInt(closestResponseContainer.getAttribute("totalResponses"));
+      var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse += 1;
-      closestResponseContainer.childNodes[0].innerHTML = "";
-      closestResponseContainer.childNodes[0].innerHTML = String(totalResponse);
-
+      closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
       form_data.append('question_id', question_id);
       var inputFields = e.target.parentElement.parentElement.getElementsByClassName('responseBox');
       for (var i = 0; i < inputFields.length; i++) {
@@ -331,7 +331,6 @@ var DCS = {
           answ = inputFields[i].value;
         }
       }
-      console.log(answ);
       form_data.append('answer', answ);
       form_data.append('user_id', window.USER_META['id']);
       DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
@@ -400,12 +399,13 @@ var DCS = {
 
       qaBox.setAttribute('data-question-id', question_id);
 
+
+      qaBox.getElementsByClassName('voteCounts')[0].getElementsByTagName("SPAN")[0].textContent = "1";
+      qaBox.getElementsByClassName('answerCount')[0].getElementsByTagName("SPAN")[0].textContent = "0";
+
       qaBox.getElementsByClassName('votableContainer')[0].style.display = 'table-cell';
-      qaBox.getElementsByClassName('votes')[0].textContent = 'voted';
-      qaBox.getElementsByClassName('votes')[0].childNodes[0].innerHTML = "1";
       qaBox.getElementsByClassName('time')[0].textContent = this.prettyDateAndTime();
       qaBox.getElementsByClassName('questionText')[0].textContent = 'Q: ' + question_content;
-      qaBox.getElementsByClassName('answerCount')[0].getElementsByClassName('answerContent')[0] = '0 responses';
 
       var clickableVote = qaBox.getElementsByClassName('questionUpvote')[0];
       DCS.course.addQuestionVote(clickableVote);
@@ -414,6 +414,7 @@ var DCS = {
       document.getElementById('discourseWrapper').appendChild(qaBox);
       DCS.course.setupVotes();
       DCS.course.bindAddAnswer();
+      DCS.course.bindDelete();
     },
     prettyDateAndTime: function() {
       var now = new Date();
@@ -430,10 +431,12 @@ var DCS = {
       var answerBox = answerTemplateClone.getElementsByClassName('qaResponse')[0];
       answerBox.setAttribute("data-answer-id", answerId);
 
-      answerBox.getElementsByClassName('votes')[0].textContent = 'upvotes';
-      answerBox.getElementsByClassName('votes')[0].childNodes[0].innerHTML = "1";
-      answerBox.getElementsByClassName('asker')[0].textContent = window.USER_META['name'] + ",";
-      answerBox.getElementsByClassName('asker')[0].childNodes[0].innerHTML = window.USER_META['role'];
+      answerBox.getElementsByClassName('votes')[0].getElementsByTagName("SPAN")[0].textContent = "1";
+
+
+      answerBox.getElementsByClassName('asker')[0].getElementsByTagName("P")[0].textContent = window.USER_META['name'] + ", ";
+      answerBox.getElementsByClassName('asker')[0].getElementsByTagName("SPAN")[0].textContent = window.USER_META['role'];
+
       answerBox.getElementsByClassName('time')[0].textContent = this.prettyDateAndTime();
       answerBox.getElementsByClassName('questionText')[0].textContent = 'A: ' + answerContent;
 
@@ -443,6 +446,9 @@ var DCS = {
       var qaBox = DCS.course.qaBoxWithQuestionId(question_id);
       var parent = qaBox.getElementsByClassName('responseWrapperOut')[0];
       $(parent).prepend(answerBox);
+
+      DCS.course.setupVotes();
+      DCS.course.bindDelete();
     },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
