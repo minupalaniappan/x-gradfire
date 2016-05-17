@@ -461,7 +461,7 @@
 }
 #discourseContainer {
   width: 100%;
-  background-color: #fafafa;
+  background-color: white;
   display: table;
   #discourseWrapper {
     box-sizing: border;
@@ -482,7 +482,7 @@
       padding: 10px 0px 10px 0px;
       border-bottom: 1px solid #EBEBEB;
       display: table;
-      min-width: 800px;
+      min-width: 700px;
       .responseBox {
         width: 80%;
         display: inline-block;
@@ -526,7 +526,7 @@
     .qabox {
       margin: 0 auto;
       display: table;
-      min-width: 800px;
+      min-width: 700px;
       .qaQuestion {
         padding: 10px 0px 10px 0px;
         .qAuthorContent {
@@ -690,8 +690,24 @@
       .responseContainer {
         display: table;
         width: 100%;
+        padding: 5px 0px 5px 0px;
+        border-top: 1px solid #EBEBEB;
         .signupToRespond, .defResponseBox, .adviceResponseBox, .submitResponseBox {
           display: table-cell;
+        }
+        .signupToRespond {
+          text-align: center;
+          .signupToRespondButton {
+            text-align: center;
+            padding: 10px 10px 10px 10px;
+            border-radius: 3px;
+            background-color: $uc-blue;
+            border: none;
+            a {
+              color: white;
+              font-family: Semibold;
+            }
+          }
         }
         .defResponseBox, .adviceResponseBox {
           width: 70%;
