@@ -287,17 +287,14 @@ class PersonalizedFilters(object):
     def prerequisites(cls, user_meta):
       return CourseQuery(
         where_conditions=(("""
-          (
-            (WITH RECURSIVE prereq_satisfied AS
-              (SELECT 0, parent_req, array_agg(sts) child_satisfactions FROM
+          ((WITH RECURSIVE prereq_satisfied AS (
+              SELECT 0, parent_req, array_agg(sts) child_satisfactions FROM
 
-                 (SELECT DISTINCT ON (id) cp.*, (scc.student_id IS NOT NULL OR sce.student_id IS NOT NULL) sts
-                 FROM courses_prerequisites cp
+                 (SELECT DISTINCT ON (id) cp.*, (scc.student_id IS NOT NULL OR sce.student_id IS NOT NULL) sts FROM courses_prerequisites cp
                  LEFT JOIN courses c ON c.subject = cp.req_subject AND c.number = cp.req_number
                  LEFT JOIN students_completed_courses scc ON scc.student_id = %s AND scc.course_id = c.id
                  LEFT JOIN students_course_equivalences sce ON sce.student_id = %s AND sce.subject = c.subject AND sce.number = c.number
-                 WHERE cp.course_id = courses.id AND cp.rel IS NULL
-                 ORDER BY id, sts DESC) course_satisfaction
+                 WHERE cp.course_id = courses.id AND cp.rel IS NULL ORDER BY id, sts DESC) course_satisfaction
 
                GROUP BY parent_req
                UNION
@@ -309,24 +306,16 @@ class PersonalizedFilters(object):
                WHERE cp.parent_req IS NOT NULL)
 
             SELECT ((root_req.rel = 'OR' AND true = ANY(array_agg(child_satisfactions))) OR
-             (root_req.rel = 'AND' and TRUE = ALL(array_agg(child_satisfactions)))) satisfied
+             (root_req.rel = 'AND' and TRUE = ALL(array_agg(child_satisfactions))))
             FROM
              (SELECT parent_req, unnest(child_satisfactions) FROM prereq_satisfied)
              ps(parent_req, child_satisfactions)
-            JOIN courses_prerequisites root_req ON root_req.subject = courses.subject
-              AND root_req.number = courses.number
-              AND root_req.term_year = courses.term_year
-              AND root_req.term_month = courses.term_month
-              AND root_req.parent_req IS NULL AND ps.parent_req = root_req.id
-            GROUP BY ps.parent_req, root_req.rel
-            ORDER BY satisfied DESC LIMIT 1) = true
-            or NOT EXISTS (SELECT 1 FROM courses_prerequisites cp WHERE cp.subject = courses.subject AND cp.number = courses.number
-                 AND cp.term_year = courses.term_year AND cp.term_month = courses.term_month)
-          )
-              """,
-                # NOT EXISTS condition will allow classes without parsed prereqs to be included; this filter is soft
+            JOIN courses_prerequisites root_req ON root_req.course_id = courses.id AND root_req.parent_req IS NULL AND ps.parent_req = root_req.id
+            GROUP BY ps.parent_req, root_req.rel) = true or
+            NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id)
+            OR courses.prerequisites ILIKE '%%concurrent%%n')
+            """,
           user_meta['id'], user_meta['id']),))
-
 
     @classmethod
     def hide_completed_courses(cls, user_meta):

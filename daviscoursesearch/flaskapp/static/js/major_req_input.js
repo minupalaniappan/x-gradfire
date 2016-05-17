@@ -202,6 +202,7 @@ function pushPrerequisites(reqContainer) {
 
   DCS.common.postFormData('/admin/api/store_prerequisites', formData, function(resp) {
     update_requirements_from_node(JSON.parse(resp), reqContainer, pushPrerequisites.bind(this, reqContainer));
+    window.location.replace(window.location.href.split('#')[0] + '#' + reqContainer.id);
   });
 }
 
