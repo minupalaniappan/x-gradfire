@@ -1209,7 +1209,7 @@ footer {
   #discourseContainer #discourseWrapper {
     box-sizing: border;
     display: table-cell;
-    width: 60.5%;
+    width: 24.5%;
     padding-left: 20px;
     border-right: 1px solid #EBEBEB; }
     #discourseContainer #discourseWrapper #signupButtonComments {
@@ -1512,6 +1512,26 @@ footer {
   #discourseContainer #relatedClasses {
     display: table-cell;
     width: 30%; }
+    #discourseContainer #relatedClasses .relatedHeader {
+      display: block;
+      padding: 10px; }
+      #discourseContainer #relatedClasses .relatedHeader p {
+        font-family: Semibold;
+        color: #333;
+        border-bottom: 1px solid #e2e2e2;
+        text-align: left;
+        font-size: 15px;
+        padding-bottom: 10px; }
+    #discourseContainer #relatedClasses .relatedLinks {
+      padding: 10px;
+      padding-top: 0px; }
+      #discourseContainer #relatedClasses .relatedLinks a {
+        display: block;
+        color: #2b6dad;
+        margin: 5px 0px 5px 0px;
+        font-family: Regular; }
+      #discourseContainer #relatedClasses .relatedLinks a:hover {
+        text-decoration: underline; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */

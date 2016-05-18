@@ -74,7 +74,7 @@
             </button>
           </a>
         </div>
-        <div class = "defResponseBox" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] }}>
+        <div class = "defResponseBox" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] or content['user_answered'] }}>
           <textarea type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response"></textarea>
         </div>
         <div class = "adviceResponseBox" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
@@ -268,11 +268,14 @@
     {% endfor %}
   </div>
   <div id = "relatedClasses">
-    <ul>
-    {% for relatedCourse in course['related'] %}
-      <li>{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}</li>
-    {% endfor %}
-    </ul>
+    <div class = "relatedHeader">
+      <p>Related Courses</p>
+    </div>
+    <div class = "relatedLinks">
+      {% for relatedCourse in course['related'] %}
+        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}: {{ relatedCourse['title'] }}</a>
+      {% endfor %}
+    </div>
   </div>
 </div>
 
