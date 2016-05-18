@@ -228,11 +228,11 @@ var DCS = {
                                   // an <a> tag enclosing the upvote with a background image managed with :active
                                   // instead of managing src and classname in js.
         upvoteLink.addEventListener("click", function() {
-          if(this.childNodes[0].className == 'notvoted') {
+          if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
             DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
             var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
             votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
-            this.childNodes[0].className = 'upvoted';
+            this.className += ' upvoted';
           }
         });
     },

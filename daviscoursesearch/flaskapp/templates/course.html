@@ -44,12 +44,7 @@
         </div>
       </div>
       <div class = "qaStatsBox">
-        <div class = "votableContainer" {{ 'style="display: none"' | safe if not content['votable'] or not user_meta }}>
-          {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-            <a class = "questionUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-              <button class="upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] }}">Vote</button>
-            </a>
-        </div>
+          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}">Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
           <button class="delete deleteQuestion deleteBtn">
             Delete
@@ -118,9 +113,7 @@
       </div>
       <div class = "responseVotable">
         {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-        <a class = "responseUpvote" {{ 'style="display: none"' | safe if not user_meta }}>
-          <button class="upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] }}">Vote</button>
-        </a>
+        <button class="responseUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] }}" {{ 'style="display: none"' | safe if not user_meta }}>Vote</button>
       </div>
     </div>
     <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>
