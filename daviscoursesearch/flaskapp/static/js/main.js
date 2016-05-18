@@ -282,6 +282,12 @@ var DCS = {
       form_data.append('question_id', question_id);
       DCS.common.postFormData(DCS.common.API.delQuestion, form_data,
         this.delQuestionCallback.bind(this, question_id));
+      var wholeQuestionContainer = document.getElementById('discourseWrapper');
+      if(!wholeQuestionContainer.getElementsByClassName('qaBox').length) {
+        if (document.getElementsByClassName('chatdialogue')[0]) {
+          document.getElementsByClassName('chatdialogue')[0].style.display = "table";
+        }
+      }
     },
     delAnswer: function(e) {
       var deleteEle = e.target;
