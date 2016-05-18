@@ -36,6 +36,14 @@ def escape_user_content(question):
 
     return question
 
+def add_user_answered(question, user_id):
+    if any(answer['user_id'] == user_id for answer in question['answers']):
+        question['user_answered'] = True
+    else:
+        question['user_answered'] = False
+
+    return question
+
 def questions_and_answers_for_course(subject, number, user_id):
     cur = db_conn.cursor()
     cur.execute("""select row_to_json(question_and_answers) as questions from
@@ -59,6 +67,7 @@ def questions_and_answers_for_course(subject, number, user_id):
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
+    questions = [add_user_answered(question, user_id) for question in questions]
 
     return questions
 
