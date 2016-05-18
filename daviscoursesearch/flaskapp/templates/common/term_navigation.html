@@ -1,5 +1,6 @@
 {% macro termNavigation(prev_term_link = None, next_term_link = None) %}
 <section id = 'toggleContent'>
+    <div style = "max-width: 1000px; margin: 0 auto;">
             {% if prev_term_link %}
         <a class="term_nav" href="{{ prev_term_link }}">
         <div id = 'bwd'>
@@ -21,7 +22,8 @@
             </div>
         </a>
         {% endif %}
-    </section>
+    </div>
+</section>
 {% endmacro %}
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}

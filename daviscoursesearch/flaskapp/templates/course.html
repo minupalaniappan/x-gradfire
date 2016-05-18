@@ -264,9 +264,16 @@
     <div id="answerTemplate" style="display: none">
       {{ answerBox({}) }}
     </div>
-    {% for question in course['questions'] %}
-      {{ questionBox(question) }}
-    {% endfor %}
+    {% if not course['questions'] %}
+      <div class = "chatdialogue">
+        <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
+        <p>Ask a question to start a conversation</p>
+      </div>
+    {% else %}
+      {% for question in course['questions'] %}
+        {{ questionBox(question) }}
+      {% endfor %}
+    {% endif %}
   </div>
   <div id = "relatedClasses">
     <div class = "relatedHeader">

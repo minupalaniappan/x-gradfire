@@ -496,9 +496,9 @@ header {
         position: relative; }
         header #header_frame #user_actions .nav_bar p {
           padding: 0px 10px 0px 10px;
-          border-left: 1px solid #EBEBEB;
-          font-family: Semibold;
-          color: #5AA3E8; }
+          font-family: LogoRegular;
+          color: black;
+          font-size: 15px; }
           @media screen and (min-width: 590px) and (max-width: 903px) {
             header #header_frame #user_actions .nav_bar p {
               font-size: 12px;
@@ -507,6 +507,15 @@ header {
             header #header_frame #user_actions .nav_bar p {
               font-size: 10px;
               padding: 0px 2px 0px 2px; } }
+        header #header_frame #user_actions .nav_bar #signup {
+          font-family: LogoBold;
+          color: white;
+          background-color: #5AA3E8;
+          border: none;
+          padding: 15px 20px 15px 20px;
+          margin: 0px 10px 0px 10px;
+          border-radius: 2px;
+          font-size: 15px; }
       header #header_frame #user_actions #schedule_container, header #header_frame #user_actions #settings_container {
         display: none;
         z-index: 999;
@@ -706,22 +715,22 @@ header {
       padding: 0; } }
   #toggleContent #fwd {
     text-align: right;
-    float: right;
-    right: 10px; }
+    right: 10px;
+    display: inline-block; }
   #toggleContent #bwd {
-    float: left;
     left: 10px;
-    text-align: left; }
+    text-align: left;
+    display: inline-block; }
+  #toggleContent #fwd {
+    float: right; }
+  #toggleContent #bwd {
+    float: left; }
   #toggleContent #fwd, #toggleContent #bwd {
-    position: absolute;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
     line-height: 40px; }
     #toggleContent #fwd img, #toggleContent #bwd img {
       line-height: 40px;
       vertical-align: middle;
+      display: inline-block;
       width: 15px; }
     #toggleContent #fwd p, #toggleContent #bwd p {
       font-family: Semibold;
@@ -730,7 +739,9 @@ header {
       text-align: center; }
   #toggleContent #termContext {
     text-align: center;
-    margin: 0 auto; }
+    margin: 0 auto;
+    display: inline-block;
+    vertical-align: middle; }
     #toggleContent #termContext p {
       font-family: Bold;
       color: #282828;
@@ -1284,6 +1295,22 @@ header {
         line-height: normal;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0; }
+    #discourseContainer #discourseWrapper .chatdialogue {
+      background-color: #eee;
+      padding: 10px 0px 10px 0px;
+      display: table;
+      min-width: 700px;
+      border-radius: 3px;
+      text-align: center;
+      padding: 40px 0px 40px 0px;
+      margin: 20px auto; }
+      #discourseContainer #discourseWrapper .chatdialogue img {
+        width: 70px; }
+      #discourseContainer #discourseWrapper .chatdialogue p {
+        font-family: LogoRegular;
+        color: #333;
+        font-size: 19px;
+        padding: 40px 0px 0px 0px; }
     #discourseContainer #discourseWrapper .qabox {
       margin: 0 auto;
       display: table;

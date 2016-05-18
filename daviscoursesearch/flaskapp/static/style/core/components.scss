@@ -146,11 +146,12 @@ header {
       .nav_bar {
         display: inline-block;
         position: relative;
+
         p {
           padding: 0px 10px 0px 10px;
-          border-left: 1px solid $uc-light-sub;
-          font-family: Semibold;
-          color: $uc-blue;
+          font-family: LogoRegular;
+          color: black;
+          font-size: 15px;
           @media screen and (min-width: 590px) and (max-width: 903px) {
             font-size: 12px;
             padding: 0px 7px 0px 7px;
@@ -159,6 +160,16 @@ header {
             font-size: 10px;
             padding: 0px 2px 0px 2px;
           }
+        }
+        #signup {
+          font-family: LogoBold;
+          color: white;
+          background-color: $uc-blue;
+          border: none;
+          padding: 15px 20px 15px 20px;
+          margin: 0px 10px 0px 10px;
+          border-radius: 2px;
+          font-size: 15px;
         }
       }
       #schedule_container, #settings_container {

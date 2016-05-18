@@ -304,6 +304,9 @@ var DCS = {
         this.delAnswerCallback.bind(this, answer_id));
     },
     addQuestion: function(e) {
+        if (document.getElementsByClassName('chatdialogue')[0]) {
+          document.getElementsByClassName('chatdialogue')[0].style.display = "none";
+        }
         var inputField = document.getElementById('askQuestion');
         var question = inputField.value;
         console.log(inputField);
@@ -407,7 +410,7 @@ var DCS = {
       var questionTemplateClone = questionTemplate.cloneNode(true);
       questionTemplateClone.style.display = 'block';
       var qaBox = questionTemplateClone.getElementsByClassName('qabox')[0];
-
+      qaBox.getElementsByClassName('deleteContainer')[0].style.display = "inline-block";
       qaBox.setAttribute('data-question-id', question_id);
 
 

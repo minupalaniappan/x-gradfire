@@ -32,26 +32,35 @@
   text-align: center;
   #fwd {
     text-align: right;
-    float: right;
+    //float: right;
     right: 10px;
+    display: inline-block;
   }
 
   #bwd {
-    float: left;
+    //float: left;
     left: 10px;
     text-align: left;
+    display: inline-block;
   }
 
+  #fwd {
+    float: right;
+  }
+  #bwd {
+    float: left;
+  }
   #fwd, #bwd {
-    position: absolute;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
+    //position: absolute;
+    //top: 50%;
+    //-webkit-transform: translateY(-50%);
+    //-ms-transform: translateY(-50%);
+    //transform: translateY(-50%);
     line-height: 40px;
     img {
       line-height: 40px;
       vertical-align: middle;
+      display: inline-block;
       width: 15px;
     }
 
@@ -65,6 +74,8 @@
   #termContext {
     text-align: center;
     margin: 0 auto;
+    display: inline-block;
+    vertical-align: middle;
     p {
       font-family: Bold;
       color: $uc-darkest;
