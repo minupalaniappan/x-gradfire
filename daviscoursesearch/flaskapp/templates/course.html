@@ -275,11 +275,14 @@
     {% endfor %}
   </div>
   <div id = "relatedClasses">
-    <ul>
-    {% for relatedCourse in course['related'] %}
-      <li>{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}</li>
-    {% endfor %}
-    </ul>
+    <div class = "relatedHeader">
+      <p>Related Courses</p>
+    </div>
+    <div class = "relatedLinks">
+      {% for relatedCourse in course['related'] %}
+        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}: {{ relatedCourse['title'] }}</a>
+      {% endfor %}
+    </div>
   </div>
 </div>
 
