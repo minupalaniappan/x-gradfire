@@ -107,14 +107,14 @@
             </button>
           </div>
           <div class = "votes">
-            <span >{{ content['votes'] }}</span>
+            <span class="votesCount">{{ content['votes'] }}</span>
             <p>upvotes</p>
           </div>
         </div>
       </div>
       <div class = "responseVotable">
         {% set upvote_img = 'imgs/upvote.png' if not content['user_voted'] else 'imgs/upvotedone.png' %}
-        <button class="responseUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] }}" {{ 'style="display: none"' | safe if not user_meta }}>Vote</button>
+        <button class="responseUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted'] }}>Vote</button>
       </div>
     </div>
     <div class = "endorsements" {{ 'style="display: none"' | safe if not content['endorsements'] }}>

@@ -1316,7 +1316,7 @@ header {
         #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox {
           padding: 0px 0px 5px 0px; }
           #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer {
-            display: table-cell;
+            display: inline-block;
             padding-right: 10px; }
             #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount p, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer p {
               font-family: Regular;

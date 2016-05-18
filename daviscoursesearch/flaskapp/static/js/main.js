@@ -257,13 +257,13 @@ var DCS = {
     },
     addResponseVote: function(upvoteLink) {
       upvoteLink.addEventListener("click", function() {
-        if(this.childNodes[0].className == 'notvoted') {
+        if(this.className.split(' ').indexOf('upvoted') == -1) {
           var answer = $(upvoteLink).closest('.qaResponse');
           DCS.course.addVote('answer', answer.data("answer-id"));
           DCS.course.addEndorsementIfNotStudent(answer);
-          var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
-          votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
-          this.childNodes[0].className = 'upvoted';
+          var votes = answer.get(0).getElementsByClassName('votesCount')[0];
+          votes.innerHTML = parseInt(votes.innerHTML) + 1;
+          this.className += ' upvoted';
         }
       });
     },
@@ -414,7 +414,6 @@ var DCS = {
       qaBox.getElementsByClassName('voteCounts')[0].getElementsByTagName("SPAN")[0].textContent = "1";
       qaBox.getElementsByClassName('answerCount')[0].getElementsByTagName("SPAN")[0].textContent = "0";
 
-      qaBox.getElementsByClassName('votableContainer')[0].style.display = 'table-cell';
       qaBox.getElementsByClassName('time')[0].textContent = this.prettyDateAndTime();
       qaBox.getElementsByClassName('questionText')[0].textContent = 'Q: ' + question_content;
 

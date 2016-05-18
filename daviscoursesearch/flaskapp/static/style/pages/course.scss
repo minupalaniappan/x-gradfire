@@ -561,7 +561,7 @@
         .qaStatsBox {
           padding: 0px 0px 5px 0px;
           .votableContainer, .voteCounts, .answerCount, .deleteContainer {
-            display: table-cell;
+            display: inline-block;
             padding-right: 10px;
             p {
               font-family: Regular;
