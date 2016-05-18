@@ -1352,6 +1352,10 @@ header {
               vertical-align: middle; }
               #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker {
                 display: block; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  width: 15px; }
                 #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker p {
                   display: inline-block;
                   color: #333;

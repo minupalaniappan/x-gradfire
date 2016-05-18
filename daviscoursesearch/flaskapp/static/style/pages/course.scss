@@ -605,6 +605,11 @@
               vertical-align: middle;
               .asker {
                 display: block;
+                img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  width: 15px;
+                }
                 p {
                   display: inline-block;
                   color: #333;
