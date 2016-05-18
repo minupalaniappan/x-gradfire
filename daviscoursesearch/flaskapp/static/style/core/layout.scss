@@ -3,17 +3,22 @@
     padding: 60px 0px 30px 0px;
   }
 }
-body, html{
+/*body, html{
     height: 100%;
     margin: 0;
     overflow-x: scroll;
     overflow-y: auto;
     background-color: white;
+}*/
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+body {
+    margin: 0 0 60px; /* bottom = footer height */
 }
 
-body {
-  height: 100%;
-}
 #main {
   overflow-x: auto;
   overflow-y: hidden;
