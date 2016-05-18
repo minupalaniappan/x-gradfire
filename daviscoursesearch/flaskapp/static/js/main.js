@@ -431,6 +431,7 @@ var DCS = {
       return [(now.getMonth() + 1), now.getDate(), now.getFullYear()].join('/');
     },
     addAnswerToDOM: function(answer, answerId) {
+
       var question_id = answer.get('question_id');
       var answerContent = answer.get('answer');
       var user_id = answer.get('user_id');
@@ -440,6 +441,10 @@ var DCS = {
       answerTemplateClone.style.display = 'block';
       var answerBox = answerTemplateClone.getElementsByClassName('qaResponse')[0];
       answerBox.setAttribute("data-answer-id", answerId);
+
+      if (window.USER_META['role'] == 'student') {
+        answerBox.getElementsByClassName('verif')[0].style.display = 'none';
+      }
 
       answerBox.getElementsByClassName('votes')[0].getElementsByTagName("SPAN")[0].textContent = "1";
       answerBox.getElementsByClassName('responseDeleteContainer')[0].style.display = "table-cell";

@@ -1287,7 +1287,8 @@ header {
     #discourseContainer #discourseWrapper .qabox {
       margin: 0 auto;
       display: table;
-      min-width: 700px; }
+      min-width: 700px;
+      padding-bottom: 10px; }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
         padding: 10px 0px 10px 0px; }
         #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent {
@@ -1322,7 +1323,7 @@ header {
               font-family: Regular;
               color: #999;
               font-weight: 400;
-              font-size: 12px; }
+              font-size: 14px; }
             #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .votableContainer span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .voteCounts span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .answerCount span, #discourseContainer #discourseWrapper .qabox .qaQuestion .qaStatsBox .deleteContainer span {
               -webkit-font-smoothing: antialiased;
               border-radius: 2px;
@@ -1398,7 +1399,8 @@ header {
                     padding: 1px 3px;
                     font-family: Bold; }
                   #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes p, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .responseDeleteContainer p {
-                    font-family: Semibold; }
+                    font-family: Regular;
+                    font-size: 14px; }
                 #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes span, #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .responseStats .votes p {
                   display: inline-block;
                   vertical-align: middle; }

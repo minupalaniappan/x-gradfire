@@ -529,6 +529,7 @@
       margin: 0 auto;
       display: table;
       min-width: 700px;
+      padding-bottom: 10px;
       .qaQuestion {
         padding: 10px 0px 10px 0px;
         .qAuthorContent {
@@ -567,7 +568,7 @@
               font-family: Regular;
               color: #999;
               font-weight: 400;
-              font-size: 12px;
+              font-size: 14px;
             }
             span {
               -webkit-font-smoothing: antialiased;
@@ -659,7 +660,8 @@
                     font-family: Bold;
                   }
                   p {
-                    font-family: Semibold;
+                    font-family: Regular;
+                    font-size: 14px;
                   }
                 }
                 .votes {

@@ -44,7 +44,7 @@
         </div>
       </div>
       <div class = "qaStatsBox">
-          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}">Vote</button>
+          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta  }}>Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
           <button class="delete deleteQuestion deleteBtn">
             Delete
@@ -94,7 +94,7 @@
         <div class="asker">
           <p>{{ content['answerer'] ~ ', ' }}</p>
           <span>{{ content['role'] }}</span>
-          <img class = "verif" src="{{ url_for('static', filename = 'imgs/verif.png') }}" {{ 'style="display: none"' | safe if user_meta['role'] == 'student'  }}>
+          <img class = "verif" src="{{ url_for('static', filename = 'imgs/verif.png') }}" {{ 'style="display: none"' | safe if content['role'] == 'student'  }}>
         </div>
         <div class = "timeStampResponse">
           <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}
