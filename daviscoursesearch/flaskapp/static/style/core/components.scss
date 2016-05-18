@@ -182,7 +182,30 @@ header {
     }
   }
 }
-footer {
+
+.stickyFooter {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #fafafa;
+    padding: 15px 0px 15px 0px;
+    text-align: center;
+    p {
+      a, span {
+        font-family: LogoRegular;
+        color: #333;
+        font-size: 21px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    }
+}
+
+
+
+/*footer {
   height: 2em;
   left: 0;
   position: relative; //changed to relative from fixed also works if position is not there
@@ -200,7 +223,7 @@ footer {
       display: inline;
     }
   }
-}
+}*/
 .dropdown {
   font-family: Regular;
   width: 150px;
@@ -256,6 +279,7 @@ footer {
     }
   }
 }
+
 
 /* Portrait and Landscape */
 @media only screen

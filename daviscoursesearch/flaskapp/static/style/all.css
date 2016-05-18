@@ -246,15 +246,20 @@ input[type="submit"] {
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
 
-body, html {
-  height: 100%;
-  margin: 0;
-  overflow-x: scroll;
-  overflow-y: auto;
-  background-color: white; }
+/*body, html{
+    height: 100%;
+    margin: 0;
+    overflow-x: scroll;
+    overflow-y: auto;
+    background-color: white;
+}*/
+html {
+  position: relative;
+  min-height: 100%; }
 
 body {
-  height: 100%; }
+  margin: 0 0 60px;
+  /* bottom = footer height */ }
 
 #main {
   overflow-x: auto;
@@ -515,23 +520,40 @@ header {
         header #header_frame #user_actions #settings_dropdown {
           display: none; } }
 
-footer {
+.stickyFooter {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #fafafa;
+  padding: 15px 0px 15px 0px;
+  text-align: center; }
+  .stickyFooter p a, .stickyFooter p span {
+    font-family: LogoRegular;
+    color: #333;
+    font-size: 21px; }
+  .stickyFooter p a:hover {
+    text-decoration: underline; }
+
+/*footer {
   height: 2em;
   left: 0;
-  position: relative;
-  width: 100%;
-  bottom: 0px; }
-  footer p {
+  position: relative; //changed to relative from fixed also works if position is not there
+  width:100%;
+  bottom: 0px;
+  p {
     text-align: center;
     padding-top: 25px;
     padding-bottom: 25px;
-    font-family: Regular; }
-  footer .mobile_footer_link {
-    display: none; }
-    @media screen and (max-width: 375px) {
-      footer .mobile_footer_link {
-        display: inline; } }
-
+    font-family: Regular;
+  }
+  .mobile_footer_link {
+    display: none;
+    @media screen and (max-width: $narrow-width) {
+      display: inline;
+    }
+  }
+}*/
 .dropdown {
   font-family: Regular;
   width: 150px;
@@ -583,7 +605,7 @@ footer {
   display: none; }
 #page_index #herobanner {
   background-color: #5AA3E8;
-  height: 90vh;
+  height: 70vh;
   text-align: center;
   padding: 15% 10px 0 10px; }
   #page_index #herobanner h1 {
@@ -1209,8 +1231,6 @@ footer {
   #discourseContainer #discourseWrapper {
     box-sizing: border;
     display: table-cell;
-    width: 24.5%;
-    padding-left: 20px;
     border-right: 1px solid #EBEBEB; }
     #discourseContainer #discourseWrapper #signupButtonComments {
       text-align: center;
@@ -1332,6 +1352,10 @@ footer {
               vertical-align: middle; }
               #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker {
                 display: block; }
+                #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  width: 15px; }
                 #discourseContainer #discourseWrapper .qabox .responseWrapperOut .qaResponse .responseHeader .qaAuthorContent .asker p {
                   display: inline-block;
                   color: #333;
@@ -1511,7 +1535,7 @@ footer {
       font-size: 14px; }
   #discourseContainer #relatedClasses {
     display: table-cell;
-    width: 30%; }
+    width: 33.2%; }
     #discourseContainer #relatedClasses .relatedHeader {
       display: block;
       padding: 10px; }

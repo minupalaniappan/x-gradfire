@@ -94,6 +94,7 @@
         <div class="asker">
           <p>{{ content['answerer'] ~ ', ' }}</p>
           <span>{{ content['role'] }}</span>
+          <img class = "verif" src="{{ url_for('static', filename = 'imgs/verif.png') }}" {{ 'style="display: none"' | safe if user_meta['role'] == 'student'  }}>
         </div>
         <div class = "timeStampResponse">
           <p class="time">{{ content['timestamp'].strftime('%-m/%-d/%Y at %-I:%M %p') if content['timestamp'] }}

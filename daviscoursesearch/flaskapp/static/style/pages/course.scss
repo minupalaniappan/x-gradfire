@@ -466,8 +466,6 @@
   #discourseWrapper {
     box-sizing: border;
     display: table-cell;
-    width: 24.5%;
-    padding-left: 20px;
     border-right: 1px solid #EBEBEB;
     #signupButtonComments {
       text-align: center;
@@ -607,6 +605,11 @@
               vertical-align: middle;
               .asker {
                 display: block;
+                img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  width: 15px;
+                }
                 p {
                   display: inline-block;
                   color: #333;
@@ -825,7 +828,7 @@
   }
   #relatedClasses {
     display: table-cell;
-    width: 30%;
+    width: 33.2%;
     .relatedHeader {
       display: block;
       padding: 10px;

@@ -1,20 +1,24 @@
  </div>
     </section>
-    <footer>
+    <footer class = "stickyFooter">
       <p>
-
-      {% if is_admin %}
-        <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a></li>
-      {% endif %}
-        {% if user_meta %} <a class="mobile_footer_link" href="/logout">Sign out <span>•</span></a> {% endif %}
-        <a class="mobile_footer_link" href="/preferences">Settings <span>•</span></a>
-        <a href="mailto:team@ucdiscourse.com">Contact</a>
-        <span>•</span>
-        <a id="sitemap" href="/sitemap">Sitemap</a>
+        <a href="mailto:team@ucdiscourse.com">About</a><span> |</span>
+        <a href="mailto:team@ucdiscourse.com">Press</a><span> |</span>
+        <a href="mailto:team@ucdiscourse.com">Jobs</a><span> |</span>
+        <a href="mailto:team@ucdiscourse.com">Privacy</a><span> |</span>
+        <a href="mailto:team@ucdiscourse.com">Terms</a>
+        {% if is_admin %}
+          <span>| </span><a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a><span> |</span>
+        {% endif %}
+        {% if user_meta %}
+          <a class="mobile_footer_link" href="/preferences">Settings</a><span> |</span>
+          <a class="mobile_footer_link" href="/logout">Sign out</a>
+        {% endif %}
+        <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
       </p>
-      <p>
+      <!--<p>
         Discourse is a student-run website and is not affiliated with the University of California.
-      </p>
+      </p>-->
     </footer>
     {% for script in footer_scripts|default([]) + ['main.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
