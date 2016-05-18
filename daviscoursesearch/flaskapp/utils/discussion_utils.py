@@ -48,7 +48,8 @@ def questions_and_answers_for_course(subject, number, user_id):
             join course_votes votes on votes.answer_id = a.id
             left join students voters on voters.id = votes.user_id
             where a.question_id = q.id and NOT a.deleted
-            group by a.id, students.id) as ans) as answers
+            group by a.id, students.id
+            ORDER BY students.role = 'student') as ans) as answers
         from course_questions as q
         join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
