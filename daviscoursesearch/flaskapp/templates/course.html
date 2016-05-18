@@ -80,7 +80,7 @@
         <div class = "adviceResponseBox" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
           <textarea type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?"></textarea>
         </div>
-        <div class = "submitResponseBox" {{ 'style="display: none"' | safe if not user_meta }}>
+        <div class = "submitResponseBox" {{ 'style="display: none"' | safe if not user_meta or content['user_answered'] }}>
           <button class = "submitResponseToQuestion">Submit answer</button>
         </div>
     </div>
