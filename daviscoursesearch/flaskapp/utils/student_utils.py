@@ -335,7 +335,7 @@ def ge_area_progress(user_id):
 
 def impacted_areas_for_course(user_id, course):
   completed_courses, course_equivalences = completed_and_equivalence_courses_for_user(user_id)
-  augmented_completed_courses = completed_courses + [(course['id'], course['units_hi'], course['ge_areas'])]
+  augmented_completed_courses = [(course['id'], course['units_hi'], course['ge_areas'])] + completed_courses
 
   completed_area_totals = calculate_ge_progress(completed_courses, course_equivalences)
   new_area_totals = calculate_ge_progress(augmented_completed_courses, course_equivalences)
