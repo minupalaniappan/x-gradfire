@@ -288,7 +288,11 @@ var DCS = {
       var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
       var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
-      responseBox.style.display = "block";
+      var submitBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
+
+      responseBox.style.display = "table-cell";
+      submitBox.style.display = "table-cell";
+
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse -= 1;
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
@@ -322,7 +326,9 @@ var DCS = {
       var question_id = $(e.target).closest('.qabox').data('question-id');
       var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      var submitBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
       responseBox.style.display = "none";
+      submitBox.style.display = "none";
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse += 1;
       closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
@@ -437,7 +443,7 @@ var DCS = {
       answerBox.setAttribute("data-answer-id", answerId);
 
       answerBox.getElementsByClassName('votes')[0].getElementsByTagName("SPAN")[0].textContent = "1";
-
+      answerBox.getElementsByClassName('responseDeleteContainer')[0].style.display = "table-cell";
 
       answerBox.getElementsByClassName('asker')[0].getElementsByTagName("P")[0].textContent = window.USER_META['name'] + ", ";
       answerBox.getElementsByClassName('asker')[0].getElementsByTagName("SPAN")[0].textContent = window.USER_META['role'];
