@@ -1071,6 +1071,7 @@ var DCS = {
           type: 'bar',
           data: data,
           options: {
+            maintainAspectRatio: true,
             legend: {
               display: false
             },
