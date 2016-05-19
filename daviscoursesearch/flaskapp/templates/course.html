@@ -29,11 +29,6 @@
       </div>
   </div>
 {% endmacro %}
-<<<<<<< HEAD
-<div id = "course_object" ><div id = 'courseData'>
-    <p>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
-    <p>{{ course['title'] }}</p>
-=======
 
 
 {% macro questionBox(content) %}
@@ -137,7 +132,6 @@
 <div id = "course_object" ><div id = 'courseData'>
     <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
     <p id="courseTitle">{{ course['title'] }}</p>
->>>>>>> master
   </div>
   <div id = 'courseOfferings'>
   {% if course['latest_offering'] %}
