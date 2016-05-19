@@ -1325,7 +1325,11 @@ var DCS = {
         });
     },
     setupQuestions: function() {
-      document.getElementById('questionPrompt').addEventListener("click", this.addQuestion.bind(this));
+      var questionPrompt = document.getElementById('questionPrompt');
+      if(!questionPrompt) {
+        return;
+      }
+      questionPrompt.addEventListener("click", this.addQuestion.bind(this));
       this.bindAddAnswer();
       this.bindDelete();
     },
