@@ -1154,6 +1154,10 @@ header {
 #sectionDistribution {
   border-left: 1px solid #EBEBEB;
   width: 33.33333%; }
+  @media screen and (max-width: 768px) {
+    #sectionDistribution {
+      display: block;
+      width: 100%; } }
   #sectionDistribution #sectionHeader {
     margin-left: 0px;
     width: 100%;
@@ -1270,7 +1274,10 @@ header {
       min-width: 700px; }
       @media screen and (max-width: 850px) {
         #discourseContainer #discourseWrapper #askContainer {
-          min-width: initial; } }
+          min-width: initial;
+          display: block;
+          padding: 10px 0px 10px 0px;
+          text-align: center; } }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
         width: 79.7%;
         display: inline-block;
@@ -1284,6 +1291,9 @@ header {
         vertical-align: text-top;
         overflow: visible;
         height: 22px; }
+        @media screen and (max-width: 850px) {
+          #discourseContainer #discourseWrapper #askContainer .responseBox {
+            width: 40%; } }
       #discourseContainer #discourseWrapper #askContainer .questionSubmit {
         width: 18.5%;
         display: inline-block;
@@ -1308,6 +1318,9 @@ header {
         line-height: normal;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0; }
+        @media screen and (max-width: 850px) {
+          #discourseContainer #discourseWrapper #askContainer .questionSubmit {
+            width: 10%; } }
     #discourseContainer #discourseWrapper .chatdialogue {
       background-color: #eee;
       padding: 10px 0px 10px 0px;
@@ -1332,6 +1345,11 @@ header {
       display: table;
       min-width: 700px;
       padding-bottom: 10px; }
+      @media screen and (max-width: 850px) {
+        #discourseContainer #discourseWrapper .qabox {
+          min-width: initial;
+          display: block;
+          padding: 0px 10px 0px 10px; } }
       #discourseContainer #discourseWrapper .qabox .qaQuestion {
         padding: 10px 0px 10px 0px; }
         #discourseContainer #discourseWrapper .qabox .qaQuestion .qAuthorContent {

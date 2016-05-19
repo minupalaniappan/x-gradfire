@@ -351,7 +351,10 @@
   @extend .dataBlock;
   border-left: 1px solid $uc-light-sub;
   @include col(4);
-
+  @media screen and (max-width: $medium-width) {
+    display: block;
+    width: 100%
+  }
   #sectionHeader {
     margin-left: 0px;
     width: 100%;
@@ -494,6 +497,9 @@
       min-width: 700px;
       @media screen and (max-width: $large-width) {
         min-width: initial;
+        display: block;
+        padding: 10px 0px 10px 0px;
+        text-align: center;
       }
       .responseBox {
         width: 79.7%;
@@ -508,6 +514,9 @@
         vertical-align: text-top;
         overflow: visible;
         height: 22px;
+        @media screen and (max-width: $large-width) {
+          width: 40%;
+        }
       }
       .questionSubmit {
         width: 18.5%;
@@ -533,6 +542,9 @@
         line-height: normal;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
+        @media screen and (max-width: $large-width) {
+          width: 10%;
+        }
       }
     }
     .chatdialogue {
@@ -562,6 +574,11 @@
       margin: 0 auto;
       display: table;
       min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+        display: block;
+        padding: 0px 10px 0px 10px;
+      }
       padding-bottom: 10px;
       .qaQuestion {
         padding: 10px 0px 10px 0px;
