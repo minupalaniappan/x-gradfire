@@ -8,7 +8,7 @@
   }
 }
 #chart_div {
-  height: 300px;
+  height: auto;
   width: 100%;
 }
 #course_object {
@@ -17,7 +17,6 @@
   width: 100%;
   .block {
     display: table-cell;
-    width: 50%;
     @media screen and (max-width: $narrow-width) {
       padding: 10px;
     }
@@ -32,13 +31,16 @@
     p {
       padding: 5px 0px 5px 0px;
     }
-    p:first-child {
+    #courseNumber {
       font-family: LogoBold;
       font-size: 35px;
       color: white;
       text-align: left;
+      a:visited {
+        color: white;
+      }
     }
-    p:nth-child(2) {
+    #courseTitle {
       font-family: LogoRegular;
       font-size: 20px;
       color: white;
@@ -59,182 +61,177 @@
     }
   }
 }
-.courseContainer {
-  background-color: white;
-  width: 100%;
-  border-bottom: 1px solid $uc-light-sub;
-  display: table;
-  table-layout: fixed;
-  .courseContainerBlock {
-    display: table-cell;
-    padding: 10px 20px 10px 20px;
-    @media screen and (max-width: $narrow-width) {
-      padding: 10px;
-      display: block;
-    }
-    @media screen and (max-width: $medium-width) {
-      padding: 10px;
-      display: block;
-    }
+.courseContainerBlock {
+  display: table-cell;
+  padding: 10px 20px 10px 20px;
+  @media screen and (max-width: $narrow-width) {
+    padding: 10px;
+    display: block;
   }
-  #courseResources {
-    @media screen and (max-width: $narrow-width) {
-      display: block;
-
-      padding: 10px 0px 10px 10px;
-    }
-    @media screen and (max-width: $medium-width) {
-      display: block;
-
-      padding: 10px 0px 10px 10px;
-    }
-    @extend .courseContainerBlock;
-    border-right: 1px solid $uc-light-sub;
-    .courseResourcesBlock {
-      border-bottom: 1px solid $uc-light-sub;
-
-    }
-    .titleFonts {
-      font-family: Semibold;
-      font-size: 18px;
-      color: $uc-darkest;
-      text-align: left;
-      padding: 5px 0px 5px 0px;
-    }
-    #description {
-      @extend .courseResourcesBlock;
-      p:first-child {
-        @extend .titleFonts;
-      }
-      p:nth-child(2) {
-        font-family: Regular;
-        font-size: 14px;
-        line-height: 1.5em;
-        color: $uc-dark-header;
-        text-align: left;
-      }
-    }
-    #textbooks {
-      @extend .courseResourcesBlock;
-      #headerTextbooks {
-        @extend .titleFonts;
-      }
-      li {
-        display: table;
-        width: 100%;
-        padding: 5px 0px 5px 0px;
-        p {
-          display: table-cell;
-          width: 70%;
-          font-family: Regular;
-          color: $uc-gray;
-          font-size: 18px;
-          vertical-align: middle;
-        }
-        a {
-          display: table-cell;
-          width: 30%;
-          vertical-align: middle;
-          button {
-            background-color: #50E3C2;
-            color: white;
-            font-family: Semibold;
-            font-size: 14px;
-            float: right;
-            border: none;
-            border-radius: 2px;
-            padding: 10px 15px;
-          }
-        }
-      }
-    }
-    #enrollment {
-      @extend .courseResourcesBlock;
-      border-bottom: none;
-      p:first-child {
-        @extend .titleFonts;
-      }
-      canvas {
-        text[text-anchor="middle"] {
-          font-size: 12px;
-        }
-      }
-    }
+  @media screen and (max-width: $medium-width) {
+    padding: 10px;
+    display: block;
   }
-  #courseMetaData {
-    @extend .courseContainerBlock;
-    @include col(4);
-    @media screen and (max-width: $medium-width) {
-      width: 100%;
-      display: block;
-      text-align: center;
+}
+#courseResources {
+  @media screen and (max-width: $narrow-width) {
+    display: block;
+
+    padding: 10px 0px 10px 10px;
+  }
+  @media screen and (max-width: $medium-width) {
+    display: block;
+
+    padding: 10px 0px 10px 10px;
+  }
+  @extend .courseContainerBlock;
+  border-right: 1px solid $uc-light-sub;
+  .courseResourcesBlock {
+    border-bottom: 1px solid $uc-light-sub;
+
+  }
+  .titleFonts {
+    font-family: Semibold;
+    font-size: 18px;
+    color: $uc-darkest;
+    text-align: left;
+    padding: 5px 0px 5px 0px;
+  }
+  #description {
+    @extend .courseResourcesBlock;
+    padding: 10px 0px 10px 0px;
+    p:first-child {
+      @extend .titleFonts;
     }
-    .courseMetaDataBlock {
-      padding: 10px 0px 10px 10px;
-      border-bottom: 1px solid $uc-light-sub;
-    }
-    .publicHeaderFont {
+    p:nth-child(2) {
       font-family: Regular;
-      color: $uc-gray;
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.5em;
+      color: $uc-dark-header;
+      text-align: left;
     }
-    #quarter {
-      @extend .courseMetaDataBlock;
+  }
+  #textbooks {
+    @extend .courseResourcesBlock;
+    #headerTextbooks {
+      @extend .titleFonts;
+    }
+    li {
+      display: table;
+      width: 100%;
+      padding: 5px 0px 5px 0px;
       p {
-        @extend .publicHeaderFont;
-      }
-      span {
-        @extend .publicHeaderFont;
-        font-family: Semibold;
-      }
-    }
-    #metaNumbers {
-      @extend .courseMetaDataBlock;
-      p:first-child {
-        @extend .publicHeaderFont;
-        font-family: Semibold;
-      }
-      div {
         display: table-cell;
-        @media screen and (max-width: $narrow-width) {
-          display: block;
-        }
-        @media screen and (max-width: $medium-width) {
-          display: block;
-        }
-        padding-top: 5px;
-        padding-right: 10px;
-        p {
-          display: block;
-        }
-        span {
-          @extend .publicHeaderFont;
-        }
+        width: 70%;
+        font-family: Regular;
+        color: $uc-gray;
+        font-size: 18px;
+        vertical-align: middle;
       }
-
-    }
-    #fulfillments {
-      @extend .courseMetaDataBlock;
-      p {
-        @extend .publicHeaderFont;
-        padding: 5px 0px 5px 0px;
-      }
-      span {
-        @extend .publicHeaderFont;
-        font-family: Semibold;
-      }
-
-    }
-    #prerequisites {
-      @extend .courseMetaDataBlock;
-      @extend #quarter;
-      border-bottom: none;
-      p {
-        line-height: 1.5em;
+      a {
+        display: table-cell;
+        width: 30%;
+        vertical-align: middle;
+        button {
+          background-color: #50E3C2;
+          color: white;
+          font-family: Semibold;
+          font-size: 14px;
+          float: right;
+          border: none;
+          border-radius: 2px;
+          padding: 10px 15px;
+        }
       }
     }
   }
 }
+#courseMetaData {
+  @extend .courseContainerBlock;
+  @include col(4);
+  @media screen and (max-width: $large-width) {
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 0px;
+  }
+  .courseMetaDataBlock {
+    padding: 10px 0px 10px 10px;
+    border-bottom: 1px solid $uc-light-sub;
+  }
+  .publicHeaderFont {
+    font-family: Regular;
+    color: $uc-gray;
+    font-size: 15px;
+  }
+  #quarter {
+    @extend .courseMetaDataBlock;
+    p {
+      @extend .publicHeaderFont;
+    }
+    span {
+      @extend .publicHeaderFont;
+      font-family: Semibold;
+    }
+  }
+  #metaNumbers {
+    @extend .courseMetaDataBlock;
+    p:first-child {
+      @extend .publicHeaderFont;
+      font-family: Semibold;
+    }
+    div {
+      display: table-cell;
+      @media screen and (max-width: $narrow-width) {
+        display: block;
+      }
+      @media screen and (max-width: $medium-width) {
+        display: block;
+      }
+      padding-top: 5px;
+      padding-right: 10px;
+      p {
+        display: block;
+      }
+      span {
+        @extend .publicHeaderFont;
+      }
+    }
+
+  }
+  #fulfillments {
+    @extend .courseMetaDataBlock;
+    p {
+      @extend .publicHeaderFont;
+      padding: 5px 0px 5px 0px;
+      text-decoration-color: $uc-gray;
+      text-decoration: underline;
+    }
+    span {
+      @extend .publicHeaderFont;
+      font-family: Semibold;
+    }
+
+  }
+  #prerequisites {
+    @extend .courseMetaDataBlock;
+    @extend #quarter;
+    p {
+      line-height: 1.5em;
+    }
+  }
+  #teachers {
+    @extend .courseMetaDataBlock;
+    @extend #quarter;
+    border-bottom: none;
+    p {
+      text-decoration: underline;
+      line-height: 1.5em;
+      text-decoration-color: $uc-gray;
+    }
+  }
+}
+
 .progressContainer {
   background-color: $uc-ultra-light-2;
   width: 100%;
@@ -284,184 +281,636 @@
     }
   }
 }
-.dataContainer {
+.splitInfoRow {
   background-color: white;
   width: 100%;
   border-bottom: 1px solid $uc-light-sub;
   display: table;
-  .dataBlock {
-    box-sizing: border-box;
-    display: table-cell;
-    border-right: 1px solid $uc-light-sub;
-    width: 50%;
-    @media screen and (max-width: $narrow-width) {
-      display: block;
-      width: 100%;
+  table-layout: fixed;
+}
+.dataBlock {
+  box-sizing: border-box;
+  display: table-cell;
+  border-right: 1px solid $uc-light-sub;
+  @media screen and (max-width: $narrow-width) {
+    display: block;
+    width: 100%;
+  }
+  @media screen and (max-width: $medium-width) {
+    display: block;
+    width: 100%;
+  }
+  .sectionTitle, p:first-child {
+    font-family: Semibold;
+    font-size: 18px;
+    color: $uc-darkest;
+    text-align: center;
+    padding: 5px 0px 10px 0px;
+    margin-left: 20px;
+  }
+}
+#gradeDistribution {
+  text-align: center;
+  canvas {
+    max-height: 400px;
+    max-width: 800px;
+    margin: auto;
+  }
+  #gradeFormContainer {
+    padding: 10px 20px 10px 20px;
+    text-align: center;
+    p, .select_container, .selectform, form, select {
+      display: inline-block;
+      @media screen and (max-width: $narrow-width) {
+        font-size: 15px;
+      }
+      @media screen and (max-width: $medium-width) {
+        font-size: 15px;
+      }
     }
-    @media screen and (max-width: $medium-width) {
-      display: block;
-      width: 100%;
-    }
+    font-family: Regular;
+  }
+}
+#enrollment {
+    text-align: center;
+    border-bottom: none;
     p:first-child {
+      text-align: center;
+      /* padding-left: 20px; */
       font-family: Semibold;
+      padding: 15px 0px 10px 0px;
       font-size: 18px;
-      color: $uc-darkest;
-      text-align: center;
-      padding: 5px 0px 10px 0px;
-      margin-left: 20px;
     }
+    canvas {
+      max-height: 400px;
+      max-width: 800px;
+      margin: auto;
+      text[text-anchor="middle"] {
+        font-size: 12px;
+      }
+    }
+}
+#sectionDistribution {
+  @extend .dataBlock;
+  border-left: 1px solid $uc-light-sub;
+  @include col(4);
+  @media screen and (max-width: $medium-width) {
+    display: block;
+    width: 100%
   }
-  #gradeDistribution {
-    @extend .dataBlock;
-
-    #gradeFormContainer {
-      padding: 10px 20px 10px 20px;
-      text-align: center;
-      p, .select_container, .selectform, form, select {
-        display: inline-block;
-        @media screen and (max-width: $narrow-width) {
-          font-size: 15px;
-        }
-        @media screen and (max-width: $medium-width) {
-          font-size: 15px;
-        }
-      }
-      p:nth-child(2) {
-        @extend p:first-child;
-        margin-left: 0px;
-      }
-    }
-    #appendGrades {
-      display: table;
-      width: 100%;
-      .gradeBlock {
-        display: inline-block;
-        border: 1px solid #EBEBEB;
-        padding: 1% 5% 1% 5%;
+  #sectionHeader {
+    margin-left: 0px;
+    width: 100%;
+    display: table;
+    border-bottom: 1px solid $uc-light-sub;
+    p {
+      display: table-cell;
+      text-align: left;
+      padding-left: 20px;
+      @media screen and (max-width: $narrow-width) {
+        display: block;
         text-align: center;
-        .gradeLetter {
-          font-family: LogoBold;
-          font-size: 25px;
-          color: $uc-darkest;
-          margin-left: 0px;
-          display: block;
-        }
-        .gradeDataText {
-          font-family: Semibold;
-          font-size: 18px;
-          color: $uc-gray;
-        }
+        padding: 0px;
       }
-      .avgGrade {
-        background-color: $uc-blue;
-        .gradeLetter, .gradeDataText {
-          color: white;
-        }
-      }
-      .gradeBlock:nth-child(2n+1) {
-        width: calc(40% - 1px);
-        border-left: none;
-      }
-      .gradeBlock:nth-child(2n) {
-        width: 40%;
-        border-right: none;
-        border-left: none;
+      @media screen and (max-width: $medium-width) {
+        display: block;
+        text-align: center;
+        padding: 0px;
       }
     }
+    button {
+      display: table-cell;
+      /* margin: 7px; */
+      padding: 10px;
+      border: none;
+      background-color: $uc-blue;
+      color: white;
+      border-radius: 2px;
+      font-family: Semibold;
+      font-size: 15px;
+      margin-bottom: 5px;
+      width: 90%;
+    }
   }
-  #sectionDistribution {
-    @extend .dataBlock;
-    #sectionHeader {
-      margin-left: 0px;
-      width: 100%;
-      display: table;
-      p {
-        display: table-cell;
-        text-align: left;
-        padding-left: 20px;
-        @media screen and (max-width: $narrow-width) {
-          display: block;
-          text-align: center;
-          padding: 0px;
-        }
-        @media screen and (max-width: $medium-width) {
-          display: block;
-          text-align: center;
-          padding: 0px;
+  #course_section_container {
+    max-height: 300px;
+    overflow-y: scroll;
+  }
+  .threectable {
+    p:first-child {
+      border-bottom: none;
+    }
+    .lecturechild:hover {
+      background-color: rgba($uc-gray, 0.1)
+    }
+    .lecturechild {
+      cursor: pointer;
+      .section_meetings {
+        .text-small {
+          text-align: left;
         }
       }
-      button {
-        display: table-cell;
-        /* margin: 7px; */
-        padding: 10px;
-        border: none;
+      ._btn {
+        padding-left: 0px;
+        padding: 6px;
         background-color: $uc-blue;
         color: white;
+        display: block;
         border-radius: 2px;
-        font-family: Semibold;
+        text-align: center;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border: none;
+        width: 100%;
+      }
+      .add_btn{
+        button {
+          @extend ._btn;
+          background-color: $uc-blue;
+        }
+      }
+      .del_btn {
+        button {
+          @extend ._btn;
+          background-color: $uc-red;
+        }
+      }
+      border-bottom: 1px solid $uc-light-sub;
+      padding: 15px;
+      .text-large {
+        text-align: left;
         font-size: 15px;
-        margin-bottom: 5px;
-        width: 90%;
+        padding: 0px;
+        margin-left: 0px;
+      }
+      .text-medium {
+        color: $uc-gray;
+        font-family: Regular;
+        font-size: 14px;
+        padding: 0px;
+        display: inline-block;
+        margin-left: 0px;
+      }
+      .text-small {
+        font-family: Regular;
+        color: #B0B0B0;
+        padding: 0px;
+        font-size: 14px;
+        margin-left: 0px;
+      }
+      #blockLeft {
+        padding-left: 0px;
+        padding: 6px;
+        background-color: $uc-green;
+        color: white;
+        display: block;
+        border-radius: 2px;
+        text-align: center;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
     }
-    .threectable {
-      p:first-child {
-        border-bottom: none;
+  }
+}
+#discourseContainer {
+  width: 100%;
+  background-color: white;
+  display: table;
+  #discourseWrapper {
+    box-sizing: border;
+    display: table-cell;
+    border-right: 1px solid #EBEBEB;
+    @media screen and (max-width: $large-width) {
+      display: block;
+    }
+    #signupButtonComments {
+      text-align: center;
+      padding: 10px 10px 10px 10px;
+      border-radius: 3px;
+      background-color: $uc-green;
+      border: none;
+      color: white;
+      font-family: Semibold;
+    }
+    #askContainer {
+      margin: 0 auto;
+      padding: 10px 0px 10px 0px;
+      border-bottom: 1px solid #EBEBEB;
+      display: table;
+      min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+        display: block;
+        padding: 10px 0px 10px 0px;
+        text-align: center;
       }
-      .lecturechild:hover {
-        background-color: rgba($uc-gray, 0.1)
+      .responseBox {
+        width: 79.7%;
+        display: inline-block;
+        border: 1px solid #EBEBEB;
+        border-radius: 2px;
+        padding: 5px 0px 9px 10px;
+        font-family: Regular;
+        font-size: 16px;
+        margin: 10px 0px 10px 0px;
+        margin: 0 auto;
+        vertical-align: text-top;
+        overflow: visible;
+        height: 22px;
+        @media screen and (max-width: $large-width) {
+          width: 40%;
+        }
       }
-      .lecturechild {
+      .questionSubmit {
+        width: 18.5%;
+        display: inline-block;
+        padding: 10px 0px 10px 0px;
+        vertical-align: text-top;
+        border: none;
+        border: 1px solid #EBEBEB;
+        border-radius: 1px;
+        background-color: #fafafa;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        font-weight: 500;
+        outline: 0;
+        text-align: center;
+        text-decoration: none;
         cursor: pointer;
-        .add_btn{
-          span {
-            color: $uc-blue;
-            font-family: Semibold;
-          }
+        background: #fff;
+        color: #585a61;
+        border: 1px solid #ced1e1;
+        font-size: 13px;
+        line-height: normal;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        @media screen and (max-width: $large-width) {
+          width: 10%;
         }
-        .del_btn {
-          span {
-            color: $uc-red;
-            font-family: Semibold;
-          }
-        }
-        border-bottom: 1px solid $uc-light-sub;
-        padding: 15px;
-        .text-large {
-          text-align: left;
-          font-size: 20px;
-          padding: 0px;
-          margin-left: 0px;
-        }
-        .text-medium {
-          color: $uc-gray;
-          font-family: Regular;
-          font-size: 17px;
-          padding: 0px;
-          padding: 5px 0px 5px 0px;
-          display: inline-block;
-          margin-left: 0px;
-        }
-        .text-small {
-          font-family: Regular;
-          color: $uc-light-header;
-          padding: 0px;
-          font-size: 15px;
-          display: inline-block;
-          padding-bottom: 5px;
-          padding-left: 5px;
-          margin-left: 0px;
+      }
+    }
+    .chatdialogue {
+      background-color: #eee;
+      padding: 10px 0px 10px 0px;
+      display: table;
+      min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+      }
+      border-radius: 3px;
+      text-align: center;
+      padding: 40px 0px 40px 0px;
+      margin: 20px auto;
 
+      img {
+        width: 70px;
+      }
+      p {
+        font-family: LogoRegular;
+        color: #333;
+        font-size: 19px;
+        padding: 40px 0px 0px 0px;
+      }
+    }
+    .qabox {
+      margin: 0 auto;
+      display: table;
+      min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+        display: block;
+        padding: 0px 10px 0px 10px;
+      }
+      padding-bottom: 10px;
+      .qaQuestion {
+        padding: 10px 0px 10px 0px;
+        .qAuthorContent {
+          padding: 10px 0px 10px 0px;
+          display: table;
+          width: 100%;
+          .questionContentLarge {
+            display: table-cell;
+            width: 70%;
+            p {
+              font-size: 19px;
+              color: #333;
+              letter-spacing: -0.5px;
+              line-height: 1.25;
+              font-weight: bold;
+              text-align: left;
+              font-family: Semibold;
+            }
+          }
+          .timeStampDelete {
+            display: table-cell;
+            width: 30%;
+            text-align: right;
+            font-family: Regular;
+            color: #999;
+            font-weight: 400;
+            font-size: 12px;
+          }
         }
-        #blockLeft {
-          padding-left: 0px;
-          padding: 6px;
-          background-color: $uc-blue;
-          color: white;
-          width: 150px;
-          display: block;
-          border-radius: 2px;
+        .qaStatsBox {
+          padding: 0px 0px 5px 0px;
+          .votableContainer, .voteCounts, .answerCount, .deleteContainer {
+            display: inline-block;
+            padding-right: 10px;
+            p {
+              font-family: Regular;
+              color: #999;
+              font-weight: 400;
+              font-size: 14px;
+            }
+            span {
+              -webkit-font-smoothing: antialiased;
+              border-radius: 2px;
+              background: #eee;
+              color: #999;
+              font-weight: bold;
+              min-width: 10px;
+              padding: 2px 3px;
+              text-align: center;
+              font-size: 12px;
+              padding: 1px 3px;
+              font-family: Bold;
+            }
+          }
+          .answerCount, .voteCounts {
+            p, span {
+              display: inline-block;
+            }
+          }
         }
+      }
+      .responseWrapperOut {
+        background-color: #eee;
+        border-radius: 2px;
+        margin-bottom: 10px;
+        .qaResponse {
+          padding: 10px;
+          .responseHeader {
+            display: table;
+            width: 100%;
+            .qaAuthorContent {
+              display: table-cell;
+              width: 80%;
+              vertical-align: middle;
+              .asker {
+                display: block;
+                img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  width: 15px;
+                }
+                p {
+                  display: inline-block;
+                  color: #333;
+                  font-family: Regular;
+                  font-size: 14px;
+                  vertical-align: middle;
+                }
+                span {
+                  font-family: Regular;
+                  font-size: 13px;
+                  color: #999;
+                  display: inline-block;
+                  vertical-align: middle;
+                }
+              }
+              .timeStampResponse {
+                display: block;
+                padding: 5px 0px 0px 0px;
+                .time {
+                  font-family: Regular;
+                  color: #999;
+                  font-weight: 400;
+                  font-size: 12px;
+                }
+              }
+              .responseStats {
+                padding: 8px 0px 8px 0px;
+                p {
+                  font-family: Regular;
+                  color: #999;
+                }
+                .votes, .responseDeleteContainer {
+                  display: table-cell;
+                  vertical-align: middle;
+                  padding-right: 10px;
+                  span {
+                    -webkit-font-smoothing: antialiased;
+                    border-radius: 2px;
+                    background: #BFBFBF;
+                    color: #999;
+                    font-weight: bold;
+                    min-width: 10px;
+                    padding: 2px 3px;
+                    text-align: center;
+                    font-size: 12px;
+                    padding: 1px 3px;
+                    font-family: Bold;
+                  }
+                  p {
+                    font-family: Regular;
+                    font-size: 14px;
+                  }
+                }
+                .votes {
+                  span, p {
+                    display: inline-block;
+                    vertical-align: middle;
+                  }
+                }
+              }
+            }
+            .responseVotable {
+              display: table-cell;
+              width: 20%;
+              vertical-align: top;
+              text-align: right;
+            }
+          }
+          .endorsements {
+            display: block;
+            span {
+              display: inline-block;
+            }
+          }
+          .responseContent {
+            p {
+              font-family: Regular;
+              font-size: 15px;
+              color: #333;
+              line-height: 1.5em;
+            }
+            display: block;
+          }
+        }
+      }
+      .responseContainer {
+        display: table;
+        width: 100%;
+        padding: 5px 0px 5px 0px;
+        border-top: 1px solid #EBEBEB;
+        .signupToRespond, .defResponseBox, .adviceResponseBox, .submitResponseBox {
+          display: table-cell;
+        }
+        .signupToRespond {
+          text-align: center;
+          .signupToRespondButton {
+            text-align: center;
+            padding: 10px 10px 10px 10px;
+            border-radius: 3px;
+            background-color: $uc-blue;
+            border: none;
+            a {
+              color: white;
+              font-family: Semibold;
+            }
+          }
+        }
+        .defResponseBox, .adviceResponseBox {
+          width: 51%;
+          textarea {
+            width: 98.3%;
+            border: 1px solid #EBEBEB;
+            padding: 5px 0px 9px 10px;
+            border-radius: 2px;
+            font-family: Regular;
+            font-size: 16px;
+            vertical-align: text-top;
+            overflow: visible;
+            height: 22px;
+          }
+        }
+        .submitResponseBox {
+          width: 10%;
+          button {
+            width: 100%;
+            padding: 10px 0px 10px 0px;
+            vertical-align: text-top;
+            border: none;
+            border: 1px solid #EBEBEB;
+            border-radius: 1px;
+            background-color: #fafafa;
+            transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+            font-weight: 500;
+            outline: 0;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            background: #fff;
+            color: #585a61;
+            border: 1px solid #ced1e1;
+            font-size: 13px;
+            line-height: normal;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+          }
+        }
+      }
+    }
+    .upvoteButton {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+      border-radius: 3px;
+      box-shadow: 0 1px 1px 0 rgba(200,200,200,0.2);
+      display: inline-block;
+      font-weight: 500;
+      outline: 0;
+      padding: 3px 7px 4px 7px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none;
+      background: #f6f6f6;
+      color: #919191;
+      border: 1px solid #919191;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
+    }
+    .deleteBtn {
+      @extend .upvoteButton;
+      background: #FFDBDB;
+      color: #F55F5F;
+      border: 1px solid #FA3939;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
+    }
+    #responseDelete {
+      @extend .deleteBtn;
+      width: 80px;
+      font-size: 11px;
+      padding: 4px 0px 4px 0px;
+    }
+    .notvoted {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+      border-radius: 3px;
+      box-shadow: 0 1px 1px 0 rgba(200,200,200,0.2);
+      display: inline-block;
+      font-weight: 500;
+      outline: 0;
+      padding: 3px 7px 4px 7px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      background: #f1f8fb;
+      color: #2b6dad;
+      border: 1px solid #bbcadc;
+      width: 110px;
+      padding: 7px 0px 7px 0px;
+      font-size: 14px;
+    }
+  }
+  #relatedClasses {
+    display: table-cell;
+    width: 33.2%;
+    @media screen and (max-width: $large-width) {
+      display: block;
+      width: auto;
+    }
+    .relatedHeader {
+      display: block;
+      padding: 10px;
+      p {
+        font-family: Semibold;
+        color: #333;
+        border-bottom: 1px solid #e2e2e2;
+        text-align: left;
+        font-size: 15px;
+        padding-bottom: 10px;
+      }
+    }
+    .relatedLinks {
+      padding: 10px;
+      padding-top: 0px;
+      a {
+        display: block;
+        color: #2b6dad;
+        margin: 5px 0px 5px 0px;
+        font-family: Regular;
+      }
+      a:hover {
+        text-decoration: underline;
       }
     }
   }
@@ -529,10 +978,9 @@
   and (min-device-width: 375px)
   and (max-device-width: 667px)
   and (-webkit-min-device-pixel-ratio: 2) {
-    .courseContainer .infopart .course_meta_fullfillment {
+    .infopart .course_meta_fullfillment {
       font-size: 30px;
     }
-    .courseContainer {
       .infopart {
         display: block;
         text-align: center;
@@ -549,9 +997,11 @@
       }
       #grades, #enrollment {
         display: block;
-
+        canvas {
+          max-height: 400px
+        }
       }
-    }
+
     .sectionwidthwrapper {
       min-width: 0px;
 

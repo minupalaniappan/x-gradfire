@@ -2,17 +2,20 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
+from .utils.course_utils import get_course_detail, alternative_sections_for_course, course_metadata_for_term, subjectsWithPrequisitesForTerm
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.course_utils import get_course_detail, stringify_course_for_json, alternative_sections_for_course
+from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
-from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs
+from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
+from .utils.prereq_utils import store_prereq_json
 from .utils import utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 from itertools import chain
+import copy
 import json
 import urllib.parse
 import math
@@ -102,7 +105,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
             'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
-            'current_term': const.CURRENT_TERM
+            'current_term': const.CURRENT_TERM,
+            'env': 'production' if config.db_name == 'dcs_dev' else 'dev'
         }
 
 @app.route("/")
@@ -162,6 +166,29 @@ def admin_add_major():
         return render_template('admin/add_major.html',
             **template_context(), majors_by_id=majors_by_id())
 
+@app.route('/admin/api/store_prerequisites', methods=['POST'])
+@auth_required
+def store_prerequisites():
+    normalized_req_json = store_prereq_json(request.form['subject'], request.form['number'],
+        request.form['term_year'], request.form['term_month'], request.form['req_json'])
+    return normalized_req_json
+
+@app.route('/admin/prerequisites/<term_year>/<term_session>/')
+@auth_required
+def prereq_listing(term_year, term_session):
+    term_month = const.TERM_MONTH_BY_SESSION[term_session]
+    return render_template('admin/prereq_choose_subject.html',
+        subjects=subjectsWithPrequisitesForTerm(term_year, term_month), **template_context())
+
+@app.route('/admin/prerequisites/<term_year>/<term_session>/<subject>', methods=['GET', 'POST'])
+@auth_required
+def admin_prerequisites(term_year, term_session, subject):
+    term_month = const.TERM_MONTH_BY_SESSION[term_session]
+    return render_template('admin/prereq_edit.html',
+        courses=course_metadata_for_term(term_year, term_month, subject),
+        subjects=const.SUBJECTS,
+        **template_context())
+
 @app.route("/admin/update_major_reqs")
 @auth_required
 def admin_major_reqs():
@@ -177,6 +204,11 @@ def clear_session():
 
     response = make_response(redirect(url_for('home')))
     response.set_cookie('token', value='', expires=0)
+
+@app.route('/major/<major_id>')
+def major(major_id=None):
+    major = get_major_detail(major_id)
+    return render_template('major.html', major=major, **template_context())
 
 @app.route('/logout')
 def logout():
@@ -387,7 +419,10 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
-    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title)
+    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title, mock_questions=request.args.get('mock_q', False))
+    if not course_detail.get('questions'):
+        course_detail['questions'] = questions_and_answers_for_course(course_detail['subject'], course_detail['number'], session.get('user_id'))
+
     if not course_detail:
         return abort(404)
 
@@ -396,7 +431,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         context['student_completion'] = ge_completion_by_area(session['user_id'])
         context['student_completion']['json'] = json.dumps(context['student_completion'])
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = utils.stringify_obj_for_json(copy.deepcopy(course_detail))
+    course_detail['json'] = json.dumps(course_detail['json']).replace("'", "\\'").replace('\\"', '\\\\"')
 
     try:
         return render_template('course.html',
@@ -419,7 +455,7 @@ def course_ad(term_year=None, term_session=None, subject=None, number=None, titl
     if not course_detail:
         return abort(404)
 
-    course_detail['json'] = json.dumps(stringify_course_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = json.dumps(stringify_obj_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
     try:
         return render_template('course_ad.html',
             course=course_detail,
@@ -447,12 +483,60 @@ def instructor(instructor_id=None):
         lowest_term=const.LOWEST_TERM,
         **template_context())
 
+@app.route('/api/del_question', methods=['POST'])
+@auth_required
+def apiDelQuestion():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    deleteQuestion(user_meta['id'], request.form['question_id'])
+    return '1'
+
+@app.route('/api/del_answer', methods=['POST'])
+@auth_required
+def apiDelAnswer():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    deleteAnswer(user_meta['id'], request.form['answer_id'])
+    return '1'
+
+@app.route('/api/add_question', methods=['POST'])
+@auth_required
+def add_question():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    try:
+        question_id = store_question(request.form['subject'], request.form['number'],
+            request.form['term_year'], request.form['term_month'],
+            request.form['question'], user_meta['id'])
+
+        return json.dumps({'question_id': question_id})
+    except DuplicateSubmissionError:
+        return json.dumps({'error': 'dupe'})
+    except UnverifiedUserError:
+        return json.dumps({'error': 'unverified'})
+
+@app.route('/api/add_answer', methods=['POST'])
+@auth_required
+def add_answer():
+    user_meta = user_meta_by_id(session.get('user_id'))
+    try:
+        answer_id = store_answer(request.form['question_id'], user_meta['id'], request.form['answer'])
+        return json.dumps({'answer_id': answer_id})
+    except LimitOneError:
+        return json.dumps({'error': 'limit_1'})
+    except UnverifiedUserError:
+        return json.dumps({'error': 'unverified'})
+
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
 def add_course():
     course_id = request.form['course_id']
     user_id = session['user_id']
     add_course_for_student(user_id, course_id)
+    return '1'
+
+@app.route('/api/qa_upvote', methods=['POST'])
+@auth_required
+def qa_vote():
+    item_id = request.form['item_id']
+    add_vote(session.get('user_id'), item_id, request.form['type'])
     return '1'
 
 @app.route('/api/del_course', methods=['POST'])
@@ -542,14 +626,14 @@ def schedule(term_year, term_session):
     for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 
-        section['alt_sections'] = [stringify_course_for_json(alt_section)
+        section['alt_sections'] = [stringify_obj_for_json(alt_section)
             for alt_section in alt_sections]
         for meeting in section['meetings']:
             meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
     # can't json encode tuple term key; use term code
     sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
-    sections_without_tuple_key = [(term, [(stringify_course_for_json(section)) for section in sections])
+    sections_without_tuple_key = [(term, [(stringify_obj_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
     context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")

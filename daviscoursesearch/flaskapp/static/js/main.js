@@ -1,5 +1,16 @@
 var DCS = {
+  //adding major page
+  constants: {
+    DATA_WAITING_RESPONSE: "awaitingResponse"
+  },
   common: {
+    API: {
+      addQuestion: '/api/add_question',
+      addAnswer: '/api/add_answer',
+      delQuestion: '/api/del_question',
+      delAnswer: '/api/del_answer',
+      upvote: '/api/qa_upvote'
+    },
     loadSassVariables: function() {
       if(this.sassVariables) {
         return;
@@ -190,6 +201,279 @@ var DCS = {
     }
   },
   course: {
+    errors: {
+      limit_1: 'You already answered this question.',
+      unverified: 'You need to <a target="_blank" href="/profile">verify your account</a> before posting.',
+      dupe: 'You already asked this question.'
+    },
+    qaBoxWithQuestionId: function(questionId) {
+      return Array.prototype.slice.call(document.getElementsByClassName('qabox')).filter(
+        function(qaBox) {
+          return qaBox.dataset.questionId == questionId;
+        })[0];
+    },
+    qaResponseWithAnswerId: function(answerId) {
+      return Array.prototype.slice.call(document.getElementsByClassName('qaResponse')).filter(
+        function(qaResp) {
+          return qaResp.dataset.answerId == answerId;
+        })[0];
+    },
+    addVote: function(typeVoted, votedId) {
+      var form_data = new FormData();
+      form_data.append('item_id', votedId);
+      form_data.append('type', typeVoted);
+      DCS.common.postFormData(DCS.common.API.upvote, form_data);
+    },
+    addQuestionVote: function(upvoteLink) { // Instead of changing src below, I'd use an
+                                  // an <a> tag enclosing the upvote with a background image managed with :active
+                                  // instead of managing src and classname in js.
+        upvoteLink.addEventListener("click", function() {
+          if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
+            DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
+            var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
+            votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
+            this.className += ' upvoted';
+          }
+        });
+    },
+    addEndorsementIfNotStudent: function(qaResponse) {
+      if(window.USER_META['role'] == 'student') {
+        return;
+      } // only show endorsement to staff/faculty
+
+      var endorsements = qaResponse.find('.endorsements').get(0);
+      endorsements.style.display = 'block';
+      if(endorsements.innerText == '') {
+        endorsements.childNodes
+        var listPrefixEle = document.createElement('span');
+        listPrefixEle.innerText = 'Endorsed by ' + window.USER_META['name'];
+        endorsements.appendChild(listPrefixEle);
+      }
+      else {
+        var endorserEle = document.createElement('span');
+        endorserEle.innerText = ', ' + window.USER_META['name'];
+        endorsements.appendChild(endorserEle);
+      }
+    },
+    addResponseVote: function(upvoteLink) {
+      upvoteLink.addEventListener("click", function() {
+        if(this.className.split(' ').indexOf('upvoted') == -1) {
+          var answer = $(upvoteLink).closest('.qaResponse');
+          DCS.course.addVote('answer', answer.data("answer-id"));
+          DCS.course.addEndorsementIfNotStudent(answer);
+          var votes = answer.get(0).getElementsByClassName('votesCount')[0];
+          votes.innerHTML = parseInt(votes.innerHTML) + 1;
+          this.className += ' upvoted';
+        }
+      });
+    },
+    delQuestionCallback: function(questionId) {
+      var qaBox = this.qaBoxWithQuestionId(questionId);
+      qaBox.remove();
+    },
+    delAnswerCallback: function(answerId) {
+      var qaResponse = this.qaResponseWithAnswerId(answerId);
+      qaResponse.remove();
+    },
+    delQuestion: function(e) {
+      var deleteEle = e.target;
+      var question_id = $(deleteEle).closest('.qabox').data('question-id');
+      var form_data = new FormData();
+      form_data.append('question_id', question_id);
+      DCS.common.postFormData(DCS.common.API.delQuestion, form_data,
+        this.delQuestionCallback.bind(this, question_id));
+      var wholeQuestionContainer = document.getElementById('discourseWrapper');
+      if(!wholeQuestionContainer.getElementsByClassName('qaBox').length) {
+        if (document.getElementsByClassName('chatdialogue')[0]) {
+          document.getElementsByClassName('chatdialogue')[0].style.display = "table";
+        }
+      }
+    },
+    delAnswer: function(e) {
+      var deleteEle = e.target;
+      var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
+      var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var responseBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      var submitBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
+
+      responseBox.style.display = "table-cell";
+      submitBox.style.display = "table-cell";
+
+      var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
+      totalResponse -= 1;
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
+
+      var form_data = new FormData();
+      form_data.append('answer_id', answer_id);
+      DCS.common.postFormData(DCS.common.API.delAnswer, form_data,
+        this.delAnswerCallback.bind(this, answer_id));
+    },
+    addQuestion: function(e) {
+        if (document.getElementsByClassName('chatdialogue')[0]) {
+          document.getElementsByClassName('chatdialogue')[0].style.display = "none";
+        }
+        var inputField = document.getElementById('askQuestion');
+        var question = inputField.value;
+        console.log(inputField);
+        var form_data = new FormData();
+        form_data.append('subject', window.COURSE['subject']);
+        form_data.append('number', window.COURSE['number']);
+        form_data.append('term_year', window.COURSE['term_year']);
+        form_data.append('term_month', window.COURSE['term_month']);
+        form_data.append('question', question);
+        form_data.append('user_id', window.USER_META['id']);
+        DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
+          this.addQuestionCallback.bind(this, form_data));
+
+    },
+    addAnswer: function(e) {
+      var addEle = e.target;
+      var answ = '';
+      var course = DCS.course;
+      var form_data = new FormData();
+      var question_id = $(e.target).closest('.qabox').data('question-id');
+      var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
+      var responseBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      var submitBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
+      responseBox.style.display = "none";
+      submitBox.style.display = "none";
+      var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
+      totalResponse += 1;
+      closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
+      closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
+      form_data.append('question_id', question_id);
+      var inputFields = e.target.parentElement.parentElement.getElementsByClassName('responseBox');
+      for (var i = 0; i < inputFields.length; i++) {
+        if (inputFields[i].value) {
+          answ = inputFields[i].value;
+        }
+      }
+
+      form_data.append('answer', answ);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
+      course.addAnswerCallback.bind(DCS.course, form_data));
+    },
+    createErrorText: function(error) {
+      var errorText = document.createElement('p');
+      if(DCS.course.errors[error]) {
+        errorText.innerHTML = DCS.course.errors[error];
+      }
+      else {
+        errorText.innerHTML = error;
+      }
+
+      errorText.className = 'text-medium';
+
+      return errorText;
+    },
+    clearResponseBoxes: function() {
+      Array.prototype.slice.call(document.getElementsByClassName('responseBox')).forEach(
+          function(box) {
+            box.value = '';
+      });
+    },
+    addQuestionCallback: function(form_data, json) {
+      var resp = JSON.parse(json)
+      if('error' in resp) {
+        var localResponseContainer = document.getElementById('askContainer');
+        var errorTextEle = this.createErrorText(resp['error']);
+        $(localResponseContainer).prepend(errorTextEle);
+      }
+      else {
+        this.addQuestionToDOM(form_data, resp['question_id']);
+        this.clearResponseBoxes();
+      }
+    },
+    addAnswerCallback: function(form_data, json) {
+      var resp = JSON.parse(json)
+      if('error' in resp) {
+        var qaBox = this.qaBoxWithQuestionId(form_data.get('question_id'));
+        var errorTextEle = this.createErrorText(resp['error']);
+        var localResponseContainer = qaBox.getElementsByClassName('responseContainer')[0];
+        $(localResponseContainer).prepend(errorTextEle);
+      }
+      else {
+        this.addAnswerToDOM(form_data, resp['answer_id']);
+        this.clearResponseBoxes();
+      }
+    },
+    addQuestionToDOM: function(question, question_id) {
+
+      var subject = question.get('subject');
+      var number = question.get('number');
+      var term_year = question.get('term_year');
+      var term_month = question.get('term_month');
+      var question_content = question.get('question');
+      var user_id = question.get('user_id');
+      var questionThread = document.getElementById('discourseWrapper');
+      var questionVotable = true;
+      var questionVotes = 1;
+
+      var questionTemplate = document.getElementById('questionTemplate');
+      var questionTemplateClone = questionTemplate.cloneNode(true);
+      questionTemplateClone.style.display = 'block';
+      var qaBox = questionTemplateClone.getElementsByClassName('qabox')[0];
+      qaBox.getElementsByClassName('deleteContainer')[0].style.display = "inline-block";
+      qaBox.setAttribute('data-question-id', question_id);
+
+
+      qaBox.getElementsByClassName('voteCounts')[0].getElementsByTagName("SPAN")[0].textContent = "1";
+      qaBox.getElementsByClassName('answerCount')[0].getElementsByTagName("SPAN")[0].textContent = "0";
+
+      qaBox.getElementsByClassName('time')[0].textContent = this.prettyDateAndTime();
+      qaBox.getElementsByClassName('questionText')[0].textContent = 'Q: ' + question_content;
+
+      var clickableVote = qaBox.getElementsByClassName('questionUpvote')[0];
+      DCS.course.addQuestionVote(clickableVote);
+
+      qaBox.getElementsByClassName('defResponseBox')[0].style.display = 'table-cell';
+      document.getElementById('discourseWrapper').appendChild(qaBox);
+      DCS.course.setupVotes();
+      DCS.course.bindAddAnswer();
+      DCS.course.bindDelete();
+    },
+    prettyDateAndTime: function() {
+      var now = new Date();
+      return [(now.getMonth() + 1), now.getDate(), now.getFullYear()].join('/');
+    },
+    addAnswerToDOM: function(answer, answerId) {
+
+      var question_id = answer.get('question_id');
+      var answerContent = answer.get('answer');
+      var user_id = answer.get('user_id');
+
+      var answerTemplate = document.getElementById('answerTemplate');
+      var answerTemplateClone = answerTemplate.cloneNode(true);
+      answerTemplateClone.style.display = 'block';
+      var answerBox = answerTemplateClone.getElementsByClassName('qaResponse')[0];
+      answerBox.setAttribute("data-answer-id", answerId);
+
+      if (window.USER_META['role'] == 'student') {
+        answerBox.getElementsByClassName('verif')[0].style.display = 'none';
+      }
+
+      answerBox.getElementsByClassName('votes')[0].getElementsByTagName("SPAN")[0].textContent = "1";
+      answerBox.getElementsByClassName('responseDeleteContainer')[0].style.display = "table-cell";
+
+      answerBox.getElementsByClassName('asker')[0].getElementsByTagName("P")[0].textContent = window.USER_META['name'] + ", ";
+      answerBox.getElementsByClassName('asker')[0].getElementsByTagName("SPAN")[0].textContent = window.USER_META['role'];
+
+      answerBox.getElementsByClassName('time')[0].textContent = this.prettyDateAndTime();
+      answerBox.getElementsByClassName('questionText')[0].textContent = 'A: ' + answerContent;
+
+      var clickableVote = answerBox.getElementsByClassName('responseUpvote')[0];
+      DCS.course.addQuestionVote(clickableVote);
+
+      var qaBox = DCS.course.qaBoxWithQuestionId(question_id);
+      var parent = qaBox.getElementsByClassName('responseWrapperOut')[0];
+      $(parent).prepend(answerBox);
+
+      DCS.course.setupVotes();
+      DCS.course.bindDelete();
+    },
     calculateCourseProgression: function() {
         var impactedAreas = window.COURSE['impacted_areas'];
         var yourCurrentCompletionPerArea = window.STUDENT_COMPLETION;
@@ -268,7 +552,10 @@ var DCS = {
       animateScale : false,
 
       //String - A legend template
-      legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>"
+      legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>",
+      legend: {
+          display: false
+        }
     }
       var data = [];
       if(obj['units']) {
@@ -303,7 +590,26 @@ var DCS = {
       fullfilmentContainer.appendChild(fullfilmentCanvas);
       divContainer.appendChild(fullfilmentContainer);
       var ctx = fullfilmentContainer.childNodes[0].getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
+      var dataToChart = {};
+      dataToChart['labels'] = [];
+      dataToChart['datasets'] = [
+        {
+          data: [],
+          backgroundColor: [],
+          hoverBackgroundColor: []
+        }
+      ];
+      for (var i = 0; i < data.length; i++) {
+        dataToChart['labels'].push(data[i]['label']);
+        dataToChart['datasets'][0]['data'].push(data[i]['value']);
+        dataToChart['datasets'][0]['backgroundColor'].push(data[i]['color']);
+        dataToChart['datasets'][0]['hoverBackgroundColor'].push(data[i]['highlight']);
+      }
+      var myDoughnutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: dataToChart,
+          options: chartOptions
+      });
       var fieldName = document.createElement('p');
       var completion = document.createElement('p');
       fieldName.className = 'progressTitle';
@@ -350,7 +656,7 @@ var DCS = {
         }
     },
     wire_add_del_btn: function(ele, section_id) {
-      var ele_btn = ele.getElementsByTagName('span')[0];
+      var ele_btn = ele.getElementsByTagName('button')[0];
       ele_btn.dataset.courseid = section_id;
       ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
     },
@@ -366,10 +672,11 @@ var DCS = {
         var meeting_time = document.createElement('p');
         meeting_item.className = 'text-medium';
         if(meeting['type'] === meetingToBold) {
-          meeting_item.style.fontFamily = 'Bold';
+          meeting_item.style.fontFamily = 'Semibold';
           meeting_item.style.color = '#44CF5E';
-          meeting_time.style.fontFamily = 'Bold';
+          meeting_time.style.fontFamily = 'Semibold';
           meeting_time.style.color = '#44CF5E';
+          meeting_time.style.padding = '0px';
         }
         var meetingFormat = this.mapMeetingType(meeting['type']);
         meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
@@ -381,11 +688,16 @@ var DCS = {
 
       var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
       var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
-      this.wire_add_del_btn(add_btn, section['id']);
-      this.wire_add_del_btn(del_btn, section['id']);
-      if(section['id'] in window.ADDED_COURSES) {
+      if(Object.keys(window.STUDENT_COMPLETION).length > 0) {
+        this.wire_add_del_btn(add_btn, section['id']);
+        this.wire_add_del_btn(del_btn, section['id']);
+        if(section['id'] in window.ADDED_COURSES) {
+          add_btn.style.display = 'none';
+          del_btn.style.display = '';
+        }
+      }
+      else {
         add_btn.style.display = 'none';
-        del_btn.style.display = '';
       }
       return sectionCardItem;
     },
@@ -546,7 +858,7 @@ var DCS = {
       }
       return false;
     },
-    addMeetingToDOM: function (container, meeting, meetingFuture) {
+    addMeetingToDOM: function (container, meeting, futureMeetingType) {
       for (obj in meeting['content']) {
         if(typeof(meeting['content'][obj]) === 'undefined') {
           meeting['content'][obj] = 'TBA';
@@ -564,8 +876,8 @@ var DCS = {
       var meetingType = this.mapMeetingType(meeting['type']);
       timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
       daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
-      var futureMeetingType = this.mapMeetingType(meetingFuture['type']);
-      totalMeetings.textContent =  meeting['crn'].length + ' section' + (meeting['crn'].length > 1 ? 's' : '');
+      var futureMeetingType = this.mapMeetingType(futureMeetingType);
+      totalMeetings.textContent =  'View ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '') + ' (' + meeting['crn'].length + ')';
       meetingBlock.className = 'lecturechild';
       instructor.className = 'text-medium';
       timeSpan.className = 'text-large';
@@ -684,23 +996,16 @@ var DCS = {
       });
     },
     initialpopulateTeacher: function() {
-      var selection_list = [];
-      for(var p = 0; p < window.COURSE['grades'].length; p++){
-        if (!selection_list.length){
-          selection_list.push(window.COURSE['grades'][p]['instructor']);
-        } else {
-            if (selection_list.indexOf(window.COURSE['grades'][p]['instructor']) == -1) {
-              selection_list.push(window.COURSE['grades'][p]['instructor']);
-            }
-        }
-      }
-      for (teacher in selection_list) {
-        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", selection_list[teacher]).text(selection_list[teacher]));
-      }
-      selection_list = [];
-      if(!$('#select_teacher_per_term_data').children('option').length){
-        $("#instructor_analytics").hide();
-      }
+      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
+      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
+      $("#per_term_data").change(this.populateTerm.bind(this));
+      var instructors = window.COURSE['grades'].map(function(grade) {
+        return grade['instructor'];
+      });
+      var instructorsDeDuped = _.uniq(instructors);
+      instructorsDeDuped.forEach(function(teacher) {
+        $('#select_teacher_per_term_data').append($("<option></option>").attr("value", teacher).text(teacher));
+      });
     },
     populateTeacher: function() {
       var flag = true;
@@ -757,36 +1062,62 @@ var DCS = {
       }
       this.loadGraph();
     },
+    showStatsOnGradeChart: function(instructorGradeStats) {
+      var ctx = $("#display_grade_spread").get(0).getContext("2d");
+      var data = {
+        labels: instructorGradeStats['letters'],
+        datasets: [{
+            label: "Grade Distributions for " + instructorGradeStats['instructor'],
+            backgroundColor: "#c6f6eb",
+            borderColor: "#50E3C2",
+            borderWidth: 1,
+            hoverBackgroundColor: "#c6f6eb",
+            hoverBorderColor: "#50E3C2",
+            data: instructorGradeStats['distributions']
+          }],
+      };
+      var myBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: data,
+          options: {
+            legend: {
+              display: false
+            },
+            animation: false,
+            scales: {
+              yAxes: [{
+                ticks: {
+                  callback: function(value) {
+                    return (value + '%');
+                  }
+                }
+              }]
+            },
+            tooltips : {
+              callbacks: {
+                title: function(tooltipItems, data) {
+                  return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
+                },
+                label: function(tooltipItems, data) {
+                  return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+                }
+              }
+            }
+          }
+        });
+    },
     loadGraph: function() {
-        var appendGradesHere = document.getElementById('appendGrades');
-        appendGradesHere.innerHTML = "";
+        $('#display_grade_spread').remove();
+        $('#appendGrades').append('<canvas id="display_grade_spread" style = "height: auto; width: 100%"></canvas>');
         var instructor = $("#select_teacher_per_term_data option:selected").text();
         var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
-        var term = term_spec.val();
-        var year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
-        for (grade_spread in window.COURSE['grades']){
-          if(instructor === window.COURSE['grades'][grade_spread]['instructor'] && term === String(window.COURSE['grades'][grade_spread]['term_month']) && year === String(window.COURSE['grades'][grade_spread]['term_year'])) {
-              var letters = window.COURSE['grades'][grade_spread]['letters'];
-              var percentages = window.COURSE['grades'][grade_spread]['distributions'];
-              var counts = window.COURSE['grades'][grade_spread]['counts'];
-              for (var i = 0; i < letters.length; i++) {
-                var gradeBlock = document.createElement('div');
-                var bigLetter = document.createElement('p');
-                var gradeStats = document.createElement('p');
-                gradeBlock.className = 'gradeBlock';
-                bigLetter.className = 'gradeLetter';
-                gradeStats.className = 'gradeDataText';
-                bigLetter.textContent = letters[i];
-                gradeStats.textContent = counts[i] + " students (" + percentages[i].toFixed(0) + "%) ";
-                if(letters[i] === window.COURSE['grades'][grade_spread]['avg_letter_grade']) {
-                  gradeBlock.className += ' avgGrade';
-                }
-                gradeBlock.appendChild(bigLetter);
-                gradeBlock.appendChild(gradeStats);
-                appendGradesHere.appendChild(gradeBlock);
-              }
-          }
-        }
+        var term_month = term_spec.val();
+        var term_year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
+        var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
+          return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
+        })[0];
+
+        this.showStatsOnGradeChart(instructorGradeStats);
     },
     setupEnrollment: function() {
       var enrollment_samples = window.COURSE['live_enrollment'];
@@ -839,41 +1170,169 @@ var DCS = {
           ticks.push(times_formatted[i]);
         }
       }
-
-      google.charts.load('current', {'packages':['corechart', 'line']});
-      google.charts.setOnLoadCallback(drawChart);
-      function drawChart() {
-        var data = google.visualization.arrayToDataTable(dataSet);
-        var options = {
-          series: {
-            2: {
-              enableInteractivity: false,
-              tooltip: 'none'
-            }
-          },
-          hAxis: {
-            textStyle: {
-              color: '#333',
-              fontSize: 10
-            },
-            gridlines: {
-              count: 10
-            },
-          },
-          vAxis: {viewWindow: {min: 0, max: maxSeats + 1}},
-          legend: 'top'
-        };
-        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
-        chart.draw(data, options);
-        $(window).resize(function() {
-            chart.draw(data, options);
-        });
+      var days = [];
+      var seats = [];
+      var max = [];
+      var waitlist = [];
+      for (var i = 1; i < dataSet.length; i++) {
+        var timeString = dataSet[i][0].getMonth()+1 + "/" + dataSet[i][0].getDate() + "/" + dataSet[i][0].getFullYear();
+        days.push(timeString);
+        seats.push(dataSet[i][1]);
+        max.push(dataSet[i][2]);
+        waitlist.push(dataSet[i][3]);
       }
+      var chart_canvas_container = document.getElementById('chart_div');
+      var canvas = document.createElement('canvas');
+      chart_canvas_container.appendChild(canvas);
+      var ctx = chart_canvas_container.childNodes[0].getContext("2d");
+      var data = {
+        labels: days,
+        datasets: [
+          {
+            label: "Seats",
+            fill: false,
+            lineTension: 0.1,
+            backgroundColor: "#50E3C2",
+            borderColor: "#50E3C2",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "#50E3C2",
+            pointBackgroundColor: "#50E3C2",
+            pointBorderWidth: 1,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: "#50E3C2",
+            pointHoverBorderColor: "#50E3C2",
+            pointHoverBorderWidth: 2,
+            pointRadius: 2,
+            pointHitRadius: 10,
+            data: seats,
+          },
+          {
+            label: "Max",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "#5AA3E8",
+            borderColor: "#5AA3E8",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: max,
+          },
+          {
+            label: "Waitlist",
+            fill: false,
+            lineTension: 0,
+            backgroundColor: "rgba(255,99,132,1)",
+            borderColor: "rgba(255,99,132,1)",
+            borderCapStyle: 'butt',
+            borderDash: [],
+            borderDashOffset: 0.0,
+            borderJoinStyle: 'miter',
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            pointBorderWidth: 0,
+            pointHoverRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            pointHoverBorderWidth: 0,
+            radius: 0,
+            pointHitRadius: 0,
+            data: waitlist,
+          }
+        ]
+      }
+      var options = {
+        responsive: true,
+        elements: {
+          point: {
+            //radius: 0
+          }
+        },
+        legend: {
+          onClick: function() {}
+        },
+        scales: {
+          xAxes: [{
+            ticks: {
+              maxTicksLimit: 10
+            },
+          }]
+        },
+        tooltips: {
+          callbacks:{
+            title: function(tooltipItems, data) {
+                return(tooltipItems[0]['xLabel']);
+            },
+            label: function(tooltipItems, data) {
+                return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+            },
+            footer: function(tooltipItems, data) {
+              if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
+                return("Waitlist: " + 0);
+              } else {
+                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
+                var wListAdjusted = data['datasets'][2]['data'][tooltipItems[0]['index']] - data['datasets'][1]['data'][tooltipItems[0]['index']];
+                return("Waitlist: " + wListAdjusted);
+              }
+            }
+          }
+        }
+      };
+      var myLineChart = new Chart(ctx, {
+          type: 'line',
+          data: data,
+          options: options
+      });
+
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
       if(!(window.COURSE['sections'].length%2)) {
         $( "#course_sections .sec_ctr:nth-last-child(2)" ).css('border-bottom', 'none');
+      }
+    },
+    bindAddAnswer: function() {
+      Array.prototype.slice.call(document.getElementsByClassName('submitResponseToQuestion')).forEach(function(ele) {
+        ele.removeEventListener('click', DCS.course.addAnswer);
+        ele.addEventListener('click', DCS.course.addAnswer);
+      });
+    },
+    bindDelete: function() {
+      var _dcsScope = this;
+      Array.prototype.slice.call(document.getElementsByClassName('deleteQuestion')).forEach(
+        function(deleteEle) {
+          deleteEle.addEventListener('click', DCS.course.delQuestion.bind(_dcsScope));
+        });
+      Array.prototype.slice.call(document.getElementsByClassName('deleteAnswer')).forEach(
+        function(deleteEle) {
+          deleteEle.addEventListener('click', DCS.course.delAnswer.bind(_dcsScope));
+        });
+    },
+    setupQuestions: function() {
+      document.getElementById('questionPrompt').addEventListener("click", this.addQuestion.bind(this));
+      this.bindAddAnswer();
+      this.bindDelete();
+    },
+    setupVotes: function () {
+      var allQuestions = document.getElementsByClassName('questionUpvote');
+      var allAnswers = document.getElementsByClassName('responseUpvote');
+      for (var i = 0; i < allQuestions.length; i++) {
+        this.addQuestionVote(allQuestions[i]);
+      }
+      for (var i = 0; i < allAnswers.length; i++) {
+        this.addResponseVote(allAnswers[i]);
       }
     },
     _init: function() {
@@ -891,9 +1350,8 @@ var DCS = {
         this.populateTeacher();
       }
       this.patch_css();
-      $("#section_instructor_select").change(this.onInstructorChange.bind(this));
-      $("#select_teacher_per_term_data").change(this.populateTeacher.bind(this));
-      $("#per_term_data").change(this.populateTerm.bind(this));
+      this.setupQuestions();
+      this.setupVotes();
     },
   },
   results: {
@@ -1264,8 +1722,13 @@ var DCS = {
           animationSteps : 100,
           animationEasing : "easeOutBounce",
           animateRotate : false,
+          maintainAspectRatio: true,
           responsive: true,
-          legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>"
+          legendTemplate : "<ul class=\"<%=area['name'].toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].value){%><%=segments[i].value segments[i].label%><%}%></li><%}%></ul>",
+          legend: {
+              display: false
+            },
+            animation: false
       }
       var data = [
           {
@@ -1314,7 +1777,26 @@ var DCS = {
       $(areaContainer).append(area_card);
 
       var ctx = $("#" + id).get(0).getContext("2d");
-      var myDoughnutChart = new Chart(ctx).Doughnut(data,chartOptions);
+      var dataToChart = {};
+      dataToChart['labels'] = [];
+      dataToChart['datasets'] = [
+        {
+          data: [],
+          backgroundColor: [],
+          hoverBackgroundColor: []
+        }
+      ];
+      for (var i = 0; i < data.length; i++) {
+        dataToChart['labels'].push(data[i]['label']);
+        dataToChart['datasets'][0]['data'].push(data[i]['value']);
+        dataToChart['datasets'][0]['backgroundColor'].push(data[i]['color']);
+        dataToChart['datasets'][0]['hoverBackgroundColor'].push(data[i]['highlight']);
+      }
+      var myDoughnutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: dataToChart,
+          options: chartOptions
+      });
     },
     _init: function() {
       this.showMajorProgress();
@@ -1348,7 +1830,7 @@ var DCS = {
     DCS.common.loadSassVariables();
   }
 };
-if($) {
+if(typeof $ != 'undefined') {
   $(document).ready(function() {
     DCS.start();
   });

@@ -1,7 +1,7 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
 from . import utils
-from ..models.models import CourseQuery
+from ..models.models import CourseQuery, FilterConditions
 from ...common import constants as const
 from ...common import config
 from ...common import logging
@@ -9,9 +9,41 @@ from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
+import json
 import re
 import psycopg2
 import sys
+
+def subjectsWithPrequisitesForTerm(term_year, term_month):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT subject FROM courses
+    WHERE term_year = %s AND term_month = %s AND prerequisites IS NOT NULL
+      AND substring(number, 0, 4)::integer < 200
+    GROUP BY subject
+    ORDER BY subject""", (term_year, term_month))
+  return [row[0] for row in cur.fetchall()]
+
+def normalize_child(child, prereqs):
+    if child['req_subject']:
+        return {'subject': child['req_subject'], 'number': child['req_number']}
+    else:
+        try:
+          children = next(group for group in prereqs if group[0]['parent_req'] == child['id'])
+          children = [normalize_child(child, prereqs) for child in children]
+        except StopIteration:
+          children = []
+        return {'rel': child['rel'], 'children': children}
+
+def get_serialized_prereqs(subject, number, term_year, term_month):
+    cur = db_conn.cursor()
+    cur.execute("""SELECT json_agg(prereq) FROM (SELECT * from courses_prerequisites
+        WHERE subject = %s and number = %s and term_year = %s and term_month = %s) AS prereq GROUP BY parent_req
+        ORDER BY parent_req DESC""", (subject, number, term_year, term_month))
+    groups = [row[0] for row in cur.fetchall()]
+    if groups:
+        return json.dumps(normalize_child(groups[0][0], groups)) # root is always first group with 'ORDER BY parent_req DESC'
+    else:
+        return json.dumps({'rel': 'AND', 'children': []})
 
 def add_average_grade_to_course_query(course_query, term_sensitive=False):
   subquery_condition = "WHERE cg.subject = courses.subject and cg.number = courses.number and letter != 'P' AND letter != 'NP'"
@@ -30,7 +62,6 @@ def url_for_section(section):
   title = None
   if section['subject'] == 'PHE' and section['number'] == '001':
     title = section['title_url_component']
-
   return url_for('course',
     term_year=section['term_year'],
     term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
@@ -48,21 +79,6 @@ def get_courses_by_instructor_id(instr_id):
   return courses
 
 from .instructor_utils import instructor_name_for_id
-
-def stringify_course_for_json(course):
-  for key, value in course.items():
-    if isinstance(value, datetime):
-      date = value
-      # Iso 8601
-      course[key] = date.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
-    elif isinstance(value, list):
-      for item in value:
-        if isinstance(item, dict):
-          stringify_course_for_json(item)
-    elif isinstance(value, dict):
-      course[key] = stringify_course_for_json(value)
-
-  return course
 
 def add_course_from_transcript(parsed_course):
   cur = db_conn.cursor()
@@ -102,7 +118,8 @@ def units_for_course(subject, number):
   Returns unit range: (low, hi)
   """
   cur = db_conn.cursor()
-  cur.execute("""SELECT units_low, units_hi FROM courses WHERE subject = %s AND number = %s
+  cur.execute("""SELECT COALESCE(units_low, units_hi), COALESCE(units_hi, units_low) FROM courses
+    WHERE subject = %s AND number = %s AND (units_low IS NOT NULL OR units_hi IS NOT NULL) AND  NOT from_transcript
     ORDER BY term_year DESC, term_month DESC LIMIT 1""", (subject, number))
   row = cur.fetchone()
   if row:
@@ -116,13 +133,15 @@ def courses_for_number_range(subject, number_range):
   cur.execute("""SELECT DISTINCT number FROM courses
     WHERE subject = %s and
       substring(number, 0, 4)::integer <@ int4range(%s, %s)
+      AND NOT from_transcript
   """, (subject, int(number_range[0]), int(number_range[1])))
   return [(subject, number) for number in cur.fetchall()]
 
 def units_for_course_range(subject, course_range):
   cur = db_conn.cursor()
   cur.execute("""SELECT min(units_low), max(units_hi) FROM courses
-    WHERE subject = %s and substring(number, 0, %s) >= %s AND substring(number, 0, %s) <= %s""",
+    WHERE subject = %s and substring(number, 0, %s) >= %s AND substring(number, 0, %s) <= %s
+    AND NOT from_transcript""",
     (subject, len(course_range[0]) + 1, course_range[0], len(course_range[1]) + 1, course_range[1]))
   try:
     return tuple([float(units) for units in cur.fetchone()])
@@ -160,6 +179,7 @@ def sections_for_query(query, *args, **kwargs):
     if config.debug:
       print(cur.query.decode('utf-8'))
     raise e
+
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
@@ -169,7 +189,8 @@ def sections_for_query(query, *args, **kwargs):
     try:
       section['url'] = url_for_section(section)
     except RuntimeError as e:
-      logging.exception_logger.exception('Non-fatal exception assigning url to section id {}'.format(section['id']))
+      if config.debug:
+        logging.exception_logger.exception('Non-fatal exception assigning url to section id {}'.format(section['id']))
 
   return sections
 
@@ -189,12 +210,27 @@ def honors_equivalents(subject, number):
 
   return equivalences
 
-def course_query(query, *args, **kwargs):
+def course_metadata_for_term(term_year, term_month, subject, limit='ALL', offset=0):
+  cq = CourseQuery(where_conditions=[('prerequisites IS NOT NULL',),
+    ('term_year = %s AND term_month = %s AND subject = %s', term_year, term_month, subject),
+    ('subject IS NOT NULL AND NOT from_transcript',)],
+    limit=limit,
+    offset=offset)
+  courses = course_query(*cq.sql_and_values(), sort=True)
+  for course in courses:
+    course['prerequisite_tree'] = get_serialized_prereqs(course['subject'], course['number'],
+      course['term_year'], course['term_month'])
+  return courses
+
+def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
   """
   For grouping to occur, query must be ordered by
   term_year, term_month, subject, number, title
+  or provide sort=True.
   """
   sections = sections_for_query(query, *args, **kwargs)
+  if sort:
+    sections = sorted(sections, key=lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
 
   sections_by_course = groupby(sections, lambda section: (section['term_year'], section['term_month'], section['subject'], section['number'], section['title']))
   courses = list()
@@ -220,11 +256,11 @@ def course_query(query, *args, **kwargs):
     elif number < 200:
       course['upper_division'] = True
       course['lower_division'] = False
-
-    for section in chain((first_section,), sections):
-      section['instructor'] = instructor_name_for_id(section['instructor_id'])
-      section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
-      course['sections'].append(section)
+    if not omit_sections:
+      for section in chain((first_section,), sections):
+        section['instructor'] = instructor_name_for_id(section['instructor_id'])
+        section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
+        course['sections'].append(section)
 
     try:
       course['total_available_seats'] = correct_available_seats(
@@ -458,7 +494,31 @@ def add_enrollment_to_course(course):
   else:
     course['historical_enrollment'] = []
 
-def get_course_detail(term_year, term_month, subject, number, title=None):
+def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
+  """
+  Looks up classes offered in the same term as the provided class
+  that share a subject and are lower/upper divs in the same class.
+
+  This is a basic implementation of related classes
+  that can be improved to show users classes
+  they still need for their requirements.
+  """
+  cur = db_conn.cursor()
+  query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
+    ('courses.term_month = %s', term_month),
+    ('courses.subject = %s', subject),
+    ('courses.number != %s', number)])
+  if int(number[:3]) < 100:
+    query = query.merge(FilterConditions.lower_division(1))
+  else:
+    query = query.merge(FilterConditions.upper_division(1))
+  add_enrollment_aggregates(query, term_year, term_month)
+  return sorted(course_query(*query.sql_and_values(), omit_sections=True, sort=True),
+    key=lambda course: course['total_max_enrollment'],
+    reverse=True)
+
+@utils.redis_lru()
+def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
     ('courses.subject = %s', subject),
@@ -475,8 +535,65 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   except IndexError:
     return None
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
-  course['instructors'] = list(set([section['instructor'] for section in course['sections']]))
+  instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
+     for section in course['sections'] if section['instructor_id']]
+  instructors = list(set(instructors))
+
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
+  for grade in course['grades']:
+    grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
+  course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
+  course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
+  course['related'] = similar_classes_by_subject_and_number(course['term_year'], course['term_month'], course['subject'], course['number'])
+  if mock_questions:
+    course['questions'] = [
+      {'asker': 'Discourse',
+        'question': 'What advice do you have for students who want to take this class?',
+        'votable': False,
+        'votes': None,
+        'timestamp': datetime.now(),
+       'answers': [
+        {
+          'answerer': 'Andy',
+          'role': 'student',
+          'role_desc': 'Junior standing, computer science',
+          'answer': "Toto, I've a feeling we're not in Kansas any more.",
+          'votes': 5,
+          'timestamp': datetime.now(),
+          'endorsements': ['Sean Davis', 'Christopher Nitta']
+        },
+        {
+          'answerer': 'Minu',
+          'role': 'student',
+          'role_desc': 'Junior standing, computer science',
+          'answer': "Don't take this class if you want to live.",
+          'timestamp': datetime.now(),
+          'votes': 3
+        },
+        {
+          'answerer': 'Christopher Nitta',
+          'role': 'instructor',
+          'role_desc': 'Professor, Computer Science',
+          'answer': "Remember to take notes!",
+          'timestamp': datetime.now(),
+          'votes': 2
+        },
+        {
+          'answerer': 'Thao Pham',
+          'role': 'adviser',
+          'role_desc': 'Adviser, Computer Science',
+          'answer': "Students tell me that you don't need to go to class.",
+          'timestamp': datetime.now(),
+          'votes': 1
+        }
+        ]}]
+    question = course['questions'][0]
+    answers = question['answers']
+    question['answers'] = list(chain(*[answers for x in range(2)]))
+    course['questions'] = [question.copy() for x in range(10)]
+    for idx, question in enumerate(course['questions'][1:]):
+      question['votable'] = True
+      question['votes'] = 10 - idx
 
   add_enrollment_to_course(course)
 
@@ -498,7 +615,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None):
   course['textbooks'] = [{'title': "Thomas' Calculus: Early Transcendentals (13th Edition)", 'url': 'http://www.amazon.com/Thomas-Calculus-Early-Transcendentals-Edition/dp/0321884078', 'conditions': 'Used & New', 'lowest_price': '$10.00'}]
   return course
 
-def get_courses(**filters):
+def get_courses(groupSections=False, **filters):
   query = "SELECT * FROM courses"
 
   if filters:
@@ -511,7 +628,10 @@ def get_courses(**filters):
 
     query += ' AND '.join(comparisons) + ';'
 
-  yield from sections_for_query(query, filters)
+  if groupSections:
+    yield from course_query(query, filters, sort=True)
+  else:
+    yield from sections_for_query(query, filters)
 
 def match_course_number(text):
   matches = re.search(r'([0-9]{1,3})([A-Za-z]{1,2})?-?([0-9]{1,3})?([A-Za-z]{1,2})?', text)
@@ -588,3 +708,21 @@ def courses_from_text(text):
       courses.append((subject.upper(), course_number))
     text = text[offset:]
   return courses
+
+def expand_course_number_range(subject, range_str):
+  number_split = range_str.split('-')
+  if len(number_split) == 1: # no split occurred
+    return range_str
+
+  cur = db_conn.cursor()
+  cur.execute("""SELECT DISTINCT(number) FROM courses
+
+      WHERE
+      subject = %s
+      AND substring(number, 0, %s) >= %s
+      AND substring(number, 0, %s) <= %s
+    ORDER BY number""", (subject,
+      len(number_split[0]) + 1, number_split[0],
+      len(number_split[1]) + 1, number_split[1]))
+
+  return [row[0] for row in cur.fetchall()]

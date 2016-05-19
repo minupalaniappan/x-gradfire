@@ -5,7 +5,7 @@
 <div class = "teacher_block">
 	<div>
 		<p>{{ instructor['name'] }}</p>
-		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}" style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }}</p>
+		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}" style = "text-decoration: underline; color: white">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
 	</div>
 </div>
 <div>
@@ -19,14 +19,14 @@
 				{% for course in courses %}
 					<div>
 						<li>
-							<a href="{{ course['url'] if (course['term_year'], course['term_month']) >= lowest_term  }}">
+							<a href="{{ course['url'] if (course['term_year'], course['term_month']) >= lowest_term  }}" style = "padding-left: 20px">
 								{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}
 							</a>
 						</li>
 						{% if course['avg_grade_letter'] %}
-							<li><p><span style = 'font-family: Regular; color: #D6D6D6'>Average grade:</span> {{ course['avg_grade_letter'] }}</p></li>
+							<li><p><span style = 'font-family: Regular; color: #D6D6D6'>Avg grade:</span> {{ course['avg_grade_letter'] }}</p></li>
 						{% else %}
-							<li><p><span style = 'font-family: Regular; color: #D6D6D6'>Average grade:</span><a href = "">??</a></p></li>
+							<li><p><span style = 'font-family: Regular; color: #D6D6D6'>Avg grade:</span><a href = "">??</a></p></li>
 						{% endif %}
 					</div>
 				{% endfor %}
