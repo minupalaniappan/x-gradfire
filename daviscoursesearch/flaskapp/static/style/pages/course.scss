@@ -146,10 +146,11 @@
 #courseMetaData {
   @extend .courseContainerBlock;
   @include col(4);
-  @media screen and (max-width: $medium-width) {
+  @media screen and (max-width: $large-width) {
     width: 100%;
     display: block;
     text-align: center;
+    padding: 0px;
   }
   .courseMetaDataBlock {
     padding: 10px 0px 10px 10px;
@@ -473,14 +474,17 @@
     box-sizing: border;
     display: table-cell;
     border-right: 1px solid #EBEBEB;
+    @media screen and (max-width: $large-width) {
+      display: block;
+    }
     #signupButtonComments {
       text-align: center;
       padding: 10px 10px 10px 10px;
       border-radius: 3px;
       background-color: $uc-green;
       border: none;
-        color: white;
-        font-family: Semibold;
+      color: white;
+      font-family: Semibold;
     }
     #askContainer {
       margin: 0 auto;
@@ -488,6 +492,9 @@
       border-bottom: 1px solid #EBEBEB;
       display: table;
       min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+      }
       .responseBox {
         width: 79.7%;
         display: inline-block;
@@ -533,6 +540,9 @@
       padding: 10px 0px 10px 0px;
       display: table;
       min-width: 700px;
+      @media screen and (max-width: $large-width) {
+        min-width: initial;
+      }
       border-radius: 3px;
       text-align: center;
       padding: 40px 0px 40px 0px;
@@ -724,7 +734,7 @@
         width: 100%;
         padding: 5px 0px 5px 0px;
         border-top: 1px solid #EBEBEB;
-        .defResponseBox, .adviceResponseBox, .submitResponseBox {
+        .signupToRespond, .defResponseBox, .adviceResponseBox, .submitResponseBox {
           display: table-cell;
         }
         .signupToRespond {
@@ -735,9 +745,10 @@
             border-radius: 3px;
             background-color: $uc-blue;
             border: none;
-
-            color: white;
-            font-family: Semibold;
+            a {
+              color: white;
+              font-family: Semibold;
+            }
           }
         }
         .defResponseBox, .adviceResponseBox {
@@ -853,6 +864,10 @@
   #relatedClasses {
     display: table-cell;
     width: 33.2%;
+    @media screen and (max-width: $large-width) {
+      display: block;
+      width: auto;
+    }
     .relatedHeader {
       display: block;
       padding: 10px;

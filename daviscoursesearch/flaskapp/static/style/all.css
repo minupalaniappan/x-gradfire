@@ -272,7 +272,7 @@ body {
       overflow-x: hidden; } }
 
 .main_wide_fixed, #results_content #searchContent {
-  max-width: 1000px; }
+  max-width: 1100px; }
 
 .center_text {
   text-align: center; }
@@ -1003,11 +1003,12 @@ header {
 
 #courseMetaData {
   width: 33.33333%; }
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 850px) {
     #courseMetaData {
       width: 100%;
       display: block;
-      text-align: center; } }
+      text-align: center;
+      padding: 0px; } }
   #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #teachers, #courseMetaData #metaNumbers, #courseMetaData #fulfillments {
     padding: 10px 0px 10px 10px;
     border-bottom: 1px solid #EBEBEB; }
@@ -1250,6 +1251,9 @@ header {
     box-sizing: border;
     display: table-cell;
     border-right: 1px solid #EBEBEB; }
+    @media screen and (max-width: 850px) {
+      #discourseContainer #discourseWrapper {
+        display: block; } }
     #discourseContainer #discourseWrapper #signupButtonComments {
       text-align: center;
       padding: 10px 10px 10px 10px;
@@ -1264,6 +1268,9 @@ header {
       border-bottom: 1px solid #EBEBEB;
       display: table;
       min-width: 700px; }
+      @media screen and (max-width: 850px) {
+        #discourseContainer #discourseWrapper #askContainer {
+          min-width: initial; } }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
         width: 79.7%;
         display: inline-block;
@@ -1310,6 +1317,9 @@ header {
       text-align: center;
       padding: 40px 0px 40px 0px;
       margin: 20px auto; }
+      @media screen and (max-width: 850px) {
+        #discourseContainer #discourseWrapper .chatdialogue {
+          min-width: initial; } }
       #discourseContainer #discourseWrapper .chatdialogue img {
         width: 70px; }
       #discourseContainer #discourseWrapper .chatdialogue p {
@@ -1458,7 +1468,7 @@ header {
         width: 100%;
         padding: 5px 0px 5px 0px;
         border-top: 1px solid #EBEBEB; }
-        #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+        #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond, #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
           display: table-cell; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond {
           text-align: center; }
@@ -1467,9 +1477,10 @@ header {
             padding: 10px 10px 10px 10px;
             border-radius: 3px;
             background-color: #5AA3E8;
-            border: none;
-            color: white;
-            font-family: Semibold; }
+            border: none; }
+            #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond .signupToRespondButton a {
+              color: white;
+              font-family: Semibold; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox {
           width: 51%; }
           #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox textarea, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox textarea {
@@ -1570,6 +1581,10 @@ header {
   #discourseContainer #relatedClasses {
     display: table-cell;
     width: 33.2%; }
+    @media screen and (max-width: 850px) {
+      #discourseContainer #relatedClasses {
+        display: block;
+        width: auto; } }
     #discourseContainer #relatedClasses .relatedHeader {
       display: block;
       padding: 10px; }
