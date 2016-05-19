@@ -1763,7 +1763,6 @@ header {
   width: 100%;
   border-bottom: 1px solid #E6E6E6; }
   .course_block ul div li {
-    padding: 10px 0px 10px 20px;
     vertical-align: middle; }
   .course_block ul div li:first-child {
     display: table-cell;
@@ -1779,12 +1778,12 @@ header {
     .course_block ul div li:nth-child(2) p {
       font-family: LogoBold;
       color: #6E6E6E;
-      font-size: 22px;
+      font-size: 18px;
       border-bottom: none; }
     .course_block ul div li:nth-child(2) a {
       color: #5AA3E8;
       text-decoration: underline;
-      font-size: 25px; }
+      font-size: 18px; }
 
 #student_summary {
   border-bottom: 1px solid #D1D1D1;
