@@ -923,7 +923,7 @@ header {
     font-size: 35px;
     color: white;
     text-align: left; }
-    #course_object #courseData #courseNumber a:visited {
+    #course_object #courseData #courseNumber a {
       color: white; }
   #course_object #courseData #courseTitle {
     font-family: LogoRegular;
