@@ -7,6 +7,7 @@
       <div class = "inline-text mobileView">
         <p>{{ user_meta['name'] }}</p>
         <p>{{ user_meta['email'] }}</p>
+        <p class="text-small">This a good estimation of your graduation progress. Consult your advisor for the official word.</p>
       </div>
       <div class = "verification_block">
           {% if not user_meta['verified'] and not request.args['resent_verification'] %}
@@ -20,7 +21,6 @@
     </div>
     {% if not progress_up_to_date %}
       <div id = 'uploadTranscript'>
-        <span class="text-medium">Your progress is out of date!</span>
         <a href = '/preferences'><button>Update Transcript</button></a>
       </div>
     {% endif %}

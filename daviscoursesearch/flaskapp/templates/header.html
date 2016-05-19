@@ -1,12 +1,12 @@
 <!doctype html>
 <head>
-	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ cache_buster }}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ cache_buster -}}">
   {% for style in header_styles %}
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ cache_buster}}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ cache_buster-}}">
   {% endfor %}
 
   {% for script in header_scripts|default([]) + ['logging.js'] %}
-      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
+      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster -}}"></script>
   {% endfor %}
   {% if course and course['latest_offering'] %}
     <link href="{{ course['latest_offering']['url'] }}" rel="canonical" />
@@ -44,7 +44,7 @@
 
             <div id="query_input_container">
               <input type="submit" value="" style="background: url({{ url_for('static',filename='imgs/search.png') }}) no-repeat; background-size: contain; border: solid 0px #000000; " />
-              <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input_large" class = "input-box" >
+              <input tabindex="1" type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input_large" class = "input-box" >
               <!-- <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes" name="q" id="query_input_small" class = "input-box" > -->
             </div>
           </form>
@@ -78,8 +78,8 @@
               <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p class = "text-medium">Settings</p></a>
               <a class = "nav_bar" id = "logout_header" href="/logout"><p class = "text-medium">Sign Out</p></a>
             {% else %}
-              <a class = "nav_bar" href="/login"><p id="login">Login</p></a>
-              <a class = "nav_bar" href="/signup"><p id="signup">Create Account</p></a>
+              <a class = "nav_bar" href="/login"><p id="login">SIGN IN</p></a>
+              <a class = "nav_bar" href="/signup"><button id = "signup">JOIN DISCOURSE</button></a>
           {% endif %}
         </div>
     </div>

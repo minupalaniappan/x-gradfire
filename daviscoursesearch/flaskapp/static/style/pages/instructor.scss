@@ -60,7 +60,6 @@
 			width: 100%;
 			border-bottom: 1px solid $uc-lightest-border;
 			li {
-				padding: 10px 0px 10px 20px;
 				vertical-align: middle;
 			}
 			li:first-child {
@@ -79,13 +78,13 @@
 				p {
 					font-family: LogoBold;
 					color: $uc-dark-header;
-					font-size: 22px;
+					font-size: 18px;
 					border-bottom: none;
 				}
 				a {
 					color: $uc-blue;
 					text-decoration: underline;
-					font-size: 25px;
+					font-size: 18px;
 				}
 			}
 		}

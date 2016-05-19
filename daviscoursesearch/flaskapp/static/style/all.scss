@@ -1,6 +1,10 @@
 // Core
 @import 'variables.json';
 
+@import 'admin/prereq_manager.scss';
+@import 'admin/major_input.scss';
+@import 'admin/major_reqs.scss';
+
 @import 'core/reset.scss';
 @import 'core/colors.scss';
 @import 'core/fonts.scss';
@@ -19,6 +23,7 @@
 @import 'pages/user_settings.scss';
 @import 'pages/transcript_upload.scss';
 @import 'pages/schedule.scss';
+@import 'pages/major.scss';
 
 // Common elements
 @import 'common/form.scss';

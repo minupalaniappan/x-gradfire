@@ -1,10 +1,11 @@
 {% macro termNavigation(prev_term_link = None, next_term_link = None) %}
 <section id = 'toggleContent'>
+    <div style = "max-width: 1000px; margin: 0 auto;">
             {% if prev_term_link %}
         <a class="term_nav" href="{{ prev_term_link }}">
         <div id = 'bwd'>
                     <img src="{{ url_for('static',filename='imgs/backward.png') }}" />
-                    <p>Back</p>
+                    <p>Previous</p>
         </div>
         </a>
             {% endif %}
@@ -21,5 +22,21 @@
             </div>
         </a>
         {% endif %}
+    </div>
+</section>
+{% endmacro %}
+
+{% macro listTerms(terms, currentTerm, urlFormat) %}
+    <section id='toggleContent'>
+        <ul>
+        {% for term in terms %}
+            {% set session = term_session_pretty[term[1]] %}
+            <li {{ 'class=currentTerm' if term == currentTerm }}>
+                <a href="{{ urlFormat.format(year=term[0], session=sessions[term[1]]) }}">
+                    {{ term_session_pretty[term[1]] }}
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
     </section>
 {% endmacro %}

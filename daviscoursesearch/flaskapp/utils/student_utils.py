@@ -15,10 +15,10 @@ from ...common import config, constants as const
 from ...common.logging import exception_logger
 from davislib import Term
 from ..models.models import CourseQuery
-from .utils import window, previous_term
+from .utils import window, previous_term, stringify_obj_for_json
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
-from .course_utils import stringify_course_for_json, get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
+from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
@@ -41,6 +41,11 @@ class DuplicateUserError(SignupError):
 def set_user_is_verified(user_id):
   cur = db_conn.cursor()
   cur.execute("UPDATE students SET verified = true WHERE id = %s", (user_id,))
+
+def is_user_verified(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT verified FROM students WHERE id = %s", (user_id,))
+  return cur.fetchone()[0]
 
 def verification_code_for_user(user_id):
   cur = db_conn.cursor()
@@ -126,9 +131,9 @@ def add_user(email, password, name, major_ids):
   cur = db_conn.cursor()
   try:
     cur.execute("""INSERT INTO students
-      (name, salt, password_checksum, email, major_ids, verification_code, signup_time)
-      VALUES (%s, %s, %s, %s, %s, %s, %s)
-      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now()))
+      (name, salt, password_checksum, email, major_ids, verification_code, signup_time, role)
+      VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), 'student'))
   except psycopg2.IntegrityError:
     raise DuplicateUserError('{} is already registered'.format(email))
 
@@ -189,6 +194,8 @@ def verify_login(email, password):
     return False
   return verify_login_with_id(user_id, password)
 
+from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
+
 def added_courses_for_student(user_id):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
       where_conditions=[('term_year >= %s', const.CURRENT_TERM[0]), ('term_month >= %s', const.CURRENT_TERM[1])])
@@ -200,7 +207,7 @@ def added_courses_for_student(user_id):
   sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
   sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section['term_year'], section['term_month']))
   sections_by_term = [(term, list(sections)) for term, sections in sections_by_term]
-  sections_by_term_stringified = [(term, [stringify_course_for_json(section) for section in sections])
+  sections_by_term_stringified = [(term, [stringify_obj_for_json(section) for section in sections])
     for term, sections in sections_by_term]
   sections_by_term = OrderedDict(sections_by_term)
 
@@ -240,14 +247,14 @@ def get_all_users():
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur.execute("""SELECT students.name, role, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
     LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
+    GROUP BY students.name, role, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
 
   row = cur.fetchone()
   try:
-    name, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
+    name, role, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
     major_ids = [mid for mid in major_ids if mid]
     major_names = [name for name in major_names if name]
     major_variants = [variant for variant in major_variants if variant]
@@ -259,6 +266,7 @@ def user_meta_by_id(user_id):
 
   return { 'id': user_id,
            'name': name,
+           'role': role,
            'email': email,
            'is_admin': is_admin,
            'verified': verified,
@@ -327,7 +335,7 @@ def ge_area_progress(user_id):
 
 def impacted_areas_for_course(user_id, course):
   completed_courses, course_equivalences = completed_and_equivalence_courses_for_user(user_id)
-  augmented_completed_courses = completed_courses + [(course['id'], course['units_hi'], course['ge_areas'])]
+  augmented_completed_courses = [(course['id'], course['units_hi'], course['ge_areas'])] + completed_courses
 
   completed_area_totals = calculate_ge_progress(completed_courses, course_equivalences)
   new_area_totals = calculate_ge_progress(augmented_completed_courses, course_equivalences)

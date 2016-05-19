@@ -201,7 +201,8 @@
       width: 33.3%;
       min-height: 200px;
       canvas {
-        max-height: 150px;
+        max-height: 200px;
+        max-width: 200px;
         width: 45vw;
         height: 45vh;
       }

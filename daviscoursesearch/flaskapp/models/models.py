@@ -291,7 +291,7 @@ class PersonalizedFilters(object):
               SELECT 0, parent_req, array_agg(sts) child_satisfactions FROM
 
                  (SELECT DISTINCT ON (id) cp.*, (scc.student_id IS NOT NULL OR sce.student_id IS NOT NULL) sts FROM courses_prerequisites cp
-                 LEFT JOIN courses c ON c.subject = cp.subject AND c.number = cp.number
+                 LEFT JOIN courses c ON c.subject = cp.req_subject AND c.number = cp.req_number
                  LEFT JOIN students_completed_courses scc ON scc.student_id = %s AND scc.course_id = c.id
                  LEFT JOIN students_course_equivalences sce ON sce.student_id = %s AND sce.subject = c.subject AND sce.number = c.number
                  WHERE cp.course_id = courses.id AND cp.rel IS NULL ORDER BY id, sts DESC) course_satisfaction
@@ -311,7 +311,10 @@ class PersonalizedFilters(object):
              (SELECT parent_req, unnest(child_satisfactions) FROM prereq_satisfied)
              ps(parent_req, child_satisfactions)
             JOIN courses_prerequisites root_req ON root_req.course_id = courses.id AND root_req.parent_req IS NULL AND ps.parent_req = root_req.id
-            GROUP BY ps.parent_req, root_req.rel) = true or NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id))""",
+            GROUP BY ps.parent_req, root_req.rel) = true or
+            NOT EXISTS (SELECT 1 FROM courses_prerequisites WHERE course_id = courses.id)
+            OR courses.prerequisites ILIKE '%%concurrent%%n')
+            """,
           user_meta['id'], user_meta['id']),))
 
     @classmethod
