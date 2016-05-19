@@ -284,7 +284,7 @@
     </div>
     <div class = "relatedLinks">
       {% for relatedCourse in course['related'] %}
-        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}: {{ relatedCourse['title'] }}</a>
+        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'].lstrip('0') }}: {{ relatedCourse['title'] }}</a>
       {% endfor %}
     </div>
   {% endif %}
