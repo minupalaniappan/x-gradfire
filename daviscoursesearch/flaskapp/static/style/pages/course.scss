@@ -31,13 +31,16 @@
     p {
       padding: 5px 0px 5px 0px;
     }
-    p:first-child {
+    #courseNumber {
       font-family: LogoBold;
       font-size: 35px;
       color: white;
       text-align: left;
+      a:visited {
+        color: white;
+      }
     }
-    p:nth-child(2) {
+    #courseTitle {
       font-family: LogoRegular;
       font-size: 20px;
       color: white;

@@ -130,8 +130,8 @@
 {% endmacro %}
 
 <div id = "course_object" ><div id = 'courseData'>
-    <p>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
-    <p>{{ course['title'] }}</p>
+    <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
+    <p id="courseTitle">{{ course['title'] }}</p>
   </div>
   <div id = 'courseOfferings'>
   {% if course['latest_offering'] %}
@@ -278,6 +278,7 @@
     {% endif %}
   </div>
   <div id = "relatedClasses">
+    {% if course['related'] %}
     <div class = "relatedHeader">
       <p>Related Courses</p>
     </div>
@@ -286,6 +287,7 @@
         <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'] }}: {{ relatedCourse['title'] }}</a>
       {% endfor %}
     </div>
+  {% endif %}
   </div>
 </div>
 

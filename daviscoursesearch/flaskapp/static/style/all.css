@@ -918,12 +918,14 @@ header {
         padding: 10px; } }
   #course_object #courseData p {
     padding: 5px 0px 5px 0px; }
-  #course_object #courseData p:first-child {
+  #course_object #courseData #courseNumber {
     font-family: LogoBold;
     font-size: 35px;
     color: white;
     text-align: left; }
-  #course_object #courseData p:nth-child(2) {
+    #course_object #courseData #courseNumber a:visited {
+      color: white; }
+  #course_object #courseData #courseTitle {
     font-family: LogoRegular;
     font-size: 20px;
     color: white;
