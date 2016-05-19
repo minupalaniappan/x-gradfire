@@ -1115,22 +1115,27 @@ header {
     padding: 5px 0px 10px 0px;
     margin-left: 20px; }
 
-#gradeDistribution canvas {
-  max-height: 400px; }
-#gradeDistribution #gradeFormContainer {
-  padding: 10px 20px 10px 20px;
-  text-align: center;
-  font-family: Regular; }
-  #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
-    display: inline-block; }
-    @media screen and (max-width: 375px) {
-      #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
-        font-size: 15px; } }
-    @media screen and (max-width: 768px) {
-      #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
-        font-size: 15px; } }
+#gradeDistribution {
+  text-align: center; }
+  #gradeDistribution canvas {
+    max-height: 400px;
+    max-width: 800px;
+    margin: auto; }
+  #gradeDistribution #gradeFormContainer {
+    padding: 10px 20px 10px 20px;
+    text-align: center;
+    font-family: Regular; }
+    #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+      display: inline-block; }
+      @media screen and (max-width: 375px) {
+        #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+          font-size: 15px; } }
+      @media screen and (max-width: 768px) {
+        #gradeDistribution #gradeFormContainer p, #gradeDistribution #gradeFormContainer .select_container, #gradeDistribution #gradeFormContainer .selectform, #gradeDistribution #gradeFormContainer form, #gradeDistribution #gradeFormContainer select {
+          font-size: 15px; } }
 
 #enrollment {
+  text-align: center;
   border-bottom: none; }
   #enrollment p:first-child {
     text-align: center;
@@ -1139,7 +1144,9 @@ header {
     padding: 15px 0px 10px 0px;
     font-size: 18px; }
   #enrollment canvas {
-    max-height: 400px; }
+    max-height: 400px;
+    max-width: 800px;
+    margin: auto; }
     #enrollment canvas text[text-anchor="middle"] {
       font-size: 12px; }
 

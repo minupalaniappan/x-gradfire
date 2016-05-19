@@ -306,8 +306,11 @@
   }
 }
 #gradeDistribution {
+  text-align: center;
   canvas {
     max-height: 400px;
+    max-width: 800px;
+    margin: auto;
   }
   #gradeFormContainer {
     padding: 10px 20px 10px 20px;
@@ -325,6 +328,7 @@
   }
 }
 #enrollment {
+    text-align: center;
     border-bottom: none;
     p:first-child {
       text-align: center;
@@ -335,6 +339,8 @@
     }
     canvas {
       max-height: 400px;
+      max-width: 800px;
+      margin: auto;
       text[text-anchor="middle"] {
         font-size: 12px;
       }
