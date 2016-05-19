@@ -44,7 +44,7 @@
         </div>
       </div>
       <div class = "qaStatsBox">
-          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta  }}>Vote</button>
+          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted']  }}>Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
           <button class="delete deleteQuestion deleteBtn">
             Delete
@@ -70,7 +70,7 @@
         <div class = "signupToRespond" {{ 'style="display: none"' | safe if user_meta }}>
           <a class = "signupToRespond" href="/signup?ref=qna_a">
             <button class = "signupToRespondButton">
-              <a>Sign up to Respond</a>
+              Sign up to Respond
             </button>
           </a>
         </div>
@@ -252,9 +252,11 @@
       <button class = "questionSubmit" id = "questionPrompt">Ask</button>
     {% else %}
       <div style = "width: 100%; text-align: center">
-        <button id = "signupButtonComments">
-          <a class="text-medium" href="/signup?ref=qna_q">Sign up to ask a question</a>
-        </button>
+        <a href="/signup?ref=qna_q">
+          <button class="text-medium" id = "signupButtonComments">
+            Sign up to ask a question
+          </button>
+        </a>
       </div>
     {% endif %}
     </div>
