@@ -455,7 +455,7 @@ def course_ad(term_year=None, term_session=None, subject=None, number=None, titl
     if not course_detail:
         return abort(404)
 
-    course_detail['json'] = json.dumps(stringify_obj_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = json.dumps(utils.stringify_obj_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
     try:
         return render_template('course_ad.html',
             course=course_detail,
@@ -626,14 +626,14 @@ def schedule(term_year, term_session):
     for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
         alt_sections = alternative_sections_for_course(section)
 
-        section['alt_sections'] = [stringify_obj_for_json(alt_section)
+        section['alt_sections'] = [utils.stringify_obj_for_json(alt_section)
             for alt_section in alt_sections]
         for meeting in section['meetings']:
             meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
 
     # can't json encode tuple term key; use term code
     sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
-    sections_without_tuple_key = [(term, [(stringify_obj_for_json(section)) for section in sections])
+    sections_without_tuple_key = [(term, [(utils.stringify_obj_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
     context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")

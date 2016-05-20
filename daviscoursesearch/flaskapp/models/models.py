@@ -240,7 +240,7 @@ class FilterConditions(object):
         return CourseQuery(order_by=['subject, number'])
 
       if field == 'seats_avail':
-        return CourseQuery(order_by=['(total_available_seats::float / total_max_enrollment) DESC NULLS LAST'])
+        return CourseQuery(order_by=['(total_available_seats::float / NULLIF(total_max_enrollment, 0)) DESC NULLS LAST'])
 
       return CourseQuery(), [('total_max_enrollment', True)] # order_by=['total_max_enrollment desc nulls last']
 
