@@ -754,7 +754,7 @@
         width: 100%;
         padding: 5px 0px 5px 0px;
         border-top: 1px solid #EBEBEB;
-        .signupToRespond, .defResponseBox, .adviceResponseBox, .submitResponseBox {
+        .defResponseBox, .adviceResponseBox, .submitResponseBox {
           display: table-cell;
         }
         .signupToRespond {
@@ -765,10 +765,8 @@
             border-radius: 3px;
             background-color: $uc-blue;
             border: none;
-            a {
-              color: white;
-              font-family: Semibold;
-            }
+            color: white;
+            font-family: Semibold;
           }
         }
         .defResponseBox, .adviceResponseBox {

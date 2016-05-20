@@ -1488,7 +1488,7 @@ header {
         width: 100%;
         padding: 5px 0px 5px 0px;
         border-top: 1px solid #EBEBEB; }
-        #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond, #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+        #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
           display: table-cell; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond {
           text-align: center; }
@@ -1497,10 +1497,9 @@ header {
             padding: 10px 10px 10px 10px;
             border-radius: 3px;
             background-color: #5AA3E8;
-            border: none; }
-            #discourseContainer #discourseWrapper .qabox .responseContainer .signupToRespond .signupToRespondButton a {
-              color: white;
-              font-family: Semibold; }
+            border: none;
+            color: white;
+            font-family: Semibold; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox {
           width: 51%; }
           #discourseContainer #discourseWrapper .qabox .responseContainer .defResponseBox textarea, #discourseContainer #discourseWrapper .qabox .responseContainer .adviceResponseBox textarea {
