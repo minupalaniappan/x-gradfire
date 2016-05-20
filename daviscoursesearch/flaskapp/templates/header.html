@@ -51,7 +51,7 @@
         </div>
         <div id="user_actions">
           {% if 'user_id' in session %}
-            {% set schedule_endpoint = '/schedule/' ~ current_term[0] ~ '/' ~ sessions[current_term[1]] %}
+            {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
               <div class = "nav_bar" id = "calendar_dropdown">
                 <a href="{{ schedule_endpoint }}"><p class = "text-medium">Schedule</p></a>
                 <div id = "schedule_container">
@@ -59,10 +59,10 @@
                         <div class = "dropdown" id = "schedule_dropdown">
                           <div class = "wrapper-block">
                             <div class = "inner-wrapper-block">
-                              <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections'][current_term]|length }}</span><span class = "lengthText"> added classes</span>
+                              <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter"> {{ added_courses['sections'][active_term]|length }}</span><span class = "lengthText"> added classes</span>
                               </div>
                           </div>
-                          {% for section in added_courses['sections'][current_term] %}
+                          {% for section in added_courses['sections'][active_term] %}
                             <div class = "wrapper-block">
                               <div class = "inner-wrapper-block">
                                 <a href = "{{ section['url'] }}" class = "viewText">{{ section['subject'] ~ ' ' ~ section['number'] }}

@@ -106,6 +106,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'cache_buster': config.last_commit_hash,
             'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
             'current_term': const.CURRENT_TERM,
+            'active_term': const.ACTIVE_TERM,
             'env': 'production' if config.db_name == 'dcs_dev' else 'dev'
         }
 
