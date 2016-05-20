@@ -175,11 +175,10 @@ def sections_for_query(query, *args, **kwargs):
     cur.execute(query, *args, **kwargs)
     if config.debug:
       print(cur.query.decode('utf-8'))
-  except psycopg2.InternalError as e:
+  except psycopg2.Error as e:
     if config.debug:
-      print(cur.query)
-    db_conn.rollback()
-    cur.execute(query, *args, **kwargs)
+      print(cur.query.decode('utf-8'))
+    raise e
 
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
