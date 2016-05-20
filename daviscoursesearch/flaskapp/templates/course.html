@@ -44,13 +44,13 @@
         </div>
       </div>
       <div class = "qaStatsBox">
-          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted']  }}>Vote</button>
+          <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted'] or not content['votable']  }}>Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
           <button class="delete deleteQuestion deleteBtn">
             Delete
           </button>
         </div>
-        <div class = "voteCounts">
+        <div class = "voteCounts" {{ 'style="display: none"' | safe if not content['votable'] }}>
           <span class = "questionVoteSpan">{{ content['votes'] }}</span>
           <p class="votes">upvotes</p>
         </div>

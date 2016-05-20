@@ -59,11 +59,11 @@ def questions_and_answers_for_course(subject, number, user_id):
             group by a.id, students.id
             ORDER BY students.role = 'student') as ans) as answers
         from course_questions as q
-        join course_votes votes on votes.question_id = q.id
+        left join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
         WHERE q.subject = %s AND q.number = %s AND NOT q.deleted
         group by q.id, students.id
-        ORDER BY votes DESC, timestamp DESC) question_and_answers;""", (user_id, user_id, subject, number))
+        ORDER BY votable, votes DESC, timestamp DESC) question_and_answers;""", (user_id, user_id, subject, number))
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
@@ -124,11 +124,11 @@ def deleteQuestion(user_id, question_id):
     try:
         cur.execute("UPDATE course_questions SET deleted = true WHERE user_id = %s AND id = %s", (user_id, question_id))
     except psycopg2.IntegrityError:
-        cur.execute("DELETE FROM course_questions WHERE id = %s ", (question_id,))
+        cur.execute("DELETE FROM course_questions WHERE id = %s AND user_id = %s", (question_id, user_id))
 
 def deleteAnswer(user_id, answer_id):
     cur = db_conn.cursor()
     try:
         cur.execute("UPDATE course_answers SET deleted = true WHERE user_id = %s AND id = %s", (user_id, answer_id))
     except psycopg2.IntegrityError:
-        cur.execute("DELETE FROM course_answers WHERE id = %s", (answer_id,))
+        cur.execute("DELETE FROM course_answers WHERE id = %s AND user_id = %s", (answer_id, user_id))
