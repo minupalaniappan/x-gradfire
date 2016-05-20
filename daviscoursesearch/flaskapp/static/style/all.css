@@ -1344,8 +1344,7 @@ header {
         padding: 40px 0px 0px 0px; }
     #discourseContainer #discourseWrapper .qabox {
       margin: 0 auto;
-      display: table;
-      min-width: 700px;
+      max-width: 700px;
       padding-bottom: 10px; }
       @media screen and (max-width: 850px) {
         #discourseContainer #discourseWrapper .qabox {

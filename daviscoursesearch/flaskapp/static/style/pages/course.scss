@@ -575,8 +575,7 @@
     }
     .qabox {
       margin: 0 auto;
-      display: table;
-      min-width: 700px;
+      max-width: 700px;
       @media screen and (max-width: $large-width) {
         min-width: initial;
         display: block;
