@@ -199,7 +199,9 @@
       {% endif %}
     </div>
     <div id = 'teachers'>
+      {% if course['instructors'] %}
       <span>Instructors this quarter</span>
+      {% endif %}
       {% for instructor in course['instructors'] %}
         <div>
           <a href = "{{ instructor['url'] }}"><p>{{ instructor['name'] }}</p></a>
