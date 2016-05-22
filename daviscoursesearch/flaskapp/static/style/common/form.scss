@@ -47,6 +47,16 @@
         color: $uc-blue;
       }
     }
+    .student, .teacher {
+      p {
+        width: 66.7%;
+        margin: 0 auto;
+        padding: 10px 0px 10px 0px;
+        font-size: 13px;
+        line-height: 1.5em;
+        color: $uc-gray;
+      }
+    }
     .spacing {
       display: table-cell;
       vertical-align: middle;
@@ -113,13 +123,13 @@
   }
   p:first-child {
     font-family: LogoRegular;
-    font-size: 25px;
+    font-size: 18px;
     color: $uc-darkest;
   }
   p:nth-child(2) {
     font-family: Regular;
     padding: 10px 0px 10px 0px;
-    font-size: 20px;
+    font-size: 15px;
     color: $uc-light-header;
   }
   .form_row {
