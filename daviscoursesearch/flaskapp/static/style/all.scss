@@ -1,5 +1,8 @@
 // Core
 @import 'variables.json';
+@import 'bootstrap/_mixins.scss';
+
+
 
 @import 'admin/prereq_manager.scss';
 @import 'admin/major_input.scss';
@@ -11,6 +14,8 @@
 @import 'core/grid.scss';
 @import 'core/layout.scss';
 @import 'core/components.scss';
+@import 'bootstrap/_variables.scss';
+@import 'bootstrap/_popovers.scss';
 
 // Pages
 @import 'pages/home.scss';

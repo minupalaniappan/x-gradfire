@@ -206,6 +206,12 @@ var DCS = {
       unverified: 'You need to <a target="_blank" href="/profile">verify your account</a> before posting.',
       dupe: 'You already asked this question.'
     },
+    sectionModalListener: function() {
+      options = {
+        'animation': true
+      }
+      $('#sectionModal').popover(options)
+    },
     qaBoxWithQuestionId: function(questionId) {
       return Array.prototype.slice.call(document.getElementsByClassName('qabox')).filter(
         function(qaBox) {
@@ -1376,6 +1382,7 @@ var DCS = {
       }
     },
     _init: function() {
+      this.sectionModalListener();
       this.sectionPath = [];
       //this.loadSectionsDriver();
       this.loadCourseProgression();

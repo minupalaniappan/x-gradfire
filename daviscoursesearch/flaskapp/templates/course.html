@@ -1,5 +1,5 @@
 {% set page = 'course' %}
-{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js'] %}
+{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 
@@ -129,6 +129,7 @@
   </div>
 {% endmacro %}
 
+
 <div id = "course_object" >
   <div id = 'courseData'>
     <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
@@ -172,7 +173,7 @@
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
       <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
-      <button>View Sections</button>
+      <button id = "sectionModal" data-container="body" data-toggle="popover" data-placement="left" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">View Sections</button>
     </div>
     <div id = 'metaNumbers'>
       <p>Course Info</p>
