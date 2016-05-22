@@ -1,3 +1,16 @@
+/* POPOVER STYLES */
+.sectionRow {
+  padding: 5px 0px 5px 0px;
+  border-bottom: 1px solid $uc-light-sub;
+}
+.mHeight {
+  max-height: 200px;
+  overflow: scroll;
+}
+
+
+/* END */
+
 #course_content {
   background-color: $uc-dark-gray;
   @media screen and (max-width: $narrow-width) {

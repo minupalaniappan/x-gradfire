@@ -1006,6 +1006,16 @@ header {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
+/* POPOVER STYLES */
+.sectionRow {
+  padding: 5px 0px 5px 0px;
+  border-bottom: 1px solid #EBEBEB; }
+
+.mHeight {
+  max-height: 200px;
+  overflow: scroll; }
+
+/* END */
 #course_content {
   background-color: #efefef; }
   @media screen and (max-width: 375px) {
