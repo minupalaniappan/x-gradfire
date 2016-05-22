@@ -1012,7 +1012,7 @@ header {
   #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #metaNumbers, #courseMetaData #fulfillments, #courseMetaData #teachers {
     padding: 10px 0px 10px 10px;
     border-bottom: 1px solid #EBEBEB; }
-  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments p, #courseMetaData #fulfillments span {
+  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments span, #courseMetaData #teachers span {
     font-family: Regular;
     color: #808080;
     font-size: 15px; }
@@ -1049,9 +1049,12 @@ header {
         display: block; } }
     #courseMetaData #metaNumbers div p {
       display: block; }
-  #courseMetaData #fulfillments p {
-    padding: 5px 0px 5px 0px;
-    text-decoration-color: #808080;
+  #courseMetaData #fulfillments a {
+    display: block;
+    color: #2b6dad;
+    margin: 5px 0px 5px 0px;
+    font-family: Regular; }
+  #courseMetaData #fulfillments a:hover {
     text-decoration: underline; }
   #courseMetaData #fulfillments span {
     font-family: Semibold; }
@@ -1059,10 +1062,15 @@ header {
     line-height: 1.5em; }
   #courseMetaData #teachers {
     border-bottom: none; }
-    #courseMetaData #teachers p {
-      text-decoration: underline;
-      line-height: 1.5em;
-      text-decoration-color: #808080; }
+    #courseMetaData #teachers span {
+      font-family: Semibold; }
+    #courseMetaData #teachers a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular; }
+    #courseMetaData #teachers a:hover {
+      text-decoration: underline; }
   #courseMetaData .relatedHeader {
     display: block;
     padding: 10px; }

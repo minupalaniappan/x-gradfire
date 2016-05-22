@@ -217,10 +217,13 @@
   }
   #fulfillments {
     @extend .courseMetaDataBlock;
-    p {
-      @extend .publicHeaderFont;
-      padding: 5px 0px 5px 0px;
-      text-decoration-color: $uc-gray;
+    a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular;
+    }
+    a:hover {
       text-decoration: underline;
     }
     span {
@@ -238,11 +241,19 @@
   }
   #teachers {
     @extend .courseMetaDataBlock;
+    span {
+      @extend .publicHeaderFont;
+      font-family: Semibold;
+    }
     border-bottom: none;
-    p {
+    a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular;
+    }
+    a:hover {
       text-decoration: underline;
-      line-height: 1.5em;
-      text-decoration-color: $uc-gray;
     }
   }
   .relatedHeader {
