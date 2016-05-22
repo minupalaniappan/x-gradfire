@@ -206,53 +206,6 @@ var DCS = {
       unverified: 'You need to <a target="_blank" href="/profile">verify your account</a> before posting.',
       dupe: 'You already asked this question.'
     },
-    sectionModalListener: function() {
-      options = {
-        'animation': true,
-        'html': true,
-        'placement': 'left',
-        'delay': {
-          'hide': 100
-        }
-      }
-      $('#sectionModal').popover(options);
-      var containerOfDivs = "";
-      var outsideWrapper = document.createElement('div');
-      var meetings = window.COURSE['sections'];
-      outsideWrapper.className = "mHeight";
-      for (var i = 0; i < meetings.length; i++) {
-        var container = document.createElement('div');
-        container.className = 'sectionRow';
-        var CRN = document.createElement('p');
-        CRN.textContent = meetings[i]['crn'];
-        var instructor = document.createElement('p');
-        instructor.textContent = meetings[i]['instructor'];
-        container.appendChild(CRN);
-        container.appendChild(instructor);
-        var meetingInformation = document.createElement('div');
-        for (var p = 0; p < meetings[i]['meetings_sorted_time'].length; p++) {
-          var obj = meetings[i]['meetings_sorted_time'][p];
-
-          var location = document.createElement('p');
-          location.textContent = obj['location'];
-          var days = obj['days'].toString();
-          var details = document.createElement('p');
-          details.textContent = obj['type'] + " from " + obj['start_time'] + " to " + obj['end_time'] + " on " + days;
-
-
-          meetingInformation.appendChild(location);
-          meetingInformation.appendChild(details);
-
-          container.appendChild(meetingInformation);
-        }
-
-        outsideWrapper.appendChild(container);
-      }
-      var totalWrapper = document.createElement('div');
-      totalWrapper.appendChild(outsideWrapper);
-      containerOfDivs += totalWrapper.innerHTML;
-      document.getElementById('sectionModal').setAttribute("data-content", containerOfDivs);
-    },
     qaBoxWithQuestionId: function(questionId) {
       return Array.prototype.slice.call(document.getElementsByClassName('qabox')).filter(
         function(qaBox) {
@@ -1423,7 +1376,6 @@ var DCS = {
       }
     },
     _init: function() {
-      this.sectionModalListener();
       this.sectionPath = [];
       //this.loadSectionsDriver();
       this.loadCourseProgression();

@@ -1,15 +1,86 @@
-/* POPOVER STYLES */
-.sectionRow {
-  padding: 5px 0px 5px 0px;
-  border-bottom: 1px solid $uc-light-sub;
-}
-.mHeight {
-  max-height: 200px;
-  overflow: scroll;
+/* MODALS */
+
+#sModal {
+  .modal-content {
+    padding: 15px;
+  }
+  .modal-header {
+    padding: 10px 0px 10px 0px;
+    p {
+      font-family: Semibold;
+      color: #333;
+      font-size: 19px;
+      text-align: left;
+      float: left;
+      padding-top: 5px;
+    }
+    .close {
+      background-color: #fafafa;
+      border-radius: 2px;
+      padding: 5px 10px 5px 10px;
+      font-family: Semibold;
+      font-size: 12px;
+      border: 1px solid #E8E8E8;
+      color: $uc-gray;
+      float: right;
+    }
+  }
+  .modal-body {
+    max-height: 500px;
+    overflow-y: scroll;
+    padding: 10px 0px 10px 0px;
+    .metaData {
+      .courseNum {
+        font-family: Semibold;
+        color: #333;
+        font-size: 15px;
+      }
+      .tableMeta {
+        p {
+          display: inline-block;
+          margin-right: 5px;
+          font-family: Regular;
+          color: $uc-gray;
+          font-size: 12px;
+        }
+      }
+      padding: 5px 0px 5px 0px;
+      border-bottom: 1px solid #E3E3E3;
+    }
+    .meetingWrapper {
+      padding: 5px;
+      .meetingContainer {
+        border-left: 1px solid #E3E3E3;
+        padding: 0px 5px 0px 5px;
+        margin: 5px 0px 5px 0px;
+        p {
+          margin-top: 3px;
+        }
+        .type {
+          font-family: Regular;
+          color: #333;
+          font-size: 14px;
+        }
+        .location {
+          font-family: Regular;
+          color: $uc-gray;
+          font-size: 13px;
+        }
+        .timeAndDay {
+          p {
+            display: inline-block;
+            margin-right: 5px;
+            font-family: LogoRegular;
+            font-size: 12px;
+            color: #636363;
+          }
+        }
+      }
+    }
+  }
 }
 
-
-/* END */
+/* END MODAL */
 
 #course_content {
   background-color: $uc-dark-gray;

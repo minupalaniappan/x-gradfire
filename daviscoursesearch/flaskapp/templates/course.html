@@ -30,6 +30,31 @@
   </div>
 {% endmacro %}
 
+{% macro sectionList(section) %}
+  <div>
+    <div class = "metaData">
+      <p class = "courseNum">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
+      <div class = "tableMeta">
+        <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
+        <p class = "seats">Seats: {{ section['total_available_seats'] }}</p>
+        <p class = "waitlist">Waitlist: {{ section['total_waitlist_length'] }}</p>
+      </div>
+    </div>
+    <div class = "meetingWrapper">
+      {% for meeting in section['meetings_sorted_time'] %}
+        <div class = "meetingContainer">
+          <p class = "type">{{ meeting['type'] }}</p>
+          <p class = "location">{{ meeting['location'] }}</p>
+          <div class ="timeAndDay">
+            <p class = "timeSpan">{{ meeting['start_time'] }} to {{ meeting['end_time'] }}</p>
+            <p class = "days">{{ meeting['days']|join(', ') }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endmacro %}
+
 
 {% macro questionBox(content) %}
   <div class = "qabox" data-question-id="{{ content['id'] }}">
@@ -173,7 +198,23 @@
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
       <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
-      <button id = "sectionModal" data-container="body" data-toggle="popover" data-placement="left" data-content="">View Sections</button>
+      <button id = "sectionModal" data-toggle="modal" data-target="#sModal">View Sections</button>
+    </div>
+    <div id="sModal" class="modal fade" role="dialog">
+      <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <p>Sections</p>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            {% for sec in course['sections'] %}
+              {{ sectionList(sec) }}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
     </div>
     <div id = 'metaNumbers'>
       <p>Course Info</p>
