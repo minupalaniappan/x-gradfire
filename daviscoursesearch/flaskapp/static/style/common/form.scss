@@ -17,6 +17,64 @@
     @media screen and (max-width: $medium-width) {
       width: auto;
     }
+    .tab {
+      width: 66.66667%;
+      margin: 0 auto;
+      padding: 10px 0px 10px 0px;
+      display: table;
+      .onSelect, .offSelect {
+        border: none;
+        font-family: Regular;
+        font-size: 15px;
+        text-align: center;
+        width: 50%;
+        padding: 10px 0px 10px 0px;
+        display: table-cell;
+      }
+      .onSelect {
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+        background-color: $uc-blue;
+        border: 1px solid $uc-blue;
+        color: white;
+        font-family: Semibold;
+      }
+      .offSelect {
+        border-top-right-radius: 2px;
+        border-bottom-right-radius: 2px;
+        background-color: white;
+        border: 1px solid $uc-blue;
+        color: $uc-blue;
+      }
+    }
+    .spacing {
+      display: table-cell;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    #roleBox {
+      width: 30%;
+    }
+    #selectRole {
+      width: 70%;
+      select {
+        width: 100%;
+      }
+    }
+    .instructorContainer {
+      display: table;
+      width: 66.7%;
+      margin: 0 auto;
+      select {
+        width: 100%;
+      }
+    }
+    .dplyes {
+      display: block;
+    }
+    .dplno {
+      display: none;
+    }
   }
 }
 #page_user_settings {

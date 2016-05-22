@@ -1064,15 +1064,34 @@ var DCS = {
     },
     showStatsOnGradeChart: function(instructorGradeStats) {
       var ctx = $("#display_grade_spread").get(0).getContext("2d");
+      var idxOfAverage = instructorGradeStats['letters'].indexOf(instructorGradeStats['avg_letter_grade']);
+      backgroundColorArray = [];
+      hoverBackgroundColorArray = [];
+      borderColorArray = [];
+      borderColorHoverArray = [];
+      for (var i = 0; i < instructorGradeStats['letters'].length; i++) {
+        if(i == idxOfAverage) {
+          backgroundColorArray.push("#FFBFCA");
+          hoverBackgroundColorArray.push("#FA98A9");
+          borderColorArray.push("#FF5471");
+          borderColorHoverArray.push("#FF3657");
+        } else {
+          backgroundColorArray.push("#c6f6eb");
+          hoverBackgroundColorArray.push("#84ecd4");
+          borderColorArray.push("#65F7D6");
+          borderColorHoverArray.push("#50DEBD");
+        }
+      }
+
       var data = {
         labels: instructorGradeStats['letters'],
         datasets: [{
             label: "Grade Distributions for " + instructorGradeStats['instructor'],
-            backgroundColor: "#c6f6eb",
-            borderColor: "#50E3C2",
+            backgroundColor: backgroundColorArray,
+            borderColor: borderColorArray,
             borderWidth: 1,
-            hoverBackgroundColor: "#c6f6eb",
-            hoverBorderColor: "#50E3C2",
+            hoverBackgroundColor: hoverBackgroundColorArray,
+            hoverBorderColor: borderColorHoverArray,
             data: instructorGradeStats['distributions']
           }],
       };
@@ -1087,10 +1106,10 @@ var DCS = {
             scales: {
               yAxes: [{
                 ticks: {
-                  callback: function(value) {
+                  callback: function(value, index, ticks) {
                     return (value + '%');
                   }
-                }
+                },
               }]
             },
             tooltips : {
@@ -1099,12 +1118,17 @@ var DCS = {
                   return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
                 },
                 label: function(tooltipItems, data) {
-                  return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+                  if(idxOfAverage == tooltipItems['index']) {
+                    return("Average: " + instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+                  } else {
+                    return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
+                  }
                 }
               }
             }
           }
         });
+
     },
     loadGraph: function() {
         $('#display_grade_spread').remove();
@@ -1116,6 +1140,14 @@ var DCS = {
         var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
           return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
         })[0];
+        /*instructorGradeStats['letters'] = instructorGradeStats['letters'].map(function(letter) {
+          if(letter == instructorGradeStats['avg_letter_grade']) {
+            return letter + ' avg';
+          }
+          else {
+            return letter;
+          }
+        });*/
 
         this.showStatsOnGradeChart(instructorGradeStats);
     },
@@ -1404,6 +1436,21 @@ var DCS = {
     }
   },
   signup: {
+    roleListener: function() {
+      $('#IDstudentsTab').click(function(){
+        $('#IDstudentsTab').toggleClass('onSelect offSelect');
+        $('#IDteachersTab').toggleClass('onSelect offSelect');
+        $('.student').toggleClass('dplyes dplno');
+        $('.teacher').toggleClass('dplyes dplno');
+      });
+
+      $('#IDteachersTab').click(function(){
+        $('#IDstudentsTab').toggleClass('onSelect offSelect');
+        $('#IDteachersTab').toggleClass('onSelect offSelect');
+        $('.student').toggleClass('dplyes dplno');
+        $('.teacher').toggleClass('dplyes dplno');
+      });
+    },
     removeMajor: function(e) {
       e.target.parentNode.remove();
     },
@@ -1424,6 +1471,7 @@ var DCS = {
       this.major_input_container.appendChild(new_major_select_container);
     },
     _init: function() {
+      this.roleListener();
       this.major_input_container = document.getElementById('major_input_container');
       this.major_select_container = document.getElementsByClassName('major_select_and_remove')[0];
 

@@ -2015,6 +2015,52 @@ header {
   @media screen and (max-width: 768px) {
     #page_signup #padded_content, #page_login #padded_content {
       width: auto; } }
+  #page_signup #padded_content .tab, #page_login #padded_content .tab {
+    width: 66.66667%;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px;
+    display: table; }
+    #page_signup #padded_content .tab .onSelect, #page_signup #padded_content .tab .offSelect, #page_login #padded_content .tab .onSelect, #page_login #padded_content .tab .offSelect {
+      border: none;
+      font-family: Regular;
+      font-size: 15px;
+      text-align: center;
+      width: 50%;
+      padding: 10px 0px 10px 0px;
+      display: table-cell; }
+    #page_signup #padded_content .tab .onSelect, #page_login #padded_content .tab .onSelect {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      background-color: #5AA3E8;
+      border: 1px solid #5AA3E8;
+      color: white;
+      font-family: Semibold; }
+    #page_signup #padded_content .tab .offSelect, #page_login #padded_content .tab .offSelect {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      background-color: white;
+      border: 1px solid #5AA3E8;
+      color: #5AA3E8; }
+  #page_signup #padded_content .spacing, #page_login #padded_content .spacing {
+    display: table-cell;
+    vertical-align: middle;
+    margin-right: 5px; }
+  #page_signup #padded_content #roleBox, #page_login #padded_content #roleBox {
+    width: 30%; }
+  #page_signup #padded_content #selectRole, #page_login #padded_content #selectRole {
+    width: 70%; }
+    #page_signup #padded_content #selectRole select, #page_login #padded_content #selectRole select {
+      width: 100%; }
+  #page_signup #padded_content .instructorContainer, #page_login #padded_content .instructorContainer {
+    display: table;
+    width: 66.7%;
+    margin: 0 auto; }
+    #page_signup #padded_content .instructorContainer select, #page_login #padded_content .instructorContainer select {
+      width: 100%; }
+  #page_signup #padded_content .dplyes, #page_login #padded_content .dplyes {
+    display: block; }
+  #page_signup #padded_content .dplno, #page_login #padded_content .dplno {
+    display: none; }
 
 #main_form {
   box-sizing: border-box;
@@ -2168,6 +2214,52 @@ header {
     @media screen and (max-width: 768px) {
       #major_form #page_signup #padded_content, #major_form #page_login #padded_content {
         width: auto; } }
+    #major_form #page_signup #padded_content .tab, #major_form #page_login #padded_content .tab {
+      width: 66.66667%;
+      margin: 0 auto;
+      padding: 10px 0px 10px 0px;
+      display: table; }
+      #major_form #page_signup #padded_content .tab .onSelect, #major_form #page_signup #padded_content .tab .offSelect, #major_form #page_login #padded_content .tab .onSelect, #major_form #page_login #padded_content .tab .offSelect {
+        border: none;
+        font-family: Regular;
+        font-size: 15px;
+        text-align: center;
+        width: 50%;
+        padding: 10px 0px 10px 0px;
+        display: table-cell; }
+      #major_form #page_signup #padded_content .tab .onSelect, #major_form #page_login #padded_content .tab .onSelect {
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+        background-color: #5AA3E8;
+        border: 1px solid #5AA3E8;
+        color: white;
+        font-family: Semibold; }
+      #major_form #page_signup #padded_content .tab .offSelect, #major_form #page_login #padded_content .tab .offSelect {
+        border-top-right-radius: 2px;
+        border-bottom-right-radius: 2px;
+        background-color: white;
+        border: 1px solid #5AA3E8;
+        color: #5AA3E8; }
+    #major_form #page_signup #padded_content .spacing, #major_form #page_login #padded_content .spacing {
+      display: table-cell;
+      vertical-align: middle;
+      margin-right: 5px; }
+    #major_form #page_signup #padded_content #roleBox, #major_form #page_login #padded_content #roleBox {
+      width: 30%; }
+    #major_form #page_signup #padded_content #selectRole, #major_form #page_login #padded_content #selectRole {
+      width: 70%; }
+      #major_form #page_signup #padded_content #selectRole select, #major_form #page_login #padded_content #selectRole select {
+        width: 100%; }
+    #major_form #page_signup #padded_content .instructorContainer, #major_form #page_login #padded_content .instructorContainer {
+      display: table;
+      width: 66.7%;
+      margin: 0 auto; }
+      #major_form #page_signup #padded_content .instructorContainer select, #major_form #page_login #padded_content .instructorContainer select {
+        width: 100%; }
+    #major_form #page_signup #padded_content .dplyes, #major_form #page_login #padded_content .dplyes {
+      display: block; }
+    #major_form #page_signup #padded_content .dplno, #major_form #page_login #padded_content .dplno {
+      display: none; }
   #major_form #main_form {
     box-sizing: border-box;
     background-color: white;
@@ -2666,6 +2758,52 @@ h1 {
   @media screen and (max-width: 768px) {
     #page_signup #padded_content, #page_login #padded_content {
       width: auto; } }
+  #page_signup #padded_content .tab, #page_login #padded_content .tab {
+    width: 66.66667%;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px;
+    display: table; }
+    #page_signup #padded_content .tab .onSelect, #page_signup #padded_content .tab .offSelect, #page_login #padded_content .tab .onSelect, #page_login #padded_content .tab .offSelect {
+      border: none;
+      font-family: Regular;
+      font-size: 15px;
+      text-align: center;
+      width: 50%;
+      padding: 10px 0px 10px 0px;
+      display: table-cell; }
+    #page_signup #padded_content .tab .onSelect, #page_login #padded_content .tab .onSelect {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      background-color: #5AA3E8;
+      border: 1px solid #5AA3E8;
+      color: white;
+      font-family: Semibold; }
+    #page_signup #padded_content .tab .offSelect, #page_login #padded_content .tab .offSelect {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      background-color: white;
+      border: 1px solid #5AA3E8;
+      color: #5AA3E8; }
+  #page_signup #padded_content .spacing, #page_login #padded_content .spacing {
+    display: table-cell;
+    vertical-align: middle;
+    margin-right: 5px; }
+  #page_signup #padded_content #roleBox, #page_login #padded_content #roleBox {
+    width: 30%; }
+  #page_signup #padded_content #selectRole, #page_login #padded_content #selectRole {
+    width: 70%; }
+    #page_signup #padded_content #selectRole select, #page_login #padded_content #selectRole select {
+      width: 100%; }
+  #page_signup #padded_content .instructorContainer, #page_login #padded_content .instructorContainer {
+    display: table;
+    width: 66.7%;
+    margin: 0 auto; }
+    #page_signup #padded_content .instructorContainer select, #page_login #padded_content .instructorContainer select {
+      width: 100%; }
+  #page_signup #padded_content .dplyes, #page_login #padded_content .dplyes {
+    display: block; }
+  #page_signup #padded_content .dplno, #page_login #padded_content .dplno {
+    display: none; }
 
 #main_form {
   box-sizing: border-box;
