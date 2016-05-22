@@ -1377,15 +1377,15 @@ var DCS = {
     },
     _init: function() {
       this.sectionPath = [];
-      this.loadSectionsDriver();
+      //this.loadSectionsDriver();
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.initialpopulateTeacher();
       var resetButton = document.getElementById('resetButton');
-      resetButton.addEventListener("click", function() {
+      /*resetButton.addEventListener("click", function() {
         DCS.course.loadSectionsDriver();
-      }, false);
+      }, false);*/
       if($("#instructor_analytics").css('display') != 'none') {
         this.populateTeacher();
       }

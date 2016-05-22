@@ -802,8 +802,6 @@ header {
     #results_content #searchContent #userFilters {
       border-bottom: 1px solid #D1D1D1; }
   #results_content #results {
-    max-width: 800px;
-    width: calc(100% - 200px);
     vertical-align: top; }
     #results_content #results .topResults {
       display: block;
@@ -1011,15 +1009,32 @@ header {
       display: block;
       text-align: center;
       padding: 0px; } }
-  #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #teachers, #courseMetaData #metaNumbers, #courseMetaData #fulfillments {
+  #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #metaNumbers, #courseMetaData #fulfillments, #courseMetaData #teachers {
     padding: 10px 0px 10px 10px;
     border-bottom: 1px solid #EBEBEB; }
-  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #teachers p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments p, #courseMetaData #fulfillments span {
+  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments p, #courseMetaData #fulfillments span {
     font-family: Regular;
     color: #808080;
     font-size: 15px; }
-  #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span {
-    font-family: Semibold; }
+  #courseMetaData #quarter, #courseMetaData #prerequisites {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0px 10px 10px; }
+    #courseMetaData #quarter p, #courseMetaData #prerequisites p {
+      display: inline-block; }
+    #courseMetaData #quarter button, #courseMetaData #prerequisites button {
+      display: inline-block;
+      vertical-align: middle;
+      background-color: #5AA3E8;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      border: none;
+      border-radius: 2px;
+      padding: 5px 10px; }
+    #courseMetaData #quarter span, #courseMetaData #prerequisites span {
+      font-family: Semibold; }
   #courseMetaData #metaNumbers p:first-child {
     font-family: Semibold; }
   #courseMetaData #metaNumbers div {
@@ -1118,19 +1133,19 @@ header {
   display: table;
   table-layout: fixed; }
 
-.dataBlock, #sectionDistribution {
+.dataBlock {
   box-sizing: border-box;
   display: table-cell;
   border-right: 1px solid #EBEBEB; }
   @media screen and (max-width: 375px) {
-    .dataBlock, #sectionDistribution {
+    .dataBlock {
       display: block;
       width: 100%; } }
   @media screen and (max-width: 768px) {
-    .dataBlock, #sectionDistribution {
+    .dataBlock {
       display: block;
       width: 100%; } }
-  .dataBlock .sectionTitle, #sectionDistribution .sectionTitle, .dataBlock p:first-child, #sectionDistribution p:first-child {
+  .dataBlock .sectionTitle, .dataBlock p:first-child {
     font-family: Semibold;
     font-size: 18px;
     color: #282828;
@@ -1174,8 +1189,7 @@ header {
       font-size: 12px; }
 
 #sectionDistribution {
-  border-left: 1px solid #EBEBEB;
-  width: 33.33333%; }
+  border-left: 1px solid #EBEBEB; }
   @media screen and (max-width: 768px) {
     #sectionDistribution {
       display: block;

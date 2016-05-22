@@ -165,9 +165,25 @@
     font-size: 15px;
   }
   #quarter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     @extend .courseMetaDataBlock;
+    padding: 10px 0px 10px 10px;
     p {
       @extend .publicHeaderFont;
+      display: inline-block;
+    }
+    button {
+      display: inline-block;
+      vertical-align: middle;
+      background-color: $uc-blue;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      border: none;
+      border-radius: 2px;
+      padding: 5px 10px;
     }
     span {
       @extend .publicHeaderFont;
@@ -222,7 +238,6 @@
   }
   #teachers {
     @extend .courseMetaDataBlock;
-    @extend #quarter;
     border-bottom: none;
     p {
       text-decoration: underline;
@@ -376,9 +391,9 @@
     }
 }
 #sectionDistribution {
-  @extend .dataBlock;
+  //@extend .dataBlock;
   border-left: 1px solid $uc-light-sub;
-  @include col(4);
+  //@include col(4);
   @media screen and (max-width: $medium-width) {
     display: block;
     width: 100%

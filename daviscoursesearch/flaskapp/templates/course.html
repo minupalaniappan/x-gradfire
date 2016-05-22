@@ -129,7 +129,8 @@
   </div>
 {% endmacro %}
 
-<div id = "course_object" ><div id = 'courseData'>
+<div id = "course_object" >
+  <div id = 'courseData'>
     <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
     <p id="courseTitle">{{ course['title'] }}</p>
   </div>
@@ -171,6 +172,7 @@
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
       <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
+      <button>View Sections</button>
     </div>
     <div id = 'metaNumbers'>
       <p>Course Info</p>
@@ -218,6 +220,7 @@
         {% endfor %}
       </div>
     {% endif %}
+    <div></div>
   </div>
 </div>
 {% if 'user_id' in session and course['impacted_areas'] %}
@@ -239,7 +242,7 @@
         </section>
       {% endif %}
   </div>
-  <div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
+  <!--<div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
     <div id = 'sectionHeader'>
       <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
       <button id = 'resetButton' style='display: none'>Back</button>
@@ -251,7 +254,7 @@
           </div>
       </div>
     </div>
-  </div>
+  </div> -->
 </div>
 <div id="discourseContainer">
   <div id = "discourseWrapper">
