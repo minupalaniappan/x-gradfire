@@ -208,6 +208,16 @@
         </div>
       {% endfor %}
     </div>
+    {% if course['related'] %}
+      <div class = "relatedHeader">
+        <p>Related Courses</p>
+      </div>
+      <div class = "relatedLinks">
+        {% for relatedCourse in course['related'] %}
+          <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'].lstrip('0') }}: {{ relatedCourse['title'] }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </div>
 {% if 'user_id' in session and course['impacted_areas'] %}
@@ -275,18 +285,6 @@
         {{ questionBox(question) }}
       {% endfor %}
     {% endif %}
-  </div>
-  <div id = "relatedClasses">
-    {% if course['related'] %}
-    <div class = "relatedHeader">
-      <p>Related Courses</p>
-    </div>
-    <div class = "relatedLinks">
-      {% for relatedCourse in course['related'] %}
-        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'].lstrip('0') }}: {{ relatedCourse['title'] }}</a>
-      {% endfor %}
-    </div>
-  {% endif %}
   </div>
 </div>
 

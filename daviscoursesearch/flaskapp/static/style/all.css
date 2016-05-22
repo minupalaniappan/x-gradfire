@@ -1048,6 +1048,26 @@ header {
       text-decoration: underline;
       line-height: 1.5em;
       text-decoration-color: #808080; }
+  #courseMetaData .relatedHeader {
+    display: block;
+    padding: 10px; }
+    #courseMetaData .relatedHeader p {
+      font-family: Semibold;
+      color: #333;
+      border-bottom: 1px solid #e2e2e2;
+      text-align: left;
+      font-size: 15px;
+      padding-bottom: 10px; }
+  #courseMetaData .relatedLinks {
+    padding: 10px;
+    padding-top: 0px; }
+    #courseMetaData .relatedLinks a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular; }
+    #courseMetaData .relatedLinks a:hover {
+      text-decoration: underline; }
 
 .progressContainer {
   background-color: #f5f5f5;
@@ -1583,26 +1603,6 @@ header {
       #discourseContainer #relatedClasses {
         display: block;
         width: auto; } }
-    #discourseContainer #relatedClasses .relatedHeader {
-      display: block;
-      padding: 10px; }
-      #discourseContainer #relatedClasses .relatedHeader p {
-        font-family: Semibold;
-        color: #333;
-        border-bottom: 1px solid #e2e2e2;
-        text-align: left;
-        font-size: 15px;
-        padding-bottom: 10px; }
-    #discourseContainer #relatedClasses .relatedLinks {
-      padding: 10px;
-      padding-top: 0px; }
-      #discourseContainer #relatedClasses .relatedLinks a {
-        display: block;
-        color: #2b6dad;
-        margin: 5px 0px 5px 0px;
-        font-family: Regular; }
-      #discourseContainer #relatedClasses .relatedLinks a:hover {
-        text-decoration: underline; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */

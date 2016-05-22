@@ -230,6 +230,31 @@
       text-decoration-color: $uc-gray;
     }
   }
+  .relatedHeader {
+    display: block;
+    padding: 10px;
+    p {
+      font-family: Semibold;
+      color: #333;
+      border-bottom: 1px solid #e2e2e2;
+      text-align: left;
+      font-size: 15px;
+      padding-bottom: 10px;
+    }
+  }
+  .relatedLinks {
+    padding: 10px;
+    padding-top: 0px;
+    a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .progressContainer {
@@ -864,31 +889,6 @@
     @media screen and (max-width: $large-width) {
       display: block;
       width: auto;
-    }
-    .relatedHeader {
-      display: block;
-      padding: 10px;
-      p {
-        font-family: Semibold;
-        color: #333;
-        border-bottom: 1px solid #e2e2e2;
-        text-align: left;
-        font-size: 15px;
-        padding-bottom: 10px;
-      }
-    }
-    .relatedLinks {
-      padding: 10px;
-      padding-top: 0px;
-      a {
-        display: block;
-        color: #2b6dad;
-        margin: 5px 0px 5px 0px;
-        font-family: Regular;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
     }
   }
 }
