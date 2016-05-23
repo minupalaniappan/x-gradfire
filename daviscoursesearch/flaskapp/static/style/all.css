@@ -1178,19 +1178,50 @@ header {
       -webkit-appearance: none;
       -moz-appearance: none;
       appearance: none; }
-  #sModal .modal-body .sectionContainer .metaData {
-    padding: 5px 0px 5px 0px;
+  #sModal .modal-body .sectionContainer .headerContainer, #sModal .modal-body .sectionContainer .teacher_block div:first-child, .teacher_block #sModal .modal-body .sectionContainer div:first-child, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2), .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) {
+    display: table;
+    width: 100%;
     border-bottom: 1px solid #E3E3E3; }
-    #sModal .modal-body .sectionContainer .metaData .courseNum {
-      font-family: Semibold;
-      color: #333;
-      font-size: 15px; }
-    #sModal .modal-body .sectionContainer .metaData .tableMeta p {
-      display: inline-block;
-      margin-right: 5px;
-      font-family: Regular;
-      color: #808080;
-      font-size: 12px; }
+    #sModal .modal-body .sectionContainer .headerContainer .metaData, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData {
+      display: table-cell;
+      width: 80%;
+      padding: 5px 0px 5px 0px; }
+      #sModal .modal-body .sectionContainer .headerContainer .metaData .courseNum, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData .courseNum, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData .courseNum, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData .courseNum, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData .courseNum {
+        font-family: Semibold;
+        color: #333;
+        font-size: 15px; }
+      #sModal .modal-body .sectionContainer .headerContainer .metaData .tableMeta p, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData .tableMeta p, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData .tableMeta p, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData .tableMeta p, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData .tableMeta p {
+        display: inline-block;
+        margin-right: 5px;
+        font-family: Regular;
+        color: #808080;
+        font-size: 12px; }
+    #sModal .modal-body .sectionContainer .headerContainer .btnContainer, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer {
+      display: table-cell;
+      width: 80%;
+      text-align: right; }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer button, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer button, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer button, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer button, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer button {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        display: inline-block;
+        font-weight: 500;
+        outline: 0;
+        padding: 3px 7px 4px 7px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #3e78ad;
+        color: #fff;
+        border: 1px solid #3a66ad;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
   #sModal .modal-body .sectionContainer .meetingWrapper {
     padding: 5px; }
     #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer {

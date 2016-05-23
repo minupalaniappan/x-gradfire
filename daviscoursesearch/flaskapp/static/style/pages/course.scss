@@ -62,23 +62,57 @@
       }
     }
     .sectionContainer {
-      .metaData {
-        .courseNum {
-          font-family: Semibold;
-          color: #333;
-          font-size: 15px;
+      .headerContainer {
+        display: table;
+        width: 100%;
+        border-bottom: 1px solid #E3E3E3;
+        .metaData {
+          display: table-cell;
+          width: 80%;
+          .courseNum {
+            font-family: Semibold;
+            color: #333;
+            font-size: 15px;
+          }
+          .tableMeta {
+            p {
+              display: inline-block;
+              margin-right: 5px;
+              font-family: Regular;
+              color: $uc-gray;
+              font-size: 12px;
+            }
+          }
+          padding: 5px 0px 5px 0px;
         }
-        .tableMeta {
-          p {
+        .btnContainer {
+          display: table-cell;
+          width: 80%;
+          text-align: right;
+          button {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px 0 rgba(200,200,200,0.2);
             display: inline-block;
-            margin-right: 5px;
-            font-family: Regular;
-            color: $uc-gray;
-            font-size: 12px;
+            font-weight: 500;
+            outline: 0;
+            padding: 3px 7px 4px 7px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            background: #3e78ad;
+            color: #fff;
+            border: 1px solid #3a66ad;
+            box-shadow: 0 1px 1px 0 rgba(200,200,200,0.6);
           }
         }
-        padding: 5px 0px 5px 0px;
-        border-bottom: 1px solid #E3E3E3;
       }
       .meetingWrapper {
         padding: 5px;

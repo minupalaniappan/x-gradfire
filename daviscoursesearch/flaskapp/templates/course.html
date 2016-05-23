@@ -4,12 +4,17 @@
 {% include 'header.html' %}
 
 {% macro sectionList(section) %}
-  <div class = "metaData">
-    <p class = "courseNum" crn = "{{ section['crn'] }}">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
-    <div class = "tableMeta">
-      <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
-      <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] }}</p>
-      <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
+  <div class = "headerContainer">
+    <div class = "metaData">
+      <p class = "courseNum" crn = "{{ section['crn'] }}">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
+      <div class = "tableMeta">
+        <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
+        <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] }}</p>
+        <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
+      </div>
+    </div>
+    <div class = "btnContainer">
+      <button>Add</button>
     </div>
   </div>
   <div class = "meetingWrapper">
@@ -202,7 +207,7 @@
                     <option value = "crn">CRN</option>
                   </select>
                 </div>
-                <input type="checkbox" name="seats" id = "seatChecker">Only with seats
+                <input type="checkbox" name="seats" id = "seatChecker"><span style = "font-family: Regular; color: #333; font-size: 13px">Only with seats</span>
               </div>
             </div>
             <div class = "sectionContainer" id = "clone">
