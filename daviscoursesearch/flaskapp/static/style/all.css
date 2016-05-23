@@ -1210,17 +1210,27 @@ header {
         box-sizing: border-box;
         transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
         border-radius: 3px;
-        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
         display: inline-block;
         font-weight: 500;
         outline: 0;
         padding: 3px 7px 4px 7px;
         text-align: center;
         text-decoration: none;
-        cursor: pointer;
+        cursor: pointer; }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #addBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #addBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #addBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #addBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #addBtn {
+        background: #3ead73;
+        color: #fff;
+        border: 1px solid #31875a;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #swapBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #swapBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #swapBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #swapBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #swapBtn {
         background: #3e78ad;
         color: #fff;
         border: 1px solid #3a66ad;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #delBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #delBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #delBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #delBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #delBtn {
+        background: #ff4d4d;
+        color: #fff;
+        border: 1px solid #ff1a1a;
         box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
   #sModal .modal-body .sectionContainer .meetingWrapper {
     padding: 5px; }

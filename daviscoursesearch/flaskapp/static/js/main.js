@@ -960,7 +960,6 @@ var DCS = {
           data: data,
           options: options
       });
-
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
@@ -1169,8 +1168,36 @@ var DCS = {
         }
       }
     },
+    addEventListenerToButtons: function () {
+      var allCourseBtns = document.getElementsByClassName('courseBtn');
+      for (var i = 0; i < allCourseBtns.length; i++) {
+        allCourseBtns[i].addEventListener("click", function(option) {
+          var buttonId = option.target.id;
+          var courseId = option.target.getAttribute("courseID");
+          switch(buttonId) {
+            case 'addBtn':
+              DCS.addCourseBtn(courseId);
+              break;
+            case 'swapBtn':
+              break;
+            case 'delBtn':
+              DCS.delCourseBtn(courseId);
+              break;
+            default:
+              break;
+          }
+        });
+      }
+    },
+    addCourseBtn: function(id) {
+
+    },
+    delCourseBtn: function(id) {
+
+    },
     _init: function() {
       this.filterByTeacher();
+      this.addEventListenerToButtons();
       this.changeSeatsAvailable();
       this.changeSort();
       this.sectionPath = [];
