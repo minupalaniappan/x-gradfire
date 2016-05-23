@@ -9,7 +9,7 @@
     <div class = "tableMeta">
       <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
       <p class = "seats">Seats: {{ section['available_seats'] }}</p>
-      <p class = "waitlist">Waitlist: {{ section['waitlist_length'] }}</p>
+      <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
     </div>
   </div>
   <div class = "meetingWrapper">
@@ -192,6 +192,7 @@
             <div id = "toolset">
               <div id = "filterTeachers">
                 <select id = "teachers"></select>
+                <input type="checkbox" name="seats" id = "seatChecker">Only with seats
               </div>
               <div id = "meetingSort">
                 <select id = "sorts">

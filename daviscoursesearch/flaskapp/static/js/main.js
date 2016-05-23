@@ -1025,11 +1025,12 @@ var DCS = {
         var sectionDiv = document.getElementById('clone');
         var clonedSectionDiv = sectionDiv.cloneNode(true);
         clonedSectionDiv.style.display = "block";
-        clonedSectionDiv.getElementsByClassName('courseNum')[0] = "CRN: " + sections[i]['crn'] + " " + sections[i]['section'];
+        clonedSectionDiv.getElementsByClassName('courseNum')[0].textContent = "CRN: " + sections[i]['crn'] + " " + sections[i]['section'];
         var tableMeta = clonedSectionDiv.getElementsByClassName('tableMeta')[0];
         var meetingContainer = clonedSectionDiv.getElementsByClassName('meetingWrapper')[0];
         tableMeta.getElementsByClassName("instructor")[0].textContent = "Instructor: " + sections[i]['instructor'];
         tableMeta.getElementsByClassName("seats")[0].textContent = "Seats: " + sections[i]['available_seats'];
+        tableMeta.getElementsByClassName("waitlist")[0].setAttribute("waitlist", sections[i]['waitlist_length']);
         tableMeta.getElementsByClassName("waitlist")[0].textContent = "Waitlist: " + sections[i]['waitlist_length'];
         for (var p = 0; p < sections[i]['meetings_sorted_time'].length; p++) {
           var meeting = sections[i]['meetings_sorted_time'][p];
@@ -1057,11 +1058,45 @@ var DCS = {
           document.getElementById("allList").style.display = "none";
           DCS.course.generateSectionsByTeacher(teacherSelected);
         }
+        DCS.course.initStateAvailable();
       });
-
+    },
+    changeSeatsAvailable: function() {
+      var availSeats = document.getElementById('seatChecker');
+      availSeats.addEventListener("change", function(option) {
+        var checked = option.target.checked;
+        DCS.course.waitlistFilter(checked);
+      });
+    },
+    waitlistFilter: function(checked) {
+      var allList = document.getElementById("allList");
+      var activeList = document.getElementById("activeList");
+      var totalSections = [];
+      //check if allList is displayNone
+      if(allList.style.display === "none") {
+        totalSections = activeList.getElementsByClassName("sectionContainer");
+      } else {
+        totalSections = allList.getElementsByClassName("sectionContainer");
+      }
+      if(checked) {
+        for (var i = 0; i < totalSections.length; i++) {
+          if(parseInt(totalSections[i].getElementsByClassName("waitlist")[0].getAttribute("waitlist"))) {
+            totalSections[i].style.display = "none";
+          }
+        }
+      } else {
+        for (var i = 0; i < totalSections.length; i++) {
+          totalSections[i].style.display = "block";
+        }
+      }
+    },
+    initStateAvailable: function() {
+      var checked = document.getElementById('seatChecker').checked;
+      DCS.course.waitlistFilter(checked);
     },
     _init: function() {
       this.filterByTeacher();
+      this.changeSeatsAvailable();
       this.sectionPath = [];
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
