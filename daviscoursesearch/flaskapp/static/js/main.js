@@ -628,368 +628,6 @@ var DCS = {
       fullfilmentContainer.appendChild(fieldName);
       fullfilmentContainer.appendChild(completion);
     },
-    handleAddCourse: function() {
-      this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
-      this.parentNode.style.display = 'none';
-    },
-    handleDelCourse: function() {
-      this.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
-      this.parentNode.style.display = 'none';
-
-    },
-    updateAddedCoursesOnClick: function(e) {
-        var add_course = e.target.className.indexOf('add_course_btn') != -1;
-        var del_course = !add_course;
-        var section;
-        if(add_course) {
-          DCS.common.addCourse(e.target.dataset.courseid, this.handleAddCourse.bind(e.target));
-          for (var i = 0; i < window.COURSE['sections'].length; i++) {
-            if(window.COURSE['sections'][i]['id'] == parseInt(e.target.dataset.courseid)) {
-              section = window.COURSE['sections'][i];
-            }
-          }
-          DCS.common.addCourseToDropDown(section);
-        }
-        else {
-          DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
-          DCS.common.delCourseToDropDown(e.target.dataset.courseid);
-        }
-    },
-    wire_add_del_btn: function(ele, section_id) {
-      var ele_btn = ele.getElementsByTagName('button')[0];
-      ele_btn.dataset.courseid = section_id;
-      ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
-    },
-    build_section_card: function(section, meetingToBold) {
-      var section_template = document.getElementById('section_card_template');
-      var sectionCardItem = section_template.getElementsByTagName('div')[0].cloneNode(true);
-      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
-      sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
-      var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
-      for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
-        var meeting = section['meetings'][m_idx];
-        var meeting_item = document.createElement('div');
-        var meeting_time = document.createElement('p');
-        meeting_item.className = 'text-medium';
-        if(meeting['type'] === meetingToBold) {
-          meeting_item.style.fontFamily = 'Semibold';
-          meeting_item.style.color = '#44CF5E';
-          meeting_time.style.fontFamily = 'Semibold';
-          meeting_time.style.color = '#44CF5E';
-          meeting_time.style.padding = '0px';
-        }
-        var meetingFormat = this.mapMeetingType(meeting['type']);
-        meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
-        meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
-        meeting_time.className = 'text-small';
-        meeting_item.appendChild(meeting_time);
-        meetings_list.appendChild(meeting_item);
-      }
-
-      var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
-      var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
-      if(Object.keys(window.STUDENT_COMPLETION).length > 0) {
-        this.wire_add_del_btn(add_btn, section['id']);
-        this.wire_add_del_btn(del_btn, section['id']);
-        if(section['id'] in window.ADDED_COURSES) {
-          add_btn.style.display = 'none';
-          del_btn.style.display = '';
-        }
-      }
-      else {
-        add_btn.style.display = 'none';
-      }
-      return sectionCardItem;
-    },
-    fetchSectionByCRN: function (crn) {
-        var sec  = window.COURSE['sections'].filter(function(section) {
-            return section['crn'] == crn;
-        })[0];
-        return (sec);
-    },
-    fetchAllMeetings: function () {
-      /* fetch all unique meetings and group */
-      var sections = window.COURSE['sections'];
-      var possibleMeetings = [];
-      for (var i = 0; i < sections.length; i++) {
-        var crn = sections[i]['crn'];
-        var teacher = sections[i]['instructor'];
-        for (var p = 0; p < sections[i]['meetings'].length; p++) {
-          var meeting = sections[i]['meetings'][p];
-          meeting['days'] = this.mapDays(meeting['days']);
-          if (!possibleMeetings.length) {
-            possibleMeetings.push({
-              'type': meeting['type'],
-              'crn': [sections[i]['crn']],
-              'content': meeting,
-              'teacher': teacher
-            });
-          }
-          else {
-            for (var z = 0; z < possibleMeetings.length; z++) {
-              if(JSON.stringify(possibleMeetings[z]['content']) === JSON.stringify(meeting)) {
-                possibleMeetings[z]['crn'].push(crn);
-                break;
-              }
-              if(z == possibleMeetings.length-1)
-              {
-                possibleMeetings.push({
-                  'type': meeting['type'],
-                  'crn': [sections[i]['crn']],
-                  'content': meeting,
-                  'teacher': teacher
-                });
-                break;
-              }
-            }
-          }
-        }
-      }
-      return (possibleMeetings);
-    },
-    groupUniqueMeetings: function (meetings) {
-      /* group by type */
-      var groupedList = _.groupBy(meetings, function(meeting) {
-        if (meeting['type'] == null) {
-          meeting['type'] = 'TBA';
-        }
-        return meeting['type'];
-      });
-      return (groupedList)
-    },
-    convertMeetingsToList: function (groupedObject) {
-      /* convert object to list */
-      var groupedList = [];
-      for (key in groupedObject) {
-        groupedList.push({
-          'type': key,
-          'obj': groupedObject[key]
-        });
-      }
-      return (groupedList);
-    },
-    appendSortedMeetingList: function (meetingClicked, meetings) {
-      var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
-      var meetingObject = meetings[indexOfType+1];
-      var newMeetingID = meetingObject['type'];
-      var sectionContainer = document.getElementById('course_section_container');
-      $(".threectable").empty();
-
-      var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
-      var filteredList = [];
-      for (var i = 0; i < meetingObject['obj'].length; i++) {
-        var parentMeeting = meetingClicked;
-        var childMeeting = meetingObject['obj'][i];
-        if (this.compareSectionToMeeting(parentMeeting, childMeeting, meetingClicked['type']))
-          filteredList.push(childMeeting);
-      }
-      if(crnLength > 1) {
-        return ({'obj': filteredList, 'id': newMeetingID});
-      } else {
-        var columnContainer = document.getElementsByClassName('threectable')[0];
-        //columnContainer.className = 'threectable';
-        var filteredList = _.uniq(filteredList, function(item, key, a) {
-            return item['crn'][0];
-        });
-        for (var i = 0; i < filteredList.length; i++) {
-          var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
-          section = this.sanitizeSection(section);
-          section = this.build_section_card(section, filteredList[i]['type']);
-          columnContainer.appendChild(section);
-        }
-      }
-    },
-    sanitizeSection: function(section) {
-      for (key in section) {
-        if (key === 'meetings') {
-          for (var i = 0; i < section[key].length; i++) {
-            if(!section[key][i]['days'].length) {
-              section[key][i]['days'] = ['TBA'];
-            }
-            for (attr in section[key][i]) {
-              if(!section[key][i][attr]) {
-                section[key][i][attr] = 'TBA';
-              }
-            }
-          }
-        }
-        if (typeof(section[key]) === 'undefined') {
-          section[key] = 'TBA';
-        }
-      }
-      return (section);
-    },
-    meetingClickListener: function (e) {
-      var meetingObject = {
-        'type': e.getAttribute("data-type"),
-        'start_time': e.getAttribute("data-start-time"),
-        'end_time': e.getAttribute("data-end-time"),
-        'days': e.getAttribute("data-days"),
-        'location': e.getAttribute("data-location"),
-        'teacher': e.getAttribute('data-teacher')
-      }
-      var meetingsSorted = this.buildSortedMeetingList();
-      var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
-      if (filteredList && filteredList['obj']) {
-        var sectionContainer = document.getElementById('course_section_container');
-        var columnContainer = document.getElementsByClassName('threectable')[0];
-        //columnContainer.className = 'threectable';
-        for (var i = 0; i < filteredList['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
-        }
-      }
-      document.getElementById('resetButton').style.display = '';
-    },
-    compareSectionToMeeting: function (section, meeting, type) {
-      var CRN = meeting['crn'][0];
-      var parentSection = this.fetchSectionByCRN(CRN);
-      var index = parentSection['meetings'].map(function(e) {
-        return e.type;
-      }).indexOf(type);
-      if(index >= 0) {
-        parentMeeting = parentSection['meetings'][index];
-        if(section['end_time'] === parentMeeting['end_time'] &&
-           section['location'] === parentMeeting['location'] &&
-           section['start_time'] === parentMeeting['start_time'] &&
-           _.isEqual(section['days'].split(','), parentMeeting['days']) &&
-           section['type'] === parentMeeting['type'] &&
-           section['instructor'] === parentMeeting['instructor'])
-           return true;
-      }
-      return false;
-    },
-    addMeetingToDOM: function (container, meeting, futureMeetingType) {
-      for (obj in meeting['content']) {
-        if(typeof(meeting['content'][obj]) === 'undefined') {
-          meeting['content'][obj] = 'TBA';
-        }
-      }
-      var teacher = meeting['teacher'];
-      var cOfMeet = meeting['content'];
-      var meetingBlock = document.createElement('div');
-      var timeSpan = document.createElement('p');
-      var daysOfWeek = document.createElement('p');
-      var totalMeetings = document.createElement('p');
-      var location = document.createElement('p');
-      var instructor = document.createElement('p');
-      instructor.textContent = "Taught by: " + teacher;
-      var meetingType = this.mapMeetingType(meeting['type']);
-      timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
-      var futureMeetingType = this.mapMeetingType(futureMeetingType);
-      totalMeetings.textContent =  'View ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '') + ' (' + meeting['crn'].length + ')';
-      meetingBlock.className = 'lecturechild';
-      instructor.className = 'text-medium';
-      timeSpan.className = 'text-large';
-      daysOfWeek.className = 'text-small';
-      totalMeetings.className = 'text-small';
-      totalMeetings.id = 'blockLeft';
-      meetingBlock.appendChild(timeSpan);
-      meetingBlock.appendChild(instructor);
-      meetingBlock.appendChild(daysOfWeek);
-      meetingBlock.appendChild(totalMeetings);
-      meetingBlock.dataset.startTime = cOfMeet['start_time'];
-      meetingBlock.dataset.endTime = cOfMeet['end_time'];
-      meetingBlock.dataset.type = cOfMeet['type'];
-      meetingBlock.dataset.location = cOfMeet['location'];
-      meetingBlock.dataset.days = cOfMeet['days'];
-      meetingBlock.dataset.teacher = teacher;
-      meetingBlock.addEventListener("click", function() {
-        DCS.course.meetingClickListener(this);
-      }, false);
-      container.appendChild(meetingBlock);
-    },
-    mapMeetingType: function(meeting) {
-      switch(meeting) {
-        case ("LEC"):
-          return ("Lecture");
-        case ("L/D"):
-          return ("Lab/Discussion");
-        case ("D/L"):
-          return ("Discussion/Lab");
-        case ("LAB"):
-          return ("Lab");
-        case ("WRK"):
-          return ("Work");
-        case ("LIS"):
-          return ("Listening");
-        case ("DIS"):
-          return ("Discussion");
-        case ("F-V"):
-          return ("Film Viewing");
-        case ("REC"):
-          return ("Recording");
-        case ("PRJ"):
-          return ("Project");
-        case("SEM"):
-          return ("Seminar");
-        case("TUT"):
-          return ("Tutorial");
-        default:
-          return (meeting);
-      }
-      return (meeting);
-    },
-    mapDays: function(days) {
-      days = days.map(function(obj){
-        switch(obj) {
-          case ('M'):
-            return ('Monday');
-            break;
-          case ('T'):
-            return ('Tuesday');
-            break;
-          case ('W'):
-            return ('Wednesday');
-            break;
-          case ('R'):
-            return ('Thursday');
-            break;
-          case ('F'):
-            return ('Friday');
-            break;
-          default:
-            return obj;
-            break;
-         }
-      });
-      return (days);
-    },
-    buildSortedMeetingList: function () {
-      var meetings = this.fetchAllMeetings();
-      meetings = this.groupUniqueMeetings(meetings);
-      meetings = this.convertMeetingsToList(meetings);
-      meetings = _.sortBy(meetings, 'obj');
-      return (meetings);
-    },
-    initializeMeetings: function (meetings) {
-      if(document.getElementsByClassName('threectable')[0]) {
-        $('.threectable').remove();
-      }
-      var sectionContainer = document.getElementById('course_section_container');
-      var columnContainer = document.createElement('div');
-      columnContainer.className = 'threectable';
-      columnContainer.id = meetings[0]['type'];
-      if(meetings.length == 1) {
-        for (var i = 0; i < meetings[0]['obj'].length; i++) {
-          var crn = meetings[0]['obj'][i]['crn'][0];
-          var section = this.fetchSectionByCRN(crn);
-          section = this.build_section_card(section, columnContainer.id);
-          columnContainer.appendChild(section);
-        }
-        sectionContainer.appendChild(columnContainer);
-      } else {
-        for (var i = 0; i < meetings[0]['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
-        }
-        sectionContainer.appendChild(columnContainer);
-      }
-    },
-    loadSectionsDriver: function () {
-      var meetings = this.buildSortedMeetingList();
-      this.initializeMeetings(meetings);
-      document.getElementById('resetButton').style.display = 'none';
-    },
     onInstructorChange: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -1140,15 +778,6 @@ var DCS = {
         var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
           return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
         })[0];
-        /*instructorGradeStats['letters'] = instructorGradeStats['letters'].map(function(letter) {
-          if(letter == instructorGradeStats['avg_letter_grade']) {
-            return letter + ' avg';
-          }
-          else {
-            return letter;
-          }
-        });*/
-
         this.showStatsOnGradeChart(instructorGradeStats);
     },
     setupEnrollment: function() {
@@ -1375,17 +1004,70 @@ var DCS = {
         this.addResponseVote(allAnswers[i]);
       }
     },
+    generateTeacherList: function() {
+      var teachers = _.pluck(window.COURSE['sections'], 'instructor');
+      teachers = _.uniq(teachers);
+      teachers.unshift("All");
+      var teacherList = document.getElementById('teachers');
+      for (var i = 0; i < teachers.length; i++) {
+        var option = document.createElement("option");
+        option.text = teachers[i];
+        teacherList.add(option);
+      }
+    },
+    generateSectionsByTeacher: function(teacher) {
+      var sections = window.COURSE['sections'];
+      var sections = sections.filter(function(obj) {
+        return obj.instructor === teacher;
+      });
+      document.getElementById("activeList").innerHTML = "";
+      for (var i = 0; i < sections.length; i++) {
+        var sectionDiv = document.getElementById('clone');
+        var clonedSectionDiv = sectionDiv.cloneNode(true);
+        clonedSectionDiv.style.display = "block";
+        clonedSectionDiv.getElementsByClassName('courseNum')[0] = "CRN: " + sections[i]['crn'] + " " + sections[i]['section'];
+        var tableMeta = clonedSectionDiv.getElementsByClassName('tableMeta')[0];
+        var meetingContainer = clonedSectionDiv.getElementsByClassName('meetingWrapper')[0];
+        tableMeta.getElementsByClassName("instructor")[0].textContent = "Instructor: " + sections[i]['instructor'];
+        tableMeta.getElementsByClassName("seats")[0].textContent = "Seats: " + sections[i]['total_max_enrollment'];
+        tableMeta.getElementsByClassName("waitlist")[0].textContent = "Waitlist: " + sections[i]['total_waitlist_length'];
+        for (var p = 0; p < sections[i]['meetings_sorted_time'].length; p++) {
+          var meeting = sections[i]['meetings_sorted_time'][p];
+          var specificContainer = document.getElementById("meetingClone").cloneNode(true);
+          specificContainer.style.display = "block";
+          specificContainer.getElementsByClassName("type")[0].textContent = meeting['type'];
+          specificContainer.getElementsByClassName("location")[0].textContent = meeting['location'];
+          specificContainer.getElementsByClassName("timeSpan")[0].textContent = meeting['start_time'] + " to " + meeting['end_time'];
+          specificContainer.getElementsByClassName("days")[0].textContent = meeting['days'].toString();
+          meetingContainer.appendChild(specificContainer);
+        }
+        document.getElementById("activeList").appendChild(clonedSectionDiv);
+      }
+    },
+    filterByTeacher: function() {
+      this.generateTeacherList();
+      var teacherList = document.getElementById('teachers');
+      teacherList.addEventListener("change", function(option) {
+        var teacherSelected = option.target.value;
+        if(teacherSelected === "All") {
+          document.getElementById("activeList").style.display = "none";
+          document.getElementById("allList").style.display = "block";
+        } else {
+          document.getElementById("activeList").style.display = "block";
+          document.getElementById("allList").style.display = "none";
+          DCS.course.generateSectionsByTeacher(teacherSelected);
+        }
+      });
+
+    },
     _init: function() {
+      this.filterByTeacher();
       this.sectionPath = [];
-      //this.loadSectionsDriver();
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.initialpopulateTeacher();
       var resetButton = document.getElementById('resetButton');
-      /*resetButton.addEventListener("click", function() {
-        DCS.course.loadSectionsDriver();
-      }, false);*/
       if($("#instructor_analytics").css('display') != 'none') {
         this.populateTeacher();
       }

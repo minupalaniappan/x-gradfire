@@ -3,58 +3,37 @@
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 
-{% macro section_card(section) %}
-  <div class = "lecturechild" style = "padding: 15px">
-    <div class = "inline-text">
-      <p class = "text-large section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
-    </div>
-    <div class = "inline-text">
-      <ul class="section_meetings">
-      {% for meeting in section['meetings'] %}
-        <li class = "text-italic">
-          {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
-        </li>
-      {% endfor %}
-      </ul>
-    </div>
-      <div class="section_add_delete">
-        {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
-        <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <button class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</button>
-        </div>
-        <div class = "add_btn"
-         {{ 'style="display: none"' | safe if section_is_added }} >
-          <button class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</button>
-        </div>
-      </div>
-  </div>
-{% endmacro %}
-
 {% macro sectionList(section) %}
-  <div>
-    <div class = "metaData">
-      <p class = "courseNum">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
-      <div class = "tableMeta">
-        <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
-        <p class = "seats">Seats: {{ section['total_available_seats'] }}</p>
-        <p class = "waitlist">Waitlist: {{ section['total_waitlist_length'] }}</p>
+  <div class = "metaData">
+    <p class = "courseNum">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
+    <div class = "tableMeta">
+      <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
+      <p class = "seats">Seats: {{ section['total_available_seats'] }}</p>
+      <p class = "waitlist">Waitlist: {{ section['total_waitlist_length'] }}</p>
+    </div>
+  </div>
+  <div class = "meetingWrapper">
+    <div id = "meetingClone" style = "display: none">
+      {{ event({}) }}
+    </div>
+    {% for meeting in section['meetings_sorted_time'] %}
+      <div>
+        {{ event(meeting) }}
       </div>
-    </div>
-    <div class = "meetingWrapper">
-      {% for meeting in section['meetings_sorted_time'] %}
-        <div class = "meetingContainer">
-          <p class = "type">{{ meeting['type'] }}</p>
-          <p class = "location">{{ meeting['location'] }}</p>
-          <div class ="timeAndDay">
-            <p class = "timeSpan">{{ meeting['start_time'] }} to {{ meeting['end_time'] }}</p>
-            <p class = "days">{{ meeting['days']|join(', ') }}</p>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
+    {% endfor %}
   </div>
 {% endmacro %}
 
+{% macro event(meet) %}
+  <div class = "meetingContainer">
+    <p class = "type">{{ meet['type'] }}</p>
+    <p class = "location">{{ meet['location'] }}</p>
+    <div class ="timeAndDay">
+      <p class = "timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
+      <p class = "days">{{ meet['days']|join(', ') }}</p>
+    </div>
+  </div>
+{% endmacro %}
 
 {% macro questionBox(content) %}
   <div class = "qabox" data-question-id="{{ content['id'] }}">
@@ -155,6 +134,7 @@
 {% endmacro %}
 
 
+
 <div id = "course_object" >
   <div id = 'courseData'>
     <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
@@ -209,9 +189,34 @@
             <button type="button" class="close" data-dismiss="modal">&times;</button>
           </div>
           <div class="modal-body">
-            {% for sec in course['sections'] %}
-              {{ sectionList(sec) }}
-            {% endfor %}
+            <div id = "toolset">
+              <div id = "filterTeachers">
+                <select id = "teachers"></select>
+              </div>
+              <div id = "meetingSort">
+                <select id = "sorts">
+                  <option value = "waitlist">Seats Available</option>
+                  <option value = "crn">CRN</option>
+                </select>
+              </div>
+            </div>
+            <div class = "sectionContainer" id = "clone">
+              {{ sectionList({}) }}
+            </div>
+            <div id = "activeList">
+              {% for sec in course['sections'] %}
+                <div class ="sectionContainer">
+                  {{ sectionList(sec) }}
+                </div>
+              {% endfor %}
+            </div>
+            <div id = "allList" style = "display: none">
+              {% for sec in course['sections'] %}
+                <div class ="sectionContainer">
+                  {{ sectionList(sec) }}
+                </div>
+              {% endfor %}
+            </div>
           </div>
         </div>
       </div>
@@ -284,19 +289,6 @@
         </section>
       {% endif %}
   </div>
-  <!--<div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
-    <div id = 'sectionHeader'>
-      <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
-      <button id = 'resetButton' style='display: none'>Back</button>
-    </div>
-    <div id = "course_section_container">
-      <div id = "marginAlignAuto">
-          <div id="section_card_template" style="display: none">
-                {{ section_card({}) }}
-          </div>
-      </div>
-    </div>
-  </div> -->
 </div>
 <div id="discourseContainer">
   <div id = "discourseWrapper">

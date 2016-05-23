@@ -29,53 +29,72 @@
     max-height: 500px;
     overflow-y: scroll;
     padding: 10px 0px 10px 0px;
-    .metaData {
-      .courseNum {
-        font-family: Semibold;
-        color: #333;
-        font-size: 15px;
+    #toolset {
+      display: table;
+      width: 100%;
+      padding: 10px 0px 10px 0px;
+      #filterTeachers, #meetingSort {
+        display: table-cell;
+        width: 50%;
       }
-      .tableMeta {
-        p {
-          display: inline-block;
-          margin-right: 5px;
-          font-family: Regular;
-          color: $uc-gray;
-          font-size: 12px;
+      #filterTeachers {
+        #teachers {
+
         }
       }
-      padding: 5px 0px 5px 0px;
-      border-bottom: 1px solid #E3E3E3;
     }
-    .meetingWrapper {
-      padding: 5px;
-      .meetingContainer {
-        border-left: 1px solid #E3E3E3;
-        padding: 0px 5px 0px 5px;
-        margin: 5px 0px 5px 0px;
-        p {
-          margin-top: 3px;
-        }
-        .type {
-          font-family: Regular;
+    .sectionContainer {
+      .metaData {
+        .courseNum {
+          font-family: Semibold;
           color: #333;
-          font-size: 14px;
+          font-size: 15px;
         }
-        .location {
-          font-family: Regular;
-          color: $uc-gray;
-          font-size: 13px;
-        }
-        .timeAndDay {
+        .tableMeta {
           p {
             display: inline-block;
             margin-right: 5px;
-            font-family: LogoRegular;
+            font-family: Regular;
+            color: $uc-gray;
             font-size: 12px;
-            color: #636363;
+          }
+        }
+        padding: 5px 0px 5px 0px;
+        border-bottom: 1px solid #E3E3E3;
+      }
+      .meetingWrapper {
+        padding: 5px;
+        .meetingContainer {
+          border-left: 1px solid #E3E3E3;
+          padding: 0px 5px 0px 5px;
+          margin: 5px 0px 5px 0px;
+          p {
+            margin-top: 3px;
+          }
+          .type {
+            font-family: Regular;
+            color: #333;
+            font-size: 14px;
+          }
+          .location {
+            font-family: Regular;
+            color: $uc-gray;
+            font-size: 13px;
+          }
+          .timeAndDay {
+            p {
+              display: inline-block;
+              margin-right: 5px;
+              font-family: LogoRegular;
+              font-size: 12px;
+              color: #636363;
+            }
           }
         }
       }
+    }
+    #clone {
+      display: none;
     }
   }
 }
