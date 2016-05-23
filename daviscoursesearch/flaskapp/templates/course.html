@@ -191,14 +191,18 @@
           <div class="modal-body">
             <div id = "toolset">
               <div id = "filterTeachers">
-                <select id = "teachers"></select>
+                <div>
+                  <p>Filter by teacher</p>
+                  <select id = "teachers"></select>
+                </div>
+                <div>
+                  <p>Sort</p>
+                  <select id = "sorts">
+                    <option value = "waitlist">Seats Available</option>
+                    <option value = "crn">CRN</option>
+                  </select>
+                </div>
                 <input type="checkbox" name="seats" id = "seatChecker">Only with seats
-              </div>
-              <div id = "meetingSort">
-                <select id = "sorts">
-                  <option value = "waitlist">Seats Available</option>
-                  <option value = "crn">CRN</option>
-                </select>
               </div>
             </div>
             <div class = "sectionContainer" id = "clone">

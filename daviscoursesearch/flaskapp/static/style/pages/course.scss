@@ -30,16 +30,34 @@
     overflow-y: scroll;
     padding: 10px 0px 10px 0px;
     #toolset {
-      display: table;
-      width: 100%;
       padding: 10px 0px 10px 0px;
-      #filterTeachers, #meetingSort {
-        display: table-cell;
-        width: 50%;
-      }
       #filterTeachers {
-        #teachers {
-
+        div, input {
+          display: inline-block;
+          select, p {
+            display: block;
+          }
+          p {
+            display: inline-block;
+            margin-right: 5px;
+            font-family: Regular;
+            color: $uc-gray;
+            font-size: 12px;
+            padding: 5px 0px 5px 0px;
+          }
+        }
+        #teachers, #sorts {
+          border: 1px solid #111;
+          background: transparent;
+          width: 150px;
+          padding: 5px;
+          font-size: 16px;
+          font-family: Regular;
+          border: 1px solid #ccc;
+          height: 34px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
         }
       }
     }
