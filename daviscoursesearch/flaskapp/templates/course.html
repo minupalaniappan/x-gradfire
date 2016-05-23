@@ -5,10 +5,10 @@
 
 {% macro sectionList(section) %}
   <div class = "metaData">
-    <p class = "courseNum">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
+    <p class = "courseNum" crn = "{{ section['crn'] }}">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
     <div class = "tableMeta">
       <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
-      <p class = "seats">Seats: {{ section['available_seats'] }}</p>
+      <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] }}</p>
       <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
     </div>
   </div>

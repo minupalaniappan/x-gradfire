@@ -1025,10 +1025,12 @@ var DCS = {
         var sectionDiv = document.getElementById('clone');
         var clonedSectionDiv = sectionDiv.cloneNode(true);
         clonedSectionDiv.style.display = "block";
+        clonedSectionDiv.getElementsByClassName("courseNum")[0].setAttribute("crn", sections[i]['crn']);
         clonedSectionDiv.getElementsByClassName('courseNum')[0].textContent = "CRN: " + sections[i]['crn'] + " " + sections[i]['section'];
         var tableMeta = clonedSectionDiv.getElementsByClassName('tableMeta')[0];
         var meetingContainer = clonedSectionDiv.getElementsByClassName('meetingWrapper')[0];
         tableMeta.getElementsByClassName("instructor")[0].textContent = "Instructor: " + sections[i]['instructor'];
+        tableMeta.getElementsByClassName("seats")[0].setAttribute("seats", sections[i]['available_seats']);
         tableMeta.getElementsByClassName("seats")[0].textContent = "Seats: " + sections[i]['available_seats'];
         tableMeta.getElementsByClassName("waitlist")[0].setAttribute("waitlist", sections[i]['waitlist_length']);
         tableMeta.getElementsByClassName("waitlist")[0].textContent = "Waitlist: " + sections[i]['waitlist_length'];
@@ -1115,9 +1117,57 @@ var DCS = {
         DCS.course.sortByCRN();
       }
     },
+    collectContainersFromDOM: function() {
+      var totalSections;
+      var clonedTotalSections = [];
+      var allList = document.getElementById("allList");
+      var activeList = document.getElementById("activeList");
+      if(allList.style.display === "none") {
+        totalSections = activeList.getElementsByClassName("sectionContainer");
+        for (var i = 0; i < totalSections.length; i++) {
+          clonedTotalSections.push({
+            'container': totalSections[i],
+            'seats': parseInt(totalSections[i].getElementsByClassName("seats")[0].getAttribute("seats")),
+            'crn': parseInt(totalSections[i].getElementsByClassName("courseNum")[0].getAttribute("crn")),
+          });
+        }
+        activeList.innerHTML = "";
+      } else {
+        totalSections = allList.getElementsByClassName("sectionContainer");
+        for (var i = 0; i < totalSections.length; i++) {
+          clonedTotalSections.push({
+            'container': totalSections[i],
+            'seats': parseInt(totalSections[i].getElementsByClassName("seats")[0].getAttribute("seats")),
+            'crn': parseInt(totalSections[i].getElementsByClassName("courseNum")[0].getAttribute("crn")),
+          });
+        }
+        allList.innerHTML = "";
+      }
+      return clonedTotalSections;
+    },
     sortByWaitlist: function() {
+      var sections = DCS.course.collectContainersFromDOM();
+      sections = _.sortBy(sections, 'seats').reverse();
+      DCS.course.appendSortedContainersToDOM(sections);
     },
     sortByCRN: function () {
+      var sections = DCS.course.collectContainersFromDOM();
+      sections = _.sortBy(sections, 'crn').reverse();
+      DCS.course.appendSortedContainersToDOM(sections);
+    },
+    appendSortedContainersToDOM: function(sections) {
+      var container;
+      var allList = document.getElementById("allList");
+      var activeList = document.getElementById("activeList");
+      if(allList.style.display === "none") {
+        for(var i = 0; i < sections.length; i++) {
+          activeList.appendChild(sections[i]['container']);
+        }
+      } else {
+        for(var i = 0; i < sections.length; i++) {
+          allList.appendChild(sections[i]['container']);
+        }
+      }
     },
     _init: function() {
       this.filterByTeacher();
