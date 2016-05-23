@@ -183,9 +183,9 @@
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
       <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
-      <button id = "sectionModal" data-toggle="modal" data-target="#sModal">View Sections</button>
+      <button id = "sectionModal" data-toggle="modal" data-target="#sModal" data-keyboard="true">View Sections</button>
     </div>
-    <div id="sModal" class="modal fade" role="dialog">
+    <div id="sModal" class="modal fade" role="dialog" tabindex='-1'>
       <div class="modal-dialog">
         <!-- Modal content-->
         <div class="modal-content">
@@ -288,7 +288,7 @@
 {% endif %}
 <div class = 'splitInfoRow'>
   <div id = 'enrollment'>
-          <p>{{ 'Live' if course['live_enrollment'] }}{{ '{} {}'.format(course['historical_enrollment']['session'], course['historical_enrollment']['term_year']) if course['historical_enrollment'] }} Enrollment</p>
+          <p>Enrollment</p>
           {% if course['live_enrollment'] or course['historical_enrollment'] %}
             <section id="enrollment">
               <div id="chart_div"></div>
