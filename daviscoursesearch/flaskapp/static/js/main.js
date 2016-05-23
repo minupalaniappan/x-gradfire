@@ -1059,12 +1059,15 @@ var DCS = {
           DCS.course.generateSectionsByTeacher(teacherSelected);
         }
         DCS.course.initStateAvailable();
+        DCS.course.initSortAvailable();
       });
+      DCS.course.initSortAvailable();
     },
     changeSeatsAvailable: function() {
       var availSeats = document.getElementById('seatChecker');
       availSeats.addEventListener("change", function(option) {
         var checked = option.target.checked;
+        DCS.course.initSortAvailable();
         DCS.course.waitlistFilter(checked);
       });
     },
@@ -1094,9 +1097,32 @@ var DCS = {
       var checked = document.getElementById('seatChecker').checked;
       DCS.course.waitlistFilter(checked);
     },
+    initSortAvailable: function() {
+      var sort = document.getElementById("sorts").value;
+      DCS.course.chooseSort(sort);
+    },
+    changeSort: function() {
+      var sort = document.getElementById("sorts");
+      sort.addEventListener("change", function(option) {
+        var typeOfSort = option.target.value;
+        DCS.course.chooseSort(typeOfSort);
+      });
+    },
+    chooseSort: function(event) {
+      if(event === 'waitlist') {
+        DCS.course.sortByWaitlist();
+      } else {
+        DCS.course.sortByCRN();
+      }
+    },
+    sortByWaitlist: function() {
+    },
+    sortByCRN: function () {
+    },
     _init: function() {
       this.filterByTeacher();
       this.changeSeatsAvailable();
+      this.changeSort();
       this.sectionPath = [];
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
