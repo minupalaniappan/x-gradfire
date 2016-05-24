@@ -1206,22 +1206,32 @@ var DCS = {
     generateButtons: function(id) {
       var btns = document.getElementsByClassName("btnContainer");
       var addedClassExists = false;
-      if(!id) {
+      var indexToAvoid = 0;
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        if(btn.getAttribute("courseID") === id) {
+          console.log(i + " " + btn.getAttribute("courseID"));
+          console.log(i + " " + id);
+          btn.id = "delBtn";
+          btn.textContent = "Delete";
+          addedClassExists = true;
+          indexToAvoid = i;
+
+        }
+      }
+      if(addedClassExists) {
         for(var i = 0; i < btns.length; i++) {
           var btn = btns[i].getElementsByClassName("courseBtn")[0];
-          if(btn.getAttribute("courseID") === id) {
-            btn.id = "delBtn";
-            btn.textContent = "Delete";
-            addedClassExists = true;
-          } else {
-            if(addedClassExists) {
-              btn.id = "swapBtn";
-              btn.textContent = "Swap";
-            } else {
-              btn.id = "addBtn";
-              btn.textContent = "Add";
-            }
+          if(i != indexToAvoid) {
+            btn.id = "swapBtn";
+            btn.textContent = "Swap";
           }
+        }
+      } else {
+        for(var i = 0; i < btns.length; i++) {
+          var btn = btns[i].getElementsByClassName("courseBtn")[0];
+          btn.id = "addBtn";
+          btn.textContent = "Add";
         }
       }
     },
