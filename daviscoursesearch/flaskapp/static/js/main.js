@@ -1175,6 +1175,8 @@ var DCS = {
               DCS.course.addCourseBtn(courseId, target);
               break;
             case 'swapBtn':
+              var delBtnID = document.getElementById("delBtn").getAttribute("courseID");
+              DCS.course.swapCourseBtn(delBtnID,courseId, target);
               break;
             case 'delBtn':
               DCS.course.delCourseBtn(courseId, target);
@@ -1191,26 +1193,35 @@ var DCS = {
     delCourseBtn: function(id, target) {
       DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
     },
+    swapCourseBtn: function(id, id2, target) {
+      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
+      DCS.common.addCourse(id2, DCS.course.addBtnClicked.bind(target));
+    },
     addBtnClicked: function(target) {
-      this.id = "delBtn";
-      this.textContent = "Delete";
-      DCS.course.generateSwapButtons(this.getAttribute("courseID"));
+      DCS.course.generateButtons(this.getAttribute("courseID"));
     },
     delBtnClicked: function(target) {
-      var btns = document.getElementsByClassName("btnContainer");
-      for(var i = 0; i < btns.length; i++) {
-        var btn = btns[i].getElementsByClassName("courseBtn")[0];
-        btn.id = "addBtn";
-        btn.textContent = "Add";
-      }
+      DCS.course.generateButtons(this.getAttribute("courseID"));
     },
-    generateSwapButtons: function(id) {
+    generateButtons: function(id) {
       var btns = document.getElementsByClassName("btnContainer");
-      for(var i = 0; i < btns.length; i++) {
-        var btn = btns[i].getElementsByClassName("courseBtn")[0];
-        if(btn.getAttribute("courseID") !== id) {
-          btn.id = "swapBtn";
-          btn.textContent = "Swap";
+      var addedClassExists = false;
+      if(!id) {
+        for(var i = 0; i < btns.length; i++) {
+          var btn = btns[i].getElementsByClassName("courseBtn")[0];
+          if(btn.getAttribute("courseID") === id) {
+            btn.id = "delBtn";
+            btn.textContent = "Delete";
+            addedClassExists = true;
+          } else {
+            if(addedClassExists) {
+              btn.id = "swapBtn";
+              btn.textContent = "Swap";
+            } else {
+              btn.id = "addBtn";
+              btn.textContent = "Add";
+            }
+          }
         }
       }
     },
