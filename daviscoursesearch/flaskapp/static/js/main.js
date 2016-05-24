@@ -1206,8 +1206,20 @@ var DCS = {
         }
       }
     },
+    fetchActiveContainer: function() {
+      var allList = document.getElementById("allList");
+      var activeList = document.getElementById("activeList");
+      var containerBox;
+      if(allList.style.display === "none") {
+        containerBox = activeList;
+      } else {
+        containerBox = allList;
+      }
+      return (containerBox);
+    },
     addEventListenerToButtons: function () {
-      var allCourseBtns = document.getElementsByClassName('courseBtn');
+      var containerBox = DCS.course.fetchActiveContainer();
+      var allCourseBtns = containerBox.getElementsByClassName('courseBtn');
       for (var i = 0; i < allCourseBtns.length; i++) {
         allCourseBtns[i].addEventListener("click", function(option) {
           var target = option.target;
@@ -1230,40 +1242,105 @@ var DCS = {
         });
       }
     },
+    fetchSectionByID: function (id) {
+        var sec  = window.COURSE['sections'].filter(function(section) {
+            return section['id'] == id;
+        })[0];
+        return (sec);
+    },
+    findPosition: function(course) {
+      var term_month = course['term_month'];
+      var term_year = course['term_year'];
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        var termAndYear = window.ADDED_COURSES[i][0];
+        if(termAndYear[0] == term_year && termAndYear[1] == term_month) {
+          return (i);
+        }
+      }
+    },
+    addSectionToWindow: function(id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var index = DCS.course.findPosition(course);
+      window.ADDED_COURSES[index][1].push(course);
+    },
+    delSectionToWindow: function(id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var index = DCS.course.findPosition(course);
+      var arr = window.ADDED_COURSES[index][1];
+      var indexOfItemToRemove = arr.indexOf(course);
+      if (indexOfItemToRemove > -1) {
+          arr.splice(indexOfItemToRemove, 1);
+      }
+    },
+    swapSectionToWindow: function(id1, id2) {
+      DCS.course.delSectionToWindow(id1);
+      DCS.course.addSectionToWindow(id2);
+    },
     addCourseBtn: function(id, target) {
-      DCS.common.addCourse(id, DCS.course.addBtnClicked.bind(target));
+      DCS.common.addCourse(id, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.addSectionToWindow(id);
     },
     delCourseBtn: function(id, target) {
-      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.course.delSectionToWindow(id);
     },
     swapCourseBtn: function(id, id2, target) {
-      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
-      DCS.common.addCourse(id2, DCS.course.addBtnClicked.bind(target));
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.common.addCourse(id2, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.swapSectionToWindow(id, id2);
     },
     addBtnClicked: function(target) {
-      DCS.course.generateButtons(this.getAttribute("courseID"));
+      DCS.course.generateDelBtn(target.getAttribute("courseID"));
     },
     delBtnClicked: function(target) {
-      DCS.course.generateButtons(this.getAttribute("courseID"));
+      DCS.course.generateAddBtn(target.getAttribute("courseID"));
+    },
+    generateDelBtn: function(id) {
+      var container = DCS.course.fetchActiveContainer();
+      var btns = container.getElementsByClassName("btnContainer");
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        if(btn.getAttribute("courseID") === id) {
+          btn.id = "delBtn";
+          btn.textContent = "Delete";
+        } else {
+          btn.id = "swapBtn";
+          btn.textContent = "Swap";
+        }
+      }
+    },
+    generateArrayOfAddBtns: function(arr) {
+      for (var i = 0; i < arr.length; i++) {
+        var btn = arr[i].getElementsByClassName("courseBtn")[0];
+        btn.id = "addBtn";
+        btn.textContent = "Add";
+      }
+    },
+    generateAddBtn: function(id) {
+      var container = DCS.course.fetchActiveContainer();
+      var btns = container.getElementsByClassName("btnContainer");
+      DCS.course.generateArrayOfAddBtns(btns);
     },
     generateButtons: function(id) {
-      var btns = document.getElementsByClassName("btnContainer");
-      var addedClassExists = false;
+      var containerBox = DCS.course.fetchActiveContainer();
+      var btns = containerBox.getElementsByClassName("btnContainer");
+      var containsClass = false;
       var indexToAvoid = 0;
       for (var i = 0; i < btns.length; i++) {
         var btn = btns[i].getElementsByClassName("courseBtn")[0];
         if(btn.getAttribute("courseID") === id) {
-          console.log(i + " " + btn.getAttribute("courseID"));
-          console.log(i + " " + id);
           btn.id = "delBtn";
           btn.textContent = "Delete";
-          addedClassExists = true;
+          containsClass = true;
           indexToAvoid = i;
-
         }
       }
-      if(addedClassExists) {
-        for(var i = 0; i < btns.length; i++) {
+      if(containsClass) {
+        for (var i = 0; i < btns.length; i++) {
           var btn = btns[i].getElementsByClassName("courseBtn")[0];
           if(i != indexToAvoid) {
             btn.id = "swapBtn";
@@ -1271,11 +1348,13 @@ var DCS = {
           }
         }
       } else {
-        for(var i = 0; i < btns.length; i++) {
-          var btn = btns[i].getElementsByClassName("courseBtn")[0];
-          btn.id = "addBtn";
-          btn.textContent = "Add";
-        }
+        DCS.course.generateArrayOfAddBtns(btns);
+      }
+    },
+    passIDsToGenerate: function() {
+      var courses = window.ADDED_COURSES;
+      for(var i = 0; i < courses.length; i++) {
+
       }
     },
     _init: function() {
