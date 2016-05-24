@@ -1242,21 +1242,62 @@ var DCS = {
         });
       }
     },
+    fetchSectionByID: function (id) {
+        var sec  = window.COURSE['sections'].filter(function(section) {
+            return section['id'] == id;
+        })[0];
+        return (sec);
+    },
+    findPosition: function(course) {
+      var term_month = course['term_month'];
+      var term_year = course['term_year'];
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        var termAndYear = window.ADDED_COURSES[i][0];
+        if(termAndYear[0] == term_year && termAndYear[1] == term_month) {
+          return (i);
+        }
+      }
+    },
+    addSectionToWindow: function(id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var index = DCS.course.findPosition(course);
+      window.ADDED_COURSES[index][1].push(course);
+    },
+    delSectionToWindow: function(id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var index = DCS.course.findPosition(course);
+      var arr = window.ADDED_COURSES[index][1];
+      var indexOfItemToRemove = arr.indexOf(course);
+      if (indexOfItemToRemove > -1) {
+          arr.splice(indexOfItemToRemove, 1);
+      }
+    },
+    swapSectionToWindow: function(id1, id2) {
+      DCS.course.delSectionToWindow(id1);
+      DCS.course.addSectionToWindow(id2);
+    },
     addCourseBtn: function(id, target) {
-      DCS.common.addCourse(id, DCS.course.addBtnClicked.bind(target));
+      DCS.common.addCourse(id, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.addSectionToWindow(id);
     },
     delCourseBtn: function(id, target) {
-      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.course.delSectionToWindow(id);
     },
     swapCourseBtn: function(id, id2, target) {
-      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
-      DCS.common.addCourse(id2, DCS.course.addBtnClicked.bind(target));
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.common.addCourse(id2, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.swapSectionToWindow(id, id2);
     },
     addBtnClicked: function(target) {
-      DCS.course.generateDelBtn(this.getAttribute("courseID"));
+      DCS.course.generateDelBtn(target.getAttribute("courseID"));
     },
     delBtnClicked: function(target) {
-      DCS.course.generateAddBtn(this.getAttribute("courseID"));
+      DCS.course.generateAddBtn(target.getAttribute("courseID"));
     },
     generateDelBtn: function(id) {
       var container = DCS.course.fetchActiveContainer();
