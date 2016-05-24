@@ -439,8 +439,10 @@ def enrollment_samples_for_course(term_year, term_month, subject, number):
     WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
     ORDER BY timestamp ASC""",
     (term_year, term_month, subject, number))
+
   enrollment_samples = [{'timestamp': row[0],
     'date': datetime.fromtimestamp(row[0]).strftime('%m-%d'),
+    'days_since_reg_start': (datetime.fromtimestamp(row[0]).date() - const.REGISTRATION_START_DATES_BY_TERM[(term_year, term_month)]).days,
     'available_seats': row[1],
     'enrolled_seats': row[2],
     'waitlist_length': row[3]} for row in cur.fetchall()]
@@ -472,7 +474,7 @@ def latest_term_course_offered(subject, number, title_url_component=None):
   cur.execute(query, args)
   return cur.fetchone()
 
-def most_recent_term_with_course_enrollment(subject, number, reference_term):
+def previous_term_with_enrollment(subject, number, reference_term):
   cur = db_conn.cursor()
   year, month = reference_term
   if 5 <= month <= 7:
@@ -481,9 +483,12 @@ def most_recent_term_with_course_enrollment(subject, number, reference_term):
     term_conditions = ' NOT term_month <@ int4range(5, 8) '
 
   cur.execute("""SELECT term_year, term_month from courses_enrollment
-    WHERE subject = %s and number = %s AND {}
+    WHERE subject = %s AND number = %s
+      AND ((term_year::text || term_month::text ) < '%s%s') --
+    AND {}
     ORDER BY term_year desc, term_month desc limit 1""".format(term_conditions),
-    (subject, number))
+    (subject, number, *reference_term))
+
   return cur.fetchone()
 
 def add_enrollment_to_course(course):
@@ -492,16 +497,16 @@ def add_enrollment_to_course(course):
     course['subject'],
     course['number'])
 
-  most_recent_term = most_recent_term_with_course_enrollment(course['subject'], course['number'],
+  most_recent_term = previous_term_with_enrollment(course['subject'], course['number'],
     (course['term_year'], course['term_month']))
-  if most_recent_term and (course['term_year'], course['term_month']) > most_recent_term:
+  if most_recent_term:
     previous_enrollment_samples = enrollment_samples_for_course(*most_recent_term, course['subject'], course['number'])
     course['historical_enrollment'] = {
       'term_year': most_recent_term[0],
       'session': const.PRETTY_SESSION_BY_MONTH[most_recent_term[1]],
       'samples': previous_enrollment_samples}
   else:
-    course['historical_enrollment'] = []
+    course['historical_enrollment'] = {}
 
 def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
   """

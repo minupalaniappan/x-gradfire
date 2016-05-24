@@ -1,8 +1,16 @@
 from collections import OrderedDict
 from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
+import datetime
 
-COURSES_PER_PAGE = 15
+REGISTRATION_START_DATES_BY_TERM = {
+    (2016, 1): datetime.date(2015, 11, 2),
+    (2016, 3): datetime.date(2016, 2, 1),
+    (2016, 5): datetime.date(2016, 4, 25),
+    (2016, 6): datetime.date(2016, 4, 25),
+    (2016, 7): datetime.date(2016, 4, 25),
+    (2016, 10): datetime.date(2016, 5, 9)
+}
 MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
 ACTIVE_TERM = (2016, 10) # default term for search
 CURRENT_TERM = (2016, 3) # term for courses currently being taught

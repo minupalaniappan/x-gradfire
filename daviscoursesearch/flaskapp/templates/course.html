@@ -1,5 +1,5 @@
 {% set page = 'course' %}
-{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
+{% set header_scripts = ['moment.min.js', 'chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 
@@ -292,6 +292,7 @@
           {% if course['live_enrollment'] or course['historical_enrollment'] %}
             <section id="enrollment">
               <div id="chart_div"></div>
+              <p id="xAxisLabel" class="text-small">Days Since First Pass Time</p>
             </section>
           {% else %}
             <section id="enrollment">

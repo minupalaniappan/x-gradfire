@@ -313,7 +313,7 @@ var DCS = {
         }
         var inputField = document.getElementById('askQuestion');
         var question = inputField.value;
-        console.log(inputField);
+
         var form_data = new FormData();
         form_data.append('subject', window.COURSE['subject']);
         form_data.append('number', window.COURSE['number']);
@@ -773,23 +773,19 @@ var DCS = {
         var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
           return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
         })[0];
+
         this.showStatsOnGradeChart(instructorGradeStats);
     },
-    setupEnrollment: function() {
-      var enrollment_samples = window.COURSE['live_enrollment'];
-      var maxEnrollment = window.COURSE['total_max_enrollment'];
-      if(window.COURSE['live_enrollment'].length == 0) {
-        if(window.COURSE['historical_enrollment'].length == 0){
-          return;
-        }
-        else {
-          enrollment_samples = window.COURSE['historical_enrollment']['samples'];
-          var lastSample = enrollment_samples[enrollment_samples.length - 1];
-          maxEnrollment = lastSample['enrolled_seats'] + lastSample['available_seats'];
-        }
+    dataForEnrollmentChart: function(enrollment_samples, maxEnrollment) {
+      if(!enrollment_samples) {
+        return {days: [], seats: [], max: [], waitlist: []};
+      }
+      if(!maxEnrollment) {
+        var lastSample = enrollment_samples[enrollment_samples.length - 1];
+        maxEnrollment = lastSample['enrolled_seats'] + lastSample['available_seats'];
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
-        return new Date(enrollment['timestamp'] * 1000);
+        return enrollment['days_since_reg_start'];
       });
 
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
@@ -817,107 +813,132 @@ var DCS = {
       }
       for (var i = 0; i < times_formatted.length; i++) {
         var sample = [times_formatted[i], enrollment_counts[i], maxEnrollment];
-        if(waitlistHasNonzeroSamples) {
-          sample.push(waitlist_samples[i]);
-        }
         dataSet.push(sample);
       }
-
-      var step = parseInt(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
-      var ticks = [];
-      for(var i = 0; i < times_formatted.length; i++) {
-        if(i % step == 0) {
-          ticks.push(times_formatted[i]);
-        }
+      if(waitlistHasNonzeroSamples) {
+        _.each(dataSet, function(sample, index) {
+          sample.push(waitlist_samples[index]);
+        });
       }
+
       var days = [];
       var seats = [];
       var max = [];
       var waitlist = [];
       for (var i = 1; i < dataSet.length; i++) {
-        var timeString = dataSet[i][0].getMonth()+1 + "/" + dataSet[i][0].getDate() + "/" + dataSet[i][0].getFullYear();
-        days.push(timeString);
+        days.push(dataSet[i][0]);
         seats.push(dataSet[i][1]);
         max.push(dataSet[i][2]);
         waitlist.push(dataSet[i][3]);
       }
+      return {days: days, seats: seats, max: max, waitlist: waitlist};
+    },
+    ENROLLMENT_DATASET_INDICES: {
+      liveEnrolled: 0,
+      liveMax: 1,
+      liveWaitlist: 2,
+      historicalEnrolled: 3,
+      historicalMax: 4,
+      historicalWaitlist: 5,
+      historicalDays: 6
+    },
+    setupEnrollment: function() {
+      var enrollment_samples = window.COURSE['live_enrollment'];
+      var live = this.dataForEnrollmentChart(enrollment_samples, window.COURSE['total_max_enrollment']);
+      var historical = this.dataForEnrollmentChart(window.COURSE['historical_enrollment']['samples']);
+
       var chart_canvas_container = document.getElementById('chart_div');
       var canvas = document.createElement('canvas');
       chart_canvas_container.appendChild(canvas);
       var ctx = chart_canvas_container.childNodes[0].getContext("2d");
       var data = {
-        labels: days,
+        labels: live.days,
         datasets: [
           {
             label: "Seats",
-            fill: false,
             lineTension: 0.1,
-            backgroundColor: "#50E3C2",
-            borderColor: "#50E3C2",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
-            pointBorderColor: "#50E3C2",
-            pointBackgroundColor: "#50E3C2",
-            pointBorderWidth: 1,
-            pointHoverRadius: 5,
+            backgroundColor: "rgba(80, 227, 194, 1)",
+            borderColor: "rgba(80, 227, 194, 1)",
+            radius: 0,
             pointHoverBackgroundColor: "#50E3C2",
             pointHoverBorderColor: "#50E3C2",
             pointHoverBorderWidth: 2,
             pointRadius: 2,
             pointHitRadius: 10,
-            data: seats,
+            data: live.seats,
           },
           {
             label: "Max",
-            fill: false,
-            lineTension: 0,
             backgroundColor: "#5AA3E8",
-            borderColor: "#5AA3E8",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
-            pointBorderColor: "rgba(75,192,192,1)",
-            pointBackgroundColor: "#fff",
-            pointBorderWidth: 0,
-            pointHoverRadius: 0,
-            pointHoverBackgroundColor: "rgba(75,192,192,1)",
-            pointHoverBorderColor: "rgba(220,220,220,1)",
-            pointHoverBorderWidth: 0,
-            radius: 0,
+            borderColor: "rgba(90,163,232,1)",
+            data: live.max,
+            lineTension: 0,
+            pointRadius: 0,
             pointHitRadius: 0,
-            data: max,
+            radius: 0
           },
           {
             label: "Waitlist",
-            fill: false,
-            lineTension: 0,
             backgroundColor: "rgba(255,99,132,1)",
             borderColor: "rgba(255,99,132,1)",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
             pointBorderColor: "rgba(75,192,192,1)",
             pointBackgroundColor: "#fff",
-            pointBorderWidth: 0,
-            pointHoverRadius: 0,
             pointHoverBackgroundColor: "rgba(75,192,192,1)",
             pointHoverBorderColor: "rgba(220,220,220,1)",
             pointHoverBorderWidth: 0,
             radius: 0,
+            data: live.waitlist,
+            lineTension: 0,
+            pointRadius: 0,
             pointHitRadius: 0,
-            data: waitlist,
+
+          },
+          {
+            data: historical.seats,
+            lineTension: 0.1,
+            backgroundColor: "#50E3C2",
+            borderColor: "rgba(80, 227, 194, 0.5)",
+
+            pointRadius: 0,
+            pointHitRadius: 0,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            radius: 0
+          },
+          {
+            data: historical.max,
+            pointRadius: 0,
+            backgroundColor: "#5AA3E8",
+            borderColor: "rgba(90,163,232,0.5)",
+            pointHitRadius: 0,
+            radius: 0
+          },
+          {
+            data: historical.waitlist,
+            backgroundColor: "rgba(255,99,132,1)",
+            borderColor: "rgba(255,99,132,0.5)",
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+
+            pointHoverBorderWidth: 0,
+            pointRadius: 0,
+            pointHitRadius: 0
           }
         ]
-      }
+      };
+      _.each(data.datasets, function(dataset) {
+        _.extend(dataset, {fill: false,
+          borderCapStyle: 'butt',
+          borderDash: [],
+          borderDashOffset: 0.0,
+          borderJoinStyle: 'miter'
+        });
+      });
       var options = {
         responsive: true,
         elements: {
           point: {
-            //radius: 0
+            // radius: 0
           }
         },
         legend: {
@@ -925,28 +946,50 @@ var DCS = {
         },
         scales: {
           xAxes: [{
+            id: 'live-time',
             ticks: {
-              maxTicksLimit: 10
+              maxTicksLimit: 10,
+              maxRotation: 0
             },
           }]
         },
         tooltips: {
           callbacks:{
             title: function(tooltipItems, data) {
-                return(tooltipItems[0]['xLabel']);
-            },
+              var prefix = '';
+                if(tooltipItems[0]['datasetIndex'] >= this.ENROLLMENT_DATASET_INDICES.historicalEnrolled) {
+                  var dataIndex = tooltipItems[0]['index'];
+                  return data['datasets'][this.ENROLLMENT_DATASET_INDICES.historicalDays]['data'][dataIndex];
+                  return window.COURSE['historical_enrollment']['session'] + ' ' + window.COURSE['historical_enrollment']['term_year'];
+                }
+                return tooltipItems[0]['xLabel'];
+            }.bind(DCS.course),
             label: function(tooltipItems, data) {
-                return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+                var datasetIndex = tooltipItems['datasetIndex'];
+                return("Seats filled: " + data['datasets'][datasetIndex]['data'][tooltipItems['index']]);
             },
             footer: function(tooltipItems, data) {
-              if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
-                return("Waitlist: " + 0);
-              } else {
-                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
-                var wListAdjusted = data['datasets'][2]['data'][tooltipItems[0]['index']] - data['datasets'][1]['data'][tooltipItems[0]['index']];
-                return("Waitlist: " + wListAdjusted);
+              var sampleIndex = tooltipItems[0]['index'];
+              var datasetIndex = tooltipItems[0]['datasetIndex'];
+              if(datasetIndex < this.ENROLLMENT_DATASET_INDICES.historicalEnrolled) {
+                datasetIndex = this.ENROLLMENT_DATASET_INDICES.liveWaitlist;
               }
-            }
+              else {
+                datasetIndex = this.ENROLLMENT_DATASET_INDICES.historicalWaitlist;
+              }
+              var waitlistSampleForTooltip = data['datasets'][datasetIndex]['data'][sampleIndex];
+              var waitlist = 0;
+
+              if(waitlistSampleForTooltip !== undefined) {
+                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
+                var enrolledDatasetIdx = (datasetIndex == this.ENROLLMENT_DATASET_INDICES.liveWaitlist) ? this.ENROLLMENT_DATASET_INDICES.liveEnrolled : this.ENROLLMENT_DATASET_INDICES.historicalEnrolled;
+                var enrolledSample = data['datasets'][enrolledDatasetIdx]['data'][sampleIndex];
+                waitlist = waitlistSampleForTooltip - enrolledSample;
+              }
+
+              return("Waitlist: " + waitlist);
+
+            }.bind(DCS.course)
           }
         }
       };
@@ -1746,11 +1789,10 @@ var DCS = {
     DCS.common.loadSassVariables();
   }
 };
+
 if(typeof $ != 'undefined') {
-  $(document).ready(function() {
-    DCS.start();
-  });
+  $(document).ready(DCS.start.bind(DCS));
 }
 else {
-  window.onload = DCS.start;
+  window.onload = DCS.start.bind(DCS);
 }
