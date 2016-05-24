@@ -224,17 +224,15 @@ var DCS = {
       form_data.append('type', typeVoted);
       DCS.common.postFormData(DCS.common.API.upvote, form_data);
     },
-    addQuestionVote: function(upvoteLink) { // Instead of changing src below, I'd use an
-                                  // an <a> tag enclosing the upvote with a background image managed with :active
-                                  // instead of managing src and classname in js.
-        upvoteLink.addEventListener("click", function() {
-          if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
-            DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
-            var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
-            votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
-            this.className += ' upvoted';
-          }
-        });
+    addQuestionVote: function(upvoteLink) {
+      upvoteLink.addEventListener("click", function() {
+        if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
+          DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
+          var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
+          votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
+          this.className += ' upvoted';
+        }
+      });
     },
     addEndorsementIfNotStudent: function(qaResponse) {
       if(window.USER_META['role'] == 'student') {
@@ -325,7 +323,6 @@ var DCS = {
         form_data.append('user_id', window.USER_META['id']);
         DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
           this.addQuestionCallback.bind(this, form_data));
-
     },
     addAnswer: function(e) {
       var addEle = e.target;
@@ -526,37 +523,37 @@ var DCS = {
       }
     },
     buildProgressPie: function (obj) {
-    var chartOptions =  {
-      //Boolean - Whether we should show a stroke on each segment
-      segmentShowStroke : true,
+      var chartOptions =  {
+        //Boolean - Whether we should show a stroke on each segment
+        segmentShowStroke : true,
 
-      //String - The colour of each segment stroke
-      segmentStrokeColor : "#fff",
+        //String - The colour of each segment stroke
+        segmentStrokeColor : "#fff",
 
-      //Number - The width of each segment stroke
-      segmentStrokeWidth : 2,
+        //Number - The width of each segment stroke
+        segmentStrokeWidth : 2,
 
-      //Number - The percentage of the chart that we cut out of the middle
-      percentageInnerCutout : 50, // This is 0 for Pie charts
+        //Number - The percentage of the chart that we cut out of the middle
+        percentageInnerCutout : 50, // This is 0 for Pie charts
 
-      //Number - Amount of animation steps
-      animationSteps : 100,
+        //Number - Amount of animation steps
+        animationSteps : 100,
 
-      //String - Animation easing effect
-      animationEasing : "easeOutBounce",
+        //String - Animation easing effect
+        animationEasing : "easeOutBounce",
 
-      //Boolean - Whether we animate the rotation of the Doughnut
-      animateRotate : false,
+        //Boolean - Whether we animate the rotation of the Doughnut
+        animateRotate : false,
 
-      //Boolean - Whether we animate scaling the Doughnut from the centre
-      animateScale : false,
+        //Boolean - Whether we animate scaling the Doughnut from the centre
+        animateScale : false,
 
-      //String - A legend template
-      legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>",
-      legend: {
-          display: false
-        }
-    }
+        //String - A legend template
+        legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>",
+        legend: {
+            display: false
+          }
+      }
       var data = [];
       if(obj['units']) {
         data.push({
@@ -682,7 +679,6 @@ var DCS = {
           $('#grade_spread').append("<p>No data, sorry!</p>");
           $('#display_grade_spread').remove();
         }
-
     },
     populateTerm: function() {
       var flag = true;
@@ -766,7 +762,6 @@ var DCS = {
             }
           }
         });
-
     },
     loadGraph: function() {
         $('#display_grade_spread').remove();
@@ -1172,16 +1167,17 @@ var DCS = {
       var allCourseBtns = document.getElementsByClassName('courseBtn');
       for (var i = 0; i < allCourseBtns.length; i++) {
         allCourseBtns[i].addEventListener("click", function(option) {
-          var buttonId = option.target.id;
-          var courseId = option.target.getAttribute("courseID");
+          var target = option.target;
+          var buttonId = target.id;
+          var courseId = target.getAttribute("courseID");
           switch(buttonId) {
             case 'addBtn':
-              DCS.addCourseBtn(courseId);
+              DCS.course.addCourseBtn(courseId, target);
               break;
             case 'swapBtn':
               break;
             case 'delBtn':
-              DCS.delCourseBtn(courseId);
+              DCS.course.delCourseBtn(courseId, target);
               break;
             default:
               break;
@@ -1189,11 +1185,30 @@ var DCS = {
         });
       }
     },
-    addCourseBtn: function(id) {
-
+    addCourseBtn: function(id, target) {
+      DCS.common.addCourse(id, DCS.course.addBtnClicked.bind(target));
     },
     delCourseBtn: function(id) {
-
+      DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
+    },
+    addBtnClicked: function(target) {
+      this.id = "delBtn";
+      this.textContent = "Delete";
+      DCS.course.generateSwapButtons(this.getAttribute("courseID"));
+    },
+    delBtnClicked: function(target) {
+      this.id = "addBtn";
+      this.textContent = "Add";
+    },
+    generateSwapButtons: function(id) {
+      var btns = document.getElementsByClassName("btnContainer");
+      for(var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        if(btn.getAttribute("courseID") !== id) {
+          btn.id = "swapBtn";
+          btn.textContent = "Swap";
+        }
+      }
     },
     _init: function() {
       this.filterByTeacher();
