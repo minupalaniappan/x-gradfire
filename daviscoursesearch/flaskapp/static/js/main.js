@@ -1188,7 +1188,7 @@ var DCS = {
     addCourseBtn: function(id, target) {
       DCS.common.addCourse(id, DCS.course.addBtnClicked.bind(target));
     },
-    delCourseBtn: function(id) {
+    delCourseBtn: function(id, target) {
       DCS.common.delCourse(id, DCS.course.delBtnClicked.bind(target));
     },
     addBtnClicked: function(target) {
@@ -1197,8 +1197,12 @@ var DCS = {
       DCS.course.generateSwapButtons(this.getAttribute("courseID"));
     },
     delBtnClicked: function(target) {
-      this.id = "addBtn";
-      this.textContent = "Add";
+      var btns = document.getElementsByClassName("btnContainer");
+      for(var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        btn.id = "addBtn";
+        btn.textContent = "Add";
+      }
     },
     generateSwapButtons: function(id) {
       var btns = document.getElementsByClassName("btnContainer");
