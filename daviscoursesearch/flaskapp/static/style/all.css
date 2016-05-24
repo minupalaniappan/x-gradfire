@@ -1552,6 +1552,7 @@ header {
           font-size: 15px; } }
 
 #enrollment {
+  padding-bottom: 10px;
   text-align: center;
   border-bottom: none; }
   #enrollment p:first-child {
