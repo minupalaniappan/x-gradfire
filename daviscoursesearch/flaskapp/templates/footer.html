@@ -16,6 +16,9 @@
         Discourse is a student-run website and is not affiliated with the University of California.
       </p>-->
     </footer>
+    <script type="text/javascript">
+      window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+    </script>
     {% for script in footer_scripts|default([]) + ['main.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
     {% endfor %}

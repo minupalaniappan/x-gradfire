@@ -183,6 +183,8 @@ def sections_for_query(query, *args, **kwargs):
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
+    section['instructor'] = instructor_name_for_id(section['instructor_id'])
+    section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
     del section['title_desc_tsv']
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
@@ -258,8 +260,6 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
       course['lower_division'] = False
     if not omit_sections:
       for section in chain((first_section,), sections):
-        section['instructor'] = instructor_name_for_id(section['instructor_id'])
-        section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
         course['sections'].append(section)
 
     try:
