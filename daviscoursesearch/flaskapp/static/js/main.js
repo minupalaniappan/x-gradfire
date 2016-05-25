@@ -1288,10 +1288,9 @@ var DCS = {
     delSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
       var index = DCS.course.findPosition(course);
-      var arr = window.ADDED_COURSES[index][1];
-      var indexOfItemToRemove = arr.indexOf(course);
+      var indexOfItemToRemove = window.ADDED_COURSES[index][1].indexOf(course);
       if (indexOfItemToRemove > -1) {
-          arr.splice(indexOfItemToRemove, 1);
+          window.ADDED_COURSES[index][1].splice(indexOfItemToRemove, 1);
       }
     },
     swapSectionToWindow: function(id1, id2) {
