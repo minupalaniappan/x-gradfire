@@ -1065,12 +1065,18 @@ var DCS = {
         clonedSectionDiv.getElementsByClassName("courseNum")[0].setAttribute("crn", sections[i]['crn']);
         clonedSectionDiv.getElementsByClassName('courseNum')[0].textContent = "CRN: " + sections[i]['crn'] + " " + sections[i]['section'];
         var tableMeta = clonedSectionDiv.getElementsByClassName('tableMeta')[0];
+        var btnContainer = clonedSectionDiv.getElementsByClassName('btnContainer')[0];
         var meetingContainer = clonedSectionDiv.getElementsByClassName('meetingWrapper')[0];
         tableMeta.getElementsByClassName("instructor")[0].textContent = "Instructor: " + sections[i]['instructor'];
         tableMeta.getElementsByClassName("seats")[0].setAttribute("seats", sections[i]['available_seats']);
         tableMeta.getElementsByClassName("seats")[0].textContent = "Seats: " + sections[i]['available_seats'];
         tableMeta.getElementsByClassName("waitlist")[0].setAttribute("waitlist", sections[i]['waitlist_length']);
         tableMeta.getElementsByClassName("waitlist")[0].textContent = "Waitlist: " + sections[i]['waitlist_length'];
+        btnContainer.getElementsByClassName("courseBtn")[0].textContent = "Add";
+        btnContainer.getElementsByClassName("courseBtn")[0].id = "addBtn";
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("courseID", sections[i]['id']);
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("crn", sections[i]['crn']);
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("event", false);
         for (var p = 0; p < sections[i]['meetings_sorted_time'].length; p++) {
           var meeting = sections[i]['meetings_sorted_time'][p];
           var specificContainer = document.getElementById("meetingClone").cloneNode(true);
@@ -1099,8 +1105,10 @@ var DCS = {
         }
         DCS.course.initStateAvailable();
         DCS.course.initSortAvailable();
+        DCS.course.passIDsToGenerate();
       });
       DCS.course.initSortAvailable();
+      DCS.course.passIDsToGenerate();
     },
     changeSeatsAvailable: function() {
       var availSeats = document.getElementById('seatChecker');
@@ -1108,6 +1116,7 @@ var DCS = {
         var checked = option.target.checked;
         DCS.course.initSortAvailable();
         DCS.course.waitlistFilter(checked);
+        DCS.course.passIDsToGenerate();
       });
     },
     waitlistFilter: function(checked) {
@@ -1145,6 +1154,7 @@ var DCS = {
       sort.addEventListener("change", function(option) {
         var typeOfSort = option.target.value;
         DCS.course.chooseSort(typeOfSort);
+        DCS.course.passIDsToGenerate();
       });
     },
     chooseSort: function(event) {
@@ -1217,29 +1227,33 @@ var DCS = {
       }
       return (containerBox);
     },
+    setIndividualListener: function(btnIndividual) {
+      btnIndividual.addEventListener("click", function(option) {
+        var target = option.target;
+        var buttonId = target.id;
+        var courseId = target.getAttribute("courseID");
+        switch(buttonId) {
+          case 'addBtn':
+            DCS.course.addCourseBtn(courseId, target);
+            break;
+          case 'swapBtn':
+            var delBtnID = document.getElementById("delBtn").getAttribute("courseID");
+            DCS.course.swapCourseBtn(delBtnID,courseId, target);
+            break;
+          case 'delBtn':
+            DCS.course.delCourseBtn(courseId, target);
+            break;
+          default:
+            break;
+        }
+      });
+      btnIndividual.setAttribute("event", true);
+    },
     addEventListenerToButtons: function () {
       var containerBox = DCS.course.fetchActiveContainer();
       var allCourseBtns = containerBox.getElementsByClassName('courseBtn');
       for (var i = 0; i < allCourseBtns.length; i++) {
-        allCourseBtns[i].addEventListener("click", function(option) {
-          var target = option.target;
-          var buttonId = target.id;
-          var courseId = target.getAttribute("courseID");
-          switch(buttonId) {
-            case 'addBtn':
-              DCS.course.addCourseBtn(courseId, target);
-              break;
-            case 'swapBtn':
-              var delBtnID = document.getElementById("delBtn").getAttribute("courseID");
-              DCS.course.swapCourseBtn(delBtnID,courseId, target);
-              break;
-            case 'delBtn':
-              DCS.course.delCourseBtn(courseId, target);
-              break;
-            default:
-              break;
-          }
-        });
+        DCS.course.setIndividualListener(allCourseBtns[i]);
       }
     },
     fetchSectionByID: function (id) {
@@ -1261,7 +1275,11 @@ var DCS = {
     addSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
       var index = DCS.course.findPosition(course);
-      window.ADDED_COURSES[index][1].push(course);
+      if(typeof(index) === 'undefined') {
+        window.ADDED_COURSES.push([[course['term_year'], course['term_month']],[course]]);
+      } else {
+        window.ADDED_COURSES[index][1].push(course);
+      }
     },
     delSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
@@ -1316,14 +1334,31 @@ var DCS = {
     generateArrayOfAddBtns: function(arr) {
       for (var i = 0; i < arr.length; i++) {
         var btn = arr[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
         btn.id = "addBtn";
         btn.textContent = "Add";
+        if(!isEvent) {
+          DCS.course.setIndividualListener(btn);
+        }
       }
     },
     generateAddBtn: function(id) {
       var container = DCS.course.fetchActiveContainer();
       var btns = container.getElementsByClassName("btnContainer");
       DCS.course.generateArrayOfAddBtns(btns);
+    },
+    generateSwapButtons: function(indexToAvoid, btns) {
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        if(i != indexToAvoid) {
+          btn.id = "swapBtn";
+          btn.textContent = "Swap";
+          if(!isEvent) {
+            DCS.course.setIndividualListener(btn);
+          }
+        }
+      }
     },
     generateButtons: function(id) {
       var containerBox = DCS.course.fetchActiveContainer();
@@ -1340,25 +1375,55 @@ var DCS = {
         }
       }
       if(containsClass) {
-        for (var i = 0; i < btns.length; i++) {
-          var btn = btns[i].getElementsByClassName("courseBtn")[0];
-          if(i != indexToAvoid) {
-            btn.id = "swapBtn";
-            btn.textContent = "Swap";
-          }
-        }
+        DCS.course.generateSwapButtons(indexToAvoid, btns);
       } else {
         DCS.course.generateArrayOfAddBtns(btns);
       }
     },
-    passIDsToGenerate: function() {
+    hasCourse: function(id) {
       var courses = window.ADDED_COURSES;
-      for(var i = 0; i < courses.length; i++) {
-
+      for (var i = 0; i < courses.length; i++) {
+        for (var p = 0; p < courses[i][1].length; p++) {
+          var course = courses[i][1][p];
+          if(parseInt(id) == course['id']) {
+            return (true);
+          }
+        }
+      }
+    },
+    passIDsToGenerate: function() {
+      var container = DCS.course.fetchActiveContainer();
+      var containerChildren = container.getElementsByClassName("sectionContainer");
+      var flag = false;
+      for (var i = 0; i < containerChildren.length; i++) {
+        var btn = containerChildren[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        var id = btn.getAttribute("courseID");
+        if(DCS.course.hasCourse(id)) {
+          btn.id = "delBtn";
+          btn.textContent = "Delete";
+          DCS.course.generateSwapButtons(i, containerChildren);
+          flag = true;
+          if(!isEvent) {
+            DCS.course.setIndividualListener(btn);
+          }
+        }
+      }
+      if(!flag) {
+        DCS.course.generateArrayOfAddBtns(containerChildren);
+      }
+    },
+    clearAllClasses: function() {
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        var cont = window.ADDED_COURSES[i];
+        for (var p = 0; p < cont[1].length; p++) {
+          DCS.common.delCourse(cont[1][p]['id']);
+        }
       }
     },
     _init: function() {
       this.filterByTeacher();
+      this.passIDsToGenerate();
       this.addEventListenerToButtons();
       this.changeSeatsAvailable();
       this.changeSort();
