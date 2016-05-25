@@ -1279,8 +1279,13 @@ var DCS = {
     fetchDropDown: function() {
       return (document.getElementById("schedule_dropdown").getElementsByClassName("wrapper-block")[0]);
     },
-    addSectionToDropDown: function(id) {
-      var course = DCS.course.fetchSectionByID(id);
+    addSectionToDropDown: function(id, courseObj) {
+      var course;
+      if (courseObj) {
+        course = courseObj;
+      } else {
+        course = DCS.course.fetchSectionByID(id);
+      }
       var dropdown = DCS.course.fetchDropDown();
       var courseCount = parseInt(document.getElementById("addedClassesCounter").textContent)
       courseCount++;
@@ -1288,10 +1293,9 @@ var DCS = {
       var cloneSection = document.getElementById("dropdownClone").cloneNode(true);
       cloneSection.getElementsByClassName("idContainer")[0].setAttribute("id", course['id']);
       cloneSection.getElementsByClassName("link")[0].href = course['url'];
-      cloneSection.getElementsByClassName("subject")[0].textContent = course['subject'];
-      cloneSection.getElementsByClassName("number")[0].textContent = course['number'];
+      cloneSection.getElementsByClassName("link")[0].textContent = course['subject'] + course['number'];
       cloneSection.getElementsByClassName("quarter")[0].textContent = course['term_month'] + ", " + course['term_year'];
-      cloneSection.getElementsByClassName("crn")[0].textContent = course['crn'];
+      cloneSection.getElementsByClassName("crn")[0].textContent = 'CRN: ' + ' ' + course['crn'];
       cloneSection.getElementsByClassName("instructor")[0].textContent = course['instructor'];
       cloneSection.style.display = "block";
       dropdown.appendChild(cloneSection);
@@ -1310,10 +1314,19 @@ var DCS = {
           $objectToRemove.remove();
         }
       }
-
     },
-    swapSectionToDropDown: function(course1, course2) {
-      var dropdown = DCS.course.fetchDropDown();
+    onLoadDropdown: function() {
+      var courses = window.ADDED_COURSES;
+      for(var i = 0; i < courses.length; i++) {
+        for (var p = 0; p < courses[i][1].length; p++) {
+          var course = courses[i][1][p];
+          DCS.course.addSectionToDropDown("", course);
+        }
+      }
+    },
+    swapSectionToDropDown: function(id1, id2) {
+      DCS.course.deleteSectionToDropDown(id1);
+      DCS.course.addSectionToDropDown(id2);
     },
     addSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
@@ -1354,6 +1367,7 @@ var DCS = {
       DCS.common.addCourse(id2, "");
       DCS.course.addBtnClicked(target);
       DCS.course.swapSectionToWindow(id, id2);
+      DCS.course.swapSectionToDropDown(id, id2);
     },
     addBtnClicked: function(target) {
       DCS.course.generateDelBtn(target.getAttribute("courseID"));
@@ -1999,6 +2013,7 @@ var DCS = {
       if(page)
         page._init();
     }
+    DCS.course.onLoadDropdown();
     DCS.common.loadSassVariables();
   }
 };

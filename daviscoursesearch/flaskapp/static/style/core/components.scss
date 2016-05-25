@@ -146,8 +146,7 @@ header {
       .nav_bar {
         display: inline-block;
         position: relative;
-
-        p {
+        .navText {
           padding: 0px 10px 0px 10px;
           font-family: LogoRegular;
           color: black;

@@ -494,17 +494,17 @@ header {
       header #header_frame #user_actions .nav_bar {
         display: inline-block;
         position: relative; }
-        header #header_frame #user_actions .nav_bar p {
+        header #header_frame #user_actions .nav_bar .navText {
           padding: 0px 10px 0px 10px;
           font-family: LogoRegular;
           color: black;
           font-size: 15px; }
           @media screen and (min-width: 590px) and (max-width: 903px) {
-            header #header_frame #user_actions .nav_bar p {
+            header #header_frame #user_actions .nav_bar .navText {
               font-size: 12px;
               padding: 0px 7px 0px 7px; } }
           @media screen and (max-width: 590px) {
-            header #header_frame #user_actions .nav_bar p {
+            header #header_frame #user_actions .nav_bar .navText {
               font-size: 10px;
               padding: 0px 2px 0px 2px; } }
         header #header_frame #user_actions .nav_bar #signup {
@@ -1258,6 +1258,27 @@ header {
     display: none; }
 
 /* END MODAL */
+/* dropdown */
+.dropDownCloneContainer {
+  border-left: 1px solid #D1D1D1;
+  margin: 5px 0px 5px 0px; }
+  .dropDownCloneContainer .link {
+    margin-left: 5px;
+    color: #5AA3E8;
+    display: inline-block;
+    padding: 0px;
+    font-family: Semibold; }
+  .dropDownCloneContainer .link:hover {
+    text-decoration: underline; }
+  .dropDownCloneContainer .metaDataDropDown, .dropDownCloneContainer .instructorData {
+    margin-left: 5px; }
+    .dropDownCloneContainer .metaDataDropDown p, .dropDownCloneContainer .instructorData p {
+      display: inline-block;
+      font-family: Regular;
+      font-size: 12px;
+      color: #D1D1D1; }
+
+/* end dropdown */
 #course_content {
   background-color: #efefef; }
   @media screen and (max-width: 375px) {

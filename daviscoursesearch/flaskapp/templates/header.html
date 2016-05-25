@@ -53,7 +53,7 @@
           {% if 'user_id' in session %}
             {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
               <div class = "nav_bar" id = "calendar_dropdown">
-                <a href="{{ schedule_endpoint }}"><p class = "text-medium">Schedule</p></a>
+                <a href="{{ schedule_endpoint }}"><p class = "navText">Schedule</p></a>
                 <div id = "schedule_container">
                     <div class = "arrow-up"></div>
                         <div class = "dropdown" id = "schedule_dropdown">
@@ -75,11 +75,11 @@
                         </div>
                 </div>
               </div>
-              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p class = "text-medium">Settings</p></a>
-              <a class = "nav_bar" id = "logout_header" href="/logout"><p class = "text-medium">Sign Out</p></a>
+              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p class = "navText">Settings</p></a>
+              <a class = "nav_bar" id = "logout_header" href="/logout"><p class = "navText">Sign Out</p></a>
             {% else %}
-              <a class = "nav_bar" href="/login"><p id="login">SIGN IN</p></a>
-              <a class = "nav_bar" href="/signup"><button id = "signup">JOIN DISCOURSE</button></a>
+              <a class = "nav_bar" href="/login"><p id="login" class = "navText">SIGN IN</p></a>
+              <a class = "nav_bar" href="/signup"><button id = "signup" class = "navText">JOIN DISCOURSE</button></a>
           {% endif %}
         </div>
     </div>

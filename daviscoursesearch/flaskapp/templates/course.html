@@ -6,13 +6,13 @@
 {% macro dropdownSection(course) %}
   <div class = "idContainer" id = "{{ course['id'] }}">
     <a href = "{{ course['url'] }}" class = "link">
-      <p class = "subject">{{ course['subject'] }}
-        <p class = "number">{{ course['number'] }}</p>
-      </p>
+      {{ course['subject'] }} {{ course['number'] }}
     </a>
-    <div>
+    <div class = "metaDataDropDown">
       <p class = "quarter">{{ course['term_month'] }}, {{ course['term_year'] }} </p>
       <p class = "crn">{{ course['crn'] }}</p>
+    </div>
+    <div class = "instructorData">
       <p class = "instructor">{{ course['instructor'] }}</p>
     </div>
   </div>

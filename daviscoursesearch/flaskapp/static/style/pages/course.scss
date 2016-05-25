@@ -1,5 +1,4 @@
 /* MODALS */
-
 #sModal {
   .modal-content {
     padding: 15px;
@@ -163,8 +162,35 @@
     }
   }
 }
-
 /* END MODAL */
+/* dropdown */
+.dropDownCloneContainer {
+  border-left: 1px solid $uc-sub-light;
+  margin: 5px 0px 5px 0px;
+  .link {
+    margin-left: 5px;
+    color: $uc-blue;
+    display: inline-block;
+    padding: 0px;
+    font-family: Semibold;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .metaDataDropDown {
+    margin-left: 5px;
+    p {
+      display: inline-block;
+      font-family: Regular;
+      font-size: 12px;
+      color: $uc-sub-light;
+    }
+  }
+  .instructorData {
+    @extend .metaDataDropDown;
+  }
+}
+/* end dropdown */
 
 #course_content {
   background-color: $uc-dark-gray;
