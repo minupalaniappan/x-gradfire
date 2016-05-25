@@ -1253,7 +1253,11 @@ var DCS = {
       var containerBox = DCS.course.fetchActiveContainer();
       var allCourseBtns = containerBox.getElementsByClassName('courseBtn');
       for (var i = 0; i < allCourseBtns.length; i++) {
-        DCS.course.setIndividualListener(allCourseBtns[i]);
+        var btn = allCourseBtns[i];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        if(!isEvent) {
+          DCS.course.setIndividualListener(allCourseBtns[i]);
+        }
       }
     },
     fetchSectionByID: function (id) {
@@ -1329,6 +1333,9 @@ var DCS = {
           btn.id = "swapBtn";
           btn.textContent = "Swap";
         }
+        if(i == 75) {
+          console.log("stop");
+        }
       }
     },
     generateArrayOfAddBtns: function(arr) {
@@ -1380,37 +1387,59 @@ var DCS = {
         DCS.course.generateArrayOfAddBtns(btns);
       }
     },
-    hasCourse: function(id) {
+    hasCourseType: function(id) {
+      var courseInQuestion = DCS.course.fetchSectionByID(id);
+      var typeQuestion = courseInQuestion['subject'];
+      var numberQuestion = courseInQuestion['number'];
       var courses = window.ADDED_COURSES;
       for (var i = 0; i < courses.length; i++) {
         for (var p = 0; p < courses[i][1].length; p++) {
           var course = courses[i][1][p];
-          if(parseInt(id) == course['id']) {
+          var type = course['subject'];
+          var number = course['number'];
+          if((typeQuestion === type) && (numberQuestion == number)) {
             return (true);
           }
         }
       }
     },
+    hasCourse: function(id) {
+      var courses = window.ADDED_COURSES;
+      for (var i = 0; i < courses.length; i++) {
+        for (var p = 0; p < courses[i][1].length; p++) {
+          var course = courses[i][1][p];
+          if(course['id'] == parseInt(id)) {
+            return (true);
+          }
+        }
+      }
+      return (false);
+    },
     passIDsToGenerate: function() {
       var container = DCS.course.fetchActiveContainer();
       var containerChildren = container.getElementsByClassName("sectionContainer");
       var flag = false;
+      var indexToAvoid = null;
       for (var i = 0; i < containerChildren.length; i++) {
         var btn = containerChildren[i].getElementsByClassName("courseBtn")[0];
         var isEvent = ("true" === btn.getAttribute("event"));
         var id = btn.getAttribute("courseID");
-        if(DCS.course.hasCourse(id)) {
-          btn.id = "delBtn";
-          btn.textContent = "Delete";
-          DCS.course.generateSwapButtons(i, containerChildren);
-          flag = true;
-          if(!isEvent) {
-            DCS.course.setIndividualListener(btn);
+        if(DCS.course.hasCourseType(id)) {
+          if(DCS.course.hasCourse(id)) {
+            btn.id = "delBtn";
+            btn.textContent = "Delete";
+            indexToAvoid = i;
           }
+          flag = true;
+        }
+        if(!isEvent) {
+          DCS.course.setIndividualListener(btn);
         }
       }
       if(!flag) {
         DCS.course.generateArrayOfAddBtns(containerChildren);
+      } else {
+        DCS.course.generateSwapButtons(indexToAvoid, containerChildren);
       }
     },
     clearAllClasses: function() {
