@@ -540,6 +540,7 @@ def add_enrollment_to_course(course):
       'samples': previous_enrollment_samples}
   else:
     course['historical_enrollment'] = {}
+    course['live_enrollment'] = reduce_enrollment_samples_to_day(course['live_enrollment'])
 
 def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
   """
