@@ -1,0 +1,26 @@
+{% set page = 'team' %}
+{% set title = 'Team' %}
+{% include 'header.html' %}
+<div class = "block">
+	<h1>Our team</h1>
+	<p id = "centered">Discourse has tremendous potential. Our mission is to build features our user's request. We want to ship bug-free and quickly. In order to get this done, we need a passionate team who enjoy serving the student and faculty bodies. Join us!</p>
+	<div id = "btnContainer">
+		<a href = "mailto:mspal@ucdavis.edu"><button>Reach out!</button></a>
+	</div>
+</div>
+<div class = "team">
+	<h1>Developement</h1>
+	<div class = "persons">
+		<div class = "person">
+			<img src="{{ url_for('static', filename = 'imgs/andy.png') }}">
+			<h2>Andy Haden</h2>
+			<h3>Co-founder</h3>
+		</div>
+		<div class = "person">
+			<img src="{{ url_for('static', filename = 'imgs/minu.png') }}">
+			<h2>Minu Palaniappan</h2>
+			<h3>Co-founder</h3>
+		</div>
+	</div>
+</div>
+{% include 'footer.html' %}
