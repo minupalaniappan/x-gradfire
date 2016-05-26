@@ -1234,6 +1234,11 @@ header {
         color: #fff;
         border: 1px solid #ff1a1a;
         box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #signUpBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #signUpBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #signUpBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #signUpBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #signUpBtn {
+        background: #525252;
+        color: #fff;
+        border: 1px solid #3B3B3B;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
   #sModal .modal-body .sectionContainer .meetingWrapper {
     padding: 5px; }
     #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer {

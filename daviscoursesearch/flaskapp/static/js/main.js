@@ -1525,9 +1525,28 @@ var DCS = {
         }
       }
     },
+    checkIfUser: function () {
+      if(typeof(window.USER_META) === 'undefined') {
+        this.generateSignUp();
+      } else {
+        this.passIDsToGenerate();
+      }
+    },
+    generateSignUp: function () {
+      var container = DCS.course.fetchActiveContainer();
+      var containerChildren = container.getElementsByClassName("sectionContainer");
+      for (var i = 0; i < containerChildren.length; i++) {
+        var btn = containerChildren[i].getElementsByClassName("courseBtn")[0];
+        btn.id = "signUpBtn";
+        btn.textContent = "Sign up to save";
+        btn.addEventListener("click", function(){
+          window.location.href = '/signup';
+        });
+      }
+    },
     _init: function() {
       this.filterByTeacher();
-      this.passIDsToGenerate();
+      this.checkIfUser();
       this.addEventListenerToButtons();
       this.changeSeatsAvailable();
       this.changeSort();
