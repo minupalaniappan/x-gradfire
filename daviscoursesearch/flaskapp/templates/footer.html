@@ -1,3 +1,21 @@
+{% macro dropdownSection(course) %}
+  <div class = "idContainer" id = "{{ course['id'] }}">
+    <a href = "{{ course['url'] }}" class = "link">
+      {{ course['subject'] }} {{ course['number'] }}
+    </a>
+    <div class = "metaDataDropDown">
+      <p class = "quarter">{{ course['term_month'] }}, {{ course['term_year'] }} </p>
+      <p class = "crn">{{ course['crn'] }}</p>
+    </div>
+    <div class = "instructorData">
+      <p class = "instructor">{{ course['instructor'] }}</p>
+    </div>
+  </div>
+{% endmacro %}
+<div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
+  {{ dropdownSection({}) }}
+</div>
+
  </div>
     </section>
     <footer class = "stickyFooter">
