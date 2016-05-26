@@ -900,7 +900,7 @@ var DCS = {
             backgroundColor: "#50E3C2",
             borderColor: "rgba(80, 227, 194, 0.5)",
             borderDash: [5,15],
-            borderWidth: 1,
+            borderWidth: 2,
             pointRadius: 0,
             pointHitRadius: 0,
             pointHoverBackgroundColor: "rgba(75,192,192,1)",
@@ -910,7 +910,7 @@ var DCS = {
           {
             data: historical.max,
             pointRadius: 0,
-            borderWidth: 1,
+            borderWidth: 2,
             backgroundColor: "#5AA3E8",
             borderColor: "rgba(90,163,232,0.5)",
             pointHitRadius: 0,
@@ -919,7 +919,7 @@ var DCS = {
           {
             data: historical.waitlist,
             backgroundColor: "rgba(255,99,132,1)",
-            borderWidth: 1,
+            borderWidth: 2,
             borderColor: "rgba(255,99,132,0.5)",
             pointBorderColor: "rgba(75,192,192,1)",
             pointBackgroundColor: "#fff",
@@ -947,6 +947,28 @@ var DCS = {
           }
         },
         legend: {
+          labels: {
+            generateLabels: function(data) {
+              // Only show legend for live datasets
+              var liveDatasets = data['datasets'].slice(0, this.ENROLLMENT_DATASET_INDICES.liveWaitlist + 1);
+              return liveDatasets.map(function(dataset, i) {
+                return {
+                  text: dataset.label,
+                  fillStyle: dataset.backgroundColor,
+                  hidden: false,
+                  lineCap: dataset.borderCapStyle,
+                  lineDash: dataset.borderDash,
+                  lineDashOffset: dataset.borderDashOffset,
+                  lineJoin: dataset.borderJoinStyle,
+                  lineWidth: dataset.borderWidth,
+                  strokeStyle: dataset.borderColor,
+
+                  // Below is extra data used for toggling the datasets
+                  datasetIndex: i
+                };
+              });
+            }.bind(DCS.course)
+          },
           onClick: function() {}
         },
         scales: {
