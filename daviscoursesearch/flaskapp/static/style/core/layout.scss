@@ -1,3 +1,40 @@
+#page_about, #page_about, #page_faq, #page_privacy {
+  background-color: white;
+  #main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 80px;
+  }
+  #login, #searchform {
+    display: none;
+  }
+  .block {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px;
+    h1 {
+      font-family: Semibold;
+      color: #333;
+      font-size: 28px;
+      padding: 20px 0px 20px 0px;
+    }
+    p {
+      font-family: Regular;
+      color: $uc-gray;
+      font-size: 18px;
+      text-align: left;
+      line-height: 1.5em;
+      word-wrap: break-word;
+    }
+    a {
+      color: $uc-blue;
+      text-decoration: underline;
+    }
+  }
+}
+
+
+
 #page_transcript_upload {
   #main {
     padding: 60px 0px 30px 0px;

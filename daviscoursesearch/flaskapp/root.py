@@ -666,3 +666,16 @@ def subjects_for_term(term_year, term_session):
 @app.route('/blog/uc-davis-textbook-market')
 def ucd_textbook_market():
     return render_template('blog/ucd_textbook_market.html', **template_context())
+
+@app.route('/about')
+def about():
+    return render_template('about.html', **template_context())
+@app.route('/team')
+def team():
+    return render_template('team.html', **template_context())
+@app.route('/faq')
+def faq():
+    return render_template('faq.html', **template_context())
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html', **template_context())

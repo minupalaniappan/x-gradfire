@@ -243,6 +243,34 @@ input[type="submit"] {
 .text-italic {
   font-size: 15px; }
 
+#page_about, #page_about, #page_faq, #page_privacy {
+  background-color: white; }
+  #page_about #main, #page_about #main, #page_faq #main, #page_privacy #main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 80px; }
+  #page_about #login, #page_about #searchform, #page_about #login, #page_about #searchform, #page_faq #login, #page_faq #searchform, #page_privacy #login, #page_privacy #searchform {
+    display: none; }
+  #page_about .block, #page_about #course_object #courseData, #course_object #page_about #courseData, #page_about #course_object #courseOfferings, #course_object #page_about #courseOfferings, #page_about #major_object #majorData, #major_object #page_about #majorData, #page_about #major_object #majorOfferings, #major_object #page_about #majorOfferings, #page_about .block, #page_about #course_object #courseData, #course_object #page_about #courseData, #page_about #course_object #courseOfferings, #course_object #page_about #courseOfferings, #page_about #major_object #majorData, #major_object #page_about #majorData, #page_about #major_object #majorOfferings, #major_object #page_about #majorOfferings, #page_faq .block, #page_faq #course_object #courseData, #course_object #page_faq #courseData, #page_faq #course_object #courseOfferings, #course_object #page_faq #courseOfferings, #page_faq #major_object #majorData, #major_object #page_faq #majorData, #page_faq #major_object #majorOfferings, #major_object #page_faq #majorOfferings, #page_privacy .block, #page_privacy #course_object #courseData, #course_object #page_privacy #courseData, #page_privacy #course_object #courseOfferings, #course_object #page_privacy #courseOfferings, #page_privacy #major_object #majorData, #major_object #page_privacy #majorData, #page_privacy #major_object #majorOfferings, #major_object #page_privacy #majorOfferings {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px; }
+    #page_about .block h1, #page_about #course_object #courseData h1, #course_object #page_about #courseData h1, #page_about #course_object #courseOfferings h1, #course_object #page_about #courseOfferings h1, #page_about #major_object #majorData h1, #major_object #page_about #majorData h1, #page_about #major_object #majorOfferings h1, #major_object #page_about #majorOfferings h1, #page_about .block h1, #page_about #course_object #courseData h1, #course_object #page_about #courseData h1, #page_about #course_object #courseOfferings h1, #course_object #page_about #courseOfferings h1, #page_about #major_object #majorData h1, #major_object #page_about #majorData h1, #page_about #major_object #majorOfferings h1, #major_object #page_about #majorOfferings h1, #page_faq .block h1, #page_faq #course_object #courseData h1, #course_object #page_faq #courseData h1, #page_faq #course_object #courseOfferings h1, #course_object #page_faq #courseOfferings h1, #page_faq #major_object #majorData h1, #major_object #page_faq #majorData h1, #page_faq #major_object #majorOfferings h1, #major_object #page_faq #majorOfferings h1, #page_privacy .block h1, #page_privacy #course_object #courseData h1, #course_object #page_privacy #courseData h1, #page_privacy #course_object #courseOfferings h1, #course_object #page_privacy #courseOfferings h1, #page_privacy #major_object #majorData h1, #major_object #page_privacy #majorData h1, #page_privacy #major_object #majorOfferings h1, #major_object #page_privacy #majorOfferings h1 {
+      font-family: Semibold;
+      color: #333;
+      font-size: 28px;
+      padding: 20px 0px 20px 0px; }
+    #page_about .block p, #page_about #course_object #courseData p, #course_object #page_about #courseData p, #page_about #course_object #courseOfferings p, #course_object #page_about #courseOfferings p, #page_about #major_object #majorData p, #major_object #page_about #majorData p, #page_about #major_object #majorOfferings p, #major_object #page_about #majorOfferings p, #page_about .block p, #page_about #course_object #courseData p, #course_object #page_about #courseData p, #page_about #course_object #courseOfferings p, #course_object #page_about #courseOfferings p, #page_about #major_object #majorData p, #major_object #page_about #majorData p, #page_about #major_object #majorOfferings p, #major_object #page_about #majorOfferings p, #page_faq .block p, #page_faq #course_object #courseData p, #course_object #page_faq #courseData p, #page_faq #course_object #courseOfferings p, #course_object #page_faq #courseOfferings p, #page_faq #major_object #majorData p, #major_object #page_faq #majorData p, #page_faq #major_object #majorOfferings p, #major_object #page_faq #majorOfferings p, #page_privacy .block p, #page_privacy #course_object #courseData p, #course_object #page_privacy #courseData p, #page_privacy #course_object #courseOfferings p, #course_object #page_privacy #courseOfferings p, #page_privacy #major_object #majorData p, #major_object #page_privacy #majorData p, #page_privacy #major_object #majorOfferings p, #major_object #page_privacy #majorOfferings p {
+      font-family: Regular;
+      color: #808080;
+      font-size: 18px;
+      text-align: left;
+      line-height: 1.5em;
+      word-wrap: break-word; }
+    #page_about .block a, #page_about #course_object #courseData a, #course_object #page_about #courseData a, #page_about #course_object #courseOfferings a, #course_object #page_about #courseOfferings a, #page_about #major_object #majorData a, #major_object #page_about #majorData a, #page_about #major_object #majorOfferings a, #major_object #page_about #majorOfferings a, #page_about .block a, #page_about #course_object #courseData a, #course_object #page_about #courseData a, #page_about #course_object #courseOfferings a, #course_object #page_about #courseOfferings a, #page_about #major_object #majorData a, #major_object #page_about #majorData a, #page_about #major_object #majorOfferings a, #major_object #page_about #majorOfferings a, #page_faq .block a, #page_faq #course_object #courseData a, #course_object #page_faq #courseData a, #page_faq #course_object #courseOfferings a, #course_object #page_faq #courseOfferings a, #page_faq #major_object #majorData a, #major_object #page_faq #majorData a, #page_faq #major_object #majorOfferings a, #major_object #page_faq #majorOfferings a, #page_privacy .block a, #page_privacy #course_object #courseData a, #course_object #page_privacy #courseData a, #page_privacy #course_object #courseOfferings a, #course_object #page_privacy #courseOfferings a, #page_privacy #major_object #majorData a, #major_object #page_privacy #majorData a, #page_privacy #major_object #majorOfferings a, #major_object #page_privacy #majorOfferings a {
+      color: #5AA3E8;
+      text-decoration: underline; }
+
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
 
