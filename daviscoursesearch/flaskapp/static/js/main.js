@@ -1126,10 +1126,10 @@ var DCS = {
         }
         DCS.course.initStateAvailable();
         DCS.course.initSortAvailable();
-        DCS.course.passIDsToGenerate();
+        DCS.course.checkIfUser();
       });
       DCS.course.initSortAvailable();
-      DCS.course.passIDsToGenerate();
+      DCS.course.checkIfUser();
     },
     changeSeatsAvailable: function() {
       var availSeats = document.getElementById('seatChecker');
@@ -1137,7 +1137,7 @@ var DCS = {
         var checked = option.target.checked;
         DCS.course.initSortAvailable();
         DCS.course.waitlistFilter(checked);
-        DCS.course.passIDsToGenerate();
+        DCS.course.checkIfUser();
       });
     },
     waitlistFilter: function(checked) {
@@ -1175,7 +1175,7 @@ var DCS = {
       sort.addEventListener("change", function(option) {
         var typeOfSort = option.target.value;
         DCS.course.chooseSort(typeOfSort);
-        DCS.course.passIDsToGenerate();
+        DCS.course.checkIfUser();
       });
     },
     chooseSort: function(event) {
