@@ -1089,6 +1089,8 @@ header {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis; }
+  .description b {
+    font-family: Bold; }
 
 .badge {
   color: white;
