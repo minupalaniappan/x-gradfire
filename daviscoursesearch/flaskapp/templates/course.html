@@ -23,11 +23,12 @@
 {% macro sectionList(section) %}
   <div class = "headerContainer">
     <div class = "metaData">
-      <p class = "courseNum" crn = "{{ section['crn'] }}">CRN: {{ section['crn'] }} {{ section['section'] }}</p>
+      <p class = "courseNum" crn = "{{ section['crn'] }}">{{ section['section'] }}</p>
       <div class = "tableMeta">
         <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
-        <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] }}</p>
+        <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] ~ ' of ' ~ section['max_enrollment']}}</p>
         <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
+        <p class="crn">CRN: {{ section['crn'] }}</p>
       </div>
     </div>
     <div class = "btnContainer">

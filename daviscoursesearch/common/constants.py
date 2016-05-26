@@ -11,6 +11,12 @@ REGISTRATION_START_DATES_BY_TERM = {
     (2016, 7): datetime.date(2016, 4, 25),
     (2016, 10): datetime.date(2016, 5, 9)
 }
+
+DROP_DEADLINE_BY_TERM = {
+    (2016, 1): datetime.date(2016, 2, 1),
+    (2016, 3): datetime.date(2016, 4, 22),
+    (2016, 10): datetime.date(2016, 10, 18)
+}
 MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
 ACTIVE_TERM = (2016, 10) # default term for search
 CURRENT_TERM = (2016, 3) # term for courses currently being taught

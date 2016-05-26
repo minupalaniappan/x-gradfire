@@ -13,6 +13,7 @@ import json
 import re
 import psycopg2
 import sys
+import time
 
 def subjectsWithPrequisitesForTerm(term_year, term_month):
   cur = db_conn.cursor()
@@ -420,8 +421,12 @@ def normalize_section_meetings(section):
   section['meetings_sorted_time'] = sorted(section['meetings'], key=lambda meeting: meeting['start_time_minutes'])
   return section
 
-MAX_SAMPLES = 50
+MAX_SAMPLES = 100
 def reduce_enrollment_samples_to_day(enrollment_samples):
+  """
+  TODO equate samples per day to ensure even sample distribution,
+  which supports even chart labels
+  """
   seen = set()
   step = int(len(enrollment_samples) / MAX_SAMPLES)
   if step < 1:
@@ -434,11 +439,15 @@ def reduce_enrollment_samples_to_day(enrollment_samples):
 
 def enrollment_samples_for_course(term_year, term_month, subject, number):
   cur = db_conn.cursor()
-
+  dropDeadline = const.DROP_DEADLINE_BY_TERM.get((term_year, term_month))
+  timestampCutoff = sys.maxsize
+  if dropDeadline:
+    timestampCutoff = time.mktime(dropDeadline.timetuple())
+    print(timestampCutoff)
   cur.execute("""SELECT timestamp, available_seats, enrolled_seats, waitlist_length FROM courses_enrollment
-    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
+    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s AND timestamp < %s
     ORDER BY timestamp ASC""",
-    (term_year, term_month, subject, number))
+    (term_year, term_month, subject, number, timestampCutoff))
 
   enrollment_samples = [{'timestamp': row[0],
     'date': datetime.fromtimestamp(row[0]).strftime('%m-%d'),
@@ -447,7 +456,7 @@ def enrollment_samples_for_course(term_year, term_month, subject, number):
     'enrolled_seats': row[2],
     'waitlist_length': row[3]} for row in cur.fetchall()]
 
-  return reduce_enrollment_samples_to_day(enrollment_samples)
+  return enrollment_samples
 
 def previous_term(term_year, term_month):
   term_month = int(term_month)
@@ -484,12 +493,33 @@ def previous_term_with_enrollment(subject, number, reference_term):
 
   cur.execute("""SELECT term_year, term_month from courses_enrollment
     WHERE subject = %s AND number = %s
-      AND ((term_year::text || term_month::text ) < '%s%s') --
+      AND (term_year < %s OR (term_year = %s AND term_month < %s)) --
     AND {}
     ORDER BY term_year desc, term_month desc limit 1""".format(term_conditions),
-    (subject, number, *reference_term))
+    (subject, number, year, year, month))
 
   return cur.fetchone()
+
+EMPTY_ENROLLMENT_SAMPLE = {'available_seats': None, 'enrolled_seats': None, 'waitlist_length': None}
+def align_samples(samplesToAlign, anchorSamples):
+  """
+
+  """
+  lastDay = samplesToAlign[-1]['days_since_reg_start']
+  try:
+    anchorSampleDays = [sample['days_since_reg_start'] for sample in anchorSamples[::-1]]
+    lastDayAnchorIdx = (len(anchorSamples) - 1) - min(enumerate(anchorSampleDays), key=lambda idxAndDay: abs(lastDay - idxAndDay[1]))[0]
+    alignedSamples = [{**sample.copy(), **EMPTY_ENROLLMENT_SAMPLE.copy()} for sample in anchorSamples]
+    anchorIdxFloor = 0
+    for sample in samplesToAlign:
+      relevantSamples = enumerate(anchorSamples[anchorIdxFloor:])
+      sampleDays = sample['days_since_reg_start']
+      matchingAnchorSampleIdx, _ = min(relevantSamples, key=lambda idxAndSample: abs(sample['days_since_reg_start'] - idxAndSample[1]['days_since_reg_start']))
+      alignedSamples[matchingAnchorSampleIdx] = sample
+
+    return alignedSamples
+  except ValueError:
+    return align_samples(anchorSamples, samplesToAlign)
 
 def add_enrollment_to_course(course):
   course['live_enrollment'] = enrollment_samples_for_course(course['term_year'],
@@ -501,6 +531,9 @@ def add_enrollment_to_course(course):
     (course['term_year'], course['term_month']))
   if most_recent_term:
     previous_enrollment_samples = enrollment_samples_for_course(*most_recent_term, course['subject'], course['number'])
+    previous_enrollment_samples = reduce_enrollment_samples_to_day(previous_enrollment_samples)
+    course['live_enrollment'] = align_samples(course['live_enrollment'], previous_enrollment_samples)
+    # course['live_enrollment'] = reduce_enrollment_samples_to_day(course['live_enrollment'])
     course['historical_enrollment'] = {
       'term_year': most_recent_term[0],
       'session': const.PRETTY_SESSION_BY_MONTH[most_recent_term[1]],

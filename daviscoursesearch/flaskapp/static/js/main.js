@@ -831,6 +831,7 @@ var DCS = {
         max.push(dataSet[i][2]);
         waitlist.push(dataSet[i][3]);
       }
+
       return {days: days, seats: seats, max: max, waitlist: waitlist};
     },
     ENROLLMENT_DATASET_INDICES: {
@@ -851,8 +852,9 @@ var DCS = {
       var canvas = document.createElement('canvas');
       chart_canvas_container.appendChild(canvas);
       var ctx = chart_canvas_container.childNodes[0].getContext("2d");
+      var labels = (live.days.length > historical.days.length) ? live.days : historical.days;
       var data = {
-        labels: live.days,
+        labels: labels,
         datasets: [
           {
             label: "Seats",
@@ -865,7 +867,7 @@ var DCS = {
             pointHoverBorderWidth: 2,
             pointRadius: 2,
             pointHitRadius: 10,
-            data: live.seats,
+            data: live.seats
           },
           {
             label: "Max",
@@ -890,15 +892,15 @@ var DCS = {
             data: live.waitlist,
             lineTension: 0,
             pointRadius: 0,
-            pointHitRadius: 0,
-
+            pointHitRadius: 0
           },
           {
             data: historical.seats,
             lineTension: 0.1,
             backgroundColor: "#50E3C2",
             borderColor: "rgba(80, 227, 194, 0.5)",
-
+            borderDash: [5,15],
+            borderWidth: 1,
             pointRadius: 0,
             pointHitRadius: 0,
             pointHoverBackgroundColor: "rgba(75,192,192,1)",
@@ -908,6 +910,7 @@ var DCS = {
           {
             data: historical.max,
             pointRadius: 0,
+            borderWidth: 1,
             backgroundColor: "#5AA3E8",
             borderColor: "rgba(90,163,232,0.5)",
             pointHitRadius: 0,
@@ -916,9 +919,11 @@ var DCS = {
           {
             data: historical.waitlist,
             backgroundColor: "rgba(255,99,132,1)",
+            borderWidth: 1,
             borderColor: "rgba(255,99,132,0.5)",
             pointBorderColor: "rgba(75,192,192,1)",
             pointBackgroundColor: "#fff",
+            radius: 0,
 
             pointHoverBorderWidth: 0,
             pointRadius: 0,
@@ -946,24 +951,18 @@ var DCS = {
         },
         scales: {
           xAxes: [{
-            id: 'live-time',
+            id: 'time',
             ticks: {
               maxTicksLimit: 10,
               maxRotation: 0
-            },
+            }
           }]
         },
         tooltips: {
           callbacks:{
             title: function(tooltipItems, data) {
-              var prefix = '';
-                if(tooltipItems[0]['datasetIndex'] >= this.ENROLLMENT_DATASET_INDICES.historicalEnrolled) {
-                  var dataIndex = tooltipItems[0]['index'];
-                  return data['datasets'][this.ENROLLMENT_DATASET_INDICES.historicalDays]['data'][dataIndex];
-                  return window.COURSE['historical_enrollment']['session'] + ' ' + window.COURSE['historical_enrollment']['term_year'];
-                }
-                return tooltipItems[0]['xLabel'];
-            }.bind(DCS.course),
+              return tooltipItems[0]['xLabel'] + ' days';
+            },
             label: function(tooltipItems, data) {
                 var datasetIndex = tooltipItems['datasetIndex'];
                 return("Seats filled: " + data['datasets'][datasetIndex]['data'][tooltipItems['index']]);
