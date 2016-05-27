@@ -10,6 +10,9 @@
     <div class = "instructorData">
       <p class = "instructor">{{ course['instructor'] }}</p>
     </div>
+    <div class = "delAction">
+       <button class = "delBtn" courseID = "{{ course['id'] }}">Delete</button>
+    </div>
   </div>
 {% endmacro %}
 <div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">

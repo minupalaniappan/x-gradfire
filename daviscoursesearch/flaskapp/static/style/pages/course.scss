@@ -173,12 +173,14 @@
 .dropDownCloneContainer {
   border-left: 1px solid $uc-sub-light;
   margin: 5px 0px 5px 0px;
+  line-height: 15px;
   .link {
     margin-left: 5px;
     color: $uc-blue;
     display: inline-block;
     padding: 0px;
     font-family: Semibold;
+    line-height: 15px;
   }
   .link:hover {
     text-decoration: underline;
