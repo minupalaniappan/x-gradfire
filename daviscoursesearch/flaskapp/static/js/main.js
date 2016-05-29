@@ -1356,7 +1356,9 @@ var DCS = {
       }
     },
     delById: function () {
-      DCS.course.deleteSectionToDropDown(this.getAttribute("courseID"))
+      DCS.common.delCourse(parseInt(this.getAttribute("courseID")));
+      DCS.course.deleteSectionToDropDown(this.getAttribute("courseID"));
+      DCS.course.delSectionToWindow(parseInt(this.getAttribute("courseID")));
     },
     onLoadDropdown: function() {
       var courses = window.ADDED_COURSES;
@@ -1382,11 +1384,13 @@ var DCS = {
       }
     },
     delSectionToWindow: function(id) {
-      var course = DCS.course.fetchSectionByID(id);
-      var index = DCS.course.findPosition(course);
-      var indexOfItemToRemove = window.ADDED_COURSES[index][1].indexOf(course);
-      if (indexOfItemToRemove > -1) {
-          window.ADDED_COURSES[index][1].splice(indexOfItemToRemove, 1);
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        for (var p = 0; p < window.ADDED_COURSES[i][1].length; p++) {
+          var compID = window.ADDED_COURSES[i][1][p];
+          if(id == compID['id']) {
+            window.ADDED_COURSES[i][1].splice(p, 1);
+          }
+        }
       }
     },
     swapSectionToWindow: function(id1, id2) {
