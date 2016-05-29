@@ -591,7 +591,7 @@ def profile():
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
     if context['user_meta']['role'] == 'student':
-        return render_template('user_profile.html', **context,
+        return render_template('student_profile.html', **context,
             progress_up_to_date=user_progress_is_current(session['user_id']),
             completed_courses=completed_courses_and_urls(session['user_id']),
             major_progress=major_progress_by_id,
