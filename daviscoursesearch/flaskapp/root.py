@@ -101,6 +101,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'added_courses': added_courses,
             'user_meta': user_meta,
             'sessions': const.TERM_SESSION_BY_MONTH,
+            'pretty_sessions': const.PRETTY_SESSION_BY_MONTH,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,

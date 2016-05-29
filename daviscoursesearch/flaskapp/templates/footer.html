@@ -43,6 +43,7 @@
     </footer>
     <script type="text/javascript">
       window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+      window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
     </script>
     {% for script in footer_scripts|default([]) + ['main.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
