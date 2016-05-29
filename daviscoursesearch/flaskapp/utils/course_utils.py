@@ -246,11 +246,11 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
       course[column] = value
     # TODO create explicit mappings of course  cols / sectin colds
     # or maybe this hints courses should be split into 2 tables, courses and sections
-
-    del course['instructor_id']
-    del course['available_seats']
-    del course['max_enrollment']
-    del course['crn']
+    if not omit_sections:
+      del course['instructor_id']
+      del course['available_seats']
+      del course['max_enrollment']
+      del course['crn']
 
     number = int(course['number'][:3])
     if number < 100:
@@ -275,7 +275,7 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
 
   return courses
 
-def add_enrollment_aggregates(course_query, term_year, term_month):
+def add_enrollment_aggregates(course_query):
   """
   Aggregates course query to class level from section level. Any WHERE conditions in the provided
   course_query are added onto a new JOIN which performs the aggregation.
@@ -284,6 +284,8 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
   where_conditions_non_agg = [condition for condition in course_query.where_conditions if 'courses.' in condition[0]]
   where_conditions_aggregate = [condition for condition in course_query.where_conditions if condition not in where_conditions_non_agg]
   existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in where_conditions_non_agg])
+  if existing_where_conditions:
+    existing_where_conditions = 'WHERE true' +  existing_where_conditions
   existing_values = [condition[1:] for condition in where_conditions_non_agg if isinstance(condition, tuple) and len(condition) > 1]
   existing_values = list(chain(*existing_values))
 
@@ -296,12 +298,14 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE  term_year = %s and term_month = %s {} GROUP BY term_year, term_month, subject, number, title) course_agg
+    FROM courses
+    {}
+    GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), term_year, term_month, *existing_values),)
+      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), *existing_values),)
 
   # Remove all where conditions except aggregates
   if course_query.group_by:
@@ -560,7 +564,7 @@ def similar_classes_by_subject_and_number(term_year, term_month, subject, number
     query = query.merge(FilterConditions.lower_division(1))
   else:
     query = query.merge(FilterConditions.upper_division(1))
-  add_enrollment_aggregates(query, term_year, term_month)
+  add_enrollment_aggregates(query)
   return sorted(course_query(*query.sql_and_values(), omit_sections=True, sort=True),
     key=lambda course: course['total_max_enrollment'],
     reverse=True)
@@ -576,7 +580,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
     detail_query.where_conditions.append(('courses.title_url_component = %s', title))
 
   detail_query = detail_query.merge(meetings_course_query())
-  add_enrollment_aggregates(detail_query, term_year, term_month)
+  add_enrollment_aggregates(detail_query)
   detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
   try:
     course = course_query(*detail_query.sql_and_values())[0]

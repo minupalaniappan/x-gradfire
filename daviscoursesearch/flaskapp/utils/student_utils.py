@@ -194,15 +194,15 @@ def verify_login(email, password):
     return False
   return verify_login_with_id(user_id, password)
 
-from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
+from .course_utils import get_courses, course_query, add_enrollment_aggregates,  sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 
 def added_courses_for_student(user_id):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
-      where_conditions=[('term_year >= %s', const.CURRENT_TERM[0]), ('term_month >= %s', const.CURRENT_TERM[1])])
+      where_conditions=[('courses.term_year >= %s', const.CURRENT_TERM[0]), ('courses.term_month >= %s', const.CURRENT_TERM[1])])
 
   query = query.merge(meetings_course_query())
-  sections = sections_for_query(*query.sql_and_values())
-
+  add_enrollment_aggregates(query)
+  sections = course_query(*query.sql_and_values(), omit_sections=True)
   sections = [normalize_section_meetings(section) for section in sections]
   sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
   sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section['term_year'], section['term_month']))
