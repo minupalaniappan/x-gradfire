@@ -311,10 +311,13 @@ def handle_signup():
     major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
     try:
         user_id = add_user(form_stripped.get('email', ''), form_stripped.get('password', ''),
-            form_stripped.get('name', ''), major_ids)
+            form_stripped.get('name', ''), form_stripped.get('userRole'), major_ids)
     except SignupError as e:
         return signup_form(errors=[str(e)])
-    resp = make_response(redirect(url_for('transcript_upload')))
+    if form_stripped.get('userRole') == 'student':
+        resp = make_response(redirect(url_for('transcript_upload')))
+    else:
+        resp = make_response(redirect(url_for('profile')))
     return establish_user_session(user_id, resp)
 
 @app.route('/verify_email', methods=['GET'])
@@ -575,6 +578,7 @@ def transcript_upload():
 @app.route("/profile")
 @auth_required
 def profile():
+    context = template_context()
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
@@ -585,15 +589,18 @@ def profile():
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
-    return render_template('profile.html', **template_context(),
-        progress_up_to_date=user_progress_is_current(session['user_id']),
-        completed_courses=completed_courses_and_urls(session['user_id']),
-        major_progress=major_progress_by_id,
-        ge_req_progress=sorted_progress,
-        major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
-        ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
-        course_url_for_section=course_url_for_section,
-        ge_category_minimums=const.CAT_MINIMUMS)
+    if context['user_meta']['role'] == 'student':
+        return render_template('user_profile.html', **context,
+            progress_up_to_date=user_progress_is_current(session['user_id']),
+            completed_courses=completed_courses_and_urls(session['user_id']),
+            major_progress=major_progress_by_id,
+            ge_req_progress=sorted_progress,
+            major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
+            ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
+            course_url_for_section=course_url_for_section,
+            ge_category_minimums=const.CAT_MINIMUMS)
+    else:
+        return render_template('employee_profile.html', **context)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

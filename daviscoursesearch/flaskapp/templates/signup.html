@@ -24,16 +24,17 @@
     </div>
     <div class = "tab">
       <div id = "IDstudentsTab" class = "onSelect">Students</div>
-      <div id = "IDteachersTab" class = "offSelect">Faculty</div>
+      <div id = "IDteachersTab" class = "offSelect">Faculty and Staff</div>
     </div>
-    <div class = "student dplyes">
+    <div class = "userhook student dplyes">
       <p>Track your graduation progress</p>
       {{ forms.majors_select(majors) }}
     </div>
-    <div class = "teacher dplno">
-      <p>Answer questions about classes & review the courses you teach</p>
-      {{ forms.role_select() }}
+    <div class = "userhook teacher dplno">
+      <p>Explore your department's grade and enrollment trends</p>
+      <p>Answer questions about classes</p>
     </div>
+    <input type="hidden" name="userRole" value="students" id="userRole" />
     <div class="form_row">
       <input class="submit" type="submit" value="Create Account" />
     </div>

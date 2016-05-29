@@ -2584,7 +2584,7 @@ header {
   #page_signup #padded_content .student p, #page_signup #padded_content .teacher p, #page_login #padded_content .student p, #page_login #padded_content .teacher p {
     width: 66.7%;
     margin: 0 auto;
-    padding: 10px 0px 10px 0px;
+    padding: 5px 0px 5px 0px;
     font-size: 13px;
     line-height: 1.5em;
     color: #808080; }
@@ -2622,6 +2622,10 @@ header {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  #main_form .userhook > p {
+    font-family: LogoRegular;
+    font-size: 18px;
+    color: #282828; }
   @media screen and (max-width: 768px) {
     #main_form {
       width: 100%; } }
@@ -2638,15 +2642,6 @@ header {
     margin-top: 15px; }
   #main_form textarea:focus {
     outline: none; }
-  #main_form p:first-child {
-    font-family: LogoRegular;
-    font-size: 18px;
-    color: #282828; }
-  #main_form p:nth-child(2) {
-    font-family: Regular;
-    padding: 10px 0px 10px 0px;
-    font-size: 15px;
-    color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row #major_row {
@@ -2790,7 +2785,7 @@ header {
     #major_form #page_signup #padded_content .student p, #major_form #page_signup #padded_content .teacher p, #major_form #page_login #padded_content .student p, #major_form #page_login #padded_content .teacher p {
       width: 66.7%;
       margin: 0 auto;
-      padding: 10px 0px 10px 0px;
+      padding: 5px 0px 5px 0px;
       font-size: 13px;
       line-height: 1.5em;
       color: #808080; }
@@ -2827,6 +2822,10 @@ header {
     padding: 40px 0px 20px 0px;
     vertical-align: top;
     display: inline-block; }
+    #major_form #main_form .userhook > p {
+      font-family: LogoRegular;
+      font-size: 18px;
+      color: #282828; }
     @media screen and (max-width: 768px) {
       #major_form #main_form {
         width: 100%; } }
@@ -2843,15 +2842,6 @@ header {
       margin-top: 15px; }
     #major_form #main_form textarea:focus {
       outline: none; }
-    #major_form #main_form p:first-child {
-      font-family: LogoRegular;
-      font-size: 18px;
-      color: #282828; }
-    #major_form #main_form p:nth-child(2) {
-      font-family: Regular;
-      padding: 10px 0px 10px 0px;
-      font-size: 15px;
-      color: #B0B0B0; }
     #major_form #main_form .form_row {
       padding: 5px 0px 5px 0px; }
       #major_form #main_form .form_row #major_row {
@@ -3341,7 +3331,7 @@ h1 {
   #page_signup #padded_content .student p, #page_signup #padded_content .teacher p, #page_login #padded_content .student p, #page_login #padded_content .teacher p {
     width: 66.7%;
     margin: 0 auto;
-    padding: 10px 0px 10px 0px;
+    padding: 5px 0px 5px 0px;
     font-size: 13px;
     line-height: 1.5em;
     color: #808080; }
@@ -3379,6 +3369,10 @@ h1 {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  #main_form .userhook > p {
+    font-family: LogoRegular;
+    font-size: 18px;
+    color: #282828; }
   @media screen and (max-width: 768px) {
     #main_form {
       width: 100%; } }
@@ -3395,15 +3389,6 @@ h1 {
     margin-top: 15px; }
   #main_form textarea:focus {
     outline: none; }
-  #main_form p:first-child {
-    font-family: LogoRegular;
-    font-size: 18px;
-    color: #282828; }
-  #main_form p:nth-child(2) {
-    font-family: Regular;
-    padding: 10px 0px 10px 0px;
-    font-size: 15px;
-    color: #B0B0B0; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row #major_row {

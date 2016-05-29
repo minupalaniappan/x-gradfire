@@ -51,7 +51,7 @@
       p {
         width: 66.7%;
         margin: 0 auto;
-        padding: 10px 0px 10px 0px;
+        padding: 5px 0px 5px 0px;
         font-size: 13px;
         line-height: 1.5em;
         color: $uc-gray;
@@ -91,6 +91,13 @@
 
 }
 #main_form {
+  .userhook {
+    > p {
+      font-family: LogoRegular;
+      font-size: 18px;
+      color: $uc-darkest;
+    }
+  }
   box-sizing: border-box;
   background-color: white;
   height: auto;
@@ -120,17 +127,6 @@
   }
   textarea:focus {
     outline: none;
-  }
-  p:first-child {
-    font-family: LogoRegular;
-    font-size: 18px;
-    color: $uc-darkest;
-  }
-  p:nth-child(2) {
-    font-family: Regular;
-    padding: 10px 0px 10px 0px;
-    font-size: 15px;
-    color: $uc-light-header;
   }
   .form_row {
     padding: 5px 0px 5px 0px;

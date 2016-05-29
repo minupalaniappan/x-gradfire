@@ -1287,7 +1287,7 @@ var DCS = {
         })[0];
         return (sec);
     },
-    fetchSectionByAddedCourseGivenID(id) {
+    fetchSectionByAddedCourseGivenID: function(id) {
       var courses = window.ADDED_COURSES;
       for (var i = 0; i < courses.length; i++) {
         for (var p = 0; p < courses[i][1].length; p++) {
@@ -1629,20 +1629,30 @@ var DCS = {
     }
   },
   signup: {
+    toggleTabs: function() {
+      $('#IDstudentsTab').toggleClass('onSelect offSelect');
+      $('#IDteachersTab').toggleClass('onSelect offSelect');
+      $('.student').toggleClass('dplyes dplno');
+      $('.teacher').toggleClass('dplyes dplno');
+    },
     roleListener: function() {
       $('#IDstudentsTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
+        if(document.getElementById('IDstudentsTab').className.indexOf('onSelect') != -1)  {
+          // Don't do anything if students is already selected
+          return;
+        }
+        this.toggleTabs();
+        $('#userRole').val('student');
+      }.bind(this));
 
       $('#IDteachersTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
+        if(document.getElementById('IDteachersTab').className.indexOf('onSelect') != -1)  {
+          // Don't do anything if students is already selected
+          return;
+        }
+        this.toggleTabs();
+        $('#userRole').val('employee');
+      }.bind(this));
     },
     removeMajor: function(e) {
       e.target.parentNode.remove();

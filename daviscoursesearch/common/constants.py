@@ -3,6 +3,7 @@ from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 import datetime
 
+USER_ROLES = ['student', 'employee']
 REGISTRATION_START_DATES_BY_TERM = {
     (2016, 1): datetime.date(2015, 11, 2),
     (2016, 3): datetime.date(2016, 2, 1),

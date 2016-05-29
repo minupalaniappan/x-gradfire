@@ -116,7 +116,7 @@ def verify_password(password):
   if len(password) > 128:
     raise InvalidPasswordError('Password length must be less than 128 characters')
 
-def add_user(email, password, name, major_ids):
+def add_user(email, password, name, role, major_ids=None):
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
     raise InvalidEmailError('Email must end with @ucdavis.edu')
@@ -126,6 +126,9 @@ def add_user(email, password, name, major_ids):
   if not name:
     raise InvalidNameError('Name field is required')
 
+  if role not in const.USER_ROLES:
+    raise SignupError('Unknown error')
+
   salt, checksum = salt_and_checksum_text(password)
   verification_code = random_base64_string()
   cur = db_conn.cursor()
@@ -133,7 +136,7 @@ def add_user(email, password, name, major_ids):
     cur.execute("""INSERT INTO students
       (name, salt, password_checksum, email, major_ids, verification_code, signup_time, role)
       VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), 'student'))
+      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), role))
   except psycopg2.IntegrityError:
     raise DuplicateUserError('{} is already registered'.format(email))
 
