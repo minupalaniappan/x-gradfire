@@ -1292,7 +1292,7 @@ var DCS = {
       for (var i = 0; i < courses.length; i++) {
         for (var p = 0; p < courses[i][1].length; p++) {
           var course = courses[i][1][p];
-          if(course['id'] == id) {
+          if(course['id'] == parseInt(id)) {
             return (course);
           }
         }
@@ -1330,6 +1330,7 @@ var DCS = {
       cloneSection.getElementsByClassName("crn")[0].textContent = 'CRN: ' + ' ' + course['crn'];
       cloneSection.getElementsByClassName("instructor")[0].textContent = course['instructor'];
       cloneSection.getElementsByClassName("delBtn")[0].setAttribute("courseID", course['id']);
+      cloneSection.getElementsByClassName("delBtn")[0].addEventListener("click", DCS.course.delById);
       cloneSection.style.display = "block";
       dropdown.appendChild(cloneSection);
     },
@@ -1358,6 +1359,11 @@ var DCS = {
     delById: function () {
       DCS.common.delCourse(parseInt(this.getAttribute("courseID")));
       DCS.course.deleteSectionToDropDown(this.getAttribute("courseID"));
+      if (DCS.course.hasCourseType(this.getAttribute("courseID"))) {
+        var container = DCS.course.fetchActiveContainer();
+        var containerChildren = container.getElementsByClassName("sectionContainer");
+        DCS.course.generateArrayOfAddBtns(containerChildren);
+      }
       DCS.course.delSectionToWindow(parseInt(this.getAttribute("courseID")));
     },
     onLoadDropdown: function() {
@@ -1406,16 +1412,16 @@ var DCS = {
     delCourseBtn: function(id, target) {
       DCS.common.delCourse(id, "");
       DCS.course.delBtnClicked(target);
-      DCS.course.delSectionToWindow(id);
       DCS.course.deleteSectionToDropDown(id);
+      DCS.course.delSectionToWindow(id);
     },
     swapCourseBtn: function(id, id2, target) {
       DCS.common.delCourse(id, "");
       DCS.course.delBtnClicked(target);
       DCS.common.addCourse(id2, "");
       DCS.course.addBtnClicked(target);
-      DCS.course.swapSectionToWindow(id, id2);
       DCS.course.swapSectionToDropDown(id, id2);
+      DCS.course.swapSectionToWindow(id, id2);
     },
     addBtnClicked: function(target) {
       DCS.course.generateDelBtn(target.getAttribute("courseID"));
@@ -1490,7 +1496,7 @@ var DCS = {
       }
     },
     hasCourseType: function(id) {
-      var courseInQuestion = DCS.course.fetchSectionByID(id);
+      var courseInQuestion = DCS.course.fetchSectionByID(parseInt(id));
       var typeQuestion = courseInQuestion['subject'];
       var numberQuestion = courseInQuestion['number'];
       var courses = window.ADDED_COURSES;
@@ -1574,7 +1580,7 @@ var DCS = {
     _init: function() {
       this.filterByTeacher();
       this.checkIfUser();
-      this.addEventListenerToButtons();
+      //this.addEventListenerToButtons();
       this.changeSeatsAvailable();
       this.changeSort();
       this.sectionPath = [];
