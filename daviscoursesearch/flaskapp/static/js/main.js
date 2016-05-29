@@ -1441,9 +1441,6 @@ var DCS = {
           btn.id = "swapBtn";
           btn.textContent = "Swap";
         }
-        if(i == 75) {
-          console.log("stop");
-        }
       }
     },
     generateArrayOfAddBtns: function(arr) {
@@ -1497,19 +1494,22 @@ var DCS = {
     },
     hasCourseType: function(id) {
       var courseInQuestion = DCS.course.fetchSectionByID(parseInt(id));
-      var typeQuestion = courseInQuestion['subject'];
-      var numberQuestion = courseInQuestion['number'];
-      var courses = window.ADDED_COURSES;
-      for (var i = 0; i < courses.length; i++) {
-        for (var p = 0; p < courses[i][1].length; p++) {
-          var course = courses[i][1][p];
-          var type = course['subject'];
-          var number = course['number'];
-          if((typeQuestion === type) && (numberQuestion == number)) {
-            return (true);
+      if(courseInQuestion) {
+        var typeQuestion = courseInQuestion['subject'];
+        var numberQuestion = courseInQuestion['number'];
+        var courses = window.ADDED_COURSES;
+        for (var i = 0; i < courses.length; i++) {
+          for (var p = 0; p < courses[i][1].length; p++) {
+            var course = courses[i][1][p];
+            var type = course['subject'];
+            var number = course['number'];
+            if((typeQuestion === type) && (numberQuestion == number)) {
+              return (true);
+            }
           }
         }
       }
+      return (false);
     },
     hasCourse: function(id) {
       var courses = window.ADDED_COURSES;
