@@ -1313,6 +1313,9 @@ var DCS = {
     },
     determineTermContainerGivenID: function (id) {
       var course = DCS.course.fetchSectionByID(id);
+      console.log(course['term_month']);
+      console.log(course['term_year']);
+      console.log(window.ADDED_COURSES);
       var termChildren = document.getElementsByClassName("termContainer");
       for (var i = 0; i < termChildren.length; i++) {
         termMonth = termChildren[i].getAttribute("termMonth");
@@ -1321,15 +1324,27 @@ var DCS = {
           return (termChildren[i]);
         }
       }
+      var section = DCS.course.constructTermSection(course['term_month'], course['term_year']);
+      return (section.getElementsByClassName("classWrapper")[0])
     },
-    addTermToDropDown: function (term, year, courseArray) {
-      var dropdown = DCS.course.fetchDropDown();
+    constructTermSection: function (term, year) {
       var termSection = document.getElementById("termContainerClone").cloneNode(true);
+      var termSectionsToClear = termSection.getElementsByClassName("dropDownCloneContainer");
+      for (var i = 0; i < termSectionsToClear.length; i++) {
+        if(termSectionsToClear[i].style.display === "block") {
+          $(termSectionsToClear[i]).remove();
+        }
+      }
       var termChild = termSection.getElementsByClassName("termContainer")[0];
       termChild.setAttribute("termMonth", term);
       termChild.setAttribute("termYear", year);
       termChild.getElementsByClassName("metaData")[0].textContent = term + " | " + year;
       termSection.style.display = "block";
+      return (termSection);
+    },
+    addTermToDropDown: function (term, year, courseArray) {
+      var dropdown = DCS.course.fetchDropDown();
+      var termSection = DCS.course.constructTermSection(term, year);
       var termWrapper = termSection.getElementsByClassName("classWrapper")[0];
       for (var p = 0; p < courseArray.length; p++) {
         var course = courseArray[p];
@@ -1432,9 +1447,9 @@ var DCS = {
     addCourseBtn: function(id, target) {
       DCS.common.addCourse(id, "");
       DCS.course.addBtnClicked(target);
+      DCS.course.addSectionToWindow(id);
       var container = DCS.course.determineTermContainerGivenID(id);
       DCS.course.addSectionToDropDown(id, "", container);
-      DCS.course.addSectionToWindow(id);
     },
     delCourseBtn: function(id, target) {
       DCS.common.delCourse(id, "");
