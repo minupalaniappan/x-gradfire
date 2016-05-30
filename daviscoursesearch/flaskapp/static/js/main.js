@@ -1330,7 +1330,7 @@ var DCS = {
       termChild.setAttribute("termYear", year);
       termChild.getElementsByClassName("metaData")[0].textContent = term + " | " + year;
       termSection.style.display = "block";
-      var termWrapper = termSection.getElementsByClassName("classWapper")[0];
+      var termWrapper = termSection.getElementsByClassName("classWrapper")[0];
       for (var p = 0; p < courseArray.length; p++) {
         var course = courseArray[p];
         DCS.course.addSectionToDropDown("", course, termWrapper);
