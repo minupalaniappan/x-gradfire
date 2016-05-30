@@ -1311,14 +1311,29 @@ var DCS = {
     fetchDropDown: function() {
       return (document.getElementById("schedule_dropdown").getElementsByClassName("wrapper-block")[0]);
     },
-    addSectionToDropDown: function(id, courseObj) {
+    addTermToDropDown: function (term, year, courseArray) {
+      var dropdown = DCS.course.fetchDropDown();
+      var termSection = document.getElementById("termContainerClone").cloneNode(true);
+      var termChild = termSection.getElementsByClassName("termContainer")[0];
+      termChild.setAttribute("termMonth", term);
+      termChild.setAttribute("termYear", year);
+      termChild.getElementsByClassName("metaData")[0].textContent = term + " | " + year;
+      termSection.style.display = "block";
+      var termWrapper = termSection.getElementsByClassName("classWapper")[0];
+      for (var p = 0; p < courseArray.length; p++) {
+        var course = courseArray[p];
+        DCS.course.addSectionToDropDown("", course, termWrapper);
+      }
+      dropdown.appendChild(termSection);
+    },
+    addSectionToDropDown: function(id, courseObj, container) {
       var course;
       if (courseObj) {
         course = courseObj;
       } else {
         course = DCS.course.fetchSectionByID(id);
       }
-      var dropdown = DCS.course.fetchDropDown();
+      //var dropdown = DCS.course.fetchDropDown();
       var courseCount = parseInt(document.getElementById("addedClassesCounter").textContent)
       courseCount++;
       document.getElementById("addedClassesCounter").textContent = courseCount;
@@ -1332,7 +1347,7 @@ var DCS = {
       cloneSection.getElementsByClassName("delBtn")[0].setAttribute("courseID", course['id']);
       cloneSection.getElementsByClassName("delBtn")[0].addEventListener("click", DCS.course.delById);
       cloneSection.style.display = "block";
-      dropdown.appendChild(cloneSection);
+      container.appendChild(cloneSection);
     },
     deleteSectionToDropDown: function(id) {
       var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
@@ -1369,10 +1384,9 @@ var DCS = {
     onLoadDropdown: function() {
       var courses = window.ADDED_COURSES;
       for(var i = 0; i < courses.length; i++) {
-        for (var p = 0; p < courses[i][1].length; p++) {
-          var course = courses[i][1][p];
-          DCS.course.addSectionToDropDown("", course);
-        }
+        var year = courses[i][0][0];
+        var term = courses[i][0][1];
+        DCS.course.addTermToDropDown(term, year, courses[i][1]);
       }
       DCS.course.generateDropDownDeletes();
     },

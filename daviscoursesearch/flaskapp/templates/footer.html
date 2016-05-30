@@ -15,12 +15,22 @@
     </div>
   </div>
 {% endmacro %}
-<div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
-  {{ dropdownSection({}) }}
+{% macro dropdownSectionTermMonth(course) %}
+  <div class = "termContainer" termMonth = "{{ course['term_month'] }}" termYear = "{{ course['term_year'] }}">
+    <p class = "metaData">{{ course['term_month'] }} | {{ course['term_year'] }}</p>
+    <div class = "classWrapper">
+      <div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
+        {{ dropdownSection({}) }}
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+<div id = "termContainerClone" style = "display: none";>
+  {{ dropdownSectionTermMonth({}) }}
 </div>
 
  </div>
-    </section>
+  </section>
     <footer class = "stickyFooter">
       <p>
         <a href="mailto:team@ucdiscourse.com">Contact</a> |
