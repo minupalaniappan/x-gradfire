@@ -470,6 +470,11 @@ button {
   cursor: pointer; }
 
 /* Footer dropdown */
+.metaData {
+  font-family: Regular;
+  font-size: 13px;
+  color: #808080; }
+
 .delAction {
   text-align: center; }
   .delAction .delBtn {

@@ -1232,9 +1232,6 @@ var DCS = {
     },
     determineTermContainerGivenID: function (id) {
       var course = DCS.course.fetchSectionByID(id);
-      console.log(course['term_month']);
-      console.log(course['term_year']);
-      console.log(window.ADDED_COURSES);
       var termChildren = document.getElementsByClassName("termContainer");
       for (var i = 0; i < termChildren.length; i++) {
         termMonth = termChildren[i].getAttribute("termMonth");
@@ -1255,7 +1252,8 @@ var DCS = {
       termChild.setAttribute("termMonth", termMonth);
       termChild.setAttribute("termYear", year);
       var termSession = window.PRETTY_SESSION_BY_MONTH[termMonth];
-      termChild.getElementsByClassName("metaData")[0].textContent = termSession + " | " + year;
+      termChild.getElementsByClassName("metaData")[0].textContent = termSession + ", " + year;
+      termChild.className = "termStyle";
       termSection.style.display = "block";
       termSection.id = "termContainerCloneDone";
       return (termSection);
@@ -1323,6 +1321,7 @@ var DCS = {
         var containerChildren = container.getElementsByClassName("sectionContainer");
         DCS.course.generateArrayOfAddBtns(containerChildren);
       }
+      DCS.course.delTermSection(this.getAttribute("courseID"));
       DCS.course.delSectionToWindow(parseInt(this.getAttribute("courseID")));
     },
     onLoadDropdown: function() {
@@ -1338,6 +1337,23 @@ var DCS = {
       DCS.course.deleteSectionToDropDown(id1);
       var container = DCS.course.determineTermContainerGivenID(id2);
       DCS.course.addSectionToDropDown(id2, "", container);
+    },
+    delTermSection: function(id) {
+      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
+      var year = course['term_year'];
+      var term = course['term_month'];
+      var containers = document.getElementsByClassName("termStyle");
+      for (var i = 0; i < containers.length; i++) {
+        var thisYear = parseInt(containers[i].getAttribute("termYear"));
+        var thisTerm = parseInt(containers[i].getAttribute("termMonth"));
+        if (term == thisTerm && year == thisYear) {
+          var wrapper = containers[i].getElementsByClassName("classWrapper")[0];
+
+          if($(wrapper).has("div").length == 1) {
+            $(containers[i]).remove();
+          }
+        }
+      }
     },
     addSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
