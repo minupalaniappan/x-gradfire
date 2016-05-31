@@ -1248,13 +1248,14 @@ var DCS = {
       dropdown.appendChild(section);
       return (section.getElementsByClassName("classWrapper")[0]);
     },
-    constructTermSection: function (term, year) {
+    constructTermSection: function (termMonth, year) {
       var termSection = document.getElementById("termContainerClone").cloneNode(true);
       var termSectionsToClear = termSection.getElementsByClassName("dropDownCloneContainer");
       var termChild = termSection.getElementsByClassName("termContainer")[0];
-      termChild.setAttribute("termMonth", term);
+      termChild.setAttribute("termMonth", termMonth);
       termChild.setAttribute("termYear", year);
-      termChild.getElementsByClassName("metaData")[0].textContent = term + " | " + year;
+      var termSession = window.PRETTY_SESSION_BY_MONTH[termMonth];
+      termChild.getElementsByClassName("metaData")[0].textContent = termSession + " | " + year;
       termSection.style.display = "block";
       termSection.id = "termContainerCloneDone";
       return (termSection);

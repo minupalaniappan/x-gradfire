@@ -4,7 +4,7 @@
 {%- include 'header.html' %}
 {% import 'common/schedule.html' as schedule with context %}
   <script type="text/javascript">
-    window.ADDED_COURSES_BY_TERM = {{ added_courses['json'] | safe }};
+    window.ADDED_COURSES_BY_TERM = {{ schedule_added_courses_json | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
     window.TERM = {{ schedule_term|tojson }};

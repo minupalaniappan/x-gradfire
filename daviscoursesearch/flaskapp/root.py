@@ -645,7 +645,7 @@ def schedule(term_year, term_session):
     sections_without_tuple_key = [(term, [(utils.stringify_obj_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
-    context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
+    context['schedule_added_courses_json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
 
