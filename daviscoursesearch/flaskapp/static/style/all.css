@@ -3032,12 +3032,14 @@ a.visit_oasis {
     margin: 0 auto;
     width: 100%; }
     .scheduleWrapper .innerWrapper #totalClasses, .scheduleWrapper .innerWrapper .dropdownForTerm {
-      display: table-cell; }
+      display: table-cell;
+      vertical-align: middle; }
     .scheduleWrapper .innerWrapper #totalClasses {
-      width: 20%; }
+      width: 20%;
+      text-align: right;
+      font-family: LogoRegular; }
     .scheduleWrapper .innerWrapper .dropdownForTerm {
-      width: 80%;
-      text-align: right; }
+      width: 80%; }
 
 #courseList {
   max-width: 800px;

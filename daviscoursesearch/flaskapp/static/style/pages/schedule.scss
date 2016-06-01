@@ -11,13 +11,16 @@
     width: 100%;
     #totalClasses, .dropdownForTerm {
       display: table-cell;
+      vertical-align: middle;
     }
     #totalClasses {
       width: 20%;
+      text-align: right;
+      font-family: LogoRegular;
+      color: #333;
     }
     .dropdownForTerm {
       width: 80%;
-      text-align: right;
     }
   }
 }
