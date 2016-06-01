@@ -8,7 +8,7 @@
 {% set title = request.args.get('q') %}
 {% include 'header.html' %}
 {% import 'common/term_navigation.html' as term_nav with context %}
-{{ term_nav.termNavigation(prev_term_link, next_term_link) }}
+  {{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(term_year='{{ year }}', term_month='{{ month }}')) }}
 	<div id = 'searchContent'>
 		<section id="filterSection">
 			<div id="filters" class="inner">
