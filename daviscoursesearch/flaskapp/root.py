@@ -61,11 +61,14 @@ def auth_required(func):
 
 @app.context_processor
 def template_utility_processor():
-    def url_modify_keys(**kv_pairs):
+    def url_modify_keys(_raw=False, **kv_pairs):
         args = request.args.to_dict()
         for key, value in kv_pairs.items():
             args[key] = value
-        return request.base_url + '?' + urllib.parse.urlencode(args)
+        if _raw:
+            return request.base_url + '?' + '&'.join(['='.join((k, v)) for k, v in args.items()])
+        else:
+            return request.base_url + '?' + urllib.parse.urlencode(args)
     return dict(url_modify_keys=url_modify_keys)
 
 url_modify_keys = template_utility_processor()['url_modify_keys']
@@ -391,6 +394,7 @@ def search():
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
+    context['term_month'] = term_month
 
     if term_year and term_month:
         if (term_year, term_month) < const.MAX_TERM:
