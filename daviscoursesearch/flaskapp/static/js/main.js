@@ -1793,21 +1793,32 @@ var DCS = {
       $(selectDropDown).val(selectDropDown.value);
       selectDropDown.addEventListener("change", DCS.schedule.swapTerm);
     },
-    initTotalClassesAndUnits: function () {
+    initTotalClassesAndUnits: function (term, year) {
       var totalClassesElement = document.getElementById("totalClasses");
       var courses = window.ADDED_COURSES;
-      var totalCourses = _.flatten(courses).filter(function (val) {
-        return (typeof(val) === 'object');
+      var termContained = false;
+      var selectedCatalogue = courses.map(function(arr) {
+        if(arr[0][0] == year && arr[0][1] == term) {
+          termContained = true;
+          return (arr);
+        }
       });
-      var totalCoursesInt = totalCourses.length;
-      var totalUnits = totalCourses.map(function(course) {
-        return course['units_low'];
-      }).reduce( (prev, curr) => prev + curr );
-      totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
+      if(termContained) {
+        var totalCourses = _.flatten(selectedCatalogue).filter(function (val) {
+        return (typeof(val) === 'object');
+        });
+        var totalCoursesInt = totalCourses.length;
+        var totalUnits = totalCourses.map(function(course) {
+          return course['units_low'];
+        }).reduce( (prev, curr) => prev + curr );
+        totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
+      } else {
+        totalClassesElement.textContent = "0 courses, " + "0 units";
+      }
     },
     /*  COME HERE  */
     _init: function() {
-      this.initTotalClassesAndUnits();
+      this.initTotalClassesAndUnits(window.TERM[1], window.TERM[0]);
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
       var calendarList = this.setupScheduleForTerm(window.TERM);
