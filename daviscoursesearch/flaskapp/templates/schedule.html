@@ -8,17 +8,6 @@
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
     window.TERM = {{ schedule_term|tojson }};
-    if(JSON.stringify(window.ADDED_COURSES_BY_TERM) === '{}') {
-        $('#day_table').remove();
-        var textContainer = document.getElementById('schedule_content');
-        var scheduleText = document.getElementsByClassName('header-medium pad');
-        var scheduleTextDetail = document.createElement('p');
-        scheduleText[0].style.className = "defaultText text-medium center_text";
-        scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣';
-        scheduleTextDetail.className = 'text-medium center_text';
-        textContainer.appendChild(scheduleTextDetail);
-        $('.document_wrapper').remove();
-    }
   </script>
   {% import 'common/term_navigation.html' as term_nav with context %}
   {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
