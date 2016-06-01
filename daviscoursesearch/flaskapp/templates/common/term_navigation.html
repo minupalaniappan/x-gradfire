@@ -27,12 +27,16 @@
 {% endmacro %}
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}
-    <select id='toggleContent'>
+    <section id='toggleContent'>
+        <ul>
         {% for term in terms %}
-            {% set session = pretty_sessions[term[1]] %}
-            <option {{ 'class=currentTerm' if term == currentTerm }} value = "{{ urlFormat.format(year=term[0], month=term[1], session=sessions[term[1]]) }}">
-                {{ pretty_sessions[term[1]] }}
-            </option>
+            {% set session = term_session_pretty[term[1]] %}
+            <li {{ 'class=currentTerm' if term == currentTerm }}>
+                <a href="{{ urlFormat.format(year=term[0], session=sessions[term[1]]) }}">
+                    {{ term_session_pretty[term[1]] }}
+                </a>
+            </li>
         {% endfor %}
-    </select>
+        </ul>
+    </section>
 {% endmacro %}

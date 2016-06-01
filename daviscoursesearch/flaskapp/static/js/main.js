@@ -1784,15 +1784,6 @@ var DCS = {
       }
       calendarContainer.appendChild(cloneDay);
     },
-    swapTerm: function () {
-      window.location.href = this.value;
-    },
-    dropDownTermSwitcher: function () {
-      var selectDropDown = document.getElementById("toggleContent");
-      console.log(selectDropDown.value);
-      $(selectDropDown).val(selectDropDown.value);
-      selectDropDown.addEventListener("change", DCS.schedule.swapTerm);
-    },
     initTotalClassesAndUnits: function (term, year) {
       var totalClassesElement = document.getElementById("totalClasses");
       var courses = window.ADDED_COURSES;
