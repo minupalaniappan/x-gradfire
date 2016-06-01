@@ -1789,7 +1789,8 @@ var DCS = {
     },
     dropDownTermSwitcher: function () {
       var selectDropDown = document.getElementById("toggleContent");
-      $(selectDropDown).val(selectDropDown.getAttribute("currentTermURL"));
+      console.log(selectDropDown.value);
+      $(selectDropDown).val(selectDropDown.value);
       selectDropDown.addEventListener("change", DCS.schedule.swapTerm);
     },
     initTotalClassesAndUnits: function () {
