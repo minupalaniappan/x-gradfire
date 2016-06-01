@@ -8,7 +8,11 @@
 {% set title = request.args.get('q') %}
 {% include 'header.html' %}
 {% import 'common/term_navigation.html' as term_nav with context %}
-  {{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
+  <div class = "termContainerResults">
+  	<div class = "termMaxWidth">
+ 		{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
+ 	</div>
+  </div>
 	<div id = 'searchContent'>
 		<section id="filterSection">
 			<div id="filters" class="inner">

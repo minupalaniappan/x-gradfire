@@ -1815,7 +1815,6 @@ var DCS = {
       var calendarList = this.setupScheduleForTerm(window.TERM);
       if(calendarList)
         this.sortAndAppendCalendar(calendarList);
-      this.dropDownTermSwitcher();
     }
   },
   profile: {

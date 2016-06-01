@@ -1050,26 +1050,55 @@ header {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
-#toggleContent {
-  background-color: white;
+.termContainerResults {
+  width: 100%;
   border-bottom: 1px solid #D1D1D1;
+  padding: 10px 0px 10px 0px;
+  position: fixed;
+  background-color: white;
+  text-align: left; }
+  .termContainerResults .termMaxWidth {
+    max-width: 1100px;
+    margin: 0 auto; }
+
+#toggleContent {
   position: relative;
   box-sizing: border-box;
   padding: 15px 0px 15px 0px;
-  text-align: center; }
-  #toggleContent ul {
-    list-style-type: none; }
-    #toggleContent ul li {
+  text-align: left; }
+  #toggleContent .wrapperForTerms {
+    display: table; }
+    #toggleContent .wrapperForTerms .specficTermWrapper, #toggleContent .wrapperForTerms .currentTerm {
       display: inline-block;
-      font-family: Regular; }
-    #toggleContent ul li + li::before {
-      content: " | "; }
-    #toggleContent ul a {
-      color: #5AA3E8; }
-      #toggleContent ul a :visited {
-        color: #5AA3E8; }
-    #toggleContent ul li.currentTerm {
-      font-family: Bold; }
+      padding: 8px 12px 8px 12px;
+      background-color: white;
+      box-sizing: border-box;
+      border: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:nth-child(2n), #toggleContent .wrapperForTerms .currentTerm:nth-child(2n) {
+        border-right: none;
+        border-left: none; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:first-child, #toggleContent .wrapperForTerms .currentTerm:first-child {
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px;
+        border-left: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:first-child.currentTerm, #toggleContent .wrapperForTerms .currentTerm:first-child.currentTerm {
+        border-left: 1px solid #39B499; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:last-child, #toggleContent .wrapperForTerms .currentTerm:last-child {
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px;
+        border-right: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:last-child.currentTerm, #toggleContent .wrapperForTerms .currentTerm:last-child.currentTerm {
+        border-right: 1px solid #39B499; }
+    #toggleContent .wrapperForTerms .currentTerm {
+      background-color: #50E3C2;
+      border-color: #39B499; }
+      #toggleContent .wrapperForTerms .currentTerm a {
+        color: white;
+        font-family: LogoBold; }
+    #toggleContent .wrapperForTerms a {
+      color: #808080;
+      font-family: LogoRegular;
+      font-size: 15px; }
   @media screen and (max-width: 375px) {
     #toggleContent {
       border: none;
@@ -1118,7 +1147,7 @@ header {
   padding: 0 5px; }
   #results_content #searchContent {
     margin: 0 auto;
-    padding-top: 20px;
+    padding-top: 120px;
     display: table;
     width: 100%;
     table-layout: fixed; }
@@ -3002,9 +3031,9 @@ a.visit_oasis {
     .scheduleWrapper .innerWrapper #totalClasses, .scheduleWrapper .innerWrapper .dropdownForTerm {
       display: table-cell; }
     .scheduleWrapper .innerWrapper #totalClasses {
-      width: 70%; }
+      width: 20%; }
     .scheduleWrapper .innerWrapper .dropdownForTerm {
-      width: 30%;
+      width: 80%;
       text-align: right; }
 
 #courseList {
