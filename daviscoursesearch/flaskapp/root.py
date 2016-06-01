@@ -59,12 +59,19 @@ def auth_required(func):
 
     return verify_auth
 
-def url_modify_keys(*kv_pairs):
-    args = request.args.to_dict()
-    for key, value in kv_pairs:
-        args[key] = value
-    return request.base_url + '?' + urllib.parse.urlencode(args)
+@app.context_processor
+def template_utility_processor():
+    def url_modify_keys(_raw=False, **kv_pairs):
+        args = request.args.to_dict()
+        for key, value in kv_pairs.items():
+            args[key] = value
+        if _raw:
+            return request.base_url + '?' + '&'.join(['='.join((k, v)) for k, v in args.items()])
+        else:
+            return request.base_url + '?' + urllib.parse.urlencode(args)
+    return dict(url_modify_keys=url_modify_keys)
 
+url_modify_keys = template_utility_processor()['url_modify_keys']
 def url_toggle_filter(filter_name, default=False):
     args = request.args.to_dict()
     if filter_name in args:
@@ -98,6 +105,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         pass
 
     return {
+            'active_terms': utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
             'added_courses': added_courses,
             'user_meta': user_meta,
             'sessions': const.TERM_SESSION_BY_MONTH,
@@ -386,16 +394,17 @@ def search():
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
+    context['term_month'] = term_month
 
     if term_year and term_month:
         if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
             context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
-            context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
+            context['next_term_link'] = url_modify_keys(term_year=next_term_year, term_month=next_term_month)
         if (term_year, term_month) != const.LOWEST_TERM:
             prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
             context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
-            context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
+            context['prev_term_link'] = url_modify_keys(term_year=prev_term_year, term_month=prev_term_month)
 
 
     return render_template('results.html',
@@ -650,8 +659,7 @@ def schedule(term_year, term_session):
     context['schedule_days'] = const.SCHEDULE_DAYS
 
     return render_template('schedule.html',
-        active_terms=utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
-        term_session_pretty=const.PRETTY_SESSION_BY_MONTH, days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
+        days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
 def sitemap():
