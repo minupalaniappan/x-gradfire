@@ -21,7 +21,7 @@
   background-color: white;
   border-bottom: 1px solid $uc-sub-light;
   position: relative;
-  width: 100%;
+  //width: 100%;
   box-sizing: border-box;
   @extend .clearfix;
   @media screen and (max-width: $narrow-width) {

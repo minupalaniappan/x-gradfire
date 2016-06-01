@@ -1054,7 +1054,6 @@ header {
   background-color: white;
   border-bottom: 1px solid #D1D1D1;
   position: relative;
-  width: 100%;
   box-sizing: border-box;
   padding: 15px 0px 15px 0px;
   text-align: center; }
@@ -2991,6 +2990,26 @@ a.visit_oasis {
   display: inline;
   color: #5AA3E8;
   font-family: Semibold; }
+
+.scheduleWrapper {
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid black; }
+  .scheduleWrapper .innerWrapper {
+    display: table;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%; }
+    .scheduleWrapper .innerWrapper #totalClasses, .scheduleWrapper .innerWrapper .dropdownForTerm {
+      display: table-cell; }
+    .scheduleWrapper .innerWrapper #totalClasses {
+      width: 70%; }
+    .scheduleWrapper .innerWrapper .dropdownForTerm {
+      width: 30%;
+      text-align: right; }
+
+#courseList {
+  max-width: 800px;
+  margin: 0 auto; }
 
 /* Portrait and Landscape */
 /* Portrait */
