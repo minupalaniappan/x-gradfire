@@ -1232,9 +1232,6 @@ var DCS = {
     },
     determineTermContainerGivenID: function (id) {
       var course = DCS.course.fetchSectionByID(id);
-      console.log(course['term_month']);
-      console.log(course['term_year']);
-      console.log(window.ADDED_COURSES);
       var termChildren = document.getElementsByClassName("termContainer");
       for (var i = 0; i < termChildren.length; i++) {
         termMonth = termChildren[i].getAttribute("termMonth");
@@ -1255,7 +1252,8 @@ var DCS = {
       termChild.setAttribute("termMonth", termMonth);
       termChild.setAttribute("termYear", year);
       var termSession = window.PRETTY_SESSION_BY_MONTH[termMonth];
-      termChild.getElementsByClassName("metaData")[0].textContent = termSession + " | " + year;
+      termChild.getElementsByClassName("metaData")[0].textContent = termSession + ", " + year;
+      termChild.className = "termStyle";
       termSection.style.display = "block";
       termSection.id = "termContainerCloneDone";
       return (termSection);
@@ -1323,6 +1321,7 @@ var DCS = {
         var containerChildren = container.getElementsByClassName("sectionContainer");
         DCS.course.generateArrayOfAddBtns(containerChildren);
       }
+      DCS.course.delTermSection(this.getAttribute("courseID"));
       DCS.course.delSectionToWindow(parseInt(this.getAttribute("courseID")));
     },
     onLoadDropdown: function() {
@@ -1338,6 +1337,23 @@ var DCS = {
       DCS.course.deleteSectionToDropDown(id1);
       var container = DCS.course.determineTermContainerGivenID(id2);
       DCS.course.addSectionToDropDown(id2, "", container);
+    },
+    delTermSection: function(id) {
+      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
+      var year = course['term_year'];
+      var term = course['term_month'];
+      var containers = document.getElementsByClassName("termStyle");
+      for (var i = 0; i < containers.length; i++) {
+        var thisYear = parseInt(containers[i].getAttribute("termYear"));
+        var thisTerm = parseInt(containers[i].getAttribute("termMonth"));
+        if (term == thisTerm && year == thisYear) {
+          var wrapper = containers[i].getElementsByClassName("classWrapper")[0];
+
+          if($(wrapper).has("div").length == 1) {
+            $(containers[i]).remove();
+          }
+        }
+      }
     },
     addSectionToWindow: function(id) {
       var course = DCS.course.fetchSectionByID(id);
@@ -1713,7 +1729,8 @@ var DCS = {
             'number': DCS.schedule.added_sections[i]['number'],
             'title': DCS.schedule.added_sections[i]['title'],
             'url': DCS.schedule.added_sections[i]['url'],
-            'section': DCS.schedule.added_sections[i]['section']
+            'section': DCS.schedule.added_sections[i]['section'],
+            'id': DCS.schedule.added_sections[i]['id']
           });
         }
       }
@@ -1737,59 +1754,43 @@ var DCS = {
         'F': 'Friday',
       }
       var calendarContainer = document.getElementById('courseList');
-      var dayContainer = document.createElement('div');
-      var dayText = document.createElement('p');
-      dayText.textContent = dayMap[day];
-      dayContainer.className = 'dayContainer';
-      dayContainer.appendChild(dayText);
-      calendarContainer.appendChild(dayContainer);
-
+      var cloneDay = document.getElementById("dayClone").cloneNode(true);
+      var cloneDayContainer = cloneDay.getElementsByClassName("dayNode")[0];
+      cloneDayContainer.setAttribute("day", day);
+      cloneDayContainer.getElementsByClassName("dayText")[0].textContent = dayMap[day];
+      cloneDay.style.display = "block";
+      cloneDay.id = "dayCloneCloned";
       for (var i = 0; i < calendarItem.length; i++) {
         var course = DCS.schedule.findCourseForMeeting(calendarItem[i]);
-        var eventContainer = document.createElement('div');
-        var eventDetails = document.createElement('div');
-        var eventTimeSpan = document.createElement('div');
-        eventContainer.className = 'classContainer';
-        eventDetails.className = 'classContent';
-        eventTimeSpan.className = 'classTime';
-
-        var courseContentContainer = document.createElement('div');
-        var courseTitle = document.createElement('p');
-        var courseCode = document.createElement('a');
-        var courseSection = document.createElement('p');
+        var courseClone = document.getElementById("courseClone").cloneNode(true);
+        var courseCloneContainer = courseClone.getElementsByClassName("courseNode")[0];
+        courseCloneContainer.setAttribute("courseID", course['id']);
+        var courseLink = courseCloneContainer.getElementsByClassName("courseLink")[0];
+        var courseTitle = courseCloneContainer.getElementsByClassName("courseTitle")[0];
+        var courseSection = courseCloneContainer.getElementsByClassName("courseSection")[0];
+        var courseLocation = courseCloneContainer.getElementsByClassName("courseLocation")[0];
+        var courseType = courseCloneContainer.getElementsByClassName("courseType")[0];
+        var courseTime = courseCloneContainer.getElementsByClassName("courseTime")[0];
+        courseLink.href = course['url'];
+        courseLink.textContent = course['subject'] + ", " + course['number'];
         courseTitle.textContent = course['title'];
-        courseTitle.className = 'courseTitle';
-        courseCode.textContent = course['subject'] + " " + course['number'];
-        courseCode.className = 'courseCode';
-        courseCode.href = course['url'];
-        courseSection.textContent = "(" + course['section'] + ")";
-        courseSection.className = 'courseSection';
-        courseContentContainer.appendChild(courseCode);
-        courseContentContainer.appendChild(courseSection);
-        courseContentContainer.appendChild(courseTitle);
-
-        var courseEventDetails = document.createElement('div');
-        var courseLocation = document.createElement('p');
-        var courseType = document.createElement('p');
+        courseSection.textContent = course['section'];
         courseLocation.textContent = "Location: " + calendarItem[i]['location'];
-        courseLocation.className = 'courseLocation';
         courseType.textContent = "Meeting: " + calendarItem[i]['type'];
-        courseType.className = 'courseType';
-        courseEventDetails.appendChild(courseLocation);
-        courseEventDetails.appendChild(courseType);
-
-        var courseTime = document.createElement('p');
         courseTime.textContent = calendarItem[i]['start_time'] + " - " + calendarItem[i]['end_time'];
-        courseTime.className = 'courseTime';
-
-        eventDetails.appendChild(courseContentContainer);
-        eventDetails.appendChild(courseEventDetails);
-        eventTimeSpan.appendChild(courseTime);
-
-        eventContainer.appendChild(eventDetails);
-        eventContainer.appendChild(eventTimeSpan);
-        calendarContainer.appendChild(eventContainer);
+        courseClone.style.display = "block";
+        cloneDayContainer.appendChild(courseClone);
+        courseClone.id = "courseCloned";
       }
+      calendarContainer.appendChild(cloneDay);
+    },
+    swapTerm: function () {
+      window.location.href = this.value;
+    },
+    dropDownTermSwitcher: function () {
+      var selectDropDown = document.getElementById("toggleContent");
+      $(selectDropDown).val(selectDropDown.getAttribute("currentTermURL"));
+      selectDropDown.addEventListener("change", DCS.schedule.swapTerm);
     },
     /*  COME HERE  */
     _init: function() {
@@ -1798,6 +1799,7 @@ var DCS = {
       var calendarList = this.setupScheduleForTerm(window.TERM);
       if(calendarList)
         this.sortAndAppendCalendar(calendarList);
+      this.dropDownTermSwitcher();
     }
   },
   profile: {
