@@ -1807,6 +1807,14 @@ var DCS = {
         calendarContainer.appendChild(eventContainer);
       }
     },
+    swapTerm: function () {
+      window.location.href = this.value;
+    },
+    dropDownTermSwitcher: function () {
+      var selectDropDown = document.getElementById("toggleContent");
+      $(selectDropDown).val(selectDropDown.getAttribute("currentTermURL"));
+      selectDropDown.addEventListener("change", DCS.schedule.swapTerm);
+    },
     /*  COME HERE  */
     _init: function() {
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
@@ -1814,6 +1822,7 @@ var DCS = {
       var calendarList = this.setupScheduleForTerm(window.TERM);
       if(calendarList)
         this.sortAndAppendCalendar(calendarList);
+      this.dropDownTermSwitcher();
     }
   },
   profile: {
