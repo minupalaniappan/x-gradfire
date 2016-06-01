@@ -11,7 +11,29 @@
   </script>
   {% import 'common/term_navigation.html' as term_nav with context %}
   {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
+{% macro scheduleBlock(day) %}
+  <div day = "{{ day }}" class = "dayNode">
+    <p class = "dayText">{{ day }}</p>
+  </div>
+{% endmacro %}
+{% macro courseBlock(course) %}
+  <div courseID = "{{ course['id'] }}" class = "courseNode">
+    <a href = "course['url']" class = "courseLink">{{ course['subject'], course['number'] }}</a>
+    <p class = "courseTitle">{{ course['title'] }}</p>
+    <p class = "courseSection">{{ course['section'] }}</p>
+    <p class = "courseLocation"></p>
+    <p class = "courseType"></p>
+    <p class = "courseTime"></p>
+  </div>
+{% endmacro %}
 <div id = "courseList">
-
 </div>
+<div style = "display: none" id = "dayClone">
+  {{ scheduleBlock({}) }}
+</div>
+<div style = "display: none" id = "courseClone">
+  {{ courseBlock({}) }}
+</div>
+
+
 {% include 'footer.html' %}
