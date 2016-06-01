@@ -21,17 +21,28 @@
   </div>
 {% macro scheduleBlock(day) %}
   <div day = "{{ day }}" class = "dayNode">
-    <p class = "dayText">{{ day }}</p>
+    <div class = "dayNodeContainer">
+      <p class = "dayText">{{ day }}</p>
+      <p class = "classCount">2 classes</p>
+    </div>
   </div>
 {% endmacro %}
 {% macro courseBlock(course) %}
   <div courseID = "{{ course['id'] }}" class = "courseNode">
-    <a href = "course['url']" class = "courseLink">{{ course['subject'], course['number'] }}</a>
+    <a href = "course['url']" class = "courseLink">{{ course['subject'] }} {{ course['number'] }}</a>
     <p class = "courseTitle">{{ course['title'] }}</p>
     <p class = "courseSection">{{ course['section'] }}</p>
-    <p class = "courseLocation"></p>
-    <p class = "courseType"></p>
-    <p class = "courseTime"></p>
+    <div class = "metaDataSection">
+      <p class = "courseType"></p>
+      <div>
+        <img src="{{ url_for('static', filename = 'imgs/pin.png') }}">
+        <p class = "courseLocation"></p>
+      </div>
+      <div>
+        <img src="{{ url_for('static', filename = 'imgs/time.png') }}">
+        <p class = "courseTime"></p>
+      </div>
+    </div>
   </div>
 {% endmacro %}
 <div id = "courseList">

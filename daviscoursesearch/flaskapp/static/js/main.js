@@ -1767,15 +1767,13 @@ var DCS = {
         courseCloneContainer.setAttribute("courseID", course['id']);
         var courseLink = courseCloneContainer.getElementsByClassName("courseLink")[0];
         var courseTitle = courseCloneContainer.getElementsByClassName("courseTitle")[0];
-        var courseSection = courseCloneContainer.getElementsByClassName("courseSection")[0];
         var courseLocation = courseCloneContainer.getElementsByClassName("courseLocation")[0];
         var courseType = courseCloneContainer.getElementsByClassName("courseType")[0];
         var courseTime = courseCloneContainer.getElementsByClassName("courseTime")[0];
         courseLink.href = course['url'];
-        courseLink.textContent = course['subject'] + ", " + course['number'];
+        courseLink.textContent = course['subject'] + course['number'] + "  " + course['section'];
         courseTitle.textContent = course['title'];
-        courseSection.textContent = course['section'];
-        courseLocation.textContent = "Location: " + calendarItem[i]['location'];
+        courseLocation.textContent = calendarItem[i]['location'];
         courseType.textContent = "Meeting: " + calendarItem[i]['type'];
         courseTime.textContent = calendarItem[i]['start_time'] + " - " + calendarItem[i]['end_time'];
         courseClone.style.display = "block";

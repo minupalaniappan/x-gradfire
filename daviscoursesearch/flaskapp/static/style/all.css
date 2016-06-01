@@ -3022,7 +3022,10 @@ a.visit_oasis {
 
 .scheduleWrapper {
   padding: 10px 0px 10px 0px;
-  border-bottom: 1px solid black; }
+  border-bottom: 1px solid #D1D1D1;
+  position: fixed;
+  width: 100%;
+  background-color: white; }
   .scheduleWrapper .innerWrapper {
     display: table;
     max-width: 800px;
@@ -3038,7 +3041,52 @@ a.visit_oasis {
 
 #courseList {
   max-width: 800px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  padding-top: 100px;
+  padding-bottom: 50px; }
+  #courseList .dayNodeContainer {
+    display: table;
+    width: 100%;
+    max-width: 800px;
+    padding: 15px 0px 15px 0px;
+    border-bottom: 1px solid #D1D1D1; }
+    #courseList .dayNodeContainer .dayText {
+      display: table-cell;
+      width: 80%;
+      text-align: left;
+      font-family: Semibold;
+      color: #333;
+      font-size: 20px; }
+    #courseList .dayNodeContainer .classCount {
+      display: table-cell;
+      width: 20%;
+      text-align: right;
+      font-family: Regular;
+      color: #808080;
+      font-size: 15px; }
+  #courseList .dayNode .courseNode {
+    padding: 8px 0px 8px 0px; }
+    #courseList .dayNode .courseNode .courseLink {
+      font-family: Semibold;
+      font-size: 18px;
+      text-decoration: underline;
+      color: #5AA3E8; }
+    #courseList .dayNode .courseNode .courseTitle {
+      font-family: Regular;
+      font-size: 14px;
+      color: #D1D1D1;
+      padding: 3px 0px 6px 0px; }
+    #courseList .dayNode .courseNode .metaDataSection {
+      display: inline-block; }
+      #courseList .dayNode .courseNode .metaDataSection img, #courseList .dayNode .courseNode .metaDataSection p, #courseList .dayNode .courseNode .metaDataSection div {
+        display: inline-block;
+        vertical-align: middle; }
+      #courseList .dayNode .courseNode .metaDataSection p {
+        font-family: Regular;
+        font-size: 14px;
+        color: #333; }
+      #courseList .dayNode .courseNode .metaDataSection img {
+        width: 10px; }
 
 /* Portrait and Landscape */
 /* Portrait */

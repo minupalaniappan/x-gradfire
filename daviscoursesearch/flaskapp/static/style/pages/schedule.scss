@@ -1,6 +1,9 @@
 .scheduleWrapper {
   padding: 10px 0px 10px 0px;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid $uc-sub-light;
+  position: fixed;
+  width: 100%;
+  background-color: white;
   .innerWrapper {
     display: table;
     max-width: 800px;
@@ -21,6 +24,63 @@
 #courseList {
   max-width: 800px;
   margin: 0 auto;
+  padding-top: 100px;
+  padding-bottom: 50px;
+  .dayNodeContainer {
+    display: table;
+    width: 100%;
+    max-width: 800px;
+    padding: 15px 0px 15px 0px;
+    border-bottom: 1px solid $uc-sub-light;
+    .dayText {
+      display: table-cell;
+      width: 80%;
+      text-align: left;
+      font-family: Semibold;
+      color: #333;
+      font-size: 20px;
+    }
+    .classCount {
+      display: table-cell;
+      width: 20%;
+      text-align: right;
+      font-family: Regular;
+      color: $uc-gray;
+      font-size: 15px;
+    }
+  }
+  .dayNode {
+    .courseNode {
+      padding: 8px 0px 8px 0px;
+      .courseLink {
+        font-family: Semibold;
+        font-size: 18px;
+        text-decoration: underline;
+        color: $uc-blue;
+      }
+      .courseTitle {
+        font-family: Regular;
+        font-size: 14px;
+        color: $uc-sub-light;
+        padding: 3px 0px 6px 0px;
+      }
+      .metaDataSection {
+        display: inline-block;
+        img, p, div {
+          display: inline-block;
+          vertical-align: middle;
+        }
+        p {
+          font-family: Regular;
+          font-size: 14px;
+          color: #333;
+        }
+        img {
+          width: 10px;
+        }
+      }
+    }
+  }
 }
 
 /* Portrait and Landscape */
