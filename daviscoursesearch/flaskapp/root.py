@@ -98,6 +98,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         pass
 
     return {
+            'active_terms': utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
             'added_courses': added_courses,
             'user_meta': user_meta,
             'sessions': const.TERM_SESSION_BY_MONTH,
@@ -650,7 +651,6 @@ def schedule(term_year, term_session):
     context['schedule_days'] = const.SCHEDULE_DAYS
 
     return render_template('schedule.html',
-        active_terms=utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
         term_session_pretty=const.PRETTY_SESSION_BY_MONTH, days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
