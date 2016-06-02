@@ -1098,7 +1098,7 @@ header {
     #toggleContent .wrapperForTerms a {
       color: #808080;
       font-family: LogoRegular;
-      font-size: 15px; }
+      font-size: 13px; }
   @media screen and (max-width: 375px) {
     #toggleContent {
       border: none;
@@ -3028,21 +3028,19 @@ a.visit_oasis {
   background-color: white; }
   .scheduleWrapper .innerWrapper {
     display: table;
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto;
     width: 100%; }
     .scheduleWrapper .innerWrapper #totalClasses, .scheduleWrapper .innerWrapper .dropdownForTerm {
-      display: table-cell;
+      display: block;
       vertical-align: middle; }
     .scheduleWrapper .innerWrapper #totalClasses {
-      width: 20%;
-      text-align: right;
-      font-family: LogoRegular; }
-    .scheduleWrapper .innerWrapper .dropdownForTerm {
-      width: 80%; }
+      text-align: left;
+      font-family: LogoRegular;
+      color: #333; }
 
 #courseList {
-  max-width: 800px;
+  max-width: 600px;
   margin: 0 auto;
   padding-top: 100px;
   padding-bottom: 50px; }
@@ -3088,7 +3086,7 @@ a.visit_oasis {
         font-size: 14px;
         color: #333; }
       #courseList .dayNode .courseNode .metaDataSection img {
-        width: 10px; }
+        height: 15px; }
 
 /* Portrait and Landscape */
 /* Portrait */

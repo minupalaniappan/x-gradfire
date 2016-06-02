@@ -23,7 +23,7 @@
   <div day = "{{ day }}" class = "dayNode">
     <div class = "dayNodeContainer">
       <p class = "dayText">{{ day }}</p>
-      <p class = "classCount">2 classes</p>
+      <p class = "classCount"></p>
     </div>
   </div>
 {% endmacro %}
@@ -33,7 +33,9 @@
     <p class = "courseTitle">{{ course['title'] }}</p>
     <p class = "courseSection">{{ course['section'] }}</p>
     <div class = "metaDataSection">
-      <p class = "courseType"></p>
+      <div>
+        <p class = "courseType"></p>
+      </div>
       <div>
         <img src="{{ url_for('static', filename = 'imgs/pin.png') }}">
         <p class = "courseLocation"></p>
