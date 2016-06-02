@@ -1672,47 +1672,39 @@ var DCS = {
   schedule: {
     setupScheduleForTerm: function(term) {
       var term_code = DCS.common.termCodeFromArr(term);
-
-      var sections = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
+      var sectionsByTerm = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
         return courses_by_term[0] == term_code;
       });
-      if(!sections) {
+      if(!sectionsByTerm) {
         return;
       }
-      sections = sections[1];
-      var courseList = document.getElementById('courseList');
+      DCS.schedule.added_sections = sectionsByTerm[1]; // 1th element is list of sections, 0th is term
+    },
+    groupSectionMeetingsByDay: function() {
       var meetingsList = [];
-      DCS.schedule.added_sections = sections;
-      for (var i = 0; i < DCS.schedule.added_sections.length; i++) {
-        var course = DCS.schedule.added_sections[i];
-        course['meetings'].forEach(fetchContent);
-        function fetchContent(item) {
-          meetingsList.push(item);
-        }
+      // should be called after setupSchedule to have DCS.schedule.added_sections populated
+      DCS.schedule.added_sections.forEach(function(section) {
+        section['meetings'].forEach(function(item) {
+            meetingsList.push(item);
+        });
+      });
+
+      var meetingsDayExpanded = [];
+      // Expand meetings out to multiple objects with added 'day' key for grouping.
+      meetingsList.forEach(function(meeting) {
+        meeting.days.forEach(function(day) {
+          var meetingForDay = Object.assign({}, meeting);
+          delete meetingForDay['days'];
+          meetingForDay['day'] = day;
+          meetingsDayExpanded.push(meetingForDay);
+        });
+      });
+      var meetingsByDay = _.groupBy(meetingsDayExpanded, 'day');
+
+      for (day in meetingsByDay) {
+        meetingsByDay[day] = _.sortBy(meetingsByDay[day], 'start_time_minutes');
       }
-      var newMeetingsList = _.indexBy(meetingsList, 'days');
-      for (dayGroup in newMeetingsList) {
-        var tempObj = newMeetingsList[dayGroup];
-        newMeetingsList[dayGroup] = [];
-        newMeetingsList[dayGroup].push(tempObj);
-      }
-      for (dayGroup in newMeetingsList) {
-        if(dayGroup.length > 1) {
-          for (var p = 0; p < newMeetingsList[dayGroup].length; p++) {
-            for (var z = 0; z < newMeetingsList[dayGroup][p]['days'].length; z++) {
-              if(!newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]]) {
-                newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]] = [];
-              }
-              newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]].push(newMeetingsList[dayGroup][p]);
-            }
-          }
-          delete newMeetingsList[dayGroup];
-        }
-      }
-      for (dayGroup in newMeetingsList) {
-        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], 'start_time_minutes');
-      }
-      return (newMeetingsList);
+      return (meetingsByDay);
     },
     findCourseForMeeting: function(meeting) {
       for (var i = 0; i <DCS.schedule.added_sections.length; i++) {
@@ -1850,9 +1842,10 @@ var DCS = {
       this.initTotalClassesAndUnits(window.TERM[1], window.TERM[0]);
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
-      var calendarList = this.setupScheduleForTerm(window.TERM);
-      if(calendarList)
-        this.sortAndAppendCalendar(calendarList);
+      this.setupScheduleForTerm(window.TERM);
+      var sectionsByDay = this.groupSectionMeetingsByDay();
+      if(sectionsByDay)
+        this.sortAndAppendCalendar(sectionsByDay);
     }
   },
   profile: {
