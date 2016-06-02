@@ -1097,13 +1097,14 @@
       border: 1px solid #919191;
     }
     .deleteBtn {
-      @extend .upvoteButton;
-      background: #FFDBDB;
-      color: #F55F5F;
-      border: 1px solid #FA3939;
-      width: 110px;
-      padding: 7px 0px 7px 0px;
+      font-family: Regular;
+      color: $uc-sub-light;
+      text-decoration: underline;
       font-size: 14px;
+      color: #333;
+    }
+    .deleteBtn:hover {
+      cursor: pointer;
     }
     #responseDelete {
       @extend .deleteBtn;

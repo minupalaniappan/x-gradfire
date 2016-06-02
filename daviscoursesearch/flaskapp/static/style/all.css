@@ -2129,7 +2129,7 @@ header {
             line-height: normal;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0; }
-    #discourseContainer #discourseWrapper .upvoteButton, #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
+    #discourseContainer #discourseWrapper .upvoteButton {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -2159,12 +2159,13 @@ header {
       color: #919191;
       border: 1px solid #919191; }
     #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
-      background: #FFDBDB;
-      color: #F55F5F;
-      border: 1px solid #FA3939;
-      width: 110px;
-      padding: 7px 0px 7px 0px;
-      font-size: 14px; }
+      font-family: Regular;
+      color: #D1D1D1;
+      text-decoration: underline;
+      font-size: 14px;
+      color: #333; }
+    #discourseContainer #discourseWrapper .deleteBtn:hover, #discourseContainer #discourseWrapper #responseDelete:hover {
+      cursor: pointer; }
     #discourseContainer #discourseWrapper #responseDelete {
       width: 80px;
       font-size: 11px;
@@ -2494,6 +2495,15 @@ header {
       vertical-align: text-top;
       width: 33.3%;
       min-height: 200px; }
+      @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 375px) and (max-device-width: 667px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 320px) and (max-device-width: 568px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
       #progress_card .area_container .area_card canvas {
         max-height: 200px;
         max-width: 200px;
