@@ -1759,6 +1759,7 @@ var DCS = {
       cloneDayContainer.setAttribute("day", day);
       cloneDayContainer.getElementsByClassName("dayText")[0].textContent = dayMap[day];
       cloneDayContainer.getElementsByClassName("classCount")[0].textContent = calendarItem.length + " classes";
+      cloneDayContainer.getElementsByClassName("classCount")[0].setAttribute("courses", calendarItem.length);
       cloneDay.style.display = "block";
       cloneDay.id = "dayCloneCloned";
       for (var i = 0; i < calendarItem.length; i++) {
@@ -1796,7 +1797,7 @@ var DCS = {
       });
       if(termContained) {
         var totalCourses = _.flatten(selectedCatalogue).filter(function (val) {
-        return (typeof(val) === 'object');
+          return (typeof(val) === 'object');
         });
         var totalCoursesInt = totalCourses.length;
         var totalUnits = totalCourses.map(function(course) {
@@ -1836,10 +1837,14 @@ var DCS = {
       var chosenDay = $(days).filter(function () {
         return (this.getAttribute("day") === day);
       })
-      var currentClassLength = parseInt(chosenDay.getElementsByClassName("classCount")[0].textContent);
+      var currentClassLength = parseInt(chosenDay[0].getElementsByClassName("classCount")[0].getAttribute("courses"));
       currentClassLength--;
-      chosenDay.getElementsByClassName("classCount")[0].textContent = currentClassLength;
-    }
+      chosenDay[0].getElementsByClassName("classCount")[0].setAttribute("courses", currentClassLength);
+      chosenDay[0].getElementsByClassName("classCount")[0].textContent = currentClassLength + "  classes";
+      if (!currentClassLength) {
+        $(chosenDay[0]).remove();
+      }
+    },
     /*  COME HERE  */
     _init: function() {
       this.initTotalClassesAndUnits(window.TERM[1], window.TERM[0]);
