@@ -2101,9 +2101,27 @@ var DCS = {
           options: chartOptions
       });
     },
+    fetchRelevantQuestions: function () {
+      var container = document.getElementById("answerQuestions");
+      var majorClasses = window.MAJOR_PROGRESS;
+      var mClasses = [];
+      for (key in majorClasses){
+        var major = window.USER_META['majors'].filter(function(major_option) {
+          return major_option['id'] == key;
+        })[0];
+        var majorProgress = window.MAJOR_PROGRESS[key];
+        mClasses.push(majorProgress['courses']);
+      }
+      var geClasses = window.GE_PROGRESS;
+      for (var i = 0; i < geClasses.length; i++) {
+        mClasses.push(geClasses[i][1]['courses']);
+      }
+      console.log(mClasses);
+    },
     _init: function() {
       this.showMajorProgress();
       this.showGeProgress();
+      this.fetchRelevantQuestions();
     }
   },
   transcript_upload: {
