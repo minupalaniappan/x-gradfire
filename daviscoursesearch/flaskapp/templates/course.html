@@ -300,19 +300,33 @@
 </div>
 <div id="discourseContainer">
   <div id = "discourseWrapper">
-    <div id = "askContainer">
-    {% if user_meta %}
-      <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
-      <button class = "questionSubmit" id = "questionPrompt">Ask</button>
-    {% else %}
-      <div style = "width: 100%; text-align: center">
-        <a href="/signup?ref=qna_q">
-          <button class="text-medium" id = "signupButtonComments">
-            Sign up to ask a question
-          </button>
-        </a>
+    <div class = "responseWrapper">
+      <div id = "askContainer">
+      {% if user_meta %}
+        <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
+        <button class = "questionSubmit" id = "questionPrompt">Ask</button>
+      {% else %}
+        <div style = "width: 100%; text-align: center">
+          <a href="/signup?ref=qna_q">
+            <button class="text-medium" id = "signupButtonComments">
+              Sign up to ask a question
+            </button>
+          </a>
+        </div>
+      {% endif %}
       </div>
-    {% endif %}
+    </div>
+    <div class = "responsePool">
+      {% if not course['questions'] %}
+        <div class = "chatdialogue">
+          <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
+          <p>Ask a question to start a conversation</p>
+        </div>
+      {% else %}
+        {% for question in course['questions'] %}
+          {{ questionBox(question) }}
+        {% endfor %}
+      {% endif %}
     </div>
     <div id="questionTemplate" style="display: none">
       {{ questionBox({}) }}
@@ -320,16 +334,6 @@
     <div id="answerTemplate" style="display: none">
       {{ answerBox({}) }}
     </div>
-    {% if not course['questions'] %}
-      <div class = "chatdialogue">
-        <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
-        <p>Ask a question to start a conversation</p>
-      </div>
-    {% else %}
-      {% for question in course['questions'] %}
-        {{ questionBox(question) }}
-      {% endfor %}
-    {% endif %}
   </div>
 </div>
 

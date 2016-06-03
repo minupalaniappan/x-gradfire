@@ -1845,11 +1845,20 @@ header {
 #discourseContainer {
   width: 100%;
   background-color: white;
-  display: table; }
+  margin: 0 auto; }
   #discourseContainer #discourseWrapper {
     box-sizing: border;
-    display: table-cell;
-    border-right: 1px solid #EBEBEB; }
+    display: table;
+    width: 100%;
+    margin: 0 auto; }
+    #discourseContainer #discourseWrapper .responseWrapper, #discourseContainer #discourseWrapper .responsePool {
+      display: table-cell; }
+    #discourseContainer #discourseWrapper .responseWrapper {
+      width: 30%;
+      padding-left: 20px; }
+    #discourseContainer #discourseWrapper .responsePool {
+      width: 70%;
+      padding-right: 40px; }
     @media screen and (max-width: 850px) {
       #discourseContainer #discourseWrapper {
         display: block; } }
@@ -1863,10 +1872,7 @@ header {
       font-family: Semibold; }
     #discourseContainer #discourseWrapper #askContainer {
       margin: 0 auto;
-      padding: 10px 0px 10px 0px;
-      border-bottom: 1px solid #EBEBEB;
-      display: table;
-      min-width: 700px; }
+      padding: 10px 0px 10px 0px; }
       @media screen and (max-width: 850px) {
         #discourseContainer #discourseWrapper #askContainer {
           min-width: initial;
@@ -1937,7 +1943,6 @@ header {
         padding: 40px 0px 0px 0px; }
     #discourseContainer #discourseWrapper .qabox {
       margin: 0 auto;
-      max-width: 700px;
       padding-bottom: 10px; }
       @media screen and (max-width: 850px) {
         #discourseContainer #discourseWrapper .qabox {
