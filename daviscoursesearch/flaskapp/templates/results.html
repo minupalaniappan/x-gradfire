@@ -17,11 +17,11 @@
 		<section id="filterSection">
 			<div id="filters" class="inner">
 				<div>
-					<p class = "header-medium">Filters</p>
+					<p class = "header-medium titleResult">Filters</p>
 					{% if user_meta %}
 							<div class='filter'>
 								{{ filter_checkbox('pslz_prereq') }}
-								<a href="{{ url_toggle_filter('pslz_prereq') }}" class = "text-medium">Classes I Can Take (*)</a>
+								<a href="{{ url_toggle_filter('pslz_prereq') }}" class = "text-medium">Classes I Can Take </a>
 							</div>
 							<div class='filter'>
 								{{ filter_checkbox('pslz_major') }}
@@ -55,7 +55,7 @@
 				</div>
 				{% if courses_ge_areas %}
 					<div id="results_ge_areas">
-							<p class = "header-medium">GE Areas</p>
+							<p class = "header-medium titleResult">GE Areas</p>
 						<ul>
 							{% for area, completed in courses_ge_areas %}
 								{% set code = ge_codes_by_area[area] %}

@@ -1145,6 +1145,8 @@ header {
 
 #results_content {
   padding: 0 5px; }
+  #results_content .titleResult {
+    padding: 8px 0px 8px 0px; }
   #results_content #searchContent {
     margin: 0 auto;
     padding-top: 120px;
@@ -1177,7 +1179,7 @@ header {
           #results_content #searchContent #filters > div {
             float: left; } }
       #results_content #searchContent #filters .filter {
-        padding: 3px 0px 3px 0px; }
+        padding: 6px 0px 6px 0px; }
         #results_content #searchContent #filters .filter .text-medium {
           font-size: 15px;
           color: #6E6E6E; }
@@ -1185,7 +1187,7 @@ header {
         padding-top: 10px; }
         #results_content #searchContent #filters ul li {
           /* push */
-          padding: 2px 0px 2px 0px; }
+          padding: 6px 0px 6px 0px; }
           @media screen and (max-width: 375px) {
             #results_content #searchContent #filters ul li {
               overflow: hidden; } }

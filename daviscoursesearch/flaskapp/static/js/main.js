@@ -1232,7 +1232,7 @@ var DCS = {
     },
     determineTermContainerGivenID: function (id) {
       var course = DCS.course.fetchSectionByID(id);
-      var termChildren = document.getElementsByClassName("termContainer");
+      var termChildren = document.getElementsByClassName("termStyle");
       for (var i = 0; i < termChildren.length; i++) {
         termMonth = termChildren[i].getAttribute("termMonth");
         termYear = termChildren[i].getAttribute("termYear");
@@ -1348,8 +1348,7 @@ var DCS = {
         var thisTerm = parseInt(containers[i].getAttribute("termMonth"));
         if (term == thisTerm && year == thisYear) {
           var wrapper = containers[i].getElementsByClassName("classWrapper")[0];
-
-          if($(wrapper).has("div").length == 1) {
+          if(wrapper.children.length == 1) {
             $(containers[i]).remove();
           }
         }
@@ -1473,13 +1472,18 @@ var DCS = {
       if(courseInQuestion) {
         var typeQuestion = courseInQuestion['subject'];
         var numberQuestion = courseInQuestion['number'];
+        var monthQuestion = courseInQuestion['term_month'];
+        var yearQuestion = courseInQuestion['term_year'];
         var courses = window.ADDED_COURSES;
         for (var i = 0; i < courses.length; i++) {
           for (var p = 0; p < courses[i][1].length; p++) {
             var course = courses[i][1][p];
             var type = course['subject'];
             var number = course['number'];
-            if((typeQuestion === type) && (numberQuestion == number)) {
+            var month = course['term_month'];
+            var year = course['term_year'];
+            if((typeQuestion === type) && (numberQuestion == number)
+              && (monthQuestion == month) && (yearQuestion == year)) {
               return (true);
             }
           }
@@ -1778,6 +1782,8 @@ var DCS = {
     },
     initTotalClassesAndUnits: function (term, year) {
       var totalClassesElement = document.getElementById("totalClasses");
+      totalClassesElement.setAttribute("term", term);
+      totalClassesElement.setAttribute("year", year);
       var courses = window.ADDED_COURSES;
       var termContained = false;
       var selectedCatalogue = courses.map(function(arr) {
@@ -1799,13 +1805,13 @@ var DCS = {
             total += this;
         });
         totalUnits = total;
-        totalClasses.setAttribute("classesLength", totalCoursesInt);
-        totalClasses.setAttribute("totalUnits", totalUnits);
+        totalClassesElement.setAttribute("classesLength", totalCoursesInt);
+        totalClassesElement.setAttribute("totalUnits", totalUnits);
         totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
       } else {
         totalClassesElement.textContent = "0 courses, " + "0 units";
-        totalClasses.setAttribute("classesLength", 0);
-        totalClasses.setAttribute("totalUnits", 0);
+        totalClassesElement.setAttribute("classesLength", 0);
+        totalClassesElement.setAttribute("totalUnits", 0);
       }
     },
     delEventFromSchedule: function () {
@@ -1822,14 +1828,18 @@ var DCS = {
     },
     updateMetaData: function (id) {
       var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
-      var totalClassesContext = document.getElementById("totalClasses");
-      var currentClassesLength = parseInt(totalClassesContext.getAttribute("classesLength"));
-      var newCurrentClassesLength = currentClassesLength - 1;
-      var currentUnits = parseInt(totalClassesContext.getAttribute("totalUnits"));
-      var newCurrentUnits = currentUnits - course['units_low'];
-      totalClassesContext.setAttribute("classesLength", newCurrentClassesLength);
-      totalClassesContext.setAttribute("totalUnits", newCurrentUnits);
-      totalClasses.textContent = newCurrentClassesLength + "  courses, " + newCurrentUnits + " units";
+      var contextTerm = parseInt(document.getElementById("totalClasses").getAttribute("term"));
+      var contextYear = parseInt(document.getElementById("totalClasses").getAttribute("year"));
+      if (course['term_year'] == contextYear && course['term_month'] == contextTerm) {
+        var totalClassesContext = document.getElementById("totalClasses");
+        var currentClassesLength = parseInt(totalClassesContext.getAttribute("classesLength"));
+        var newCurrentClassesLength = currentClassesLength - 1;
+        var currentUnits = parseInt(totalClassesContext.getAttribute("totalUnits"));
+        var newCurrentUnits = currentUnits - course['units_low'];
+        totalClassesContext.setAttribute("classesLength", newCurrentClassesLength);
+        totalClassesContext.setAttribute("totalUnits", newCurrentUnits);
+        totalClasses.textContent = newCurrentClassesLength + "  courses, " + newCurrentUnits + " units";
+      }
     },
     updateCourseLengths: function (day) {
       var days = document.getElementsByClassName("dayNode");
@@ -1848,8 +1858,7 @@ var DCS = {
       var delContainers = document.getElementsByClassName("delAction");
       for (var i = 0; i < delContainers.length; i++) {
         var delBtn = delContainers[i].getElementsByClassName("delBtn")[0];
-        delBtn.removeEventListener("click", DCS.course.delById, true);
-        //delBtn.addEventListener("click", DCS.schedule.delEventFromSchedule, true);
+        delBtn.addEventListener("click", DCS.schedule.delEventFromSchedule);
       }
     },
     /*  COME HERE  */
@@ -2111,13 +2120,13 @@ var DCS = {
   },
   start: function() {
     var active_page = document.body.dataset.page;
+    DCS.course.onLoadDropdown();
     if(active_page && active_page in this) {
       this.common.headerDropdown();
       var page = this[active_page];
       if(page)
         page._init();
     }
-    DCS.course.onLoadDropdown();
     DCS.common.loadSassVariables();
   }
 };
