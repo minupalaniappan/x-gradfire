@@ -1871,6 +1871,8 @@ header {
       color: white;
       font-family: Semibold; }
     #discourseContainer #discourseWrapper #askContainer {
+      display: table;
+      width: 100%;
       margin: 0 auto;
       padding: 10px 0px 10px 0px; }
       @media screen and (max-width: 850px) {
@@ -1880,8 +1882,7 @@ header {
           padding: 10px 0px 10px 0px;
           text-align: center; } }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
-        width: 79.7%;
-        display: inline-block;
+        width: 70%;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
         padding: 5px 0px 9px 10px;
@@ -1896,8 +1897,7 @@ header {
           #discourseContainer #discourseWrapper #askContainer .responseBox {
             width: 40%; } }
       #discourseContainer #discourseWrapper #askContainer .questionSubmit {
-        width: 18.5%;
-        display: inline-block;
+        width: 20%;
         padding: 10px 0px 10px 0px;
         vertical-align: text-top;
         border: none;
