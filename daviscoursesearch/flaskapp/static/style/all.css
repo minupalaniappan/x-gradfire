@@ -1847,7 +1847,8 @@ header {
 #discourseContainer {
   width: 100%;
   background-color: white;
-  margin: 0 auto; }
+  margin: 0 auto;
+  border-bottom: 1px solid #D1D1D1; }
   #discourseContainer #discourseWrapper {
     box-sizing: border;
     display: table;
