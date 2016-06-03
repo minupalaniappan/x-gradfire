@@ -1,5 +1,6 @@
 -e git://github.com/andyh2/davislib.git#egg=davislib
 inflect
+selenium
 psycopg2
 eventlet
 flask
