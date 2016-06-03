@@ -521,6 +521,14 @@ def align_samples(samplesToAlign, anchorSamples):
       matchingAnchorSampleIdx, _ = min(relevantSamples, key=lambda idxAndSample: abs(sample['days_since_reg_start'] - idxAndSample[1]['days_since_reg_start']))
       alignedSamples[matchingAnchorSampleIdx] = sample
 
+    active_sample = None
+    for idx, sample in enumerate(alignedSamples):
+      if sample['available_seats'] != None:
+        active_sample = sample
+      else:
+        alignedSamples[idx]['available_seats'] = active_sample['available_seats']
+        alignedSamples[idx]['waitlist_length'] = active_sample['waitlist_length']
+        alignedSamples[idx]['enrolled_seats'] = active_sample['enrolled_seats']
     return alignedSamples
   except ValueError:
     return align_samples(anchorSamples, samplesToAlign)
