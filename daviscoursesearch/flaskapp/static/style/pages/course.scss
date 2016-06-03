@@ -737,14 +737,28 @@
     margin: 0 auto;
     .responseWrapper, .responsePool {
       display: table-cell;
+      @media screen and (max-width: $medium-width) {
+        display: block;
+      }
     }
     .responseWrapper {
       width: 30%;
       padding-left: 20px;
+      @media screen and (max-width: $medium-width) {
+        padding-left: 0px;
+        width: 90%;
+        margin: 0 auto;
+      }
     }
     .responsePool {
       width: 70%;
       padding-right: 40px;
+      @media screen and (max-width: $medium-width) {
+        padding-left: 0px;
+        width: 90%;
+        margin: 0 auto;
+      }
+
     }
     @media screen and (max-width: $large-width) {
       display: block;
@@ -764,30 +778,31 @@
       margin: 0 auto;
       padding: 10px 0px 10px 0px;
       //min-width: 700px;
-      @media screen and (max-width: $large-width) {
+      @media screen and (max-width: $medium-width) {
         min-width: initial;
         display: block;
         padding: 10px 0px 10px 0px;
         text-align: center;
       }
       .responseBox {
-        width: 70%;
+        display: block;
+        width: 90%;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
         padding: 5px 0px 9px 10px;
         font-family: Regular;
         font-size: 16px;
         margin: 10px 0px 10px 0px;
-        margin: 0 auto;
         vertical-align: text-top;
         overflow: visible;
-        height: 22px;
-        @media screen and (max-width: $large-width) {
-          width: 40%;
+        height: 300px;
+        @media screen and (max-width: $medium-width) {
+          width: 100%;
+          height: 50px;
         }
       }
       .questionSubmit {
-        width: 20%;
+        width: 94%;
         padding: 10px 0px 10px 0px;
         vertical-align: text-top;
         border: none;
@@ -807,10 +822,8 @@
         border: 1px solid #ced1e1;
         font-size: 13px;
         line-height: normal;
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-        @media screen and (max-width: $large-width) {
-          width: 10%;
+        @media screen and (max-width: $medium-width) {
+          width: 100%;
         }
       }
     }
@@ -1048,6 +1061,9 @@
         }
         .submitResponseBox {
           width: 10%;
+          @media screen and (max-width: $large-width) {
+            width: 20%;
+          }
           button {
             width: 100%;
             padding: 10px 0px 10px 0px;

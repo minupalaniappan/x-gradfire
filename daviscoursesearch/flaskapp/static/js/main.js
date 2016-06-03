@@ -1793,7 +1793,12 @@ var DCS = {
         var totalCoursesInt = totalCourses.length;
         var totalUnits = totalCourses.map(function(course) {
           return course['units_low'];
-        }).reduce( (prev, curr) => prev + curr );
+        });
+        var total = 0;
+        $.each(totalUnits,function() {
+            total += this;
+        });
+        totalUnits = total;
         totalClasses.setAttribute("classesLength", totalCoursesInt);
         totalClasses.setAttribute("totalUnits", totalUnits);
         totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
