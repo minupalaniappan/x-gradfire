@@ -337,6 +337,22 @@
   </div>
 </div>
 
+<div class = 'splitInfoRow'>
+  <div id = 'enrollment'>
+          <p>Enrollment</p>
+          {% if course['live_enrollment'] or course['historical_enrollment'] %}
+            <section id="enrollment">
+              <div id="chart_div"></div>
+              <p id="xAxisLabel" class="text-small">Days Since First Pass Time</p>
+            </section>
+          {% else %}
+            <section id="enrollment">
+                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
+        </section>
+      {% endif %}
+  </div>
+</div>
+
 <script type="text/javascript">
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
   window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
