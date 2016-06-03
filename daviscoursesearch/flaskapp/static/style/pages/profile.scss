@@ -198,6 +198,15 @@
       border-right: 1px solid $uc-sub-light;
       box-sizing: border-box;
       vertical-align: text-top;
+      @media only screen
+      and (min-device-width : 768px)
+      and (max-device-width : 1024px)  { width: 100%; }
+      @media only screen
+      and (min-device-width : 375px)
+      and (max-device-width : 667px) {  width: 100%; }
+      @media only screen
+      and (min-device-width : 320px)
+      and (max-device-width : 568px) { width: 100%; }
       width: 33.3%;
       min-height: 200px;
       canvas {

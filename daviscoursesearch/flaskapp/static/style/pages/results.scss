@@ -126,6 +126,9 @@
 }
 #results_content {
   padding: 0 5px;
+  .titleResult {
+    padding: 8px 0px 8px 0px;
+  }
   #searchContent {
     @extend .main_wide_fixed;
     margin: 0 auto;
@@ -164,7 +167,7 @@
         }
       }
       .filter {
-        padding: 3px 0px 3px 0px;
+        padding: 6px 0px 6px 0px;
         .text-medium {
           font-size: 15px;
           color: $uc-dark-header;
@@ -177,7 +180,7 @@
           @media screen and (max-width: $narrow-width) {
             overflow: hidden;
           }
-          padding: 2px 0px 2px 0px;
+          padding: 6px 0px 6px 0px;
         }
       }
     }

@@ -56,9 +56,7 @@
       <div class = "qaStatsBox">
           <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted'] or not content['votable']  }}>Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
-          <button class="delete deleteQuestion deleteBtn">
-            Delete
-          </button>
+          <a class="delete deleteQuestion deleteBtn">Delete</a>
         </div>
         <div class = "voteCounts" {{ 'style="display: none"' | safe if not content['votable'] }}>
           <span class = "questionVoteSpan">{{ content['votes'] }}</span>
@@ -112,9 +110,7 @@
         </div>
         <div class = "responseStats">
           <div class = "responseDeleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != userID or not user_meta  }}>
-            <button class="delete deleteAnswer deleteBtn" id = "responseDelete">
-            Delete
-            </button>
+            <a class="delete deleteAnswer deleteBtn" id = "responseDelete">Delete</a>
           </div>
           <div class = "votes">
             <span class="votesCount">{{ content['votes'] }}</span>
@@ -304,19 +300,33 @@
 </div>
 <div id="discourseContainer">
   <div id = "discourseWrapper">
-    <div id = "askContainer">
-    {% if user_meta %}
-      <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
-      <button class = "questionSubmit" id = "questionPrompt">Ask</button>
-    {% else %}
-      <div style = "width: 100%; text-align: center">
-        <a href="/signup?ref=qna_q">
-          <button class="text-medium" id = "signupButtonComments">
-            Sign up to ask a question
-          </button>
-        </a>
+    <div class = "responseWrapper">
+      <div id = "askContainer">
+      {% if user_meta %}
+        <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
+        <button class = "questionSubmit" id = "questionPrompt">Ask</button>
+      {% else %}
+        <div style = "width: 100%; text-align: center">
+          <a href="/signup?ref=qna_q">
+            <button class="text-medium" id = "signupButtonComments">
+              Sign up to ask a question
+            </button>
+          </a>
+        </div>
+      {% endif %}
       </div>
-    {% endif %}
+    </div>
+    <div class = "responsePool">
+      {% if not course['questions'] %}
+        <div class = "chatdialogue">
+          <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
+          <p>Ask a question to start a conversation</p>
+        </div>
+      {% else %}
+        {% for question in course['questions'] %}
+          {{ questionBox(question) }}
+        {% endfor %}
+      {% endif %}
     </div>
     <div id="questionTemplate" style="display: none">
       {{ questionBox({}) }}
@@ -324,16 +334,6 @@
     <div id="answerTemplate" style="display: none">
       {{ answerBox({}) }}
     </div>
-    {% if not course['questions'] %}
-      <div class = "chatdialogue">
-        <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
-        <p>Ask a question to start a conversation</p>
-      </div>
-    {% else %}
-      {% for question in course['questions'] %}
-        {{ questionBox(question) }}
-      {% endfor %}
-    {% endif %}
   </div>
 </div>
 

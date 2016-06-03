@@ -1145,6 +1145,8 @@ header {
 
 #results_content {
   padding: 0 5px; }
+  #results_content .titleResult {
+    padding: 8px 0px 8px 0px; }
   #results_content #searchContent {
     margin: 0 auto;
     padding-top: 120px;
@@ -1177,7 +1179,7 @@ header {
           #results_content #searchContent #filters > div {
             float: left; } }
       #results_content #searchContent #filters .filter {
-        padding: 3px 0px 3px 0px; }
+        padding: 6px 0px 6px 0px; }
         #results_content #searchContent #filters .filter .text-medium {
           font-size: 15px;
           color: #6E6E6E; }
@@ -1185,7 +1187,7 @@ header {
         padding-top: 10px; }
         #results_content #searchContent #filters ul li {
           /* push */
-          padding: 2px 0px 2px 0px; }
+          padding: 6px 0px 6px 0px; }
           @media screen and (max-width: 375px) {
             #results_content #searchContent #filters ul li {
               overflow: hidden; } }
@@ -1845,11 +1847,33 @@ header {
 #discourseContainer {
   width: 100%;
   background-color: white;
-  display: table; }
+  margin: 0 auto; }
   #discourseContainer #discourseWrapper {
     box-sizing: border;
-    display: table-cell;
-    border-right: 1px solid #EBEBEB; }
+    display: table;
+    width: 100%;
+    margin: 0 auto; }
+    #discourseContainer #discourseWrapper .responseWrapper, #discourseContainer #discourseWrapper .responsePool {
+      display: table-cell; }
+      @media screen and (max-width: 768px) {
+        #discourseContainer #discourseWrapper .responseWrapper, #discourseContainer #discourseWrapper .responsePool {
+          display: block; } }
+    #discourseContainer #discourseWrapper .responseWrapper {
+      width: 30%;
+      padding-left: 20px; }
+      @media screen and (max-width: 768px) {
+        #discourseContainer #discourseWrapper .responseWrapper {
+          padding-left: 0px;
+          width: 90%;
+          margin: 0 auto; } }
+    #discourseContainer #discourseWrapper .responsePool {
+      width: 70%;
+      padding-right: 40px; }
+      @media screen and (max-width: 768px) {
+        #discourseContainer #discourseWrapper .responsePool {
+          padding-left: 0px;
+          width: 90%;
+          margin: 0 auto; } }
     @media screen and (max-width: 850px) {
       #discourseContainer #discourseWrapper {
         display: block; } }
@@ -1862,36 +1886,34 @@ header {
       color: white;
       font-family: Semibold; }
     #discourseContainer #discourseWrapper #askContainer {
-      margin: 0 auto;
-      padding: 10px 0px 10px 0px;
-      border-bottom: 1px solid #EBEBEB;
       display: table;
-      min-width: 700px; }
-      @media screen and (max-width: 850px) {
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 0px 10px 0px; }
+      @media screen and (max-width: 768px) {
         #discourseContainer #discourseWrapper #askContainer {
           min-width: initial;
           display: block;
           padding: 10px 0px 10px 0px;
           text-align: center; } }
       #discourseContainer #discourseWrapper #askContainer .responseBox {
-        width: 79.7%;
-        display: inline-block;
+        display: block;
+        width: 90%;
         border: 1px solid #EBEBEB;
         border-radius: 2px;
         padding: 5px 0px 9px 10px;
         font-family: Regular;
         font-size: 16px;
         margin: 10px 0px 10px 0px;
-        margin: 0 auto;
         vertical-align: text-top;
         overflow: visible;
-        height: 22px; }
-        @media screen and (max-width: 850px) {
+        height: 300px; }
+        @media screen and (max-width: 768px) {
           #discourseContainer #discourseWrapper #askContainer .responseBox {
-            width: 40%; } }
+            width: 100%;
+            height: 50px; } }
       #discourseContainer #discourseWrapper #askContainer .questionSubmit {
-        width: 18.5%;
-        display: inline-block;
+        width: 94%;
         padding: 10px 0px 10px 0px;
         vertical-align: text-top;
         border: none;
@@ -1910,12 +1932,10 @@ header {
         color: #585a61;
         border: 1px solid #ced1e1;
         font-size: 13px;
-        line-height: normal;
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0; }
-        @media screen and (max-width: 850px) {
+        line-height: normal; }
+        @media screen and (max-width: 768px) {
           #discourseContainer #discourseWrapper #askContainer .questionSubmit {
-            width: 10%; } }
+            width: 100%; } }
     #discourseContainer #discourseWrapper .chatdialogue {
       background-color: #eee;
       padding: 10px 0px 10px 0px;
@@ -1937,7 +1957,6 @@ header {
         padding: 40px 0px 0px 0px; }
     #discourseContainer #discourseWrapper .qabox {
       margin: 0 auto;
-      max-width: 700px;
       padding-bottom: 10px; }
       @media screen and (max-width: 850px) {
         #discourseContainer #discourseWrapper .qabox {
@@ -2106,6 +2125,9 @@ header {
             height: 22px; }
         #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
           width: 10%; }
+          @media screen and (max-width: 850px) {
+            #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox {
+              width: 20%; } }
           #discourseContainer #discourseWrapper .qabox .responseContainer .submitResponseBox button {
             width: 100%;
             padding: 10px 0px 10px 0px;
@@ -2129,7 +2151,7 @@ header {
             line-height: normal;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0; }
-    #discourseContainer #discourseWrapper .upvoteButton, #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
+    #discourseContainer #discourseWrapper .upvoteButton {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -2159,12 +2181,13 @@ header {
       color: #919191;
       border: 1px solid #919191; }
     #discourseContainer #discourseWrapper .deleteBtn, #discourseContainer #discourseWrapper #responseDelete {
-      background: #FFDBDB;
-      color: #F55F5F;
-      border: 1px solid #FA3939;
-      width: 110px;
-      padding: 7px 0px 7px 0px;
-      font-size: 14px; }
+      font-family: Regular;
+      color: #D1D1D1;
+      text-decoration: underline;
+      font-size: 14px;
+      color: #333; }
+    #discourseContainer #discourseWrapper .deleteBtn:hover, #discourseContainer #discourseWrapper #responseDelete:hover {
+      cursor: pointer; }
     #discourseContainer #discourseWrapper #responseDelete {
       width: 80px;
       font-size: 11px;
@@ -2494,6 +2517,15 @@ header {
       vertical-align: text-top;
       width: 33.3%;
       min-height: 200px; }
+      @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 375px) and (max-device-width: 667px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 320px) and (max-device-width: 568px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
       #progress_card .area_container .area_card canvas {
         max-height: 200px;
         max-width: 200px;
