@@ -781,6 +781,8 @@ def completed_courses_and_urls(user_id):
   for course in courses:
     completed_courses.append({
       'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
+      'subject': course['subject'],
+      'number': course['number'],
       'url': url_for_section(course)
     })
 

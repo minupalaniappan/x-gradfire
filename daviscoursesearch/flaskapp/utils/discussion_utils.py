@@ -44,6 +44,25 @@ def add_user_answered(question, user_id):
 
     return question
 
+def questions_from_completed_courses(courses):
+    cur = db_conn.cursor()
+    questions = list()
+    for course in courses:
+        if not course.get('subject'):
+            continue
+        cur.execute("""SELECT id, question FROM course_questions q
+            LEFT JOIN course_votes ON question_id = q.id
+            WHERE subject = %s AND number = %s
+            GROUP BY q.id ORDER BY sum(vote)""",
+            (course['subject'], course['number']))
+        questionId, questionText = cur.fetchone()
+        questions.append({
+            'questionId': questionId,
+            'questionText': questionText,
+            'subject': course['subject'],
+            'number': course['number']})
+    return questions
+
 def questions_and_answers_for_course(subject, number, user_id):
     cur = db_conn.cursor()
     cur.execute("""select row_to_json(question_and_answers) as questions from
