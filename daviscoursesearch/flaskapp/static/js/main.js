@@ -266,7 +266,6 @@ var DCS = {
           answ = inputFields[i].value;
         }
       }
-
       form_data.append('answer', answ);
       form_data.append('user_id', window.USER_META['id']);
       DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
@@ -2116,7 +2115,21 @@ var DCS = {
       for (var i = 0; i < geClasses.length; i++) {
         mClasses.push(geClasses[i][1]['courses']);
       }
-      console.log(mClasses);
+      mClasses = _.flatten(mClasses).map(function(obj){
+        var subNum = {
+          'subject': "",
+          'num': ""
+        }
+        if (_.has(obj, 'course')) {
+          subNum['subject'] = obj['course'].split(" ")[0];
+          subNum['num'] = obj['course'].split(" ")[1];
+        } else {
+          subNum['subject'] = obj['description'].split(" ")[0];
+          subNum['num'] = obj['description'].split(" ")[1];
+        }
+        return (subNum);
+      });
+
     },
     _init: function() {
       this.showMajorProgress();
