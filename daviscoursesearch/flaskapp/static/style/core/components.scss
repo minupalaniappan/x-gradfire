@@ -137,12 +137,14 @@ header {
       }
       @include col(6);
     }
+
     #user_actions {
       @extend #headerElements;
       padding-right: 0px;
       text-align: right;
       cursor: pointer;
       line-height: $header-height - 2;
+
       .nav_bar {
         display: inline-block;
         position: relative;
@@ -161,7 +163,7 @@ header {
             padding: 0px 2px 0px 2px;
           }
         }
-        #signup {
+        #signupButton {
           font-family: LogoBold;
           color: white;
           background-color: $uc-blue;
@@ -170,6 +172,11 @@ header {
           margin: 0px 10px 0px 10px;
           border-radius: 2px;
           font-size: 15px;
+        }
+      }
+      @media screen and (max-width: $narrow-width) {
+        #signup {
+          display: none
         }
       }
       #schedule_container, #settings_container {

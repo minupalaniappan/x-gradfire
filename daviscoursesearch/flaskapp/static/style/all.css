@@ -507,7 +507,7 @@ header {
             header #header_frame #user_actions .nav_bar p {
               font-size: 10px;
               padding: 0px 2px 0px 2px; } }
-        header #header_frame #user_actions .nav_bar #signup {
+        header #header_frame #user_actions .nav_bar #signupButton {
           font-family: LogoBold;
           color: white;
           background-color: #5AA3E8;
@@ -516,6 +516,9 @@ header {
           margin: 0px 10px 0px 10px;
           border-radius: 2px;
           font-size: 15px; }
+      @media screen and (max-width: 375px) {
+        header #header_frame #user_actions #signup {
+          display: none; } }
       header #header_frame #user_actions #schedule_container, header #header_frame #user_actions #settings_container {
         display: none;
         z-index: 999;
