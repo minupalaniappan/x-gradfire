@@ -12,7 +12,7 @@ class TestUtils(unittest.TestCase):
 
   def test_prev_term_should_report_correct(self):
     prev_term = utils.previous_term(2016, 10)
-    self.assertEqual(prev_term, (2016, 3))
+    self.assertEqual(prev_term, (2016, 7))
 
   def test_next_term_should_report_correct(self):
     next_term = utils.next_term(2016, 1)

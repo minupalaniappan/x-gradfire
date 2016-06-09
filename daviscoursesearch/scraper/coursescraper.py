@@ -144,7 +144,8 @@ def insert_course_row(course_fields):
         ge_areas,
         waitlist_length,
         updated,
-        title_desc_tsv)
+        title_desc_tsv,
+        title_url_component)
         VALUES (%(term_year)s,
         %(term_month)s,
         %(crn)s,
@@ -163,7 +164,8 @@ def insert_course_row(course_fields):
         %(ge_areas)s,
         %(waitlist_length)s,
         %(updated)s,
-        setweight(to_tsvector(coalesce(%(title)s,'')), 'A') || setweight(to_tsvector(coalesce(%(description)s,'')), 'B'))
+        setweight(to_tsvector(coalesce(%(title)s,'')), 'A') || setweight(to_tsvector(coalesce(%(description)s,'')), 'B')),
+        array_to_string(array_remove(regexp_split_to_array(lower(%(title)), E'[^A-Za-z]'), ''), '-')
         RETURNING id""", course_fields)
 
 def update_existing_course(course_fields):

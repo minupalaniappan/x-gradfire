@@ -34,6 +34,7 @@ def normalize_child(child, prereqs):
           children = []
         return {'rel': child['rel'], 'children': children}
 
+
 def get_serialized_prereqs(subject, number, term_year, term_month):
     cur = db_conn.cursor()
     cur.execute("""SELECT json_agg(prereq) FROM (SELECT * from courses_prerequisites

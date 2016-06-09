@@ -285,9 +285,12 @@ def user_is_admin(user_id):
 
 def ge_area_progress(user_id):
   cur = db_conn.cursor()
-  cur.execute("""SELECT sgc.ge_area,
-      students_ge_progress.units,
+  cur.execute("""SELECT
+      sgc.ge_area,
+      students_ge_progress.units_no_conflicts,
+      students_ge_progress.units_only_conflicts,
       -- For courses:
+      array_remove(array_agg(sgc.is_category_conflict), NULL),
       array_remove(array_agg(courses.term_year), NULL),
       array_remove(array_agg(courses.term_month), NULL),
       array_remove(array_agg(courses.subject), NULL),
@@ -309,7 +312,7 @@ def ge_area_progress(user_id):
 
   area_totals = {area: {'units': 0, 'courses': []} for area in chain.from_iterable(const.GE_AREAS_BY_CATEGORY.values())}
   for record in cur:
-    (area, units,
+    (area, is_category_conflict, units,
       course_years, course_months, course_subjects, course_numbers, course_url_components,
       equiv_years, equiv_months, equiv_descriptions) = record
     course_tuples = zip(course_subjects, course_numbers, course_years, course_months,  course_url_components)
@@ -329,7 +332,7 @@ def ge_area_progress(user_id):
         pass
 
     courses += [{'description': desc} for desc in equiv_descriptions]
-    area_totals[area] = {'units': units, 'courses': courses}
+    area_totals[area] = {'unitsNoConflict': units, 'unitsOnlyConflicts': courses}
 
   return area_totals
 
@@ -427,7 +430,10 @@ def _ge_area_totals_for_records(records):
     for area in const.GE_AREAS}
 
   for record in records:
-    course_id, units, ge_areas, course_type = record
+    try:
+      course_id, units, ge_areas, course_type = record
+    except ValueError:
+      import ipdb; ipdb.set_trace()
     category_counts = {cat: 0 for cat in const.GE_CATEGORIES}
 
     for area in ge_areas:
@@ -473,14 +479,18 @@ def _ge_completion_resolve_conflicts(area_totals, conflicting_records):
     course_id, units, ge_areas, course_type = record
     for cat in category_conflicts:
       conflicting_areas = list(area for area in ge_areas if area in const.GE_AREAS_BY_CATEGORY[cat])
-      min_area = min(conflicting_areas, key=lambda area: area_totals[area]['units'])
+      # Map areas to (name, area completion)
+      conflicting_areas = [(area, (area_totals[area]['units'] + units) / const.AREA_MINIMUMS[area]) for area in conflicting_areas]
+      # Maximizes completion for uncompleted areas
+      min_area = max(conflicting_areas, key=lambda area: area[1] if area[1] < 1 else 0)[0]
+
       if min_area == 'Domestic Diversity':
         _add_course_to_area_total(record, area_totals['American Cultures, Governance & History'])
       elif min_area == 'American Cultures, Governance & History' and 'Domestic Diversity' in ge_areas:
         _add_course_to_area_total(record, area_totals['Domestic Diversity'])
 
       _add_course_to_area_total(record, area_totals[min_area])
-
+  print(area_totals)
   return area_totals
 
 def completed_and_equivalence_courses_for_user(user_id):

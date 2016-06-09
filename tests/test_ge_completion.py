@@ -3,6 +3,24 @@ from daviscoursesearch.flaskapp.utils.student_utils import _ge_completion_initia
 from daviscoursesearch.common.constants import GE_AREAS, GE_AREAS_BY_CATEGORY
 
 class TestGeCompletion(unittest.TestCase):
+  MAXIMIZE_SS_COMPLETION = [(128706,5,["Quantitative Literacy","Science & Engineering"]),
+   (130759,4,["World Cultures","Arts & Humanities","Social Sciences","Writing Experience"]),
+   (131179,4,["Scientific Literacy","Quantitative Literacy","Science & Engineering"]),
+   (143089,2,[]),
+   (143733,4,["Arts & Humanities","Social Sciences"]),
+   (143792,4,["Scientific Literacy","Quantitative Literacy","Science & Engineering"]),
+   (144664,4,["Scientific Literacy","Arts & Humanities","Science & Engineering","Writing Experience"])]
+  def test_ensure_completion_is_maximized(self):
+    """
+    Bug identified in May where a class that completed social science credit added arts & humanities
+    to the GE progress calculation due to an optimization for min units completed for ecah area.
+    That led to adjustment in GE progress completion where maximal completion is optimized
+    by percent completion
+    """
+    area_totals, conflicting_records = _ge_completion_initial_sum(self.MAXIMIZE_SS_COMPLETION, [])
+    resolved_area_totals = _ge_completion_resolve_conflicts(area_totals, conflicting_records)
+    print(area_totals)
+    print(resolved_area_totals)
   def test_ge_initial_sum_no_conflicts(self):
     """
     Ensures the initial GE completion sum is accurate when conflicts are not present.
@@ -11,11 +29,11 @@ class TestGeCompletion(unittest.TestCase):
     # Setup
     course_completion_records = list()
     for area in GE_AREAS:
-      record = (4, [area])
+      record = (None, 4, [area])
       course_completion_records.append(record)
 
     # Test
-    area_totals, conflicting_records = _ge_completion_initial_sum(course_completion_records)
+    area_totals, conflicting_records = _ge_completion_initial_sum(course_completion_records, [])
     self.assertEqual(len(conflicting_records), 0)
     for area in GE_AREAS:
       try:
@@ -37,13 +55,13 @@ class TestGeCompletion(unittest.TestCase):
     # For each GE category, add a course that satisfies two areas within the category.
     # Each record contains a conflict
     for category, areas in GE_AREAS_BY_CATEGORY.items():
-      record = (4, areas[:2])
+      record = (None, 4, areas[:2])
       course_completion_records.append(record)
 
     # Test
-    area_totals, conflicting_records = _ge_completion_initial_sum(course_completion_records)
+    area_totals, conflicting_records = _ge_completion_initial_sum(course_completion_records, [])
     self.assertEqual(len(conflicting_records), len(course_completion_records))
-    self.assertFalse(any(total > 0 for total in area_totals.values()))
+    self.assertFalse(any(total['units'] > 0 for total in area_totals.values()))
 
   def test_handling_domestic_diversity(self):
     """
@@ -52,15 +70,15 @@ class TestGeCompletion(unittest.TestCase):
     """
     # Setup
     dd_acgh_completion_records = [
-      (4, ['Domestic Diversity', 'American Cultures, Governance & History'])
+      (None, 4, ['Domestic Diversity', 'American Cultures, Governance & History'])
     ]
 
     dd_completion_records = [
-      (4, ['Domestic Diversity'])
+      (None, 4, ['Domestic Diversity'])
     ]
 
     # Test DD, ACGH
-    area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records)
+    area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records, [])
     self.assertEqual(len(conflicting_records), 1)
 
     resolved_area_totals = _ge_completion_resolve_conflicts(area_totals, conflicting_records)
@@ -68,7 +86,7 @@ class TestGeCompletion(unittest.TestCase):
     self.assertEqual(resolved_area_totals['American Cultures, Governance & History'], 4)
 
     # Test DD only
-    area_totals, conflicting_records = _ge_completion_initial_sum(dd_completion_records)
+    area_totals, conflicting_records = _ge_completion_initial_sum(dd_completion_records, [])
     self.assertEqual(len(conflicting_records), 0)
     self.assertEqual(area_totals['Domestic Diversity'], 4)
     self.assertEqual(area_totals['American Cultures, Governance & History'], 4)
@@ -79,11 +97,11 @@ def test_domestic_diversity_with_conflict(self):
   ACGH and DD credit should be bundled in the area optimization logic
   """
   dd_acgh_completion_records = [
-    (4, ['Visual Literacy']),
-    (4, ['Visual Literacy', 'Domestic Diversity', 'American Cultures, Governance & History']),
+    (None, 4, ['Visual Literacy']),
+    (None, 4, ['Visual Literacy', 'Domestic Diversity', 'American Cultures, Governance & History']),
   ]
 
-  area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records)
+  area_totals, conflicting_records = _ge_completion_initial_sum(dd_acgh_completion_records, [])
   self.assertEqual(len(conflicting_records), 1)
 
   resolved_area_totals = _ge_completion_resolve_conflicts(area_totals, conflicting_records)
