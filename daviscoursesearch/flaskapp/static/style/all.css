@@ -213,7 +213,7 @@ input[type="submit"] {
 .large, .header-large, .text-large {
   font-family: Semibold; }
 
-.medium, .header-medium, .text-medium {
+.medium, .header-medium, .text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-family: Regular; }
 
 .small, .header-small, .form-header-small, .text-small, .light {
@@ -234,7 +234,7 @@ input[type="submit"] {
 .text-large {
   font-size: 17px; }
 
-.text-medium {
+.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-size: 15px; }
 
 .text-small {
@@ -524,7 +524,7 @@ button {
       right: 40px;
       top: 230px;
       max-height: 150px; }
-      .rightSideDrawer .text-medium {
+      .rightSideDrawer .text-medium, .rightSideDrawer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .rightSideDrawer span {
         padding: 10px 0px 10px 0px; } }
 
 .submit {
@@ -697,7 +697,7 @@ header {
   border-left: 1px solid #EBEBEB;
   border-bottom: 1px solid #EBEBEB;
   padding: 15px; }
-  .dropdown .text-medium:hover {
+  .dropdown .text-medium:hover, .dropdown #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span:hover, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .dropdown span:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
     text-align: left;
@@ -1186,7 +1186,7 @@ header {
             float: left; } }
       #results_content #searchContent #filters .filter {
         padding: 6px 0px 6px 0px; }
-        #results_content #searchContent #filters .filter .text-medium {
+        #results_content #searchContent #filters .filter .text-medium, #results_content #searchContent #filters .filter #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #results_content #searchContent #filters .filter span {
           font-size: 15px;
           color: #6E6E6E; }
       #results_content #searchContent #filters ul {
@@ -1230,7 +1230,7 @@ header {
   #results_content #results_list > li {
     padding: 8px 0px 8px 0px;
     max-width: 600px; }
-    #results_content #results_list > li .text-medium {
+    #results_content #results_list > li .text-medium, #results_content #results_list > li #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #results_content #results_list > li span {
       font-size: 14px;
       line-height: 1.5em; }
     #results_content #results_list > li .text-small {
@@ -1265,7 +1265,7 @@ header {
   font-family: Semibold;
   font-size: 15px;
   width: 160px; }
-#page_results #filters .text-medium {
+#page_results #filters .text-medium, #page_results #filters #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #page_results #filters span {
   color: #B0B0B0; }
 #page_results #results #results_header {
   border-bottom: 1px solid #D1D1D1; }
@@ -1275,7 +1275,7 @@ header {
   padding: 3px 0px 3px 0px; }
 #page_results #results #results_list .badge {
   border: 1px solid #5AA3E8; }
-#page_results #results .text-medium {
+#page_results #results .text-medium, #page_results #results #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #page_results #results span {
   color: #B0B0B0; }
 #page_results #results .text-large {
   color: #6E6E6E;
@@ -1828,7 +1828,7 @@ header {
       font-size: 15px;
       padding: 0px;
       margin-left: 0px; }
-    #sectionDistribution .threectable .lecturechild .text-medium {
+    #sectionDistribution .threectable .lecturechild .text-medium, #sectionDistribution .threectable .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #sectionDistribution .threectable .lecturechild span {
       color: #808080;
       font-family: Regular;
       font-size: 14px;
@@ -2274,7 +2274,7 @@ header {
 
   #course_sections .lecturechild .text-large {
     font-size: 35px; }
-  #course_sections .lecturechild .text-medium {
+  #course_sections .lecturechild .text-medium, #course_sections .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #course_sections .lecturechild span {
     font-size: 31px; }
   #course_sections .lecturechild .text-small {
     font-size: 30px; }
@@ -2288,7 +2288,7 @@ header {
     text-align: center;
     padding: 18px 0px 18px 0px; }
 
-  span#colorAdd.update_added_courses.add_course_btn.text-medium {
+  span#colorAdd.update_added_courses.add_course_btn.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span#colorAdd.update_added_courses.add_course_btn {
     padding: 10px 0px 10px 0px;
     font-size: 45px; } }
 /* Portrait */
@@ -3263,7 +3263,7 @@ a.visit_oasis {
 
   .main_header_container .text-large {
     font-size: 45px; }
-  .main_header_container .text-medium {
+  .main_header_container .text-medium, .main_header_container #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .main_header_container span {
     font-size: 40px; }
 
   #page_schedule .main_header_container .sticky_header_font .drop_span {
