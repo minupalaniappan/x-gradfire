@@ -614,18 +614,21 @@ header {
       line-height: 68px; }
       header #header_frame #user_actions .nav_bar {
         display: inline-block;
-        position: relative; }
-        header #header_frame #user_actions .nav_bar .navText {
+        position: relative;
+        font-family: LogoBold;
+        color: white;
+        font-size: 15px; }
+        header #header_frame #user_actions .nav_bar p {
           padding: 0px 10px 0px 10px;
           font-family: LogoRegular;
           color: black;
           font-size: 15px; }
           @media screen and (min-width: 590px) and (max-width: 903px) {
-            header #header_frame #user_actions .nav_bar .navText {
+            header #header_frame #user_actions .nav_bar p {
               font-size: 12px;
               padding: 0px 7px 0px 7px; } }
           @media screen and (max-width: 590px) {
-            header #header_frame #user_actions .nav_bar .navText {
+            header #header_frame #user_actions .nav_bar p {
               font-size: 10px;
               padding: 0px 2px 0px 2px; } }
         header #header_frame #user_actions .nav_bar #signupButton {

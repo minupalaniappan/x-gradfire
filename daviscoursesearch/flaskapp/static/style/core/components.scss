@@ -184,7 +184,11 @@ header {
       .nav_bar {
         display: inline-block;
         position: relative;
-        .navText {
+        font-family: LogoBold;
+        color: white;
+        font-size: 15px;
+
+        p {
           padding: 0px 10px 0px 10px;
           font-family: LogoRegular;
           color: black;
