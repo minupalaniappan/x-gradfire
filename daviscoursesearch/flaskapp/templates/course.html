@@ -74,7 +74,7 @@
       {% endfor %}
     </div>
 
-    <div class = "responseContainer">
+    <div class = "responseContainer" {{ 'advice="true"' | safe if not content['votable'] }}>
         <div class = "signupToRespond" {{ 'style="display: none"' | safe if user_meta }}>
           <a class = "signupToRespond" href="/signup?ref=qna_a">
             <button class = "signupToRespondButton">
