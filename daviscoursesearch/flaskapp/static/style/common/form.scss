@@ -128,6 +128,20 @@
   textarea:focus {
     outline: none;
   }
+  p:first-child {
+    font-family: LogoRegular;
+    font-size: 18px;
+    color: $uc-darkest;
+  }
+  p:nth-child(2) {
+    font-family: Regular;
+    padding: 10px 0px 10px 0px;
+    font-size: 15px;
+    color: $uc-light-header;
+  }
+  a {
+    color: $uc-blue;
+  }
   .form_row {
     padding: 5px 0px 5px 0px;
     #major_row {
@@ -151,12 +165,11 @@
       font-size: 15px;
       color: $uc-gray;
     }
-    #forgot_password{
+    #forgot_password {
       display: block;
       width: 170px;
       font-family: Semibold;
       font-size: 15px;
-      color: $uc-blue;
       margin-left: 3px;
       margin-top: 5px;
     }

@@ -1,3 +1,5 @@
+$results-width: 600px;
+
 .termContainerResults {
   width: 100%;
   border-bottom: 1px solid $uc-sub-light;
@@ -10,6 +12,7 @@
     margin: 0 auto;
   }
 }
+
 #toggleContent {
   .wrapperForTerms {
     display: table;
@@ -189,7 +192,10 @@
     }
   }
   #results {
+    max-width: 800px;
     .topResults {
+      max-width: $results-width;
+
       display: block;
       padding: 5px 0px 5px 0px;
       div {
@@ -224,7 +230,7 @@
   }
   #results_list > li {
     padding: 8px 0px 8px 0px;
-    width: 100%;
+    max-width: $results-width;
     .text-medium {
       font-size: 14px;
       line-height: 1.5em;

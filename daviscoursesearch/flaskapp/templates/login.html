@@ -8,7 +8,9 @@
   {% endif %}
   <form action="/login" method="POST" id="main_form">
     <p>Log in</p>
+
     {% include 'common/errors.html' %}
+    <p class="text-medium">Don't have an account yet? <a href="/signup?ref=login">Sign up</a></p>
     <div class="form_row">
       <label for="email"></label>
       <input type="text" name="email" placeholder="Enter your email" class = "input-box"/>

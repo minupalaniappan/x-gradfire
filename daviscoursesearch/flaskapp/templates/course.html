@@ -283,7 +283,7 @@
     <div id = "progressContainer"></div>
   </div>
 {% endif %}
-<div id="discourseContainer">
+<div class="splitInfoRow">
   <div id = "discourseWrapper">
     <div class = "responseWrapper">
       <div id = "askContainer">
@@ -321,22 +321,6 @@
     </div>
   </div>
 </div>
-<div class = 'splitInfoRow'>
-  <div id = 'enrollment'>
-          <p>Enrollment</p>
-          {% if course['live_enrollment'] or course['historical_enrollment'] %}
-            <section id="enrollment">
-              <div id="chart_div"></div>
-              <p id="xAxisLabel" class="text-small">Days Since First Pass Time</p>
-            </section>
-          {% else %}
-            <section id="enrollment">
-                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
-        </section>
-      {% endif %}
-  </div>
-</div>
-
 <div class = 'splitInfoRow'>
   <div id = 'enrollment'>
           <p>Enrollment</p>
