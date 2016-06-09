@@ -1,3 +1,5 @@
+$results-width: 600px;
+
 #toggleContent {
   ul {
     list-style-type: none;
@@ -153,8 +155,9 @@
   }
   #results {
     max-width: 800px;
-    width: calc(100% - 200px);
     .topResults {
+      max-width: $results-width;
+
       display: block;
       padding: 5px 0px 5px 0px;
       div {
@@ -189,7 +192,7 @@
   }
   #results_list > li {
     padding: 8px 0px 8px 0px;
-    width: 100%;
+    max-width: $results-width;
     .text-medium {
       font-size: 14px;
       line-height: 1.5em;

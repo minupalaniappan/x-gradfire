@@ -803,9 +803,9 @@ header {
       border-bottom: 1px solid #D1D1D1; }
   #results_content #results {
     max-width: 800px;
-    width: calc(100% - 200px);
     vertical-align: top; }
     #results_content #results .topResults {
+      max-width: 600px;
       display: block;
       padding: 5px 0px 5px 0px; }
       #results_content #results .topResults div {
@@ -831,7 +831,7 @@ header {
       padding: 0px 0px 10px 0px; }
   #results_content #results_list > li {
     padding: 8px 0px 8px 0px;
-    width: 100%; }
+    max-width: 600px; }
     #results_content #results_list > li .text-medium {
       font-size: 14px;
       line-height: 1.5em; }
