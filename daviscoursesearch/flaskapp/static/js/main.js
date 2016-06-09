@@ -113,6 +113,13 @@ var DCS = {
       };
       return xhr;
     },
+    writeAnswer: function(answer, qID) {
+      var form_data = new FormData();
+      form_data.append('question_id', qID);
+      form_data.append('answer', answer);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data, DCS.course.addAnswerCallback.bind(DCS.course, form_data));
+    },
     postFormData: function(endpoint, form_data, callback) {
       var xhr = this.requestWithCallback(callback);
       xhr.open('POST', endpoint);
@@ -211,9 +218,16 @@ var DCS = {
       var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
       var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      var adviceBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('adviceResponseBox')[0];
       var submitBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
-
-      responseBox.style.display = "table-cell";
+      //console.log(responseBox.getAttribute("advice"));
+      if (responseBox.parentNode.getAttribute("advice") === "true") {
+        responseBox.style.display = "none";
+        adviceBox.style.display = "table-cell";
+      } else {
+        responseBox.style.display = "table-cell";
+        adviceBox.style.display = "none";
+      }
       submitBox.style.display = "table-cell";
 
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
@@ -247,29 +261,29 @@ var DCS = {
       var addEle = e.target;
       var answ = '';
       var course = DCS.course;
-      var form_data = new FormData();
       var question_id = $(e.target).closest('.qabox').data('question-id');
       var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
+      var adviceBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('adviceResponseBox')[0];
       var submitBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
-      responseBox.style.display = "none";
+      if (adviceBox.style.display === "none") {
+        responseBox.style.display = "none";
+      } else {
+        adviceBox.style.display = "none";
+      }
       submitBox.style.display = "none";
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse += 1;
       closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
-      form_data.append('question_id', question_id);
       var inputFields = e.target.parentElement.parentElement.getElementsByClassName('responseBox');
       for (var i = 0; i < inputFields.length; i++) {
         if (inputFields[i].value) {
           answ = inputFields[i].value;
         }
       }
-      form_data.append('answer', answ);
-      form_data.append('user_id', window.USER_META['id']);
-      DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
-      course.addAnswerCallback.bind(DCS.course, form_data));
+      DCS.common.writeAnswer(answ, question_id);
     },
     createErrorText: function(error) {
       var errorText = document.createElement('p');
