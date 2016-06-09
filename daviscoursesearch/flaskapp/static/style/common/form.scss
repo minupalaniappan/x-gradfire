@@ -132,6 +132,9 @@
     font-size: 15px;
     color: $uc-light-header;
   }
+  a {
+    color: $uc-blue;
+  }
   .form_row {
     padding: 5px 0px 5px 0px;
     #major_row {
@@ -155,12 +158,11 @@
       font-size: 15px;
       color: $uc-gray;
     }
-    #forgot_password{
+    #forgot_password {
       display: block;
       width: 170px;
       font-family: Semibold;
       font-size: 15px;
-      color: $uc-blue;
       margin-left: 3px;
       margin-top: 5px;
     }

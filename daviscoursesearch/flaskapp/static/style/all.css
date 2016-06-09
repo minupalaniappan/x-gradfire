@@ -2112,6 +2112,8 @@ header {
     padding: 10px 0px 10px 0px;
     font-size: 15px;
     color: #B0B0B0; }
+  #main_form a {
+    color: #5AA3E8; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row #major_row {
@@ -2136,7 +2138,6 @@ header {
       width: 170px;
       font-family: Semibold;
       font-size: 15px;
-      color: #5AA3E8;
       margin-left: 3px;
       margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
@@ -2317,6 +2318,8 @@ header {
       padding: 10px 0px 10px 0px;
       font-size: 15px;
       color: #B0B0B0; }
+    #major_form #main_form a {
+      color: #5AA3E8; }
     #major_form #main_form .form_row {
       padding: 5px 0px 5px 0px; }
       #major_form #main_form .form_row #major_row {
@@ -2341,7 +2344,6 @@ header {
         width: 170px;
         font-family: Semibold;
         font-size: 15px;
-        color: #5AA3E8;
         margin-left: 3px;
         margin-top: 5px; }
     #major_form #main_form .input_container .major_select_and_remove {
@@ -2869,6 +2871,8 @@ h1 {
     padding: 10px 0px 10px 0px;
     font-size: 15px;
     color: #B0B0B0; }
+  #main_form a {
+    color: #5AA3E8; }
   #main_form .form_row {
     padding: 5px 0px 5px 0px; }
     #main_form .form_row #major_row {
@@ -2893,7 +2897,6 @@ h1 {
       width: 170px;
       font-family: Semibold;
       font-size: 15px;
-      color: #5AA3E8;
       margin-left: 3px;
       margin-top: 5px; }
   #main_form .input_container .major_select_and_remove {
