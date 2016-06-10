@@ -1,0 +1,16 @@
+version: '2'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - discourse-pg
+  discourse-pg:
+    image: postgres:9.5
+    volumes_from:
+      - discourse-pg-data
+  discourse-pg-data:
+    image: busybox
+    volumes:
+      - /var/lib/postgresql/data
