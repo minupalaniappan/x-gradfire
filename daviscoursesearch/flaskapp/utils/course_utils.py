@@ -544,15 +544,22 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   except IndexError:
     return None
   course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
-  instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
+  try:
+    instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
      for section in course['sections'] if section['instructor_id']]
+    course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
+  except RuntimeError:
+    # RuntimeError thrown when function called outside application context
+    # Here we insert a dummy URL when not running in application context
+    instructors = [(section['instructor'], '') for section in course['sections']]
+
+
   instructors = list(set(instructors))
 
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   for grade in course['grades']:
     grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
-  course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
   course['related'] = similar_classes_by_subject_and_number(course['term_year'], course['term_month'], course['subject'], course['number'])
   if mock_questions:
     course['questions'] = [
