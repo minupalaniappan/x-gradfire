@@ -113,13 +113,6 @@ var DCS = {
       };
       return xhr;
     },
-    writeAnswer: function(answer, qID) {
-      var form_data = new FormData();
-      form_data.append('question_id', qID);
-      form_data.append('answer', answer);
-      form_data.append('user_id', window.USER_META['id']);
-      DCS.common.postFormData(DCS.common.API.addAnswer, form_data, DCS.course.addAnswerCallback.bind(DCS.course, form_data));
-    },
     postFormData: function(endpoint, form_data, callback) {
       var xhr = this.requestWithCallback(callback);
       xhr.open('POST', endpoint);
@@ -218,16 +211,9 @@ var DCS = {
       var answer_id = $(deleteEle).closest('.qaResponse').data('answer-id');
       var closestResponseContainer = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
-      var adviceBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('adviceResponseBox')[0];
       var submitBox = $(deleteEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
-      //console.log(responseBox.getAttribute("advice"));
-      if (responseBox.parentNode.getAttribute("advice") === "true") {
-        responseBox.style.display = "none";
-        adviceBox.style.display = "table-cell";
-      } else {
-        responseBox.style.display = "table-cell";
-        adviceBox.style.display = "none";
-      }
+
+      responseBox.style.display = "table-cell";
       submitBox.style.display = "table-cell";
 
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
@@ -261,29 +247,30 @@ var DCS = {
       var addEle = e.target;
       var answ = '';
       var course = DCS.course;
+      var form_data = new FormData();
       var question_id = $(e.target).closest('.qabox').data('question-id');
       var closestResponseContainer = $(addEle).closest('.qabox').get()[0].getElementsByClassName('answerCount')[0];
       var responseBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('defResponseBox')[0];
-      var adviceBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('adviceResponseBox')[0];
       var submitBox = $(addEle).closest('.qabox').get()[0].getElementsByClassName('submitResponseBox')[0];
-      if (adviceBox.style.display === "none") {
-        responseBox.style.display = "none";
-      } else {
-        adviceBox.style.display = "none";
-      }
+      responseBox.style.display = "none";
       submitBox.style.display = "none";
       var totalResponse = parseInt(closestResponseContainer.getElementsByClassName('answerContent')[0].getAttribute("totalResponses"));
       totalResponse += 1;
       closestResponseContainer.getElementsByClassName('answerContent')[0].setAttribute("totalResponses", totalResponse);
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = '';
       closestResponseContainer.getElementsByTagName("SPAN")[0].textContent = totalResponse;
+      form_data.append('question_id', question_id);
       var inputFields = e.target.parentElement.parentElement.getElementsByClassName('responseBox');
       for (var i = 0; i < inputFields.length; i++) {
         if (inputFields[i].value) {
           answ = inputFields[i].value;
         }
       }
-      DCS.common.writeAnswer(answ, question_id);
+
+      form_data.append('answer', answ);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data,
+      course.addAnswerCallback.bind(DCS.course, form_data));
     },
     createErrorText: function(error) {
       var errorText = document.createElement('p');
@@ -1294,9 +1281,9 @@ var DCS = {
       document.getElementById("addedClassesCounter").textContent = courseCount;
       var cloneSection = document.getElementById("dropdownClone").cloneNode(true);
       cloneSection.getElementsByClassName("idContainer")[0].setAttribute("id", course['id']);
+      cloneSection.getElementsByClassName('section')[0].textContent = course['section'];
       cloneSection.getElementsByClassName("link")[0].href = course['url'];
       cloneSection.getElementsByClassName("link")[0].textContent = course['subject'] + course['number'];
-      cloneSection.getElementsByClassName("quarter")[0].textContent = course['term_month'] + ", " + course['term_year'];
       cloneSection.getElementsByClassName("crn")[0].textContent = 'CRN: ' + ' ' + course['crn'];
       cloneSection.getElementsByClassName("instructor")[0].textContent = course['instructor'];
       cloneSection.getElementsByClassName("delBtn")[0].setAttribute("courseID", course['id']);
@@ -2114,41 +2101,9 @@ var DCS = {
           options: chartOptions
       });
     },
-    fetchRelevantQuestions: function () {
-      var container = document.getElementById("answerQuestions");
-      var majorClasses = window.MAJOR_PROGRESS;
-      var mClasses = [];
-      for (key in majorClasses){
-        var major = window.USER_META['majors'].filter(function(major_option) {
-          return major_option['id'] == key;
-        })[0];
-        var majorProgress = window.MAJOR_PROGRESS[key];
-        mClasses.push(majorProgress['courses']);
-      }
-      var geClasses = window.GE_PROGRESS;
-      for (var i = 0; i < geClasses.length; i++) {
-        mClasses.push(geClasses[i][1]['courses']);
-      }
-      mClasses = _.flatten(mClasses).map(function(obj){
-        var subNum = {
-          'subject': "",
-          'num': ""
-        }
-        if (_.has(obj, 'course')) {
-          subNum['subject'] = obj['course'].split(" ")[0];
-          subNum['num'] = obj['course'].split(" ")[1];
-        } else {
-          subNum['subject'] = obj['description'].split(" ")[0];
-          subNum['num'] = obj['description'].split(" ")[1];
-        }
-        return (subNum);
-      });
-
-    },
     _init: function() {
       this.showMajorProgress();
       this.showGeProgress();
-      this.fetchRelevantQuestions();
     }
   },
   transcript_upload: {

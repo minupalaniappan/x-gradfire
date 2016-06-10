@@ -48,6 +48,9 @@
   </div>
 {% endmacro %}
 <div id = "courseList">
+{% if added_courses['sections'][schedule_term] %}
+  <a href="/api/schedule_ics/{{ schedule_term[0] }}/{{ schedule_term[1] }}">Download Schedule</a>
+{% endif %}
 </div>
 <div style = "display: none" id = "dayClone">
   {{ scheduleBlock({}) }}

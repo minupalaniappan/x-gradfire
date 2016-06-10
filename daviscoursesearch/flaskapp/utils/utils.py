@@ -104,6 +104,23 @@ def term_range(start_term, end_term):
         yield term
         term = next_term(*term)
 
+NUMERIC_DAY_BY_LETTER = {
+    'M': 0,
+    'T': 1,
+    'W': 2,
+    'R': 3,
+    'F': 4,
+    'S': 5
+}
+
+RRULE_DAY_BY_LETTER = {
+    'M': 'MO',
+    'T': 'TU',
+    'W': 'WE',
+    'R': 'TH',
+    'F': 'FR'
+}
+
 def format_units(units_low, units_hi):
     if not units_low and not units_hi:
         return

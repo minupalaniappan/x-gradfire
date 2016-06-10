@@ -2,7 +2,6 @@
 {% set header_scripts = ['moment.min.js', 'chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
-
 {% macro sectionList(section) %}
   <div class = "headerContainer">
     <div class = "metaData">
@@ -74,7 +73,7 @@
       {% endfor %}
     </div>
 
-    <div class = "responseContainer" {{ 'advice="true"' | safe if not content['votable'] }}>
+    <div class = "responseContainer">
         <div class = "signupToRespond" {{ 'style="display: none"' | safe if user_meta }}>
           <a class = "signupToRespond" href="/signup?ref=qna_a">
             <button class = "signupToRespondButton">
@@ -283,7 +282,7 @@
     <div id = "progressContainer"></div>
   </div>
 {% endif %}
-<div class="splitInfoRow">
+<div id="discourseContainer">
   <div id = "discourseWrapper">
     <div class = "responseWrapper">
       <div id = "askContainer">
@@ -321,6 +320,7 @@
     </div>
   </div>
 </div>
+
 <div class = 'splitInfoRow'>
   <div id = 'enrollment'>
           <p>Enrollment</p>

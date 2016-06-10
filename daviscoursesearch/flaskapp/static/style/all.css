@@ -469,6 +469,28 @@ textarea {
 button {
   cursor: pointer; }
 
+/* dropdown */
+.dropDownCloneContainer {
+  border-left: 1px solid #D1D1D1;
+  margin: 5px 0px 5px 0px;
+  line-height: 15px; }
+  .dropDownCloneContainer .link {
+    margin-left: 5px;
+    color: #5AA3E8;
+    display: inline-block;
+    padding: 0px;
+    font-family: Semibold;
+    line-height: 15px; }
+  .dropDownCloneContainer .link:hover {
+    text-decoration: underline; }
+  .dropDownCloneContainer .metaDataDropDown, .dropDownCloneContainer .instructorData {
+    margin-left: 5px; }
+    .dropDownCloneContainer .metaDataDropDown p, .dropDownCloneContainer .instructorData p {
+      font-family: Regular;
+      font-size: 12px;
+      color: #D1D1D1; }
+
+/* end dropdown */
 /* Footer dropdown */
 .metaData {
   font-family: Regular;
@@ -1424,29 +1446,6 @@ header {
     display: none; }
 
 /* END MODAL */
-/* dropdown */
-.dropDownCloneContainer {
-  border-left: 1px solid #D1D1D1;
-  margin: 5px 0px 5px 0px;
-  line-height: 15px; }
-  .dropDownCloneContainer .link {
-    margin-left: 5px;
-    color: #5AA3E8;
-    display: inline-block;
-    padding: 0px;
-    font-family: Semibold;
-    line-height: 15px; }
-  .dropDownCloneContainer .link:hover {
-    text-decoration: underline; }
-  .dropDownCloneContainer .metaDataDropDown, .dropDownCloneContainer .instructorData {
-    margin-left: 5px; }
-    .dropDownCloneContainer .metaDataDropDown p, .dropDownCloneContainer .instructorData p {
-      display: inline-block;
-      font-family: Regular;
-      font-size: 12px;
-      color: #D1D1D1; }
-
-/* end dropdown */
 #course_content {
   background-color: #efefef; }
   @media screen and (max-width: 375px) {

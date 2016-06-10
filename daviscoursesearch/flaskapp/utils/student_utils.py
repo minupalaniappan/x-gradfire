@@ -1,6 +1,6 @@
 import base64
 from collections import OrderedDict
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.utils import parseaddr
 from itertools import groupby
 import hmac, hashlib
@@ -8,7 +8,6 @@ import json
 import os
 import psycopg2
 import psycopg2.extras
-
 import re
 import sendgrid
 from ...common import config, constants as const
@@ -22,6 +21,8 @@ from .course_utils import get_courses, sections_for_query, meetings_course_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
+from .calendar_utils import add_course_to_calendar
+from icalendar import Calendar
 
 class SignupError(Exception):
   pass
@@ -127,7 +128,7 @@ def add_user(email, password, name, role, major_ids=None):
     raise InvalidNameError('Name field is required')
 
   if role not in const.USER_ROLES:
-    raise SignupError('Unknown error')
+    role = const.USER_ROLES[0]
 
   salt, checksum = salt_and_checksum_text(password)
   verification_code = random_base64_string()
@@ -837,3 +838,13 @@ def user_progress_is_current(user_id):
 
   return latest_uploaded_term >= previous_term(*const.CURRENT_TERM)
 
+def ical_from_added_courses(user_id, term_year, term_month):
+  cal = Calendar()
+  added_courses_by_term = added_courses_for_student(user_id)['sections']
+  added_courses = added_courses_by_term.get((term_year, term_month))
+  if not added_courses:
+    return None
+  for course in added_courses:
+    add_course_to_calendar(cal, course)
+
+  return cal.to_ical()

@@ -13,6 +13,14 @@ REGISTRATION_START_DATES_BY_TERM = {
     (2016, 10): datetime.date(2016, 5, 9)
 }
 
+INSTRUCTION_START_DATES_BY_TERM = {
+    (2016, 10): datetime.datetime(2016, 9, 21)
+}
+
+INSTRUCTION_END_DATES_BY_TERM = {
+    (2016, 10): datetime.datetime(2016, 12, 3)
+}
+
 DROP_DEADLINE_BY_TERM = {
     (2016, 1): datetime.date(2016, 2, 1),
     (2016, 3): datetime.date(2016, 4, 22),
