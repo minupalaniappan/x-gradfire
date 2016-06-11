@@ -45,26 +45,27 @@
   <section id = "progress_card">
     <section id = "major_row" class="area_container"></section>
   </section>
-
-<section class = "answerBlock">
-  {% for q in relevant_questions %}
-    {{ questionCard(q) }}
-  {% endfor %}
-</section>
-<section class = "list_block">
-  <div class = "course_list" id = "total">
-    <div id = "course_header">
-      <p class = "header-large">All courses</p>
+<div class = "listWrapper">
+  <section class = "answerBlock">
+    {% for q in relevant_questions %}
+      {{ questionCard(q) }}
+    {% endfor %}
+  </section>
+  <section class = "list_block">
+    <div class = "course_list" id = "total">
+      <div id = "course_header">
+        <p class = "header-large">All courses</p>
+      </div>
+      <div id = "overflowscroll">
+        {% for course in completed_courses %}
+          <div class = 'course_container'>
+            <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+          </div>
+        {% endfor %}
+      </div>
     </div>
-    <div id = "overflowscroll">
-      {% for course in completed_courses %}
-        <div class = 'course_container'>
-          <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');

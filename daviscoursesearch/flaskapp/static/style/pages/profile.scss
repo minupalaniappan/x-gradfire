@@ -244,16 +244,9 @@
   padding-bottom: 20px;
 }
 .list_block {
-  width: 100%;
   vertical-align: text-top;
-
-  #overflowscroll {
-    height: 500px;
-    overflow: scroll;
-  }
   display: inline-block;
   border-bottom: 1px solid $uc-light-header;
-  padding: 10px 0px 0px 0px;
   .course_list {
     #course_header {
       padding: 8px 0px 8px 10px;
@@ -281,11 +274,22 @@
   }
 }
 
+.listWrapper {
+  display: table;
+  width: 80%;
+  margin: 0 auto;
+  padding: 10px 0px 10px 0px;
+  section {
+    display: table-cell;
+    vertical-align: top;
+  }
+}
+
 .answerBlock {
   /* question Cards */
+  padding-right: 10px;
   .questionCard {
-    max-width: 600px;
-    margin: 10px 0px 10px 0px;
+    margin-bottom: 10px;
     padding: 20px 30px 30px 20px;
     background-color: white;
     border: 1px solid $uc-sub-light;

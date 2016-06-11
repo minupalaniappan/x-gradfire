@@ -2563,14 +2563,9 @@ header {
   padding-bottom: 20px; }
 
 .list_block {
-  width: 100%;
   vertical-align: text-top;
   display: inline-block;
-  border-bottom: 1px solid #B0B0B0;
-  padding: 10px 0px 0px 0px; }
-  .list_block #overflowscroll {
-    height: 500px;
-    overflow: scroll; }
+  border-bottom: 1px solid #B0B0B0; }
   .list_block .course_list #course_header, .list_block .course_container #course_header {
     padding: 8px 0px 8px 10px;
     border: 1px solid #B0B0B0;
@@ -2590,11 +2585,20 @@ header {
       text-decoration: underline;
       font-family: Semibold; }
 
+.listWrapper {
+  display: table;
+  width: 80%;
+  margin: 0 auto;
+  padding: 10px 0px 10px 0px; }
+  .listWrapper section {
+    display: table-cell;
+    vertical-align: top; }
+
 .answerBlock {
-  /* question Cards */ }
+  /* question Cards */
+  padding-right: 10px; }
   .answerBlock .questionCard {
-    max-width: 600px;
-    margin: 10px 0px 10px 0px;
+    margin-bottom: 10px;
     padding: 20px 30px 30px 20px;
     background-color: white;
     border: 1px solid #D1D1D1; }
