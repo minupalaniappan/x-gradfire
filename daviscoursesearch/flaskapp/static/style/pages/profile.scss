@@ -294,6 +294,18 @@
     color: #333;
     font-size: 18px;
   }
+  .questionsAllAnswered {
+    border-radius: 3px;
+    background-color: $uc-sub-light;
+    text-align: center;
+    padding: 20px 30px 20px 30px;
+    margin: 10px 0px 10px 0px;
+    p {
+      font-family: Semibold;
+      color: #333;
+      font-size: 18px;
+    }
+  }
   .questionCard {
     margin-bottom: 10px;
     padding: 20px 30px 30px 20px;

@@ -1877,6 +1877,9 @@ var DCS = {
   profile: {
     initQuestionCards: function () {
       var questionSet = document.getElementsByClassName("questionCard");
+      if(!questionSet.length) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "block";
+      }
       for (var i = 0; i < questionSet.length; i++) {
         var specQuestion = questionSet[i];
         specQuestion.getElementsByClassName("questionSend")[0].addEventListener("click", function () {
@@ -1899,7 +1902,10 @@ var DCS = {
       $(inputText).remove();
       var currentCount = parseInt(document.getElementsByClassName("totalQuestions")[0].textContent);
       currentCount--;
-      document.getElementsByClassName("totalQuestions")[0].textContent = currentCount;
+      document.getElementsByClassName("totalQuestions")[0].textContent = currentCount + " unanswered questions";
+      if (!currentCount) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "none";
+      }
     },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');

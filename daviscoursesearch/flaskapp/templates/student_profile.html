@@ -48,6 +48,9 @@
 <div class = "listWrapper">
   <section class = "answerBlock">
     <p class = "totalQuestions">{{ relevant_questions | length }} unanswered questions</p>
+    <div class = "questionsAllAnswered" style = "display: none">
+      <p>Questions all answered</p>
+    </div>
     {% for q in relevant_questions %}
       {{ questionCard(q) }}
     {% endfor %}
