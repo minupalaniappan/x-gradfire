@@ -2,6 +2,20 @@
 {% set page = 'profile' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js', 'underscore.js'] %}
 {% include 'header.html' %}
+  {% macro questionCard (question) %}
+    <div class = "questionCard" cardID = "{{ question['questionId'] }}">
+      <div class = "questionMetaData">
+        <p>{{ question['subject'] }} {{ question['number'] }}</p>
+      </div>
+      <div class = "questionContent">
+        <p>{{ question['questionText'] }}</p>
+      </div>
+      <div class = "questionResponse">
+        <input name="profileCardResponse" class = "questionResponseText" placeholder = "Answer this question yo">
+        <button cardID = "{{ question['questionId'] }}" class = "questionSend">Submit</button>
+      </div>
+    </div>
+  {% endmacro %}
   <section id="student_summary">
     <div id = 'userprofile'>
       <div class = "inline-text mobileView">
@@ -32,7 +46,11 @@
     <section id = "major_row" class="area_container"></section>
   </section>
 
-
+<section class = "answerBlock">
+  {% for q in relevant_questions %}
+    {{ questionCard(q) }}
+  {% endfor %}
+</section>
 <section class = "list_block">
   <div class = "course_list" id = "total">
     <div id = "course_header">

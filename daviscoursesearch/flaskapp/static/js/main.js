@@ -1875,6 +1875,30 @@ var DCS = {
     }
   },
   profile: {
+    initQuestionCards: function () {
+      var questionSet = document.getElementsByClassName("questionCard");
+      for (var i = 0; i < questionSet.length; i++) {
+        var specQuestion = questionSet[i];
+        specQuestion.getElementsByClassName("questionSend")[0].addEventListener("click", function () {
+          DCS.profile.submitQuestion(this);
+        }, false);
+      }
+    },
+    submitQuestion(q) {
+      var qID = q.getAttribute("cardID");
+      var arrOfElems = Array.prototype.slice.call(document.getElementsByClassName("questionCard"));
+      var inputText = arrOfElems.filter(function (ele) {
+        return (ele.getAttribute("cardID") === qID);
+      })[0];
+      var text = inputText.getElementsByClassName("questionResponseText")[0].value;
+      var form_data = new FormData();
+      form_data.append('question_id', parseInt(qID));
+      form_data.append('answer', text);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+      //var text = q.getElementsByClassName("questionResponseText")[0].value;
+      //console.log(text);
+    },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');
       if(!currentDOMs.length) {
@@ -2102,6 +2126,7 @@ var DCS = {
       });
     },
     _init: function() {
+      this.initQuestionCards();
       this.showMajorProgress();
       this.showGeProgress();
     }
