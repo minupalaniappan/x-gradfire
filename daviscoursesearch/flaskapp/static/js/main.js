@@ -1896,6 +1896,10 @@ var DCS = {
       form_data.append('answer', text);
       form_data.append('user_id', window.USER_META['id']);
       DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+      $(inputText).remove();
+      var currentCount = parseInt(document.getElementsByClassName("totalQuestions")[0].textContent);
+      currentCount--;
+      document.getElementsByClassName("totalQuestions")[0].textContent = currentCount;
     },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');

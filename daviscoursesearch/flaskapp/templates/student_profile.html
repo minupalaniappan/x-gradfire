@@ -47,6 +47,7 @@
   </section>
 <div class = "listWrapper">
   <section class = "answerBlock">
+    <p class = "totalQuestions">{{ relevant_questions | length }} unanswered questions</p>
     {% for q in relevant_questions %}
       {{ questionCard(q) }}
     {% endfor %}

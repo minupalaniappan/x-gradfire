@@ -2597,6 +2597,11 @@ header {
 .answerBlock {
   /* question Cards */
   padding-right: 10px; }
+  .answerBlock .totalQuestions {
+    padding: 10px 0px 10px 0px;
+    font-family: Regular;
+    color: #333;
+    font-size: 18px; }
   .answerBlock .questionCard {
     margin-bottom: 10px;
     padding: 20px 30px 30px 20px;
