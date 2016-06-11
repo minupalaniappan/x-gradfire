@@ -477,7 +477,6 @@ button {
   .dropDownCloneContainer .link {
     margin-left: 5px;
     color: #5AA3E8;
-    display: inline-block;
     padding: 0px;
     font-family: Semibold;
     line-height: 15px; }
@@ -2590,6 +2589,65 @@ header {
       padding-bottom: 15px;
       text-decoration: underline;
       font-family: Semibold; }
+
+.answerBlock {
+  /* question Cards */ }
+  .answerBlock .questionCard {
+    max-width: 600px;
+    margin: 10px 0px 10px 0px;
+    padding: 20px 30px 30px 20px;
+    background-color: white;
+    border: 1px solid #D1D1D1; }
+    .answerBlock .questionCard .questionMetaData {
+      padding-bottom: 5px; }
+      .answerBlock .questionCard .questionMetaData p {
+        font-family: Regular;
+        color: #808080;
+        font-size: 14px;
+        text-align: left; }
+    .answerBlock .questionCard .questionContent {
+      padding: 2px 0px 10px 0px; }
+      .answerBlock .questionCard .questionContent p {
+        font-family: Semibold;
+        color: #333;
+        font-size: 16px; }
+    .answerBlock .questionCard .questionResponse {
+      display: table;
+      width: 100%; }
+      .answerBlock .questionCard .questionResponse .questionResponseText {
+        border: 1px solid #EBEBEB;
+        padding: 5px 0px 9px 10px;
+        border-radius: 2px;
+        font-family: Regular;
+        font-size: 16px;
+        vertical-align: text-top;
+        overflow: visible;
+        height: 22px;
+        display: table-cell;
+        width: 80%; }
+      .answerBlock .questionCard .questionResponse .questionSend {
+        padding: 10px 0px 10px 0px;
+        vertical-align: text-top;
+        border: none;
+        border: 1px solid #EBEBEB;
+        border-radius: 1px;
+        background-color: #fafafa;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        font-weight: 500;
+        outline: 0;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #fff;
+        color: #585a61;
+        border: 1px solid #ced1e1;
+        font-size: 13px;
+        line-height: normal;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        width: 15%; }
 
 /* Portrait and Landscape */
 /* Portrait */

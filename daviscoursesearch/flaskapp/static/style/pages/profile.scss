@@ -5,14 +5,6 @@
   @media screen and (max-width: $narrow-width) {
     padding: 10px 10px;
   }
-  // @media screen and (min-width: 800px) and (max-width: 1185px) {
-  //   padding: 30px 10px 30px 10px;
-  //   text-align: center;
-  // }
-  // @media screen and (min-width: 400px) and (max-width: 799px) {
-  //   padding: 30px 0px 30px 0px;
-  //   text-align: center;
-  // }
   .studentContainer {
     display: inline-block;
     vertical-align: middle;
@@ -286,5 +278,73 @@
         text-decoration: underline;
         font-family: Semibold;
       }
+  }
+}
+
+.answerBlock {
+  /* question Cards */
+  .questionCard {
+    max-width: 600px;
+    margin: 10px 0px 10px 0px;
+    padding: 20px 30px 30px 20px;
+    background-color: white;
+    border: 1px solid $uc-sub-light;
+    .questionMetaData {
+      p {
+        font-family: Regular;
+        color: $uc-gray;
+        font-size: 14px;
+        text-align: left;
+      }
+      padding-bottom: 5px;
+    }
+    .questionContent {
+      p {
+        font-family: Semibold;
+        color: #333;
+        font-size: 16px;
+      }
+      padding: 2px 0px 10px 0px;
+    }
+    .questionResponse {
+      display: table;
+      width: 100%;
+      .questionResponseText {
+        border: 1px solid #EBEBEB;
+        padding: 5px 0px 9px 10px;
+        border-radius: 2px;
+        font-family: Regular;
+        font-size: 16px;
+        vertical-align: text-top;
+        overflow: visible;
+        height: 22px;
+        display: table-cell;
+        width: 80%;
+      }
+      .questionSend {
+        padding: 10px 0px 10px 0px;
+        vertical-align: text-top;
+        border: none;
+        border: 1px solid #EBEBEB;
+        border-radius: 1px;
+        background-color: #fafafa;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        font-weight: 500;
+        outline: 0;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #fff;
+        color: #585a61;
+        border: 1px solid #ced1e1;
+        font-size: 13px;
+        line-height: normal;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        width: 15%;
+      }
+    }
   }
 }

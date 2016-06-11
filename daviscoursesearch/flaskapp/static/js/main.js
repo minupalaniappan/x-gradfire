@@ -1896,8 +1896,6 @@ var DCS = {
       form_data.append('answer', text);
       form_data.append('user_id', window.USER_META['id']);
       DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
-      //var text = q.getElementsByClassName("questionResponseText")[0].value;
-      //console.log(text);
     },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');
