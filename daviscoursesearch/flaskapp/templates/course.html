@@ -184,7 +184,9 @@
       </div>
     </div>
     <div id = 'fulfillments'>
-      <span>Fulfillments</span>
+      {% if course['ge_areas'] %}
+        <span>Fulfillments</span>
+      {% endif %}
       {% for fulfillment in course['ge_areas'] %}
         <div>
           <a href = "/search?q={{ fulfillment.replace(' ', '+') }}&ud=0"><p>{{ fulfillment }}</p></a>

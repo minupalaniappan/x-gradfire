@@ -69,13 +69,14 @@ def _course_query_for_search(search_query, tokens, instructors):
 
     if not tokens and not subject_candidates:
       query.where_conditions += (('ts_rank(title_desc_tsv, tsquery) > 0.1',),)
-  query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
+  if not any(token.type == 'course_number' for token in tokens):
+    query.where_conditions += (('substring(courses.number, 0, 4)::integer < 200',),)
   return query, ordering
 
 def _sql_ordering_for_tokens(tokens):
   return ('courses.subject', 'courses.number')
 
-def _course_query_for_filters(filters):
+def _course_query_for_filters(filters, tokens):
   query = CourseQuery()
   ordering = list()
   for fltr, value in filters.items():
@@ -89,7 +90,7 @@ def _course_query_for_filters(filters):
     except KeyError:
       pass
 
-  if not ('ld' in filters or 'ud' in filters):
+  if not ('ld' in filters or 'ud' in filters or any(token.type == 'course_number' for token in tokens)):
     query = query.merge(filter_queries_by_name['lower_and_upper'](value))
 
   for code, area_name in const.GE_AREAS_BY_OASIS_ABBRV.items():
@@ -271,7 +272,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
 
   for token in tokens:
     keyword_sql_query = keyword_sql_query.merge(TokenQueries.query_for_token(token))
-  filter_sql_query, ordering = _course_query_for_filters(request_args)
+  filter_sql_query, ordering = _course_query_for_filters(request_args, tokens)
   sql_query = filter_sql_query.merge(keyword_sql_query)
   if user_meta:
     sql_query = personalize_sql_query_for_search(sql_query, request_args, user_meta)
