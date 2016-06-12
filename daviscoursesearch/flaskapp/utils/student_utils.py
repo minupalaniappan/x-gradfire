@@ -525,7 +525,6 @@ def store_ge_progress(user_id):
     for cat, cat_areas in const.GE_AREAS_BY_CATEGORY.items()}
 
   for area, area_total in area_totals.items():
-
     category = next(category for category, areas in const.GE_AREAS_BY_CATEGORY.items() if area in areas)
     if area_total['units'] >= const.AREA_MINIMUMS[area]:
       if const.CAT_HAS_EXACT_MINIMUM[category] or cat_totals[category] >= const.CAT_MINIMUMS[category]:

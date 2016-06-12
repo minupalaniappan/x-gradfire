@@ -4,8 +4,12 @@ services:
     build: .
     ports:
       - "5000:5000"
+    links:
+      - discourse-pg
     depends_on:
       - discourse-pg
+    entrypoint: [/discourse/docker/wait-for-it.sh, "discourse-pg:5432", --]
+    command: ["/usr/bin/python3", "main.py"]
   discourse-pg:
     image: postgres:9.5
     volumes_from:
