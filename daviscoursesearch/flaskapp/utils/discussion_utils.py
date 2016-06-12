@@ -32,7 +32,7 @@ def escape_user_content(question):
             question[k] = html.escape(v)
         elif isinstance(v, list):
             for item in v:
-                escape_user_content(v)
+                escape_user_content(item)
 
     return question
 
