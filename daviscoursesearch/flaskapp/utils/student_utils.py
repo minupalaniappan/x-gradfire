@@ -1,6 +1,6 @@
 import base64
 from collections import OrderedDict
-from datetime import datetime, timedelta
+from datetime import datetime
 from email.utils import parseaddr
 from itertools import groupby
 import hmac, hashlib
@@ -8,6 +8,8 @@ import json
 import os
 import psycopg2
 import psycopg2.extras
+from .calendar_utils import add_course_to_calendar
+from icalendar import Calendar
 import re
 import sendgrid
 from ...common import config, constants as const
@@ -21,8 +23,6 @@ from .course_utils import get_courses, sections_for_query, meetings_course_query
 from .major_utils import compute_major_progress, get_major_req_json
 from itertools import chain
 from urllib.parse import quote_plus
-from .calendar_utils import add_course_to_calendar
-from icalendar import Calendar
 
 class SignupError(Exception):
   pass
@@ -128,7 +128,7 @@ def add_user(email, password, name, role, major_ids=None):
     raise InvalidNameError('Name field is required')
 
   if role not in const.USER_ROLES:
-    role = const.USER_ROLES[0]
+    raise SignupError('Unknown error')
 
   salt, checksum = salt_and_checksum_text(password)
   verification_code = random_base64_string()

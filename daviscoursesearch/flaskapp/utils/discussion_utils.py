@@ -44,7 +44,7 @@ def add_user_answered(question, user_id):
 
     return question
 
-def questions_from_completed_courses(courses):
+def questions_from_completed_courses(courses, user_id):
     cur = db_conn.cursor()
     questions = list()
     for course in courses:
@@ -53,9 +53,16 @@ def questions_from_completed_courses(courses):
         cur.execute("""SELECT id, question FROM course_questions q
             LEFT JOIN course_votes ON question_id = q.id
             WHERE subject = %s AND number = %s
+            AND NOT EXISTS (SELECT id FROM course_answers a
+                WHERE a.question_id = q.id
+                    AND a.user_id = %s)
             GROUP BY q.id ORDER BY sum(vote)""",
-            (course['subject'], course['number']))
-        questionId, questionText = cur.fetchone()
+            (course['subject'], course['number'], user_id))
+        question = cur.fetchone()
+        if not question:
+            # No available question or user has already answered
+            continue
+        questionId, questionText = question
         questions.append({
             'questionId': questionId,
             'questionText': questionText,

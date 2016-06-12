@@ -1887,7 +1887,7 @@ var DCS = {
         }, false);
       }
     },
-    submitQuestion(q) {
+    submitQuestion: function(q) {
       var qID = q.getAttribute("cardID");
       var arrOfElems = Array.prototype.slice.call(document.getElementsByClassName("questionCard"));
       var inputText = arrOfElems.filter(function (ele) {

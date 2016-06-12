@@ -611,7 +611,7 @@ def profile():
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('student_profile.html', **context,
-            relevant_questions=questions_from_completed_courses(completed_courses),
+            relevant_questions=questions_from_completed_courses(completed_courses, session['user_id']),
             progress_up_to_date=user_progress_is_current(session['user_id']),
             completed_courses=completed_courses,
             major_progress=major_progress_by_id,
