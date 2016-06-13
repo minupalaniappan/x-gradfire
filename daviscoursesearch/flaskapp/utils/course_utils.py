@@ -507,13 +507,17 @@ def previous_term_with_enrollment(subject, number, reference_term):
 EMPTY_ENROLLMENT_SAMPLE = {'available_seats': None, 'enrolled_seats': None, 'waitlist_length': None}
 def align_samples(samplesToAlign, anchorSamples):
   """
-
+  Aligns the first set of samples to the 'anchor' samples' time scale.
+  In the usage in add_enrollment_to_course,
+  samplesToAlign is the live enrollment,
+  and anchorSamples is historical.
   """
   lastDay = samplesToAlign[-1]['days_since_reg_start']
+
   try:
     anchorSampleDays = [sample['days_since_reg_start'] for sample in anchorSamples[::-1]]
-    lastDayAnchorIdx = (len(anchorSamples) - 1) - min(enumerate(anchorSampleDays), key=lambda idxAndDay: abs(lastDay - idxAndDay[1]))[0]
     alignedSamples = [{**sample.copy(), **EMPTY_ENROLLMENT_SAMPLE.copy()} for sample in anchorSamples]
+
     anchorIdxFloor = 0
     for sample in samplesToAlign:
       relevantSamples = enumerate(anchorSamples[anchorIdxFloor:])
@@ -521,8 +525,9 @@ def align_samples(samplesToAlign, anchorSamples):
       matchingAnchorSampleIdx, _ = min(relevantSamples, key=lambda idxAndSample: abs(sample['days_since_reg_start'] - idxAndSample[1]['days_since_reg_start']))
       alignedSamples[matchingAnchorSampleIdx] = sample
 
-    active_sample = None
-    for idx, sample in enumerate(alignedSamples):
+    active_sample = alignedSamples[0]
+    lastDayAnchorIdx = (len(anchorSamples) - 1) - min(enumerate(anchorSampleDays), key=lambda idxAndDay: abs(lastDay - idxAndDay[1]))[0]
+    for idx, sample in enumerate(alignedSamples[:lastDayAnchorIdx]):
       if sample['available_seats'] != None:
         active_sample = sample
       else:

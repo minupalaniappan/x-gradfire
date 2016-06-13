@@ -22,7 +22,7 @@ import math
 import time
 
 app = Flask(__name__)
-app.debug = True
+app.debug = (config.host != '0.0.0.0')
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key

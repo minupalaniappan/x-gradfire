@@ -50,24 +50,39 @@ def questions_from_completed_courses(courses, user_id):
     for course in courses:
         if not course.get('subject'):
             continue
-        cur.execute("""SELECT id, question FROM course_questions q
+
+        cur.execute("""SELECT id, question, coalesce((select coalesce(sum(max_enrollment), 0) from courses
+                where subject = q.subject and number = q.number
+                AND subject != 'PHE' and number != '001'
+                group by subject, number, term_year, term_month
+                order by term_year desc, term_month desc limit 1), 0)
+            FROM course_questions q
             LEFT JOIN course_votes ON question_id = q.id
             WHERE subject = %s AND number = %s
             AND NOT EXISTS (SELECT id FROM course_answers a
                 WHERE a.question_id = q.id
                     AND a.user_id = %s)
-            GROUP BY q.id ORDER BY sum(vote)""",
+            GROUP BY q.id
+            ORDER BY (select coalesce(sum(max_enrollment), 0) from courses
+                where subject = 'ECS' and number = '020'
+                group by subject, number, term_year, term_month
+                order by term_year desc, term_month desc limit 1), sum(vote)""",
             (course['subject'], course['number'], user_id))
         question = cur.fetchone()
         if not question:
             # No available question or user has already answered
             continue
-        questionId, questionText = question
+        questionId, questionText, courseEnrollment = question
         questions.append({
             'questionId': questionId,
             'questionText': questionText,
             'subject': course['subject'],
-            'number': course['number']})
+            'number': course['number'],
+            'courseEnrollment': courseEnrollment})
+    questions = sorted(questions, key=lambda q: q['courseEnrollment'], reverse=True)
+    for q in questions:
+        del q['courseEnrollment']
+
     return questions
 
 def questions_and_answers_for_course(subject, number, user_id):
