@@ -238,16 +238,18 @@
         </div>
       </div>
     </div>
-    <div id = 'fulfillments'>
-      {% if course['ge_areas'] %}
+    {% if course['ge_areas'] %}
+      <div id = 'fulfillments'>
         <span>Fulfillments</span>
-      {% endif %}
-      {% for fulfillment in course['ge_areas'] %}
-        <div>
-          <a href = "/search?q={{ fulfillment.replace(' ', '+') }}&ud=0">{{ fulfillment }}</a>
-        </div>
-      {% endfor %}
-    </div>
+        {% for fulfillment in course['ge_areas'] %}
+          <div>
+            <a href = "/search?q={{ fulfillment.replace(' ', '+') }}&ud=0">
+              <p>{{ fulfillment }}</p>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
     <div id = 'prerequisites'>
       {% if course['prerequisites'] %}
         <p class="course_meta_fullfillment"><span>Prerequisites:</span> {{ course['prerequisites'] }}</p>
