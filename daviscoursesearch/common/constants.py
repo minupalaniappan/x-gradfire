@@ -13,6 +13,19 @@ REGISTRATION_START_DATES_BY_TERM = {
     (2016, 10): datetime.date(2016, 5, 9)
 }
 
+PRETTY_MEETING_TYPE_BY_CODE = {
+  'LEC': 'Lecture',
+  'L/D': 'Lab/Discussion',
+  'LAB': 'Lab',
+  'WRK': 'Work',
+  'LIS': 'Listening',
+  'DIS': 'Discussion',
+  'F-V': 'Film Viewing',
+  'REC': 'Recording',
+  'PRJ': 'Project',
+  'SEM': 'Seminar',
+  'TUT': 'Tutorial'
+}
 INSTRUCTION_START_DATES_BY_TERM = {
     (2016, 10): datetime.datetime(2016, 9, 21)
 }

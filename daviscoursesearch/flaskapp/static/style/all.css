@@ -1441,7 +1441,7 @@ header {
         font-family: LogoRegular;
         font-size: 12px;
         color: #636363; }
-  #sModal .modal-body #clone {
+  #sModal .modal-body .clone {
     display: none; }
 
 /* END MODAL */

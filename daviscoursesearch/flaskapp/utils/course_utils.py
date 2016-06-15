@@ -410,6 +410,7 @@ def normalize_section_meetings(section):
      'end_time': meeting[1],
      'location': meeting[2],
      'type': meeting[3],
+     'prettyType': const.PRETTY_MEETING_TYPE_BY_CODE.get(meeting[3], meeting[3]),
      'days': [DAYS[idx] for idx in range(6) if meeting[idx + 4]] # days in result set are offset by 3 elements
     }
 
