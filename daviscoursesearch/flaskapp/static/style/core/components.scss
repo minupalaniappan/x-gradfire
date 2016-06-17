@@ -280,9 +280,8 @@ header {
     text-align: center;
     p {
       a, span {
-        font-family: LogoRegular;
-        color: #333;
-        font-size: 21px;
+        @extend .text-small;
+        color: #000;
       }
       a:hover {
         text-decoration: underline;

@@ -140,7 +140,7 @@ footer {
 
 .dropdown {
   background-color: white; }
-  .dropdown .wrapper-block .text-small {
+  .dropdown .wrapper-block .text-small, .dropdown .wrapper-block .stickyFooter p a, .stickyFooter p .dropdown .wrapper-block a, .dropdown .wrapper-block .stickyFooter p span, .stickyFooter p .dropdown .wrapper-block span {
     color: #808080; }
   .dropdown #dropdownchange {
     color: #CC301F; }
@@ -216,7 +216,7 @@ input[type="submit"] {
 .medium, .header-medium, .text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-family: Regular; }
 
-.small, .header-small, .form-header-small, .text-small, .light {
+.small, .header-small, .form-header-small, .text-small, .stickyFooter p a, .stickyFooter p span, .light {
   font-family: Light; }
 
 .header-large {
@@ -237,7 +237,7 @@ input[type="submit"] {
 .text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-size: 15px; }
 
-.text-small {
+.text-small, .stickyFooter p a, .stickyFooter p span {
   font-size: 14px; }
 
 .text-italic {
@@ -686,9 +686,7 @@ header {
   padding: 15px 0px 15px 0px;
   text-align: center; }
   .stickyFooter p a, .stickyFooter p span {
-    font-family: LogoRegular;
-    color: #333;
-    font-size: 21px; }
+    color: #000; }
   .stickyFooter p a:hover {
     text-decoration: underline; }
 
@@ -1254,7 +1252,7 @@ header {
     #results_content #results_list > li .text-medium, #results_content #results_list > li #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #results_content #results_list > li span {
       font-size: 14px;
       line-height: 1.5em; }
-    #results_content #results_list > li .text-small {
+    #results_content #results_list > li .text-small, #results_content #results_list > li .stickyFooter p a, .stickyFooter p #results_content #results_list > li a, #results_content #results_list > li .stickyFooter p span, .stickyFooter p #results_content #results_list > li span {
       line-height: 1.5em;
       font-size: 13px;
       font-family: Semibold;
@@ -1803,7 +1801,7 @@ header {
     cursor: pointer;
     border-bottom: 1px solid #EBEBEB;
     padding: 15px; }
-    #sectionDistribution .threectable .lecturechild .section_meetings .text-small {
+    #sectionDistribution .threectable .lecturechild .section_meetings .text-small, #sectionDistribution .threectable .lecturechild .section_meetings .stickyFooter p a, .stickyFooter p #sectionDistribution .threectable .lecturechild .section_meetings a, #sectionDistribution .threectable .lecturechild .section_meetings .stickyFooter p span, .stickyFooter p #sectionDistribution .threectable .lecturechild .section_meetings span {
       text-align: left; }
     #sectionDistribution .threectable .lecturechild ._btn, #sectionDistribution .threectable .lecturechild .add_btn button, #sectionDistribution .threectable .lecturechild .del_btn button {
       padding-left: 0px;
@@ -1833,7 +1831,7 @@ header {
       padding: 0px;
       display: inline-block;
       margin-left: 0px; }
-    #sectionDistribution .threectable .lecturechild .text-small {
+    #sectionDistribution .threectable .lecturechild .text-small, #sectionDistribution .threectable .lecturechild .stickyFooter p a, .stickyFooter p #sectionDistribution .threectable .lecturechild a, #sectionDistribution .threectable .lecturechild .stickyFooter p span, .stickyFooter p #sectionDistribution .threectable .lecturechild span {
       font-family: Regular;
       color: #B0B0B0;
       padding: 0px;
@@ -2274,7 +2272,7 @@ header {
     font-size: 35px; }
   #course_sections .lecturechild .text-medium, #course_sections .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #course_sections .lecturechild span {
     font-size: 31px; }
-  #course_sections .lecturechild .text-small {
+  #course_sections .lecturechild .text-small, #course_sections .lecturechild .stickyFooter p a, .stickyFooter p #course_sections .lecturechild a, #course_sections .lecturechild .stickyFooter p span, .stickyFooter p #course_sections .lecturechild span {
     font-size: 30px; }
   #course_sections ul li {
     display: block; }
