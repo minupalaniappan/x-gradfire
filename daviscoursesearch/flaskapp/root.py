@@ -20,14 +20,12 @@ import json
 import urllib.parse
 import math
 import time
-from flask.ext.babel import Babel
 
 app = Flask(__name__)
 app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
-babel = Babel(app)
 
 @app.errorhandler(Exception)
 def handle_exception(error):
