@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class = "btnContainer">
-      <button class = "courseBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}" id = "addBtn" event = "false">Add</button>
+      <button class = "courseBtn" id="addBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}"  event = "false">Add</button>
     </div>
   </div>
   <div class = "meetingWrapper">
@@ -31,7 +31,7 @@
 
 {% macro event(meet) %}
   <div class = "meetingContainer">
-    <p class = "type">{{ meet['type'] }}</p>
+    <p class = "type">{{ meet['prettyType'] }}</p>
     <p class = "location">{{ meet['location'] }}</p>
     <div class ="timeAndDay">
       <p class = "timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
@@ -194,31 +194,28 @@
               <div id = "filterTeachers">
                 <div>
                   <p>Filter by teacher</p>
-                  <select id = "teachers"></select>
+                  <select id = "teachers">
+                    <option>All</option>
+                    {% for instructor in course['instructors'] %}
+                      <option>{{ instructor['name'] }}</option>
+                    {% endfor %}
+                  </select>
                 </div>
                 <div>
                   <p>Sort</p>
                   <select id = "sorts">
-                    <option value = "waitlist">Seats Available</option>
-                    <option value = "crn">CRN</option>
+                    <option value = "seatsAvailable">Seats Available</option>
+                    <option value = "sectionNumber">Section Number</option>
                   </select>
                 </div>
-                <input type="checkbox" name="seats" id = "seatChecker"><span style = "font-family: Regular; color: #333; font-size: 13px">Only with seats</span>
               </div>
             </div>
-            <div class = "sectionContainer" id = "clone">
+            <div class = "sectionContainer clone">
               {{ sectionList({}) }}
             </div>
-            <div id = "activeList">
+            <div id = "sectionList">
               {% for sec in course['sections'] %}
-                <div class ="sectionContainer">
-                  {{ sectionList(sec) }}
-                </div>
-              {% endfor %}
-            </div>
-            <div id = "allList" style = "display: none">
-              {% for sec in course['sections'] %}
-                <div class ="sectionContainer">
+                <div class = "sectionContainer">
                   {{ sectionList(sec) }}
                 </div>
               {% endfor %}
