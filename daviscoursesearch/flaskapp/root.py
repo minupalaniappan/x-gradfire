@@ -20,6 +20,7 @@ import json
 import urllib.parse
 import math
 import time
+from flask.ext.babel import Babel
 
 app = Flask(__name__)
 app.debug = True
