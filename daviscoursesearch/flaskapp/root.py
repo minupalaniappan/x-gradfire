@@ -26,6 +26,7 @@ app.debug = True
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+babel = Babel(app)
 
 @app.errorhandler(Exception)
 def handle_exception(error):
