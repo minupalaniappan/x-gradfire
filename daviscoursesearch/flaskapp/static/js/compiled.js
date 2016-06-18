@@ -1,18 +1,5 @@
 'use strict';
 
-/*import {constants} from "modules/constants"
-import {common} from "modules/common"
-import {transcript_upload} from "modules/transcript_upload"
-import {user_settings} from "modules/user_settings"
-import {index} from "modules/index"
-import {profile} from "modules/profile"
-import {results} from "modules/results"
-import {course} from "modules/course"
-import {instructor} from "modules/instructor"
-import {schedule} from "modules/schedule"
-import {login} from "modules/login"
-import {signup} from "modules/signup"*/
-
 var DCS = {
   //adding major page
   constants: {
