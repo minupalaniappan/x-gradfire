@@ -1853,6 +1853,7 @@ var DCS = {
       });
     },
     _init: function() {
+      this.testReact();
       this.showMajorProgress();
       this.showGeProgress();
     }

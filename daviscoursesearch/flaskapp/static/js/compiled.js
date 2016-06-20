@@ -1833,6 +1833,7 @@ var DCS = {
       });
     },
     _init: function _init() {
+      this.testReact();
       this.showMajorProgress();
       this.showGeProgress();
     }
