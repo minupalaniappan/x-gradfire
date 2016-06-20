@@ -215,7 +215,7 @@ var DCS = {
     },
     qaResponseWithAnswerId: function qaResponseWithAnswerId(answerId) {
       return Array.prototype.slice.call(document.getElementsByClassName('qaResponse')).filter(function (qaResp) {
-        return qaResp.dataset.answerId == answerId;
+        qaResp.dataset.answerId == answerId;
       })[0];
     },
     addVote: function addVote(typeVoted, votedId) {
@@ -783,7 +783,7 @@ var DCS = {
       }
     },
     sanitizeSection: function sanitizeSection(section) {
-      for (key in section) {
+      for (var key in section) {
         if (key === 'meetings') {
           for (var i = 0; i < section[key].length; i++) {
             if (!section[key][i]['days'].length) {
@@ -836,7 +836,7 @@ var DCS = {
       return false;
     },
     addMeetingToDOM: function addMeetingToDOM(container, meeting, futureMeetingType) {
-      for (obj in meeting['content']) {
+      for (var obj in meeting['content']) {
         if (typeof meeting['content'][obj] === 'undefined') {
           meeting['content'][obj] = 'TBA';
         }
@@ -989,7 +989,7 @@ var DCS = {
       $('#grade_spread').empty();
       $('#per_term_data').find('option').remove().end();
       var instructor = $("#select_teacher_per_term_data").find('option:selected').text();
-      for (grade in window.COURSE['grades']) {
+      for (var grade in window.COURSE['grades']) {
         if (window.COURSE['grades'][grade]['instructor'] === instructor) {
           var quarter_grade = window.COURSE['grades'][grade];
           var term_name = "";
@@ -1008,7 +1008,7 @@ var DCS = {
               break;
           }
           $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
-          for (section_grade in window.COURSE['grades']) {
+          for (var section_grade in window.COURSE['grades']) {
             if (flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
               this.populateTerm();
               flag = false;
@@ -1030,7 +1030,7 @@ var DCS = {
       if (term === "NO DATA") {
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
-        for (section_grade in window.COURSE['grades']) {
+        for (var section_grade in window.COURSE['grades']) {
           if (flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length - 4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
             flag = false;
           }
@@ -1477,12 +1477,12 @@ var DCS = {
         _loop();
       }
       var newMeetingsList = _.indexBy(meetingsList, 'days');
-      for (dayGroup in newMeetingsList) {
+      for (var dayGroup in newMeetingsList) {
         var tempObj = newMeetingsList[dayGroup];
         newMeetingsList[dayGroup] = [];
         newMeetingsList[dayGroup].push(tempObj);
       }
-      for (dayGroup in newMeetingsList) {
+      for (var dayGroup in newMeetingsList) {
         if (dayGroup.length > 1) {
           for (var p = 0; p < newMeetingsList[dayGroup].length; p++) {
             for (var z = 0; z < newMeetingsList[dayGroup][p]['days'].length; z++) {
@@ -1495,7 +1495,7 @@ var DCS = {
           delete newMeetingsList[dayGroup];
         }
       }
-      for (dayGroup in newMeetingsList) {
+      for (var dayGroup in newMeetingsList) {
         newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], 'start_time_minutes');
       }
       return newMeetingsList;
@@ -1704,7 +1704,7 @@ var DCS = {
     },
     showMajorProgress: function showMajorProgress() {
       var categoryRow = document.getElementById('major_row');
-      for (key in window.MAJOR_PROGRESS) {
+      for (var key in window.MAJOR_PROGRESS) {
         var major = window.USER_META['majors'].filter(function (major_option) {
           return major_option['id'] == key;
         })[0];
