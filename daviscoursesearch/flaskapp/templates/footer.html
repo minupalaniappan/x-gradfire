@@ -16,7 +16,7 @@
         Discourse is a student-run website and is not affiliated with the University of California.
       </p>-->
     </footer>
-    {% for script in footer_scripts|default([]) + ['compiled.js'] + ['react.min.js'] + ['react-dom.min.js'] %}
+    {% for script in footer_scripts|default([]) + ['react.min.js'] + ['react-dom.min.js'] + ['compiled.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
     {% endfor %}
   </div>
