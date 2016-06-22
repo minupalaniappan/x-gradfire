@@ -1,8 +1,43 @@
+{% macro dropdownSection(course) %}
+  <div class = "idContainer" id = "{{ course['id'] }}">
+    <a href = "{{ course['url'] }}" class = "link">
+      {{ course['subject'] }} {{ course['number'] }}
+    </a>
+    <div class = "metaDataDropDown">
+      <p class="section">{{ course['section'] }}</p>
+      <p class = "crn">{{ course['crn'] }}</p>
+    </div>
+    <div class = "instructorData">
+      <p class = "instructor">{{ course['instructor'] }}</p>
+    </div>
+    <div class = "delAction">
+       <button class = "delBtn" courseID = "{{ course['id'] }}">Delete</button>
+    </div>
+  </div>
+{% endmacro %}
+{% macro dropdownSectionTermMonth(course) %}
+  <div class = "termContainer" termMonth = "{{ course['term_month'] }}" termYear = "{{ course['term_year'] }}">
+    <p class = "metaData">{{ course['term_month'] }} | {{ course['term_year'] }}</p>
+    <div class = "classWrapper">
+      <div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
+        {{ dropdownSection({}) }}
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+<div id = "termContainerClone" style = "display: none";>
+  {{ dropdownSectionTermMonth({}) }}
+</div>
+
  </div>
-    </section>
+  </section>
     <footer class = "stickyFooter">
       <p>
-        <a href="mailto:team@ucdiscourse.com">Contact</a>
+        <a href="mailto:team@ucdiscourse.com">Contact</a> |
+        <a href="/about">About</a> |
+        <a href="/team">Team</a> |
+        <a href="/faq">FAQ</a> |
+        <a href="/privacy">Privacy</a> |
         {% if is_admin %}
           <span>| </span><a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a><span> |</span>
         {% endif %}
@@ -16,6 +51,10 @@
         Discourse is a student-run website and is not affiliated with the University of California.
       </p>-->
     </footer>
+    <script type="text/javascript">
+      window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+      window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
+    </script>
     {% for script in footer_scripts|default([]) + ['compiled.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
     {% endfor %}

@@ -8,16 +8,20 @@
 {% set title = request.args.get('q') %}
 {% include 'header.html' %}
 {% import 'common/term_navigation.html' as term_nav with context %}
-{{ term_nav.termNavigation(prev_term_link, next_term_link) }}
+  <div class = "termContainerResults">
+  	<div class = "termMaxWidth">
+ 		{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
+ 	</div>
+  </div>
 	<div id = 'searchContent'>
 		<section id="filterSection">
 			<div id="filters" class="inner">
 				<div>
-					<p class = "header-medium">Filters</p>
+					<p class = "header-medium titleResult">Filters</p>
 					{% if user_meta %}
 							<div class='filter'>
 								{{ filter_checkbox('pslz_prereq') }}
-								<a href="{{ url_toggle_filter('pslz_prereq') }}" class = "text-medium">Classes I Can Take (*)</a>
+								<a href="{{ url_toggle_filter('pslz_prereq') }}" class = "text-medium">Classes I Can Take </a>
 							</div>
 							<div class='filter'>
 								{{ filter_checkbox('pslz_major') }}
@@ -51,7 +55,7 @@
 				</div>
 				{% if courses_ge_areas %}
 					<div id="results_ge_areas">
-							<p class = "header-medium">GE Areas</p>
+							<p class = "header-medium titleResult">GE Areas</p>
 						<ul>
 							{% for area, completed in courses_ge_areas %}
 								{% set code = ge_codes_by_area[area] %}
@@ -110,13 +114,11 @@
 							{{ course['units_frmt'] }} units
 						</p>
 						{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
-							<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] ~ ' (' ~  (100 * course['total_available_seats'] / course['total_max_enrollment']) | round(0) | int ~ '%)  seats available' }}</p>
+							<p class = "seats text-small"style = "color: #27DB7B">{{ course['total_available_seats'] }} {{ ' (' ~  (100 * course['total_available_seats'] / course['total_max_enrollment']) | round(0) | int ~ '%)' }} open seats {{ ' of ' ~ course['total_max_enrollment'] if course['total_max_enrollment'] }} </p>
 						{% elif course['total_max_enrollment'] != None %}
 							<p class = "seats text-small"style = "color: #DE1F1F">Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
 						{% endif %}
-						{% if course['total_max_enrollment'] %}
-							<p class="seats text-small"> {{ course['total_max_enrollment'] ~ ' total' }}</p>
-						{% endif %}
+
 						{% if course['prerequisites'] %}
 							<p class="text-medium">Prerequisites: {{ course['prerequisites'] }}</p>
 						{% endif %}

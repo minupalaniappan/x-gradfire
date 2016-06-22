@@ -2,6 +2,22 @@
 {% set page = 'profile' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js', 'underscore.js'] %}
 {% include 'header.html' %}
+  {% macro questionCard (question) %}
+    <div class = "questionCard" cardID = "{{ question['questionId'] }}">
+      <div class = "questionMetaData">
+        <p>{{ question['subject'] }} {{ question['number'] }}</p>
+      </div>
+      <div class = "questionContent">
+        <p>{{ question['questionText'] }}</p>
+      </div>
+      <div class = "questionResponse">
+        {% set questionPlaceholder = 'Answer this question' if user_meta['verified'] else 'Verify your email to answer.' %}
+          <input {{ 'disabled' if not user_meta['verified'] }} name="profileCardResponse" class = "questionResponseText" placeholder = "{{ questionPlaceholder }}" />
+
+        <button cardID = "{{ question['questionId'] }}" class = "questionSend">Submit</button>
+      </div>
+    </div>
+  {% endmacro %}
   <section id="student_summary">
     <div id = 'userprofile'>
       <div class = "inline-text mobileView">
@@ -25,30 +41,43 @@
       </div>
     {% endif %}
   </section>
+  <section id = "answerQuestions">
+
+  </section>
   <section id = "progress_card">
     <section id = "major_row" class="area_container"></section>
   </section>
-
-
-<section class = "list_block">
-  <div class = "course_list" id = "total">
-    <div id = "course_header">
-      <p class = "header-large">All courses</p>
+<div class = "listWrapper">
+  <section class = "answerBlock">
+    <p class = "totalQuestions">{{ relevant_questions | length }} unanswered questions</p>
+    <div class = "questionsAllAnswered" style = "display: none">
+      <p>Questions all answered</p>
     </div>
-    <div id = "overflowscroll">
-      {% for course in completed_courses %}
-        <div class = 'course_container'>
-          <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
-        </div>
-      {% endfor %}
+    {% for q in relevant_questions %}
+      {{ questionCard(q) }}
+    {% endfor %}
+  </section>
+  <section class = "list_block">
+    <div class = "course_list" id = "total">
+      <div id = "course_header">
+        <p class = "header-large">All courses</p>
+      </div>
+      <div id = "overflowscroll">
+        {% for course in completed_courses %}
+          <div class = 'course_container'>
+            <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+          </div>
+        {% endfor %}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
   window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
   window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
+  window.QUESTIONS = JSON.parse('{{ relevant_questions | tojson | safe }}');
 </script>
 {% include 'footer.html' %}

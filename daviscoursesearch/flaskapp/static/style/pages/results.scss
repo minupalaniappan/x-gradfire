@@ -1,29 +1,64 @@
 $results-width: 600px;
 
+.termContainerResults {
+  width: 100%;
+  border-bottom: 1px solid $uc-sub-light;
+  padding: 10px 0px 10px 0px;
+  position: fixed;
+  background-color: white;
+  text-align: left;
+  .termMaxWidth {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+
 #toggleContent {
-  ul {
-    list-style-type: none;
-    li {
+  .wrapperForTerms {
+    display: table;
+    .specficTermWrapper, .currentTerm {
       display: inline-block;
-      font-family: Regular;
-    }
-    li + li::before {
-        content: " | ";
-    }
-    a {
-      color: $uc-blue;
-      :visited {
-        color: $uc-blue;
+      padding: 8px 12px 8px 12px;
+      background-color: white;
+      box-sizing: border-box;
+      border: 1px solid $uc-sub-light;
+      &:nth-child(2n) {
+        border-right: none;
+        border-left: none;
+      }
+      &:first-child {
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px;
+        border-left: 1px solid $uc-sub-light;
+      }
+      &:first-child.currentTerm {
+        border-left: 1px solid #39B499;
+      }
+      &:last-child {
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px;
+        border-right: 1px solid $uc-sub-light;
+      }
+      &:last-child.currentTerm {
+        border-right: 1px solid #39B499;
       }
     }
-    li.currentTerm {
-      font-family: Bold;
+    .currentTerm {
+      background-color: $uc-green;
+      border-color: #39B499;
+      a {
+        color: white;
+        font-family: LogoBold;
+      }
+    }
+    a {
+      color: $uc-gray;
+      font-family: LogoRegular;
+      font-size: 13px;
     }
   }
-  background-color: white;
-  border-bottom: 1px solid $uc-sub-light;
   position: relative;
-  width: 100%;
+  //width: 100%;
   box-sizing: border-box;
   @extend .clearfix;
   @media screen and (max-width: $narrow-width) {
@@ -31,7 +66,7 @@ $results-width: 600px;
     padding: 0;
   }
   padding: 15px 0px 15px 0px;
-  text-align: center;
+  text-align: left;
   #fwd {
     text-align: right;
     //float: right;
@@ -94,10 +129,13 @@ $results-width: 600px;
 }
 #results_content {
   padding: 0 5px;
+  .titleResult {
+    padding: 8px 0px 8px 0px;
+  }
   #searchContent {
     @extend .main_wide_fixed;
     margin: 0 auto;
-    padding-top: 20px;
+    padding-top: 120px;
     display: table;
     width:100%;
     table-layout: fixed;
@@ -132,7 +170,7 @@ $results-width: 600px;
         }
       }
       .filter {
-        padding: 3px 0px 3px 0px;
+        padding: 6px 0px 6px 0px;
         .text-medium {
           font-size: 15px;
           color: $uc-dark-header;
@@ -145,7 +183,7 @@ $results-width: 600px;
           @media screen and (max-width: $narrow-width) {
             overflow: hidden;
           }
-          padding: 2px 0px 2px 0px;
+          padding: 6px 0px 6px 0px;
         }
       }
     }

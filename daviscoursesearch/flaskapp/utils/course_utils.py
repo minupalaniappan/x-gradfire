@@ -13,6 +13,7 @@ import json
 import re
 import psycopg2
 import sys
+import time
 
 def subjectsWithPrequisitesForTerm(term_year, term_month):
   cur = db_conn.cursor()
@@ -183,6 +184,8 @@ def sections_for_query(query, *args, **kwargs):
   columns = [column[0] for column in cur.description]
   sections = [{columns[i]: record[i] for i in range(0, len(columns))} for record in cur.fetchall()]
   for section in sections:
+    section['instructor'] = instructor_name_for_id(section['instructor_id'])
+    section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
     del section['title_desc_tsv']
     if section.get('prerequisite_tree'):
       del section['prerequisite_tree']
@@ -243,11 +246,11 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
       course[column] = value
     # TODO create explicit mappings of course  cols / sectin colds
     # or maybe this hints courses should be split into 2 tables, courses and sections
-
-    del course['instructor_id']
-    del course['available_seats']
-    del course['max_enrollment']
-    del course['crn']
+    if not omit_sections:
+      del course['instructor_id']
+      del course['available_seats']
+      del course['max_enrollment']
+      del course['crn']
 
     number = int(course['number'][:3])
     if number < 100:
@@ -258,8 +261,6 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
       course['lower_division'] = False
     if not omit_sections:
       for section in chain((first_section,), sections):
-        section['instructor'] = instructor_name_for_id(section['instructor_id'])
-        section['available_seats'] = correct_available_seats(section['available_seats'], section['waitlist_length'])
         course['sections'].append(section)
 
     try:
@@ -274,7 +275,7 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
 
   return courses
 
-def add_enrollment_aggregates(course_query, term_year, term_month):
+def add_enrollment_aggregates(course_query):
   """
   Aggregates course query to class level from section level. Any WHERE conditions in the provided
   course_query are added onto a new JOIN which performs the aggregation.
@@ -283,6 +284,8 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
   where_conditions_non_agg = [condition for condition in course_query.where_conditions if 'courses.' in condition[0]]
   where_conditions_aggregate = [condition for condition in course_query.where_conditions if condition not in where_conditions_non_agg]
   existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in where_conditions_non_agg])
+  if existing_where_conditions:
+    existing_where_conditions = 'WHERE true' +  existing_where_conditions
   existing_values = [condition[1:] for condition in where_conditions_non_agg if isinstance(condition, tuple) and len(condition) > 1]
   existing_values = list(chain(*existing_values))
 
@@ -295,12 +298,14 @@ def add_enrollment_aggregates(course_query, term_year, term_month):
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses WHERE  term_year = %s and term_month = %s {} GROUP BY term_year, term_month, subject, number, title) course_agg
+    FROM courses
+    {}
+    GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), term_year, term_month, *existing_values),)
+      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), *existing_values),)
 
   # Remove all where conditions except aggregates
   if course_query.group_by:
@@ -405,6 +410,7 @@ def normalize_section_meetings(section):
      'end_time': meeting[1],
      'location': meeting[2],
      'type': meeting[3],
+     'prettyType': const.PRETTY_MEETING_TYPE_BY_CODE.get(meeting[3], meeting[3]),
      'days': [DAYS[idx] for idx in range(6) if meeting[idx + 4]] # days in result set are offset by 3 elements
     }
 
@@ -420,8 +426,12 @@ def normalize_section_meetings(section):
   section['meetings_sorted_time'] = sorted(section['meetings'], key=lambda meeting: meeting['start_time_minutes'])
   return section
 
-MAX_SAMPLES = 50
+MAX_SAMPLES = 100
 def reduce_enrollment_samples_to_day(enrollment_samples):
+  """
+  TODO equate samples per day to ensure even sample distribution,
+  which supports even chart labels
+  """
   seen = set()
   step = int(len(enrollment_samples) / MAX_SAMPLES)
   if step < 1:
@@ -434,18 +444,24 @@ def reduce_enrollment_samples_to_day(enrollment_samples):
 
 def enrollment_samples_for_course(term_year, term_month, subject, number):
   cur = db_conn.cursor()
-
+  dropDeadline = const.DROP_DEADLINE_BY_TERM.get((term_year, term_month))
+  timestampCutoff = sys.maxsize
+  if dropDeadline:
+    timestampCutoff = time.mktime(dropDeadline.timetuple())
+    print(timestampCutoff)
   cur.execute("""SELECT timestamp, available_seats, enrolled_seats, waitlist_length FROM courses_enrollment
-    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s
+    WHERE term_year = %s AND term_month = %s AND subject = %s AND number = %s AND timestamp < %s
     ORDER BY timestamp ASC""",
-    (term_year, term_month, subject, number))
+    (term_year, term_month, subject, number, timestampCutoff))
+
   enrollment_samples = [{'timestamp': row[0],
     'date': datetime.fromtimestamp(row[0]).strftime('%m-%d'),
+    'days_since_reg_start': (datetime.fromtimestamp(row[0]).date() - const.REGISTRATION_START_DATES_BY_TERM[(term_year, term_month)]).days,
     'available_seats': row[1],
     'enrolled_seats': row[2],
     'waitlist_length': row[3]} for row in cur.fetchall()]
 
-  return reduce_enrollment_samples_to_day(enrollment_samples)
+  return enrollment_samples
 
 def previous_term(term_year, term_month):
   term_month = int(term_month)
@@ -472,7 +488,7 @@ def latest_term_course_offered(subject, number, title_url_component=None):
   cur.execute(query, args)
   return cur.fetchone()
 
-def most_recent_term_with_course_enrollment(subject, number, reference_term):
+def previous_term_with_enrollment(subject, number, reference_term):
   cur = db_conn.cursor()
   year, month = reference_term
   if 5 <= month <= 7:
@@ -481,10 +497,47 @@ def most_recent_term_with_course_enrollment(subject, number, reference_term):
     term_conditions = ' NOT term_month <@ int4range(5, 8) '
 
   cur.execute("""SELECT term_year, term_month from courses_enrollment
-    WHERE subject = %s and number = %s AND {}
+    WHERE subject = %s AND number = %s
+      AND (term_year < %s OR (term_year = %s AND term_month < %s)) --
+    AND {}
     ORDER BY term_year desc, term_month desc limit 1""".format(term_conditions),
-    (subject, number))
+    (subject, number, year, year, month))
+
   return cur.fetchone()
+
+EMPTY_ENROLLMENT_SAMPLE = {'available_seats': None, 'enrolled_seats': None, 'waitlist_length': None}
+def align_samples(samplesToAlign, anchorSamples):
+  """
+  Aligns the first set of samples to the 'anchor' samples' time scale.
+  In the usage in add_enrollment_to_course,
+  samplesToAlign is the live enrollment,
+  and anchorSamples is historical.
+  """
+  lastDay = samplesToAlign[-1]['days_since_reg_start']
+
+  try:
+    anchorSampleDays = [sample['days_since_reg_start'] for sample in anchorSamples[::-1]]
+    alignedSamples = [{**sample.copy(), **EMPTY_ENROLLMENT_SAMPLE.copy()} for sample in anchorSamples]
+
+    anchorIdxFloor = 0
+    for sample in samplesToAlign:
+      relevantSamples = enumerate(anchorSamples[anchorIdxFloor:])
+      sampleDays = sample['days_since_reg_start']
+      matchingAnchorSampleIdx, _ = min(relevantSamples, key=lambda idxAndSample: abs(sample['days_since_reg_start'] - idxAndSample[1]['days_since_reg_start']))
+      alignedSamples[matchingAnchorSampleIdx] = sample
+
+    active_sample = alignedSamples[0]
+    lastDayAnchorIdx = (len(anchorSamples) - 1) - min(enumerate(anchorSampleDays), key=lambda idxAndDay: abs(lastDay - idxAndDay[1]))[0]
+    for idx, sample in enumerate(alignedSamples[:lastDayAnchorIdx]):
+      if sample['available_seats'] != None:
+        active_sample = sample
+      else:
+        alignedSamples[idx]['available_seats'] = active_sample['available_seats']
+        alignedSamples[idx]['waitlist_length'] = active_sample['waitlist_length']
+        alignedSamples[idx]['enrolled_seats'] = active_sample['enrolled_seats']
+    return alignedSamples
+  except ValueError:
+    return align_samples(anchorSamples, samplesToAlign)
 
 def add_enrollment_to_course(course):
   course['live_enrollment'] = enrollment_samples_for_course(course['term_year'],
@@ -492,16 +545,20 @@ def add_enrollment_to_course(course):
     course['subject'],
     course['number'])
 
-  most_recent_term = most_recent_term_with_course_enrollment(course['subject'], course['number'],
+  most_recent_term = previous_term_with_enrollment(course['subject'], course['number'],
     (course['term_year'], course['term_month']))
-  if most_recent_term and (course['term_year'], course['term_month']) > most_recent_term:
+  if most_recent_term:
     previous_enrollment_samples = enrollment_samples_for_course(*most_recent_term, course['subject'], course['number'])
+    previous_enrollment_samples = reduce_enrollment_samples_to_day(previous_enrollment_samples)
+    course['live_enrollment'] = align_samples(course['live_enrollment'], previous_enrollment_samples)
+    # course['live_enrollment'] = reduce_enrollment_samples_to_day(course['live_enrollment'])
     course['historical_enrollment'] = {
       'term_year': most_recent_term[0],
       'session': const.PRETTY_SESSION_BY_MONTH[most_recent_term[1]],
       'samples': previous_enrollment_samples}
   else:
-    course['historical_enrollment'] = []
+    course['historical_enrollment'] = {}
+    course['live_enrollment'] = reduce_enrollment_samples_to_day(course['live_enrollment'])
 
 def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
   """
@@ -521,7 +578,7 @@ def similar_classes_by_subject_and_number(term_year, term_month, subject, number
     query = query.merge(FilterConditions.lower_division(1))
   else:
     query = query.merge(FilterConditions.upper_division(1))
-  add_enrollment_aggregates(query, term_year, term_month)
+  add_enrollment_aggregates(query)
   return sorted(course_query(*query.sql_and_values(), omit_sections=True, sort=True),
     key=lambda course: course['total_max_enrollment'],
     reverse=True)
@@ -537,7 +594,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
     detail_query.where_conditions.append(('courses.title_url_component = %s', title))
 
   detail_query = detail_query.merge(meetings_course_query())
-  add_enrollment_aggregates(detail_query, term_year, term_month)
+  add_enrollment_aggregates(detail_query)
   detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
   try:
     course = course_query(*detail_query.sql_and_values())[0]
@@ -554,7 +611,6 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
 
   instructors = list(set(instructors))
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
-
 
   course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
   for grade in course['grades']:

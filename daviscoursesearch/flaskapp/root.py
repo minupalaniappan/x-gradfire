@@ -4,8 +4,8 @@ from flask import Flask, abort, render_template, request, redirect, session, url
 from functools import wraps
 from .utils.course_utils import get_course_detail, alternative_sections_for_course, course_metadata_for_term, subjectsWithPrequisitesForTerm
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token
-from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token, ical_from_added_courses
+from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer, questions_from_completed_courses
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils.prereq_utils import store_prereq_json
@@ -22,7 +22,7 @@ import math
 import time
 
 app = Flask(__name__)
-app.debug = True
+app.debug = (config.host != '0.0.0.0')
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
@@ -59,12 +59,19 @@ def auth_required(func):
 
     return verify_auth
 
-def url_modify_keys(*kv_pairs):
-    args = request.args.to_dict()
-    for key, value in kv_pairs:
-        args[key] = value
-    return request.base_url + '?' + urllib.parse.urlencode(args)
+@app.context_processor
+def template_utility_processor():
+    def url_modify_keys(_raw=False, **kv_pairs):
+        args = request.args.to_dict()
+        for key, value in kv_pairs.items():
+            args[key] = value
+        if _raw:
+            return request.base_url + '?' + '&'.join(['='.join((k, v)) for k, v in args.items()])
+        else:
+            return request.base_url + '?' + urllib.parse.urlencode(args)
+    return dict(url_modify_keys=url_modify_keys)
 
+url_modify_keys = template_utility_processor()['url_modify_keys']
 def url_toggle_filter(filter_name, default=False):
     args = request.args.to_dict()
     if filter_name in args:
@@ -98,9 +105,11 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         pass
 
     return {
+            'active_terms': utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
             'added_courses': added_courses,
             'user_meta': user_meta,
             'sessions': const.TERM_SESSION_BY_MONTH,
+            'pretty_sessions': const.PRETTY_SESSION_BY_MONTH,
             'is_admin': user_is_admin(session.get('user_id')),
             'url_toggle_filter': url_toggle_filter,
             'cache_buster': config.last_commit_hash,
@@ -311,10 +320,13 @@ def handle_signup():
     major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
     try:
         user_id = add_user(form_stripped.get('email', ''), form_stripped.get('password', ''),
-            form_stripped.get('name', ''), major_ids)
+            form_stripped.get('name', ''), form_stripped.get('userRole'), major_ids)
     except SignupError as e:
         return signup_form(errors=[str(e)])
-    resp = make_response(redirect(url_for('transcript_upload')))
+    if form_stripped.get('userRole') == 'student':
+        resp = make_response(redirect(url_for('transcript_upload')))
+    else:
+        resp = make_response(redirect(url_for('profile')))
     return establish_user_session(user_id, resp)
 
 @app.route('/verify_email', methods=['GET'])
@@ -382,16 +394,17 @@ def search():
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['term_year'] = term_year
+    context['term_month'] = term_month
 
     if term_year and term_month:
         if (term_year, term_month) < const.MAX_TERM:
             next_term_year, next_term_month = utils.next_term(term_year, term_month)
             context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
-            context['next_term_link'] = url_modify_keys(('term_year', next_term_year), ('term_month', next_term_month))
+            context['next_term_link'] = url_modify_keys(term_year=next_term_year, term_month=next_term_month)
         if (term_year, term_month) != const.LOWEST_TERM:
             prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
             context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
-            context['prev_term_link'] = url_modify_keys(('term_year', prev_term_year), ('term_month', prev_term_month))
+            context['prev_term_link'] = url_modify_keys(term_year=prev_term_year, term_month=prev_term_month)
 
 
     return render_template('results.html',
@@ -556,6 +569,15 @@ def log_error():
     log_js_exception(err_message, url, linecol, session.get('user_id'))
     return '1'
 
+@app.route('/api/schedule_ics/<int:term_year>/<int:term_month>')
+@auth_required
+def ical_for_student(term_year, term_month):
+    body = ical_from_added_courses(session.get('user_id'), term_year, term_month)
+    resp =  make_response(body)
+    filename = '{}{}Calendar.ics'.format(const.PRETTY_SESSION_BY_MONTH[term_month], term_year)
+    resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
+    return resp
+
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
 def transcript_upload():
@@ -575,6 +597,7 @@ def transcript_upload():
 @app.route("/profile")
 @auth_required
 def profile():
+    context = template_context()
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
@@ -585,15 +608,20 @@ def profile():
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
 
-    return render_template('profile.html', **template_context(),
-        progress_up_to_date=user_progress_is_current(session['user_id']),
-        completed_courses=completed_courses_and_urls(session['user_id']),
-        major_progress=major_progress_by_id,
-        ge_req_progress=sorted_progress,
-        major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
-        ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
-        course_url_for_section=course_url_for_section,
-        ge_category_minimums=const.CAT_MINIMUMS)
+    if context['user_meta']['role'] == 'student':
+        completed_courses = completed_courses_and_urls(session['user_id'])
+        return render_template('student_profile.html', **context,
+            relevant_questions=questions_from_completed_courses(completed_courses, session['user_id']),
+            progress_up_to_date=user_progress_is_current(session['user_id']),
+            completed_courses=completed_courses,
+            major_progress=major_progress_by_id,
+            ge_req_progress=sorted_progress,
+            major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
+            ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
+            course_url_for_section=course_url_for_section,
+            ge_category_minimums=const.CAT_MINIMUMS)
+    else:
+        return render_template('employee_profile.html', **context)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
@@ -637,13 +665,12 @@ def schedule(term_year, term_session):
     sections_without_tuple_key = [(term, [(utils.stringify_obj_for_json(section)) for section in sections])
             for term, sections in sections_without_tuple_key]
 
-    context['added_courses']['json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
+    context['schedule_added_courses_json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
 
     return render_template('schedule.html',
-        active_terms=utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
-        term_session_pretty=const.PRETTY_SESSION_BY_MONTH, days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
+        days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
 def sitemap():
@@ -666,3 +693,16 @@ def subjects_for_term(term_year, term_session):
 @app.route('/blog/uc-davis-textbook-market')
 def ucd_textbook_market():
     return render_template('blog/ucd_textbook_market.html', **template_context())
+
+@app.route('/about')
+def about():
+    return render_template('about.html', **template_context())
+@app.route('/team')
+def team():
+    return render_template('team.html', **template_context())
+@app.route('/faq')
+def faq():
+    return render_template('faq.html', **template_context())
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html', **template_context())

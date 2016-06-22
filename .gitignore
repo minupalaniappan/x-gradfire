@@ -10,3 +10,4 @@ build
 *.ipynb
 *.css.map
 compiled.js
+all.css

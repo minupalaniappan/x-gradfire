@@ -44,6 +44,47 @@ def add_user_answered(question, user_id):
 
     return question
 
+def questions_from_completed_courses(courses, user_id):
+    cur = db_conn.cursor()
+    questions = list()
+    for course in courses:
+        if not course.get('subject'):
+            continue
+
+        cur.execute("""SELECT id, question, coalesce((select coalesce(sum(max_enrollment), 0) from courses
+                where subject = q.subject and number = q.number
+                AND subject != 'PHE' and number != '001'
+                group by subject, number, term_year, term_month
+                order by term_year desc, term_month desc limit 1), 0)
+            FROM course_questions q
+            LEFT JOIN course_votes ON question_id = q.id
+            WHERE subject = %s AND number = %s
+            AND NOT EXISTS (SELECT id FROM course_answers a
+                WHERE a.question_id = q.id
+                    AND a.user_id = %s)
+            GROUP BY q.id
+            ORDER BY (select coalesce(sum(max_enrollment), 0) from courses
+                where subject = 'ECS' and number = '020'
+                group by subject, number, term_year, term_month
+                order by term_year desc, term_month desc limit 1), sum(vote)""",
+            (course['subject'], course['number'], user_id))
+        question = cur.fetchone()
+        if not question:
+            # No available question or user has already answered
+            continue
+        questionId, questionText, courseEnrollment = question
+        questions.append({
+            'questionId': questionId,
+            'questionText': questionText,
+            'subject': course['subject'],
+            'number': course['number'],
+            'courseEnrollment': courseEnrollment})
+    questions = sorted(questions, key=lambda q: q['courseEnrollment'], reverse=True)
+    for q in questions:
+        del q['courseEnrollment']
+
+    return questions
+
 def questions_and_answers_for_course(subject, number, user_id):
     cur = db_conn.cursor()
     cur.execute("""select row_to_json(question_and_answers) as questions from
@@ -57,7 +98,7 @@ def questions_and_answers_for_course(subject, number, user_id):
             left join students voters on voters.id = votes.user_id
             where a.question_id = q.id and NOT a.deleted
             group by a.id, students.id
-            ORDER BY students.role = 'student') as ans) as answers
+            ORDER BY students.role = 'student', sum(vote)) as ans) as answers
         from course_questions as q
         left join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id

@@ -8,7 +8,8 @@ import json
 import os
 import psycopg2
 import psycopg2.extras
-
+from .calendar_utils import add_course_to_calendar
+from icalendar import Calendar
 import re
 import sendgrid
 from ...common import config, constants as const
@@ -116,7 +117,7 @@ def verify_password(password):
   if len(password) > 128:
     raise InvalidPasswordError('Password length must be less than 128 characters')
 
-def add_user(email, password, name, major_ids):
+def add_user(email, password, name, role, major_ids=None):
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
     raise InvalidEmailError('Email must end with @ucdavis.edu')
@@ -126,6 +127,9 @@ def add_user(email, password, name, major_ids):
   if not name:
     raise InvalidNameError('Name field is required')
 
+  if role not in const.USER_ROLES:
+    raise SignupError('Unknown error')
+
   salt, checksum = salt_and_checksum_text(password)
   verification_code = random_base64_string()
   cur = db_conn.cursor()
@@ -133,7 +137,7 @@ def add_user(email, password, name, major_ids):
     cur.execute("""INSERT INTO students
       (name, salt, password_checksum, email, major_ids, verification_code, signup_time, role)
       VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), 'student'))
+      RETURNING id""", (name, salt, checksum, email, major_ids, verification_code, datetime.now(), role))
   except psycopg2.IntegrityError:
     raise DuplicateUserError('{} is already registered'.format(email))
 
@@ -194,15 +198,15 @@ def verify_login(email, password):
     return False
   return verify_login_with_id(user_id, password)
 
-from .course_utils import get_courses, sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
+from .course_utils import get_courses, course_query, add_enrollment_aggregates,  sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 
 def added_courses_for_student(user_id):
   query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
-      where_conditions=[('term_year >= %s', const.CURRENT_TERM[0]), ('term_month >= %s', const.CURRENT_TERM[1])])
+      where_conditions=[('courses.term_year >= %s', const.CURRENT_TERM[0]), ('courses.term_month >= %s', const.CURRENT_TERM[1])])
 
   query = query.merge(meetings_course_query())
-  sections = sections_for_query(*query.sql_and_values())
-
+  add_enrollment_aggregates(query)
+  sections = course_query(*query.sql_and_values(), omit_sections=True)
   sections = [normalize_section_meetings(section) for section in sections]
   sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
   sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section['term_year'], section['term_month']))
@@ -778,6 +782,8 @@ def completed_courses_and_urls(user_id):
   for course in courses:
     completed_courses.append({
       'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
+      'subject': course['subject'],
+      'number': course['number'],
       'url': url_for_section(course)
     })
 
@@ -832,3 +838,13 @@ def user_progress_is_current(user_id):
 
   return latest_uploaded_term >= previous_term(*const.CURRENT_TERM)
 
+def ical_from_added_courses(user_id, term_year, term_month):
+  cal = Calendar()
+  added_courses_by_term = added_courses_for_student(user_id)['sections']
+  added_courses = added_courses_by_term.get((term_year, term_month))
+  if not added_courses:
+    return None
+  for course in added_courses:
+    add_course_to_calendar(cal, course)
+
+  return cal.to_ical()

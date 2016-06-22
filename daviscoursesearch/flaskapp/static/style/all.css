@@ -26,7 +26,7 @@
    License: none (public domain)
 */
 html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+h1, h2, #page_about .team .persons .person h3, #page_team .team .persons .person h3, #page_faq .team .persons .person h3, #page_privacy .team .persons .person h3, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
 del, dfn, em, img, ins, kbd, q, s, samp,
 small, strike, strong, sub, sup, tt, var,
@@ -140,7 +140,7 @@ footer {
 
 .dropdown {
   background-color: white; }
-  .dropdown .wrapper-block .text-small {
+  .dropdown .wrapper-block .text-small, .dropdown .wrapper-block .stickyFooter p a, .stickyFooter p .dropdown .wrapper-block a, .dropdown .wrapper-block .stickyFooter p span, .stickyFooter p .dropdown .wrapper-block span {
     color: #808080; }
   .dropdown #dropdownchange {
     color: #CC301F; }
@@ -213,10 +213,10 @@ input[type="submit"] {
 .large, .header-large, .text-large {
   font-family: Semibold; }
 
-.medium, .header-medium, .text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements {
+.medium, .header-medium, .text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-family: Regular; }
 
-.small, .header-small, .form-header-small, .text-small, .light {
+.small, .header-small, .form-header-small, .text-small, .stickyFooter p a, .stickyFooter p span, .light {
   font-family: Light; }
 
 .header-large {
@@ -234,14 +234,104 @@ input[type="submit"] {
 .text-large {
   font-size: 17px; }
 
-.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements {
+.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span {
   font-size: 15px; }
 
-.text-small {
+.text-small, .stickyFooter p a, .stickyFooter p span {
   font-size: 14px; }
 
 .text-italic {
   font-size: 15px; }
+
+#page_about, #page_team, #page_faq, #page_privacy {
+  background-color: white; }
+  #page_about #main, #page_team #main, #page_faq #main, #page_privacy #main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 80px; }
+  #page_about #login, #page_about #searchform, #page_team #login, #page_team #searchform, #page_faq #login, #page_faq #searchform, #page_privacy #login, #page_privacy #searchform {
+    display: none; }
+  #page_about #team, #page_team #team, #page_faq #team, #page_privacy #team {
+    text-align: center; }
+  #page_about .block, #page_about #course_object #courseData, #course_object #page_about #courseData, #page_about #course_object #courseOfferings, #course_object #page_about #courseOfferings, #page_about #major_object #majorData, #major_object #page_about #majorData, #page_about #major_object #majorOfferings, #major_object #page_about #majorOfferings, #page_team .block, #page_team #course_object #courseData, #course_object #page_team #courseData, #page_team #course_object #courseOfferings, #course_object #page_team #courseOfferings, #page_team #major_object #majorData, #major_object #page_team #majorData, #page_team #major_object #majorOfferings, #major_object #page_team #majorOfferings, #page_faq .block, #page_faq #course_object #courseData, #course_object #page_faq #courseData, #page_faq #course_object #courseOfferings, #course_object #page_faq #courseOfferings, #page_faq #major_object #majorData, #major_object #page_faq #majorData, #page_faq #major_object #majorOfferings, #major_object #page_faq #majorOfferings, #page_privacy .block, #page_privacy #course_object #courseData, #course_object #page_privacy #courseData, #page_privacy #course_object #courseOfferings, #course_object #page_privacy #courseOfferings, #page_privacy #major_object #majorData, #major_object #page_privacy #majorData, #page_privacy #major_object #majorOfferings, #major_object #page_privacy #majorOfferings {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px; }
+    #page_about .block h1, #page_about #course_object #courseData h1, #course_object #page_about #courseData h1, #page_about #course_object #courseOfferings h1, #course_object #page_about #courseOfferings h1, #page_about #major_object #majorData h1, #major_object #page_about #majorData h1, #page_about #major_object #majorOfferings h1, #major_object #page_about #majorOfferings h1, #page_team .block h1, #page_team #course_object #courseData h1, #course_object #page_team #courseData h1, #page_team #course_object #courseOfferings h1, #course_object #page_team #courseOfferings h1, #page_team #major_object #majorData h1, #major_object #page_team #majorData h1, #page_team #major_object #majorOfferings h1, #major_object #page_team #majorOfferings h1, #page_faq .block h1, #page_faq #course_object #courseData h1, #course_object #page_faq #courseData h1, #page_faq #course_object #courseOfferings h1, #course_object #page_faq #courseOfferings h1, #page_faq #major_object #majorData h1, #major_object #page_faq #majorData h1, #page_faq #major_object #majorOfferings h1, #major_object #page_faq #majorOfferings h1, #page_privacy .block h1, #page_privacy #course_object #courseData h1, #course_object #page_privacy #courseData h1, #page_privacy #course_object #courseOfferings h1, #course_object #page_privacy #courseOfferings h1, #page_privacy #major_object #majorData h1, #major_object #page_privacy #majorData h1, #page_privacy #major_object #majorOfferings h1, #major_object #page_privacy #majorOfferings h1 {
+      font-family: Semibold;
+      color: #333;
+      font-size: 20px;
+      padding: 20px 0px 20px 0px; }
+    #page_about .block h2, #page_about #course_object #courseData h2, #course_object #page_about #courseData h2, #page_about #course_object #courseOfferings h2, #course_object #page_about #courseOfferings h2, #page_about #major_object #majorData h2, #major_object #page_about #majorData h2, #page_about #major_object #majorOfferings h2, #major_object #page_about #majorOfferings h2, #page_about .block .team .persons .person h3, #page_about .team .persons .person .block h3, #page_about #course_object #courseData .team .persons .person h3, #page_about .team .persons .person #course_object #courseData h3, #course_object #page_about #courseData .team .persons .person h3, #course_object #page_about .team .persons .person #courseData h3, #page_about #course_object #courseOfferings .team .persons .person h3, #page_about .team .persons .person #course_object #courseOfferings h3, #course_object #page_about #courseOfferings .team .persons .person h3, #course_object #page_about .team .persons .person #courseOfferings h3, #page_about #major_object #majorData .team .persons .person h3, #page_about .team .persons .person #major_object #majorData h3, #major_object #page_about #majorData .team .persons .person h3, #major_object #page_about .team .persons .person #majorData h3, #page_about #major_object #majorOfferings .team .persons .person h3, #page_about .team .persons .person #major_object #majorOfferings h3, #major_object #page_about #majorOfferings .team .persons .person h3, #major_object #page_about .team .persons .person #majorOfferings h3, #page_team .team .persons .person #page_about .block h3, #page_team .team .persons .person #page_about #course_object #courseData h3, #page_team .team .persons .person #course_object #page_about #courseData h3, #page_team .team .persons .person #page_about #course_object #courseOfferings h3, #page_team .team .persons .person #course_object #page_about #courseOfferings h3, #page_team .team .persons .person #page_about #major_object #majorData h3, #page_team .team .persons .person #major_object #page_about #majorData h3, #page_team .team .persons .person #page_about #major_object #majorOfferings h3, #page_team .team .persons .person #major_object #page_about #majorOfferings h3, #page_faq .team .persons .person #page_about .block h3, #page_faq .team .persons .person #page_about #course_object #courseData h3, #page_faq .team .persons .person #course_object #page_about #courseData h3, #page_faq .team .persons .person #page_about #course_object #courseOfferings h3, #page_faq .team .persons .person #course_object #page_about #courseOfferings h3, #page_faq .team .persons .person #page_about #major_object #majorData h3, #page_faq .team .persons .person #major_object #page_about #majorData h3, #page_faq .team .persons .person #page_about #major_object #majorOfferings h3, #page_faq .team .persons .person #major_object #page_about #majorOfferings h3, #page_privacy .team .persons .person #page_about .block h3, #page_privacy .team .persons .person #page_about #course_object #courseData h3, #page_privacy .team .persons .person #course_object #page_about #courseData h3, #page_privacy .team .persons .person #page_about #course_object #courseOfferings h3, #page_privacy .team .persons .person #course_object #page_about #courseOfferings h3, #page_privacy .team .persons .person #page_about #major_object #majorData h3, #page_privacy .team .persons .person #major_object #page_about #majorData h3, #page_privacy .team .persons .person #page_about #major_object #majorOfferings h3, #page_privacy .team .persons .person #major_object #page_about #majorOfferings h3, #page_team .block h2, #page_team #course_object #courseData h2, #course_object #page_team #courseData h2, #page_team #course_object #courseOfferings h2, #course_object #page_team #courseOfferings h2, #page_team #major_object #majorData h2, #major_object #page_team #majorData h2, #page_team #major_object #majorOfferings h2, #major_object #page_team #majorOfferings h2, #page_about .team .persons .person #page_team .block h3, #page_about .team .persons .person #page_team #course_object #courseData h3, #page_about .team .persons .person #course_object #page_team #courseData h3, #page_about .team .persons .person #page_team #course_object #courseOfferings h3, #page_about .team .persons .person #course_object #page_team #courseOfferings h3, #page_about .team .persons .person #page_team #major_object #majorData h3, #page_about .team .persons .person #major_object #page_team #majorData h3, #page_about .team .persons .person #page_team #major_object #majorOfferings h3, #page_about .team .persons .person #major_object #page_team #majorOfferings h3, #page_team .block .team .persons .person h3, #page_team .team .persons .person .block h3, #page_team #course_object #courseData .team .persons .person h3, #page_team .team .persons .person #course_object #courseData h3, #course_object #page_team #courseData .team .persons .person h3, #course_object #page_team .team .persons .person #courseData h3, #page_team #course_object #courseOfferings .team .persons .person h3, #page_team .team .persons .person #course_object #courseOfferings h3, #course_object #page_team #courseOfferings .team .persons .person h3, #course_object #page_team .team .persons .person #courseOfferings h3, #page_team #major_object #majorData .team .persons .person h3, #page_team .team .persons .person #major_object #majorData h3, #major_object #page_team #majorData .team .persons .person h3, #major_object #page_team .team .persons .person #majorData h3, #page_team #major_object #majorOfferings .team .persons .person h3, #page_team .team .persons .person #major_object #majorOfferings h3, #major_object #page_team #majorOfferings .team .persons .person h3, #major_object #page_team .team .persons .person #majorOfferings h3, #page_faq .team .persons .person #page_team .block h3, #page_faq .team .persons .person #page_team #course_object #courseData h3, #page_faq .team .persons .person #course_object #page_team #courseData h3, #page_faq .team .persons .person #page_team #course_object #courseOfferings h3, #page_faq .team .persons .person #course_object #page_team #courseOfferings h3, #page_faq .team .persons .person #page_team #major_object #majorData h3, #page_faq .team .persons .person #major_object #page_team #majorData h3, #page_faq .team .persons .person #page_team #major_object #majorOfferings h3, #page_faq .team .persons .person #major_object #page_team #majorOfferings h3, #page_privacy .team .persons .person #page_team .block h3, #page_privacy .team .persons .person #page_team #course_object #courseData h3, #page_privacy .team .persons .person #course_object #page_team #courseData h3, #page_privacy .team .persons .person #page_team #course_object #courseOfferings h3, #page_privacy .team .persons .person #course_object #page_team #courseOfferings h3, #page_privacy .team .persons .person #page_team #major_object #majorData h3, #page_privacy .team .persons .person #major_object #page_team #majorData h3, #page_privacy .team .persons .person #page_team #major_object #majorOfferings h3, #page_privacy .team .persons .person #major_object #page_team #majorOfferings h3, #page_faq .block h2, #page_faq #course_object #courseData h2, #course_object #page_faq #courseData h2, #page_faq #course_object #courseOfferings h2, #course_object #page_faq #courseOfferings h2, #page_faq #major_object #majorData h2, #major_object #page_faq #majorData h2, #page_faq #major_object #majorOfferings h2, #major_object #page_faq #majorOfferings h2, #page_about .team .persons .person #page_faq .block h3, #page_about .team .persons .person #page_faq #course_object #courseData h3, #page_about .team .persons .person #course_object #page_faq #courseData h3, #page_about .team .persons .person #page_faq #course_object #courseOfferings h3, #page_about .team .persons .person #course_object #page_faq #courseOfferings h3, #page_about .team .persons .person #page_faq #major_object #majorData h3, #page_about .team .persons .person #major_object #page_faq #majorData h3, #page_about .team .persons .person #page_faq #major_object #majorOfferings h3, #page_about .team .persons .person #major_object #page_faq #majorOfferings h3, #page_team .team .persons .person #page_faq .block h3, #page_team .team .persons .person #page_faq #course_object #courseData h3, #page_team .team .persons .person #course_object #page_faq #courseData h3, #page_team .team .persons .person #page_faq #course_object #courseOfferings h3, #page_team .team .persons .person #course_object #page_faq #courseOfferings h3, #page_team .team .persons .person #page_faq #major_object #majorData h3, #page_team .team .persons .person #major_object #page_faq #majorData h3, #page_team .team .persons .person #page_faq #major_object #majorOfferings h3, #page_team .team .persons .person #major_object #page_faq #majorOfferings h3, #page_faq .block .team .persons .person h3, #page_faq .team .persons .person .block h3, #page_faq #course_object #courseData .team .persons .person h3, #page_faq .team .persons .person #course_object #courseData h3, #course_object #page_faq #courseData .team .persons .person h3, #course_object #page_faq .team .persons .person #courseData h3, #page_faq #course_object #courseOfferings .team .persons .person h3, #page_faq .team .persons .person #course_object #courseOfferings h3, #course_object #page_faq #courseOfferings .team .persons .person h3, #course_object #page_faq .team .persons .person #courseOfferings h3, #page_faq #major_object #majorData .team .persons .person h3, #page_faq .team .persons .person #major_object #majorData h3, #major_object #page_faq #majorData .team .persons .person h3, #major_object #page_faq .team .persons .person #majorData h3, #page_faq #major_object #majorOfferings .team .persons .person h3, #page_faq .team .persons .person #major_object #majorOfferings h3, #major_object #page_faq #majorOfferings .team .persons .person h3, #major_object #page_faq .team .persons .person #majorOfferings h3, #page_privacy .team .persons .person #page_faq .block h3, #page_privacy .team .persons .person #page_faq #course_object #courseData h3, #page_privacy .team .persons .person #course_object #page_faq #courseData h3, #page_privacy .team .persons .person #page_faq #course_object #courseOfferings h3, #page_privacy .team .persons .person #course_object #page_faq #courseOfferings h3, #page_privacy .team .persons .person #page_faq #major_object #majorData h3, #page_privacy .team .persons .person #major_object #page_faq #majorData h3, #page_privacy .team .persons .person #page_faq #major_object #majorOfferings h3, #page_privacy .team .persons .person #major_object #page_faq #majorOfferings h3, #page_privacy .block h2, #page_privacy #course_object #courseData h2, #course_object #page_privacy #courseData h2, #page_privacy #course_object #courseOfferings h2, #course_object #page_privacy #courseOfferings h2, #page_privacy #major_object #majorData h2, #major_object #page_privacy #majorData h2, #page_privacy #major_object #majorOfferings h2, #major_object #page_privacy #majorOfferings h2, #page_about .team .persons .person #page_privacy .block h3, #page_about .team .persons .person #page_privacy #course_object #courseData h3, #page_about .team .persons .person #course_object #page_privacy #courseData h3, #page_about .team .persons .person #page_privacy #course_object #courseOfferings h3, #page_about .team .persons .person #course_object #page_privacy #courseOfferings h3, #page_about .team .persons .person #page_privacy #major_object #majorData h3, #page_about .team .persons .person #major_object #page_privacy #majorData h3, #page_about .team .persons .person #page_privacy #major_object #majorOfferings h3, #page_about .team .persons .person #major_object #page_privacy #majorOfferings h3, #page_team .team .persons .person #page_privacy .block h3, #page_team .team .persons .person #page_privacy #course_object #courseData h3, #page_team .team .persons .person #course_object #page_privacy #courseData h3, #page_team .team .persons .person #page_privacy #course_object #courseOfferings h3, #page_team .team .persons .person #course_object #page_privacy #courseOfferings h3, #page_team .team .persons .person #page_privacy #major_object #majorData h3, #page_team .team .persons .person #major_object #page_privacy #majorData h3, #page_team .team .persons .person #page_privacy #major_object #majorOfferings h3, #page_team .team .persons .person #major_object #page_privacy #majorOfferings h3, #page_faq .team .persons .person #page_privacy .block h3, #page_faq .team .persons .person #page_privacy #course_object #courseData h3, #page_faq .team .persons .person #course_object #page_privacy #courseData h3, #page_faq .team .persons .person #page_privacy #course_object #courseOfferings h3, #page_faq .team .persons .person #course_object #page_privacy #courseOfferings h3, #page_faq .team .persons .person #page_privacy #major_object #majorData h3, #page_faq .team .persons .person #major_object #page_privacy #majorData h3, #page_faq .team .persons .person #page_privacy #major_object #majorOfferings h3, #page_faq .team .persons .person #major_object #page_privacy #majorOfferings h3, #page_privacy .block .team .persons .person h3, #page_privacy .team .persons .person .block h3, #page_privacy #course_object #courseData .team .persons .person h3, #page_privacy .team .persons .person #course_object #courseData h3, #course_object #page_privacy #courseData .team .persons .person h3, #course_object #page_privacy .team .persons .person #courseData h3, #page_privacy #course_object #courseOfferings .team .persons .person h3, #page_privacy .team .persons .person #course_object #courseOfferings h3, #course_object #page_privacy #courseOfferings .team .persons .person h3, #course_object #page_privacy .team .persons .person #courseOfferings h3, #page_privacy #major_object #majorData .team .persons .person h3, #page_privacy .team .persons .person #major_object #majorData h3, #major_object #page_privacy #majorData .team .persons .person h3, #major_object #page_privacy .team .persons .person #majorData h3, #page_privacy #major_object #majorOfferings .team .persons .person h3, #page_privacy .team .persons .person #major_object #majorOfferings h3, #major_object #page_privacy #majorOfferings .team .persons .person h3, #major_object #page_privacy .team .persons .person #majorOfferings h3 {
+      font-family: Semibold;
+      color: #333;
+      font-size: 17px;
+      padding: 5px 0px 5px 0px; }
+    #page_about .block p, #page_about #course_object #courseData p, #course_object #page_about #courseData p, #page_about #course_object #courseOfferings p, #course_object #page_about #courseOfferings p, #page_about #major_object #majorData p, #major_object #page_about #majorData p, #page_about #major_object #majorOfferings p, #major_object #page_about #majorOfferings p, #page_team .block p, #page_team #course_object #courseData p, #course_object #page_team #courseData p, #page_team #course_object #courseOfferings p, #course_object #page_team #courseOfferings p, #page_team #major_object #majorData p, #major_object #page_team #majorData p, #page_team #major_object #majorOfferings p, #major_object #page_team #majorOfferings p, #page_faq .block p, #page_faq #course_object #courseData p, #course_object #page_faq #courseData p, #page_faq #course_object #courseOfferings p, #course_object #page_faq #courseOfferings p, #page_faq #major_object #majorData p, #major_object #page_faq #majorData p, #page_faq #major_object #majorOfferings p, #major_object #page_faq #majorOfferings p, #page_privacy .block p, #page_privacy #course_object #courseData p, #course_object #page_privacy #courseData p, #page_privacy #course_object #courseOfferings p, #course_object #page_privacy #courseOfferings p, #page_privacy #major_object #majorData p, #major_object #page_privacy #majorData p, #page_privacy #major_object #majorOfferings p, #major_object #page_privacy #majorOfferings p {
+      font-family: Regular;
+      color: #808080;
+      text-align: left;
+      line-height: 1.5em;
+      word-wrap: break-word; }
+    #page_about .block a, #page_about #course_object #courseData a, #course_object #page_about #courseData a, #page_about #course_object #courseOfferings a, #course_object #page_about #courseOfferings a, #page_about #major_object #majorData a, #major_object #page_about #majorData a, #page_about #major_object #majorOfferings a, #major_object #page_about #majorOfferings a, #page_team .block a, #page_team #course_object #courseData a, #course_object #page_team #courseData a, #page_team #course_object #courseOfferings a, #course_object #page_team #courseOfferings a, #page_team #major_object #majorData a, #major_object #page_team #majorData a, #page_team #major_object #majorOfferings a, #major_object #page_team #majorOfferings a, #page_faq .block a, #page_faq #course_object #courseData a, #course_object #page_faq #courseData a, #page_faq #course_object #courseOfferings a, #course_object #page_faq #courseOfferings a, #page_faq #major_object #majorData a, #major_object #page_faq #majorData a, #page_faq #major_object #majorOfferings a, #major_object #page_faq #majorOfferings a, #page_privacy .block a, #page_privacy #course_object #courseData a, #course_object #page_privacy #courseData a, #page_privacy #course_object #courseOfferings a, #course_object #page_privacy #courseOfferings a, #page_privacy #major_object #majorData a, #major_object #page_privacy #majorData a, #page_privacy #major_object #majorOfferings a, #major_object #page_privacy #majorOfferings a {
+      color: #5AA3E8;
+      text-decoration: underline; }
+    #page_about .block #centerd, #page_about #course_object #courseData #centerd, #course_object #page_about #courseData #centerd, #page_about #course_object #courseOfferings #centerd, #course_object #page_about #courseOfferings #centerd, #page_about #major_object #majorData #centerd, #major_object #page_about #majorData #centerd, #page_about #major_object #majorOfferings #centerd, #major_object #page_about #majorOfferings #centerd, #page_team .block #centerd, #page_team #course_object #courseData #centerd, #course_object #page_team #courseData #centerd, #page_team #course_object #courseOfferings #centerd, #course_object #page_team #courseOfferings #centerd, #page_team #major_object #majorData #centerd, #major_object #page_team #majorData #centerd, #page_team #major_object #majorOfferings #centerd, #major_object #page_team #majorOfferings #centerd, #page_faq .block #centerd, #page_faq #course_object #courseData #centerd, #course_object #page_faq #courseData #centerd, #page_faq #course_object #courseOfferings #centerd, #course_object #page_faq #courseOfferings #centerd, #page_faq #major_object #majorData #centerd, #major_object #page_faq #majorData #centerd, #page_faq #major_object #majorOfferings #centerd, #major_object #page_faq #majorOfferings #centerd, #page_privacy .block #centerd, #page_privacy #course_object #courseData #centerd, #course_object #page_privacy #courseData #centerd, #page_privacy #course_object #courseOfferings #centerd, #course_object #page_privacy #courseOfferings #centerd, #page_privacy #major_object #majorData #centerd, #major_object #page_privacy #majorData #centerd, #page_privacy #major_object #majorOfferings #centerd, #major_object #page_privacy #majorOfferings #centerd {
+      text-align: center; }
+    #page_about .block #btnContainer, #page_about #course_object #courseData #btnContainer, #course_object #page_about #courseData #btnContainer, #page_about #course_object #courseOfferings #btnContainer, #course_object #page_about #courseOfferings #btnContainer, #page_about #major_object #majorData #btnContainer, #major_object #page_about #majorData #btnContainer, #page_about #major_object #majorOfferings #btnContainer, #major_object #page_about #majorOfferings #btnContainer, #page_team .block #btnContainer, #page_team #course_object #courseData #btnContainer, #course_object #page_team #courseData #btnContainer, #page_team #course_object #courseOfferings #btnContainer, #course_object #page_team #courseOfferings #btnContainer, #page_team #major_object #majorData #btnContainer, #major_object #page_team #majorData #btnContainer, #page_team #major_object #majorOfferings #btnContainer, #major_object #page_team #majorOfferings #btnContainer, #page_faq .block #btnContainer, #page_faq #course_object #courseData #btnContainer, #course_object #page_faq #courseData #btnContainer, #page_faq #course_object #courseOfferings #btnContainer, #course_object #page_faq #courseOfferings #btnContainer, #page_faq #major_object #majorData #btnContainer, #major_object #page_faq #majorData #btnContainer, #page_faq #major_object #majorOfferings #btnContainer, #major_object #page_faq #majorOfferings #btnContainer, #page_privacy .block #btnContainer, #page_privacy #course_object #courseData #btnContainer, #course_object #page_privacy #courseData #btnContainer, #page_privacy #course_object #courseOfferings #btnContainer, #course_object #page_privacy #courseOfferings #btnContainer, #page_privacy #major_object #majorData #btnContainer, #major_object #page_privacy #majorData #btnContainer, #page_privacy #major_object #majorOfferings #btnContainer, #major_object #page_privacy #majorOfferings #btnContainer {
+      text-align: center;
+      padding-top: 20px; }
+      #page_about .block #btnContainer button, #page_about #course_object #courseData #btnContainer button, #course_object #page_about #courseData #btnContainer button, #page_about #course_object #courseOfferings #btnContainer button, #course_object #page_about #courseOfferings #btnContainer button, #page_about #major_object #majorData #btnContainer button, #major_object #page_about #majorData #btnContainer button, #page_about #major_object #majorOfferings #btnContainer button, #major_object #page_about #majorOfferings #btnContainer button, #page_team .block #btnContainer button, #page_team #course_object #courseData #btnContainer button, #course_object #page_team #courseData #btnContainer button, #page_team #course_object #courseOfferings #btnContainer button, #course_object #page_team #courseOfferings #btnContainer button, #page_team #major_object #majorData #btnContainer button, #major_object #page_team #majorData #btnContainer button, #page_team #major_object #majorOfferings #btnContainer button, #major_object #page_team #majorOfferings #btnContainer button, #page_faq .block #btnContainer button, #page_faq #course_object #courseData #btnContainer button, #course_object #page_faq #courseData #btnContainer button, #page_faq #course_object #courseOfferings #btnContainer button, #course_object #page_faq #courseOfferings #btnContainer button, #page_faq #major_object #majorData #btnContainer button, #major_object #page_faq #majorData #btnContainer button, #page_faq #major_object #majorOfferings #btnContainer button, #major_object #page_faq #majorOfferings #btnContainer button, #page_privacy .block #btnContainer button, #page_privacy #course_object #courseData #btnContainer button, #course_object #page_privacy #courseData #btnContainer button, #page_privacy #course_object #courseOfferings #btnContainer button, #course_object #page_privacy #courseOfferings #btnContainer button, #page_privacy #major_object #majorData #btnContainer button, #major_object #page_privacy #majorData #btnContainer button, #page_privacy #major_object #majorOfferings #btnContainer button, #major_object #page_privacy #majorOfferings #btnContainer button {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        display: inline-block;
+        font-weight: 500;
+        outline: 0;
+        padding: 3px 7px 4px 7px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #3ead73;
+        color: #fff;
+        border: 1px solid #31875a;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6);
+        font-size: 20px; }
+  #page_about .team, #page_team .team, #page_faq .team, #page_privacy .team {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px; }
+    #page_about .team h1, #page_team .team h1, #page_faq .team h1, #page_privacy .team h1 {
+      font-family: Semibold;
+      color: #333;
+      font-size: 28px;
+      padding: 20px 0px 20px 0px; }
+    #page_about .team .persons, #page_team .team .persons, #page_faq .team .persons, #page_privacy .team .persons {
+      display: table;
+      width: 100%; }
+      #page_about .team .persons .person, #page_team .team .persons .person, #page_faq .team .persons .person, #page_privacy .team .persons .person {
+        display: table-cell;
+        text-align: center;
+        width: 50%;
+        padding: 20px; }
+        #page_about .team .persons .person img, #page_team .team .persons .person img, #page_faq .team .persons .person img, #page_privacy .team .persons .person img {
+          width: 90px;
+          border-radius: 50px; }
+        #page_about .team .persons .person h2, #page_about .team .persons .person h3, #page_team .team .persons .person h2, #page_team .team .persons .person h3, #page_faq .team .persons .person h2, #page_faq .team .persons .person h3, #page_privacy .team .persons .person h2, #page_privacy .team .persons .person h3 {
+          font-family: Semibold;
+          color: #333;
+          font-size: 18px;
+          padding: 15px 0px 3px 0px; }
+        #page_about .team .persons .person h3, #page_team .team .persons .person h3, #page_faq .team .persons .person h3, #page_privacy .team .persons .person h3 {
+          font-family: Regular;
+          color: #808080;
+          padding: 3px 0px 3px 0px; }
 
 #page_transcript_upload #main {
   padding: 60px 0px 30px 0px; }
@@ -381,6 +471,60 @@ textarea {
 button {
   cursor: pointer; }
 
+/* dropdown */
+.dropDownCloneContainer {
+  border-left: 1px solid #D1D1D1;
+  margin: 5px 0px 5px 0px;
+  line-height: 15px; }
+  .dropDownCloneContainer .link {
+    margin-left: 5px;
+    color: #5AA3E8;
+    padding: 0px;
+    font-family: Semibold;
+    line-height: 15px; }
+  .dropDownCloneContainer .link:hover {
+    text-decoration: underline; }
+  .dropDownCloneContainer .metaDataDropDown, .dropDownCloneContainer .instructorData {
+    margin-left: 5px; }
+    .dropDownCloneContainer .metaDataDropDown p, .dropDownCloneContainer .instructorData p {
+      font-family: Regular;
+      font-size: 12px;
+      color: #D1D1D1; }
+
+/* end dropdown */
+/* Footer dropdown */
+.metaData {
+  font-family: Regular;
+  font-size: 13px;
+  color: #808080; }
+
+.delAction {
+  text-align: center; }
+  .delAction .delBtn {
+    background: #ff4d4d;
+    color: #fff;
+    border: 1px solid #ff1a1a;
+    box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+    border-radius: 3px;
+    display: inline-block;
+    font-weight: 500;
+    outline: 0;
+    padding: 3px 7px 4px 7px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    width: 80%;
+    margin: 5px 0px 5px 0px; }
+
+/* end dropdown */
 .rightSideDrawer {
   background-color: white;
   border-radius: 2px;
@@ -403,7 +547,7 @@ button {
       right: 40px;
       top: 230px;
       max-height: 150px; }
-      .rightSideDrawer .text-medium, .rightSideDrawer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse .rightSideDrawer .endorsements {
+      .rightSideDrawer .text-medium, .rightSideDrawer #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .rightSideDrawer span {
         padding: 10px 0px 10px 0px; } }
 
 .submit {
@@ -493,7 +637,10 @@ header {
       line-height: 68px; }
       header #header_frame #user_actions .nav_bar {
         display: inline-block;
-        position: relative; }
+        position: relative;
+        font-family: LogoBold;
+        color: white;
+        font-size: 15px; }
         header #header_frame #user_actions .nav_bar p {
           padding: 0px 10px 0px 10px;
           font-family: LogoRegular;
@@ -541,9 +688,7 @@ header {
   padding: 15px 0px 15px 0px;
   text-align: center; }
   .stickyFooter p a, .stickyFooter p span {
-    font-family: LogoRegular;
-    color: #333;
-    font-size: 21px; }
+    color: #000; }
   .stickyFooter p a:hover {
     text-decoration: underline; }
 
@@ -573,7 +718,7 @@ header {
   border-left: 1px solid #EBEBEB;
   border-bottom: 1px solid #EBEBEB;
   padding: 15px; }
-  .dropdown .text-medium:hover, .dropdown #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements:hover, #discourseWrapper .qabox .responseWrapperOut .qaResponse .dropdown .endorsements:hover {
+  .dropdown .text-medium:hover, .dropdown #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span:hover, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .dropdown span:hover {
     text-decoration: underline; }
   .dropdown .wrapper-block {
     text-align: left;
@@ -610,6 +755,247 @@ header {
     display: none; }
 
 /* Portrait and Landscape */
+.popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1060;
+  display: none;
+  max-width: 276px;
+  padding: 1px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-break: auto;
+  line-height: 1.42857;
+  text-align: left;
+  text-align: start;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  white-space: normal;
+  word-break: normal;
+  word-spacing: normal;
+  word-wrap: normal;
+  font-size: 14px;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ccc;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); }
+  .popover.top {
+    margin-top: -10px; }
+  .popover.right {
+    margin-left: 10px; }
+  .popover.bottom {
+    margin-top: 10px; }
+  .popover.left {
+    margin-left: -10px; }
+
+.popover-title {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #ebebeb;
+  border-radius: 5px 5px 0 0; }
+
+.popover-content {
+  padding: 9px 14px; }
+
+.popover > .arrow, .popover > .arrow:after {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid; }
+
+.popover > .arrow {
+  border-width: 11px; }
+
+.popover > .arrow:after {
+  border-width: 10px;
+  content: ""; }
+
+.popover.top > .arrow {
+  left: 50%;
+  margin-left: -11px;
+  border-bottom-width: 0;
+  border-top-color: #999999;
+  border-top-color: rgba(0, 0, 0, 0.25);
+  bottom: -11px; }
+  .popover.top > .arrow:after {
+    content: " ";
+    bottom: 1px;
+    margin-left: -10px;
+    border-bottom-width: 0;
+    border-top-color: #fff; }
+.popover.right > .arrow {
+  top: 50%;
+  left: -11px;
+  margin-top: -11px;
+  border-left-width: 0;
+  border-right-color: #999999;
+  border-right-color: rgba(0, 0, 0, 0.25); }
+  .popover.right > .arrow:after {
+    content: " ";
+    left: 1px;
+    bottom: -10px;
+    border-left-width: 0;
+    border-right-color: #fff; }
+.popover.bottom > .arrow {
+  left: 50%;
+  margin-left: -11px;
+  border-top-width: 0;
+  border-bottom-color: #999999;
+  border-bottom-color: rgba(0, 0, 0, 0.25);
+  top: -11px; }
+  .popover.bottom > .arrow:after {
+    content: " ";
+    top: 1px;
+    margin-left: -10px;
+    border-top-width: 0;
+    border-bottom-color: #fff; }
+.popover.left > .arrow {
+  top: 50%;
+  right: -11px;
+  margin-top: -11px;
+  border-right-width: 0;
+  border-left-color: #999999;
+  border-left-color: rgba(0, 0, 0, 0.25); }
+  .popover.left > .arrow:after {
+    content: " ";
+    right: 1px;
+    border-right-width: 0;
+    border-left-color: #fff;
+    bottom: -10px; }
+
+.modal-open {
+  overflow: hidden; }
+
+.modal {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  -webkit-overflow-scrolling: touch;
+  outline: 0; }
+  .modal.fade .modal-dialog {
+    -webkit-transform: translate(0, -25%);
+    -ms-transform: translate(0, -25%);
+    -o-transform: translate(0, -25%);
+    transform: translate(0, -25%);
+    -webkit-transition: -webkit-transform 0.3s ease-out;
+    -moz-transition: -moz-transform 0.3s ease-out;
+    -o-transition: -o-transform 0.3s ease-out;
+    transition: transform 0.3s ease-out; }
+  .modal.in .modal-dialog {
+    -webkit-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    -o-transform: translate(0, 0);
+    transform: translate(0, 0); }
+
+.modal-open .modal {
+  overflow-x: hidden;
+  overflow-y: auto; }
+
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 10px; }
+
+.modal-content {
+  position: relative;
+  background-color: #fff;
+  border: 1px solid #999;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  background-clip: padding-box;
+  outline: 0; }
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  background-color: #000; }
+  .modal-backdrop.fade {
+    opacity: 0;
+    filter: alpha(opacity=0); }
+  .modal-backdrop.in {
+    opacity: 0.5;
+    filter: alpha(opacity=50); }
+
+.modal-header {
+  padding: 15px;
+  border-bottom: 1px solid #e5e5e5; }
+  .modal-header:before, .modal-header:after {
+    content: " ";
+    display: table; }
+  .modal-header:after {
+    clear: both; }
+
+.modal-header .close {
+  margin-top: -2px; }
+
+.modal-title {
+  margin: 0;
+  line-height: 1.42857; }
+
+.modal-body {
+  position: relative;
+  padding: 15px; }
+
+.modal-footer {
+  padding: 15px;
+  text-align: right;
+  border-top: 1px solid #e5e5e5; }
+  .modal-footer:before, .modal-footer:after {
+    content: " ";
+    display: table; }
+  .modal-footer:after {
+    clear: both; }
+  .modal-footer .btn + .btn {
+    margin-left: 5px;
+    margin-bottom: 0; }
+  .modal-footer .btn-group .btn + .btn {
+    margin-left: -1px; }
+  .modal-footer .btn-block + .btn-block {
+    margin-left: 0; }
+
+.modal-scrollbar-measure {
+  position: absolute;
+  top: -9999px;
+  width: 50px;
+  height: 50px;
+  overflow: scroll; }
+
+@media (min-width: 768px) {
+  .modal-dialog {
+    width: 600px;
+    margin: 30px auto; }
+
+  .modal-content {
+    -webkit-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); }
+
+  .modal-sm {
+    width: 300px; } }
+@media (min-width: 992px) {
+  .modal-lg {
+    width: 900px; } }
 #main {
   padding-top: 70px; }
 
@@ -691,27 +1077,55 @@ header {
 /* Portrait and Landscape */
 /* Portrait */
 /* Landscape */
-#toggleContent {
-  background-color: white;
-  border-bottom: 1px solid #D1D1D1;
-  position: relative;
+.termContainerResults {
   width: 100%;
+  border-bottom: 1px solid #D1D1D1;
+  padding: 10px 0px 10px 0px;
+  position: fixed;
+  background-color: white;
+  text-align: left; }
+  .termContainerResults .termMaxWidth {
+    max-width: 1100px;
+    margin: 0 auto; }
+
+#toggleContent {
+  position: relative;
   box-sizing: border-box;
   padding: 15px 0px 15px 0px;
-  text-align: center; }
-  #toggleContent ul {
-    list-style-type: none; }
-    #toggleContent ul li {
+  text-align: left; }
+  #toggleContent .wrapperForTerms {
+    display: table; }
+    #toggleContent .wrapperForTerms .specficTermWrapper, #toggleContent .wrapperForTerms .currentTerm {
       display: inline-block;
-      font-family: Regular; }
-    #toggleContent ul li + li::before {
-      content: " | "; }
-    #toggleContent ul a {
-      color: #5AA3E8; }
-      #toggleContent ul a :visited {
-        color: #5AA3E8; }
-    #toggleContent ul li.currentTerm {
-      font-family: Bold; }
+      padding: 8px 12px 8px 12px;
+      background-color: white;
+      box-sizing: border-box;
+      border: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:nth-child(2n), #toggleContent .wrapperForTerms .currentTerm:nth-child(2n) {
+        border-right: none;
+        border-left: none; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:first-child, #toggleContent .wrapperForTerms .currentTerm:first-child {
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px;
+        border-left: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:first-child.currentTerm, #toggleContent .wrapperForTerms .currentTerm:first-child.currentTerm {
+        border-left: 1px solid #39B499; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:last-child, #toggleContent .wrapperForTerms .currentTerm:last-child {
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px;
+        border-right: 1px solid #D1D1D1; }
+      #toggleContent .wrapperForTerms .specficTermWrapper:last-child.currentTerm, #toggleContent .wrapperForTerms .currentTerm:last-child.currentTerm {
+        border-right: 1px solid #39B499; }
+    #toggleContent .wrapperForTerms .currentTerm {
+      background-color: #50E3C2;
+      border-color: #39B499; }
+      #toggleContent .wrapperForTerms .currentTerm a {
+        color: white;
+        font-family: LogoBold; }
+    #toggleContent .wrapperForTerms a {
+      color: #808080;
+      font-family: LogoRegular;
+      font-size: 13px; }
   @media screen and (max-width: 375px) {
     #toggleContent {
       border: none;
@@ -758,9 +1172,11 @@ header {
 
 #results_content {
   padding: 0 5px; }
+  #results_content .titleResult {
+    padding: 8px 0px 8px 0px; }
   #results_content #searchContent {
     margin: 0 auto;
-    padding-top: 20px;
+    padding-top: 120px;
     display: table;
     width: 100%;
     table-layout: fixed; }
@@ -790,15 +1206,15 @@ header {
           #results_content #searchContent #filters > div {
             float: left; } }
       #results_content #searchContent #filters .filter {
-        padding: 3px 0px 3px 0px; }
-        #results_content #searchContent #filters .filter .text-medium, #results_content #searchContent #filters .filter #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #results_content #searchContent #filters .filter .endorsements {
+        padding: 6px 0px 6px 0px; }
+        #results_content #searchContent #filters .filter .text-medium, #results_content #searchContent #filters .filter #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #results_content #searchContent #filters .filter span {
           font-size: 15px;
           color: #6E6E6E; }
       #results_content #searchContent #filters ul {
         padding-top: 10px; }
         #results_content #searchContent #filters ul li {
           /* push */
-          padding: 2px 0px 2px 0px; }
+          padding: 6px 0px 6px 0px; }
           @media screen and (max-width: 375px) {
             #results_content #searchContent #filters ul li {
               overflow: hidden; } }
@@ -835,10 +1251,10 @@ header {
   #results_content #results_list > li {
     padding: 8px 0px 8px 0px;
     max-width: 600px; }
-    #results_content #results_list > li .text-medium, #results_content #results_list > li #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #results_content #results_list > li .endorsements {
+    #results_content #results_list > li .text-medium, #results_content #results_list > li #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #results_content #results_list > li span {
       font-size: 14px;
       line-height: 1.5em; }
-    #results_content #results_list > li .text-small {
+    #results_content #results_list > li .text-small, #results_content #results_list > li .stickyFooter p a, .stickyFooter p #results_content #results_list > li a, #results_content #results_list > li .stickyFooter p span, .stickyFooter p #results_content #results_list > li span {
       line-height: 1.5em;
       font-size: 13px;
       font-family: Semibold;
@@ -870,7 +1286,7 @@ header {
   font-family: Semibold;
   font-size: 15px;
   width: 160px; }
-#page_results #filters .text-medium, #page_results #filters #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #page_results #filters .endorsements {
+#page_results #filters .text-medium, #page_results #filters #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #page_results #filters span {
   color: #B0B0B0; }
 #page_results #results #results_header {
   border-bottom: 1px solid #D1D1D1; }
@@ -880,7 +1296,7 @@ header {
   padding: 3px 0px 3px 0px; }
 #page_results #results #results_list .badge {
   border: 1px solid #5AA3E8; }
-#page_results #results .text-medium, #page_results #results #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #page_results #results .endorsements {
+#page_results #results .text-medium, #page_results #results #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #page_results #results span {
   color: #B0B0B0; }
 #page_results #results .text-large {
   color: #6E6E6E;
@@ -894,6 +1310,141 @@ header {
 #page_results #results ul:first-child {
   border-bottom: 1px solid #EBEBEB; }
 
+/* MODALS */
+#sModal .modal-content {
+  padding: 15px; }
+#sModal .modal-header {
+  padding: 10px 0px 10px 0px; }
+  #sModal .modal-header p {
+    font-family: Semibold;
+    color: #333;
+    font-size: 19px;
+    text-align: left;
+    float: left;
+    padding-top: 5px; }
+  #sModal .modal-header .close {
+    background-color: #fafafa;
+    border-radius: 2px;
+    padding: 5px 10px 5px 10px;
+    font-family: Semibold;
+    font-size: 12px;
+    border: 1px solid #E8E8E8;
+    color: #808080;
+    float: right; }
+#sModal .modal-body {
+  max-height: 500px;
+  overflow-y: scroll;
+  padding: 10px 0px 10px 0px; }
+  #sModal .modal-body #toolset {
+    padding: 10px 0px 10px 0px; }
+    #sModal .modal-body #toolset #filterTeachers div, #sModal .modal-body #toolset #filterTeachers input {
+      display: inline-block; }
+      #sModal .modal-body #toolset #filterTeachers div select, #sModal .modal-body #toolset #filterTeachers div p, #sModal .modal-body #toolset #filterTeachers input select, #sModal .modal-body #toolset #filterTeachers input p {
+        display: block; }
+      #sModal .modal-body #toolset #filterTeachers div p, #sModal .modal-body #toolset #filterTeachers input p {
+        display: inline-block;
+        margin-right: 5px;
+        font-family: Regular;
+        color: #808080;
+        font-size: 12px;
+        padding: 5px 0px 5px 0px; }
+    #sModal .modal-body #toolset #filterTeachers #teachers, #sModal .modal-body #toolset #filterTeachers #sorts {
+      border: 1px solid #111;
+      background: transparent;
+      width: 150px;
+      padding: 5px;
+      font-size: 16px;
+      font-family: Regular;
+      border: 1px solid #ccc;
+      height: 34px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none; }
+  #sModal .modal-body .sectionContainer .headerContainer, #sModal .modal-body .sectionContainer .teacher_block div:first-child, .teacher_block #sModal .modal-body .sectionContainer div:first-child, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2), .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) {
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #E3E3E3; }
+    #sModal .modal-body .sectionContainer .headerContainer .metaData, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData {
+      display: table-cell;
+      width: 80%;
+      padding: 5px 0px 5px 0px; }
+      #sModal .modal-body .sectionContainer .headerContainer .metaData .courseNum, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData .courseNum, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData .courseNum, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData .courseNum, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData .courseNum {
+        font-family: Semibold;
+        color: #333;
+        font-size: 15px; }
+      #sModal .modal-body .sectionContainer .headerContainer .metaData .tableMeta p, #sModal .modal-body .sectionContainer .teacher_block div:first-child .metaData .tableMeta p, .teacher_block #sModal .modal-body .sectionContainer div:first-child .metaData .tableMeta p, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .metaData .tableMeta p, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .metaData .tableMeta p {
+        display: inline-block;
+        margin-right: 5px;
+        font-family: Regular;
+        color: #808080;
+        font-size: 12px; }
+    #sModal .modal-body .sectionContainer .headerContainer .btnContainer, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer {
+      display: table-cell;
+      width: 80%;
+      text-align: right; }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer button, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer button, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer button, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer button, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer button {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        display: inline-block;
+        font-weight: 500;
+        outline: 0;
+        padding: 3px 7px 4px 7px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer; }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #addBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #addBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #addBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #addBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #addBtn {
+        background: #3ead73;
+        color: #fff;
+        border: 1px solid #31875a;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #swapBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #swapBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #swapBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #swapBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #swapBtn {
+        background: #3e78ad;
+        color: #fff;
+        border: 1px solid #3a66ad;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #delBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #delBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #delBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #delBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #delBtn {
+        background: #ff4d4d;
+        color: #fff;
+        border: 1px solid #ff1a1a;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+      #sModal .modal-body .sectionContainer .headerContainer .btnContainer #signUpBtn, #sModal .modal-body .sectionContainer .teacher_block div:first-child .btnContainer #signUpBtn, .teacher_block #sModal .modal-body .sectionContainer div:first-child .btnContainer #signUpBtn, #sModal .modal-body .sectionContainer .teacher_block div:nth-child(2) .btnContainer #signUpBtn, .teacher_block #sModal .modal-body .sectionContainer div:nth-child(2) .btnContainer #signUpBtn {
+        background: #525252;
+        color: #fff;
+        border: 1px solid #3B3B3B;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.6); }
+  #sModal .modal-body .sectionContainer .meetingWrapper {
+    padding: 5px; }
+    #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer {
+      border-left: 1px solid #E3E3E3;
+      padding: 0px 5px 0px 5px;
+      margin: 5px 0px 5px 0px; }
+      #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer p {
+        margin-top: 3px; }
+      #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer .type {
+        font-family: Regular;
+        color: #333;
+        font-size: 14px; }
+      #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer .location {
+        font-family: Regular;
+        color: #808080;
+        font-size: 13px; }
+      #sModal .modal-body .sectionContainer .meetingWrapper .meetingContainer .timeAndDay p {
+        display: inline-block;
+        margin-right: 5px;
+        font-family: LogoRegular;
+        font-size: 12px;
+        color: #636363; }
+  #sModal .modal-body .clone {
+    display: none; }
+
+/* END MODAL */
 #course_content {
   background-color: #efefef; }
   @media screen and (max-width: 375px) {
@@ -1016,15 +1567,32 @@ header {
       display: block;
       text-align: center;
       padding: 0px; } }
-  #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #teachers, #courseMetaData #metaNumbers, #courseMetaData #fulfillments {
+  #courseMetaData .courseMetaDataBlock, #courseMetaData #quarter, #courseMetaData #prerequisites, #courseMetaData #metaNumbers, #courseMetaData #fulfillments, #courseMetaData #teachers {
     padding: 10px 0px 10px 10px;
     border-bottom: 1px solid #EBEBEB; }
-  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #teachers p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments p, #courseMetaData #fulfillments span {
+  #courseMetaData .publicHeaderFont, #courseMetaData #quarter p, #courseMetaData #prerequisites p, #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #metaNumbers p:first-child, #courseMetaData #metaNumbers div span, #courseMetaData #fulfillments span, #courseMetaData #teachers span {
     font-family: Regular;
     color: #808080;
     font-size: 15px; }
-  #courseMetaData #quarter span, #courseMetaData #prerequisites span, #courseMetaData #teachers span {
-    font-family: Semibold; }
+  #courseMetaData #quarter, #courseMetaData #prerequisites {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0px 10px 10px; }
+    #courseMetaData #quarter p, #courseMetaData #prerequisites p {
+      display: inline-block; }
+    #courseMetaData #quarter button, #courseMetaData #prerequisites button {
+      display: inline-block;
+      vertical-align: middle;
+      background-color: #5AA3E8;
+      color: white;
+      font-family: Semibold;
+      font-size: 14px;
+      border: none;
+      border-radius: 2px;
+      padding: 5px 10px; }
+    #courseMetaData #quarter span, #courseMetaData #prerequisites span {
+      font-family: Semibold; }
   #courseMetaData #metaNumbers p:first-child {
     font-family: Semibold; }
   #courseMetaData #metaNumbers div {
@@ -1039,9 +1607,12 @@ header {
         display: block; } }
     #courseMetaData #metaNumbers div p {
       display: block; }
-  #courseMetaData #fulfillments p {
-    padding: 5px 0px 5px 0px;
-    text-decoration-color: #808080;
+  #courseMetaData #fulfillments a {
+    display: block;
+    color: #2b6dad;
+    margin: 5px 0px 5px 0px;
+    font-family: Regular; }
+  #courseMetaData #fulfillments a:hover {
     text-decoration: underline; }
   #courseMetaData #fulfillments span {
     font-family: Semibold; }
@@ -1049,10 +1620,35 @@ header {
     line-height: 1.5em; }
   #courseMetaData #teachers {
     border-bottom: none; }
-    #courseMetaData #teachers p {
-      text-decoration: underline;
-      line-height: 1.5em;
-      text-decoration-color: #808080; }
+    #courseMetaData #teachers span {
+      font-family: Semibold; }
+    #courseMetaData #teachers a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular; }
+    #courseMetaData #teachers a:hover {
+      text-decoration: underline; }
+  #courseMetaData .relatedHeader {
+    display: block;
+    padding: 10px; }
+    #courseMetaData .relatedHeader p {
+      font-family: Semibold;
+      color: #333;
+      border-bottom: 1px solid #e2e2e2;
+      text-align: left;
+      font-size: 15px;
+      padding-bottom: 10px; }
+  #courseMetaData .relatedLinks {
+    padding: 10px;
+    padding-top: 0px; }
+    #courseMetaData .relatedLinks a {
+      display: block;
+      color: #2b6dad;
+      margin: 5px 0px 5px 0px;
+      font-family: Regular; }
+    #courseMetaData .relatedLinks a:hover {
+      text-decoration: underline; }
 
 .progressContainer {
   background-color: #f5f5f5;
@@ -1103,19 +1699,19 @@ header {
   display: table;
   table-layout: fixed; }
 
-.dataBlock, #sectionDistribution {
+.dataBlock {
   box-sizing: border-box;
   display: table-cell;
   border-right: 1px solid #EBEBEB; }
   @media screen and (max-width: 375px) {
-    .dataBlock, #sectionDistribution {
+    .dataBlock {
       display: block;
       width: 100%; } }
   @media screen and (max-width: 768px) {
-    .dataBlock, #sectionDistribution {
+    .dataBlock {
       display: block;
       width: 100%; } }
-  .dataBlock .sectionTitle, #sectionDistribution .sectionTitle, .dataBlock p:first-child, #sectionDistribution p:first-child {
+  .dataBlock .sectionTitle, .dataBlock p:first-child {
     font-family: Semibold;
     font-size: 18px;
     color: #282828;
@@ -1143,6 +1739,7 @@ header {
           font-size: 15px; } }
 
 #enrollment {
+  padding-bottom: 10px;
   text-align: center;
   border-bottom: none; }
   #enrollment p:first-child {
@@ -1159,8 +1756,7 @@ header {
       font-size: 12px; }
 
 #sectionDistribution {
-  border-left: 1px solid #EBEBEB;
-  width: 33.33333%; }
+  border-left: 1px solid #EBEBEB; }
   @media screen and (max-width: 768px) {
     #sectionDistribution {
       display: block;
@@ -1207,7 +1803,7 @@ header {
     cursor: pointer;
     border-bottom: 1px solid #EBEBEB;
     padding: 15px; }
-    #sectionDistribution .threectable .lecturechild .section_meetings .text-small {
+    #sectionDistribution .threectable .lecturechild .section_meetings .text-small, #sectionDistribution .threectable .lecturechild .section_meetings .stickyFooter p a, .stickyFooter p #sectionDistribution .threectable .lecturechild .section_meetings a, #sectionDistribution .threectable .lecturechild .section_meetings .stickyFooter p span, .stickyFooter p #sectionDistribution .threectable .lecturechild .section_meetings span {
       text-align: left; }
     #sectionDistribution .threectable .lecturechild ._btn, #sectionDistribution .threectable .lecturechild .add_btn button, #sectionDistribution .threectable .lecturechild .del_btn button {
       padding-left: 0px;
@@ -1230,14 +1826,14 @@ header {
       font-size: 15px;
       padding: 0px;
       margin-left: 0px; }
-    #sectionDistribution .threectable .lecturechild .text-medium, #sectionDistribution .threectable .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #sectionDistribution .threectable .lecturechild .endorsements {
+    #sectionDistribution .threectable .lecturechild .text-medium, #sectionDistribution .threectable .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #sectionDistribution .threectable .lecturechild span {
       color: #808080;
       font-family: Regular;
       font-size: 14px;
       padding: 0px;
       display: inline-block;
       margin-left: 0px; }
-    #sectionDistribution .threectable .lecturechild .text-small {
+    #sectionDistribution .threectable .lecturechild .text-small, #sectionDistribution .threectable .lecturechild .stickyFooter p a, .stickyFooter p #sectionDistribution .threectable .lecturechild a, #sectionDistribution .threectable .lecturechild .stickyFooter p span, .stickyFooter p #sectionDistribution .threectable .lecturechild span {
       font-family: Regular;
       color: #B0B0B0;
       padding: 0px;
@@ -1255,10 +1851,31 @@ header {
       padding-bottom: 10px; }
 
 #discourseWrapper {
-  padding: 0 20px;
-  box-sizing: border-box;
-  display: table-cell;
-  border-right: 1px solid #EBEBEB; }
+  box-sizing: border;
+  display: table;
+  width: 100%;
+  margin: 0 auto; }
+  #discourseWrapper .responseWrapper, #discourseWrapper .responsePool {
+    display: table-cell; }
+    @media screen and (max-width: 768px) {
+      #discourseWrapper .responseWrapper, #discourseWrapper .responsePool {
+        display: block; } }
+  #discourseWrapper .responseWrapper {
+    width: 30%;
+    padding-left: 20px; }
+    @media screen and (max-width: 768px) {
+      #discourseWrapper .responseWrapper {
+        padding-left: 0px;
+        width: 90%;
+        margin: 0 auto; } }
+  #discourseWrapper .responsePool {
+    width: 70%;
+    padding-right: 40px; }
+    @media screen and (max-width: 768px) {
+      #discourseWrapper .responsePool {
+        padding-left: 0px;
+        width: 90%;
+        margin: 0 auto; } }
   @media screen and (max-width: 850px) {
     #discourseWrapper {
       display: block; } }
@@ -1271,36 +1888,34 @@ header {
     color: white;
     font-family: Semibold; }
   #discourseWrapper #askContainer {
-    margin: 0 auto;
-    padding: 10px 0px 10px 0px;
-    border-bottom: 1px solid #EBEBEB;
     display: table;
-    width: 100%; }
-    @media screen and (max-width: 850px) {
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 0px 10px 0px; }
+    @media screen and (max-width: 768px) {
       #discourseWrapper #askContainer {
         min-width: initial;
         display: block;
         padding: 10px 0px 10px 0px;
         text-align: center; } }
     #discourseWrapper #askContainer .responseBox {
-      width: 79.7%;
-      display: inline-block;
+      display: block;
+      width: 90%;
       border: 1px solid #EBEBEB;
       border-radius: 2px;
       padding: 5px 0px 9px 10px;
       font-family: Regular;
       font-size: 16px;
       margin: 10px 0px 10px 0px;
-      margin: 0 auto;
       vertical-align: text-top;
       overflow: visible;
-      height: 22px; }
-      @media screen and (max-width: 850px) {
+      height: 300px; }
+      @media screen and (max-width: 768px) {
         #discourseWrapper #askContainer .responseBox {
-          width: 40%; } }
+          width: 100%;
+          height: 50px; } }
     #discourseWrapper #askContainer .questionSubmit {
-      width: 18.5%;
-      display: inline-block;
+      width: 94%;
       padding: 10px 0px 10px 0px;
       vertical-align: text-top;
       border: none;
@@ -1319,12 +1934,10 @@ header {
       color: #585a61;
       border: 1px solid #ced1e1;
       font-size: 13px;
-      line-height: normal;
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0; }
-      @media screen and (max-width: 850px) {
+      line-height: normal; }
+      @media screen and (max-width: 768px) {
         #discourseWrapper #askContainer .questionSubmit {
-          width: 10%; } }
+          width: 100%; } }
   #discourseWrapper .chatdialogue {
     background-color: #eee;
     padding: 10px 0px 10px 0px;
@@ -1345,6 +1958,7 @@ header {
       font-size: 19px;
       padding: 40px 0px 0px 0px; }
   #discourseWrapper .qabox {
+    margin: 0 auto;
     padding-bottom: 10px; }
     @media screen and (max-width: 850px) {
       #discourseWrapper .qabox {
@@ -1513,6 +2127,9 @@ header {
           height: 22px; }
       #discourseWrapper .qabox .responseContainer .submitResponseBox {
         width: 10%; }
+        @media screen and (max-width: 850px) {
+          #discourseWrapper .qabox .responseContainer .submitResponseBox {
+            width: 20%; } }
         #discourseWrapper .qabox .responseContainer .submitResponseBox button {
           width: 100%;
           padding: 10px 0px 10px 0px;
@@ -1536,7 +2153,7 @@ header {
           line-height: normal;
           border-top-left-radius: 0;
           border-bottom-left-radius: 0; }
-  #discourseWrapper .upvoteButton, #discourseWrapper .deleteBtn, #discourseWrapper #responseDelete {
+  #discourseWrapper .upvoteButton {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
@@ -1566,12 +2183,13 @@ header {
     color: #919191;
     border: 1px solid #919191; }
   #discourseWrapper .deleteBtn, #discourseWrapper #responseDelete {
-    background: #FFDBDB;
-    color: #F55F5F;
-    border: 1px solid #FA3939;
-    width: 110px;
-    padding: 7px 0px 7px 0px;
-    font-size: 14px; }
+    font-family: Regular;
+    color: #D1D1D1;
+    text-decoration: underline;
+    font-size: 14px;
+    color: #333; }
+  #discourseWrapper .deleteBtn:hover, #discourseWrapper #responseDelete:hover {
+    cursor: pointer; }
   #discourseWrapper #responseDelete {
     width: 80px;
     font-size: 11px;
@@ -1584,26 +2202,6 @@ header {
     #relatedClasses {
       display: block;
       width: auto; } }
-  #relatedClasses .relatedHeader {
-    display: block;
-    padding: 10px; }
-    #relatedClasses .relatedHeader p {
-      font-family: Semibold;
-      color: #333;
-      border-bottom: 1px solid #e2e2e2;
-      text-align: left;
-      font-size: 15px;
-      padding-bottom: 10px; }
-  #relatedClasses .relatedLinks {
-    padding: 10px;
-    padding-top: 0px; }
-    #relatedClasses .relatedLinks a {
-      display: block;
-      color: #2b6dad;
-      margin: 5px 0px 5px 0px;
-      font-family: Regular; }
-    #relatedClasses .relatedLinks a:hover {
-      text-decoration: underline; }
 
 /* ----------- iPhone 4 and 4S ----------- */
 /* Portrait and Landscape */
@@ -1674,9 +2272,9 @@ header {
 
   #course_sections .lecturechild .text-large {
     font-size: 35px; }
-  #course_sections .lecturechild .text-medium, #course_sections .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse #course_sections .lecturechild .endorsements {
+  #course_sections .lecturechild .text-medium, #course_sections .lecturechild #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements #course_sections .lecturechild span {
     font-size: 31px; }
-  #course_sections .lecturechild .text-small {
+  #course_sections .lecturechild .text-small, #course_sections .lecturechild .stickyFooter p a, .stickyFooter p #course_sections .lecturechild a, #course_sections .lecturechild .stickyFooter p span, .stickyFooter p #course_sections .lecturechild span {
     font-size: 30px; }
   #course_sections ul li {
     display: block; }
@@ -1688,7 +2286,7 @@ header {
     text-align: center;
     padding: 18px 0px 18px 0px; }
 
-  span#colorAdd.update_added_courses.add_course_btn.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse span#colorAdd.update_added_courses.add_course_btn.endorsements {
+  span#colorAdd.update_added_courses.add_course_btn.text-medium, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span#colorAdd.update_added_courses.add_course_btn {
     padding: 10px 0px 10px 0px;
     font-size: 45px; } }
 /* Portrait */
@@ -1922,6 +2520,15 @@ header {
       vertical-align: text-top;
       width: 33.3%;
       min-height: 200px; }
+      @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 375px) and (max-device-width: 667px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
+      @media only screen and (min-device-width: 320px) and (max-device-width: 568px) {
+        #progress_card .area_container .area_card {
+          width: 100%; } }
       #progress_card .area_container .area_card canvas {
         max-height: 200px;
         max-width: 200px;
@@ -1956,14 +2563,9 @@ header {
   padding-bottom: 20px; }
 
 .list_block {
-  width: 100%;
   vertical-align: text-top;
   display: inline-block;
-  border-bottom: 1px solid #B0B0B0;
-  padding: 10px 0px 0px 0px; }
-  .list_block #overflowscroll {
-    height: 500px;
-    overflow: scroll; }
+  border-bottom: 1px solid #B0B0B0; }
   .list_block .course_list #course_header, .list_block .course_container #course_header {
     padding: 8px 0px 8px 10px;
     border: 1px solid #B0B0B0;
@@ -1982,6 +2584,89 @@ header {
       padding-bottom: 15px;
       text-decoration: underline;
       font-family: Semibold; }
+
+.listWrapper {
+  display: table;
+  width: 80%;
+  margin: 0 auto;
+  padding: 10px 0px 10px 0px; }
+  .listWrapper section {
+    display: table-cell;
+    vertical-align: top; }
+
+.answerBlock {
+  /* question Cards */
+  padding-right: 10px; }
+  .answerBlock .totalQuestions {
+    padding: 10px 0px 10px 0px;
+    font-family: Regular;
+    color: #333;
+    font-size: 18px; }
+  .answerBlock .questionsAllAnswered {
+    border-radius: 3px;
+    background-color: #D1D1D1;
+    text-align: center;
+    padding: 20px 30px 20px 30px;
+    margin: 10px 0px 10px 0px; }
+    .answerBlock .questionsAllAnswered p {
+      font-family: Semibold;
+      color: #333;
+      font-size: 18px; }
+  .answerBlock .questionCard {
+    margin-bottom: 10px;
+    padding: 20px 30px 30px 20px;
+    background-color: white;
+    border: 1px solid #D1D1D1; }
+    .answerBlock .questionCard .questionMetaData {
+      padding-bottom: 5px; }
+      .answerBlock .questionCard .questionMetaData p {
+        font-family: Regular;
+        color: #808080;
+        font-size: 14px;
+        text-align: left; }
+    .answerBlock .questionCard .questionContent {
+      padding: 2px 0px 10px 0px; }
+      .answerBlock .questionCard .questionContent p {
+        font-family: Semibold;
+        color: #333;
+        font-size: 16px; }
+    .answerBlock .questionCard .questionResponse {
+      display: table;
+      width: 100%; }
+      .answerBlock .questionCard .questionResponse .questionResponseText {
+        border: 1px solid #EBEBEB;
+        padding: 5px 0px 9px 10px;
+        border-radius: 2px;
+        font-family: Regular;
+        font-size: 16px;
+        vertical-align: text-top;
+        overflow: visible;
+        height: 22px;
+        display: table-cell;
+        width: 80%; }
+      .answerBlock .questionCard .questionResponse .questionSend {
+        padding: 10px 0px 10px 0px;
+        vertical-align: text-top;
+        border: none;
+        border: 1px solid #EBEBEB;
+        border-radius: 1px;
+        background-color: #fafafa;
+        transition: opacity ease-in-out 100ms,color ease-in-out 100ms,background-color ease-in-out 100ms,border-color ease-in-out 100ms;
+        border-radius: 3px;
+        box-shadow: 0 1px 1px 0 rgba(200, 200, 200, 0.2);
+        font-weight: 500;
+        outline: 0;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        background: #fff;
+        color: #585a61;
+        border: 1px solid #ced1e1;
+        font-size: 13px;
+        line-height: normal;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        width: 15%; }
 
 /* Portrait and Landscape */
 /* Portrait */
@@ -2045,7 +2730,7 @@ header {
   #page_signup #padded_content .student p, #page_signup #padded_content .teacher p, #page_login #padded_content .student p, #page_login #padded_content .teacher p {
     width: 66.7%;
     margin: 0 auto;
-    padding: 10px 0px 10px 0px;
+    padding: 5px 0px 5px 0px;
     font-size: 13px;
     line-height: 1.5em;
     color: #808080; }
@@ -2083,6 +2768,10 @@ header {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  #main_form .userhook > p {
+    font-family: LogoRegular;
+    font-size: 18px;
+    color: #282828; }
   @media screen and (max-width: 768px) {
     #main_form {
       width: 100%; } }
@@ -2252,7 +2941,7 @@ header {
     #major_form #page_signup #padded_content .student p, #major_form #page_signup #padded_content .teacher p, #major_form #page_login #padded_content .student p, #major_form #page_login #padded_content .teacher p {
       width: 66.7%;
       margin: 0 auto;
-      padding: 10px 0px 10px 0px;
+      padding: 5px 0px 5px 0px;
       font-size: 13px;
       line-height: 1.5em;
       color: #808080; }
@@ -2289,6 +2978,10 @@ header {
     padding: 40px 0px 20px 0px;
     vertical-align: top;
     display: inline-block; }
+    #major_form #main_form .userhook > p {
+      font-family: LogoRegular;
+      font-size: 18px;
+      color: #282828; }
     @media screen and (max-width: 768px) {
       #major_form #main_form {
         width: 100%; } }
@@ -2460,82 +3153,73 @@ a.visit_oasis {
   color: #5AA3E8;
   font-family: Semibold; }
 
-h1 {
-  text-align: center;
-  font-family: Semibold;
-  font-size: 25px; }
+.scheduleWrapper {
+  padding: 10px 0px 10px 0px;
+  border-bottom: 1px solid #D1D1D1;
+  position: fixed;
+  width: 100%;
+  background-color: white; }
+  .scheduleWrapper .innerWrapper {
+    display: table;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%; }
+    .scheduleWrapper .innerWrapper #totalClasses, .scheduleWrapper .innerWrapper .dropdownForTerm {
+      display: block;
+      vertical-align: middle; }
+    .scheduleWrapper .innerWrapper #totalClasses {
+      text-align: left;
+      font-family: LogoRegular;
+      color: #333; }
 
-#courseList .dayContainer {
-  width: 100%;
-  padding: 15px 0px 15px 0px;
-  border-bottom: 1px solid #EBEBEB;
-  display: block; }
-  #courseList .dayContainer p {
-    font-family: LogoRegular;
-    color: #282828;
-    font-size: 20px;
-    text-align: center; }
-#courseList .classContainer {
-  width: 100%;
-  display: table;
-  border-bottom: 1px solid #EBEBEB; }
-  #courseList .classContainer .classContent {
-    display: table-cell;
-    padding: 10px 0px 10px 20px;
-    width: 70%;
-    border-right: 1px solid #EBEBEB; }
-    #courseList .classContainer .classContent .courseTitle {
+#courseList {
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 100px;
+  padding-bottom: 50px; }
+  #courseList .dayNodeContainer {
+    display: table;
+    width: 100%;
+    max-width: 800px;
+    padding: 15px 0px 15px 0px;
+    border-bottom: 1px solid #D1D1D1; }
+    #courseList .dayNodeContainer .dayText {
+      display: table-cell;
+      width: 80%;
+      text-align: left;
+      font-family: Semibold;
+      color: #333;
+      font-size: 20px; }
+    #courseList .dayNodeContainer .classCount {
+      display: table-cell;
+      width: 20%;
+      text-align: right;
       font-family: Regular;
       color: #808080;
-      display: inline-block;
+      font-size: 15px; }
+  #courseList .dayNode .courseNode {
+    padding: 8px 0px 8px 0px; }
+    #courseList .dayNode .courseNode .courseLink {
+      font-family: Semibold;
       font-size: 18px;
-      float: right;
-      padding-right: 10px; }
-      @media screen and (max-width: 800px) {
-        #courseList .classContainer .classContent .courseTitle {
-          float: none;
-          display: block; } }
-    #courseList .classContainer .classContent .courseCode {
-      font-family: LogoRegular;
-      color: #5AA3E8;
-      display: inline-block;
       text-decoration: underline;
-      font-size: 24px; }
-    #courseList .classContainer .classContent .courseSection {
-      font-family: Semibold;
-      display: inline-block;
-      color: #808080;
-      font-size: 18px;
-      float: right;
-      padding-right: 10px; }
-      @media screen and (max-width: 800px) {
-        #courseList .classContainer .classContent .courseSection {
-          float: none;
-          display: block; } }
-    #courseList .classContainer .classContent .courseLocation {
-      font-family: Semibold;
-      color: #808080;
-      font-size: 16px;
-      padding: 8px 0px 8px 0px; }
-    #courseList .classContainer .classContent .courseType {
+      color: #5AA3E8; }
+    #courseList .dayNode .courseNode .courseTitle {
       font-family: Regular;
-      color: #808080;
-      font-size: 16px; }
-  #courseList .classContainer .classTime {
-    padding: 10px 0px 10px 10px;
-    display: table-cell;
-    width: 30%;
-    position: relative; }
-    #courseList .classContainer .classTime .courseTime {
-      font-family: LogoRegular;
-      font-size: 19px;
-      text-align: center;
-      line-height: 19px;
+      font-size: 14px;
       color: #D1D1D1;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%); }
+      padding: 3px 0px 6px 0px; }
+    #courseList .dayNode .courseNode .metaDataSection {
+      display: inline-block; }
+      #courseList .dayNode .courseNode .metaDataSection img, #courseList .dayNode .courseNode .metaDataSection p, #courseList .dayNode .courseNode .metaDataSection div {
+        display: inline-block;
+        vertical-align: middle; }
+      #courseList .dayNode .courseNode .metaDataSection p {
+        font-family: Regular;
+        font-size: 14px;
+        color: #333; }
+      #courseList .dayNode .courseNode .metaDataSection img {
+        height: 15px; }
 
 /* Portrait and Landscape */
 /* Portrait */
@@ -2655,7 +3339,7 @@ h1 {
 
   .main_header_container .text-large {
     font-size: 45px; }
-  .main_header_container .text-medium, .main_header_container #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements, #discourseWrapper .qabox .responseWrapperOut .qaResponse .main_header_container .endorsements {
+  .main_header_container .text-medium, .main_header_container #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements span, #discourseWrapper .qabox .responseWrapperOut .qaResponse .endorsements .main_header_container span {
     font-size: 40px; }
 
   #page_schedule .main_header_container .sticky_header_font .drop_span {
@@ -2804,7 +3488,7 @@ h1 {
   #page_signup #padded_content .student p, #page_signup #padded_content .teacher p, #page_login #padded_content .student p, #page_login #padded_content .teacher p {
     width: 66.7%;
     margin: 0 auto;
-    padding: 10px 0px 10px 0px;
+    padding: 5px 0px 5px 0px;
     font-size: 13px;
     line-height: 1.5em;
     color: #808080; }
@@ -2842,6 +3526,10 @@ h1 {
   padding: 40px 0px 20px 0px;
   vertical-align: top;
   display: inline-block; }
+  #main_form .userhook > p {
+    font-family: LogoRegular;
+    font-size: 18px;
+    color: #282828; }
   @media screen and (max-width: 768px) {
     #main_form {
       width: 100%; } }

@@ -1,8 +1,44 @@
 from collections import OrderedDict
 from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
+import datetime
 
-COURSES_PER_PAGE = 15
+USER_ROLES = ['student', 'employee']
+REGISTRATION_START_DATES_BY_TERM = {
+    (2016, 1): datetime.date(2015, 11, 2),
+    (2016, 3): datetime.date(2016, 2, 1),
+    (2016, 5): datetime.date(2016, 4, 25),
+    (2016, 6): datetime.date(2016, 4, 25),
+    (2016, 7): datetime.date(2016, 4, 25),
+    (2016, 10): datetime.date(2016, 5, 9)
+}
+
+PRETTY_MEETING_TYPE_BY_CODE = {
+  'LEC': 'Lecture',
+  'L/D': 'Lab/Discussion',
+  'LAB': 'Lab',
+  'WRK': 'Work',
+  'LIS': 'Listening',
+  'DIS': 'Discussion',
+  'F-V': 'Film Viewing',
+  'REC': 'Recording',
+  'PRJ': 'Project',
+  'SEM': 'Seminar',
+  'TUT': 'Tutorial'
+}
+INSTRUCTION_START_DATES_BY_TERM = {
+    (2016, 10): datetime.datetime(2016, 9, 21)
+}
+
+INSTRUCTION_END_DATES_BY_TERM = {
+    (2016, 10): datetime.datetime(2016, 12, 3)
+}
+
+DROP_DEADLINE_BY_TERM = {
+    (2016, 1): datetime.date(2016, 2, 1),
+    (2016, 3): datetime.date(2016, 4, 22),
+    (2016, 10): datetime.date(2016, 10, 18)
+}
 MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
 ACTIVE_TERM = (2016, 10) # default term for search
 CURRENT_TERM = (2016, 3) # term for courses currently being taught

@@ -48,87 +48,6 @@ var DCS = {
       'P': 'a',
       'N': 'a'
     },
-    addCourseToDropDown: function(course) {
-        var textOfAddedClasses = document.getElementById("addedClassesCounter");
-        var totalClasses = parseInt(textOfAddedClasses.innerText);
-        totalClasses++;
-        textOfAddedClasses.textContent = totalClasses.toString();
-        var newDropDownCourse = document.createElement("div");
-        var newDropDownInnerCourse = document.createElement("div");
-        var courseName = document.createElement("a");
-        var courseCRN = document.createElement("p");
-        courseName.href = course['url'];
-        var delbtn = document.createElement("span");
-        delbtn.setAttribute("data-courseid", course['id']);
-        newDropDownCourse.className = "wrapper-block";
-        newDropDownInnerCourse.className = "inner-wrapper-block";
-        courseName.className = "text-medium";
-        courseName.id = "text_medium_for_course_detail"
-        delbtn.className = "dropdownunique";
-        delbtn.id = "dropdownchange";
-        courseName.textContent = course['subject'] +  " " + course['number'];
-        delbtn.textContent = "Remove";
-        newDropDownInnerCourse.appendChild(courseName);
-        newDropDownInnerCourse.appendChild(delbtn);
-        newDropDownCourse.appendChild(newDropDownInnerCourse);
-        courseCRN.textContent = "CRN: " + course['crn'];
-        courseCRN.className = "text-small";
-        newDropDownCourse.appendChild(courseCRN);
-        var dropdown = document.getElementById("schedule_dropdown");
-        dropdown.appendChild(newDropDownCourse);
-        var update_btns = document.getElementsByClassName('dropdownunique');
-        for(var i = 0; i < update_btns.length; i++) {
-          update_btns[i].addEventListener('click', DCS.common.updatedDelCourses.bind(this));
-        }
-    },
-    delCourseToDropDown: function(courseID) {
-      var textOfAddedClasses = document.getElementById("addedClassesCounter");
-      var totalClasses = parseInt(textOfAddedClasses.innerText);
-      totalClasses--;
-      textOfAddedClasses.textContent = totalClasses.toString();
-      var arrayOfWrapperBlocks = document.getElementsByClassName('wrapper-block');
-      for (var i = 0; i < arrayOfWrapperBlocks.length; i++) {
-        var spanTagID = arrayOfWrapperBlocks[i].querySelector(".inner-wrapper-block").querySelector("#dropdownchange").getAttribute("data-courseid");
-        if(courseID == spanTagID) {
-          document.getElementsByClassName('wrapper-block')[i].remove();
-        }
-      }
-    },
-    updatedDelCourses: function(e) {
-      DCS.common.delCourse(e.target.dataset.courseid, DCS.common.delDropCourse.bind(e.target));
-    },
-    delDropCourse: function() {
-      var textOfAddedClasses = document.getElementById("addedClassesCounter");
-      var totalClasses = parseInt(textOfAddedClasses.innerText);
-      totalClasses--;
-      textOfAddedClasses.textContent = totalClasses.toString();
-      this.parentNode.parentNode.style.display = 'none';
-      //courseObject Deletion
-      var arrayOfSections = document.getElementsByClassName('update_added_courses del_course_btn text-small');
-      for (var i = 0; i < arrayOfSections.length; i++) {
-        if(this.getAttribute("data-courseid") == arrayOfSections[i].getAttribute("data-courseid")) {
-          DCS.common.delCourse(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i].getAttribute("data-courseid"), DCS.course.handleDelCourse.bind(document.getElementsByClassName('update_added_courses del_course_btn text-small')[i]));
-        }
-      }
-      //scheduleObject Deletion
-      var scheduleArrayOfSections = document.getElementsByClassName('meeting');
-      for(var i = 0; i < scheduleArrayOfSections.length; i++) {
-        var metaDataOfSectionCourseID = scheduleArrayOfSections[i].childNodes[0].getAttribute("data-section_id");
-        if(this.getAttribute("data-courseid") == metaDataOfSectionCourseID) {
-            var previous = parseInt(metaDataOfSectionCourseID);
-            var sectionInitial = DCS.schedule.findCourseById(DCS.schedule.added_sections, previous);
-            DCS.common.delCourse(previous);
-            var removeIndex = DCS.schedule.added_sections.map(function(item) { return item.id; }).indexOf(previous);
-            removeIndex > -1 && DCS.schedule.added_sections.splice(removeIndex, 1);
-            if(parseInt(DCS.schedule.added_sections.length) == 0) {
-              DCS.common.presentDefaultScreen();
-            } else {
-              var sectionList = DCS.schedule.organizeSectionsByTimeAndDay(DCS.schedule.added_sections);
-              DCS.schedule.populateSchedule(sectionList);
-            }
-        }
-      }
-    },
     presentDefaultScreen: function () {
       $('#day_table').remove();
       var textContainer = document.getElementById('schedule_content');
@@ -214,7 +133,9 @@ var DCS = {
     },
     qaResponseWithAnswerId: function(answerId) {
       return Array.prototype.slice.call(document.getElementsByClassName('qaResponse')).filter(
-        qaResp => { qaResp.dataset.answerId == answerId })[0];
+        function(qaResp) {
+          return qaResp.dataset.answerId == answerId;
+        })[0];
     },
     addVote: function(typeVoted, votedId) {
       var form_data = new FormData();
@@ -222,17 +143,15 @@ var DCS = {
       form_data.append('type', typeVoted);
       DCS.common.postFormData(DCS.common.API.upvote, form_data);
     },
-    addQuestionVote: function(upvoteLink) { // Instead of changing src below, I'd use an
-                                  // an <a> tag enclosing the upvote with a background image managed with :active
-                                  // instead of managing src and classname in js.
-        upvoteLink.addEventListener("click", function() {
-          if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
-            DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
-            var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
-            votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
-            this.className += ' upvoted';
-          }
-        });
+    addQuestionVote: function(upvoteLink) {
+      upvoteLink.addEventListener("click", function() {
+        if(this.className.split(' ').indexOf('upvoted') == -1) { // if not upvoted
+          DCS.course.addVote('question', $(upvoteLink).closest('.qabox').data("question-id"));
+          var votes = upvoteLink.parentNode.getElementsByClassName('votes')[0];
+          votes.childNodes[0].innerHTML = parseInt(votes.childNodes[0].innerHTML) + 1;
+          this.className += ' upvoted';
+        }
+      });
     },
     addEndorsementIfNotStudent: function(qaResponse) {
       if(window.USER_META['role'] == 'student') {
@@ -313,7 +232,7 @@ var DCS = {
         }
         var inputField = document.getElementById('askQuestion');
         var question = inputField.value;
-        console.log(inputField);
+
         var form_data = new FormData();
         form_data.append('subject', window.COURSE['subject']);
         form_data.append('number', window.COURSE['number']);
@@ -323,7 +242,6 @@ var DCS = {
         form_data.append('user_id', window.USER_META['id']);
         DCS.common.postFormData(DCS.common.API.addQuestion, form_data,
           this.addQuestionCallback.bind(this, form_data));
-
     },
     addAnswer: function(e) {
       var addEle = e.target;
@@ -524,37 +442,37 @@ var DCS = {
       }
     },
     buildProgressPie: function (obj) {
-    var chartOptions =  {
-      //Boolean - Whether we should show a stroke on each segment
-      segmentShowStroke : true,
+      var chartOptions =  {
+        //Boolean - Whether we should show a stroke on each segment
+        segmentShowStroke : true,
 
-      //String - The colour of each segment stroke
-      segmentStrokeColor : "#fff",
+        //String - The colour of each segment stroke
+        segmentStrokeColor : "#fff",
 
-      //Number - The width of each segment stroke
-      segmentStrokeWidth : 2,
+        //Number - The width of each segment stroke
+        segmentStrokeWidth : 2,
 
-      //Number - The percentage of the chart that we cut out of the middle
-      percentageInnerCutout : 50, // This is 0 for Pie charts
+        //Number - The percentage of the chart that we cut out of the middle
+        percentageInnerCutout : 50, // This is 0 for Pie charts
 
-      //Number - Amount of animation steps
-      animationSteps : 100,
+        //Number - Amount of animation steps
+        animationSteps : 100,
 
-      //String - Animation easing effect
-      animationEasing : "easeOutBounce",
+        //String - Animation easing effect
+        animationEasing : "easeOutBounce",
 
-      //Boolean - Whether we animate the rotation of the Doughnut
-      animateRotate : false,
+        //Boolean - Whether we animate the rotation of the Doughnut
+        animateRotate : false,
 
-      //Boolean - Whether we animate scaling the Doughnut from the centre
-      animateScale : false,
+        //Boolean - Whether we animate scaling the Doughnut from the centre
+        animateScale : false,
 
-      //String - A legend template
-      legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>",
-      legend: {
-          display: false
-        }
-    }
+        //String - A legend template
+        legendTemplate : "<ul class=\"<%=name.toLowerCase()%>-legend\"><% for (var i=0; i<segments.length; i++){%><li><span style=\"background-color:<%=segments[i].fillColor%>\"></span><%if(segments[i].label){%><%=segments[i].label%><%}%></li><%}%></ul>",
+        legend: {
+            display: false
+          }
+      }
       var data = [];
       if(obj['units']) {
         data.push({
@@ -626,368 +544,6 @@ var DCS = {
       fullfilmentContainer.appendChild(fieldName);
       fullfilmentContainer.appendChild(completion);
     },
-    handleAddCourse: function() {
-      this.parentNode.parentNode.getElementsByClassName('del_btn')[0].style.display = '';
-      this.parentNode.style.display = 'none';
-    },
-    handleDelCourse: function() {
-      this.parentNode.parentNode.getElementsByClassName('add_btn')[0].style.display = '';
-      this.parentNode.style.display = 'none';
-
-    },
-    updateAddedCoursesOnClick: function(e) {
-        var add_course = e.target.className.indexOf('add_course_btn') != -1;
-        var del_course = !add_course;
-        var section;
-        if(add_course) {
-          DCS.common.addCourse(e.target.dataset.courseid, this.handleAddCourse.bind(e.target));
-          for (var i = 0; i < window.COURSE['sections'].length; i++) {
-            if(window.COURSE['sections'][i]['id'] == parseInt(e.target.dataset.courseid)) {
-              section = window.COURSE['sections'][i];
-            }
-          }
-          DCS.common.addCourseToDropDown(section);
-        }
-        else {
-          DCS.common.delCourse(e.target.dataset.courseid, this.handleDelCourse.bind(e.target));
-          DCS.common.delCourseToDropDown(e.target.dataset.courseid);
-        }
-    },
-    wire_add_del_btn: function(ele, section_id) {
-      var ele_btn = ele.getElementsByTagName('button')[0];
-      ele_btn.dataset.courseid = section_id;
-      ele_btn.addEventListener('click', this.updateAddedCoursesOnClick.bind(this));
-    },
-    build_section_card: function(section, meetingToBold) {
-      var section_template = document.getElementById('section_card_template');
-      var sectionCardItem = section_template.getElementsByTagName('div')[0].cloneNode(true);
-      sectionCardItem.getElementsByClassName('section_code')[0].innerText = section['section'] + " (" + section['available_seats'] + ' open seats)';
-      sectionCardItem.getElementsByClassName('section_code')[0].className = 'text-large paddingBottom';
-      var meetings_list = sectionCardItem.getElementsByClassName('section_meetings')[0];
-      for(var m_idx = 0; m_idx < section['meetings'].length; m_idx++) {
-        var meeting = section['meetings'][m_idx];
-        var meeting_item = document.createElement('div');
-        var meeting_time = document.createElement('p');
-        meeting_item.className = 'text-medium';
-        if(meeting['type'] === meetingToBold) {
-          meeting_item.style.fontFamily = 'Semibold';
-          meeting_item.style.color = '#44CF5E';
-          meeting_time.style.fontFamily = 'Semibold';
-          meeting_time.style.color = '#44CF5E';
-          meeting_time.style.padding = '0px';
-        }
-        var meetingFormat = this.mapMeetingType(meeting['type']);
-        meeting_item.innerText = meetingFormat + ' on ' + meeting['days'].join(', ') + ' at ' + meeting['location'];
-        meeting_time.textContent = ' ' + meeting['start_time'] + ' - ' + meeting['end_time'];
-        meeting_time.className = 'text-small';
-        meeting_item.appendChild(meeting_time);
-        meetings_list.appendChild(meeting_item);
-      }
-
-      var add_btn = sectionCardItem.getElementsByClassName('add_btn')[0];
-      var del_btn = sectionCardItem.getElementsByClassName('del_btn')[0];
-      if(Object.keys(window.STUDENT_COMPLETION).length > 0) {
-        this.wire_add_del_btn(add_btn, section['id']);
-        this.wire_add_del_btn(del_btn, section['id']);
-        if(section['id'] in window.ADDED_COURSES) {
-          add_btn.style.display = 'none';
-          del_btn.style.display = '';
-        }
-      }
-      else {
-        add_btn.style.display = 'none';
-      }
-      return sectionCardItem;
-    },
-    fetchSectionByCRN: function (crn) {
-        var sec  = window.COURSE['sections'].filter(function(section) {
-            return section['crn'] == crn;
-        })[0];
-        return (sec);
-    },
-    fetchAllMeetings: function () {
-      /* fetch all unique meetings and group */
-      var sections = window.COURSE['sections'];
-      var possibleMeetings = [];
-      for (var i = 0; i < sections.length; i++) {
-        var crn = sections[i]['crn'];
-        var teacher = sections[i]['instructor'];
-        for (var p = 0; p < sections[i]['meetings'].length; p++) {
-          var meeting = sections[i]['meetings'][p];
-          meeting['days'] = this.mapDays(meeting['days']);
-          if (!possibleMeetings.length) {
-            possibleMeetings.push({
-              'type': meeting['type'],
-              'crn': [sections[i]['crn']],
-              'content': meeting,
-              'teacher': teacher
-            });
-          }
-          else {
-            for (var z = 0; z < possibleMeetings.length; z++) {
-              if(JSON.stringify(possibleMeetings[z]['content']) === JSON.stringify(meeting)) {
-                possibleMeetings[z]['crn'].push(crn);
-                break;
-              }
-              if(z == possibleMeetings.length-1)
-              {
-                possibleMeetings.push({
-                  'type': meeting['type'],
-                  'crn': [sections[i]['crn']],
-                  'content': meeting,
-                  'teacher': teacher
-                });
-                break;
-              }
-            }
-          }
-        }
-      }
-      return (possibleMeetings);
-    },
-    groupUniqueMeetings: function (meetings) {
-      /* group by type */
-      var groupedList = _.groupBy(meetings, function(meeting) {
-        if (meeting['type'] == null) {
-          meeting['type'] = 'TBA';
-        }
-        return meeting['type'];
-      });
-      return (groupedList)
-    },
-    convertMeetingsToList: function (groupedObject) {
-      /* convert object to list */
-      var groupedList = [];
-      for (key in groupedObject) {
-        groupedList.push({
-          'type': key,
-          'obj': groupedObject[key]
-        });
-      }
-      return (groupedList);
-    },
-    appendSortedMeetingList: function (meetingClicked, meetings) {
-      var indexOfType = _.pluck(meetings, 'type').indexOf(meetingClicked['type']);
-      var meetingObject = meetings[indexOfType+1];
-      var newMeetingID = meetingObject['type'];
-      var sectionContainer = document.getElementById('course_section_container');
-      $(".threectable").empty();
-
-      var crnLength = _.pluck(meetingObject['obj'], 'crn')[0].length;
-      var filteredList = [];
-      for (var i = 0; i < meetingObject['obj'].length; i++) {
-        var parentMeeting = meetingClicked;
-        var childMeeting = meetingObject['obj'][i];
-        if (this.compareSectionToMeeting(parentMeeting, childMeeting, meetingClicked['type']))
-          filteredList.push(childMeeting);
-      }
-      if(crnLength > 1) {
-        return ({'obj': filteredList, 'id': newMeetingID});
-      } else {
-        var columnContainer = document.getElementsByClassName('threectable')[0];
-        //columnContainer.className = 'threectable';
-        var filteredList = _.uniq(filteredList, function(item, key, a) {
-            return item['crn'][0];
-        });
-        for (var i = 0; i < filteredList.length; i++) {
-          var section = this.fetchSectionByCRN(filteredList[i]['crn'][0]);
-          section = this.sanitizeSection(section);
-          section = this.build_section_card(section, filteredList[i]['type']);
-          columnContainer.appendChild(section);
-        }
-      }
-    },
-    sanitizeSection: function(section) {
-      for (var key in section) {
-        if (key === 'meetings') {
-          for (var i = 0; i < section[key].length; i++) {
-            if(!section[key][i]['days'].length) {
-              section[key][i]['days'] = ['TBA'];
-            }
-            for (attr in section[key][i]) {
-              if(!section[key][i][attr]) {
-                section[key][i][attr] = 'TBA';
-              }
-            }
-          }
-        }
-        if (typeof(section[key]) === 'undefined') {
-          section[key] = 'TBA';
-        }
-      }
-      return (section);
-    },
-    meetingClickListener: function (e) {
-      var meetingObject = {
-        'type': e.getAttribute("data-type"),
-        'start_time': e.getAttribute("data-start-time"),
-        'end_time': e.getAttribute("data-end-time"),
-        'days': e.getAttribute("data-days"),
-        'location': e.getAttribute("data-location"),
-        'teacher': e.getAttribute('data-teacher')
-      }
-      var meetingsSorted = this.buildSortedMeetingList();
-      var filteredList = this.appendSortedMeetingList(meetingObject, meetingsSorted);
-      if (filteredList && filteredList['obj']) {
-        var sectionContainer = document.getElementById('course_section_container');
-        var columnContainer = document.getElementsByClassName('threectable')[0];
-        //columnContainer.className = 'threectable';
-        for (var i = 0; i < filteredList['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, filteredList['obj'][i], 'hey');
-        }
-      }
-      document.getElementById('resetButton').style.display = '';
-    },
-    compareSectionToMeeting: function (section, meeting, type) {
-      var CRN = meeting['crn'][0];
-      var parentSection = this.fetchSectionByCRN(CRN);
-      var index = parentSection['meetings'].map(function(e) {
-        return e.type;
-      }).indexOf(type);
-      if(index >= 0) {
-        parentMeeting = parentSection['meetings'][index];
-        if(section['end_time'] === parentMeeting['end_time'] &&
-           section['location'] === parentMeeting['location'] &&
-           section['start_time'] === parentMeeting['start_time'] &&
-           _.isEqual(section['days'].split(','), parentMeeting['days']) &&
-           section['type'] === parentMeeting['type'] &&
-           section['instructor'] === parentMeeting['instructor'])
-           return true;
-      }
-      return false;
-    },
-    addMeetingToDOM: function (container, meeting, futureMeetingType) {
-      for (var obj in meeting['content']) {
-        if(typeof(meeting['content'][obj]) === 'undefined') {
-          meeting['content'][obj] = 'TBA';
-        }
-      }
-      var teacher = meeting['teacher'];
-      var cOfMeet = meeting['content'];
-      var meetingBlock = document.createElement('div');
-      var timeSpan = document.createElement('p');
-      var daysOfWeek = document.createElement('p');
-      var totalMeetings = document.createElement('p');
-      var location = document.createElement('p');
-      var instructor = document.createElement('p');
-      instructor.textContent = "Taught by: " + teacher;
-      var meetingType = this.mapMeetingType(meeting['type']);
-      timeSpan.textContent = meetingType + ", " + cOfMeet['start_time'] + " to " + cOfMeet['end_time'];
-      daysOfWeek.textContent = cOfMeet['days'].join(', ') + " at " + cOfMeet['location'];
-      var futureMeetingType = this.mapMeetingType(futureMeetingType);
-      totalMeetings.textContent =  'View ' + futureMeetingType + (meeting['crn'].length > 1 ? 's' : '') + ' (' + meeting['crn'].length + ')';
-      meetingBlock.className = 'lecturechild';
-      instructor.className = 'text-medium';
-      timeSpan.className = 'text-large';
-      daysOfWeek.className = 'text-small';
-      totalMeetings.className = 'text-small';
-      totalMeetings.id = 'blockLeft';
-      meetingBlock.appendChild(timeSpan);
-      meetingBlock.appendChild(instructor);
-      meetingBlock.appendChild(daysOfWeek);
-      meetingBlock.appendChild(totalMeetings);
-      meetingBlock.dataset.startTime = cOfMeet['start_time'];
-      meetingBlock.dataset.endTime = cOfMeet['end_time'];
-      meetingBlock.dataset.type = cOfMeet['type'];
-      meetingBlock.dataset.location = cOfMeet['location'];
-      meetingBlock.dataset.days = cOfMeet['days'];
-      meetingBlock.dataset.teacher = teacher;
-      meetingBlock.addEventListener("click", function() {
-        DCS.course.meetingClickListener(this);
-      }, false);
-      container.appendChild(meetingBlock);
-    },
-    mapMeetingType: function(meeting) {
-      switch(meeting) {
-        case ("LEC"):
-          return ("Lecture");
-        case ("L/D"):
-          return ("Lab/Discussion");
-        case ("D/L"):
-          return ("Discussion/Lab");
-        case ("LAB"):
-          return ("Lab");
-        case ("WRK"):
-          return ("Work");
-        case ("LIS"):
-          return ("Listening");
-        case ("DIS"):
-          return ("Discussion");
-        case ("F-V"):
-          return ("Film Viewing");
-        case ("REC"):
-          return ("Recording");
-        case ("PRJ"):
-          return ("Project");
-        case("SEM"):
-          return ("Seminar");
-        case("TUT"):
-          return ("Tutorial");
-        default:
-          return (meeting);
-      }
-      return (meeting);
-    },
-    mapDays: function(days) {
-      days = days.map(function(obj){
-        switch(obj) {
-          case ('M'):
-            return ('Monday');
-            break;
-          case ('T'):
-            return ('Tuesday');
-            break;
-          case ('W'):
-            return ('Wednesday');
-            break;
-          case ('R'):
-            return ('Thursday');
-            break;
-          case ('F'):
-            return ('Friday');
-            break;
-          default:
-            return obj;
-            break;
-         }
-      });
-      return (days);
-    },
-    buildSortedMeetingList: function () {
-      var meetings = this.fetchAllMeetings();
-      meetings = this.groupUniqueMeetings(meetings);
-      meetings = this.convertMeetingsToList(meetings);
-      meetings = _.sortBy(meetings, 'obj');
-      return (meetings);
-    },
-    initializeMeetings: function (meetings) {
-      if(document.getElementsByClassName('threectable')[0]) {
-        $('.threectable').remove();
-      }
-      var sectionContainer = document.getElementById('course_section_container');
-      var columnContainer = document.createElement('div');
-      columnContainer.className = 'threectable';
-      columnContainer.id = meetings[0]['type'];
-      if(meetings.length == 1) {
-        for (var i = 0; i < meetings[0]['obj'].length; i++) {
-          var crn = meetings[0]['obj'][i]['crn'][0];
-          var section = this.fetchSectionByCRN(crn);
-          section = this.build_section_card(section, columnContainer.id);
-          columnContainer.appendChild(section);
-        }
-        sectionContainer.appendChild(columnContainer);
-      } else {
-        for (var i = 0; i < meetings[0]['obj'].length; i++) {
-          this.addMeetingToDOM(columnContainer, meetings[0]['obj'][i], meetings[1]['obj'][i]['type']);
-        }
-        sectionContainer.appendChild(columnContainer);
-      }
-    },
-    loadSectionsDriver: function () {
-      var meetings = this.buildSortedMeetingList();
-      this.initializeMeetings(meetings);
-      document.getElementById('resetButton').style.display = 'none';
-    },
     onInstructorChange: function() {
       $("#section_list li").each(function() {
           $(this).remove();
@@ -1010,7 +566,7 @@ var DCS = {
       $('#grade_spread').empty();
       $('#per_term_data').find('option').remove().end();
         var instructor = $("#select_teacher_per_term_data").find('option:selected').text();
-        for (var grade in window.COURSE['grades']) {
+        for (grade in window.COURSE['grades']) {
           if(window.COURSE['grades'][grade]['instructor'] === instructor){
             var quarter_grade = window.COURSE['grades'][grade];
             var term_name = "";
@@ -1029,7 +585,7 @@ var DCS = {
                 break;
             }
             $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
-            for (var section_grade in window.COURSE['grades']){
+            for (section_grade in window.COURSE['grades']){
               if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
                 this.populateTerm();
                 flag = false;
@@ -1042,7 +598,6 @@ var DCS = {
           $('#grade_spread').append("<p>No data, sorry!</p>");
           $('#display_grade_spread').remove();
         }
-
     },
     populateTerm: function() {
       var flag = true;
@@ -1052,7 +607,7 @@ var DCS = {
       if(term === "NO DATA"){
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
-        for (var section_grade in window.COURSE['grades']){
+        for (section_grade in window.COURSE['grades']){
           if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
               flag = false;
           }
@@ -1126,7 +681,6 @@ var DCS = {
             }
           }
         });
-
     },
     loadGraph: function() {
         $('#display_grade_spread').remove();
@@ -1138,32 +692,19 @@ var DCS = {
         var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
           return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
         })[0];
-        /*instructorGradeStats['letters'] = instructorGradeStats['letters'].map(function(letter) {
-          if(letter == instructorGradeStats['avg_letter_grade']) {
-            return letter + ' avg';
-          }
-          else {
-            return letter;
-          }
-        });*/
 
         this.showStatsOnGradeChart(instructorGradeStats);
     },
-    setupEnrollment: function() {
-      var enrollment_samples = window.COURSE['live_enrollment'];
-      var maxEnrollment = window.COURSE['total_max_enrollment'];
-      if(window.COURSE['live_enrollment'].length == 0) {
-        if(window.COURSE['historical_enrollment'].length == 0){
-          return;
-        }
-        else {
-          enrollment_samples = window.COURSE['historical_enrollment']['samples'];
-          var lastSample = enrollment_samples[enrollment_samples.length - 1];
-          maxEnrollment = lastSample['enrolled_seats'] + lastSample['available_seats'];
-        }
+    dataForEnrollmentChart: function(enrollment_samples, maxEnrollment) {
+      if(!enrollment_samples) {
+        return {days: [], seats: [], max: [], waitlist: []};
+      }
+      if(!maxEnrollment) {
+        var lastSample = enrollment_samples[enrollment_samples.length - 1];
+        maxEnrollment = lastSample['enrolled_seats'] + lastSample['available_seats'];
       }
       var times_formatted = enrollment_samples.map(function(enrollment) {
-        return new Date(enrollment['timestamp'] * 1000);
+        return enrollment['days_since_reg_start'];
       });
 
       var enrollment_counts = enrollment_samples.map(function(enrollment) {
@@ -1191,136 +732,204 @@ var DCS = {
       }
       for (var i = 0; i < times_formatted.length; i++) {
         var sample = [times_formatted[i], enrollment_counts[i], maxEnrollment];
-        if(waitlistHasNonzeroSamples) {
-          sample.push(waitlist_samples[i]);
-        }
         dataSet.push(sample);
       }
-
-      var step = parseInt(times_formatted.length / this.ENROLLMENT_NUM_TICKS);
-      var ticks = [];
-      for(var i = 0; i < times_formatted.length; i++) {
-        if(i % step == 0) {
-          ticks.push(times_formatted[i]);
-        }
+      if(waitlistHasNonzeroSamples) {
+        _.each(dataSet, function(sample, index) {
+          sample.push(waitlist_samples[index]);
+        });
       }
+
       var days = [];
       var seats = [];
       var max = [];
       var waitlist = [];
       for (var i = 1; i < dataSet.length; i++) {
-        var timeString = dataSet[i][0].getMonth()+1 + "/" + dataSet[i][0].getDate() + "/" + dataSet[i][0].getFullYear();
-        days.push(timeString);
+        days.push(dataSet[i][0]);
         seats.push(dataSet[i][1]);
         max.push(dataSet[i][2]);
         waitlist.push(dataSet[i][3]);
       }
+
+      return {days: days, seats: seats, max: max, waitlist: waitlist};
+    },
+    ENROLLMENT_DATASET_INDICES: {
+      liveEnrolled: 0,
+      liveMax: 1,
+      liveWaitlist: 2,
+      historicalEnrolled: 3,
+      historicalMax: 4,
+      historicalWaitlist: 5,
+      historicalDays: 6
+    },
+    setupEnrollment: function() {
+      var enrollment_samples = window.COURSE['live_enrollment'];
+      var live = this.dataForEnrollmentChart(enrollment_samples, window.COURSE['total_max_enrollment']);
+      var historical = this.dataForEnrollmentChart(window.COURSE['historical_enrollment']['samples']);
+
       var chart_canvas_container = document.getElementById('chart_div');
       var canvas = document.createElement('canvas');
       chart_canvas_container.appendChild(canvas);
       var ctx = chart_canvas_container.childNodes[0].getContext("2d");
+      var labels = (live.days.length > historical.days.length) ? live.days : historical.days;
       var data = {
-        labels: days,
+        labels: labels,
         datasets: [
           {
             label: "Seats",
-            fill: false,
             lineTension: 0.1,
-            backgroundColor: "#50E3C2",
-            borderColor: "#50E3C2",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
-            pointBorderColor: "#50E3C2",
-            pointBackgroundColor: "#50E3C2",
-            pointBorderWidth: 1,
-            pointHoverRadius: 5,
+            backgroundColor: "rgba(80, 227, 194, 1)",
+            borderColor: "rgba(80, 227, 194, 1)",
+            radius: 0,
             pointHoverBackgroundColor: "#50E3C2",
             pointHoverBorderColor: "#50E3C2",
             pointHoverBorderWidth: 2,
             pointRadius: 2,
             pointHitRadius: 10,
-            data: seats,
+            data: live.seats
           },
           {
             label: "Max",
-            fill: false,
-            lineTension: 0,
             backgroundColor: "#5AA3E8",
-            borderColor: "#5AA3E8",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
-            pointBorderColor: "rgba(75,192,192,1)",
-            pointBackgroundColor: "#fff",
-            pointBorderWidth: 0,
-            pointHoverRadius: 0,
-            pointHoverBackgroundColor: "rgba(75,192,192,1)",
-            pointHoverBorderColor: "rgba(220,220,220,1)",
-            pointHoverBorderWidth: 0,
-            radius: 0,
+            borderColor: "rgba(90,163,232,1)",
+            data: live.max,
+            lineTension: 0,
+            pointRadius: 0,
             pointHitRadius: 0,
-            data: max,
+            radius: 0
           },
           {
             label: "Waitlist",
-            fill: false,
-            lineTension: 0,
             backgroundColor: "rgba(255,99,132,1)",
             borderColor: "rgba(255,99,132,1)",
-            borderCapStyle: 'butt',
-            borderDash: [],
-            borderDashOffset: 0.0,
-            borderJoinStyle: 'miter',
             pointBorderColor: "rgba(75,192,192,1)",
             pointBackgroundColor: "#fff",
-            pointBorderWidth: 0,
-            pointHoverRadius: 0,
             pointHoverBackgroundColor: "rgba(75,192,192,1)",
             pointHoverBorderColor: "rgba(220,220,220,1)",
             pointHoverBorderWidth: 0,
             radius: 0,
+            data: live.waitlist,
+            lineTension: 0,
+            pointRadius: 0,
+            pointHitRadius: 0
+          },
+          {
+            data: historical.seats,
+            lineTension: 0.1,
+            backgroundColor: "#50E3C2",
+            borderColor: "rgba(80, 227, 194, 0.5)",
+            borderDash: [5,15],
+            borderWidth: 2,
+            pointRadius: 0,
             pointHitRadius: 0,
-            data: waitlist,
+            pointHoverBackgroundColor: "rgba(75,192,192,1)",
+            pointHoverBorderColor: "rgba(220,220,220,1)",
+            radius: 0
+          },
+          {
+            data: historical.max,
+            pointRadius: 0,
+            borderWidth: 2,
+            backgroundColor: "#5AA3E8",
+            borderColor: "rgba(90,163,232,0.5)",
+            pointHitRadius: 0,
+            radius: 0
+          },
+          {
+            data: historical.waitlist,
+            backgroundColor: "rgba(255,99,132,1)",
+            borderWidth: 2,
+            borderColor: "rgba(255,99,132,0.5)",
+            pointBorderColor: "rgba(75,192,192,1)",
+            pointBackgroundColor: "#fff",
+            radius: 0,
+
+            pointHoverBorderWidth: 0,
+            pointRadius: 0,
+            pointHitRadius: 0
           }
         ]
-      }
+      };
+      _.each(data.datasets, function(dataset) {
+        _.extend(dataset, {fill: false,
+          borderCapStyle: 'butt',
+          borderDash: [],
+          borderDashOffset: 0.0,
+          borderJoinStyle: 'miter'
+        });
+      });
       var options = {
         responsive: true,
         elements: {
           point: {
-            //radius: 0
+            // radius: 0
           }
         },
         legend: {
+          labels: {
+            generateLabels: function(data) {
+              // Only show legend for live datasets
+              var liveDatasets = data['datasets'].slice(0, this.ENROLLMENT_DATASET_INDICES.liveWaitlist + 1);
+              return liveDatasets.map(function(dataset, i) {
+                return {
+                  text: dataset.label,
+                  fillStyle: dataset.backgroundColor,
+                  hidden: false,
+                  lineCap: dataset.borderCapStyle,
+                  lineDash: dataset.borderDash,
+                  lineDashOffset: dataset.borderDashOffset,
+                  lineJoin: dataset.borderJoinStyle,
+                  lineWidth: dataset.borderWidth,
+                  strokeStyle: dataset.borderColor,
+
+                  // Below is extra data used for toggling the datasets
+                  datasetIndex: i
+                };
+              });
+            }.bind(DCS.course)
+          },
           onClick: function() {}
         },
         scales: {
           xAxes: [{
+            id: 'time',
             ticks: {
-              maxTicksLimit: 10
-            },
+              maxTicksLimit: 10,
+              maxRotation: 0
+            }
           }]
         },
         tooltips: {
           callbacks:{
             title: function(tooltipItems, data) {
-                return(tooltipItems[0]['xLabel']);
+              return tooltipItems[0]['xLabel'] + ' days';
             },
             label: function(tooltipItems, data) {
-                return("Seats filled: " + data['datasets'][0]['data'][tooltipItems['index']]);
+                var datasetIndex = tooltipItems['datasetIndex'];
+                return("Seats filled: " + data['datasets'][datasetIndex]['data'][tooltipItems['index']]);
             },
             footer: function(tooltipItems, data) {
-              if(data['datasets'][2]['data'][tooltipItems[0]['index']] === undefined) {
-                return("Waitlist: " + 0);
-              } else {
-                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
-                var wListAdjusted = data['datasets'][2]['data'][tooltipItems[0]['index']] - data['datasets'][1]['data'][tooltipItems[0]['index']];
-                return("Waitlist: " + wListAdjusted);
+              var sampleIndex = tooltipItems[0]['index'];
+              var datasetIndex = tooltipItems[0]['datasetIndex'];
+              if(datasetIndex < this.ENROLLMENT_DATASET_INDICES.historicalEnrolled) {
+                datasetIndex = this.ENROLLMENT_DATASET_INDICES.liveWaitlist;
               }
-            }
+              else {
+                datasetIndex = this.ENROLLMENT_DATASET_INDICES.historicalWaitlist;
+              }
+              var waitlistSampleForTooltip = data['datasets'][datasetIndex]['data'][sampleIndex];
+              var waitlist = 0;
+
+              if(waitlistSampleForTooltip !== undefined) {
+                // Waitlist samples are inflated to appear above enrollment; subtract enrolled to get true WL length
+                var enrolledDatasetIdx = (datasetIndex == this.ENROLLMENT_DATASET_INDICES.liveWaitlist) ? this.ENROLLMENT_DATASET_INDICES.liveEnrolled : this.ENROLLMENT_DATASET_INDICES.historicalEnrolled;
+                var enrolledSample = data['datasets'][enrolledDatasetIdx]['data'][sampleIndex];
+                waitlist = waitlistSampleForTooltip - enrolledSample;
+              }
+
+              return("Waitlist: " + waitlist);
+
+            }.bind(DCS.course)
           }
         }
       };
@@ -1329,7 +938,6 @@ var DCS = {
           data: data,
           options: options
       });
-
     },
     patch_css: function() {
       $( "#course_sections .sec_ctr:nth-last-child(1)" ).css('border-bottom', 'none');
@@ -1373,17 +981,562 @@ var DCS = {
         this.addResponseVote(allAnswers[i]);
       }
     },
+    emptySectionClone: function() {
+      var sectionContainers = document.getElementsByClassName('sectionContainer');
+      sectionContainers = Array.prototype.slice.call(sectionContainers);
+      var filteredToClone = sectionContainers.filter(function(container) { return container.className.split(' ').indexOf('clone') != -1; });
+      return filteredToClone[0].cloneNode(true);
+    },
+    showSections: function() {
+      /* organizes sections based on DCS.course.sectionModalParameters
+        which supports the following keys:
+        {
+          teacher:
+          sort:
+          onlyWithSeats:
+        }
+      */
+
+      var sections = window.COURSE['sections'];
+      var sectionModalParameters = DCS.course.sectionModalParameters;
+      if('teacher' in sectionModalParameters) {
+        var sections = sections.filter(function(section) {
+          return section.instructor === sectionModalParameters['teacher'];
+        });
+      }
+
+      if('onlyWithSeats' in sectionModalParameters) {
+        var sections = DCS.course.filterOnlySeatsAvailable(sections);
+      }
+
+      var sort = sectionModalParameters['sort'] || 'seatsAvailable';
+      sections = DCS.course.sortSections(sections, sort);
+
+      var sectionListEle = document.getElementById('sectionList');
+      sectionListEle.innerHTML = '';
+      for (var i = 0; i < sections.length; i++) {
+        var clonedSectionDiv = this.emptySectionClone();
+        clonedSectionDiv.style.display = "block";
+        clonedSectionDiv.getElementsByClassName("courseNum")[0].setAttribute("crn", sections[i]['crn']);
+        clonedSectionDiv.getElementsByClassName('courseNum')[0].textContent = sections[i]['section'];
+        var tableMeta = clonedSectionDiv.getElementsByClassName('tableMeta')[0];
+        var btnContainer = clonedSectionDiv.getElementsByClassName('btnContainer')[0];
+        var meetingContainer = clonedSectionDiv.getElementsByClassName('meetingWrapper')[0];
+        tableMeta.getElementsByClassName("instructor")[0].textContent = "Instructor: " + sections[i]['instructor'];
+        tableMeta.getElementsByClassName("seats")[0].textContent = "Seats: " + sections[i]['available_seats'];
+        tableMeta.getElementsByClassName("waitlist")[0].textContent = "Waitlist: " + sections[i]['waitlist_length'];
+        tableMeta.getElementsByClassName('crn')[0].textContent = 'CRN: ' + sections[i]['crn'];
+        btnContainer.getElementsByClassName("courseBtn")[0].textContent = "Add";
+        btnContainer.getElementsByClassName("courseBtn")[0].id = "addBtn";
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("courseID", sections[i]['id']);
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("crn", sections[i]['crn']);
+        btnContainer.getElementsByClassName("courseBtn")[0].setAttribute("event", false);
+        for (var p = 0; p < sections[i]['meetings_sorted_time'].length; p++) {
+          var meeting = sections[i]['meetings_sorted_time'][p];
+          var specificContainer = document.getElementById("meetingClone").cloneNode(true);
+          specificContainer.style.display = "block";
+          specificContainer.getElementsByClassName("type")[0].textContent = meeting['prettyType'];
+          specificContainer.getElementsByClassName("location")[0].textContent = meeting['location'];
+          specificContainer.getElementsByClassName("timeSpan")[0].textContent = meeting['start_time'] + " to " + meeting['end_time'];
+          specificContainer.getElementsByClassName("days")[0].textContent = meeting['days'].toString();
+          meetingContainer.appendChild(specificContainer);
+        }
+        sectionListEle.appendChild(clonedSectionDiv);
+      }
+      DCS.course.checkIfUser();
+    },
+    listenForInstructorChange: function() {
+      var teacherList = document.getElementById('teachers');
+      teacherList.addEventListener("change", function(option) {
+        var teacherSelected = option.target.value;
+        if(teacherSelected == 'All') {
+          delete DCS.course.sectionModalParameters['teacher'];
+        } else {
+          DCS.course.sectionModalParameters['teacher'] = teacherSelected;
+        }
+        DCS.course.showSections();
+      });
+    },
+    listenForSeatsAvailableFilterChange: function() {
+      var availSeats = document.getElementById('chkOnlyWithSeats');
+      availSeats.addEventListener("change", function(option) {
+        var checked = option.target.checked;
+        DCS.course.sectionModalParameters['onlyWithSeats'] = checked;
+        DCS.course.showSections();
+      });
+    },
+    initStateAvailable: function() {
+      var checked = document.getElementById('chkOnlyWithSeats').checked;
+      if(checked) {
+        DCS.course.filterOnlySeatsAvailable();
+      }
+    },
+    initSortAvailable: function() {
+      var sort = document.getElementById("sorts").value;
+      DCS.course.sortSections(sort);
+    },
+    listenForSortChange: function() {
+      var sort = document.getElementById("sorts");
+      sort.addEventListener("change", function(option) {
+        var typeOfSort = option.target.value;
+        DCS.course.sectionModalParameters['sort'] = typeOfSort;
+        DCS.course.showSections();
+      });
+    },
+    sortSections: function(sections, sortType) {
+      if(sortType === 'seatsAvailable') {
+        return DCS.course.sortBySeatsAvailable(sections);
+      } else if (sortType == 'sectionNumber') {
+        return DCS.course.sortBySectionNumber(sections);
+      }
+    },
+    collectSectionContainersFromDOM: function() {
+      var sectionList = document.getElementById('sectionList');
+      var sectionContainers = sectionList.getElementsByClassName('sectionContainer');
+      sectionContainers = Array.prototype.slice.call(sectionContainers);
+
+      var sectionContainersAndDetail = []; // collect phase one
+      sectionContainers.forEach(function(sectionContainer) {
+        var crn = sectionContainer.getElementsByClassName("courseNum")[0].getAttribute("crn");
+        var detail = _.find(window.COURSE['sections'], function(section) { return section['crn'] == crn; });
+        sectionContainersAndDetail.push({
+          'container': sectionContainer,
+          'detail': detail,
+        });
+      });
+
+      return sectionContainersAndDetail;
+    },
+    sortBySeatsAvailable: function(sections) {
+      /* Sorts sections with lowest seats available first,
+       but placing sections with 0 seats available (technically 'lowest', hence this extra code)
+       at the end, sorted by waitlist. */
+
+      // Partition sections
+      var sectionsPartitionedBySeatsAvailable = _.partition(sections, function(section) {
+        return section['available_seats'] == 0;
+      });
+      var sectionsWithoutSeatsAvailable = sectionsPartitionedBySeatsAvailable[0];
+      var sectionsWithSeatsAvailable = sectionsPartitionedBySeatsAvailable[1];
+      // Sort
+      sectionsWithSeatsAvailable = _.sortBy(sectionsWithSeatsAvailable, function(section) {
+        return section['available_seats'];
+      });
+      sectionsWithoutSeatsAvailable = _.sortBy(sectionsWithoutSeatsAvailable, function(section) {
+        return section['waitlist_length'];
+      });
+
+      return sectionsWithSeatsAvailable.concat(sectionsWithoutSeatsAvailable);
+    },
+    sortBySectionNumber: function (sections) {
+      return _.sortBy(sections, function(section) {
+        return section['section'];
+      });
+    },
+    filterOnlySeatsAvailable: function(sections) {
+      return sections.filter(function(section) {
+        return section['available_seats'] > 0;
+      });
+    },
+    setIndividualListener: function(btnIndividual) {
+      btnIndividual.addEventListener("click", function(option) {
+        var target = option.target;
+        var courseId = target.getAttribute("courseID");
+        if(target.id == 'addBtn') {
+            DCS.course.addCourseBtn(courseId, target);
+        }
+        else if(target.id == 'swapBtn') {
+          var delBtnID = document.getElementById("delBtn").getAttribute("courseID");
+          DCS.course.swapCourseBtn(delBtnID,courseId, target);
+        }
+        else if(target.id == 'delBtn') {
+          DCS.course.delCourseBtn(courseId, target);
+        }
+      });
+      btnIndividual.setAttribute("event", true);
+    },
+    addEventListenerToButtons: function () {
+      var sectionList = document.getElementById('sectionList');
+      var allCourseBtns = sectionList.getElementsByClassName('courseBtn');
+      for (var i = 0; i < allCourseBtns.length; i++) {
+        var btn = allCourseBtns[i];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        if(!isEvent) {
+          DCS.course.setIndividualListener(allCourseBtns[i]);
+        }
+      }
+    },
+    fetchSectionByID: function (id) {
+        var sec  = window.COURSE['sections'].filter(function(section) {
+            return section['id'] == id;
+        })[0];
+        return (sec);
+    },
+    fetchSectionByAddedCourseGivenID: function(id) {
+      var courses = window.ADDED_COURSES;
+      for (var i = 0; i < courses.length; i++) {
+        for (var p = 0; p < courses[i][1].length; p++) {
+          var course = courses[i][1][p];
+          if(course['id'] == parseInt(id)) {
+            return (course);
+          }
+        }
+      }
+    },
+    findPosition: function(course) {
+      var term_month = course['term_month'];
+      var term_year = course['term_year'];
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        var termAndYear = window.ADDED_COURSES[i][0];
+        if(termAndYear[0] == term_year && termAndYear[1] == term_month) {
+          return (i);
+        }
+      }
+    },
+    fetchDropDown: function() {
+      return (document.getElementById("schedule_dropdown").getElementsByClassName("wrapper-block")[0]);
+    },
+    determineTermContainerGivenID: function (id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var termChildren = document.getElementsByClassName("termStyle");
+      for (var i = 0; i < termChildren.length; i++) {
+        termMonth = termChildren[i].getAttribute("termMonth");
+        termYear = termChildren[i].getAttribute("termYear");
+        if (course['term_month'] == parseInt(termMonth) && course['term_year'] == parseInt(termYear)) {
+          return (termChildren[i]);
+        }
+      }
+      var section = DCS.course.constructTermSection(course['term_month'], course['term_year']);
+      var dropdown = DCS.course.fetchDropDown();
+      dropdown.appendChild(section);
+      return (section.getElementsByClassName("classWrapper")[0]);
+    },
+    constructTermSection: function (termMonth, year) {
+      var termSection = document.getElementById("termContainerClone").cloneNode(true);
+      var termSectionsToClear = termSection.getElementsByClassName("dropDownCloneContainer");
+      var termChild = termSection.getElementsByClassName("termContainer")[0];
+      termChild.setAttribute("termMonth", termMonth);
+      termChild.setAttribute("termYear", year);
+      var termSession = window.PRETTY_SESSION_BY_MONTH[termMonth];
+      termChild.getElementsByClassName("metaData")[0].textContent = termSession + ", " + year;
+      termChild.className = "termStyle";
+      termSection.style.display = "block";
+      termSection.id = "termContainerCloneDone";
+      return (termSection);
+    },
+    addTermToDropDown: function (term, year, courseArray) {
+      var dropdown = DCS.course.fetchDropDown();
+      var termSection = DCS.course.constructTermSection(term, year);
+      var termWrapper = termSection.getElementsByClassName("classWrapper")[0];
+      for (var p = 0; p < courseArray.length; p++) {
+        var course = courseArray[p];
+        DCS.course.addSectionToDropDown("", course, termWrapper);
+      }
+      dropdown.appendChild(termSection);
+    },
+    addSectionToDropDown: function(id, courseObj, container) {
+      var course;
+      if (courseObj) {
+        course = courseObj;
+      } else {
+        course = DCS.course.fetchSectionByID(id);
+      }
+      //var dropdown = DCS.course.fetchDropDown();
+      var courseCount = parseInt(document.getElementById("addedClassesCounter").textContent)
+      courseCount++;
+      document.getElementById("addedClassesCounter").textContent = courseCount;
+      var cloneSection = document.getElementById("dropdownClone").cloneNode(true);
+      cloneSection.getElementsByClassName("idContainer")[0].setAttribute("id", course['id']);
+      cloneSection.getElementsByClassName('section')[0].textContent = course['section'];
+      cloneSection.getElementsByClassName("link")[0].href = course['url'];
+      cloneSection.getElementsByClassName("link")[0].textContent = course['subject'] + course['number'];
+      cloneSection.getElementsByClassName("crn")[0].textContent = 'CRN: ' + ' ' + course['crn'];
+      cloneSection.getElementsByClassName("instructor")[0].textContent = course['instructor'];
+      cloneSection.getElementsByClassName("delBtn")[0].setAttribute("courseID", course['id']);
+      cloneSection.getElementsByClassName("delBtn")[0].addEventListener("click", DCS.course.delById, true);
+      cloneSection.style.display = "block";
+      container.appendChild(cloneSection);
+    },
+    deleteSectionToDropDown: function(id) {
+      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
+      var courseCount = parseInt(document.getElementById("addedClassesCounter").textContent)
+      courseCount--;
+      document.getElementById("addedClassesCounter").textContent = courseCount;
+      var dropdown = DCS.course.fetchDropDown();
+      var courseContainers = dropdown.getElementsByClassName("dropDownCloneContainer");
+      for (var i = 0; i < courseContainers.length; i++) {
+        var id = courseContainers[i].getElementsByClassName("idContainer")[0].getAttribute("id");
+        if (parseInt(course['id']) == parseInt(id)) {
+          var $objectToRemove = $(courseContainers[i]);
+          $objectToRemove.remove();
+        }
+      }
+    },
+    generateDropDownDeletes: function () {
+      var delContainers = document.getElementsByClassName("delAction");
+      for (var i = 0; i < delContainers.length; i++) {
+        var delBtn = delContainers[i].getElementsByClassName("delBtn")[0];
+        delBtn.addEventListener("click", DCS.course.delById, true);
+      }
+    },
+    delById: function () {
+      DCS.common.delCourse(parseInt(this.getAttribute("courseID")));
+      DCS.course.deleteSectionToDropDown(this.getAttribute("courseID"));
+      if (DCS.course.hasCourseType(this.getAttribute("courseID"))) {
+        var container = document.getElementById('sectionList');
+        var containerChildren = container.getElementsByClassName("sectionContainer");
+        DCS.course.generateArrayOfAddBtns(containerChildren);
+      }
+      DCS.course.delTermSection(this.getAttribute("courseID"));
+      DCS.course.delSectionToWindow(parseInt(this.getAttribute("courseID")));
+    },
+    onLoadDropdown: function() {
+      var courses = window.ADDED_COURSES;
+      for(var i = 0; i < courses.length; i++) {
+        var year = courses[i][0][0];
+        var term = courses[i][0][1];
+        DCS.course.addTermToDropDown(term, year, courses[i][1]);
+      }
+      DCS.course.generateDropDownDeletes();
+    },
+    swapSectionToDropDown: function(id1, id2) {
+      DCS.course.deleteSectionToDropDown(id1);
+      var container = DCS.course.determineTermContainerGivenID(id2);
+      DCS.course.addSectionToDropDown(id2, "", container);
+    },
+    delTermSection: function(id) {
+      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
+      var year = course['term_year'];
+      var term = course['term_month'];
+      var containers = document.getElementsByClassName("termStyle");
+      for (var i = 0; i < containers.length; i++) {
+        var thisYear = parseInt(containers[i].getAttribute("termYear"));
+        var thisTerm = parseInt(containers[i].getAttribute("termMonth"));
+        if (term == thisTerm && year == thisYear) {
+          var wrapper = containers[i].getElementsByClassName("classWrapper")[0];
+          if(wrapper.children.length == 1) {
+            $(containers[i]).remove();
+          }
+        }
+      }
+    },
+    addSectionToWindow: function(id) {
+      var course = DCS.course.fetchSectionByID(id);
+      var index = DCS.course.findPosition(course);
+      if(typeof(index) === 'undefined') {
+        window.ADDED_COURSES.push([[course['term_year'], course['term_month']],[course]]);
+      } else {
+        window.ADDED_COURSES[index][1].push(course);
+      }
+    },
+    delSectionToWindow: function(id) {
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        for (var p = 0; p < window.ADDED_COURSES[i][1].length; p++) {
+          var compID = window.ADDED_COURSES[i][1][p];
+          if(id == compID['id']) {
+            window.ADDED_COURSES[i][1].splice(p, 1);
+          }
+        }
+      }
+    },
+    swapSectionToWindow: function(id1, id2) {
+      DCS.course.delSectionToWindow(id1);
+      DCS.course.addSectionToWindow(id2);
+    },
+    addCourseBtn: function(id, target) {
+      DCS.common.addCourse(id, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.addSectionToWindow(id);
+      var container = DCS.course.determineTermContainerGivenID(id);
+      DCS.course.addSectionToDropDown(id, "", container);
+    },
+    delCourseBtn: function(id, target) {
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.course.deleteSectionToDropDown(id);
+      DCS.course.delSectionToWindow(id);
+    },
+    swapCourseBtn: function(id, id2, target) {
+      DCS.common.delCourse(id, "");
+      DCS.course.delBtnClicked(target);
+      DCS.common.addCourse(id2, "");
+      DCS.course.addBtnClicked(target);
+      DCS.course.swapSectionToDropDown(id, id2);
+      DCS.course.swapSectionToWindow(id, id2);
+    },
+    addBtnClicked: function(target) {
+      DCS.course.generateDelBtn(target.getAttribute("courseID"));
+    },
+    delBtnClicked: function(target) {
+      DCS.course.generateAddBtn(target.getAttribute("courseID"));
+    },
+    generateDelBtn: function(id) {
+      var container = document.getElementById('sectionList');
+      var btns = container.getElementsByClassName("btnContainer");
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        if(btn.getAttribute("courseID") === id) {
+          btn.id = "delBtn";
+          btn.textContent = "Delete";
+        } else {
+          btn.id = "swapBtn";
+          btn.textContent = "Swap";
+        }
+      }
+    },
+    generateArrayOfAddBtns: function(arr) {
+      for (var i = 0; i < arr.length; i++) {
+        var btn = arr[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        btn.id = "addBtn";
+        btn.textContent = "Add";
+        if(!isEvent) {
+          DCS.course.setIndividualListener(btn);
+        }
+      }
+    },
+    generateAddBtn: function(id) {
+      var container = document.getElementById('sectionList');
+      var btns = container.getElementsByClassName("btnContainer");
+      DCS.course.generateArrayOfAddBtns(btns);
+    },
+    generateSwapButtons: function(indexToAvoid, btns) {
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        if(i != indexToAvoid) {
+          btn.id = "swapBtn";
+          btn.textContent = "Swap";
+          if(!isEvent) {
+            DCS.course.setIndividualListener(btn);
+          }
+        }
+      }
+    },
+    generateButtons: function(id) {
+      var containerBox = document.getElementById('sectionList');
+      var btns = containerBox.getElementsByClassName("btnContainer");
+      var containsClass = false;
+      var indexToAvoid = 0;
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i].getElementsByClassName("courseBtn")[0];
+        if(btn.getAttribute("courseID") === id) {
+          btn.id = "delBtn";
+          btn.textContent = "Delete";
+          containsClass = true;
+          indexToAvoid = i;
+        }
+      }
+      if(containsClass) {
+        DCS.course.generateSwapButtons(indexToAvoid, btns);
+      } else {
+        DCS.course.generateArrayOfAddBtns(btns);
+      }
+    },
+    hasCourseType: function(id) {
+      var courseInQuestion = DCS.course.fetchSectionByID(parseInt(id));
+      if(courseInQuestion) {
+        var typeQuestion = courseInQuestion['subject'];
+        var numberQuestion = courseInQuestion['number'];
+        var monthQuestion = courseInQuestion['term_month'];
+        var yearQuestion = courseInQuestion['term_year'];
+        var courses = window.ADDED_COURSES;
+        for (var i = 0; i < courses.length; i++) {
+          for (var p = 0; p < courses[i][1].length; p++) {
+            var course = courses[i][1][p];
+            var type = course['subject'];
+            var number = course['number'];
+            var month = course['term_month'];
+            var year = course['term_year'];
+            if((typeQuestion === type) && (numberQuestion == number)
+              && (monthQuestion == month) && (yearQuestion == year)) {
+              return (true);
+            }
+          }
+        }
+      }
+      return (false);
+    },
+    hasCourse: function(id) {
+      var courses = window.ADDED_COURSES;
+      for (var i = 0; i < courses.length; i++) {
+        for (var p = 0; p < courses[i][1].length; p++) {
+          var course = courses[i][1][p];
+          if(course['id'] == parseInt(id)) {
+            return (true);
+          }
+        }
+      }
+      return (false);
+    },
+    passIDsToGenerate: function() {
+      var container = document.getElementById('sectionList');
+      var containerChildren = container.getElementsByClassName("sectionContainer");
+      var flag = false;
+      var indexToAvoid = null;
+      for (var i = 0; i < containerChildren.length; i++) {
+        var btn = containerChildren[i].getElementsByClassName("courseBtn")[0];
+        var isEvent = ("true" === btn.getAttribute("event"));
+        var id = btn.getAttribute("courseID");
+        if(DCS.course.hasCourseType(id)) {
+          if(DCS.course.hasCourse(id)) {
+            btn.id = "delBtn";
+            btn.textContent = "Delete";
+            indexToAvoid = i;
+          }
+          flag = true;
+        }
+        if(!isEvent) {
+          DCS.course.setIndividualListener(btn);
+        }
+      }
+      if(!flag) {
+        DCS.course.generateArrayOfAddBtns(containerChildren);
+      } else {
+        DCS.course.generateSwapButtons(indexToAvoid, containerChildren);
+      }
+    },
+    clearAllClasses: function() {
+      for (var i = 0; i < window.ADDED_COURSES.length; i++) {
+        var cont = window.ADDED_COURSES[i];
+        for (var p = 0; p < cont[1].length; p++) {
+          DCS.common.delCourse(cont[1][p]['id']);
+        }
+      }
+    },
+    checkIfUser: function () {
+      if(typeof(window.USER_META) === 'undefined') {
+        this.generateSignUp();
+      } else {
+        this.passIDsToGenerate();
+      }
+    },
+    generateSignUp: function () {
+      var container = document.getElementById('sectionList');
+      var containerChildren = container.getElementsByClassName("sectionContainer");
+      for (var i = 0; i < containerChildren.length; i++) {
+        var btn = containerChildren[i].getElementsByClassName("courseBtn")[0];
+        btn.className += " signUpBtn";
+        btn.textContent = "Sign up to save";
+        btn.addEventListener("click", function(){
+          window.location.href = '/signup';
+        });
+      }
+    },
+    initSectionModal: function() {
+      this.sectionModalParameters = {};
+      this.showSections();
+      this.listenForInstructorChange();
+      this.listenForSortChange();
+    },
     _init: function() {
-      this.sectionPath = [];
-      this.loadSectionsDriver();
+      this.initSectionModal();
+
       this.loadCourseProgression();
       this.ENROLLMENT_NUM_TICKS = 10;
       this.setupEnrollment();
       this.initialpopulateTeacher();
       var resetButton = document.getElementById('resetButton');
-      resetButton.addEventListener("click", function() {
-        DCS.course.loadSectionsDriver();
-      }, false);
       if($("#instructor_analytics").css('display') != 'none') {
         this.populateTeacher();
       }
@@ -1434,20 +1587,30 @@ var DCS = {
     }
   },
   signup: {
+    toggleTabs: function() {
+      $('#IDstudentsTab').toggleClass('onSelect offSelect');
+      $('#IDteachersTab').toggleClass('onSelect offSelect');
+      $('.student').toggleClass('dplyes dplno');
+      $('.teacher').toggleClass('dplyes dplno');
+    },
     roleListener: function() {
       $('#IDstudentsTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
+        if(document.getElementById('IDstudentsTab').className.indexOf('onSelect') != -1)  {
+          // Don't do anything if students is already selected
+          return;
+        }
+        this.toggleTabs();
+        $('#userRole').val('student');
+      }.bind(this));
 
       $('#IDteachersTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
+        if(document.getElementById('IDteachersTab').className.indexOf('onSelect') != -1)  {
+          // Don't do anything if students is already selected
+          return;
+        }
+        this.toggleTabs();
+        $('#userRole').val('employee');
+      }.bind(this));
     },
     removeMajor: function(e) {
       e.target.parentNode.remove();
@@ -1480,48 +1643,39 @@ var DCS = {
   schedule: {
     setupScheduleForTerm: function(term) {
       var term_code = DCS.common.termCodeFromArr(term);
-
-      var sections = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
+      var sectionsByTerm = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
         return courses_by_term[0] == term_code;
       });
-      if(!sections) {
+      if(!sectionsByTerm) {
         return;
       }
-      sections = sections[1];
-      var courseList = document.getElementById('courseList');
+      DCS.schedule.added_sections = sectionsByTerm[1]; // 1th element is list of sections, 0th is term
+    },
+    groupSectionMeetingsByDay: function() {
       var meetingsList = [];
-      DCS.schedule.added_sections = sections;
-      for (var i = 0; i < DCS.schedule.added_sections.length; i++) {
-        var course = DCS.schedule.added_sections[i];
-        course['meetings'].forEach(fetchContent);
-        function fetchContent(item) {
-          meetingsList.push(item);
-        }
-      }
-      var newMeetingsList = _.indexBy(meetingsList, 'days');
-      for (var dayGroup in newMeetingsList) {
-        var tempObj = newMeetingsList[dayGroup];
-        newMeetingsList[dayGroup] = [];
-        newMeetingsList[dayGroup].push(tempObj);
-      }
-      for (var dayGroup in newMeetingsList) {
-        if(dayGroup.length > 1) {
-          for (var p = 0; p < newMeetingsList[dayGroup].length; p++) {
-            for (var z = 0; z < newMeetingsList[dayGroup][p]['days'].length; z++) {
-              if(!newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]]) {
-                newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]] = [];
-              }
-              newMeetingsList[newMeetingsList[dayGroup][p]['days'][z]].push(newMeetingsList[dayGroup][p]);
-            }
-          }
-          delete newMeetingsList[dayGroup];
-        }
-      }
-      for (var dayGroup in newMeetingsList) {
-        newMeetingsList[dayGroup] = _.sortBy(newMeetingsList[dayGroup], 'start_time_minutes');
-      }
-      return (newMeetingsList);
+      // should be called after setupSchedule to have DCS.schedule.added_sections populated
+      DCS.schedule.added_sections.forEach(function(section) {
+        section['meetings'].forEach(function(item) {
+            meetingsList.push(item);
+        });
+      });
 
+      var meetingsDayExpanded = [];
+      // Expand meetings out to multiple objects with added 'day' key for grouping.
+      meetingsList.forEach(function(meeting) {
+        meeting.days.forEach(function(day) {
+          var meetingForDay = Object.assign({}, meeting);
+          delete meetingForDay['days'];
+          meetingForDay['day'] = day;
+          meetingsDayExpanded.push(meetingForDay);
+        });
+      });
+      var meetingsByDay = _.groupBy(meetingsDayExpanded, 'day');
+
+      for (day in meetingsByDay) {
+        meetingsByDay[day] = _.sortBy(meetingsByDay[day], 'start_time_minutes');
+      }
+      return (meetingsByDay);
     },
     findCourseForMeeting: function(meeting) {
       for (var i = 0; i <DCS.schedule.added_sections.length; i++) {
@@ -1538,7 +1692,8 @@ var DCS = {
             'number': DCS.schedule.added_sections[i]['number'],
             'title': DCS.schedule.added_sections[i]['title'],
             'url': DCS.schedule.added_sections[i]['url'],
-            'section': DCS.schedule.added_sections[i]['section']
+            'section': DCS.schedule.added_sections[i]['section'],
+            'id': DCS.schedule.added_sections[i]['id']
           });
         }
       }
@@ -1553,7 +1708,7 @@ var DCS = {
         DCS.schedule.appendEvents(dayChar, calendar[dayChar]);
       });
     },
-    appendEvents: function(day, calendarItem) {
+    appendEvents: function(day, meetings) {
       var dayMap = {
         'M': 'Monday',
         'T': 'Tuesday',
@@ -1562,70 +1717,164 @@ var DCS = {
         'F': 'Friday',
       }
       var calendarContainer = document.getElementById('courseList');
-      var dayContainer = document.createElement('div');
-      var dayText = document.createElement('p');
-      dayText.textContent = dayMap[day];
-      dayContainer.className = 'dayContainer';
-      dayContainer.appendChild(dayText);
-      calendarContainer.appendChild(dayContainer);
-
-      for (var i = 0; i < calendarItem.length; i++) {
-        var course = DCS.schedule.findCourseForMeeting(calendarItem[i]);
-        var eventContainer = document.createElement('div');
-        var eventDetails = document.createElement('div');
-        var eventTimeSpan = document.createElement('div');
-        eventContainer.className = 'classContainer';
-        eventDetails.className = 'classContent';
-        eventTimeSpan.className = 'classTime';
-
-        var courseContentContainer = document.createElement('div');
-        var courseTitle = document.createElement('p');
-        var courseCode = document.createElement('a');
-        var courseSection = document.createElement('p');
+      var cloneDay = document.getElementById("dayClone").cloneNode(true);
+      var cloneDayContainer = cloneDay.getElementsByClassName("dayNode")[0];
+      cloneDayContainer.setAttribute("day", day);
+      cloneDayContainer.getElementsByClassName("dayText")[0].textContent = dayMap[day];
+      cloneDayContainer.getElementsByClassName("classCount")[0].textContent = meetings.length + " classes";
+      cloneDayContainer.getElementsByClassName("classCount")[0].setAttribute("courses", meetings.length);
+      cloneDay.style.display = "block";
+      cloneDay.id = "dayCloneCloned";
+      meetings.forEach(function(meeting) {
+        var course = DCS.schedule.findCourseForMeeting(meeting);
+        var courseClone = document.getElementById("courseClone").cloneNode(true);
+        var courseCloneContainer = courseClone.getElementsByClassName("courseNode")[0];
+        courseCloneContainer.setAttribute("day", day);
+        courseCloneContainer.setAttribute("courseID", course['id']);
+        var courseLink = courseCloneContainer.getElementsByClassName("courseLink")[0];
+        var courseTitle = courseCloneContainer.getElementsByClassName("courseTitle")[0];
+        var courseLocation = courseCloneContainer.getElementsByClassName("courseLocation")[0];
+        var courseType = courseCloneContainer.getElementsByClassName("courseType")[0];
+        var courseTime = courseCloneContainer.getElementsByClassName("courseTime")[0];
+        courseLink.href = course['url'];
+        courseLink.textContent = course['subject'] + course['number'] + "  " + course['section'];
         courseTitle.textContent = course['title'];
-        courseTitle.className = 'courseTitle';
-        courseCode.textContent = course['subject'] + " " + course['number'];
-        courseCode.className = 'courseCode';
-        courseCode.href = course['url'];
-        courseSection.textContent = "(" + course['section'] + ")";
-        courseSection.className = 'courseSection';
-        courseContentContainer.appendChild(courseCode);
-        courseContentContainer.appendChild(courseSection);
-        courseContentContainer.appendChild(courseTitle);
-
-        var courseEventDetails = document.createElement('div');
-        var courseLocation = document.createElement('p');
-        var courseType = document.createElement('p');
-        courseLocation.textContent = "Location: " + calendarItem[i]['location'];
-        courseLocation.className = 'courseLocation';
-        courseType.textContent = "Meeting: " + calendarItem[i]['type'];
-        courseType.className = 'courseType';
-        courseEventDetails.appendChild(courseLocation);
-        courseEventDetails.appendChild(courseType);
-
-        var courseTime = document.createElement('p');
-        courseTime.textContent = calendarItem[i]['start_time'] + " - " + calendarItem[i]['end_time'];
-        courseTime.className = 'courseTime';
-
-        eventDetails.appendChild(courseContentContainer);
-        eventDetails.appendChild(courseEventDetails);
-        eventTimeSpan.appendChild(courseTime);
-
-        eventContainer.appendChild(eventDetails);
-        eventContainer.appendChild(eventTimeSpan);
-        calendarContainer.appendChild(eventContainer);
+        courseLocation.textContent = meeting['location'];
+        courseType.textContent = meeting['prettyType'];
+        courseTime.textContent = meeting['start_time'] + " - " + meeting['end_time'];
+        courseClone.style.display = "block";
+        cloneDayContainer.appendChild(courseClone);
+        courseClone.id = "courseCloned";
+      });
+      calendarContainer.appendChild(cloneDay);
+    },
+    initTotalClassesAndUnits: function (term, year) {
+      var totalClassesElement = document.getElementById("totalClasses");
+      totalClassesElement.setAttribute("term", term);
+      totalClassesElement.setAttribute("year", year);
+      var courses = window.ADDED_COURSES;
+      var termContained = false;
+      var selectedCatalogue = courses.map(function(arr) {
+        if(arr[0][0] == year && arr[0][1] == term) {
+          termContained = true;
+          return (arr);
+        }
+      });
+      if(termContained) {
+        var totalCourses = _.flatten(selectedCatalogue).filter(function (val) {
+          return (typeof(val) === 'object');
+        });
+        var totalCoursesInt = totalCourses.length;
+        var totalUnits = totalCourses.map(function(course) {
+          return course['units_low'];
+        });
+        var total = 0;
+        $.each(totalUnits,function() {
+            total += this;
+        });
+        totalUnits = total;
+        totalClassesElement.setAttribute("classesLength", totalCoursesInt);
+        totalClassesElement.setAttribute("totalUnits", totalUnits);
+        totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
+      } else {
+        totalClassesElement.textContent = "0 courses, " + "0 units";
+        totalClassesElement.setAttribute("classesLength", 0);
+        totalClassesElement.setAttribute("totalUnits", 0);
+      }
+    },
+    delEventFromSchedule: function () {
+      var id = parseInt(this.getAttribute("courseID"));
+      var events = document.getElementsByClassName("courseNode");
+      var filtered = $(events).filter(function(elem) {
+        return (parseInt(this.getAttribute("courseID")) == id);
+      });
+      for (var i = 0; i < filtered.length; i++) {
+        $(filtered[i]).remove();
+        DCS.schedule.updateCourseLengths(filtered[i].getAttribute("day"));
+      }
+      DCS.schedule.updateMetaData(id);
+    },
+    updateMetaData: function (id) {
+      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
+      var contextTerm = parseInt(document.getElementById("totalClasses").getAttribute("term"));
+      var contextYear = parseInt(document.getElementById("totalClasses").getAttribute("year"));
+      if (course['term_year'] == contextYear && course['term_month'] == contextTerm) {
+        var totalClassesContext = document.getElementById("totalClasses");
+        var currentClassesLength = parseInt(totalClassesContext.getAttribute("classesLength"));
+        var newCurrentClassesLength = currentClassesLength - 1;
+        var currentUnits = parseInt(totalClassesContext.getAttribute("totalUnits"));
+        var newCurrentUnits = currentUnits - course['units_low'];
+        totalClassesContext.setAttribute("classesLength", newCurrentClassesLength);
+        totalClassesContext.setAttribute("totalUnits", newCurrentUnits);
+        totalClasses.textContent = newCurrentClassesLength + "  courses, " + newCurrentUnits + " units";
+      }
+    },
+    updateCourseLengths: function (day) {
+      var days = document.getElementsByClassName("dayNode");
+      var chosenDay = $(days).filter(function () {
+        return (this.getAttribute("day") === day);
+      })
+      var currentClassLength = parseInt(chosenDay[0].getElementsByClassName("classCount")[0].getAttribute("courses"));
+      currentClassLength--;
+      chosenDay[0].getElementsByClassName("classCount")[0].setAttribute("courses", currentClassLength);
+      chosenDay[0].getElementsByClassName("classCount")[0].textContent = currentClassLength + "  classes";
+      if (!currentClassLength) {
+        $(chosenDay[0]).remove();
+      }
+    },
+    generateScheduleDeletes: function () {
+      var delContainers = document.getElementsByClassName("delAction");
+      for (var i = 0; i < delContainers.length; i++) {
+        var delBtn = delContainers[i].getElementsByClassName("delBtn")[0];
+        delBtn.addEventListener("click", DCS.schedule.delEventFromSchedule);
       }
     },
     /*  COME HERE  */
     _init: function() {
+      this.initTotalClassesAndUnits(window.TERM[1], window.TERM[0]);
       this.PERIOD_MINUTES = window.PERIOD_MINUTES;
       this.added_sections = [];
-      var calendarList = this.setupScheduleForTerm(window.TERM);
-      if(calendarList)
-        this.sortAndAppendCalendar(calendarList);
+      this.setupScheduleForTerm(window.TERM);
+      var sectionsByDay = this.groupSectionMeetingsByDay();
+      if(sectionsByDay)
+        this.sortAndAppendCalendar(sectionsByDay);
+      this.generateScheduleDeletes();
+
     }
   },
   profile: {
+    initQuestionCards: function () {
+      var questionSet = document.getElementsByClassName("questionCard");
+      if(!questionSet.length) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "block";
+      }
+      for (var i = 0; i < questionSet.length; i++) {
+        var specQuestion = questionSet[i];
+        specQuestion.getElementsByClassName("questionSend")[0].addEventListener("click", function () {
+          DCS.profile.submitQuestion(this);
+        }, false);
+      }
+    },
+    submitQuestion: function(q) {
+      var qID = q.getAttribute("cardID");
+      var arrOfElems = Array.prototype.slice.call(document.getElementsByClassName("questionCard"));
+      var inputText = arrOfElems.filter(function (ele) {
+        return (ele.getAttribute("cardID") === qID);
+      })[0];
+      var text = inputText.getElementsByClassName("questionResponseText")[0].value;
+      var form_data = new FormData();
+      form_data.append('question_id', parseInt(qID));
+      form_data.append('answer', text);
+      form_data.append('user_id', window.USER_META['id']);
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+      $(inputText).remove();
+      var currentCount = parseInt(document.getElementsByClassName("totalQuestions")[0].textContent);
+      currentCount--;
+      document.getElementsByClassName("totalQuestions")[0].textContent = currentCount + " unanswered questions";
+      if (!currentCount) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "none";
+      }
+    },
     loadSpecificClasses: function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');
       if(!currentDOMs.length) {
@@ -1721,7 +1970,7 @@ var DCS = {
     },
     showMajorProgress: function () {
       var categoryRow = document.getElementById('major_row');
-      for (var key in window.MAJOR_PROGRESS){
+      for (key in window.MAJOR_PROGRESS){
         var major = window.USER_META['majors'].filter(function(major_option) {
           return major_option['id'] == key;
         })[0];
@@ -1853,6 +2102,7 @@ var DCS = {
       });
     },
     _init: function() {
+      this.initQuestionCards();
       this.showMajorProgress();
       this.showGeProgress();
     }
@@ -1870,11 +2120,8 @@ var DCS = {
     }
   },
   start: function() {
-    var update_btns = document.getElementsByClassName('dropdownunique');
-    for(var i = 0; i < update_btns.length; i++) {
-      update_btns[i].addEventListener('click', this.common.updatedDelCourses.bind(this));
-    }
     var active_page = document.body.dataset.page;
+    DCS.course.onLoadDropdown();
     if(active_page && active_page in this) {
       this.common.headerDropdown();
       var page = this[active_page];
@@ -1884,11 +2131,10 @@ var DCS = {
     DCS.common.loadSassVariables();
   }
 };
+
 if(typeof $ != 'undefined') {
-  $(document).ready(function() {
-    DCS.start();
-  });
+  $(document).ready(DCS.start.bind(DCS));
 }
 else {
-  window.onload = DCS.start;
+  window.onload = DCS.start.bind(DCS);
 }

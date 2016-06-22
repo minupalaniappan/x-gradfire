@@ -1,35 +1,44 @@
 {% set page = 'course' %}
-{% set header_scripts = ['chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js'] %}
+{% set header_scripts = ['moment.min.js', 'chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
-
-{% macro section_card(section) %}
-  <div class = "lecturechild" style = "padding: 15px">
-    <div class = "inline-text">
-      <p class = "text-large section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
-    </div>
-    <div class = "inline-text">
-      <ul class="section_meetings">
-      {% for meeting in section['meetings'] %}
-        <li class = "text-italic">
-          {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
-        </li>
-      {% endfor %}
-      </ul>
-    </div>
-      <div class="section_add_delete">
-        {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
-        <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <button class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</button>
-        </div>
-        <div class = "add_btn"
-         {{ 'style="display: none"' | safe if section_is_added }} >
-          <button class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</button>
-        </div>
+{% macro sectionList(section) %}
+  <div class = "headerContainer">
+    <div class = "metaData">
+      <p class = "courseNum" crn = "{{ section['crn'] }}">{{ section['section'] }}</p>
+      <div class = "tableMeta">
+        <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
+        <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] ~ ' of ' ~ section['max_enrollment']}}</p>
+        <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
+        <p class="crn">CRN: {{ section['crn'] }}</p>
       </div>
+    </div>
+    <div class = "btnContainer">
+      <button class = "courseBtn" id="addBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}"  event = "false">Add</button>
+    </div>
+  </div>
+  <div class = "meetingWrapper">
+    <div id = "meetingClone" style = "display: none">
+      {{ event({}) }}
+    </div>
+    {% for meeting in section['meetings_sorted_time'] %}
+      <div>
+        {{ event(meeting) }}
+      </div>
+    {% endfor %}
   </div>
 {% endmacro %}
 
+{% macro event(meet) %}
+  <div class = "meetingContainer">
+    <p class = "type">{{ meet['prettyType'] }}</p>
+    <p class = "location">{{ meet['location'] }}</p>
+    <div class ="timeAndDay">
+      <p class = "timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
+      <p class = "days">{{ meet['days']|join(', ') }}</p>
+    </div>
+  </div>
+{% endmacro %}
 
 {% macro questionBox(content) %}
   <div class = "qabox" data-question-id="{{ content['id'] }}">
@@ -46,9 +55,7 @@
       <div class = "qaStatsBox">
           <button class="questionUpvote upvoteButton {{ 'upvoted' | safe if content['user_id'] == user_meta['id'] or content['user_voted'] }}" {{ 'style="display: none"' | safe if not user_meta or content['user_voted'] or not content['votable']  }}>Vote</button>
         <div class = "deleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != content['user_id'] or not user_meta  }}>
-          <button class="delete deleteQuestion deleteBtn">
-            Delete
-          </button>
+          <a class="delete deleteQuestion deleteBtn">Delete</a>
         </div>
         <div class = "voteCounts" {{ 'style="display: none"' | safe if not content['votable'] }}>
           <span class = "questionVoteSpan">{{ content['votes'] }}</span>
@@ -102,9 +109,7 @@
         </div>
         <div class = "responseStats">
           <div class = "responseDeleteContainer" {{ 'style="display: none"' | safe if user_meta['id'] != userID or not user_meta  }}>
-            <button class="delete deleteAnswer deleteBtn" id = "responseDelete">
-            Delete
-            </button>
+            <a class="delete deleteAnswer deleteBtn" id = "responseDelete">Delete</a>
           </div>
           <div class = "votes">
             <span class="votesCount">{{ content['votes'] }}</span>
@@ -129,7 +134,10 @@
   </div>
 {% endmacro %}
 
-<div id = "course_object" ><div id = 'courseData'>
+
+
+<div id = "course_object" >
+  <div id = 'courseData'>
     <p id="courseNumber"><a href="/search?q={{ course['subject'] }}">{{ course['subject'] }}</a> {{ course['number'].lstrip('0') }}</p>
     <p id="courseTitle">{{ course['title'] }}</p>
   </div>
@@ -171,6 +179,50 @@
   <div id = 'courseMetaData'>
     <div id = 'quarter'>
       <p><span>Quarter:</span> {{ term_session ~ ' ' ~ course['term_year'] }}</p>
+      <button id = "sectionModal" data-toggle="modal" data-target="#sModal" data-keyboard="true">View Sections</button>
+    </div>
+    <div id="sModal" class="modal fade" role="dialog" tabindex='-1'>
+      <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <p>Sections</p>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div id = "toolset">
+              <div id = "filterTeachers">
+                <div>
+                  <p>Filter by teacher</p>
+                  <select id = "teachers">
+                    <option>All</option>
+                    {% for instructor in course['instructors'] %}
+                      <option>{{ instructor['name'] }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <p>Sort</p>
+                  <select id = "sorts">
+                    <option value = "seatsAvailable">Seats Available</option>
+                    <option value = "sectionNumber">Section Number</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class = "sectionContainer clone">
+              {{ sectionList({}) }}
+            </div>
+            <div id = "sectionList">
+              {% for sec in course['sections'] %}
+                <div class = "sectionContainer">
+                  {{ sectionList(sec) }}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div id = 'metaNumbers'>
       <p>Course Info</p>
@@ -208,10 +260,21 @@
       {% endif %}
       {% for instructor in course['instructors'] %}
         <div>
-          <a href = "{{ instructor['url'] }}"><p>{{ instructor['name'] }}</p></a>
+          <a href = "{{ instructor['url'] }}">{{ instructor['name'] }}</a>
         </div>
       {% endfor %}
     </div>
+    {% if course['related'] %}
+      <div class = "relatedHeader">
+        <p>Related Courses</p>
+      </div>
+      <div class = "relatedLinks">
+        {% for relatedCourse in course['related'] %}
+          <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'].lstrip('0') }}: {{ relatedCourse['title'] }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <div></div>
   </div>
 </div>
 {% if 'user_id' in session and course['impacted_areas'] %}
@@ -220,48 +283,35 @@
     <div id = "progressContainer"></div>
   </div>
 {% endif %}
-<div class = 'splitInfoRow'>
-  <div id = 'enrollment'>
-          <p>{{ 'Live' if course['live_enrollment'] }}{{ '{} {}'.format(course['historical_enrollment']['session'], course['historical_enrollment']['term_year']) if course['historical_enrollment'] }} Enrollment</p>
-          {% if course['live_enrollment'] or course['historical_enrollment'] %}
-            <section id="enrollment">
-              <div id="chart_div"></div>
-            </section>
-          {% else %}
-            <section id="enrollment">
-                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
-        </section>
-      {% endif %}
-  </div>
-  <div id = 'sectionDistribution' {{ 'style="display: none"' | safe if (course['term_year'], course['term_month']) < current_term }}>
-    <div id = 'sectionHeader'>
-      <p>Sections for <span style = 'font-family: Regular'>{{ term_session ~ ' ' ~ course['term_year'] }}</span></p>
-      <button id = 'resetButton' style='display: none'>Back</button>
-    </div>
-    <div id = "course_section_container">
-      <div id = "marginAlignAuto">
-          <div id="section_card_template" style="display: none">
-                {{ section_card({}) }}
-          </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="splitInfoRow">
+<div id="discourseContainer">
   <div id = "discourseWrapper">
-    <div id = "askContainer">
-    {% if user_meta %}
-      <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
-      <button class = "questionSubmit" id = "questionPrompt">Ask</button>
-    {% else %}
-      <div style = "width: 100%; text-align: center">
-        <a href="/signup?ref=qna_q">
-          <button class="text-medium" id = "signupButtonComments">
-            Sign up to ask a question
-          </button>
-        </a>
+    <div class = "responseWrapper">
+      <div id = "askContainer">
+      {% if user_meta %}
+        <textarea type="" name="" id="askQuestion" class = "responseBox" placeholder = "Ask a question..." contenteditable="true"></textarea>
+        <button class = "questionSubmit" id = "questionPrompt">Ask</button>
+      {% else %}
+        <div style = "width: 100%; text-align: center">
+          <a href="/signup?ref=qna_q">
+            <button class="text-medium" id = "signupButtonComments">
+              Sign up to ask a question
+            </button>
+          </a>
+        </div>
+      {% endif %}
       </div>
-    {% endif %}
+    </div>
+    <div class = "responsePool">
+      {% if not course['questions'] %}
+        <div class = "chatdialogue">
+          <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
+          <p>Ask a question to start a conversation</p>
+        </div>
+      {% else %}
+        {% for question in course['questions'] %}
+          {{ questionBox(question) }}
+        {% endfor %}
+      {% endif %}
     </div>
     <div id="questionTemplate" style="display: none">
       {{ questionBox({}) }}
@@ -269,33 +319,27 @@
     <div id="answerTemplate" style="display: none">
       {{ answerBox({}) }}
     </div>
-    {% if not course['questions'] %}
-      <div class = "chatdialogue">
-        <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
-        <p>Ask a question to start a conversation</p>
-      </div>
-    {% else %}
-      {% for question in course['questions'] %}
-        {{ questionBox(question) }}
-      {% endfor %}
-    {% endif %}
   </div>
-  <div id = "relatedClasses">
-    {% if course['related'] %}
-    <div class = "relatedHeader">
-      <p>Related Courses</p>
-    </div>
-    <div class = "relatedLinks">
-      {% for relatedCourse in course['related'] %}
-        <a href = "{{ relatedCourse['url'] }}">{{ relatedCourse['subject'] ~ ' ' ~ relatedCourse['number'].lstrip('0') }}: {{ relatedCourse['title'] }}</a>
-      {% endfor %}
-    </div>
-  {% endif %}
+</div>
+
+<div class = 'splitInfoRow'>
+  <div id = 'enrollment'>
+          <p>Enrollment</p>
+          {% if course['live_enrollment'] or course['historical_enrollment'] %}
+              <p class="text-small"><span class="large">{{ pretty_sessions[course['term_month']] }} {{ course['term_year'] }}</span>{{ ' / ' ~ course['historical_enrollment']['session'] if course['historical_enrollment'] }}</p>
+            <section id="enrollment">
+              <div id="chart_div"></div>
+              <p id="xAxisLabel" class="text-small">Days Since First Pass Time</p>
+            </section>
+          {% else %}
+            <section id="enrollment">
+                <p class = "headerForData" id = 'enrollmenttextcontainer' style = "font-size: 20px;">Enrollment unavailable</p>
+        </section>
+      {% endif %}
   </div>
 </div>
 
 <script type="text/javascript">
-  window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
   window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
 </script>

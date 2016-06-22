@@ -4,25 +4,60 @@
 {%- include 'header.html' %}
 {% import 'common/schedule.html' as schedule with context %}
   <script type="text/javascript">
-    window.ADDED_COURSES_BY_TERM = {{ added_courses['json'] | safe }};
+    window.ADDED_COURSES_BY_TERM = {{ schedule_added_courses_json | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
     window.DAYS = {{ days | safe }};
     window.TERM = {{ schedule_term|tojson }};
-    if(JSON.stringify(window.ADDED_COURSES_BY_TERM) === '{}') {
-        $('#day_table').remove();
-        var textContainer = document.getElementById('schedule_content');
-        var scheduleText = document.getElementsByClassName('header-medium pad');
-        var scheduleTextDetail = document.createElement('p');
-        scheduleText[0].style.className = "defaultText text-medium center_text";
-        scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣';
-        scheduleTextDetail.className = 'text-medium center_text';
-        textContainer.appendChild(scheduleTextDetail);
-        $('.document_wrapper').remove();
-    }
   </script>
   {% import 'common/term_navigation.html' as term_nav with context %}
-  {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
+  <div class = "scheduleWrapper">
+    <div class = "innerWrapper">
+        <div class = "dropdownForTerm">
+          {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
+       </div>
+       <div id = "totalClasses">
+       </div>
+    </div>
+  </div>
+{% macro scheduleBlock(day) %}
+  <div day = "{{ day }}" class = "dayNode">
+    <div class = "dayNodeContainer">
+      <p class = "dayText">{{ day }}</p>
+      <p class = "classCount"></p>
+    </div>
+  </div>
+{% endmacro %}
+{% macro courseBlock(course) %}
+  <div courseID = "{{ course['id'] }}" class = "courseNode">
+    <a href = "course['url']" class = "courseLink">{{ course['subject'] }} {{ course['number'] }}</a>
+    <p class = "courseTitle">{{ course['title'] }}</p>
+    <p class = "courseSection">{{ course['section'] }}</p>
+    <div class = "metaDataSection">
+      <div>
+        <p class = "courseType"></p>
+      </div>
+      <div>
+        <img src="{{ url_for('static', filename = 'imgs/pin.png') }}">
+        <p class = "courseLocation"></p>
+      </div>
+      <div>
+        <img src="{{ url_for('static', filename = 'imgs/time.png') }}">
+        <p class = "courseTime"></p>
+      </div>
+    </div>
+  </div>
+{% endmacro %}
 <div id = "courseList">
-
+{% if added_courses['sections'][schedule_term] %}
+  <a href="/api/schedule_ics/{{ schedule_term[0] }}/{{ schedule_term[1] }}">Download Schedule</a>
+{% endif %}
 </div>
+<div style = "display: none" id = "dayClone">
+  {{ scheduleBlock({}) }}
+</div>
+<div style = "display: none" id = "courseClone">
+  {{ courseBlock({}) }}
+</div>
+
+
 {% include 'footer.html' %}
