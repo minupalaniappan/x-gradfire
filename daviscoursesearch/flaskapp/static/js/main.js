@@ -396,7 +396,7 @@ var DCS = {
         var selectedAreas = [];
         var resultData = [];
         var courseUnits = window.COURSE['units_low'];
-        for (area in impactedAreas) {
+        for (var area in impactedAreas) {
             if(yourCurrentCompletionPerArea.hasOwnProperty(area)) {
                 selectedAreas.push({'field': area, 'data': yourCurrentCompletionPerArea[area]});
             }
@@ -566,7 +566,7 @@ var DCS = {
       $('#grade_spread').empty();
       $('#per_term_data').find('option').remove().end();
         var instructor = $("#select_teacher_per_term_data").find('option:selected').text();
-        for (grade in window.COURSE['grades']) {
+        for (var grade in window.COURSE['grades']) {
           if(window.COURSE['grades'][grade]['instructor'] === instructor){
             var quarter_grade = window.COURSE['grades'][grade];
             var term_name = "";
@@ -585,7 +585,7 @@ var DCS = {
                 break;
             }
             $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
-            for (section_grade in window.COURSE['grades']){
+            for (var section_grade in window.COURSE['grades']){
               if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
                 this.populateTerm();
                 flag = false;
@@ -607,7 +607,7 @@ var DCS = {
       if(term === "NO DATA"){
         $('#grade_spread').append("<p>No data, sorry!</p>");
       } else {
-        for (section_grade in window.COURSE['grades']){
+        for (var section_grade in window.COURSE['grades']){
           if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
               flag = false;
           }
@@ -1672,7 +1672,7 @@ var DCS = {
       });
       var meetingsByDay = _.groupBy(meetingsDayExpanded, 'day');
 
-      for (day in meetingsByDay) {
+      for (var day in meetingsByDay) {
         meetingsByDay[day] = _.sortBy(meetingsByDay[day], 'start_time_minutes');
       }
       return (meetingsByDay);
@@ -1970,7 +1970,7 @@ var DCS = {
     },
     showMajorProgress: function () {
       var categoryRow = document.getElementById('major_row');
-      for (key in window.MAJOR_PROGRESS){
+      for (var key in window.MAJOR_PROGRESS){
         var major = window.USER_META['majors'].filter(function(major_option) {
           return major_option['id'] == key;
         })[0];
