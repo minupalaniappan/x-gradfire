@@ -1,4 +1,3 @@
-
 export var common = {
 	API: {
       addQuestion: '/api/add_question',
