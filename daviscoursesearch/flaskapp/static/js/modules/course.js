@@ -1,2 +1,1 @@
-export var course = {
-}
+// DCS.course = {}
