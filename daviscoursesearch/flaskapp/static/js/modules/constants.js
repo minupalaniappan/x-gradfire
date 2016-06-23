@@ -1,2 +1,3 @@
-export var constants = {
+export var constants: {
+	DATA_WAITING_RESPONSE: "awaitingResponse"
 }

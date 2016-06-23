@@ -55,7 +55,7 @@
       window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
       window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
     </script>
-    {% for script in ['compiled.js'] + footer_scripts|default([]) %}
+    {% for script in footer_scripts|default([]) + ['react.min.js'] + ['react-dom.min.js'] + ['compiled.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
     {% endfor %}
   </div>
