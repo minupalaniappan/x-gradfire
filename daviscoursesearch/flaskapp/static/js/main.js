@@ -1,4 +1,3 @@
-import common from 'modules/common'
 
 var DCS = {
   //adding major page
