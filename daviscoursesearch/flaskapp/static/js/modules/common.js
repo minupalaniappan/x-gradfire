@@ -1,3 +1,5 @@
+import "../../../../../node_modules/babel-polyfill/dist/polyfill";
+
 export var common = {
 	API: {
       addQuestion: '/api/add_question',

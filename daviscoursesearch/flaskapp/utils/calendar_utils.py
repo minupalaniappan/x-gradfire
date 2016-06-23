@@ -1,6 +1,7 @@
 from ...common import constants as const
 from icalendar import Event, vRecur
 from datetime import datetime, timedelta
+
 NUMERIC_DAY_BY_LETTER = {
     'M': 0,
     'T': 1,
