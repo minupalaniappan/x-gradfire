@@ -1,22 +1,27 @@
-// Core
+// General variables for dimensions. You should also be adding colors here as well.
 @import 'variables.json';
+
+//Bootstrap styles
 @import 'bootstrap/_mixins.scss';
+@import 'bootstrap/_variables.scss';
+@import 'bootstrap/_popovers.scss';
+@import 'bootstrap/_modals.scss';
 
-
-
+//Admin styles
 @import 'admin/prereq_manager.scss';
 @import 'admin/major_input.scss';
 @import 'admin/major_reqs.scss';
-
 @import 'core/reset.scss';
+
+
+//Common styles
 @import 'core/colors.scss';
 @import 'core/fonts.scss';
 @import 'core/grid.scss';
 @import 'core/layout.scss';
 @import 'core/components.scss';
-@import 'bootstrap/_variables.scss';
-@import 'bootstrap/_popovers.scss';
-@import 'bootstrap/_modals.scss';
+@import 'common/form.scss';
+
 
 // Pages
 @import 'pages/home.scss';
@@ -31,6 +36,5 @@
 @import 'pages/schedule.scss';
 @import 'pages/major.scss';
 
-// Common elements
-@import 'common/form.scss';
+
 

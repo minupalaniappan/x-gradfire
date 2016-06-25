@@ -101,9 +101,9 @@
 								 {% else %}
 									{{ course['title'] }}
 								 {% endif %}</a>
-							{{ '<span class="text-medium badge" style = "color: white; float: right">Major</span>'|safe if course['student_major_hard_req'] }}
-							{{ '<span class="text-medium badge" style = "color: white; float: right">Major Option</span>'|safe if course['student_major_option'] }}
-							{{ '<span class="text-medium badge" style = "color: white; float: right">GE</span>'|safe if course['student_unsatisfied_ge'] }}
+							{{ '<span class="text-medium badge">Major</span>'|safe if course['student_major_hard_req'] }}
+							{{ '<span class="text-medium badge">Major Option</span>'|safe if course['student_major_option'] }}
+							{{ '<span class="text-medium badge">GE</span>'|safe if course['student_unsatisfied_ge'] }}
 						</div>
 						{% if course['avg_grade_letter'] %}
 							<p class="text-medium">

@@ -133,7 +133,6 @@ $results-width: 600px;
     padding: 8px 0px 8px 0px;
   }
   #searchContent {
-    @extend .main_wide_fixed;
     margin: 0 auto;
     padding-top: 120px;
     display: table;
@@ -257,58 +256,12 @@ $results-width: 600px;
   }
 }
 .badge {
-  color: white;
-  display: inline-block;
-  border-radius: 3px;
-  padding: 1px 2px 1px 2px;
-  background-color: $uc-blue;
-  margin-right: 5px;
+  span { color: black }
 }
 #page_results {
   #filters {
     .header-medium {
-      color: $uc-dark-header;
-      border-bottom: 1px solid $uc-sub-light;
-      font-family: Semibold;
-      font-size: 15px;
-      width: 160px;
+      border-bottom: 1px solid black;
     }
-    .text-medium {
-      color: $uc-light-header;
-    }
-  }
-  #results {
-    #results_header {
-      border-bottom: 1px solid $uc-sub-light;
-    }
-    #results_list {
-      .unitlabel {
-        display: inline-block;
-        color: $uc-blue;
-        padding: 3px 0px 3px 0px;
-      }
-      .badge {
-        border: 1px solid $uc-blue;
-      }
-    }
-    .text-medium {
-      color: $uc-light-header;
-    }
-    .text-large {
-      color: $uc-dark-header;
-      line-height: 30px;
-    }
-    .irrelevant_instructor {
-      color: $uc-light-header;
-    }
-    .header-small {
-       border-bottom: 1px solid $uc-ultra-light;
-    }
-    li {
-      border-bottom: 1px solid $uc-light-sub;
-    }
-    ul:first-child {
-        border-bottom: 1px solid $uc-light-sub;
-      }
   }
 }
