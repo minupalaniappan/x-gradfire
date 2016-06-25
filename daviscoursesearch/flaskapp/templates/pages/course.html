@@ -3,7 +3,7 @@
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
 {% macro sectionList(section) %}
-  <div class = "headerContainer">
+  <div>
     <div class = "metaData">
       <p class = "courseNum" crn = "{{ section['crn'] }}">{{ section['section'] }}</p>
       <div class = "tableMeta">
@@ -74,18 +74,18 @@
     </div>
 
     <div class = "responseContainer">
-        <div class = "signupToRespond" {{ 'style="display: none"' | safe if user_meta }}>
-          <a class = "signupToRespond" href="/signup?ref=qna_a">
-            <button class = "signupToRespondButton">
+        <div {{ 'style="display: none"' | safe if user_meta }}>
+          <a href="/signup?ref=qna_a">
+            <button>
               Sign up to Respond
             </button>
           </a>
         </div>
         <div class = "defResponseBox" {{ 'style="display: none"' | safe if not user_meta or not content['votable'] or content['user_answered'] }}>
-          <textarea type="" name="" class = "responseBox addAnswer defaultResponseBox" placeholder="Add a response"></textarea>
+          <textarea type="" name="" class = "responseBox" placeholder="Add a response"></textarea>
         </div>
         <div class = "adviceResponseBox" {{ 'style="display: none"' | safe if (not user_meta) or (content['votable']) or (not content) }}>
-          <textarea type="" name="" class = "responseBox addAnswer" placeholder="What's your advice?"></textarea>
+          <textarea type="" name="" class = "responseBox" placeholder="What's your advice?"></textarea>
         </div>
         <div class = "submitResponseBox" {{ 'style="display: none"' | safe if not user_meta or content['user_answered'] }}>
           <button class = "submitResponseToQuestion">Submit answer</button>
@@ -96,8 +96,8 @@
 
 {% macro answerBox(content, userID) %}
   <div class = "qaResponse" data-answer-id="{{ content['id'] }}">
-    <div class = "responseHeader">
-      <div class = "qaAuthorContent">
+    <div>
+      <div>
         <div class="asker">
           <p>{{ content['answerer'] ~ ', ' }}</p>
           <span>{{ content['role'] }}</span>
@@ -185,13 +185,13 @@
       <div class="modal-dialog">
         <!-- Modal content-->
         <div class="modal-content">
-          <div class="modal-header">
+          <div>
             <p>Sections</p>
             <button type="button" class="close" data-dismiss="modal">&times;</button>
           </div>
           <div class="modal-body">
-            <div id = "toolset">
-              <div id = "filterTeachers">
+            <div>
+              <div>
                 <div>
                   <p>Filter by teacher</p>
                   <select id = "teachers">
@@ -301,7 +301,7 @@
       {% endif %}
       </div>
     </div>
-    <div class = "responsePool">
+    <div>
       {% if not course['questions'] %}
         <div class = "chatdialogue">
           <img src="{{ url_for('static', filename = 'imgs/chatbubble.png') }}">
@@ -333,7 +333,7 @@
             </section>
           {% else %}
             <section id="enrollment">
-                <p class = "headerForData" id = 'enrollmenttextcontainer'>Enrollment unavailable</p>
+                <p>Enrollment unavailable</p>
         </section>
       {% endif %}
   </div>
