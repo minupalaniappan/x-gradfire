@@ -286,7 +286,7 @@ def reset_password_form():
     if request.method == 'POST':
         return handle_reset_password(user_id)
     else:
-        return render_template('reset_password.html', **template_context())
+        return render_template('pages/reset_password.html', **template_context())
 
 def handle_reset_password(user_id):
     password = request.form.get('password')
@@ -295,7 +295,7 @@ def handle_reset_password(user_id):
     try:
         reset_password(user_id, password, password_confirm)
     except InvalidPasswordError as e:
-        return render_template('reset_password.html', error=e, **template_context())
+        return render_template('pages/reset_password.html', error=e, **template_context())
 
     return redirect(url_for('login'))
 
@@ -471,7 +471,7 @@ def course_ad(term_year=None, term_session=None, subject=None, number=None, titl
 
     course_detail['json'] = json.dumps(utils.stringify_obj_for_json(course_detail)).replace("'", "\\'").replace('\\"', '\\\\"')
     try:
-        return render_template('course_ad.html',
+        return render_template('ads/course_ad.html',
             course=course_detail,
             **context)
     except StopIteration:
@@ -677,14 +677,14 @@ def sitemap():
     term_range = list(utils.term_range(const.LOWEST_TERM, const.MAX_TERM))
     term_range.reverse()
 
-    return render_template('sitemap.html',
+    return render_template('common/sitemap.html',
         terms=term_range,
         term_sessions_by_month=const.PRETTY_SESSION_BY_MONTH,
         **template_context())
 
 @app.route('/subjects/<int:term_year>/<term_session>')
 def subjects_for_term(term_year, term_session):
-    return render_template('subjects_for_term.html',
+    return render_template('common/subjects_for_term.html',
         subjects=const.SUBJECT_CODES_BY_NAME,
         subject_term_year=term_year,
         subject_term_session=term_session,
