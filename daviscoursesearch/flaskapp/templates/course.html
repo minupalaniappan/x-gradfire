@@ -1,5 +1,5 @@
 {% set page = 'course' %}
-{% set header_scripts = ['moment.min.js', 'chart.min.js', 'jquery-2.2.0.min.js', 'underscore.js', 'loader.js', 'bootstrap.min.js'] %}
+{% set header_scripts = ['lib/moment.min.js', 'lib/chart.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js', 'loader.js', 'lib/bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'header.html' %}
 {% macro sectionList(section) %}

@@ -1,5 +1,5 @@
 {% set page = 'results' %}
-{% set header_scripts = ['jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
 {% macro filter_checkbox(name, default=False) %}
 	<input class="filter_checkbox" type="checkbox" name="{{ name }}" {{ 'checked' if request.args.get(name) == '1' or (request.args.get(name) != '0' and default) }} />
 {% endmacro %}
