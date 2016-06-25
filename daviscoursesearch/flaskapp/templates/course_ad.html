@@ -4,14 +4,14 @@
 {% include 'header.html' %}
 
 {% macro section_card(section) %}
-  <li class = "lecturechild" style = "padding: 5px 8px 5px 8px">
-    <div class = "inline-text">
-      <p class = "text-large section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
+  <li>
+    <div>
+      <p class = "section_code">{{ section['section'] }} ({{ section['available_seats'] }} open seats)</p>
     </div>
-    <div class = "inline-text">
+    <div>
       <ul class="section_meetings">
       {% for meeting in section['meetings'] %}
-        <li class = "text-italic">
+        <li>
           {{ ''.join(meeting['days']) }} {{ meeting['start_time'] }} - {{ meeting['end_time'] }}
         </li>
       {% endfor %}
@@ -20,22 +20,22 @@
       <div class="section_add_delete">
         {% set section_is_added = (added_courses and section['id'] in added_courses['sections']) %}
         <div class = "del_btn" {{ 'style="display: none"' | safe if not section_is_added }}>
-          <span class="update_added_courses del_course_btn text-medium" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
+          <span class="update_added_courses del_course_btn" id = "colorDel" data-courseid="{{ section['id'] }}">Remove</span>
         </div>
         <div class = "add_btn" {{ 'style="display: none"' | safe if section_is_added }} >
-          <span class="update_added_courses add_course_btn text-medium" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
+          <span class="update_added_courses add_course_btn" id = "colorAdd" data-courseid="{{ section['id'] }}">Add</span>
         </div>
       </div>
   </li>
 {% endmacro %}
 <h1>Learn about UCD classes on <span class="domain">ucdiscourse.com</span></h1>
-<div id = "course_object">
-  <p id = 'courseTitle'>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
-  <p id = 'courseSubHeader'>{{ course['title'] }}</p>
+<div>
+  <p>{{ course['subject'] }} {{ course['number'].lstrip('0') }}</p>
+  <p>{{ course['title'] }}</p>
 </div>
 
 <div class = 'courseContainer' id = "databacking">
-  <div class = "sectionwidthwrapper" style="max-width: 1000px">
+  <div>
     {% if course['grades'] %}
     <section id="grades">
       <div id = "wrapcontainer">

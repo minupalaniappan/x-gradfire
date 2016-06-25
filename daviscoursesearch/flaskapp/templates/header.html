@@ -28,11 +28,11 @@
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
   <header>
-    <div id="header_frame">
-        <div id="branding">
-          <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}"><p class = "logopt1">dis<span class = "logopt2">course</span></p></a>
+    <div>
+        <div>
+          <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}"><p>dis<span>course</span></p></a>
         </div>
-        <div id="search">
+        <div>
           <form id="searchform" action="/search">
             {% if '1' in request.args.getlist('satisfy_major') %}
               <input type="hidden" name="satisfy_major" value="1" />
@@ -43,9 +43,8 @@
             {% endif %}
 
             <div id="query_input_container">
-              <input type="submit" value="" style="background: url({{ url_for('static',filename='imgs/search.png') }}) no-repeat; background-size: contain; border: solid 0px #000000; " />
+              <input type="submit" value=""/>
               <input tabindex="1" type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes or professors" name="q" id="query_input_large" class = "input-box" >
-              <!-- <input type="text" value = "{{ request.args.get('q', '') }}" placeholder = "Search classes" name="q" id="query_input_small" class = "input-box" > -->
             </div>
           </form>
         </div>
@@ -53,7 +52,7 @@
           {% if 'user_id' in session %}
             {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
               <div class = "nav_bar" id = "calendar_dropdown">
-                <a href="{{ schedule_endpoint }}"><p class = "navText">Schedule</p></a>
+                <a href="{{ schedule_endpoint }}"><p>Schedule</p></a>
                 <div id = "schedule_container">
                     <div class = "arrow-up"></div>
                         <div class = "dropdown" id = "schedule_dropdown">
@@ -65,11 +64,11 @@
                         </div>
                 </div>
               </div>
-              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p class = "navText">Settings</p></a>
-              <a class = "nav_bar" id = "logout_header" href="/logout"><p class = "navText">Sign Out</p></a>
+              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p >Settings</p></a>
+              <a class = "nav_bar" id = "logout_header" href="/logout"><p>Sign Out</p></a>
             {% else %}
-              <a class = "nav_bar" href="/login"><p id="login">SIGN IN</p></a>
-              <a class = "nav_bar" id="signup" href="/signup"><button id = "signupButton">JOIN DISCOURSE</button></a>
+              <a href="/login"><p id="login">SIGN IN</p></a>
+              <a id="signup" href="/signup"><button id = "signupButton">JOIN DISCOURSE</button></a>
           {% endif %}
         </div>
     </div>
