@@ -1,4 +1,3 @@
-export var index = {
-	_init: function() {
-    }
+export function _init() {
+
 }

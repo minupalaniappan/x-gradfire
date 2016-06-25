@@ -1,4 +1,3 @@
-export var login = {
-	_init: function() {
-    }
+export function _init() {
+
 }

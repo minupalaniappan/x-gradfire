@@ -1,4 +1,3 @@
-export var instructor = {
-	_init: function() {
-    }
+export function _init() {
+
 }

@@ -1,47 +1,36 @@
-import { common } from 'common'
-import { constants } from 'constants'
-import { index } from 'index'
-import { profile } from 'profile'
-import { results } from 'results'
-import { course } from 'course'
-import { schedule } from 'schedule'
-import { instructor } from 'instructor'
-import { login } from 'login'
-import { signup } from 'modules/signup'
-import { transcript_upload } from 'transcript_upload'
-import { user_settings } from 'user_settings'
+import * as common from 'common'
+import * as constants from 'constants'
+import * as index from 'index'
+import * as profile  from 'profile'
+import * as results from 'results'
+import * as course from 'course'
+import * as schedule from 'schedule'
+import * as instructor from 'instructor'
+import * as login from 'login'
+import * as signup from 'modules/signup'
+import * as transcript_upload from 'transcript_upload'
+import * as user_settings from 'user_settings'
 
-
-var DCS = {
-  //adding major page
-  constants: constants,
-  course: course,
-  common: common,
-  results: results,
-  user_settings: user_settings,
-  instructor: instructor,
-  signup: signup,
-  schedule: schedule,
-  profile: profile,
-  transcript_upload: transcript_upload,
-  index: index,
-  login: login,
-  start: function() {
-    var active_page = document.body.dataset.page;
-    DCS.course.onLoadDropdown();
-    if(active_page && active_page in this) {
-      this.common.headerDropdown();
-      var page = this[active_page];
-      if(page)
-        page._init();
-    }
-    DCS.common.loadSassVariables();
-  }
+var initByPage = {
+  'index': index._init,
+  'profile': profile._init,
+  'results': results._init,
+  'course': course._init,
+  'schedule': schedule._init,
+  'instructor': instructor._init,
+  'login': login._init,
+  'signup': signup._init,
+  'transcript_upload': transcript_upload._init,
+  'user_settings': user_settings._init
 };
 
+var start = function() {
+    var active_page = document.body.dataset.page;
+    initByPage[active_page]();
+  }
 if(typeof $ != 'undefined') {
-  $(document).ready(DCS.start.bind(DCS));
+  $(document).ready(start);
 }
 else {
-  window.onload = DCS.start.bind(DCS);
+  window.onload = start;
 }

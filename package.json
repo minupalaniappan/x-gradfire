@@ -24,7 +24,8 @@
     "rollup-plugin-includepaths": "^0.1.5",
     "rollup-plugin-json": "^2.0.0",
     "rollup-plugin-multi-entry": "^1.4.0",
-    "rollup-plugin-node-resolve": "^1.7.0"
+    "rollup-plugin-node-resolve": "^1.7.0",
+    "rollup-watch": "^2.4.0"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

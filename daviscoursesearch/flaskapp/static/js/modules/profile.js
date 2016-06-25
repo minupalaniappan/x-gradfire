@@ -1,14 +1,47 @@
-export var profile = {
-    loadSpecificClasses: function (e, domcourse) {
+import * as common from 'common'
+
+var initQuestionCards = function () {
+      var questionSet = document.getElementsByClassName("questionCard");
+      if(!questionSet.length) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "block";
+      }
+      for (var i = 0; i < questionSet.length; i++) {
+        var specQuestion = questionSet[i];
+        specQuestion.getElementsByClassName("questionSend")[0].addEventListener("click", function () {
+          submitQuestion(this);
+        }, false);
+      }
+    };
+var submitQuestion = function(q) {
+      var qID = q.getAttribute("cardID");
+      var arrOfElems = Array.prototype.slice.call(document.getElementsByClassName("questionCard"));
+      var inputText = arrOfElems.filter(function (ele) {
+        return (ele.getAttribute("cardID") === qID);
+      })[0];
+      var text = inputText.getElementsByClassName("questionResponseText")[0].value;
+      var form_data = new FormData();
+      form_data.append('question_id', parseInt(qID));
+      form_data.append('answer', text);
+      form_data.append('user_id', window.USER_META['id']);
+      common.postFormData(common.API.addAnswer, form_data);
+      $(inputText).remove();
+      var currentCount = parseInt(document.getElementsByClassName("totalQuestions")[0].textContent);
+      currentCount--;
+      document.getElementsByClassName("totalQuestions")[0].textContent = currentCount + " unanswered questions";
+      if (!currentCount) {
+        document.getElementsByClassName("questionsAllAnswered")[0].style.display = "none";
+      }
+    };
+var loadSpecificClasses = function (e, domcourse) {
       var currentDOMs = document.getElementsByClassName('rightSideDrawer');
       if(!currentDOMs.length) {
-        this.createContainerToParent(e, domcourse);
+        createContainerToParent(e, domcourse);
       } else {
         if(currentDOMs[0].id !== e.id) {
           for (var i = 0; i < currentDOMs.length; i++) {
             $(currentDOMs[i]).remove();
           }
-          this.createContainerToParent(e, domcourse);
+          createContainerToParent(e, domcourse);
         }
         else {
           for (var i = 0; i < currentDOMs.length; i++) {
@@ -16,19 +49,19 @@ export var profile = {
           }
         }
       }
-    },
-    createContainerToParent: function (e, domcourse) {
+    };
+var createContainerToParent = function (e, domcourse) {
       var drawer = document.createElement('div');
       var parent = e.parentNode.parentNode;
       drawer.className = 'rightSideDrawer';
       drawer.id = e.id;
       for (var i = 0; i < domcourse.length; i++) {
-        var courseObj = this.appendCourseToParent(domcourse[i]);
+        var courseObj = appendCourseToParent(domcourse[i]);
         drawer.appendChild(courseObj);
       }
       parent.appendChild(drawer);
-    },
-    appendCourseToParent: function (courseObj) {
+    };
+var appendCourseToParent = function (courseObj) {
       var courseContainer = document.createElement('div');
       courseContainer.className = 'course_container dropdownDivider';
       var courseText;
@@ -43,22 +76,22 @@ export var profile = {
       courseText.className = 'text-medium linkCourse';
       courseContainer.appendChild(courseText);
       return (courseContainer);
-    },
-    addProgressCategory: function(cat, areas) {
-      var categoryRow = this.addProgressCategoryRow(cat, areas);
+    };
+var addProgressCategory = function(cat, areas) {
+      var categoryRow = addProgressCategoryRow(cat, areas);
       var areaContainer = categoryRow.getElementsByClassName('category_areas')[0];
       areas.forEach(function(area) {
         var name = area[0];
-        var url = DCS.common.searchUrlForText(name);
+        var url = common.searchUrlForText(name);
 
         var areaDetail = area[1];
         areaDetail['completion'] = parseInt(areaDetail['completion']*100);
         areaDetail['name'] = name;
         url = url + '&ud=0';
-        this.buildProgressCard(areaDetail, url, areaContainer);
+        buildProgressCard(areaDetail, url, areaContainer);
       }, this);
-    },
-    categoryUnitRequirement: function(cat, areas) {
+    };
+var categoryUnitRequirement = function(cat, areas) {
       areas = _.filter(areas, function(area) { return area[0] != 'Domestic Diversity'; }); // prevent double counting; todo standardize
       var areaMinimums = _.map(areas, function(a) { return a[1]['min']; });
       var areaMinimumTotal = _.reduce(areaMinimums, function(a, b) { return a + b }, 0);
@@ -72,10 +105,10 @@ export var profile = {
         return ', ' + areaUnitTotal + ' / ' + catMinimum + ' units';
       }
       return '';
-    },
-    addProgressCategoryRow: function(cat, areas) {
+    };
+var addProgressCategoryRow = function(cat, areas) {
       var catTitle = document.createElement('p');
-      var catUnitRequirement = this.categoryUnitRequirement(cat, areas);
+      var catUnitRequirement = categoryUnitRequirement(cat, areas);
       var numCompletedAreas = _.filter(areas, function(area) { return area[1]['completion'] >= 1; }).length ;
       catTitle.className = 'category_title';
       catTitle.innerText = cat + ': ' + numCompletedAreas + ' / ' + areas.length + ' areas' + catUnitRequirement;
@@ -91,34 +124,34 @@ export var profile = {
 
       document.getElementById('progress_card').appendChild(catRow);
       return catRow;
-    },
-    showMajorProgress: function () {
+    };
+var showMajorProgress = function () {
       var categoryRow = document.getElementById('major_row');
-      for (var key in window.MAJOR_PROGRESS){
+      for (key in window.MAJOR_PROGRESS){
         var major = window.USER_META['majors'].filter(function(major_option) {
           return major_option['id'] == key;
         })[0];
         var majorProgress = window.MAJOR_PROGRESS[key];
         majorProgress['name'] = major['name'];
         majorProgress['completion'] = parseInt(majorProgress['completion'] * 100);
-        this.buildProgressCard(majorProgress, '', categoryRow);
+        buildProgressCard(majorProgress, '', categoryRow);
       }
-    },
-    showGeProgress: function() {
+    };
+var showGeProgress = function() {
       var geAreasByCat = _.groupBy(window.GE_PROGRESS, function(area) {
         return area[1]['category'];
       });
       var sortedGeAreasByCat = _.sortBy(_.pairs(geAreasByCat), function(areasByCat){
-        return DCS.common.GE_CATEGORY_ORDER.indexOf(areasByCat[0]);
+        return common.GE_CATEGORY_ORDER.indexOf(areasByCat[0]);
       });
 
       sortedGeAreasByCat.forEach(function(areasByCat) {
         var cat = areasByCat[0];
         var areas = areasByCat[1];
-        this.addProgressCategory(cat, areas);
+        addProgressCategory(cat, areas);
       }, this);
-    },
-    addDetailToProgressCard: function(areaName, progressCard) {
+    };
+var addDetailToProgressCard = function(areaName, progressCard) {
       var viewBtn = document.createElement('button');
       var areaDetail = _.find(window.GE_PROGRESS, function(area) { return area[0] == areaName; });
       if(!areaDetail) {
@@ -132,15 +165,15 @@ export var profile = {
         return;
       }
       viewBtn.addEventListener("click", function() {
-        DCS.profile.loadSpecificClasses(this, courses);
+        loadSpecificClasses(this, courses);
       }, false);
       var btnText = document.createElement('p');
       btnText.textContent = 'Details';
       viewBtn.appendChild(btnText);
       viewBtn.className = 'viewBtn';
       progressCard.appendChild(viewBtn);
-    },
-    buildProgressCard: function(area, url, areaContainer) {
+    };
+var buildProgressCard = function(area, url, areaContainer) {
       var chartOptions = {
           segmentShowStroke : true,
           segmentStrokeColor : "#fff",
@@ -200,7 +233,7 @@ export var profile = {
       }
       card_html += "</div>";
       area_card.innerHTML = card_html;
-      this.addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
+      addDetailToProgressCard(area['name'], area_card.getElementsByClassName('data_section')[0]);
       $(areaContainer).append(area_card);
 
       var ctx = $("#" + id).get(0).getContext("2d");
@@ -224,11 +257,10 @@ export var profile = {
           data: dataToChart,
           options: chartOptions
       });
-    },
-    _init: function() {
-      this.testReact();
-      this.showMajorProgress();
-      this.showGeProgress();
-    }
-}
+    };
 
+export function _init() {
+  initQuestionCards();
+  showMajorProgress();
+  showGeProgress();
+}

@@ -2,7 +2,6 @@ import json from 'rollup-plugin-json';
 import babel from 'rollup-plugin-babel';
 import multiEntry from 'rollup-plugin-multi-entry';
 import includePaths from 'rollup-plugin-includepaths';
-import commonjs from 'rollup-plugin-commonjs';
 
 var route = "daviscoursesearch/flaskapp/static/js/";
 
@@ -16,10 +15,10 @@ var includePathOptions = {
 export default {
   entry: route + 'main.js',
   moduleName: 'discourse',
-  format: 'cjs',
   plugins: [ json(), babel({
-    exclude: 'node_modules/**',
-    runtimeHelpers: true
-  }), multiEntry(), includePaths(includePathOptions), commonjs()],
+    babelrc: false,
+    presets: ['es2015-rollup'],
+    exclude: 'node_modules/**'
+  }), includePaths(includePathOptions)],
   dest: route + 'compiled.js'
 };
