@@ -1,0 +1,94 @@
+{% macro dropdownSection(course) %}
+  <div class = "idContainer" id = "{{ course['id'] }}">
+    <a href = "{{ course['url'] }}" class = "link">
+      {{ course['subject'] }} {{ course['number'] }}
+    </a>
+    <div class = "metaDataDropDown">
+      <p class="section">{{ course['section'] }}</p>
+      <p class = "crn">{{ course['crn'] }}</p>
+    </div>
+    <div class = "instructorData">
+      <p class = "instructor">{{ course['instructor'] }}</p>
+    </div>
+    <div class = "delAction">
+       <button class = "delBtn" courseID = "{{ course['id'] }}">Delete</button>
+    </div>
+  </div>
+{% endmacro %}
+{% macro dropdownSectionTermMonth(course) %}
+  <div class = "termContainer" termMonth = "{{ course['term_month'] }}" termYear = "{{ course['term_year'] }}">
+    <p class = "metaData">{{ course['term_month'] }} | {{ course['term_year'] }}</p>
+    <div class = "classWrapper">
+      <div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
+        {{ dropdownSection({}) }}
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+<div id = "termContainerClone" style = "display: none";>
+  {{ dropdownSectionTermMonth({}) }}
+</div>
+
+ </div>
+  </section>
+    <footer class = "stickyFooter">
+      <p>
+        <a href="mailto:team@ucdiscourse.com">Contact</a> |
+        <a href="/about">About</a> |
+        <a href="/team">Team</a> |
+        <a href="/faq">FAQ</a> |
+        <a href="/privacy">Privacy</a> |
+        {% if is_admin %}
+          <span>| </span><a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a><span> |</span>
+        {% endif %}
+        {% if user_meta %}
+          <a class="mobile_footer_link" href="/preferences">Settings</a><span> |</span>
+          <a class="mobile_footer_link" href="/logout">Sign out</a>
+        {% endif %}
+        <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
+      </p>
+      <!--<p>
+        Discourse is a student-run website and is not affiliated with the University of California.
+      </p>-->
+    </footer>
+    <script type="text/javascript">
+      window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+      window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
+    </script>
+    {% for script in footer_scripts|default([]) + ['lib/react.min.js'] + ['lib/react-dom.min.js'] + ['compiled.js'] %}
+      <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
+    {% endfor %}
+  </div>
+{% if env == 'production' %}
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-72503171-1', 'auto');
+  ga('send', 'pageview');
+  {% if user_meta -%}
+    ga('set', 'userId', {{ user_meta['id'] }});
+  {%- endif %}
+</script>
+{% endif %}
+<script>
+  {% if user_meta %}
+    window.USER_META = {{ user_meta | tojson }};
+    window.intercomSettings = {
+      app_id: "fiyo7fml",
+      user_id: {{ user_meta['id'] }},
+      user_hash: "{{ user_meta['intercom_hash'] }}",
+      name: "{{ user_meta['name'] }}", // Full name
+      email: "{{ user_meta['email'] }}", // Email address
+      created_at: {{ user_meta['signup_time'] }} // Signup date as a Unix timestamp
+    };
+  {% else %}
+    window.intercomSettings = {
+      app_id: "fiyo7fml"
+    };
+  {% endif %}
+</script>
+<script>(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',intercomSettings);}else{var d=document;var i=function(){i.c(arguments)};i.q=[];i.c=function(args){i.q.push(args)};w.Intercom=i;function l(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/fiyo7fml';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);}if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})()</script>
+</body>
+</html>
