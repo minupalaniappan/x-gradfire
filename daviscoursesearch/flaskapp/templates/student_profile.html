@@ -18,20 +18,20 @@
       </div>
     </div>
   {% endmacro %}
-  <section id="student_summary">
-    <div id = 'userprofile'>
-      <div class = "inline-text mobileView">
+  <section>
+    <div>
+      <div>
         <p>{{ user_meta['name'] }}</p>
         <p>{{ user_meta['email'] }}</p>
-        <p class="text-small">This a good estimation of your graduation progress. Consult your advisor for the official word.</p>
+        <p >This a good estimation of your graduation progress. Consult your advisor for the official word.</p>
       </div>
       <div class = "verification_block">
           {% if not user_meta['verified'] and not request.args['resent_verification'] %}
             <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
           {% elif request.args['resent_verification'] %}
-            <section class = "text-medium">Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
+            <section>Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
           {% elif request.args['verified'] %}
-            <section class = "text-medium">Verified</section>
+            <section>Verified</section>
           {% endif %}
       </div>
     </div>
@@ -47,8 +47,8 @@
   <section id = "progress_card">
     <section id = "major_row" class="area_container"></section>
   </section>
-<div class = "listWrapper">
-  <section class = "answerBlock">
+<div>
+  <section>
     <p class = "totalQuestions">{{ relevant_questions | length }} unanswered questions</p>
     <div class = "questionsAllAnswered" style = "display: none">
       <p>Questions all answered</p>
@@ -57,15 +57,15 @@
       {{ questionCard(q) }}
     {% endfor %}
   </section>
-  <section class = "list_block">
+  <section>
     <div class = "course_list" id = "total">
-      <div id = "course_header">
-        <p class = "header-large">All courses</p>
+      <div>
+        <p>All courses</p>
       </div>
-      <div id = "overflowscroll">
+      <div>
         {% for course in completed_courses %}
-          <div class = 'course_container'>
-            <a href = '{{course["url"]}}' class = 'text-medium'>{{course["course"]}}</a>
+          <div>
+            <a href = '{{course["url"]}}'>{{course["course"]}}</a>
           </div>
         {% endfor %}
       </div>

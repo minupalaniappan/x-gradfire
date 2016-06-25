@@ -1,24 +1,4 @@
 {% set page = 'team' %}
 {% set title = 'Team' %}
 {% include 'header.html' %}
-<div class = "block">
-	<h1 id="team">Our team</h1>
-	<div id = "btnContainer">
-		<a href = "mailto:team@ucdiscourse.com"><button>Reach out!</button></a>
-	</div>
-</div>
-<div class = "team">
-	<div class = "persons">
-		<div class = "person">
-			<img src="{{ url_for('static', filename = 'imgs/andy.png') }}">
-			<h2>Andy Haden</h2>
-			<h3>Co-founder</h3>
-		</div>
-		<div class = "person">
-			<img src="{{ url_for('static', filename = 'imgs/minu.png') }}">
-			<h2>Minu Palaniappan</h2>
-			<h3>Co-founder</h3>
-		</div>
-	</div>
-</div>
 {% include 'footer.html' %}

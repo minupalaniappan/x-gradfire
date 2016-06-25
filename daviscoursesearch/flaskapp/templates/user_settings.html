@@ -5,39 +5,39 @@
 {% include 'header.html' %}
 <div id="padded_content">
   <form action="" method="POST" id="main_form">
-    <div class="form_row">
-      <p class = "text-large">Preferences</p>
+    <div>
+      <p>Preferences</p>
     </div>
     {% include 'common/errors.html' %}
-    <div class="form_row">
-      <label class="text-medium input_label" for="name">Name: </label>
-    </div>
-    <div class="form_row">
-      <input type="text" name="name" class="input-box" value="{{ user_meta['name'] }}" />
-    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
-    </div>
-    <div class="form_row">
-      <label class="text-medium input_label" for="password">Password: </label>
+    <div>
+      <label class="input_label" for="name">Name: </label>
     </div>
     <div>
-        <div class="form_row">
+      <input type="text" name="name" value="{{ user_meta['name'] }}" />
+    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
+    </div>
+    <div>
+      <label class="input_label" for="password">Password: </label>
+    </div>
+    <div>
+        <div>
           <input type="password"name="current_password"class="input-box"placeholder="Current password"/>
         </div>
-        <div class="form_row">
+        <div>
           <input type="password"name="new_password"class="input-box"placeholder="New password"/>
         </div>
     </div>
-    <div class="form_row">
+    <div>
       <input type="submit" value="Update" class = "submit"/>
     </div>
   </form>
-  <form action="/transcript_upload" method="POST" id="main_form">
-    <div class="form_row">
-      <p class = "text-large">Update Transcript</p>
+  <form action="/transcript_upload" method="POST">
+    <div>
+      <p>Update Transcript</p>
       <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
     </div>
     <form action="" method="post">
-      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" style="display:block" class="input-box">
+      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
         {{- 'Paste transcript here' -}}
       </textarea>
       <input type="submit" class = "submit" value = "Submit"/>

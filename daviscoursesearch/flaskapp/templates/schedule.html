@@ -10,8 +10,8 @@
     window.TERM = {{ schedule_term|tojson }};
   </script>
   {% import 'common/term_navigation.html' as term_nav with context %}
-  <div class = "scheduleWrapper">
-    <div class = "innerWrapper">
+  <div>
+    <div>
         <div class = "dropdownForTerm">
           {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
        </div>

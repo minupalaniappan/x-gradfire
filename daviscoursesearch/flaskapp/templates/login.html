@@ -2,7 +2,7 @@
 {% set page = 'login' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'header.html' %}
-<div id="padded_content">
+<div>
   {% if request.args['verified'] == 1 %}
       <section id="confirmation">Verified</section>
   {% endif %}
@@ -10,23 +10,23 @@
     <p>Log in</p>
 
     {% include 'common/errors.html' %}
-    <p class="text-medium">Don't have an account yet? <a href="/signup?ref=login">Sign up</a></p>
+    <p>Don't have an account yet? <a href="/signup?ref=login">Sign up</a></p>
     <div class="form_row">
       <label for="email"></label>
-      <input type="text" name="email" placeholder="Enter your email" class = "input-box"/>
+      <input type="text" name="email" placeholder="Enter your email"/>
     </div>
     <div class="form_row">
       <label for="password"></label>
-      <input type="password" name="password" placeholder = "Password" class = "input-box"/>
+      <input type="password" name="password" placeholder = "Password"/>
     </div>
-    <div class="form_row">
-      <div id="form_wrap">
+    <div>
+      <div>
          <input type="checkbox" name="remember_me" checked />
          <label for="remember_me">Keep me logged in</label>
          <a href="/send_password_reset" id="forgot_password">Forgot password</a>
       </div>
     </div>
-    <div class="form_row">
+    <div>
       <input type="submit" class = "submit" value = "Login"/>
     </div>
 

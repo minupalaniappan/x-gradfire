@@ -1,6 +1,6 @@
 {% set title = 'Sitemap' %}
 {% include 'header.html' %}
-<div id="padded_content">
+<div>
   <ul>
   {% for term_year, term_month in terms %}
     {% set term_session = term_sessions_by_month[term_month] %}

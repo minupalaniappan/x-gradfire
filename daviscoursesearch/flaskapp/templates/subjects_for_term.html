@@ -1,6 +1,6 @@
 {% include 'header.html' %}
-<div id="padded_content">
-  <p class="text-medium">Subjects for {{ subject_term_session ~ ' ' ~ subject_term_year }}</p>
+<div>
+  <p>Subjects for {{ subject_term_session ~ ' ' ~ subject_term_year }}</p>
   <ul>
   {% for subject, code in subjects.items() %}
     {% set query = subject.replace(' ', '+') ~ '+' ~ subject_term_session ~ '+' ~ subject_term_year %}
