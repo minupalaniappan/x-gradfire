@@ -1,0 +1,137 @@
+{% set page = 'results' %}
+{% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
+{% macro filter_checkbox(name, default=False) %}
+	<input class="filter_checkbox" type="checkbox" name="{{ name }}" {{ 'checked' if request.args.get(name) == '1' or (request.args.get(name) != '0' and default) }} />
+{% endmacro %}
+
+{% set page = 'results' %}
+{% set title = request.args.get('q') %}
+{% include 'common/header.html' %}
+{% import 'common/term_navigation.html' as term_nav with context %}
+  <div>
+  	<div>
+ 		{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
+ 	</div>
+  </div>
+	<div>
+		<section>
+			<div>
+				<div>
+					<p>Filters</p>
+					{% if user_meta %}
+							<div>
+								{{ filter_checkbox('pslz_prereq') }}
+								<a href="{{ url_toggle_filter('pslz_prereq') }}" >Classes I Can Take </a>
+							</div>
+							<div>
+								{{ filter_checkbox('pslz_major') }}
+								<a href="{{ url_toggle_filter('pslz_major') }}" >My Major Reqs</a>
+							</div>
+							<div>
+								{{ filter_checkbox('pslz_ge') }}
+								<a href="{{ url_toggle_filter('pslz_ge') }}" >My GE Reqs</a>
+							</div>
+							<div>
+								{{ filter_checkbox('pslz_no_cc') }}
+								<a href="{{ url_toggle_filter('pslz_no_cc') }}" >Hide completed</a>
+							</div>
+					{% endif %}
+						<div>
+							{{ filter_checkbox('grades') }}
+							<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" >Has grade data</a>
+						</div>
+						<div>
+							{{ filter_checkbox('seats_avail') }}
+							<a rel="nofollow" href="{{ url_toggle_filter('seats_avail') }}" >Only open classes</a>
+						</div>
+						<div>
+							{{ filter_checkbox('ld', default=True) }}
+							<a rel="nofollow" href="{{ url_toggle_filter('ld', default=True) }}" >Lower Division</a>
+						</div>
+						<div>
+							{{ filter_checkbox('ud', default=True) }}
+							<a rel="nofollow" href="{{ url_toggle_filter('ud', default=True) }}">Upper Division</a>
+						</div>
+				</div>
+				{% if courses_ge_areas %}
+					<div>
+							<p>GE Areas</p>
+						<ul>
+							{% for area, completed in courses_ge_areas %}
+								{% set code = ge_codes_by_area[area] %}
+								<li>
+									{{ filter_checkbox(code) }}
+										<a rel="nofollow"  {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
+								</li>
+							{% endfor %}
+						</ul>
+					</div>
+				{% endif %}
+			</div>
+		</section>
+		<section>
+				<div>
+					<div>
+						{% if instructors %}
+						<p id = "instructor_total">{{ instructors | length }} instructors</p>
+						{% endif %}
+						<p id = "course_total">{{ courses | length }} courses</p>
+					</div>
+					<div>
+					{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
+						<span>Sort by: </span>
+						<select id = 'sortSelect'>
+							{% for display, value in sort_options %}
+								<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
+						    {% endfor %}
+						</select>
+					</div>
+				</div>
+				<ul>
+					{% for id, name, teaching_relevant_term, url in instructors %}
+					<li>
+						<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }}">{{ name }}</a>
+					</li>
+					{% endfor %}
+					{% for course in courses %}
+					<li>
+						<div>
+							<a href="{{ course['url'] }}">{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}: {% if course['title_headline'] %}
+									{{ course['title_headline']|safe }}
+								 {% else %}
+									{{ course['title'] }}
+								 {% endif %}</a>
+							{{ '<span>Major</span>'|safe if course['student_major_hard_req'] }}
+							{{ '<span>Major Option</span>'|safe if course['student_major_option'] }}
+							{{ '<span>GE</span>'|safe if course['student_unsatisfied_ge'] }}
+						</div>
+						{% if course['avg_grade_letter'] %}
+							<p>
+							Average grade: {{ course['avg_grade_letter'] }}
+							</p>
+						{% endif %}
+						<p>
+							{{ course['units_frmt'] }} units
+						</p>
+						{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
+							<p>{{ course['total_available_seats'] }} {{ ' (' ~  (100 * course['total_available_seats'] / course['total_max_enrollment']) | round(0) | int ~ '%)' }} open seats {{ ' of ' ~ course['total_max_enrollment'] if course['total_max_enrollment'] }} </p>
+						{% elif course['total_max_enrollment'] != None %}
+							<p>Full ({{ course['total_waitlist_length'] }} waitlisted)</p>
+						{% endif %}
+
+						{% if course['prerequisites'] %}
+							<p>Prerequisites: {{ course['prerequisites'] }}</p>
+						{% endif %}
+						<p>
+						{% if course['desc_headline'] %}
+							{{ course['desc_headline']|safe }}
+						{% else %}
+							{{ course['description'] }}
+						{% endif %}
+						</p>
+					</li>
+					{% endfor %}
+				</ul>
+		</section>
+	</div>
+{% include 'common/footer.html' %}

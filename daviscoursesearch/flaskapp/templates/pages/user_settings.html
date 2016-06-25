@@ -1,0 +1,47 @@
+{% set page = 'user_settings' %}
+{% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
+{% import 'common/forms.html' as forms %}
+{% set title = 'Preferences' %}
+{% include 'common/header.html' %}
+<div id="padded_content">
+  <form action="" method="POST" id="main_form">
+    <div>
+      <p>Preferences</p>
+    </div>
+    {% include 'common/errors.html' %}
+    <div>
+      <label class="input_label" for="name">Name: </label>
+    </div>
+    <div>
+      <input type="text" name="name" value="{{ user_meta['name'] }}" />
+    {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
+    </div>
+    <div>
+      <label class="input_label" for="password">Password: </label>
+    </div>
+    <div>
+        <div>
+          <input type="password"name="current_password"class="input-box"placeholder="Current password"/>
+        </div>
+        <div>
+          <input type="password"name="new_password"class="input-box"placeholder="New password"/>
+        </div>
+    </div>
+    <div>
+      <input type="submit" value="Update" class = "submit"/>
+    </div>
+  </form>
+  <form action="/transcript_upload" method="POST">
+    <div>
+      <p>Update Transcript</p>
+      <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
+    </div>
+    <form action="" method="post">
+      <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
+        {{- 'Paste transcript here' -}}
+      </textarea>
+      <input type="submit" class = "submit" value = "Submit"/>
+    </form>
+  </form>
+</div>
+{% include 'common/footer.html' %}
