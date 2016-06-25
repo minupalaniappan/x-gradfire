@@ -218,7 +218,7 @@ def clear_session():
 @app.route('/major/<major_id>')
 def major(major_id=None):
     major = get_major_detail(major_id)
-    return render_template('major.html', major=major, **template_context())
+    return render_template('pages/major.html', major=major, **template_context())
 
 @app.route('/logout')
 def logout():
@@ -258,7 +258,7 @@ def establish_user_session(user_id, response, remember_me=False):
 @app.route('/preferences', methods=['GET'])
 @auth_required
 def preferences_form():
-    return render_template('user_settings.html', **template_context(), majors=majors_by_id())
+    return render_template('pages/user_settings.html', **template_context(), majors=majors_by_id())
 
 @app.route('/preferences', methods=['POST'])
 @auth_required
@@ -407,7 +407,7 @@ def search():
             context['prev_term_link'] = url_modify_keys(term_year=prev_term_year, term_month=prev_term_month)
 
 
-    return render_template('results.html',
+    return render_template('pages/results.html',
         request_args=request_args,
         instructors=instructors,
         courses=courses,
@@ -449,7 +449,7 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     course_detail['json'] = json.dumps(course_detail['json']).replace("'", "\\'").replace('\\"', '\\\\"')
 
     try:
-        return render_template('course.html',
+        return render_template('pages/course.html',
             course=course_detail,
             **context)
     except StopIteration:
@@ -491,7 +491,7 @@ def instructor(instructor_id=None):
         'earliest_year': earliest_term[0],
         'earliest_session': earliest_term[1]
     }
-    return render_template('instructor.html', instructor=instructor,
+    return render_template('pages/instructor.html', instructor=instructor,
         courses_by_term=courses,
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
         lowest_term=const.LOWEST_TERM,
@@ -582,7 +582,7 @@ def ical_for_student(term_year, term_month):
 @auth_required
 def transcript_upload():
     if request.method == 'GET':
-        return render_template('transcript_upload.html', **template_context())
+        return render_template('pages/transcript_upload.html', **template_context())
     else:
         transcript = request.form['transcript']
         user_id = session['user_id']
@@ -610,7 +610,7 @@ def profile():
 
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
-        return render_template('student_profile.html', **context,
+        return render_template('pages/student_profile.html', **context,
             relevant_questions=questions_from_completed_courses(completed_courses, session['user_id']),
             progress_up_to_date=user_progress_is_current(session['user_id']),
             completed_courses=completed_courses,
@@ -669,7 +669,7 @@ def schedule(term_year, term_session):
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
 
-    return render_template('schedule.html',
+    return render_template('pages/schedule.html',
         days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 
 @app.route('/sitemap')
@@ -696,13 +696,13 @@ def ucd_textbook_market():
 
 @app.route('/about')
 def about():
-    return render_template('about.html', **template_context())
+    return render_template('static/about.html', **template_context())
 @app.route('/team')
 def team():
-    return render_template('team.html', **template_context())
+    return render_template('static/team.html', **template_context())
 @app.route('/faq')
 def faq():
-    return render_template('faq.html', **template_context())
+    return render_template('static/faq.html', **template_context())
 @app.route('/privacy')
 def privacy():
-    return render_template('privacy.html', **template_context())
+    return render_template('static/privacy.html', **template_context())

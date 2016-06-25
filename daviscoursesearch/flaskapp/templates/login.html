@@ -1,7 +1,7 @@
 {% set title = 'Login' %}
 {% set page = 'login' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
-{% include 'header.html' %}
+{% include 'common/header.html' %}
 <div>
   {% if request.args['verified'] == 1 %}
       <section id="confirmation">Verified</section>
@@ -32,4 +32,4 @@
 
   </form>
 </div>
-{% include 'footer.html' %}
+{% include 'common/footer.html' %}

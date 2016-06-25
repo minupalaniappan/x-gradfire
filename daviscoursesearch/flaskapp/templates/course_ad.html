@@ -1,7 +1,7 @@
 {% set page = 'course_ad' %}
 {% set header_scripts = ['lib/chart.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' ' ~ term_session ~ ' ' ~ session.get('term_year') %}
-{% include 'header.html' %}
+{% include 'common/header.html' %}
 
 {% macro section_card(section) %}
   <li>
@@ -84,4 +84,4 @@
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');
   window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
 </script>
-{% include 'footer.html' %}
+{% include 'common/footer.html' %}
