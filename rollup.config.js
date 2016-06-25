@@ -4,7 +4,6 @@ import multiEntry from 'rollup-plugin-multi-entry';
 import includePaths from 'rollup-plugin-includepaths';
 import commonjs from 'rollup-plugin-commonjs';
 
-
 var route = "daviscoursesearch/flaskapp/static/js/";
 
 var includePathOptions = {
