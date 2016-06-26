@@ -117,4 +117,81 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
+export var qacommon = React.createClass({
+  getInitialState: function () {
+    return {
+      voteCount: this.props.initialVoteCount,
+      hasBadge: this.determineBadge(this.props.role),
+      votable: this.determineVotable(),
+      isOwner: this.determineOwner(this.props.userid)
+    };
+  },
+  isOwner: function () {
+    //determine if this user wrote the question
+    return (this.props.userid == window.USER_META['id'])
+  },
+  determineVotable: function () {
+    //determine if user can vote on the question
+    if (!this.props.votable)
+      return this.isOwner()
+    return true
+  },
+  determineBadge: function (role) {
+    //determine if this user should have a verified badge
+    if (role !== 'student')
+      return true
+    return false
+  },
+  onVote: function (type) {
+    //increment vote count
+    this.setState({
+      voteCount: this.state.voteCount + 1
+    });
+    var form_data = new FormData();
+    form_data.append('item_id', this.props.qid);
+    form_data.append('type', this.props.type);
+    postFormData(API.upvote, form_data);
+  },
+  render() {
+    return (
+      <p>{this.props.subject} | {this.props.number}</p>
+      <p>{this.props.content}</p>
+      <p>{this.state.voteCount}</p>
+      <img src = {this.props.askerimg } />
+      <p>{this.props.asker}</p>
+      <p>{this.props.timestamp}</p>
+    )
+  }
+});
+
+export var question = React.createClass({
+  getInitialState: function() {
+    return {
+      responseCount: this.props.initialCommentCount,
+      isDeleted: false
+    };
+  },
+  onDeleteQuestion: function() {
+    //delete question
+    var form_data = new FormData();
+    form_data.append('question_id', this.props.qid);
+    postFormData(API.delQuestion, form_data);
+    this.setState({
+      isDeleted: true
+    });
+  },
+  onRespond: function() {
+    //increment comment count
+    this.setState({
+      responseCount: this.state.responseCount + 1
+    });
+  },
+  render() {
+    <div qid = {this.props.qid}>
+      <qacommon qid = {this.props.qid} type = {this.props.type}>
+      </qacommon>
+    </div>
+  }
+});
+
 loadSassVariables();

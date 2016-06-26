@@ -869,15 +869,6 @@ var emptySectionClone = function() {
       return filteredToClone[0].cloneNode(true);
     };
 var showSections = function() {
-      /* organizes sections based on sectionModalParameters
-        which supports the following keys:
-        {
-          teacher:
-          sort:
-          onlyWithSeats:
-        }
-      */
-
       var sections = window.COURSE['sections'];
       if('teacher' in sectionModalParameters) {
         var sections = sections.filter(function(section) {
@@ -1403,14 +1394,15 @@ var generateSignUp = function () {
         });
       }
     };
+
 var initSectionModal = function() {
       showSections();
       listenForInstructorChange();
       listenForSortChange();
-    };
+};
+
 export function _init() {
       initSectionModal();
-
       loadCourseProgression();
       ENROLLMENT_NUM_TICKS = 10;
       setupEnrollment();
