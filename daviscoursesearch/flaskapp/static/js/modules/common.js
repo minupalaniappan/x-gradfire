@@ -131,9 +131,10 @@ export var qacommon = React.createClass({
     return (this.props.userid == window.USER_META['id'])
   },
   determineVotable: function() {
-    //determine if user can vote on the question
-    if (this.isOwner() || !this.props.votable)
+     //if they are the owner, the question is not votable or they have already voted on it
+    if (this.isOwner() || this.props.votable || !this.props.voted)
       return false
+    //if all cases are false, then they are eligible to vote
     return true
   },
   determineBadge: function(role) {
@@ -143,13 +144,14 @@ export var qacommon = React.createClass({
     return false
   },
   onVote: function(type) {
-    //increment vote count
-    if(this.state.votable && !this.state.voted) {
+    //increment vote count if they are eligible to vote
+    if(this.state.votable) {
       this.setState({
-        voteCount: this.state.voteCount + 1,
-        voted: true,
-        votable: false
+        voteCount: this.state.voteCount + 1, //increment vote
+        voted: true, //they have now voted
+        votable: false //they are ineligible to vote
       });
+      //write a new FormData with the id and type of element they voted on
       var form_data = new FormData();
       form_data.append('item_id', this.props.qid);
       form_data.append('type', this.props.type);
@@ -157,6 +159,10 @@ export var qacommon = React.createClass({
     }
   },
   render() {
+    /*render the common elements of questions and answers
+    subject, course number, content, voteCount, profile img src
+    the contributor name, the timestamp
+    */
     return (
       <p>{this.props.subject} | {this.props.number}</p>
       <p>{this.props.content}</p>
@@ -279,7 +285,12 @@ export var respond = React.createClass({
     form_data.append('user_id', this.props.userid);
     DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
   },
+  renderBuildStep: function () {
+
+  },
   render() {
+    <button name = "reply"></button>
+    <button name = "skip"></button>
     <form onSubmit = {this.sendResponse}>
       <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
       <input type = "submit"/>
