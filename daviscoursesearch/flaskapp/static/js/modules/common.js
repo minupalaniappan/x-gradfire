@@ -118,47 +118,51 @@ export function postFormData(endpoint, form_data, callback) {
     }
 
 export var qacommon = React.createClass({
-  getInitialState: function () {
-    return {
+  getInitialState: function() {
+    return ({
       voteCount: this.props.initialVoteCount,
       hasBadge: this.determineBadge(this.props.role),
       votable: this.determineVotable(),
-      isOwner: this.determineOwner(this.props.userid)
-    };
+      voted: this.props.voted
+    });
   },
-  isOwner: function () {
+  isOwner: function() {
     //determine if this user wrote the question
     return (this.props.userid == window.USER_META['id'])
   },
-  determineVotable: function () {
+  determineVotable: function() {
     //determine if user can vote on the question
-    if (!this.props.votable)
-      return this.isOwner()
+    if (this.isOwner() || !this.props.votable)
+      return false
     return true
   },
-  determineBadge: function (role) {
+  determineBadge: function(role) {
     //determine if this user should have a verified badge
     if (role !== 'student')
       return true
     return false
   },
-  onVote: function (type) {
+  onVote: function(type) {
     //increment vote count
-    this.setState({
-      voteCount: this.state.voteCount + 1
-    });
-    var form_data = new FormData();
-    form_data.append('item_id', this.props.qid);
-    form_data.append('type', this.props.type);
-    postFormData(API.upvote, form_data);
+    if(this.state.votable && !this.state.voted) {
+      this.setState({
+        voteCount: this.state.voteCount + 1,
+        voted: true,
+        votable: false
+      });
+      var form_data = new FormData();
+      form_data.append('item_id', this.props.qid);
+      form_data.append('type', this.props.type);
+      postFormData(API.upvote, form_data);
+    }
   },
   render() {
     return (
       <p>{this.props.subject} | {this.props.number}</p>
       <p>{this.props.content}</p>
       <p>{this.state.voteCount}</p>
-      <img src = {this.props.askerimg } />
-      <p>{this.props.asker}</p>
+      <img src = {this.props.IMG } />
+      <p>{this.props.contributor}</p>
       <p>{this.props.timestamp}</p>
     )
   }
@@ -166,10 +170,10 @@ export var qacommon = React.createClass({
 
 export var question = React.createClass({
   getInitialState: function() {
-    return {
+    return ({
       responseCount: this.props.initialCommentCount,
       isDeleted: false
-    };
+    });
   },
   onDeleteQuestion: function() {
     //delete question
@@ -187,10 +191,99 @@ export var question = React.createClass({
     });
   },
   render() {
-    <div qid = {this.props.qid}>
-      <qacommon qid = {this.props.qid} type = {this.props.type}>
-      </qacommon>
-    </div>
+    var commonprops = {
+      subject: this.props.subject,
+      number: this.props.number,
+      content: this.props.content,
+      voteCount: this.props.initialVoteCount,
+      IMG: this.props.IMG,
+      contributor: this.props.contributor,
+      userid: this.props.userid,
+      role: this.props.role,
+      timestamp: this.props.timestamp,
+      type: this.props.type,
+      voted: this.props.voted,
+      votable: this.props.votable
+    }
+    var qprops = {
+      qid: this.props.qid,
+      initialCommentCount: this.props.initialCommentCount
+    }
+    return (
+      <div {...this.qprops}>
+        <qacommon {...this.commonprops}>
+        </qacommon>
+      </div>
+    )
+  }
+});
+
+export var comment = React.createClass({
+  getInitialState: function() {
+    return({
+      isDeleted: false,
+    })
+  },
+  onDeleteComment: function() {
+    var form_data = new FormData();
+    form_data.append('answer_id', answer_id);
+    DCS.common.postFormData(API.delAnswer, form_data);
+    this.setState({
+      isDeleted: true
+    });
+  },
+  render() {
+    var commonprops = {
+      subject: this.props.subject,
+      number: this.props.number,
+      content: this.props.content,
+      voteCount: this.props.initialVoteCount,
+      IMG: this.props.IMG,
+      contributor: this.props.contributor,
+      userid: this.props.userid,
+      role: this.props.role,
+      timestamp: this.props.timestamp,
+      type: this.props.type,
+      voted: this.props.voted,
+      votable: this.props.votable
+    }
+    var cprops = {
+      qid: this.props.qid
+    }
+    return(
+      <div {...this.cprops}>
+        <qacommon {...this.commonprops}>
+        </qacommon>
+      </div>
+    )
+  }
+});
+export var respond = React.createClass({
+  getInitialState: function () {
+    response: '',
+    isRespondable: this.checkResponable()
+  },
+  checkResponsable: function () {
+    return (!(this.props.userAnswered || this.props.isOwner()));
+  },
+  setResponse: function (e) {
+    if(!isRespondable) {
+      this.setState({
+        response: e.target.value,
+        isRespondable: false
+      });
+    }
+  },
+  sendResponse: function () {
+    form_data.append('answer', this.state.response);
+    form_data.append('user_id', this.props.userid);
+    DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+  },
+  render() {
+    <form onSubmit = {this.sendResponse}>
+      <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
+      <input type = "submit"/>
+    </form>
   }
 });
 
