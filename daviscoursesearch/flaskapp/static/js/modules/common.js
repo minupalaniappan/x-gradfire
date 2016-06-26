@@ -175,12 +175,17 @@ export var qacommon = React.createClass({
 });
 
 export var question = React.createClass({
+  /*The initial state for question simply includes the
+  responseCount. The flag isDeleted is automatically set to
+  false at all times when generated.
+  */
   getInitialState: function() {
     return ({
       responseCount: this.props.initialCommentCount,
       isDeleted: false
     });
   },
+  /* Delete the question */
   onDeleteQuestion: function() {
     //delete question
     var form_data = new FormData();
@@ -190,6 +195,7 @@ export var question = React.createClass({
       isDeleted: true
     });
   },
+  /* When a comment is added, increment the total # of responses */
   onRespond: function() {
     //increment comment count
     this.setState({
@@ -197,6 +203,7 @@ export var question = React.createClass({
     });
   },
   render() {
+    //properties common among questions and answers
     var commonprops = {
       subject: this.props.subject,
       number: this.props.number,
@@ -211,10 +218,12 @@ export var question = React.createClass({
       voted: this.props.voted,
       votable: this.props.votable
     }
+    //properties common among questions
     var qprops = {
       qid: this.props.qid,
       initialCommentCount: this.props.initialCommentCount
     }
+    //Generate the question
     return (
       <div {...this.qprops}>
         <qacommon {...this.commonprops}>
@@ -225,11 +234,14 @@ export var question = React.createClass({
 });
 
 export var comment = React.createClass({
+  /* The initial state of a comment does not include
+  a response count. Only the isDeleted flag is set */
   getInitialState: function() {
     return({
       isDeleted: false,
     })
   },
+  /* Delete the comment */
   onDeleteComment: function() {
     var form_data = new FormData();
     form_data.append('answer_id', answer_id);
@@ -239,6 +251,7 @@ export var comment = React.createClass({
     });
   },
   render() {
+    /* Properties common among all questions and answers */
     var commonprops = {
       subject: this.props.subject,
       number: this.props.number,
@@ -253,9 +266,11 @@ export var comment = React.createClass({
       voted: this.props.voted,
       votable: this.props.votable
     }
+    /* Properties common among all answers */
     var cprops = {
       qid: this.props.qid
     }
+    /* Generate the comment */
     return(
       <div {...this.cprops}>
         <qacommon {...this.commonprops}>
@@ -265,32 +280,40 @@ export var comment = React.createClass({
   }
 });
 export var respond = React.createClass({
+  /* The initial state of the response box is "". We will also check
+  if the user is eligible to respond */
   getInitialState: function () {
     response: '',
-    isRespondable: this.checkResponable()
+    isRespondable: this.checkResponable() //check if user is eligible to respond
   },
   checkResponsable: function () {
+    //Have they answered it or did they contribute the question
     return (!(this.props.userAnswered || this.props.isOwner()));
   },
   setResponse: function (e) {
-    if(!isRespondable) {
-      this.setState({
-        response: e.target.value,
-        isRespondable: false
-      });
-    }
+    //setResponse listens to the onChange and sets the value of the content at all times
+    this.setState({
+      response: e.target.value,
+    });
   },
   sendResponse: function () {
-    form_data.append('answer', this.state.response);
-    form_data.append('user_id', this.props.userid);
-    DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+    //if eligible to respond, we will send formData with the response
+    if(!isRespondable) {
+      this.setState({
+        isRespondable: false //user cannot respond anymore
+      });
+      form_data.append('answer', this.state.response); //fetch the current state of response
+      form_data.append('user_id', this.props.userid); //tie it to user id
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+    }
   },
-  renderBuildStep: function () {
-
+  determineSkip: function () { //determine what type of respond form we have (i.e skip vs no skip)
+    if (!this.props.hasSkip)
+      return ({display: 'none'}) //if you do not want to have a skip button
   },
   render() {
     <button name = "reply"></button>
-    <button name = "skip"></button>
+    <button name = "skip" style={this.determineSkip}></button>
     <form onSubmit = {this.sendResponse}>
       <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
       <input type = "submit"/>
