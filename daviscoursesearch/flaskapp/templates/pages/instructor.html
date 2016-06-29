@@ -1,7 +1,9 @@
 {% set title = instructor['name'] ~ ' - UC Davis' %}
 {% set page = 'instructor' %}
 {% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
+
 {% include 'common/header.html' %}
+
 <section class="teacher_block page-header">
 	<h3 class="page-title">{{ instructor['name'] }}</h3>
 	<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
@@ -12,19 +14,20 @@
 		{% set term_month = term[1] %}
 		{% set term_session = term_session_by_month[term_month] %}
 		<div class="term {{ 'current' if term == current_term }}">
-			<h4 class="term-title">{{ term_session.title() ~ ' ' ~ term_year }} <span>({{ courses | length }} courses)</span></h4>
-			<ul>
+			<h4 class="term-title">{{ term_session.title() ~ ' ' ~ term_year }} <span>({{ courses | length }} {% if courses | length == 1 %}course{% else %}courses{% endif %})</span></h4>
+			<ul class="courses-list">
 				{% for course in courses %}
 					<li class="course">
-						<a href="{{ course['url'] if (course['term_year'], course['term_month']) >= lowest_term  }}">
-							{{ course['subject'] ~ ' ' ~ course['number'] ~ ' ' ~ course['title'] }}
+						<a class="course-title" href="{{ course['url'] if (course['term_year'], course['term_month']) >= lowest_term  }}">
+							<span>{{ course['subject'] ~ ' ' ~ course['number'] }}</span>: {{ course['title'] }}
 						</a>
-						<div class="avg-grade">Avg grade:<span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}??{% endif %}</span></div>
-						<p class="course-description"></p>
+						<div class="course-avg-grade">Avg. Grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
+						<p class="course-description">{{ course['description'] }}</p>
 					</li>
 				{% endfor %}
 			</ul>
 		</div>
 	{% endfor %}
 </div>
+
 {% include 'common/footer.html' %}

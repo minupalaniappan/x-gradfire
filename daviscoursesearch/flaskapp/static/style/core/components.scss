@@ -1,9 +1,11 @@
 // buttons, fields, questions, etc.
 
-/* input fields, form inputs */
+/*
+input fields, form inputs
+*/
 .form-input {
     background: #ffffff;
-    border: 1px solid $light-gray;
+    border: 1px solid $super-light-gray;
     border-radius: 3px;
     box-sizing: border-box;
     display: block;
@@ -24,7 +26,7 @@
     position: relative;
 
     i {
-        color: $gray;
+        color: $light-gray;
         left: 15px;
         margin-top: -7px;
         position: absolute;
@@ -40,7 +42,9 @@
     }
 } // end .input-wi
 
-/* dropdown */
+/*
+dropdown
+*/
 .dropdown {
     position: relative;
 }
@@ -64,9 +68,72 @@
     }
 } // end .dropdown-menu
 
-/* page header */
+/*
+page header
+*/
 .page-header {
+    color: $gray;
+    margin-bottom: 35px;
+
     .page-title {
+        color: $default;
         margin: 0 0 5px 0;
     }
+
+    p {
+        margin-top: 0px;
+    }
 }
+
+/*
+course listing
+*/
+
+.courses-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.course {
+    color: $gray;
+    list-style: none;
+    margin-bottom: 25px;
+    position: relative;
+
+    &:last-child {
+        margin-bottom: 0px;
+    }
+
+    .course-title {
+        font-size: 16px;
+        margin-bottom: 8px;
+
+        span {
+            font-weight: 400;
+        }
+    }
+
+    .course-description {
+        color: $light-gray;
+        margin: 0px;
+    }
+
+    .course-avg-grade {
+        font-size: 12px;
+        right: 0;
+        position: absolute;
+        top: 3px;
+
+        span {
+            font-weight: 400;
+        }
+    }
+
+    // unit count, seats count
+    .course-info {
+        color: $light-gray;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+} // end .course
