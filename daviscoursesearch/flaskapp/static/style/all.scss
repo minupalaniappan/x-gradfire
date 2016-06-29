@@ -1,5 +1,6 @@
 // General variables for dimensions. You should also be adding colors here as well.
 @import 'variables.json';
+@import 'mixins.scss';
 
 //Bootstrap styles
 @import 'bootstrap/_mixins.scss';
@@ -16,7 +17,7 @@
 
 //Common styles
 @import 'core/colors.scss';
-@import 'core/fonts.scss';
+@import 'core/typography.scss';
 @import 'core/grid.scss';
 @import 'core/layout.scss';
 @import 'core/components.scss';
@@ -35,6 +36,3 @@
 @import 'pages/transcript_upload.scss';
 @import 'pages/schedule.scss';
 @import 'pages/major.scss';
-
-
-

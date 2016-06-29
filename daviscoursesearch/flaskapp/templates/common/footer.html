@@ -31,25 +31,26 @@
 
  </div>
   </section>
-    <footer class = "stickyFooter">
-      <p>
-        <a href="mailto:team@ucdiscourse.com">Contact</a> |
-        <a href="/about">About</a> |
-        <a href="/team">Team</a> |
-        <a href="/faq">FAQ</a> |
-        <a href="/privacy">Privacy</a> |
-        {% if is_admin %}
-          <span>| </span><a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a><span> |</span>
-        {% endif %}
-        {% if user_meta %}
-          <a class="mobile_footer_link" href="/preferences">Settings</a><span> |</span>
-          <a class="mobile_footer_link" href="/logout">Sign out</a>
-        {% endif %}
-        <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
-      </p>
-      <!--<p>
-        Discourse is a student-run website and is not affiliated with the University of California.
-      </p>-->
+    <footer class="stickyFooter">
+      <div class="container">
+        <p>
+          <a href="/about">About</a>
+          <a href="mailto:team@ucdiscourse.com">Contact</a>
+          <a href="/team">Team</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          {% if is_admin %}
+            <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a>
+          {% endif %}
+          {% if user_meta %}
+            <a class="mobile_footer_link" href="/preferences">Settings</a>
+            <a class="mobile_footer_link" href="/logout">Sign out</a>
+          {% endif %}
+          <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
+        </p>
+        <!--<p>
+          Discourse is a student-run website and is not affiliated with the University of California.
+        </p>-->
     </footer>
     <script type="text/javascript">
       window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');

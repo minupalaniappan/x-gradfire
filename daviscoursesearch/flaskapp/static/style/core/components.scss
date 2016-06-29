@@ -1,1 +1,72 @@
+// buttons, fields, questions, etc.
 
+/* input fields, form inputs */
+.form-input {
+    background: #ffffff;
+    border: 1px solid $light-gray;
+    border-radius: 3px;
+    box-sizing: border-box;
+    display: block;
+    font-weight: 400;
+    height: auto;
+    outline: none;
+    padding: 15px 20px;
+    width: 100%;
+
+    &.input-small {
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+} // end .form-input
+
+// input with icon
+.input-wi {
+    position: relative;
+
+    i {
+        color: $gray;
+        left: 15px;
+        margin-top: -7px;
+        position: absolute;
+        top: 50%;
+    }
+
+    .form-input {
+        padding-left: 40px;
+
+        &.input-small {
+            padding-left: 35px;
+        }
+    }
+} // end .input-wi
+
+/* dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    float: left;
+    list-style: none;
+    left: 0;
+    min-width: 150px;
+    opacity: 0;
+    padding: 8px 0px;
+    position: absolute;
+    top: 100%;
+
+    li {
+        a {
+            display: block;
+            padding: 4px 10px;
+        }
+    }
+} // end .dropdown-menu
+
+/* page header */
+.page-header {
+    .page-title {
+        margin: 0 0 5px 0;
+    }
+}

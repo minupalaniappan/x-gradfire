@@ -281,6 +281,8 @@ export var Comment = React.createClass({
   }
 });
 export var respond = React.createClass({
+  // var newStyle = {"color":"red", "text-align":"center"}; // example
+
   /* The initial state of the response box is "". We will also check
   if the user is eligible to respond */
   getInitialState: function () {

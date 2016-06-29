@@ -2,7 +2,7 @@
 {% set header_scripts = ['lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
 {% set title = 'Schedule' %}
 {%- include 'common/header.html' %}
-{% import 'common/schedule.html' as schedule with context %}
+
   <script type="text/javascript">
     window.ADDED_COURSES_BY_TERM = {{ schedule_added_courses_json | safe }};
     window.PERIOD_MINUTES = {{ period_minutes }};
