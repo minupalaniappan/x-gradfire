@@ -174,7 +174,7 @@ export var qacommon = React.createClass({
   }
 });
 
-export var question = React.createClass({
+export var Question = React.createClass({
   /*The initial state for question simply includes the
   responseCount. The flag isDeleted is automatically set to
   false at all times when generated.
@@ -220,8 +220,8 @@ export var question = React.createClass({
     }
     //properties common among questions
     var qprops = {
-      qid: this.props.qid,
-      initialCommentCount: this.props.initialCommentCount
+      qid: this.props.qid, //question id
+      initialCommentCount: this.props.initialCommentCount //current comment list
     }
     //Generate the question
     return (
@@ -233,7 +233,7 @@ export var question = React.createClass({
   }
 });
 
-export var comment = React.createClass({
+export var Comment = React.createClass({
   /* The initial state of a comment does not include
   a response count. Only the isDeleted flag is set */
   getInitialState: function() {
@@ -268,7 +268,8 @@ export var comment = React.createClass({
     }
     /* Properties common among all answers */
     var cprops = {
-      qid: this.props.qid
+      cid: this.props.cid // the comment id
+      qid: this.props.qid // its question parent id
     }
     /* Generate the comment */
     return(
@@ -302,9 +303,39 @@ export var respond = React.createClass({
       this.setState({
         isRespondable: false //user cannot respond anymore
       });
+      form_data.append('user_id', this.props.qid); //fetch the question id to post to
       form_data.append('answer', this.state.response); //fetch the current state of response
       form_data.append('user_id', this.props.userid); //tie it to user id
-      DCS.common.postFormData(DCS.common.API.addAnswer, form_data);
+      //post the comment with an empty binding to DCS.course. Not needed
+      DCS.common.postFormData(DCS.common.API.addAnswer, form_data, this.postCommentToDOM("", form_data));
+    }
+  },
+  postCommentToDOM: function (course, formdata) {
+    var resp = JSON.parse(json);
+    if('error' in resp) { //Error posting comment
+    } else {
+      var commentprops = {
+        subject: this.props.subject,
+        number: this.props.number,
+        content: this.state.response,
+        voteCount: 0,
+        IMG: this.props.IMG,
+        contributor: ,window.USER['name'],
+        userid: window.USER_META['id'],
+        role: window.USER_META['role'],
+        timestamp: this.prettyDateAndTime(),
+        type: 'comment',
+        voted: false,
+        votable: false,
+        cid: resp['answer_id'], // the comment id
+        qid: this.props.qid // its question parent id
+      }
+      //we are going to find the specific question, we want to mount this comment to
+      var questionArr = document.getElementsByClassName("question");
+      //get the specific question
+      questionArr.filter(question => question.getAttribute("data-qid") > String(this.props.qid));
+      //when you filter as such, you will only need to refer to the first element
+      ReactDOM.render(<Comment {...commentprops} />, questionArr[0]);
     }
   },
   determineSkip: function () { //determine what type of respond form we have (i.e skip vs no skip)
