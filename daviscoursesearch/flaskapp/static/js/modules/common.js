@@ -195,6 +195,9 @@ export var Question = React.createClass({
       isDeleted: true
     });
   },
+  setDeleteDisplay: function () { //destroy the comment
+    return ({display: 'none'});
+  },
   /* When a comment is added, increment the total # of responses */
   onRespond: function() {
     //increment comment count
@@ -225,9 +228,11 @@ export var Question = React.createClass({
     }
     //Generate the question
     return (
-      <div {...this.qprops}>
+      //the inline style is to determine if it should be there or  not
+      <div {...this.qprops} style = {if (this.state.isDeleted) {this.setDeleteDisplay}}>
         <qacommon {...this.commonprops}>
         </qacommon>
+        <a onClick = {this.onDeleteQuestion} style = {if (this.props.userid == window.USER_META['id']) {this.setDeleteDisplay}}>Delete</a>
       </div>
     )
   }
@@ -264,7 +269,7 @@ export var Comment = React.createClass({
       timestamp: this.props.timestamp,
       type: this.props.type,
       voted: this.props.voted,
-      votable: this.props.votable
+      votable: this.props.votable,
     }
     /* Properties common among all answers */
     var cprops = {
@@ -273,9 +278,11 @@ export var Comment = React.createClass({
     }
     /* Generate the comment */
     return(
-      <div {...this.cprops}>
+      //inline style to determine if it should be seen or not
+      <div {...this.cprops} style = {if (this.state.isDeleted) {this.setDeleteDisplay}}>
         <qacommon {...this.commonprops}>
         </qacommon>
+        <a onClick = {this.onDeleteComment} style = {if (this.props.userid == window.USER_META['id']) {this.setDeleteDisplay}}>Delete</a>
       </div>
     )
   }
