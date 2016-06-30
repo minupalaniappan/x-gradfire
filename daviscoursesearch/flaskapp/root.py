@@ -706,3 +706,7 @@ def faq():
 @app.route('/privacy')
 def privacy():
     return render_template('static/privacy.html', **template_context())
+
+@app.route('/feed')
+def feed():
+    return render_template('feed.html', **template_context())
