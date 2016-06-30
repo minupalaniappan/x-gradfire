@@ -164,12 +164,14 @@ export var qacommon = React.createClass({
     the contributor name, the timestamp
     */
     return (
-      <p>{this.props.subject} | {this.props.number}</p>
-      <p>{this.props.content}</p>
-      <p>{this.state.voteCount}</p>
-      <img src = {this.props.IMG } />
-      <p>{this.props.contributor}</p>
-      <p>{this.props.timestamp}</p>
+      <div>
+        <p>{this.props.subject} | {this.props.number}</p>
+        <p>{this.props.content}</p>
+        <p>{this.state.voteCount}</p>
+        <img src = {this.props.IMG } />
+        <p>{this.props.contributor}</p>
+        <p>{this.props.timestamp}</p>
+      </div>
     )
   }
 });
@@ -207,6 +209,7 @@ export var Question = React.createClass({
   },
   render() {
     //properties common among questions and answers
+    var question, del; //we will use these to set their display for when the question is deleted or not
     var commonprops = {
       subject: this.props.subject,
       number: this.props.number,
@@ -226,13 +229,23 @@ export var Question = React.createClass({
       qid: this.props.qid, //question id
       initialCommentCount: this.props.initialCommentCount //current comment list
     }
+    if(this.props.userid == window.USER_META['id'])
+      del = (
+        <a onClick = {this.onDeleteQuestion}>Delete</a>
+      );
+    if(!this.state.isDeleted)
+      question = (
+        <div {...this.qprops}>
+          <qacommon {...this.commonprops}>
+          </qacommon>
+          { del }
+        </div>
+      )
     //Generate the question
     return (
       //the inline style is to determine if it should be there or  not
-      <div {...this.qprops} style = {if (this.state.isDeleted) {this.setDeleteDisplay}}>
-        <qacommon {...this.commonprops}>
-        </qacommon>
-        <a onClick = {this.onDeleteQuestion} style = {if (this.props.userid == window.USER_META['id']) {this.setDeleteDisplay}}>Delete</a>
+      <div>
+        { question }
       </div>
     )
   }
@@ -257,6 +270,7 @@ export var Comment = React.createClass({
   },
   render() {
     /* Properties common among all questions and answers */
+    var comment, del; //we will use these to set their display for when the comment is deleted or not
     var commonprops = {
       subject: this.props.subject,
       number: this.props.number,
@@ -273,28 +287,43 @@ export var Comment = React.createClass({
     }
     /* Properties common among all answers */
     var cprops = {
-      cid: this.props.cid // the comment id
+      cid: this.props.cid, // the comment id
       qid: this.props.qid // its question parent id
     }
+
+
+    if(this.props.userid == window.USER_META['id'])
+      del = (
+        <a onClick = {this.onDeleteComment}>Delete</a>
+      );
+    if(!this.state.isDeleted)
+      comment = (
+        <div {...this.cprops}>
+          <qacommon {...this.commonprops}>
+          </qacommon>
+          { del }
+        </div>
+      )
+
+
     /* Generate the comment */
     return(
       //inline style to determine if it should be seen or not
-      <div {...this.cprops} style = {if (this.state.isDeleted) {this.setDeleteDisplay}}>
-        <qacommon {...this.commonprops}>
-        </qacommon>
-        <a onClick = {this.onDeleteComment} style = {if (this.props.userid == window.USER_META['id']) {this.setDeleteDisplay}}>Delete</a>
+      <div>
+        { comment }
       </div>
     )
   }
 });
 export var respond = React.createClass({
   // var newStyle = {"color":"red", "text-align":"center"}; // example
-
   /* The initial state of the response box is "". We will also check
   if the user is eligible to respond */
   getInitialState: function () {
-    response: '',
-    isRespondable: this.checkResponable() //check if user is eligible to respond
+    return({
+      response: '',
+      isRespondable: this.checkResponable() //check if user is eligible to respond
+    })
   },
   checkResponsable: function () {
     //Have they answered it or did they contribute the question
@@ -329,7 +358,7 @@ export var respond = React.createClass({
         content: this.state.response,
         voteCount: 0,
         IMG: this.props.IMG,
-        contributor: ,window.USER['name'],
+        contributor: window.USER['name'],
         userid: window.USER_META['id'],
         role: window.USER_META['role'],
         timestamp: this.prettyDateAndTime(),
@@ -352,12 +381,14 @@ export var respond = React.createClass({
       return ({display: 'none'}) //if you do not want to have a skip button
   },
   render() {
-    <button name = "reply"></button>
-    <button name = "skip" style={this.determineSkip}></button>
-    <form onSubmit = {this.sendResponse}>
-      <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
-      <input type = "submit"/>
-    </form>
+    <div>
+      <button name = "reply"></button>
+      <button name = "skip" style={this.determineSkip}></button>
+      <form onSubmit = {this.sendResponse}>
+        <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
+        <input type = "submit"/>
+      </form>
+    </div>
   }
 });
 
