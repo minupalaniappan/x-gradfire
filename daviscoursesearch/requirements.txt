@@ -9,3 +9,4 @@ sendgrid
 xmltodict
 redis
 icalendar
+slackclient
