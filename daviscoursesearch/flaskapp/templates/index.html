@@ -55,9 +55,9 @@
                         </div>
                         <div class="form-group">
                             <label>I am a...</label>
-                            <div class="tab">
-                                <div id="IDstudentsTab" class ="onSelect">Students</div>
-                                <div id="IDteachersTab" class ="offSelect">Faculty and Staff</div>
+                            <div class="tab clearfix">
+                                <div id="IDstudentsTab" class="onSelect">Student</div>
+                                <div id="IDteachersTab" class="offSelect">Faculty &amp; Staff</div>
                             </div>
                         </div>
                         <div class="form-group">
@@ -77,11 +77,11 @@
 </div>
 <section class="home-search">
     <div class="container">
-        <h2>Try it out, search for a class!</h>
+        <h3>Try it out, search for a class or professor.</h3>
         <form id="searchform" action="/search">
             <div class = "searchterm">
-                 <input type="submit" value="" style="background: url(/static/imgs/search.png) no-repeat; background-size: contain; border: solid 0px #000000; ">
-                 <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
+                <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" class="form-input" placeholder="e.g CMN 10 or Bobby Johnson">
+                <input class="btn btn-primary" type="submit" value="SEARCH">
             </div>
         </form>
     </div>
