@@ -41,7 +41,7 @@ DROP_DEADLINE_BY_TERM = {
 }
 MAX_TERM = (2016, 10) # can this be autopopulated at startup from db?
 ACTIVE_TERM = (2016, 10) # default term for search
-CURRENT_TERM = (2016, 3) # term for courses currently being taught
+CURRENT_TERM = (2016, 5) # term for courses currently being taught
 LOWEST_TERM = (2008, 1)
 
 PRETTY_SESSION_BY_MONTH = {
