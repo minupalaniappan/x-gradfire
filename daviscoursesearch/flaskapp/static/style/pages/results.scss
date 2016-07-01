@@ -1,3 +1,74 @@
 #page_results {
-    
+    .results-title {
+        border-bottom: 1px solid $super-light-gray;
+        margin-bottom: 25px;
+        padding-bottom: 5px;
+        position: relative;
+
+        p {
+            margin-bottom: 0px;
+        }
+
+        .course-keys {
+            font-size: 12px;
+            position: absolute;
+            right: 0;
+            top: 3px;
+
+            .key {
+                display: inline-block;
+
+                span {
+                    border-radius: 50px;
+                    display: inline-block;
+                    height: 6px;
+                    margin-right: 5px;
+                    vertical-align: middle;
+                    width: 6px;
+                }
+
+                &.major {
+                    color: $primary;
+                    margin-right: 10px;
+
+                    span {
+                        background: $primary;
+                    }
+                }
+
+                &.ge {
+                    color: $secondary;
+
+                    span {
+                        background: $secondary;
+                    }
+                }
+            } // end .key
+        } // end .course-keys
+    } // end .results-title
+
+    .course {
+        .dots {
+            left: -8px;
+            position: absolute;
+            top: 4px;
+
+            .dot {
+                border-radius: 50px;
+                display: block;
+                height: 6px;
+                vertical-align: middle;
+                width: 6px;
+
+                &.major {
+                    background: $primary;
+                    margin-bottom: 2px;
+                }
+
+                &.ge {
+                    background: $secondary;
+                }
+            }
+        }
+    } // end .course
 }

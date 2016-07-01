@@ -1,6 +1,6 @@
 <!doctype html>
 <head>
-  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400i,700" rel="stylesheet">
   <script src="https://use.fontawesome.com/c5850589aa.js"></script>
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ cache_buster -}}">
   {% for style in header_styles %}
@@ -30,77 +30,79 @@
   </script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
-  <header class="navbar">
-    <div class="container">
-        <div class="logo">
-          <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-            <img src="{{ url_for('static', filename = 'imgs/logo.png') }}">
-          </a>
-        </div>
-        <div class="search-form">
-          <form id="searchform" action="/search">
-            {% if '1' in request.args.getlist('satisfy_major') %}
-              <input type="hidden" name="satisfy_major" value="1" />
-            {% endif %}
-
-            {% if '1' in request.args.getlist('satisfy_my_ge') %}
-              <input type="hidden" name="satisfy_my_ge" value="1" />
-            {% endif %}
-            <div class="input-wi" id="query_input_container">
-              <input class="hidden" type="submit" value=""/>
-              <i class="fa fa-search"></i>
-              <input tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
+    {% if page != "index" %}
+      <header class="navbar">
+        <div class="container">
+            <div class="logo">
+              <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+                <img src="{{ url_for('static', filename = 'imgs/logo.png') }}">
+              </a>
             </div>
-          </form>
-        </div>
-        <div class="nav-right" id="user_actions">
-          {% if 'user_id' in session %}
-            {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
-              {#
-              <div id="calendar_dropdown">
-                <a href="{{ schedule_endpoint }}"><p>Schedule</p></a>
-                <div id = "schedule_container">
-                    <div class = "arrow-up"></div>
-                        <div class = "dropdown" id = "schedule_dropdown">
-                          <div class = "wrapper-block">
-                            <div class = "inner-wrapper-block">
-                              <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter">0</span><span class = "lengthText"> added classes</span>
-                            </div>
-                          </div>
-                        </div>
+            <div class="search-form">
+              <form id="searchform" action="/search">
+                {% if '1' in request.args.getlist('satisfy_major') %}
+                  <input type="hidden" name="satisfy_major" value="1" />
+                {% endif %}
+
+                {% if '1' in request.args.getlist('satisfy_my_ge') %}
+                  <input type="hidden" name="satisfy_my_ge" value="1" />
+                {% endif %}
+                <div class="input-wi" id="query_input_container">
+                  <input class="hidden" type="submit" value=""/>
+                  <i class="fa fa-search"></i>
+                  <input tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
                 </div>
-              </div>
-              <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p >Settings</p></a>
-              <a class = "nav_bar" id = "logout_header" href="/logout"><p>Sign Out</p></a>
-              #}
-              <ul>
-                <li>
-                  <a href="">Feed</a>
-                </li>
-                <li>
-                  <a href="{{ schedule_endpoint }}">Schedule</a>
-                </li>
-                <li class="dropdown">
-                  <a href="">Andy</a>
-                  <ul class="dropdown-menu">
+              </form>
+            </div>
+            <div class="nav-right" id="user_actions">
+              {% if 'user_id' in session %}
+                {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
+                  {#
+                  <div id="calendar_dropdown">
+                    <a href="{{ schedule_endpoint }}"><p>Schedule</p></a>
+                    <div id = "schedule_container">
+                        <div class = "arrow-up"></div>
+                            <div class = "dropdown" id = "schedule_dropdown">
+                              <div class = "wrapper-block">
+                                <div class = "inner-wrapper-block">
+                                  <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter">0</span><span class = "lengthText"> added classes</span>
+                                </div>
+                              </div>
+                            </div>
+                    </div>
+                  </div>
+                  <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p >Settings</p></a>
+                  <a class = "nav_bar" id = "logout_header" href="/logout"><p>Sign Out</p></a>
+                  #}
+                  <ul>
                     <li>
-                      <a href="/profile">My Profile</a>
+                      <a href="">Feed</a>
                     </li>
                     <li>
-                      <a href="">Settings</a>
+                      <a href="{{ schedule_endpoint }}">Schedule</a>
                     </li>
-                    <li>
-                      <a href="/logout" id="logout_header">Log Out</a>
+                    <li class="dropdown">
+                      <a href="">Andy</a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="/profile">My Profile</a>
+                        </li>
+                        <li>
+                          <a href="">Settings</a>
+                        </li>
+                        <li>
+                          <a href="/logout" id="logout_header">Log Out</a>
+                        </li>
+                      </ul>
                     </li>
                   </ul>
-                </li>
-              </ul>
-          {% else %}
-              <a href="/login"><p id="login">SIGN IN</p></a>
-              <a id="signup" href="/signup"><button id = "signupButton">JOIN DISCOURSE</button></a>
-          {% endif %}
+              {% else %}
+                  <a href="/login"><p id="login">SIGN IN</p></a>
+                  <a id="signup" href="/signup"><button id = "signupButton">JOIN DISCOURSE</button></a>
+              {% endif %}
+            </div>
         </div>
-    </div>
-  </header>
-  <section id="main">
-    <div class="container" id="{{ page }}_content">
+      </header>
+      <section id="main">
+        <div class="container" id="{{ page }}_content">
+    {% endif %}

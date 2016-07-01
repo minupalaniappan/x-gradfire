@@ -5,6 +5,8 @@
     "light-gray": "#999999",
     "gray": "#666666",
     "primary": "#4A90E2",
+    "secondary": "#F8C032",
+    "primary-dark": "#8C97A4",
     "tiny-width": "320px",
     "narrow-width": "375px",
     "medium-width": "768px",

@@ -1,0 +1,79 @@
+#page_schedule {
+    .download-schedule {
+        left: 0;
+        position: absolute;
+        text-align: center;
+        top: 0;
+        width: 100%;
+    }
+
+    .dropdown-wrapper {
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    .schedule {
+        margin-top: 65px;
+
+        .day {
+            border-bottom: 1px solid $super-light-gray;
+            margin-bottom: 30px;
+
+            &:last-child {
+                border-bottom: 0px;
+                margin-bottom: 0px;
+            }
+
+            h4 {
+                font-weight: 400;
+            }
+
+            .courses-list {
+                padding: 20px 0px;
+            }
+
+            .course {
+                border-bottom: 0px;
+                margin-bottom: 15px;
+                padding-bottom: 0px;
+
+                .course-title {
+                    color: $primary;
+                    font-size: 14px;
+                    width: 40%;
+
+                    a {
+                        display: inline-block;
+                    }
+                }
+
+                span {
+                    display: inline-block;
+                }
+
+                .course-type {
+                    width: 15%;
+                }
+
+                .course-location {
+                    width: 25%;
+                }
+
+                .course-time {
+                    color: $default;
+                    font-weight: 700;
+                    width: 13%;
+                }
+
+                .course-remove {
+                    color: $light-gray;
+                    font-size: 12px;
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                }
+            }
+        } // end .day
+    } // end .schedule
+}

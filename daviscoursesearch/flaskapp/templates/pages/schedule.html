@@ -3,22 +3,22 @@
 {% set title = 'Schedule' %}
 {%- include 'common/header.html' %}
 
-  <script type="text/javascript">
-    window.ADDED_COURSES_BY_TERM = {{ schedule_added_courses_json | safe }};
-    window.PERIOD_MINUTES = {{ period_minutes }};
-    window.DAYS = {{ days | safe }};
-    window.TERM = {{ schedule_term|tojson }};
-  </script>
-  {% import 'common/term_navigation.html' as term_nav with context %}
+<script type="text/javascript">
+  window.ADDED_COURSES_BY_TERM = {{ schedule_added_courses_json | safe }};
+  window.PERIOD_MINUTES = {{ period_minutes }};
+  window.DAYS = {{ days | safe }};
+  window.TERM = {{ schedule_term|tojson }};
+</script>
+{% import 'common/term_navigation.html' as term_nav with context %}
+<div>
   <div>
-    <div>
-        <div class = "dropdownForTerm">
-          {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
-       </div>
-       <div id = "totalClasses">
-       </div>
-    </div>
+      <div class = "dropdownForTerm">
+        {{ term_nav.listTerms(active_terms, schedule_term, '/schedule/{year}/{session}') }}
+     </div>
+     <div id = "totalClasses">
+     </div>
   </div>
+</div>
 {% macro scheduleBlock(day) %}
   <div day = "{{ day }}" class = "dayNode">
     <div class = "dayNodeContainer">
@@ -59,5 +59,83 @@
   {{ courseBlock({}) }}
 </div>
 
+<section class="page-header">
+    <h3 class="page-title">My Schedule</h3>
+    <div class="download-schedule">
+        <a class="btn btn-primary" href="/api/schedule_ics/{{ schedule_term[0] }}/{{ schedule_term[1] }}">Download Schedule</a>
+    </div>
+    <div class="dropdown-wrapper">
+        <div class="dropdown">
+            <a>Fall 2016<i class="fa fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+                <li>
+                  <a href="/profile">My Profile</a>
+                </li>
+                <li>
+                  <a href="">Settings</a>
+                </li>
+                <li>
+                  <a href="/logout" id="logout_header">Log Out</a>
+                </li>
+              </ul>
+        </div>
+    </div>
+</section>
+<section class="schedule">
+    <div class="day">
+        <h4>Monday</h4>
+        <ul class="courses-list">
+            <li class="course">
+                <span class="course-title">
+                    <a href="#">
+                        <span>DES 145:</span> History Visual Comm
+                    </a>
+                </span>
+                <span class="course-type">Lecture</span>
+                <span class="course-location">Wellman Hall 126</span>
+                <span class="course-time">2:10PM - 3:30PM</span>
+                <span class="course-remove"><i class="fa fa-close"></i></span>
+            </li>
+            <li class="course">
+                <span class="course-title">
+                    <a href="#">
+                        <span>DES 145:</span> History Visual Comm
+                    </a>
+                </span>
+                <span class="course-type">Lecture</span>
+                <span class="course-location">Wellman Hall 126</span>
+                <span class="course-time">2:10PM - 3:30PM</span>
+                <span class="course-remove"><i class="fa fa-close"></i></span>
+            </li>
+        </ul>
+    </div>
+    <div class="day">
+        <h4>Tuesday</h4>
+        <ul class="courses-list">
+            <li class="course">
+                <span class="course-title">
+                    <a href="#">
+                        <span>DES 145:</span> History Visual Comm
+                    </a>
+                </span>
+                <span class="course-type">Lecture</span>
+                <span class="course-location">Wellman Hall 126</span>
+                <span class="course-time">2:10PM - 3:30PM</span>
+                <span class="course-remove"><i class="fa fa-close"></i></span>
+            </li>
+            <li class="course">
+                <span class="course-title">
+                    <a href="#">
+                        <span>DES 145:</span> History Visual Comm
+                    </a>
+                </span>
+                <span class="course-type">Lecture</span>
+                <span class="course-location">Wellman Hall 126</span>
+                <span class="course-time">2:10PM - 3:30PM</span>
+                <span class="course-remove"><i class="fa fa-close"></i></span>
+            </li>
+        </ul>
+    </div>
+</section>
 
 {% include 'common/footer.html' %}

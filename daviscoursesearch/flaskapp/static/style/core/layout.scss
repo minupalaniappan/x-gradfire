@@ -21,13 +21,25 @@ img {
 }
 
 #main {
-    padding: 55px 0px;
+    padding: 65px 0px;
 }
 
 // helper classes
 .hidden {
     display: none;
 }
+
+.clearfix:after {
+    clear: both;
+    content: " ";
+    display: block;
+    font-size: 0;
+    height: 0;
+    visibility: hidden;
+}
+.clearfix { display: inline-block; }
+* html .clearfix { height: 1%; }
+.clearfix { display: block; }
 
 /*
 navbar
@@ -97,6 +109,12 @@ navbar
                     display: none;
                 }
             }
+
+            &.dropdown {
+                background: none;
+                border: 0px;
+                padding: 0px;
+            }
         } // li
 
         // custom css for dropdown menu in navbar
@@ -161,45 +179,6 @@ footer {
         text-decoration: none;
     }
 }
-
-/*
-page with sidebar
-*/
-.main-inner {
-    display: table;
-    height: 100%;
-    width: 100%;
-}
-
-sidebar,
-.main-content {
-    display: table-cell;
-    height: 100%;
-    vertical-align: top;
-}
-
-sidebar {
-    padding-right: 15px;
-    width: 250px;
-
-    ul, li {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .nav {
-        margin-bottom: 30px;
-
-        label {
-            border-bottom: 1px solid $super-light-gray;
-            display: block;
-            font-weight: 700;
-            margin-bottom: 10px;
-            padding-bottom: 5px;
-        }
-    }
-} // end sidebar
 
 .main-content {
     padding-left: 15px;

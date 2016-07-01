@@ -21,6 +21,11 @@
 						<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
 				    {% endfor %}
 				</select>
+				{% for display, value in sort_options %}
+					<li {{ 'class="selected"' if request.args.get('sort') == value }}>
+						<a href="{{ value }}">{{ display }}</a>
+					</li>
+				{% endfor %}
 			</ul>
 			<ul class="nav quarter">
 				<label>Quarter</label>
@@ -83,6 +88,10 @@
 				<p id = "instructor_total">{{ instructors | length }} instructors</p>
 			{% endif %}
 			<p id = "course_total">{{ courses | length }} courses for "{{ q }}"</p>
+			<div class="course-keys">
+				<label class="key major"><span></span>Major</label>
+				<label class="key ge"><span></span>General Education</label>
+			</div>
 		</div>
 		<ul class="courses-list">
 			{% for id, name, teaching_relevant_term, url in instructors %}
@@ -92,17 +101,16 @@
 			{% endfor %}
 			{% for course in courses %}
 				<li class="course">
-					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>: {% if course['title_headline'] %}
-							{{ course['title_headline']|safe }}
-						 {% else %}
-							{{ course['title'] }}
-						 {% endif %}</a>
-					{{ '<span>Major</span>'|safe if course['student_major_hard_req'] }}
-					{{ '<span>Major Option</span>'|safe if course['student_major_option'] }}
-					{{ '<span>GE</span>'|safe if course['student_unsatisfied_ge'] }}
+					<div class="dots">
+						{{ '<span class="dot major"></span>'|safe if course['student_major_hard_req'] }}
+						{{ '<span class="dot major"></span>'|safe if course['student_major_option'] }}
+						{{ '<span class="dot ge"></span>'|safe if course['student_unsatisfied_ge'] }}
+					</div>
+					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>:&nbsp;{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}</a>
 					<div class="course-avg-grade">Average grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
 					<div class="course-info">
 						<span class="units">{{ course['units_frmt'] }} units</span>
+						<span class="dot"></span>
 						<span class="seats">
 							{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
 								{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] if course['total_max_enrollment'] }} open seats

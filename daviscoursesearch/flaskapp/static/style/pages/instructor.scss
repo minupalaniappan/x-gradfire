@@ -26,4 +26,14 @@
             border-bottom: 0px;
         }
     } // end .term
+
+    .course {
+        border-bottom: 0px;
+        padding-bottom: 0px;
+
+        .course-title {
+            color: $primary;
+            font-size: 14px;
+        }
+    }
 }

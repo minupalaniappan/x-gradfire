@@ -4,52 +4,88 @@
 {% include 'common/header.html' with context %}
 {% import 'common/forms.html' as forms %}
 
-<div>
-		<h1>Search UC Davis Classes</h1>
-		<p>See grade distributions and build your schedule around degree progress</p>
-		<form id="searchform" action="/search">
-			<div class = "searchterm">
-				 <input type="submit" value="" style="background: url(/static/imgs/search.png) no-repeat; background-size: contain; border: solid 0px #000000; ">
-		         <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
-			</div>
-		</form>
+<div class="home-wrapper">
+    <div class="container">
+        <header class="home-nav">
+            <div class="logo">
+                <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+                    <img src="{{ url_for('static', filename = 'imgs/logo_white.png') }}">
+                </a>
+            </div>
+            <div class="home-nav-right">
+                <a class="btn btn-white btn-inverted" href="/login">LOG IN</a>
+            </div>
+        </header>
+        <section class="home-center clearfix">
+            <div class="home-tips">
+                <h1>Make your college experience easier to manage.</h1>
+                <ul class="tips-list">
+                    <li class="tip">
+                        <h3><span>Track</span> your graduation progress</h3>
+                        <span class="tip-detail">Know your academic standing</span>
+                    </li>
+                    <li class="tip">
+                        <h3><span>Manage</span> your schedule</h3>
+                        <span class="tip-detail">Make the best use of your time</span>
+                    </li>
+                    <li class="tip">
+                        <h3><span>Connect</span> with other students</h3>
+                        <span class="tip-detail">Ask and share tips about classes</span>
+                    </li>
+                    <li class="tip">
+                        <h3><span>Get</span> course data for free</h3>
+                        <span class="tip-detail">Yes - we have grade distribution data!</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="home-signup-form">
+                <div class="inner">
+                    <h1>Sign Up</h1>
+                    <span class="signup-tip">It's always going to be free.</span>
+                    <form action="/signup" method="POST" id="signup">
+                        {% include 'common/errors.html' %}
+                        <div class="form-group">
+                            <input class="form-input" type="text" name="email" placeholder = "Email (example@ucdavis.edu)" />
+                        </div>
+                        <div class="form-group">
+                            <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
+                        </div>
+                        <div class="form-group">
+                            <label>I am a...</label>
+                            <div class="tab">
+                                <div id="IDstudentsTab" class ="onSelect">Students</div>
+                                <div id="IDteachersTab" class ="offSelect">Faculty and Staff</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class = "userhook student dplyes">
+                              {{ forms.majors_select(majors) }}
+                            </div>
+                        </div>
+                        <input type="hidden" name="userRole" value="student" id="userRole" />
+                        <div class="form_row">
+                          <button class="btn btn-secondary" type="submit">CREATE ACCOUNT <i class="fa fa-long-arrow-right"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
 </div>
-<div>
-  <form action="/signup" method="POST" id="signup">
-    {% include 'common/errors.html' %}
-    <p>Create account</p>
-    <div>
-      <div>
-        <input type="text" name="email" placeholder = "Enter your email (@ucdavis.edu)" />
-      </div>
+<section class="home-search">
+    <div class="container">
+        <h2>Try it out, search for a class!</h>
+        <form id="searchform" action="/search">
+            <div class = "searchterm">
+                 <input type="submit" value="" style="background: url(/static/imgs/search.png) no-repeat; background-size: contain; border: solid 0px #000000; ">
+                 <input tabindex="1" type="text" name="q" value = "{{ request.args.get('q', '') }}" id="query_input" class = "input-box-t2" placeholder = "Search classes or professors">
+            </div>
+        </form>
     </div>
-    <div>
-      <div>
-        <input type="password" name="password" placeholder = "Enter 8+ character password"/>
-      </div>
-    </div>
-    <div>
-      <div>
-        <input type="text" name="name" placeholder = "Enter your name"/>
-      </div>
-    </div>
-    <div class = "tab">
-      <div id = "IDstudentsTab" class = "onSelect">Students</div>
-      <div id = "IDteachersTab" class = "offSelect">Faculty and Staff</div>
-    </div>
-    <div class = "userhook student dplyes">
-      <p>Track your graduation progress</p>
-      {{ forms.majors_select(majors) }}
-    </div>
-    <div class = "userhook teacher dplno">
-      <p>Explore your department's grade and enrollment trends</p>
-      <p>Answer questions about classes</p>
-    </div>
-    <input type="hidden" name="userRole" value="student" id="userRole" />
-    <div class="form_row">
-      <input class="submit" type="submit" value="Create Account" />
-    </div>
-  </form>
+</section>
 <script type="application/ld+json">
 {
   "@context": "http://schema.org",

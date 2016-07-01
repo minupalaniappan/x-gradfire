@@ -1,0 +1,109 @@
+#page_index {
+    .home-wrapper {
+        background: $primary;
+        padding: 50px 0px;
+    }
+
+    .home-nav {
+        .logo {
+            display: inline-block;
+            width: 115px;
+        }
+
+        .home-nav-right {
+            float: right;
+        }
+
+        .btn {
+            font-size: 12px;
+            padding: 10px 20px;
+        }
+    }
+
+    .home-center {
+        color: #ffffff;
+        margin: 0 auto;
+        max-width: 1000px;
+        padding: 100px 0px;
+
+        &> div {
+            display: inline-block;
+            float: left;
+            width: 50%;
+        }
+
+        .home-tips {
+            h1 {
+                font-style: italic;
+                font-size: 32px;
+                font-weight: 400;
+                margin-bottom: 35px;
+            }
+
+            .tips-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .tip {
+                margin-bottom: 30px;
+
+                h3 {
+                    font-weight: 300;
+
+                    span {
+                        font-weight: 700;
+                    }
+                }
+
+                .tip-detail {
+                    color: #AADCFF;
+                    display: block;
+                    font-style: italic;
+                }
+            }
+        } // end .home-tips
+
+        .home-signup-form {
+            .inner {
+                padding-left: 50px;
+            }
+
+            h1 {
+                font-size: 32px;
+                font-weight: 400;
+            }
+
+            .signup-tip {
+                color: #AADCFF;
+                font-style: italic;
+            }
+
+            #signup {
+                margin-top: 30px;
+            }
+
+            .form-input {
+                border: 0px;
+            }
+
+            label {
+                color: #AADCFF;
+            }
+
+            .btn {
+                display: block;
+                font-size: 16px;
+                letter-spacing: 2px;
+                padding: 20px;
+                width: 100%;
+
+                i {
+                    font-size: 18px;
+                    margin-left: 5px;
+                }
+            }
+        } // end .home-signup-form
+    } // end .home-center
+}
