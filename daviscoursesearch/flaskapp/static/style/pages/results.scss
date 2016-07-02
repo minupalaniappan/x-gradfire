@@ -54,12 +54,8 @@
             top: 4px;
 
             .dot {
-                border-radius: 50px;
                 display: block;
-                height: 6px;
-                vertical-align: middle;
-                width: 6px;
-
+                
                 &.major {
                     background: $primary;
                     margin-bottom: 2px;

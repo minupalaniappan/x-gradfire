@@ -1,0 +1,36 @@
+#page_login {
+    background: $primary;
+    color: #ffffff;
+    padding: 150px 0px;
+
+    .logo {
+        margin-bottom: 25px;
+        width: 150px;
+    }
+
+    .container {
+        max-width: 400px;
+    }
+
+    h1 {
+        font-weight: 300;
+        margin-bottom: 20px;
+    }
+
+    a {
+        color: $super-light-blue;
+    }
+
+    .actions {
+        font-size: 12px;
+        font-style: italic;
+
+        #forgot_password {
+            float: right;
+        }
+    }
+
+    footer {
+        display: none;
+    }
+}

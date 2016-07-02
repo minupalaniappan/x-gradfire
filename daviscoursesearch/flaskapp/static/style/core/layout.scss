@@ -21,7 +21,15 @@ img {
 }
 
 #main {
-    padding: 65px 0px;
+    padding: 70px 0px;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
 }
 
 // helper classes
@@ -174,8 +182,8 @@ footer {
     text-align: center;
 
     a {
-        color: $gray;
-        padding: 0px 15px;
+        color: $light-gray;
+        margin: 0px 15px;
         text-decoration: none;
     }
 }

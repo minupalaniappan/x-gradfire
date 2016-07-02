@@ -667,7 +667,7 @@ a {
     color: #4A90E2; }
     a:hover:after {
       opacity: 0.8;
-      transform: translateY(3px); }
+      transform: translateY(2px); }
 
 body {
   background: #ffffff;
@@ -687,7 +687,13 @@ img {
   width: auto; }
 
 #main {
-  padding: 65px 0px; }
+  padding: 70px 0px; }
+
+html {
+  box-sizing: border-box; }
+
+*, *:before, *:after {
+  box-sizing: inherit; }
 
 .hidden {
   display: none; }
@@ -801,8 +807,8 @@ footer {
   padding: 10px 0px;
   text-align: center; }
   footer a {
-    color: #666666;
-    padding: 0px 15px;
+    color: #999999;
+    margin: 0px 15px;
     text-decoration: none; }
 
 .main-content {
@@ -816,12 +822,15 @@ input fields, form inputs
   .form-group label {
     display: block;
     margin-bottom: 5px; }
+  .form-group.checkbox label {
+    display: inline-block;
+    margin-bottom: 1px;
+    vertical-align: middle; }
 
 .form-input {
   background: #ffffff;
   border: 1px solid #e1e1e1;
   border-radius: 3px;
-  box-sizing: border-box;
   display: block;
   font-weight: 400;
   height: auto;
@@ -853,8 +862,12 @@ buttons
   border: 0px;
   border-radius: 3px;
   color: #ffffff;
+  display: inline-block;
+  font-size: 12px;
+  outline: none;
   padding: 10px 20px;
-  transition: background 0.25s, color 0.25s; }
+  transition: background 0.25s, color 0.25s;
+  vertical-align: middle; }
   .btn:after {
     display: none; }
   .btn:hover {
@@ -867,15 +880,73 @@ buttons
   .btn.btn-white {
     background: #ffffff;
     color: #333333; }
+  .btn.btn-gray {
+    background: #e1e1e1;
+    color: #999999; }
+    .btn.btn-gray:hover {
+      background: #d4d4d4;
+      color: #666666; }
   .btn.btn-secondary {
     background: #F8C032; }
-  .btn.btn-inverted.btn-white {
-    background: rgba(255, 255, 255, 0);
-    border: 1px solid #ffffff;
+    .btn.btn-secondary:hover {
+      background: #f7b819; }
+  .btn.btn-link {
+    background: none;
+    color: #999999; }
+  .btn.btn-icon {
+    font-size: 16px;
+    line-height: 14px; }
+  .btn.btn-light-blue {
+    background: #B9C7D7;
     color: #ffffff; }
-    .btn.btn-inverted.btn-white:hover {
-      background: white;
-      color: #333333; }
+    .btn.btn-light-blue:hover {
+      background: #a9bace; }
+  .btn.btn-inverted {
+    background: rgba(140, 151, 164, 0);
+    border: 1px solid #8c97a4;
+    color: #8c97a4; }
+    .btn.btn-inverted:hover {
+      background: #8c97a4;
+      color: #ffffff; }
+    .btn.btn-inverted.btn-white {
+      background: rgba(255, 255, 255, 0);
+      border: 1px solid #ffffff;
+      color: #ffffff; }
+      .btn.btn-inverted.btn-white:hover {
+        background: white;
+        color: #333333; }
+    .btn.btn-inverted.btn-gray {
+      background: rgba(225, 225, 225, 0);
+      border: 1px solid #e1e1e1;
+      color: #999999; }
+      .btn.btn-inverted.btn-gray:hover {
+        background: #e1e1e1;
+        color: #333333; }
+  .btn.btn-small {
+    font-size: 10px;
+    padding: 8px 15px; }
+
+/*
+tip
+*/
+.tip {
+  background: #F8C032;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 12px;
+  font-style: italic;
+  margin-bottom: 30px;
+  padding: 10px 15px;
+  position: relative;
+  text-align: center; }
+  .tip p {
+    margin: 0; }
+  .tip .close-tip {
+    cursor: pointer;
+    font-style: normal;
+    position: absolute;
+    right: 15px;
+    top: 12px; }
 
 /*
 dropdown
@@ -950,6 +1021,14 @@ page header
 /*
 course listing
 */
+.dot {
+  background: #e1e1e1;
+  border-radius: 50px;
+  display: inline-block;
+  height: 6px;
+  vertical-align: middle;
+  width: 6px; }
+
 .courses-list {
   list-style: none;
   margin: 0;
@@ -1001,18 +1080,101 @@ course listing
       width: 4px; }
 
 /*
+questions & answers
+*/
+.questions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0; }
+
+.question {
+  border-bottom: 1px solid #e1e1e1;
+  list-style: none;
+  margin-bottom: 25px;
+  padding-bottom: 25px; }
+  .question .question-notes {
+    color: #999999;
+    font-size: 12px; }
+    .question .question-notes span {
+      display: inline-block; }
+    .question .question-notes .course-taken {
+      float: right;
+      font-style: italic; }
+    .question .question-notes .dot {
+      margin: 0px 3px 0px 6px; }
+  .question .question-title span {
+    display: block;
+    font-size: 18px;
+    margin: 4px 0px 15px 0px; }
+  .question .btn-save {
+    float: right; }
+    .question .btn-save.saved {
+      color: #F8C032; }
+  .question:last-child {
+    border-bottom: 0px;
+    margin-bottom: 0px; }
+  .question.open .question-actions .btn {
+    vertical-align: top; }
+  .question.open .btn-reply {
+    background: #fafafa;
+    border: 1px solid #e1e1e1;
+    border-bottom-color: #fafafa;
+    border-radius: 3px 3px 0px 0px;
+    color: #999999;
+    padding-bottom: 12px;
+    position: relative;
+    z-index: 2; }
+  .question.open .question-reply {
+    background: #fafafa;
+    border: 1px solid #e1e1e1;
+    border-radius: 0px 3px 3px 3px;
+    padding: 15px;
+    position: relative;
+    top: -1px;
+    z-index: 1; }
+    .question.open .question-reply textarea {
+      height: 225px;
+      resize: none; }
+    .question.open .question-reply .reply-actions {
+      margin-top: 15px;
+      text-align: right; }
+
+.answer .answer-user {
+  display: table;
+  margin-bottom: 10px;
+  width: 100%; }
+  .answer .answer-user .user-image {
+    background: #e1e1e1;
+    border-radius: 50%;
+    display: table-cell;
+    height: 30px;
+    width: 30px;
+    vertical-align: middle; }
+  .answer .answer-user .user-info {
+    display: table-cell;
+    font-size: 12px;
+    padding-left: 10px;
+    vertical-align: middle; }
+    .answer .answer-user .user-info .major {
+      font-style: italic; }
+    .answer .answer-user .user-info .time {
+      color: #999999;
+      display: block;
+      font-style: italic; }
+.answer .answer-post {
+  color: #666666; }
+
+/*
 page with sidebar
 */
 .main-inner {
   display: table;
   height: 100%;
   width: 100%; }
-
-sidebar,
-.main-content {
-  display: table-cell;
-  height: 100%;
-  vertical-align: top; }
+  .main-inner .main-inner-col {
+    display: table-cell;
+    height: 100%;
+    vertical-align: top; }
 
 sidebar {
   padding-right: 15px;
@@ -1112,7 +1274,9 @@ sidebar {
     width: 100%; }
     #page_index .home-center .home-signup-form .btn i {
       font-size: 18px;
-      margin-left: 5px; }
+      margin-left: 5px;
+      -webkit-animation-name: animateArrow;
+      animation-name: animateArrow; }
   #page_index .home-center .home-signup-form .tab div {
     background: #ffffff;
     color: #999999;
@@ -1138,10 +1302,21 @@ sidebar {
   padding: 50px 0px; }
   #page_index .home-search .container {
     margin: 0 auto;
-    max-width: 600px; }
+    max-width: 665px; }
   #page_index .home-search h3 {
     font-weight: 400;
     margin-bottom: 10px; }
+  #page_index .home-search .form-input {
+    border-radius: 3px 0px 0px 3px;
+    display: inline-block;
+    vertical-align: middle;
+    width: 480px; }
+  #page_index .home-search .btn.btn-primary {
+    border-radius: 0px 3px 3px 0px;
+    display: inline-block;
+    margin-left: -4px;
+    padding: 16px 30px;
+    vertical-align: middle; }
 
 #page_results .results-title {
   border-bottom: 1px solid #e1e1e1;
@@ -1178,11 +1353,7 @@ sidebar {
   position: absolute;
   top: 4px; }
   #page_results .course .dots .dot {
-    border-radius: 50px;
-    display: block;
-    height: 6px;
-    vertical-align: middle;
-    width: 6px; }
+    display: block; }
     #page_results .course .dots .dot.major {
       background: #4A90E2;
       margin-bottom: 2px; }
@@ -1211,6 +1382,32 @@ sidebar {
   #page_instructor .course .course-title {
     color: #4A90E2;
     font-size: 14px; }
+
+#page_login {
+  background: #4A90E2;
+  color: #ffffff;
+  padding: 150px 0px; }
+  #page_login .logo {
+    margin-bottom: 25px;
+    width: 150px; }
+  #page_login .container {
+    max-width: 400px; }
+  #page_login h1 {
+    font-weight: 300;
+    margin-bottom: 20px; }
+  #page_login a {
+    color: #AADCFF; }
+  #page_login .actions {
+    font-size: 12px;
+    font-style: italic; }
+    #page_login .actions #forgot_password {
+      float: right; }
+  #page_login footer {
+    display: none; }
+
+#page_user_settings #user_settings_content {
+  margin: 0 auto;
+  max-width: 500px; }
 
 #page_schedule .download-schedule {
   left: 0;
@@ -1260,5 +1457,19 @@ sidebar {
         position: absolute;
         right: 0;
         top: 0; }
+
+#page_feed .main-inner > div {
+  display: inline-block;
+  float: left; }
+#page_feed .page-header .page-title {
+  display: inline-block; }
+#page_feed .page-header .btn-small {
+  float: right; }
+#page_feed .feed-left {
+  padding-right: 20px;
+  width: 65%; }
+#page_feed .feed-right {
+  padding-left: 20px;
+  width: 35%; }
 
 /*# sourceMappingURL=all.css.map */

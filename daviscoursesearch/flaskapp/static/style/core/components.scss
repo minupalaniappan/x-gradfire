@@ -10,13 +10,20 @@ input fields, form inputs
         display: block;
         margin-bottom: 5px;
     }
+
+    &.checkbox {
+        label {
+            display: inline-block;
+            margin-bottom: 1px;
+            vertical-align: middle;
+        }
+    }
 }
 
 .form-input {
     background: #ffffff;
     border: 1px solid $super-light-gray;
     border-radius: 3px;
-    box-sizing: border-box;
     display: block;
     font-weight: 400;
     height: auto;
@@ -59,8 +66,12 @@ buttons
     border: 0px;
     border-radius: 3px;
     color: #ffffff;
+    display: inline-block;
+    font-size: 12px;
+    outline: none;
     padding: 10px 20px;
     transition: background 0.25s, color 0.25s;
+    vertical-align: middle;
 
     &:after {
         display: none;
@@ -84,11 +95,53 @@ buttons
         color: $default;
     }
 
+    &.btn-gray {
+        background: $super-light-gray;
+        color: $light-gray;
+
+        &:hover {
+            background: darken($super-light-gray, 5%);
+            color: $gray;
+        }
+    }
+
     &.btn-secondary {
         background: $secondary;
+
+        &:hover {
+            background: darken($secondary, 5%);
+        }
+    }
+
+    &.btn-link {
+        background: none;
+        color: $light-gray;
+    }
+
+    &.btn-icon {
+        font-size: 16px;
+        line-height: 14px;
+    }
+
+    &.btn-light-blue {
+        background: $light-blue;
+        color: #ffffff;
+
+        &:hover {
+            background: darken($light-blue, 5%);
+        }
     }
 
     &.btn-inverted {
+        background: rgba(140,151,164,0);
+        border: 1px solid #8c97a4;
+        color: #8c97a4;
+
+        &:hover {
+            background: rgba(140,151,164,1);
+            color: #ffffff;
+        }
+
         &.btn-white {
             background: rgba(255,255,255,0);
             border: 1px solid #ffffff;
@@ -99,8 +152,51 @@ buttons
                 color: $default;
             }
         }
+
+        &.btn-gray {
+            background: rgba(225,225,225,0);
+            border: 1px solid $super-light-gray;
+            color: $light-gray;
+
+            &:hover {
+                background: rgba(225,225,225,1);
+                color: $default;
+            }
+        }
+    } // end .btn-inverted
+
+    &.btn-small {
+        font-size: 10px;
+        padding: 8px 15px;
     }
 } // end .btn
+
+/*
+tip
+*/
+.tip {
+    background: $secondary;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 30px;
+    padding: 10px 15px;
+    position: relative;
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+
+    .close-tip {
+        cursor: pointer;
+        font-style: normal;
+        position: absolute;
+        right: 15px;
+        top: 12px;
+    }
+}
 
 /*
 dropdown
@@ -200,6 +296,15 @@ page header
 course listing
 */
 
+.dot {
+    background: $super-light-gray;
+    border-radius: 50px;
+    display: inline-block;
+    height: 6px;
+    vertical-align: middle;
+    width: 6px;
+}
+
 .courses-list {
     list-style: none;
     margin: 0;
@@ -276,19 +381,149 @@ course listing
 } // end .course
 
 /*
+questions & answers
+*/
+.questions-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.question {
+    border-bottom: 1px solid $super-light-gray;
+    list-style: none;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+
+    .question-notes {
+        color: $light-gray;
+        font-size: 12px;
+
+        span {
+            display: inline-block;
+        }
+
+        .course-taken {
+            float: right;
+            font-style: italic;
+        }
+
+        .dot {
+            margin: 0px 3px 0px 6px;
+        }
+    }
+
+    .question-title {
+        span {
+            display: block;
+            font-size: 18px;
+            margin: 4px 0px 15px 0px;
+        }
+    }
+
+    .btn-save {
+        float: right;
+
+        &.saved {
+            color: $secondary;
+        }
+    }
+
+    &:last-child {
+        border-bottom: 0px;
+        margin-bottom: 0px;
+    }
+
+    // user is replying to question
+    &.open {
+        .question-actions .btn {
+            vertical-align: top;
+        }
+
+        .btn-reply {
+            background: #fafafa;
+            border: 1px solid $super-light-gray;
+            border-bottom-color: #fafafa;
+            border-radius: 3px 3px 0px 0px;
+            color: $light-gray;
+            padding-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .question-reply {
+            background: #fafafa;
+            border: 1px solid $super-light-gray;
+            border-radius: 0px 3px 3px 3px;
+            padding: 15px;
+            position: relative;
+            top: -1px;
+            z-index: 1;
+
+            textarea {
+                height: 225px;
+                resize: none;
+            }
+
+            .reply-actions {
+                margin-top: 15px;
+                text-align: right;
+            }
+        }
+    }
+} // end .question
+
+.answer {
+    .answer-user {
+        display: table;
+        margin-bottom: 10px;
+        width: 100%;
+
+        .user-image {
+            background: $super-light-gray;
+            border-radius: 50%;
+            display: table-cell;
+            height: 30px;
+            width: 30px;
+            vertical-align: middle;
+        }
+
+        .user-info {
+            display: table-cell;
+            font-size: 12px;
+            padding-left: 10px;
+            vertical-align: middle;
+
+            .major {
+                font-style: italic;
+            }
+
+            .time {
+                color: $light-gray;
+                display: block;
+                font-style: italic;
+            }
+        }
+    } // end .answer-user
+
+    .answer-post {
+        color: $gray;
+    }
+} // end .answer
+
+/*
 page with sidebar
 */
 .main-inner {
     display: table;
     height: 100%;
     width: 100%;
-}
 
-sidebar,
-.main-content {
-    display: table-cell;
-    height: 100%;
-    vertical-align: top;
+    .main-inner-col {
+        display: table-cell;
+        height: 100%;
+        vertical-align: top;
+    }
 }
 
 sidebar {
@@ -343,5 +578,5 @@ sidebar {
             background: $super-light-gray;
             border-radius: 3px;
         }
-    }
+    } // end .nav
 } // end sidebar

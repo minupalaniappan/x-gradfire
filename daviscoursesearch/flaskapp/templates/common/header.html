@@ -30,7 +30,7 @@
   </script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
-    {% if page != "index" %}
+    {% if page != "index" and page != "login" %}
       <header class="navbar">
         <div class="container">
             <div class="logo">
@@ -62,13 +62,13 @@
                     <a href="{{ schedule_endpoint }}"><p>Schedule</p></a>
                     <div id = "schedule_container">
                         <div class = "arrow-up"></div>
-                            <div class = "dropdown" id = "schedule_dropdown">
-                              <div class = "wrapper-block">
-                                <div class = "inner-wrapper-block">
-                                  <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter">0</span><span class = "lengthText"> added classes</span>
-                                </div>
-                              </div>
+                        <div class = "dropdown" id = "schedule_dropdown">
+                          <div class = "wrapper-block">
+                            <div class = "inner-wrapper-block">
+                              <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter">0</span><span class = "lengthText"> added classes</span>
                             </div>
+                          </div>
+                        </div>
                     </div>
                   </div>
                   <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p >Settings</p></a>
@@ -76,19 +76,22 @@
                   #}
                   <ul>
                     <li>
-                      <a href="">Feed</a>
+                      <a href="/feed">Feed</a>
                     </li>
                     <li>
                       <a href="{{ schedule_endpoint }}">Schedule</a>
                     </li>
                     <li class="dropdown">
-                      <a href="">Andy</a>
+                      <a href="/profile">Andy</a>
                       <ul class="dropdown-menu">
                         <li>
-                          <a href="/profile">My Profile</a>
+                          <a href="/profile">Profile</a>
                         </li>
                         <li>
-                          <a href="">Settings</a>
+                          <a href="/profile">My Q&amp;As</a>
+                        </li>
+                        <li>
+                          <a href="/preferences">Settings</a>
                         </li>
                         <li>
                           <a href="/logout" id="logout_header">Log Out</a>

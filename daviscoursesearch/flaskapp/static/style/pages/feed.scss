@@ -1,0 +1,26 @@
+#page_feed {
+    .main-inner > div {
+        display: inline-block;
+        float: left;
+    }
+
+    .page-header {
+        .page-title {
+            display: inline-block;
+        }
+
+        .btn-small {
+            float: right;
+        }
+    }
+
+    .feed-left {
+        padding-right: 20px;
+        width: 65%;
+    }
+
+    .feed-right {
+        padding-left: 20px;
+        width: 35%;
+    }
+}

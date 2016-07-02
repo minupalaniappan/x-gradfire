@@ -11,7 +11,7 @@
 {% endmacro %}
 
 <section class="main-inner">
-	<sidebar>
+	<sidebar class="main-inner-col">
 		<nav>
 			<ul class="nav sort-by">
 				<label>Sort by</label>
@@ -82,7 +82,7 @@
 			</ul>
 		</nav>
 	</sidebar>
-	<section class="main-content results-listing">
+	<section class="main-content results-listing main-inner-col">
 		<div class="results-title">
 			{% if instructors %}
 				<p id = "instructor_total">{{ instructors | length }} instructors</p>

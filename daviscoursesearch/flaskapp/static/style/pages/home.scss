@@ -58,7 +58,7 @@
                 }
 
                 .tip-detail {
-                    color: $light-blue;
+                    color: $super-light-blue;
                     display: block;
                     font-style: italic;
                 }
@@ -76,7 +76,7 @@
             }
 
             .signup-tip {
-                color: $light-blue;
+                color: $super-light-blue;
                 font-style: italic;
             }
 
@@ -89,7 +89,7 @@
             }
 
             label {
-                color: $light-blue;
+                color: $super-light-blue;
             }
 
             .btn {
@@ -102,6 +102,8 @@
                 i {
                     font-size: 18px;
                     margin-left: 5px;
+                    -webkit-animation-name: animateArrow;
+                    animation-name: animateArrow;
                 }
             }
 
@@ -129,7 +131,7 @@
             } // end .tab
 
             #add_major {
-                color: $light-blue;
+                color: $super-light-blue;
                 cursor: pointer;
                 display: block;
                 font-size: 12px;
@@ -145,12 +147,27 @@
 
         .container {
             margin: 0 auto;
-            max-width: 600px;
+            max-width: 665px;
         }
 
         h3 {
             font-weight: 400;
             margin-bottom: 10px;
         }
-    }
+
+        .form-input {
+            border-radius: 3px 0px 0px 3px;
+            display: inline-block;
+            vertical-align: middle;
+            width: 480px;
+        }
+
+        .btn.btn-primary {
+            border-radius: 0px 3px 3px 0px;
+            display: inline-block;
+            margin-left: -4px;
+            padding: 16px 30px;
+            vertical-align: middle;
+        }
+    } // end .home-search
 }

@@ -2,34 +2,32 @@
 {% set page = 'login' %}
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'common/header.html' %}
-<div>
-  {% if request.args['verified'] == 1 %}
-      <section id="confirmation">Verified</section>
-  {% endif %}
-  <form action="/login" method="POST" id="main_form">
-    <p>Log in</p>
 
-    {% include 'common/errors.html' %}
-    <p>Don't have an account yet? <a href="/signup?ref=login">Sign up</a></p>
-    <div class="form_row">
-      <label for="email"></label>
-      <input type="text" name="email" placeholder="Enter your email"/>
+<div class="container">
+    {% if request.args['verified'] == 1 %}
+        <section id="confirmation">Verified</section>
+    {% endif %}
+    <h1>Log In</h1>
+    <form action="/login" method="POST" id="main_form">
+        {% include 'common/errors.html' %}
+        <div class="form-group">
+            <input class="form-input" type="text" name="email" placeholder="Email (example@school.edu)"/>
+        </div>
+        <div class="form-group">
+            <input class="form-input" type="password" name="password" placeholder="Password"/>
+        </div>
+        <div class="form-group checkbox">
+            <input type="checkbox" id="remember_me" name="remember_me" checked />
+            <label for="remember_me">Keep me logged in</label>
+        </div>
+        <div class="form-group">
+            <input type="submit" class="btn btn-secondary" value="Log In">
+        </div>
+    </form>
+    <div class="actions">
+        <a href="/"><i class="fa fa-long-arrow-left"></i> Back home</a>
+        <a href="/send_password_reset" id="forgot_password">Forgot your password?</a>
     </div>
-    <div class="form_row">
-      <label for="password"></label>
-      <input type="password" name="password" placeholder = "Password"/>
-    </div>
-    <div>
-      <div>
-         <input type="checkbox" name="remember_me" checked />
-         <label for="remember_me">Keep me logged in</label>
-         <a href="/send_password_reset" id="forgot_password">Forgot password</a>
-      </div>
-    </div>
-    <div>
-      <input type="submit" class = "submit" value = "Login"/>
-    </div>
-
-  </form>
 </div>
+
 {% include 'common/footer.html' %}
