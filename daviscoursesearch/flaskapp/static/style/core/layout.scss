@@ -55,6 +55,8 @@ navbar
 .navbar {
     border-bottom: 1px solid $ultra-light-gray;
     box-shadow: 0px 1px 3px rgba(225,225,225,0.5);
+    position: relative;
+    z-index: 99;
 
     .container > div {
         vertical-align: middle;
@@ -94,7 +96,7 @@ navbar
                 color: $light-gray;
                 display: block;
                 padding: 20px 20px 19px 20px;
-                
+
                 &:after {
                     margin-left: 25px;
                     transform: translateY(0px);
@@ -125,14 +127,24 @@ navbar
             }
         } // li
 
-        // custom css for dropdown menu in navbar
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
         .dropdown-menu {
             background: $default;
             border-radius: 3px;
             box-shadow: 0px 2px 2px rgba(0,0,0,0.2);
             display: block;
+            float: left;
             left: 50%;
+            list-style: none;
             margin-left: -75px;
+            min-width: 150px;
+            opacity: 0;
+            padding: 8px 0px;
+            position: absolute;
             top: 100%;
             @include transition(opacity 0.5s, transform 0.5s, visibility 0s linear 0.5s);
             transform: translateY(15px);
@@ -154,6 +166,8 @@ navbar
             li {
                 a {
                     color: $super-light-gray;
+                    display: block;
+                    padding: 4px 10px;
 
                     &:hover {
                         color: #ffffff;
@@ -167,7 +181,6 @@ navbar
             transform: translateY(0px);
             transition-delay: 0s;
             visibility: visible;
-            z-index: 1;
         }
     } // end .nav-right
 } // end .navbar
@@ -191,3 +204,85 @@ footer {
 .main-content {
     padding-left: 15px;
 }
+
+/*
+page with 2 columns
+*/
+.main-inner {
+    display: table;
+    height: 100%;
+    width: 100%;
+
+    .main-inner-col {
+        display: table-cell;
+        height: 100%;
+        position: relative;
+        vertical-align: top;
+
+        &:first-child {
+            padding-right: 20px;
+        }
+
+        &:last-child {
+            padding-left: 20px;
+        }
+    }
+}
+
+/*
+sidebar
+*/
+sidebar {
+    padding-right: 15px;
+    width: 250px;
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav {
+        margin-bottom: 30px;
+
+        label {
+            border-bottom: 1px solid $super-light-gray;
+            display: block;
+            font-weight: 700;
+            line-height: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+        }
+
+        a {
+            color: $default;
+
+            &:after {
+                display: none;
+            }
+        }
+
+        li,
+        .specficTermWrapper,
+        .currentTerm {
+            padding: 8px 0px;
+
+            input[type="checkbox"] {
+                margin-right: 4px;
+                position: relative;
+                top: -1px;
+            }
+        }
+
+        .specficTermWrapper,
+        .currentTerm,
+        &.sort-by li {
+            padding: 8px;
+        }
+
+        .currentTerm {
+            background: $super-light-gray;
+            border-radius: 3px;
+        }
+    } // end .nav
+} // end sidebar

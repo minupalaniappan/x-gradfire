@@ -1,1 +1,103 @@
+#page_course {
+    .course-left {
+        border-right: 1px solid #e1e1e1;
+        padding-right: 30px;
+        width: 65%;
+    }
 
+    .course-right {
+        padding-left: 30px;
+        width: 35%;
+    }
+
+    .course-main {
+        border-bottom: 1px solid $super-light-gray;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+
+        .course-number {
+            color: $primary;
+            font-weight: 400;
+        }
+
+        .course-title {
+            color: $primary-dark;
+            font-weight: 700;
+            margin-bottom: 0px;
+        }
+
+        .course-tip {
+            color: $light-gray;
+            display: block;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .btn {
+            position: absolute;
+            right: 30px;
+            top: 5px;
+        }
+    } // end .course-main
+
+    .page-header {
+        margin-bottom: 15px;
+    }
+
+    .course-info {
+        border-bottom: 1px solid $super-light-gray;
+        margin-bottom: 30px;
+
+        .course-terms {
+            span {
+                color: $light-gray;
+            }
+
+            .current-term {
+                color: $default;
+            }
+        }
+
+        .course-seats {
+            .seats-available {
+                font-weight: 700;
+            }
+        }
+
+        .course-fulfillments {
+            span {
+                display: block;
+            }
+        }
+    } // end .course-info
+
+    .related-courses {
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+    }
+
+    .course-questions {
+        .ask-question-wrapper {
+            background: $ultra-light-gray;
+            border-radius: 3px;
+            color: $gray;
+            padding: 15px;
+            text-align: center;
+
+            span {
+                margin-right: 5px;
+            }
+        }
+
+        .questions-list {
+            margin-top: 30px;
+        }
+    } // end .course-questions
+}

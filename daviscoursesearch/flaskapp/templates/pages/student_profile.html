@@ -2,45 +2,204 @@
 {% set page = 'profile' %}
 {% set header_scripts = ['lib/chart.min.js','lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
 {% include 'common/header.html' %}
-  {% macro questionCard (question) %}
-    <div class = "questionCard" cardID = "{{ question['questionId'] }}">
-      <div class = "questionMetaData">
-        <p>{{ question['subject'] }} {{ question['number'] }}</p>
-      </div>
-      <div class = "questionContent">
-        <p>{{ question['questionText'] }}</p>
-      </div>
-      <div class = "questionResponse">
-        {% set questionPlaceholder = 'Answer this question' if user_meta['verified'] else 'Verify your email to answer.' %}
-          <input {{ 'disabled' if not user_meta['verified'] }} name="profileCardResponse" class = "questionResponseText" placeholder = "{{ questionPlaceholder }}" />
 
-        <button cardID = "{{ question['questionId'] }}" class = "questionSend">Submit</button>
-      </div>
-    </div>
-  {% endmacro %}
-  <section class="profile-top">
-    <div class="top-left">
+{% macro questionCard (question) %}
+<div class = "questionCard" cardID = "{{ question['questionId'] }}">
+  <div class = "questionMetaData">
+    <p>{{ question['subject'] }} {{ question['number'] }}</p>
+  </div>
+  <div class = "questionContent">
+    <p>{{ question['questionText'] }}</p>
+  </div>
+  <div class = "questionResponse">
+    {% set questionPlaceholder = 'Answer this question' if user_meta['verified'] else 'Verify your email to answer.' %}
+      <input {{ 'disabled' if not user_meta['verified'] }} name="profileCardResponse" class = "questionResponseText" placeholder = "{{ questionPlaceholder }}" />
+
+    <button cardID = "{{ question['questionId'] }}" class = "questionSend">Submit</button>
+  </div>
+</div>
+{% endmacro %}
+
+<section class="main-inner clearfix profile-top">
+    <div class="top-left main-inner-col">
         <section class="page-header">
             <h3 class="page-title">My Profile</h3>
+            {# if not progress_up_to_date #}
+            <div class="page-header-right transcript-info">
+                <span>transcript last updated: 6/20/16</span>
+                <a class="btn btn-light-blue btn-small" href="/settings">UPDATE TRANSCRIPT</a>
+            </div>
+            {# endif #}
         </section>
         <div class="profile-info">
             <ul>
+                <li>{{ user_meta['name'] }}</li>
+                <li>{{ user_meta['email'] }}</li>
+                <li><strong>180</strong>/200 units completed</li>
+                <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
             </ul>
         </div>
     </div>
-    <div class="top-right">
+    <div class="top-right main-inner-col">
         <section class="page-header">
             <h3 class="page-title">Engagement</h3>
+            <div class="page-header-right">
+                <a class="btn btn-small btn-light-blue" href="#">VIEW QUESTIONS &amp; ANSWERS</a>
+            </div>
         </section>
+        <div class="profile-engagement">
+            <ul>
+                <li>
+                    <strong>980</strong><span>views</span>
+                </li>
+                <li>
+                    <strong>1.3k</strong><span>words</span>
+                </li>
+                <li>
+                    <strong>150</strong><span>votes</span>
+                </li>
+                <li>
+                    <strong>7</strong><span>questions</span>
+                </li>
+                <li>
+                    <strong>10</strong><span>answers</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="main-inner clearfix profile-bottom">
+    <div class="bottom-left main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">Academic Progress</h3>
+        </section>
+        <div class="progress-list">
+            <ul>
+                <label>Major(s)</label>
+                <li>
+                    <span>Design</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="major1_progress" style="width:65%;">
+                            <span class="progress-percentage" id="major1_progress_percentage">65%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+            </ul>
+            <ul>
+                <label>Core Literacies</label>
+                <li>
+                    <span>Social Sciences</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl1_progress" style="width:80%;">
+                            <span class="progress-percentage" id="cl1_progress_percentage">80%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+                <li>
+                    <span>Science &amp; Engineering</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl2_progress" style="width:35%;">
+                            <span class="progress-percentage" id="cl2_progress_percentage">35%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+                <li>
+                    <span>Arts &amp; Humanities</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl3_progress" style="width:90%;">
+                            <span class="progress-percentage" id="cl3_progress_percentage">90%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+            </ul>
+            <ul>
+                <label>Topical Breadth</label>
+                <li>
+                    <span>Writing Experience</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl1_progress" style="width:100%;">
+                            <span class="progress-percentage" id="cl1_progress_percentage">100%</span>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <span>Science &amp; Engineering</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl2_progress" style="width:35%;">
+                            <span class="progress-percentage" id="cl2_progress_percentage">35%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+                <li>
+                    <span>Arts &amp; Humanities</span>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="cl3_progress" style="width:90%;">
+                            <span class="progress-percentage" id="cl3_progress_percentage">90%</span>
+                        </div>
+                    </div>
+                    <a href="/search?q=design">find classes</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="bottom-right main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">Courses Taken</h3>
+            <div class="page-header-right">
+                <div class="dropdown-wrapper">
+                    <div class="dropdown-select">
+                        <div class="dropdown-select-text dropdown-small">
+                            <span class="dropdown-select-value">Filter</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                        </div>
+                        <select>
+                            <option value="">--</option>
+                            <option value="">Design</option>
+                            <option value="">Social Sciences</option>
+                            <option value="">Science &amp; Engineering</option>
+                            <option value="">Arts &amp; Humanities</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="term-list">
+            <div class="term">
+                <h4 class="term-title">Spring Quarter 2016</h4>
+                <div class="courses-list">
+                    <li class="course">
+                        <p class="course-professor">Melissa Chandon</p>
+                        <a class="course-title" href="#">
+                            <span>DES 015</span>: Form and Color
+                        </a>
+                        <div class="course-action">
+                            <a class="btn btn-small btn-gray" href="#">GIVE ADVICE</a>
+                            <span class="questions-count">11 unanswered questions</span>
+                        </div>
+                        <p class="course-category">Design</p>
+                    </li>
+                    <li class="course">
+                        <p class="course-professor">Melissa Chandon</p>
+                        <a class="course-title" href="#">
+                            <span>DES 015</span>: Form and Color
+                        </a>
+                        <div class="course-action">
+                            <a class="btn btn-small btn-gray" href="#">GIVE ADVICE</a>
+                            <span class="questions-count">11 unanswered questions</span>
+                        </div>
+                        <p class="course-category">Design</p>
+                    </li>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
   <section>
     <div>
-      <div>
-        <p>{{ user_meta['name'] }}</p>
-        <p>{{ user_meta['email'] }}</p>
-        <p >This a good estimation of your graduation progress. Consult your advisor for the official word.</p>
-      </div>
       <div class = "verification_block">
           {% if not user_meta['verified'] and not request.args['resent_verification'] %}
             <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
@@ -51,11 +210,6 @@
           {% endif %}
       </div>
     </div>
-    {% if not progress_up_to_date %}
-      <div id = 'uploadTranscript'>
-        <a href = '/preferences'><button>Update Transcript</button></a>
-      </div>
-    {% endif %}
   </section>
   <section id = "answerQuestions">
 

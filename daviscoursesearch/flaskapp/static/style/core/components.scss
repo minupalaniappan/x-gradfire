@@ -5,6 +5,7 @@ input fields, form inputs
 */
 .form-group {
     margin-bottom: 20px;
+    position: relative;
 
     label {
         display: block;
@@ -36,6 +37,29 @@ input fields, form inputs
         padding: 8px 15px;
     }
 } // end .form-input
+
+// selecting major dropdown
+#major_row {
+    #add_major {
+        color: $light-gray;
+        cursor: pointer;
+        display: block;
+        font-size: 12px;
+        margin-top: 5px;
+        text-align: right;
+        text-decoration: none;
+    }
+
+    .remove-major {
+        color: lighten($light-gray, 15%);
+        cursor: pointer;
+        margin-top: -7px;
+        position: absolute;
+        right: -20px;
+        top: 50%;
+        width: 15px;
+    }
+}
 
 // input with icon
 .input-wi {
@@ -198,64 +222,32 @@ tip
     }
 }
 
-/*
-dropdown
-*/
-.dropdown {
-    background: $ultra-light-gray;
-    border: 1px solid $super-light-gray;
-    border-radius: 3px;
-    display: inline-block;
-    font-size: 12px;
-    padding: 7px 10px;
-    position: relative;
-
-    a {
-        color: $gray;
-
-        &:after {
-            display: none;
-        }
-
-        i {
-            margin-left: 10px;
-        }
-    }
-}
-
-.dropdown-menu {
-    display: none;
-    float: left;
-    list-style: none;
-    left: 0;
-    min-width: 150px;
-    opacity: 0;
-    padding: 8px 0px;
-    position: absolute;
-    top: 100%;
-
-    li {
-        a {
-            display: block;
-            padding: 4px 10px;
-        }
-    }
-} // end .dropdown-menu
-
 .dropdown-select {
     position: relative;
 
     .dropdown-select-text {
-        background: #ffffff;
+        background: $ultra-light-gray;
+        border: 1px solid $super-light-gray;
         border-radius: 3px;
         color: $light-gray;
-        padding: 15px 20px;
+        font-size: 12px;
+        padding: 15px 30px 15px 20px;
+        position: relative;
 
         .dropdown-select-arrow {
-            font-size: 12px;
+            font-size: 10px;
             position: absolute;
             right: 20px;
-            top: 18px;
+            top: 17px;
+        }
+
+        &.dropdown-small {
+            padding: 7px 30px 7px 10px;
+
+            .dropdown-select-arrow {
+                right: 10px;
+                top: 9px;
+            }
         }
     }
 
@@ -284,11 +276,21 @@ page header
 
     .page-title {
         color: $default;
+        display: inline-block;
         margin: 0 0 5px 0;
     }
 
     p {
         margin-top: 0px;
+    }
+
+    .page-header-right {
+        float: right;
+        text-align: right;
+
+        .btn {
+            text-align: center;
+        }
     }
 }
 
@@ -305,6 +307,30 @@ course listing
     width: 6px;
 }
 
+.term {
+    border-bottom: 1px solid $super-light-gray;
+    margin-bottom: 35px;
+    padding-bottom: 35px;
+
+    &:last-child {
+        margin-bottom: 0px;
+    }
+
+    .term-title {
+        font-weight: 400;
+        margin-bottom: 25px;
+
+        span {
+            color: $light-gray;
+            font-size: 12px;
+        }
+    }
+
+    &:last-child  {
+        border-bottom: 0px;
+    }
+} // end .term
+
 .courses-list {
     list-style: none;
     margin: 0;
@@ -320,7 +346,14 @@ course listing
     position: relative;
 
     &:last-child {
+        border-bottom: 0px;
         margin-bottom: 0px;
+    }
+
+    .course-professor {
+        color: $light-gray;
+        font-size: 12px;
+        margin-bottom: 5px;
     }
 
     .course-title {
@@ -335,6 +368,28 @@ course listing
         &:hover {
             color: $primary;
         }
+    }
+
+    .course-action {
+        position: absolute;
+        right: 0px;
+        text-align: right;
+        top: 20px;
+
+        .questions-count {
+            color: $light-gray;
+            display: block;
+            font-size: 10px;
+            font-style: italic;
+        }
+
+        .btn {
+            text-align: center;
+        }
+    }
+
+    .course-category {
+        margin-bottom: 0px;
     }
 
     .course-prereqs {
@@ -510,73 +565,3 @@ questions & answers
         color: $gray;
     }
 } // end .answer
-
-/*
-page with sidebar
-*/
-.main-inner {
-    display: table;
-    height: 100%;
-    width: 100%;
-
-    .main-inner-col {
-        display: table-cell;
-        height: 100%;
-        vertical-align: top;
-    }
-}
-
-sidebar {
-    padding-right: 15px;
-    width: 250px;
-
-    ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .nav {
-        margin-bottom: 30px;
-
-        label {
-            border-bottom: 1px solid $super-light-gray;
-            display: block;
-            font-weight: 700;
-            line-height: 20px;
-            margin-bottom: 10px;
-            padding-bottom: 5px;
-        }
-
-        a {
-            color: $default;
-
-            &:after {
-                display: none;
-            }
-        }
-
-        li,
-        .specficTermWrapper,
-        .currentTerm {
-            padding: 8px 0px;
-
-            input[type="checkbox"] {
-                margin-right: 4px;
-                position: relative;
-                top: -1px;
-            }
-        }
-
-        .specficTermWrapper,
-        .currentTerm,
-        &.sort-by li {
-            padding: 8px;
-        }
-
-        .currentTerm {
-            background: $super-light-gray;
-            border-radius: 3px;
-        }
-    } // end .nav
-} // end sidebar

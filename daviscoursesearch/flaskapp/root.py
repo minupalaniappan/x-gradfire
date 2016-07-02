@@ -255,12 +255,12 @@ def establish_user_session(user_id, response, remember_me=False):
             expires=0)
     return response
 
-@app.route('/preferences', methods=['GET'])
+@app.route('/settings', methods=['GET'])
 @auth_required
 def preferences_form():
     return render_template('pages/user_settings.html', **template_context(), majors=majors_by_id())
 
-@app.route('/preferences', methods=['POST'])
+@app.route('/settings', methods=['POST'])
 @auth_required
 def handle_preferences():
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}

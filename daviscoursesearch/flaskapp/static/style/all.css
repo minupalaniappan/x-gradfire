@@ -720,7 +720,9 @@ navbar
 */
 .navbar {
   border-bottom: 1px solid #f5f5f5;
-  box-shadow: 0px 1px 3px rgba(225, 225, 225, 0.5); }
+  box-shadow: 0px 1px 3px rgba(225, 225, 225, 0.5);
+  position: relative;
+  z-index: 99; }
   .navbar .container > div {
     vertical-align: middle; }
   .navbar .logo {
@@ -763,13 +765,22 @@ navbar
         background: none;
         border: 0px;
         padding: 0px; }
+    .navbar .nav-right .dropdown {
+      display: inline-block;
+      position: relative; }
     .navbar .nav-right .dropdown-menu {
       background: #333333;
       border-radius: 3px;
       box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
       display: block;
+      float: left;
       left: 50%;
+      list-style: none;
       margin-left: -75px;
+      min-width: 150px;
+      opacity: 0;
+      padding: 8px 0px;
+      position: absolute;
       top: 100%;
       -webkit-transition: opacity 0.5s, transform 0.5s, visibility 0s linear 0.5s;
       -o-transition: opacity 0.5s, transform 0.5s, visibility 0s linear 0.5s;
@@ -788,15 +799,16 @@ navbar
         top: -7px;
         width: 0; }
       .navbar .nav-right .dropdown-menu li a {
-        color: #e1e1e1; }
+        color: #e1e1e1;
+        display: block;
+        padding: 4px 10px; }
         .navbar .nav-right .dropdown-menu li a:hover {
           color: #ffffff; }
     .navbar .nav-right .dropdown:hover .dropdown-menu {
       opacity: 1;
       transform: translateY(0px);
       transition-delay: 0s;
-      visibility: visible;
-      z-index: 1; }
+      visibility: visible; }
 
 /*
 footer
@@ -815,10 +827,68 @@ footer {
   padding-left: 15px; }
 
 /*
+page with 2 columns
+*/
+.main-inner {
+  display: table;
+  height: 100%;
+  width: 100%; }
+  .main-inner .main-inner-col {
+    display: table-cell;
+    height: 100%;
+    position: relative;
+    vertical-align: top; }
+    .main-inner .main-inner-col:first-child {
+      padding-right: 20px; }
+    .main-inner .main-inner-col:last-child {
+      padding-left: 20px; }
+
+/*
+sidebar
+*/
+sidebar {
+  padding-right: 15px;
+  width: 250px; }
+  sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0; }
+  sidebar .nav {
+    margin-bottom: 30px; }
+    sidebar .nav label {
+      border-bottom: 1px solid #e1e1e1;
+      display: block;
+      font-weight: 700;
+      line-height: 20px;
+      margin-bottom: 10px;
+      padding-bottom: 5px; }
+    sidebar .nav a {
+      color: #333333; }
+      sidebar .nav a:after {
+        display: none; }
+    sidebar .nav li,
+    sidebar .nav .specficTermWrapper,
+    sidebar .nav .currentTerm {
+      padding: 8px 0px; }
+      sidebar .nav li input[type="checkbox"],
+      sidebar .nav .specficTermWrapper input[type="checkbox"],
+      sidebar .nav .currentTerm input[type="checkbox"] {
+        margin-right: 4px;
+        position: relative;
+        top: -1px; }
+    sidebar .nav .specficTermWrapper,
+    sidebar .nav .currentTerm, sidebar .nav.sort-by li {
+      padding: 8px; }
+    sidebar .nav .currentTerm {
+      background: #e1e1e1;
+      border-radius: 3px; }
+
+/*
 input fields, form inputs
 */
 .form-group {
-  margin-bottom: 20px; }
+  margin-bottom: 20px;
+  position: relative; }
   .form-group label {
     display: block;
     margin-bottom: 5px; }
@@ -840,6 +910,23 @@ input fields, form inputs
   .form-input.input-small {
     font-size: 12px;
     padding: 8px 15px; }
+
+#major_row #add_major {
+  color: #999999;
+  cursor: pointer;
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: right;
+  text-decoration: none; }
+#major_row .remove-major {
+  color: #bfbfbf;
+  cursor: pointer;
+  margin-top: -7px;
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 15px; }
 
 .input-wi {
   position: relative; }
@@ -948,50 +1035,26 @@ tip
     right: 15px;
     top: 12px; }
 
-/*
-dropdown
-*/
-.dropdown {
-  background: #f5f5f5;
-  border: 1px solid #e1e1e1;
-  border-radius: 3px;
-  display: inline-block;
-  font-size: 12px;
-  padding: 7px 10px;
-  position: relative; }
-  .dropdown a {
-    color: #666666; }
-    .dropdown a:after {
-      display: none; }
-    .dropdown a i {
-      margin-left: 10px; }
-
-.dropdown-menu {
-  display: none;
-  float: left;
-  list-style: none;
-  left: 0;
-  min-width: 150px;
-  opacity: 0;
-  padding: 8px 0px;
-  position: absolute;
-  top: 100%; }
-  .dropdown-menu li a {
-    display: block;
-    padding: 4px 10px; }
-
 .dropdown-select {
   position: relative; }
   .dropdown-select .dropdown-select-text {
-    background: #ffffff;
+    background: #f5f5f5;
+    border: 1px solid #e1e1e1;
     border-radius: 3px;
     color: #999999;
-    padding: 15px 20px; }
+    font-size: 12px;
+    padding: 15px 30px 15px 20px;
+    position: relative; }
     .dropdown-select .dropdown-select-text .dropdown-select-arrow {
-      font-size: 12px;
+      font-size: 10px;
       position: absolute;
       right: 20px;
-      top: 18px; }
+      top: 17px; }
+    .dropdown-select .dropdown-select-text.dropdown-small {
+      padding: 7px 30px 7px 10px; }
+      .dropdown-select .dropdown-select-text.dropdown-small .dropdown-select-arrow {
+        right: 10px;
+        top: 9px; }
   .dropdown-select select {
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -1014,9 +1077,15 @@ page header
   position: relative; }
   .page-header .page-title {
     color: #333333;
+    display: inline-block;
     margin: 0 0 5px 0; }
   .page-header p {
     margin-top: 0px; }
+  .page-header .page-header-right {
+    float: right;
+    text-align: right; }
+    .page-header .page-header-right .btn {
+      text-align: center; }
 
 /*
 course listing
@@ -1028,6 +1097,21 @@ course listing
   height: 6px;
   vertical-align: middle;
   width: 6px; }
+
+.term {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 35px;
+  padding-bottom: 35px; }
+  .term:last-child {
+    margin-bottom: 0px; }
+  .term .term-title {
+    font-weight: 400;
+    margin-bottom: 25px; }
+    .term .term-title span {
+      color: #999999;
+      font-size: 12px; }
+  .term:last-child {
+    border-bottom: 0px; }
 
 .courses-list {
   list-style: none;
@@ -1042,7 +1126,12 @@ course listing
   padding-bottom: 25px;
   position: relative; }
   .course:last-child {
+    border-bottom: 0px;
     margin-bottom: 0px; }
+  .course .course-professor {
+    color: #999999;
+    font-size: 12px;
+    margin-bottom: 5px; }
   .course .course-title {
     color: #333333;
     font-size: 18px;
@@ -1051,6 +1140,20 @@ course listing
       font-weight: 700; }
     .course .course-title:hover {
       color: #4A90E2; }
+  .course .course-action {
+    position: absolute;
+    right: 0px;
+    text-align: right;
+    top: 20px; }
+    .course .course-action .questions-count {
+      color: #999999;
+      display: block;
+      font-size: 10px;
+      font-style: italic; }
+    .course .course-action .btn {
+      text-align: center; }
+  .course .course-category {
+    margin-bottom: 0px; }
   .course .course-prereqs {
     color: #999999;
     font-style: italic;
@@ -1164,55 +1267,6 @@ questions & answers
 .answer .answer-post {
   color: #666666; }
 
-/*
-page with sidebar
-*/
-.main-inner {
-  display: table;
-  height: 100%;
-  width: 100%; }
-  .main-inner .main-inner-col {
-    display: table-cell;
-    height: 100%;
-    vertical-align: top; }
-
-sidebar {
-  padding-right: 15px;
-  width: 250px; }
-  sidebar ul {
-    list-style: none;
-    margin: 0;
-    padding: 0; }
-  sidebar .nav {
-    margin-bottom: 30px; }
-    sidebar .nav label {
-      border-bottom: 1px solid #e1e1e1;
-      display: block;
-      font-weight: 700;
-      line-height: 20px;
-      margin-bottom: 10px;
-      padding-bottom: 5px; }
-    sidebar .nav a {
-      color: #333333; }
-      sidebar .nav a:after {
-        display: none; }
-    sidebar .nav li,
-    sidebar .nav .specficTermWrapper,
-    sidebar .nav .currentTerm {
-      padding: 8px 0px; }
-      sidebar .nav li input[type="checkbox"],
-      sidebar .nav .specficTermWrapper input[type="checkbox"],
-      sidebar .nav .currentTerm input[type="checkbox"] {
-        margin-right: 4px;
-        position: relative;
-        top: -1px; }
-    sidebar .nav .specficTermWrapper,
-    sidebar .nav .currentTerm, sidebar .nav.sort-by li {
-      padding: 8px; }
-    sidebar .nav .currentTerm {
-      background: #e1e1e1;
-      border-radius: 3px; }
-
 #page_index .home-wrapper {
   background: #4A90E2;
   padding: 50px 0px; }
@@ -1290,14 +1344,9 @@ sidebar {
       border-radius: 3px 0px 0px 3px; }
     #page_index .home-center .home-signup-form .tab div:last-child {
       border-radius: 0px 3px 3px 0px; }
-  #page_index .home-center .home-signup-form #add_major {
-    color: #AADCFF;
-    cursor: pointer;
-    display: block;
-    font-size: 12px;
-    margin-top: 5px;
-    text-align: right;
-    text-decoration: none; }
+  #page_index .home-center .home-signup-form #add_major,
+  #page_index .home-center .home-signup-form .remove-major {
+    color: #AADCFF; }
 #page_index .home-search {
   padding: 50px 0px; }
   #page_index .home-search .container {
@@ -1360,28 +1409,155 @@ sidebar {
     #page_results .course .dots .dot.ge {
       background: #F8C032; }
 
+#page_course .course-left {
+  border-right: 1px solid #e1e1e1;
+  padding-right: 30px;
+  width: 65%; }
+#page_course .course-right {
+  padding-left: 30px;
+  width: 35%; }
+#page_course .course-main {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 15px;
+  padding-bottom: 15px; }
+  #page_course .course-main .course-number {
+    color: #4A90E2;
+    font-weight: 400; }
+  #page_course .course-main .course-title {
+    color: #8C97A4;
+    font-weight: 700;
+    margin-bottom: 0px; }
+  #page_course .course-main .course-tip {
+    color: #999999;
+    display: block;
+    font-size: 12px;
+    font-style: italic; }
+  #page_course .course-main .btn {
+    position: absolute;
+    right: 30px;
+    top: 5px; }
+#page_course .page-header {
+  margin-bottom: 15px; }
+#page_course .course-info {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 30px; }
+  #page_course .course-info .course-terms span {
+    color: #999999; }
+  #page_course .course-info .course-terms .current-term {
+    color: #333333; }
+  #page_course .course-info .course-seats .seats-available {
+    font-weight: 700; }
+  #page_course .course-info .course-fulfillments span {
+    display: block; }
+#page_course .related-courses ul {
+  list-style: none;
+  margin: 0;
+  padding: 0; }
+#page_course .related-courses li {
+  margin-bottom: 10px; }
+#page_course .course-questions .ask-question-wrapper {
+  background: #f5f5f5;
+  border-radius: 3px;
+  color: #666666;
+  padding: 15px;
+  text-align: center; }
+  #page_course .course-questions .ask-question-wrapper span {
+    margin-right: 5px; }
+#page_course .course-questions .questions-list {
+  margin-top: 30px; }
+
 #page_instructor #main > #instructor_content {
   max-width: 600px; }
-#page_instructor .term {
-  border-bottom: 1px solid #e1e1e1;
-  margin-bottom: 35px;
-  padding-bottom: 35px; }
-  #page_instructor .term:last-child {
-    margin-bottom: 0px; }
-  #page_instructor .term .term-title {
-    font-weight: 400;
-    margin-bottom: 25px; }
-    #page_instructor .term .term-title span {
-      color: #999999;
-      font-size: 12px; }
-  #page_instructor .term:last-child {
-    border-bottom: 0px; }
 #page_instructor .course {
   border-bottom: 0px;
   padding-bottom: 0px; }
   #page_instructor .course .course-title {
     color: #4A90E2;
     font-size: 14px; }
+
+#page_profile .top-left,
+#page_profile .top-right {
+  width: 50%; }
+#page_profile .bottom-left {
+  width: 35%; }
+#page_profile .bottom-right {
+  width: 65%; }
+#page_profile .profile-top {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 30px;
+  padding-bottom: 30px; }
+#page_profile .top-left .transcript-info span {
+  color: #999999;
+  display: block;
+  font-size: 12px;
+  font-style: italic; }
+#page_profile #main ul {
+  margin: 0;
+  list-style: none;
+  padding: 0; }
+#page_profile .profile-info li {
+  margin-bottom: 5px; }
+#page_profile .profile-engagement ul {
+  display: inline-block;
+  vertical-align: middle; }
+#page_profile .profile-engagement li {
+  display: inline-block;
+  margin: 0px 30px 15px 0px;
+  text-align: center; }
+  #page_profile .profile-engagement li strong {
+    display: block;
+    font-size: 20px; }
+  #page_profile .profile-engagement li span {
+    font-size: 12px; }
+#page_profile .profile-engagement .btn {
+  margin-bottom: 15px; }
+#page_profile .progress-list ul {
+  margin-bottom: 30px; }
+#page_profile .progress-list ul > label {
+  border-bottom: 1px solid #e1e1e1;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  padding-bottom: 10px; }
+#page_profile .progress-list li {
+  margin-bottom: 10px;
+  padding-bottom: 19px;
+  position: relative; }
+#page_profile .progress-list li > span {
+  color: #999999;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px; }
+#page_profile .progress-list li a {
+  bottom: 0px;
+  color: #999999;
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 4px;
+  position: absolute;
+  right: 0; }
+  #page_profile .progress-list li a:after {
+    display: none; }
+#page_profile .progress-list .progress-bar-wrapper {
+  background: #f5f5f5;
+  border-radius: 50px;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.15) inset;
+  height: 16px;
+  width: 100%; }
+  #page_profile .progress-list .progress-bar-wrapper .progress-bar {
+    background: #8BC0FF;
+    border-radius: 50px;
+    height: 100%; }
+    #page_profile .progress-list .progress-bar-wrapper .progress-bar .progress-percentage {
+      color: #ffffff;
+      float: right;
+      font-size: 10px;
+      margin: 2px 10px 0px 0px; }
+#page_profile .term-list .term .term-title {
+  border-bottom: 1px solid #e1e1e1;
+  padding-bottom: 7px; }
 
 #page_login {
   background: #4A90E2;
@@ -1405,9 +1581,16 @@ sidebar {
   #page_login footer {
     display: none; }
 
-#page_user_settings #user_settings_content {
-  margin: 0 auto;
-  max-width: 500px; }
+#page_user_settings .settings-left,
+#page_user_settings .settings-right {
+  width: 50%; }
+#page_user_settings .dropdown-select .dropdown-select-text {
+  background: #f5f5f5;
+  border: 1px solid #e1e1e1; }
+#page_user_settings #transcript_upload {
+  height: 200px;
+  max-height: 500px;
+  resize: vertical; }
 
 #page_schedule .download-schedule {
   left: 0;
@@ -1461,15 +1644,9 @@ sidebar {
 #page_feed .main-inner > div {
   display: inline-block;
   float: left; }
-#page_feed .page-header .page-title {
-  display: inline-block; }
-#page_feed .page-header .btn-small {
-  float: right; }
 #page_feed .feed-left {
-  padding-right: 20px;
   width: 65%; }
 #page_feed .feed-right {
-  padding-left: 20px;
   width: 35%; }
 
 /*# sourceMappingURL=all.css.map */

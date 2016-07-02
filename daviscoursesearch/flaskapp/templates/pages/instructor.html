@@ -8,7 +8,7 @@
 	<h3 class="page-title">{{ instructor['name'] }}</h3>
 	<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
 </section>
-<section class="quarters-list">
+<section class="term-list">
 	{% for term, courses in courses_by_term %}
 		{% set term_year = term[0] %}
 		{% set term_month = term[1] %}

@@ -65,19 +65,16 @@
         <a class="btn btn-primary" href="/api/schedule_ics/{{ schedule_term[0] }}/{{ schedule_term[1] }}">Download Schedule</a>
     </div>
     <div class="dropdown-wrapper">
-        <div class="dropdown">
-            <a>Fall 2016<i class="fa fa-caret-down"></i></a>
-            <ul class="dropdown-menu">
-                <li>
-                  <a href="/profile">My Profile</a>
-                </li>
-                <li>
-                  <a href="">Settings</a>
-                </li>
-                <li>
-                  <a href="/logout" id="logout_header">Log Out</a>
-                </li>
-              </ul>
+        <div class="dropdown-select">
+            <div class="dropdown-select-text dropdown-small">
+                <span class="dropdown-select-value">Fall 2016</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+            </div>
+            <select>
+                <option value="">Fall 2016</option>
+                <option value="">Summer Session 2</option>
+                <option value="">Summer Session 1</option>
+                <option value="">Spring 2016</option>
+            </select>
         </div>
     </div>
 </section>

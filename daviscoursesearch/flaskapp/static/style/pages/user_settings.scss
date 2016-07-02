@@ -1,6 +1,19 @@
 #page_user_settings {
-    #user_settings_content {
-        margin: 0 auto;
-        max-width: 500px;
+    .settings-left,
+    .settings-right {
+        width: 50%;
+    }
+
+    .dropdown-select {
+        .dropdown-select-text {
+            background: $ultra-light-gray;
+            border: 1px solid $super-light-gray;
+        }
+    }
+
+    #transcript_upload {
+        height: 200px;
+        max-height: 500px;
+        resize: vertical;
     }
 }

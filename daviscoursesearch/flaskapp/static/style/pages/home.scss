@@ -130,14 +130,9 @@
                 }
             } // end .tab
 
-            #add_major {
+            #add_major,
+            .remove-major {
                 color: $super-light-blue;
-                cursor: pointer;
-                display: block;
-                font-size: 12px;
-                margin-top: 5px;
-                text-align: right;
-                text-decoration: none;
             }
         } // end .home-signup-form
     } // end .home-center

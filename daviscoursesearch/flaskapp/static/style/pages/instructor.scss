@@ -2,31 +2,7 @@
     #main > #instructor_content {
         max-width: 600px;
     }
-
-    .term {
-        border-bottom: 1px solid $super-light-gray;
-        margin-bottom: 35px;
-        padding-bottom: 35px;
-
-        &:last-child {
-            margin-bottom: 0px;
-        }
-
-        .term-title {
-            font-weight: 400;
-            margin-bottom: 25px;
-
-            span {
-                color: $light-gray;
-                font-size: 12px;
-            }
-        }
-
-        &:last-child  {
-            border-bottom: 0px;
-        }
-    } // end .term
-
+    
     .course {
         border-bottom: 0px;
         padding-bottom: 0px;
