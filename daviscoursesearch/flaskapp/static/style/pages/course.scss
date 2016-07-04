@@ -100,4 +100,73 @@
             margin-top: 30px;
         }
     } // end .course-questions
+
+    .modal .modal-body {
+        .filter {
+            display: inline-block;
+            margin-right: 15px;
+
+            &:last-child {
+                margin-right: 0px;
+            }
+        }
+
+        .course-section {
+            border-bottom: 1px solid $super-light-gray;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            position: relative;
+
+            &:last-child {
+                border-bottom: 0px;
+            }
+
+            .btn {
+                position: absolute;
+                right: 0;
+                top: 0;
+            }
+        }
+
+        .course-section-inner {
+            .courseNum {
+                margin-bottom: 5px;
+            }
+
+            .section-info {
+                color: $gray;
+                font-size: 12px;
+                margin-bottom: 15px;
+
+                span {
+                    vertical-align: middle;
+                }
+
+                .dot {
+                    background: $light-gray;
+                    height: 4px;
+                    margin: 0px 4px 0px 8px;
+                    width: 4px;
+                }
+            }
+        } // end .course-section
+
+        .meeting {
+            color: $gray;
+            display: inline-block;
+            margin-right: 30px;
+
+            &:last-child {
+                margin-right: 0px;
+            }
+
+            .type {
+                margin-bottom: 10px;
+            }
+
+            p {
+                margin-bottom: 4px;
+            }
+        }
+    } // end .modal .modal-body
 }

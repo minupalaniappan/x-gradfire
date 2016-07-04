@@ -1267,6 +1267,40 @@ questions & answers
 .answer .answer-post {
   color: #666666; }
 
+/*
+modal
+*/
+.modal .modal-dialog {
+  max-width: 800px;
+  width: 100%; }
+.modal .modal-header {
+  border-bottom: 0px;
+  padding: 25px 35px; }
+  .modal .modal-header h3 {
+    border-bottom: 1px solid #e1e1e1;
+    font-weight: 400;
+    padding-bottom: 15px; }
+    .modal .modal-header h3 span {
+      font-weight: 700; }
+  .modal .modal-header .close {
+    -webkit-appearance: none;
+    appearance: none;
+    background: none;
+    border: 0px;
+    color: #666666;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 20px;
+    position: absolute;
+    right: 25px;
+    top: 25px; }
+.modal .modal-content {
+  border: 0px;
+  border-radius: 3px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.25); }
+.modal .modal-body {
+  padding: 0px 35px 15px 35px; }
+
 #page_index .home-wrapper {
   background: #4A90E2;
   padding: 50px 0px; }
@@ -1465,6 +1499,45 @@ questions & answers
     margin-right: 5px; }
 #page_course .course-questions .questions-list {
   margin-top: 30px; }
+#page_course .modal .modal-body .filter {
+  display: inline-block;
+  margin-right: 15px; }
+  #page_course .modal .modal-body .filter:last-child {
+    margin-right: 0px; }
+#page_course .modal .modal-body .course-section {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 25px;
+  padding-bottom: 25px;
+  position: relative; }
+  #page_course .modal .modal-body .course-section:last-child {
+    border-bottom: 0px; }
+  #page_course .modal .modal-body .course-section .btn {
+    position: absolute;
+    right: 0;
+    top: 0; }
+#page_course .modal .modal-body .course-section-inner .courseNum {
+  margin-bottom: 5px; }
+#page_course .modal .modal-body .course-section-inner .section-info {
+  color: #666666;
+  font-size: 12px;
+  margin-bottom: 15px; }
+  #page_course .modal .modal-body .course-section-inner .section-info span {
+    vertical-align: middle; }
+  #page_course .modal .modal-body .course-section-inner .section-info .dot {
+    background: #999999;
+    height: 4px;
+    margin: 0px 4px 0px 8px;
+    width: 4px; }
+#page_course .modal .modal-body .meeting {
+  color: #666666;
+  display: inline-block;
+  margin-right: 30px; }
+  #page_course .modal .modal-body .meeting:last-child {
+    margin-right: 0px; }
+  #page_course .modal .modal-body .meeting .type {
+    margin-bottom: 10px; }
+  #page_course .modal .modal-body .meeting p {
+    margin-bottom: 4px; }
 
 #page_instructor #main > #instructor_content {
   max-width: 600px; }

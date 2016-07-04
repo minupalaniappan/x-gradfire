@@ -2,40 +2,35 @@
 {% set header_scripts = ['lib/moment.min.js', 'lib/chart.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js', 'loader.js', 'lib/bootstrap.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
+
 {% macro sectionList(section) %}
-  <div>
-    <div class = "metaData">
-      <p class = "courseNum" crn = "{{ section['crn'] }}">{{ section['section'] }}</p>
-      <div class = "tableMeta">
-        <p class = "instructor">Instructor: {{ section['instructor'] }}</p>
-        <p class = "seats" seats = "{{ section['available_seats'] }}">Seats: {{ section['available_seats'] ~ ' of ' ~ section['max_enrollment']}}</p>
-        <p class = "waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: {{ section['waitlist_length'] }}</p>
-        <p class="crn">CRN: {{ section['crn'] }}</p>
-      </div>
+    <div class="course-section-inner metaData">
+        <h4 class="courseNum" crn="{{ section['crn'] }}">{{ section['section'] }}</h4>
+        <div class="section-info tableMeta">
+            <span class="instructor">Instructor: <strong>{{ section['instructor'] }}</strong></span><span class="dot"></span>
+            <span class="seats" seats = "{{ section['available_seats'] }}">Seats: <strong>{{ section['available_seats'] ~ ' of ' ~ section['max_enrollment']}}</strong></span><span class="dot"></span>
+            <span class="waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: <strong>{{ section['waitlist_length'] }}</strong></span><span class="dot"></span>
+            <span class="crn">CRN: <strong>{{ section['crn'] }}</strong></span>
+        </div>
     </div>
-    <div class = "btnContainer">
-      <button class = "courseBtn" id="addBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}"  event = "false">Add</button>
+    <div class="meeting-types meetingWrapper">
+        {#<div id="meetingClone" style="display: none">
+          {{ event({}) }}
+        </div>#}
+        {% for meeting in section['meetings_sorted_time'] %}
+            {{ event(meeting) }}
+        {% endfor %}
     </div>
-  </div>
-  <div class = "meetingWrapper">
-    <div id = "meetingClone" style = "display: none">
-      {{ event({}) }}
-    </div>
-    {% for meeting in section['meetings_sorted_time'] %}
-      <div>
-        {{ event(meeting) }}
-      </div>
-    {% endfor %}
-  </div>
+    <button class="courseBtn btn btn-small btn-dark-blue" id="addBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}"  event="false">ADD</button>
 {% endmacro %}
 
 {% macro event(meet) %}
-  <div class = "meetingContainer">
-    <p class = "type">{{ meet['prettyType'] }}</p>
-    <p class = "location">{{ meet['location'] }}</p>
-    <div class ="timeAndDay">
-      <p class = "timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
-      <p class = "days">{{ meet['days']|join(', ') }}</p>
+  <div class="meeting meetingContainer">
+    <h5 class="type">{{ meet['prettyType'] }}</h5>
+    <p class="location">{{ meet['location'] }}</p>
+    <div class="timeAndDay">
+      <p class="timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
+      <p class="days">{{ meet['days']|join(', ') }}</p>
     </div>
   </div>
 {% endmacro %}
@@ -230,48 +225,61 @@
 
 
 <div id="sModal" class="modal fade" role="dialog" tabindex='-1'>
-  <div class="modal-dialog">
-    <!-- Modal content-->
-    <div class="modal-content">
-      <div>
-        <p>Sections</p>
-        <button type="button" class="close" data-dismiss="modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div>
-          <div>
-            <div>
-              <p>Filter by teacher</p>
-              <select id = "teachers">
-                <option>All</option>
-                {% for instructor in course['instructors'] %}
-                  <option>{{ instructor['name'] }}</option>
-                {% endfor %}
-              </select>
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><span>{{ course['subject'] ~ ' ' ~ course['number'] }}</span> Sections</h3>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
             </div>
-            <div>
-              <p>Sort</p>
-              <select id = "sorts">
-                <option value = "seatsAvailable">Seats Available</option>
-                <option value = "sectionNumber">Section Number</option>
-              </select>
+            <div class="modal-body">
+                <div classs="filters">
+                    <div class="filter form-group">
+                        <label>Filter by professor</label>
+                        <div class="dropdown-wrapper">
+                            <div class="dropdown-select">
+                                <div class="dropdown-select-text dropdown-small">
+                                    <span class="dropdown-select-value">All</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                                </div>
+                                <select id="teachers">
+                                    <option>All</option>
+                                    {% for instructor in course['instructors'] %}
+                                        <option>{{ instructor['name'] }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter form-group">
+                        <label>Sort</label>
+                        <div class="dropdown-wrapper">
+                            <div class="dropdown-select">
+                                <div class="dropdown-select-text dropdown-small">
+                                    <span class="dropdown-select-value">Seats Available</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                                </div>
+                                <select id="sorts">
+                                    <option value = "seatsAvailable">Seats Available</option>
+                                    <option value = "sectionNumber">Section Number</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {#<div class="sectionContainer clone">
+                    {{ sectionList({}) }}
+                </div>#}
+                <div id="sectionList">
+                    {% for sec in course['sections'] %}
+                        <div class="course-section">
+                            {{ sectionList(sec) }}
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
-          </div>
         </div>
-        <div class = "sectionContainer clone">
-          {{ sectionList({}) }}
-        </div>
-        <div id = "sectionList">
-          {% for sec in course['sections'] %}
-            <div class = "sectionContainer">
-              {{ sectionList(sec) }}
-            </div>
-          {% endfor %}
-        </div>
-      </div>
     </div>
-  </div>
 </div>
+
 <div id = "distribution">
   {% if course['grades'] %}
     <div>
