@@ -263,4 +263,30 @@ export function _init() {
   initQuestionCards();
   showMajorProgress();
   showGeProgress();
+
+  /* Example driver for testing questions/answers */
+  for (var i = 0; i < window.QUESTIONS.length; i++) {
+    var question = QUESTIONS[i];
+    var props = {
+      subject: question['subject'],
+      number: question['number'],
+      content: question['questionText'],
+      initialVoteCount: 0,
+      IMG: "",
+      contributor: "Discourse",
+      userid: 920401,
+      role: "student",
+      timestamp: "3:25",
+      type: "question",
+      voted: false,
+      votable: false,
+      qid: question['questionId'], //question id
+      initialCommentCount: 0, //current comment list
+      userAnswered: false,
+      answers: "",
+      withComments: false
+    }
+    var renderedQuestion = <common.Question {...props}/>;
+    ReactDOM.render(renderedQuestion, document.getElementById("test"));
+  }
 }

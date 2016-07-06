@@ -16,12 +16,11 @@ var onTermChange = function(e) {
 }
 
 export function _init() {
+  console.log("sortSelect");
   var filter_checkboxes = document.getElementsByClassName('filter_checkbox');
   for(var i = 0; i < filter_checkboxes.length; i++) {
     filter_checkboxes[i].addEventListener('change', onFilterChange);
   }
-
-  var sortSelect = document.getElementById('sortSelect');
   sortSelect.addEventListener('change', function(e) {
     var attr = sortSelect.value;
     common.refreshWithNewParam('sort', attr);
