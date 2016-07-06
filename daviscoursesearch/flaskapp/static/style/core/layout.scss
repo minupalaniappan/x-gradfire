@@ -265,7 +265,7 @@ sidebar {
         li,
         .specficTermWrapper,
         .currentTerm {
-            padding: 8px 0px;
+            padding: 8px;
 
             input[type="checkbox"] {
                 margin-right: 4px;
@@ -274,10 +274,8 @@ sidebar {
             }
         }
 
-        .specficTermWrapper,
-        .currentTerm,
-        &.sort-by li {
-            padding: 8px;
+        li.active {
+            background: $super-light-gray;
         }
 
         .currentTerm {

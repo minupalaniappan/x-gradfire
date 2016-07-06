@@ -621,7 +621,7 @@ def profile():
             course_url_for_section=course_url_for_section,
             ge_category_minimums=const.CAT_MINIMUMS)
     else:
-        return render_template('employee_profile.html', **context)
+        return render_template('teacher_profile.html', **context)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
@@ -710,3 +710,7 @@ def privacy():
 @app.route('/feed')
 def feed():
     return render_template('feed.html', **template_context())
+
+@app.route('/profile/qa')
+def userQA():
+    return render_template('pages/user_qa.html', **template_context())

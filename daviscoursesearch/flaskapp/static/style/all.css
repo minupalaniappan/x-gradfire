@@ -869,16 +869,15 @@ sidebar {
     sidebar .nav li,
     sidebar .nav .specficTermWrapper,
     sidebar .nav .currentTerm {
-      padding: 8px 0px; }
+      padding: 8px; }
       sidebar .nav li input[type="checkbox"],
       sidebar .nav .specficTermWrapper input[type="checkbox"],
       sidebar .nav .currentTerm input[type="checkbox"] {
         margin-right: 4px;
         position: relative;
         top: -1px; }
-    sidebar .nav .specficTermWrapper,
-    sidebar .nav .currentTerm, sidebar .nav.sort-by li {
-      padding: 8px; }
+    sidebar .nav li.active {
+      background: #e1e1e1; }
     sidebar .nav .currentTerm {
       background: #e1e1e1;
       border-radius: 3px; }
