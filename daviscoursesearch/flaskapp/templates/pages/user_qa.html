@@ -1,0 +1,92 @@
+{% set page = 'user-qa' %}
+
+{% include 'common/header.html' %}
+
+<section class="main-inner clearfix">
+    <sidebar class="main-inner-col">
+        <nav>
+            <ul class="nav show">
+                <label>Show</label>
+                <li class="active">
+                    <a>All</a>
+                </li>
+                <li>
+                    <a>My Questions</a>
+                </li>
+                <li>
+                    <a>Saved Questions</a>
+                </li>
+                <li>
+                    <a>My Answers</a>
+                </li>
+            </ul>
+            <ul class="nav sort-by">
+                <label>Sort by</label>
+                <li class="active">
+                    <a>Most Recent</a>
+                </li>
+                <li>
+                    <a>Most Voted</a>
+                </li>
+                <li>
+                    <a>Most Answers</a>
+                </li>
+            </ul>
+            <ul class="nav courses">
+                <label>Courses</label>
+                <li class="active">
+                    <a>All Courses</a>
+                </li>
+                <li>
+                    <a>DES 115</a>
+                </li>
+                <li>
+                    <a>DES 49</a>
+                </li>
+            </ul>
+        </nav>
+    </sidebar>
+    <section class="main-content user-qa-list main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">My Questions &amp; Answers</h3>
+        </section>
+        <div class="listings">
+            <ul class="questions-list answers-list">
+                <li class="question answer">
+                    <div class="question-notes">
+                        <span class="course-code">ECS 60</span><span class="dot"></span>
+                        <span class="time">1 hr</span><span class="dot"></span>
+                        <span class="time">3 Answers</span><span class="dot"></span>
+                        <span class="time">3 Votes</span>
+                    </div>
+                    <div class="question-title">
+                        <span>What advice do you have for this class?</span>
+                    </div>
+                    <div class="question-actions">
+                        <button class="btn btn-primary btn-reply" type="button">VIEW ANSWERS</button>
+                        <button class="btn btn-light-blue" type="button">REPLY</button>
+                    </div>
+                </li>
+                <li class="question answer">
+                    <div class="question-notes">
+                        <span class="course-code">ECS 60</span><span class="dot"></span>
+                        <span class="time">Jun 1</span><span class="dot"></span>
+                        <span class="time">4 Answers</span><span class="dot"></span>
+                        <span class="time">3 Votes</span><span class="dot"></span>
+                        <span class="time">You answered on Jun 2</span>
+                    </div>
+                    <div class="question-title">
+                        <span>How much reading does this class require?</span>
+                    </div>
+                    <div class="answer-post">
+                        <p>Kogi Cosby sweater ethical squid irony disrupt, organic tote bag gluten-free XOXO wolf typewriter mixtape small batch. DIY pickled four loko McSweeney's. Kogi Cosby sweater ethical squid irony disrupt, organic tote bag gluten-free XOXO wolf typewriter mixtape small batch. DIY pickled four loko McSweeney's.</p>
+                    </div>
+                    <a class="btn btn-primary" href="#">VIEW OTHER ANSWERS</a>
+                    <a class="btn btn-light-blue" href="#">EDIT YOUR ANSWER</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</section>
+
+{% include 'common/footer.html' %}
