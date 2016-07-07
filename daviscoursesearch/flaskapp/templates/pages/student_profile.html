@@ -236,6 +236,7 @@
       <div>
         {% for course in completed_courses %}
           <div>
+            {{ course }}
             <a href = '{{course["url"]}}'>{{course["course"]}}</a>
           </div>
         {% endfor %}

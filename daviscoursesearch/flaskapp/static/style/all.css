@@ -1454,7 +1454,6 @@ modal
   margin-bottom: 15px;
   padding-bottom: 15px; }
   #page_course .course-main .course-number {
-    color: #4A90E2;
     font-weight: 400; }
   #page_course .course-main .course-title {
     color: #8C97A4;
@@ -1680,42 +1679,41 @@ modal
   top: 0; }
 #page_schedule .schedule {
   margin-top: 65px; }
-  #page_schedule .schedule .day {
-    border-bottom: 1px solid #e1e1e1;
-    margin-bottom: 30px; }
-    #page_schedule .schedule .day:last-child {
-      border-bottom: 0px;
-      margin-bottom: 0px; }
-    #page_schedule .schedule .day h4 {
-      font-weight: 400; }
-    #page_schedule .schedule .day .courses-list {
-      padding: 20px 0px; }
-    #page_schedule .schedule .day .course {
-      border-bottom: 0px;
-      margin-bottom: 15px;
-      padding-bottom: 0px; }
-      #page_schedule .schedule .day .course .course-title {
-        color: #4A90E2;
-        font-size: 14px;
-        width: 40%; }
-        #page_schedule .schedule .day .course .course-title a {
-          display: inline-block; }
-      #page_schedule .schedule .day .course span {
-        display: inline-block; }
-      #page_schedule .schedule .day .course .course-type {
-        width: 15%; }
-      #page_schedule .schedule .day .course .course-location {
-        width: 25%; }
-      #page_schedule .schedule .day .course .course-time {
-        color: #333333;
-        font-weight: 700;
-        width: 13%; }
-      #page_schedule .schedule .day .course .course-remove {
-        color: #999999;
-        font-size: 12px;
-        position: absolute;
-        right: 0;
-        top: 0; }
+#page_schedule h4 {
+  font-weight: 400; }
+#page_schedule .courses-list {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 30px;
+  padding: 20px 0px; }
+  #page_schedule .courses-list:last-child {
+    border-bottom: 0px;
+    margin-bottom: 0px; }
+#page_schedule .course {
+  border-bottom: 0px;
+  margin-bottom: 15px;
+  padding-bottom: 0px; }
+  #page_schedule .course .course-title {
+    color: #4A90E2;
+    font-size: 14px;
+    width: 40%; }
+    #page_schedule .course .course-title a {
+      display: inline-block; }
+  #page_schedule .course span {
+    display: inline-block; }
+  #page_schedule .course .course-type {
+    width: 15%; }
+  #page_schedule .course .course-location {
+    width: 25%; }
+  #page_schedule .course .course-time {
+    color: #333333;
+    font-weight: 700;
+    width: 13%; }
+  #page_schedule .course .course-remove {
+    color: #999999;
+    font-size: 12px;
+    position: absolute;
+    right: 0;
+    top: 0; }
 
 #page_feed .main-inner > div {
   display: inline-block;
