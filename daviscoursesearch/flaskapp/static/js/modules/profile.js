@@ -150,7 +150,7 @@ var showGeProgress = function() {
         var areas = areasByCat[1];
         addProgressCategory(cat, areas);
       }, this);
-    };
+};
 var addDetailToProgressCard = function(areaName, progressCard) {
       var viewBtn = document.createElement('button');
       var areaDetail = _.find(window.GE_PROGRESS, function(area) { return area[0] == areaName; });
@@ -259,34 +259,83 @@ var buildProgressCard = function(area, url, areaContainer) {
       });
     };
 
-export function _init() {
-  initQuestionCards();
-  showMajorProgress();
-  showGeProgress();
-
-  /* Example driver for testing questions/answers */
-  for (var i = 0; i < window.QUESTIONS.length; i++) {
-    var question = QUESTIONS[i];
-    var props = {
-      subject: question['subject'],
-      number: question['number'],
-      content: question['questionText'],
-      initialVoteCount: 0,
-      IMG: "",
-      contributor: "Discourse",
-      userid: 920401,
-      role: "student",
-      timestamp: "3:25",
-      type: "question",
-      voted: false,
-      votable: false,
-      qid: question['questionId'], //question id
-      initialCommentCount: 0, //current comment list
-      userAnswered: false,
-      answers: "",
-      withComments: false
-    }
-    var renderedQuestion = <common.Question {...props}/>;
-    ReactDOM.render(renderedQuestion, document.getElementById("test"));
+export var Progress = React.createClass({
+  /* Required props
+    title
+    percentage
+    query
+    isMajor
+  */
+  render: function () {
+    let percentageStyle = { //the width of the bar
+      width: this.props.percentage + "%"
+    };
+    let majorDisplay = { //if this is a major, we can't show possible classes
+      display: "none"
+    };
+    return (
+      <div>
+        <label>{this.props.category}</label>
+        <span>{this.props.title}</span>
+        <div className="progress-bar-wrapper">
+            <div className="progress-bar" id="major1_progress" style={percentageStyle}>
+                <span className="progress-percentage" id="major1_progress_percentage">{this.props.percentage}</span>
+            </div>
+        </div>
+        <a href="{this.props.query}" style={(this.props.isMajor) ? majorDisplay : {}}>find classes</a>
+      </div>
+    )
   }
+});
+
+export var ProgressBody = React.createClass({
+  render: function () {
+    var totalElems = loadProgress();
+    progressBody = (<div>{ totalElems }</div>)
+    return(<div>{ progressBody }</div>);
+  }
+});
+
+export function loadProgress() {
+  var elems = [];
+  for (key in window.MAJOR_PROGRESS){
+    var major = window.USER_META['majors'].filter(function(major_option) {
+      return major_option['id'] == key;
+    })[0];
+    elems.push(buildProgressCard(window.MAJOR_PROGRESS[key], 'major', major['name']));
+  }
+  for (var i = 0; i < window.GE_PROGRESS.length; i++) {
+    elems.push(buildProgressCard(window.GE_PROGRESS[i], 'ge'));
+  }
+  return (elems);
+}
+
+export function buildProgressCard(card, type, name) {
+  var props;
+  if(type === 'major') { //build major card
+    props = {
+      title: name,
+      percentage: card['completion'] * 100,
+      query: '',
+      isMajor: true,
+      category: 'Major'
+    }
+  } else { //build ge card
+    props = {
+      title: card[0],
+      percentage: card[1]['completion'] * 100,
+      query: card['url'],
+      isMajor: false,
+      category: card[1]['category']
+    }
+  }
+  var renderedProgress = <Progress {...props}/>;
+  return (renderedProgress);
+}
+
+export function _init() {
+  //initQuestionCards();
+  //showMajorProgress();
+  //showGeProgress();
+  ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }
