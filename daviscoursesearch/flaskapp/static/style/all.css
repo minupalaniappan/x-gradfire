@@ -1664,6 +1664,10 @@ modal
   max-height: 500px;
   resize: vertical; }
 
+#page_reset_password .main-inner {
+  margin: 0 auto;
+  max-width: 400px; }
+
 #page_schedule .download-schedule {
   left: 0;
   position: absolute;
