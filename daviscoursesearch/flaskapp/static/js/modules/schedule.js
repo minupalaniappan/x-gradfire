@@ -1,6 +1,155 @@
 import * as common from 'common'
 
-var PERIOD_MINUTES = window.PERIOD_MINUTES;
+var CourseRow = React.createClass({
+  render: function() {
+    return (
+      <ul className="courses-list">
+        <li className="course">
+          <span className="course-title"><a href="#">{this.props.course.className}</a></span>
+          <span className="course-type">{this.props.course.session}</span>
+          <span className="course-location">{this.props.course.classroom}</span>
+          <span className="course-time">{this.props.course.time}</span>
+          <span className="course-remove"><i className="fa fa-close"></i></span>
+        </li>
+      </ul>
+    );
+  }
+});
+
+var CourseDayRow = React.createClass({
+  render: function() {
+    return (
+      <div className="day">
+          <h4>{this.props.day}</h4> </div>);
+  }
+});
+
+var CoursesTable = React.createClass({
+  render: function() {
+    var rows = [];
+    var lastDay = null;
+    this.props.courses.forEach(function(course) {
+      if (course.quarter.indexOf(this.props.quarterSelection) === -1) {
+        return;
+      }
+      if (course.weekday !== lastDay) {
+        rows.push(<CourseDayRow day={course.weekday} key={course.weekday} />);
+      }
+      rows.push(<CourseRow course={course} key={course._id} />);
+      lastDay = course.weekday;
+    }.bind(this));
+    return (
+      <section className="schedule">
+        {rows}
+      </section>
+    );
+  }
+});
+
+var FilterDropOverlay = React.createClass({
+  render: function() {
+    return (
+      <div className="dropdown-select-text dropdown-small">
+          <span className="dropdown-select-value">
+            {this.props.quarterSelection}
+          </span>
+          <i className="dropdown-select-arrow fa fa-chevron-down"></i>
+      </div>
+    );
+  }
+});
+
+var FilterBar = React.createClass({
+  handleChange: function() {
+    this.props.onUserInput(
+      this.refs.quarterSelectInput.value
+    );
+    this.props.quarterSelection = this.refs.quarterSelectInput.value;
+  },
+  render: function() {
+    var rows = [];
+    var lastCategory = null;
+    this.props.quarters.forEach(function(quarter) {
+      rows.push( <option key={quarter._id}
+          value={quarter.name}>{quarter.name}</option>);
+    }.bind(this));
+    return (
+
+      <div className="dropdown-wrapper">
+        <form className="dropdown-select">
+          <FilterDropOverlay
+            quarterSelection={this.props.quarterSelection}
+            onUserInput={this.handleUserInput}
+          />
+          <select
+            defaultValue={this.props.quarterSelection.name}
+            ref="quarterSelectInput"
+            onChange={this.handleChange}>
+              {rows}
+          </select>
+        </form>
+      </div>
+
+    );
+  }
+});
+
+var FilterableScheduleTable = React.createClass({
+  getInitialState: function() {
+    var filter = this.props.quarters[0].name;
+    return {
+      quarterSelection: filter
+    };
+  },
+  handleUserInput: function(quarterSelection) {
+    this.setState({
+      quarterSelection: quarterSelection,
+    });
+  },
+  render: function() {
+    return (
+      <div>
+        <section className="page-header">
+            <h3 className="page-title">My Schedule</h3>
+            <div className="download-schedule">
+                <a className="btn btn-primary"
+                href="/api/schedule_ics/{{ schedule_term[0] }}/{{ schedule_term[1] }}">
+                Download Schedule</a>
+            </div>
+            <FilterBar
+              quarters={this.props.quarters}
+              quarterSelection={this.state.quarterSelection}
+              onUserInput={this.handleUserInput}
+            />
+        </section>
+        <CoursesTable
+         courses={this.props.courses}
+         quarterSelection={this.state.quarterSelection}
+       />
+      </div>
+    );
+  }
+});
+
+var COURSES = [
+  {_id: 963, weekday: 'Monday', className: 'DES 145 001: History Visual Comm', session: 'Lecture', classroom: 'Wellman Hall 126', time: '2:10 PM - 3:30 PM', quarter: 'Fall 2016'},
+  {_id: 964, weekday: 'Monday', className: 'DES 145 001: History Visual Comm', session: 'Discussion', classroom: 'Wellman Hall 126', time: '3:40 PM - 4:00 PM', quarter: 'Fall 2016'},
+  {_id: 965, weekday: 'Monday', className: 'ENG 105 001: Thermodyanics', session: 'Lecture', classroom: 'Wellman Hall 106', time: '4:10 PM - 6:00 PM', quarter: 'Winter 2016'},
+  {_id: 966, weekday: 'Tuesday', className: 'DES 145 001: History Visual Comm', session: 'Lecture', classroom: 'Wellman Hall 126', time: '2:10 PM - 3:30 PM', quarter: 'Fall 2016'},
+  {_id: 967, weekday: 'Tuesday', className: 'DES 145 001: History Visual Comm', session: 'Discussion', classroom: 'Wellman Hall 126', time: '3:40 PM - 4:00 PM', quarter: 'Fall 2016'},
+  {_id: 968, weekday: 'Tuesday', className: 'ENG 105 001: Thermodyanics', session: 'Lecture', classroom: 'Wellman Hall 106', time: '4:10 PM - 6:00 PM', quarter: 'Winter 2016'},
+  {_id: 969, weekday: 'Wednesday', className: 'DES 145 001: History Visual Comm', session: 'Lecture', classroom: 'Wellman Hall 126', time: '2:10 PM - 3:30 PM', quarter: 'Winter 2016'},
+  {_id: 970, weekday: 'Wednesday', className: 'DES 145 001: History Visual Comm', session: 'Discussion', classroom: 'Wellman Hall 126', time: '3:40 PM - 4:00 PM', quarter: 'Winter 2016'},
+  {_id: 971, weekday: 'Wednesday', className: 'ENG 105 001: Thermodyanics', session: 'Lecture', classroom: 'Wellman Hall 106', time: '4:10 PM - 6:00 PM', quarter: 'Fall 2016'}
+];
+
+var QUARTERS = [
+  {_id: 123, name: 'Fall 2016'},
+  {_id: 234, name: 'Winter 2016'},
+  {_id: 345, name: 'Spring 2016'}
+];
+
+/**** END OF REACT CODE ****/
 var added_sections = [];
 
 var setupScheduleForTerm = function(term) {
@@ -13,189 +162,19 @@ var setupScheduleForTerm = function(term) {
       }
       added_sections = sectionsByTerm[1]; // 1th element is list of sections, 0th is term
     }
-var groupSectionMeetingsByDay = function() {
-      var meetingsList = [];
-      // should be called after setupSchedule to have added_sections populated
-      added_sections.forEach(function(section) {
-        section['meetings'].forEach(function(item) {
-            meetingsList.push(item);
-        });
-      });
-
-      var meetingsDayExpanded = [];
-      // Expand meetings out to multiple objects with added 'day' key for grouping.
-      meetingsList.forEach(function(meeting) {
-        meeting.days.forEach(function(day) {
-          var meetingForDay = Object.assign({}, meeting);
-          delete meetingForDay['days'];
-          meetingForDay['day'] = day;
-          meetingsDayExpanded.push(meetingForDay);
-        });
-      });
-      var meetingsByDay = _.groupBy(meetingsDayExpanded, 'day');
-
-      for (day in meetingsByDay) {
-        meetingsByDay[day] = _.sortBy(meetingsByDay[day], 'start_time_minutes');
-      }
-      return (meetingsByDay);
-    }
-var findCourseForMeeting = function(meeting) {
-      for (var i = 0; i <added_sections.length; i++) {
-        for (var p = 0; p < added_sections[i]['meetings'].length; p++) {
-          var meetingToCompare = added_sections[i]['meetings'][p];
-          if(meeting['location'] === meetingToCompare['location'] &&
-             meeting['start_time'] === meetingToCompare['start_time'] &&
-             meeting['end_time'] === meetingToCompare['end_time'] &&
-             meeting['type'] === meetingToCompare['type']
-            )
-          return(
-          {
-            'subject': added_sections[i]['subject'],
-            'number': added_sections[i]['number'],
-            'title': added_sections[i]['title'],
-            'url': added_sections[i]['url'],
-            'section': added_sections[i]['section'],
-            'id': added_sections[i]['id']
-          });
-        }
-      }
-    }
-var sortAndAppendCalendar = function(calendar) {
-      var dayOrder = {'M': 1, 'T': 2, 'W': 3, 'R': 4, 'F': 5};
-      var days = Object.keys(calendar).filter(function(day) { return day.length == 1; });
-      days = days.sort(function(day, otherDay) {
-        return dayOrder[day] - dayOrder[otherDay];
-      });
-      days.forEach(function(dayChar) {
-        appendEvents(dayChar, calendar[dayChar]);
-      });
-    }
-var appendEvents = function(day, meetings) {
-      var dayMap = {
-        'M': 'Monday',
-        'T': 'Tuesday',
-        'W': 'Wednesday',
-        'R': 'Thursday',
-        'F': 'Friday',
-      }
-      var calendarContainer = document.getElementById('courseList');
-      var cloneDay = document.getElementById("dayClone").cloneNode(true);
-      var cloneDayContainer = cloneDay.getElementsByClassName("dayNode")[0];
-      cloneDayContainer.setAttribute("day", day);
-      cloneDayContainer.getElementsByClassName("dayText")[0].textContent = dayMap[day];
-      cloneDayContainer.getElementsByClassName("classCount")[0].textContent = meetings.length + " classes";
-      cloneDayContainer.getElementsByClassName("classCount")[0].setAttribute("courses", meetings.length);
-      cloneDay.style.display = "block";
-      cloneDay.id = "dayCloneCloned";
-      meetings.forEach(function(meeting) {
-        var course = findCourseForMeeting(meeting);
-        var courseClone = document.getElementById("courseClone").cloneNode(true);
-        var courseCloneContainer = courseClone.getElementsByClassName("courseNode")[0];
-        courseCloneContainer.setAttribute("day", day);
-        courseCloneContainer.setAttribute("courseID", course['id']);
-        var courseLink = courseCloneContainer.getElementsByClassName("courseLink")[0];
-        var courseTitle = courseCloneContainer.getElementsByClassName("courseTitle")[0];
-        var courseLocation = courseCloneContainer.getElementsByClassName("courseLocation")[0];
-        var courseType = courseCloneContainer.getElementsByClassName("courseType")[0];
-        var courseTime = courseCloneContainer.getElementsByClassName("courseTime")[0];
-        courseLink.href = course['url'];
-        courseLink.textContent = course['subject'] + course['number'] + "  " + course['section'];
-        courseTitle.textContent = course['title'];
-        courseLocation.textContent = meeting['location'];
-        courseType.textContent = meeting['prettyType'];
-        courseTime.textContent = meeting['start_time'] + " - " + meeting['end_time'];
-        courseClone.style.display = "block";
-        cloneDayContainer.appendChild(courseClone);
-        courseClone.id = "courseCloned";
-      });
-      calendarContainer.appendChild(cloneDay);
-    }
-var initTotalClassesAndUnits = function (term, year) {
-      var totalClassesElement = document.getElementById("totalClasses");
-      totalClassesElement.setAttribute("term", term);
-      totalClassesElement.setAttribute("year", year);
-      var courses = window.ADDED_COURSES;
-      var termContained = false;
-      var selectedCatalogue = courses.map(function(arr) {
-        if(arr[0][0] == year && arr[0][1] == term) {
-          termContained = true;
-          return (arr);
-        }
-      });
-      if(termContained) {
-        var totalCourses = _.flatten(selectedCatalogue).filter(function (val) {
-          return (typeof(val) === 'object');
-        });
-        var totalCoursesInt = totalCourses.length;
-        var totalUnits = totalCourses.map(function(course) {
-          return course['units_low'];
-        });
-        var total = 0;
-        $.each(totalUnits,function() {
-            total += this;
-        });
-        totalUnits = total;
-        totalClassesElement.setAttribute("classesLength", totalCoursesInt);
-        totalClassesElement.setAttribute("totalUnits", totalUnits);
-        totalClassesElement.textContent = totalCoursesInt + " courses, " + totalUnits + " units";
-      } else {
-        totalClassesElement.textContent = "0 courses, " + "0 units";
-        totalClassesElement.setAttribute("classesLength", 0);
-        totalClassesElement.setAttribute("totalUnits", 0);
-      }
-    }
-var delEventFromSchedule = function () {
-      var id = parseInt(getAttribute("courseID"));
-      var events = document.getElementsByClassName("courseNode");
-      var filtered = $(events).filter(function(elem) {
-        return (parseInt(getAttribute("courseID")) == id);
-      });
-      for (var i = 0; i < filtered.length; i++) {
-        $(filtered[i]).remove();
-        updateCourseLengths(filtered[i].getAttribute("day"));
-      }
-      updateMetaData(id);
-    }
-var updateMetaData = function (id) {
-      var course = DCS.course.fetchSectionByAddedCourseGivenID(id);
-      var contextTerm = parseInt(document.getElementById("totalClasses").getAttribute("term"));
-      var contextYear = parseInt(document.getElementById("totalClasses").getAttribute("year"));
-      if (course['term_year'] == contextYear && course['term_month'] == contextTerm) {
-        var totalClassesContext = document.getElementById("totalClasses");
-        var currentClassesLength = parseInt(totalClassesContext.getAttribute("classesLength"));
-        var newCurrentClassesLength = currentClassesLength - 1;
-        var currentUnits = parseInt(totalClassesContext.getAttribute("totalUnits"));
-        var newCurrentUnits = currentUnits - course['units_low'];
-        totalClassesContext.setAttribute("classesLength", newCurrentClassesLength);
-        totalClassesContext.setAttribute("totalUnits", newCurrentUnits);
-        totalClasses.textContent = newCurrentClassesLength + "  courses, " + newCurrentUnits + " units";
-      }
-    }
-var updateCourseLengths = function (day) {
-      var days = document.getElementsByClassName("dayNode");
-      var chosenDay = $(days).filter(function () {
-        return (getAttribute("day") === day);
-      })
-      var currentClassLength = parseInt(chosenDay[0].getElementsByClassName("classCount")[0].getAttribute("courses"));
-      currentClassLength--;
-      chosenDay[0].getElementsByClassName("classCount")[0].setAttribute("courses", currentClassLength);
-      chosenDay[0].getElementsByClassName("classCount")[0].textContent = currentClassLength + "  classes";
-      if (!currentClassLength) {
-        $(chosenDay[0]).remove();
-      }
-    }
-var generateScheduleDeletes = function () {
-      var delContainers = document.getElementsByClassName("delAction");
-      for (var i = 0; i < delContainers.length; i++) {
-        var delBtn = delContainers[i].getElementsByClassName("delBtn")[0];
-        delBtn.addEventListener("click", delEventFromSchedule);
-      }
-    }
 export var _init = function() {
-      initTotalClassesAndUnits(window.TERM[1], window.TERM[0]);
-      setupScheduleForTerm(window.TERM);
-      var sectionsByDay = groupSectionMeetingsByDay();
-      if(sectionsByDay)
-        sortAndAppendCalendar(sectionsByDay);
-      generateScheduleDeletes();
-    }
+    setupScheduleForTerm(window.TERM);
+    //var sectionsByDay = groupSectionMeetingsByDay();
+    //console.log(sectionsByDay);
+    //if(sectionsByDay)
+    //  sortAndAppendCalendar(sectionsByDay);
+    //generateScheduleDeletes();
+    ReactDOM.render(
+      <FilterableScheduleTable courses={COURSES} quarters={QUARTERS} />,
+      document.getElementById('content')
+    );
+  }
+
+  // Where is ADDED_COURSES_BY_TERM populated
+  // Can I get a clean list of the avail quarters?
+  // are the quarters defined by year and month?

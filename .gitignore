@@ -11,3 +11,11 @@ build
 *.css.map
 compiled.js
 all.css
+node_modules
+src
+sudo
+pyvenv.cfg
+pip-selfcheck.json
+lib*
+bin
+include
