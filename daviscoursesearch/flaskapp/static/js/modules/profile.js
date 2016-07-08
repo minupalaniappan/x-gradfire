@@ -30,7 +30,7 @@ export var Term = React.createClass({
         subject: obj['subject'],
         number: obj['number'],
         title: obj['number'],
-        questionCount: 0,
+        questionCount: 0, //must be replaced
         category: 'Computer Science',
         url: obj['url'],
         hasAnswered: false
@@ -81,7 +81,7 @@ export var Class = React.createClass({
     var responseProps = {
       requiredToDOM: false,
       hasSkip: true,
-      qid: 124
+      qid: 124 //must be replaced
     }
     var responseBox = <common.Respond {...responseProps} />;
     return (
@@ -176,8 +176,5 @@ export function buildProgressCard(card, type, name) {
 }
 
 export function _init() {
-  //initQuestionCards();
-  //showMajorProgress();
-  //showGeProgress();
   ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }
