@@ -1,6 +1,9 @@
 import * as common from 'common'
 
 var Term = React.createClass({
+  /*
+    The term represents all the days that are included in the term.
+  */
   getInitialState: function () {
     return ({
       isShown: true
@@ -14,6 +17,7 @@ var Term = React.createClass({
       display: 'none'
     };
     var termdata = this.props.days;
+    // Construct each day included in the term
     var days =  termdata.map(function(obj,idx) {
       var dayProps = {
         day: idx,
@@ -23,6 +27,7 @@ var Term = React.createClass({
       return (<Day {...dayProps} />)
     })
     return (
+      //If we want to show this term, we show it.
       <div style={(this.state.isShown) ? displayNone : displayBlock}>
         { days }
       </div>
@@ -31,6 +36,8 @@ var Term = React.createClass({
 });
 
 var Day = React.createClass({
+  /* The day includes all Meetings for that day. This is the second
+  level of the tree */
   render: function () {
     var meetingsdata = this.props.meetings;
     var meetings = meetingsdata.map(function(obj, idx) {
@@ -39,10 +46,13 @@ var Day = React.createClass({
         session: obj['prettyType'],
         classroom: obj['location'],
         time: obj['start_time'] + " " + obj['end_time'],
-        term: this.props.term
+        term: this.props.term,
+        id: this.props.id
       }
+      // construct each meeting with the props given above
       return (<Meeting {...meetingProps} />);
     });
+    // return the day and all the course children underneath it
     return (
       <div>
         <h4>{this.props.day}</h4>
@@ -55,13 +65,15 @@ var Day = React.createClass({
 });
 
 var Meeting = React.createClass({
+  /* lowest level of the schedule chain.
+  Here we include the meta data for each meeting */
   getInitialState: function() {
     return ({
       isDeleted: false //currently not deleted
     });
   },
-  onDeleteCourse: function () {
-    common.delCourse
+  onDeleteCourse: function () { //we will delete all meetings under that type of class
+    common.delCourse(this.props.id)
     this.setState({
       isDeleted: true
     });
@@ -70,7 +82,7 @@ var Meeting = React.createClass({
       'term': this.props.term
     }
     var meetings = document.getElementsByClassName("course");
-    meetings.forEach(function (value) {
+    meetings.forEach(function (value) { //determine if a given meeting is the same course
       var potentialMeeting = {
         'className': value.props.className,
         'term': value.props.term
@@ -91,6 +103,7 @@ var Meeting = React.createClass({
     let displayBlock = {
       display: 'none'
     };
+    // construct the course
     return (
       <li className="course" style={(this.state.isDeleted) ? displayNone : displayBlock}>
         <span className="course-title"><a href="#">{this.props.className}</a></span>
