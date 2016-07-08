@@ -35,8 +35,8 @@
             <ul>
                 <li>{{ user_meta['name'] }}</li>
                 <li>{{ user_meta['email'] }}</li>
-                <li><strong>180</strong>/200 units completed</li>
                 <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
+                <div class = "majors"></div>
             </ul>
         </div>
     </div>
@@ -235,6 +235,7 @@
       </div>
       <div>
         {% for course in completed_courses %}
+          {{ course }}
           <div>
             {{ course }}
             <a href = '{{course["url"]}}'>{{course["course"]}}</a>
@@ -254,5 +255,6 @@
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
   window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
   window.QUESTIONS = JSON.parse('{{ relevant_questions | tojson | safe }}');
+  window.COMPLETED_COURSES = JSON.parse('{{ completed_courses | tojson | safe }}');
 </script>
 {% include 'common/footer.html' %}

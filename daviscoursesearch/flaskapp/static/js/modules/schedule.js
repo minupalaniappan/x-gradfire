@@ -1,30 +1,117 @@
 import * as common from 'common'
 
-var CourseRow = React.createClass({
-  render: function() {
+var Term = React.createClass({
+  getInitialState: function () {
+    return ({
+      isShown: true
+    })
+  },
+  render: function () {
+    let displayNone = {
+      display: 'none'
+    };
+    let displayBlock = {
+      display: 'none'
+    };
+    var termdata = this.props.days;
+    var days =  termdata.map(function(obj,idx) {
+      var dayProps = {
+        day: idx,
+        meetings: obj,
+        term: this.props.term
+      }
+      return (<Day {...dayProps} />)
+    })
     return (
-      <ul className="courses-list">
-        <li className="course">
-          <span className="course-title"><a href="#">{this.props.course.className}</a></span>
-          <span className="course-type">{this.props.course.session}</span>
-          <span className="course-location">{this.props.course.classroom}</span>
-          <span className="course-time">{this.props.course.time}</span>
-          <span className="course-remove"><i className="fa fa-close"></i></span>
-        </li>
-      </ul>
+      <div style={(this.state.isShown) ? displayNone : displayBlock}>
+        { days }
+      </div>
+    )
+  }
+});
+
+var Day = React.createClass({
+  render: function () {
+    var meetingsdata = this.props.meetings;
+    var meetings = meetingsdata.map(function(obj, idx) {
+      var meetingProps = {
+        className: this.props.className,
+        session: obj['prettyType'],
+        classroom: obj['location'],
+        time: obj['start_time'] + " " + obj['end_time'],
+        term: this.props.term
+      }
+      return (<Meeting {...meetingProps} />);
+    });
+    return (
+      <div>
+        <h4>{this.props.day}</h4>
+        <ul className="courses-list">
+          { meetings }
+        </ul>
+      </div>
+    )
+  }
+});
+
+var Meeting = React.createClass({
+  getInitialState: function() {
+    return ({
+      isDeleted: false //currently not deleted
+    });
+  },
+  onDeleteCourse: function () {
+    common.delCourse
+    this.setState({
+      isDeleted: true
+    });
+    var currentMeeting = {
+      'className': this.props.className,
+      'term': this.props.term
+    }
+    var meetings = document.getElementsByClassName("course");
+    meetings.forEach(function (value) {
+      var potentialMeeting = {
+        'className': value.props.className,
+        'term': value.props.term
+      }
+      if (this.validateSameCourse(currentMeeting, potentialMeeting))
+        value.setState({ isDeleted: true });
+    });
+
+  },
+  validateSameCourse: function (deletedMeeting, potentialMeeting) {
+    return (deletedMeeting['className'] === potentialMeeting['className']
+            && deletedMeeting['term'] === potentialMeeting['term'])
+  },
+  render: function() {
+    let displayNone = {
+      display: 'none'
+    };
+    let displayBlock = {
+      display: 'none'
+    };
+    return (
+      <li className="course" style={(this.state.isDeleted) ? displayNone : displayBlock}>
+        <span className="course-title"><a href="#">{this.props.className}</a></span>
+        <span className="course-type">{this.props.session}</span>
+        <span className="course-location">{this.props.classroom}</span>
+        <span className="course-time">{this.props.time}</span>
+        <span className="course-remove" onClick = {this.onDeleteCourse}><i className="fa fa-close"></i></span>
+      </li>
     );
   }
 });
 
-var CourseDayRow = React.createClass({
+/*var CourseDayRow = React.createClass({
   render: function() {
     return (
       <div className="day">
           <h4>{this.props.day}</h4> </div>);
   }
-});
+});*/
 
-var CoursesTable = React.createClass({
+/*var CoursesTable = React.createClass({
   render: function() {
     var rows = [];
     var lastDay = null;
@@ -44,9 +131,9 @@ var CoursesTable = React.createClass({
       </section>
     );
   }
-});
+});*/
 
-var FilterDropOverlay = React.createClass({
+/*var FilterDropOverlay = React.createClass({
   render: function() {
     return (
       <div className="dropdown-select-text dropdown-small">
@@ -57,9 +144,9 @@ var FilterDropOverlay = React.createClass({
       </div>
     );
   }
-});
+});*/
 
-var FilterBar = React.createClass({
+/*var FilterBar = React.createClass({
   handleChange: function() {
     this.props.onUserInput(
       this.refs.quarterSelectInput.value
@@ -92,9 +179,9 @@ var FilterBar = React.createClass({
 
     );
   }
-});
+});*/
 
-var FilterableScheduleTable = React.createClass({
+/*var FilterableScheduleTable = React.createClass({
   getInitialState: function() {
     var filter = this.props.quarters[0].name;
     return {
@@ -129,9 +216,9 @@ var FilterableScheduleTable = React.createClass({
       </div>
     );
   }
-});
+});*/
 
-var COURSES = [
+/*var COURSES = [
   {_id: 963, weekday: 'Monday', className: 'DES 145 001: History Visual Comm', session: 'Lecture', classroom: 'Wellman Hall 126', time: '2:10 PM - 3:30 PM', quarter: 'Fall 2016'},
   {_id: 964, weekday: 'Monday', className: 'DES 145 001: History Visual Comm', session: 'Discussion', classroom: 'Wellman Hall 126', time: '3:40 PM - 4:00 PM', quarter: 'Fall 2016'},
   {_id: 965, weekday: 'Monday', className: 'ENG 105 001: Thermodyanics', session: 'Lecture', classroom: 'Wellman Hall 106', time: '4:10 PM - 6:00 PM', quarter: 'Winter 2016'},
@@ -147,7 +234,7 @@ var QUARTERS = [
   {_id: 123, name: 'Fall 2016'},
   {_id: 234, name: 'Winter 2016'},
   {_id: 345, name: 'Spring 2016'}
-];
+];*/
 
 /**** END OF REACT CODE ****/
 var added_sections = [];

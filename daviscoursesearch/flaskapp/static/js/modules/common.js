@@ -396,10 +396,12 @@ export var Respond = React.createClass({
       form_data.append('answer', this.state.response); //fetch the current state of response
       form_data.append('user_id', window.USER_META['id']); //tie it to user id
       //post the comment with an empty binding to DCS.course. Not needed
-      DCS.common.postFormData(DCS.common.API.addAnswer, form_data, this.postCommentToDOM("", form_data));
+      this.postFormData(DCS.common.API.addAnswer, form_data);
+      if(this.props.requiredToDOM) //if you want to add the comment immidietly to the DOM
+        this.postCommentToDOM("", form_data);
     }
   },
-  postCommentToDOM: function (course, formdata) {
+  postCommentToDOM: function (course, json) {
     var resp = JSON.parse(json);
     if('error' in resp) { //Error posting comment
     } else {
