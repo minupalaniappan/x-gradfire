@@ -418,6 +418,67 @@ var showStatsOnGradeChart = function(instructorGradeStats) {
     });
 };
 
+var FilterByTeacher = React.createClass({
+  getInitialState: function () {
+    return ({
+      value: 'select'
+    })
+  },
+  change: function(event){
+    this.setState({value: event.target.value});
+  },
+  render: function () {
+    var optionsdata = this.props.options;
+    var optionelems = optionsdata.map(function(obj, idx) {
+      return (<option>{ obj['name'] }</option>)
+    })
+    return (
+      <div className="filter form-group">
+          <label>Filter by professor</label>
+          <div className="dropdown-wrapper">
+              <div className="dropdown-select">
+                  <div className="dropdown-select-text dropdown-small">
+                      <span className="dropdown-select-value">All</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                  </div>
+                  <select id="teachers" onChange={this.change} value={this.state.value}>
+                      { optionelems }
+                  </select>
+              </div>
+          </div>
+      </div>
+    )
+  }
+});
+
+var SortBy = React.createClass({
+  getInitialState: function () {
+    return ({
+      value: 'select'
+    })
+  },
+  change: function(event){
+    this.setState({value: event.target.value});
+  },
+  render: function () {
+    return (
+      <div className="filter form-group">
+          <label>Sort</label>
+          <div className="dropdown-wrapper">
+              <div className="dropdown-select">
+                  <div className="dropdown-select-text dropdown-small">
+                      <span className="dropdown-select-value">Seats Available</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                  </div>
+                  <select id="sorts" onChange={this.change} value={this.state.value}>
+                      <option value = "seatsAvailable">Seats Available</option>
+                      <option value = "sectionNumber">Section Number</option>
+                  </select>
+              </div>
+          </div>
+      </div>
+    )
+  }
+});
+
 var SectionBody = React.createClass({
   changeToSwap: function () {
     for (var key in this.refs) {
@@ -472,6 +533,11 @@ var SectionBody = React.createClass({
   },
   render: function () {
     var sections = [];
+    var filterprops = {
+      options: window.COURSE['instructors']
+    }
+    var filterBy = <FilterByTeacher {...filterprops}/>
+    var sort = <SortBy />
     for (var i = 0; i < window.COURSE['sections'].length; i++) {
       var course = window.COURSE['sections'][i];
       var sectionprops = {
@@ -487,9 +553,16 @@ var SectionBody = React.createClass({
       }
       sections.push(<Section ref = {course['id']} {...sectionprops} />)
     }
+
     return (
       <div>
-        { sections }
+        <div className = "filters">
+          { filterBy }
+          { sort }
+        </div>
+        <div id = "sectionList">
+          { sections }
+        </div>
       </div>
     )
   }
@@ -501,10 +574,17 @@ var Section = React.createClass({
   },
   getInitialState: function () {
     return({
-      action: this.determineState()
+      action: this.determineState(),
+      isShown: true
     })
   },
   render: function () {
+    let displayNone = {
+      display: 'none'
+    }
+    let displayBlock = {
+      display: 'block'
+    }
     var meetings = this.props.meetings;
     var meetingElems = meetings.map(function(obj, idx) {
       var props = {
@@ -518,7 +598,7 @@ var Section = React.createClass({
       return (<SectionMeetings {...props} />);
     });
     return (
-      <div>
+      <div style={(!this.state.isShown) ? displayNone : displayBlock}>
         <div className="course-section-inner metaData">
             <h4 className="courseNum">{ this.props.section }</h4>
             <div className="section-info tableMeta">
@@ -560,6 +640,6 @@ export var _init = function() {
   if($("#instructor_analytics").css('display') != 'none') {
     populateTeacher();
   }
-  ReactDOM.render(<SectionBody />, document.getElementById("sectionList"))
+  ReactDOM.render(<SectionBody />, document.getElementsByClassName("modal-body")[0])
 };
 
