@@ -668,7 +668,6 @@ def schedule(term_year, term_session):
     context['schedule_added_courses_json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
-
     return render_template('pages/schedule.html',
         days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
 

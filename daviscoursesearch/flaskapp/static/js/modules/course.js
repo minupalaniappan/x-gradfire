@@ -7,7 +7,6 @@ var sectionModalParameters = {};
       dupe: 'You already asked this question.'
     };
 
-
 var dataForEnrollmentChart = function(enrollment_samples, maxEnrollment) {
       if(!enrollment_samples) {
         return {days: [], seats: [], max: [], waitlist: []};
@@ -419,12 +418,12 @@ var showStatsOnGradeChart = function(instructorGradeStats) {
     });
 };
 export function _init() {
-      ENROLLMENT_NUM_TICKS = 10;
-      setupEnrollment();
-      initialpopulateTeacher();
-      var resetButton = document.getElementById('resetButton');
-      if($("#instructor_analytics").css('display') != 'none') {
-        populateTeacher();
-      }
-    };
+  ENROLLMENT_NUM_TICKS = 10;
+  setupEnrollment();
+  initialpopulateTeacher();
+  var resetButton = document.getElementById('resetButton');
+  if($("#instructor_analytics").css('display') != 'none') {
+    populateTeacher();
+  }
+};
 
