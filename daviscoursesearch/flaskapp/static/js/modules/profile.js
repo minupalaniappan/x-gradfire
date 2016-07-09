@@ -33,7 +33,8 @@ export var Term = React.createClass({
         questionCount: 0, //must be replaced
         category: 'Computer Science',
         url: obj['url'],
-        hasAnswered: false
+        hasAnswered: false,
+        qid: obj['id']
       }
       return (<Class {...classprops} />);
     });
