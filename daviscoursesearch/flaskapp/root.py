@@ -2,7 +2,7 @@ from collections import OrderedDict
 from datetime import datetime
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
-from .utils.course_utils import get_course_detail, alternative_sections_for_course, course_metadata_for_term, subjectsWithPrequisitesForTerm
+from .utils.course_utils import get_course_detail, course_metadata_for_term, subjectsWithPrequisitesForTerm
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
 from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token, ical_from_added_courses
 from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer, questions_from_completed_courses
@@ -20,6 +20,7 @@ import json
 import urllib.parse
 import math
 import time
+from .service import schedule as scheduleMod
 
 app = Flask(__name__)
 app.debug = (config.host != '0.0.0.0')
@@ -632,44 +633,15 @@ def paginate_link(page):
     else:
         return request.url + '?page={}'.format(page)
 
-def add_prev_term_to_context(context, term_year, term_month):
-    prev_term_year, prev_term_month = utils.previous_term(term_year, term_month)
-    context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
-    context['prev_session_short'] = const.TERM_SESSION_BY_MONTH[prev_term_month]
-
-def add_next_term_to_context(context, term_year, term_month):
-    next_term_year, next_term_month = utils.next_term(term_year, term_month)
-    context['next_session'] = const.PRETTY_SESSION_BY_MONTH[next_term_month]
-    context['next_session_short'] = const.TERM_SESSION_BY_MONTH[next_term_month]
-
 @app.route('/schedule/<int:term_year>/<term_session>')
 @auth_required
 def schedule(term_year, term_session):
     context = template_context()
-    term_month = const.TERM_MONTH_BY_SESSION[term_session]
-    context['term_session'] = const.PRETTY_SESSION_BY_MONTH[term_month]
-    if (term_year, term_month) < const.MAX_TERM:
-        add_next_term_to_context(context, term_year, term_month)
-    if (term_year, term_month) > const.CURRENT_TERM:
-        add_prev_term_to_context(context, term_year, term_month)
-    for section in chain(*[sections for term, sections in context['added_courses']['sections'].items()]):
-        alt_sections = alternative_sections_for_course(section)
 
-        section['alt_sections'] = [utils.stringify_obj_for_json(alt_section)
-            for alt_section in alt_sections]
-        for meeting in section['meetings']:
-            meeting['conflicts_by_day'] = {day: list() for day in const.SCHEDULE_DAYS} # for JS
+    schedData = scheduleMod.getSchedule(context, term_year, term_session)
 
-    # can't json encode tuple term key; use term code
-    sections_without_tuple_key = [('{}{}'.format(*term), sections) for term, sections in context['added_courses']['sections'].items()]
-    sections_without_tuple_key = [(term, [(utils.stringify_obj_for_json(section)) for section in sections])
-            for term, sections in sections_without_tuple_key]
-
-    context['schedule_added_courses_json'] = json.dumps(sections_without_tuple_key).replace("'", "\\'")
-    context['period_minutes'] = 30
-    context['schedule_days'] = const.SCHEDULE_DAYS
     return render_template('pages/schedule.html',
-        days=json.dumps(const.SCHEDULE_DAYS), schedule_term=(term_year, term_month), **context)
+        days=json.dumps(const.SCHEDULE_DAYS), schedule_term=schedData, **context)
 
 @app.route('/sitemap')
 def sitemap():
