@@ -637,9 +637,7 @@ def paginate_link(page):
 @auth_required
 def schedule(term_year, term_session):
     context = template_context()
-
     schedData = scheduleMod.getSchedule(context, term_year, term_session)
-
     return render_template('pages/schedule.html',
         days=json.dumps(const.SCHEDULE_DAYS), schedule_term=schedData, **context)
 
