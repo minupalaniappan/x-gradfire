@@ -417,7 +417,142 @@ var showStatsOnGradeChart = function(instructorGradeStats) {
       }
     });
 };
-export function _init() {
+
+var SectionBody = React.createClass({
+  changeToSwap: function () {
+    for (var key in this.refs) {
+      if (this.refs[key].state.action === 'add') {
+        this.refs[key].setState({
+          action: 'swap'
+        });
+      }
+    }
+  },
+  changeToAdd: function () {
+    for (var key in this.refs) {
+      this.refs[key].setState({
+        action: 'add'
+      });
+    }
+  },
+  findDelete: function () {
+    for (var key in this.refs) {
+      if (this.refs[key].state.action === 'delete') {
+        return(this.refs[key]);
+      }
+    }
+  },
+  addCourse: function (obj) {
+    //common.addCourse(obj.props.id);
+    obj.setState({action: 'delete'}, this.changeToSwap());
+  },
+  delCourse: function (obj) {
+    //common.delCourse(obj.props.id);
+    this.changeToAdd();
+  },
+  swapCourse: function (obj) {
+    var toBeDeleted = this.findDelete();
+    toBeDeleted.setState({action: 'swap'}, this.addCourse(obj));
+  },
+  commitAction: function (id) {
+    var obj = this.refs[id];
+    switch(obj.state.action) {
+      case 'add':
+        this.addCourse(obj);
+        break;
+      case 'delete':
+        this.delCourse(obj);
+        break;
+      case 'swap':
+        this.swapCourse(obj);
+        break;
+      default:
+        break;
+    }
+  },
+  render: function () {
+    var sections = [];
+    for (var i = 0; i < window.COURSE['sections'].length; i++) {
+      var course = window.COURSE['sections'][i];
+      var sectionprops = {
+        section: course['section'],
+        instructor: course['instructor'],
+        availableseats: course['available_seats'],
+        totalseats: course['max_enrollment'],
+        waitlist: course['waitlist_length'],
+        crn: course['crn'],
+        meetings: course['meetings_sorted_time'],
+        action: this.commitAction,
+        id: course['id']
+      }
+      sections.push(<Section ref = {course['id']} {...sectionprops} />)
+    }
+    return (
+      <div>
+        { sections }
+      </div>
+    )
+  }
+});
+
+var Section = React.createClass({
+  determineState: function () {
+    return ("add");
+  },
+  getInitialState: function () {
+    return({
+      action: this.determineState()
+    })
+  },
+  render: function () {
+    var meetings = this.props.meetings;
+    var meetingElems = meetings.map(function(obj, idx) {
+      var props = {
+        type: obj['prettyType'],
+        location: obj['location'],
+        start: obj['start_time'],
+        end: obj['end_time'],
+        days: obj['days']
+      }
+      // construct each meeting with the props given above
+      return (<SectionMeetings {...props} />);
+    });
+    return (
+      <div>
+        <div className="course-section-inner metaData">
+            <h4 className="courseNum">{ this.props.section }</h4>
+            <div className="section-info tableMeta">
+                <span className="instructor">Instructor: <strong>{ this.props.instructor }</strong></span><span className="dot"></span>
+                <span className="seats">Seats: <strong>{ this.props.availableseats } of { this.props.totalseats }</strong></span><span className="dot"></span>
+                <span className="waitlist">Waitlist: <strong>{ this.props.waitlist }</strong></span><span className="dot"></span>
+                <span className="crn">CRN: <strong>{ this.props.crn }</strong></span>
+            </div>
+        </div>
+        <button className="btn btn-small btn-dark-blue action" onClick={() => this.props.action(this.props.id)}>{this.state.action}</button>
+        <div>
+          { meetingElems }
+        </div>
+      </div>
+    )
+  }
+});
+
+var SectionMeetings = React.createClass({
+  render: function () {
+    return (
+      <div className="meeting meetingContainer">
+        <h5 className="type">{ this.props.type }</h5>
+        <p className="location">{ this.props.location }</p>
+        <div className="timeAndDay">
+          <p className="timeSpan">{ this.props.start } to { this.props.end }</p>
+          <p className="days">{ this.props.days }</p>
+        </div>
+      </div>
+    )
+  }
+});
+
+export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
   setupEnrollment();
   initialpopulateTeacher();
@@ -425,5 +560,6 @@ export function _init() {
   if($("#instructor_analytics").css('display') != 'none') {
     populateTeacher();
   }
+  ReactDOM.render(<SectionBody />, document.getElementById("sectionList"))
 };
 
