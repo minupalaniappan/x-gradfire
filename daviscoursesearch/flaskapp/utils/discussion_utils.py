@@ -4,6 +4,7 @@ import html
 import json
 import psycopg2
 from datetime import datetime
+#import dateutil.parser
 
 class DuplicateSubmissionError(Exception):
     pass
@@ -18,6 +19,7 @@ def convert_timestamps(question):
     # str->datetime on timestamps for questions and answers
     # 2016-05-09 16:33:56.096404
     question['timestamp'] = datetime.strptime(question['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
+    #question['timestamp'] = dateutil.parser.parse(question['timestamp'])   #Fix for the date format error
     for answer in question['answers']:
         answer['timestamp'] = datetime.strptime(answer['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
 
