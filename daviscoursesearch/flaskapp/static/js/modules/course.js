@@ -421,11 +421,11 @@ var showStatsOnGradeChart = function(instructorGradeStats) {
 var FilterByTeacher = React.createClass({
   getInitialState: function () {
     return ({
-      value: 'select'
+      value: 'All'
     })
   },
   change: function(event){
-    this.setState({value: event.target.value});
+    this.setState({value: event.target.value}, this.props.filterByTeacher(event.target.value));
   },
   render: function () {
     var optionsdata = this.props.options;
@@ -438,9 +438,10 @@ var FilterByTeacher = React.createClass({
           <div className="dropdown-wrapper">
               <div className="dropdown-select">
                   <div className="dropdown-select-text dropdown-small">
-                      <span className="dropdown-select-value">All</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                      <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
                   </div>
                   <select id="teachers" onChange={this.change} value={this.state.value}>
+                      <option value = "All">{"All"}</option>
                       { optionelems }
                   </select>
               </div>
@@ -468,7 +469,7 @@ var SortBy = React.createClass({
                   <div className="dropdown-select-text dropdown-small">
                       <span className="dropdown-select-value">Seats Available</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
                   </div>
-                  <select id="sorts" onChange={this.change} value={this.state.value}>
+                  <select id="sorts" onChange={() => this.change} value={this.state.value}>
                       <option value = "seatsAvailable">Seats Available</option>
                       <option value = "sectionNumber">Section Number</option>
                   </select>
@@ -504,11 +505,11 @@ var SectionBody = React.createClass({
     }
   },
   addCourse: function (obj) {
-    //common.addCourse(obj.props.id);
+    common.addCourse(obj.props.id);
     obj.setState({action: 'delete'}, this.changeToSwap());
   },
   delCourse: function (obj) {
-    //common.delCourse(obj.props.id);
+    common.delCourse(obj.props.id);
     this.changeToAdd();
   },
   swapCourse: function (obj) {
@@ -531,10 +532,34 @@ var SectionBody = React.createClass({
         break;
     }
   },
+  showAll: function() {
+    for (var key in this.refs) {
+      this.refs[key].setState({
+        isShown: true
+      });
+    }
+  },
+  showForThisTeacher: function (teacher) {
+    this.showAll();
+    for (var key in this.refs) {
+      if (this.refs[key].props.instructor !== teacher) {
+        this.refs[key].setState({
+          isShown: false
+        });
+      }
+    }
+  },
+  filterTeacher: function(teacher) {
+    if (teacher === 'All')
+      this.showAll();
+    else
+      this.showForThisTeacher(teacher);
+  },
   render: function () {
     var sections = [];
     var filterprops = {
-      options: window.COURSE['instructors']
+      options: window.COURSE['instructors'],
+      filterByTeacher: this.filterTeacher
     }
     var filterBy = <FilterByTeacher {...filterprops}/>
     var sort = <SortBy />
