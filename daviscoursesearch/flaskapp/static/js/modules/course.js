@@ -454,11 +454,11 @@ var FilterByTeacher = React.createClass({
 var SortBy = React.createClass({
   getInitialState: function () {
     return ({
-      value: 'select'
+      value: 'Seats Available'
     })
   },
   change: function(event){
-    this.setState({value: event.target.value});
+    this.setState({value: event.target.value}, this.props.sortPreference());
   },
   render: function () {
     return (
@@ -467,11 +467,11 @@ var SortBy = React.createClass({
           <div className="dropdown-wrapper">
               <div className="dropdown-select">
                   <div className="dropdown-select-text dropdown-small">
-                      <span className="dropdown-select-value">Seats Available</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                      <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
                   </div>
-                  <select id="sorts" onChange={() => this.change} value={this.state.value}>
-                      <option value = "seatsAvailable">Seats Available</option>
-                      <option value = "sectionNumber">Section Number</option>
+                  <select id="sorts" onChange={this.change} value={this.state.value}>
+                      <option value = "Seats Available">Seats Available</option>
+                      <option value = "Section Number">Section Number</option>
                   </select>
               </div>
           </div>
@@ -554,6 +554,24 @@ var SectionBody = React.createClass({
       this.showAll();
     else
       this.showForThisTeacher(teacher);
+  },
+  sortPreference: function(pref) {
+    switch (pref) {
+      case 'seatsAvailable':
+        this.sortBySeatsAvailable();
+        break;
+      case 'sectionNumber':
+        this.sortBySectionNumber();
+        break;
+      default:
+        break;
+    }
+  },
+  sortBySeatsAvailable: function () {
+    console.log("sortBySeatsAvailable");
+  },
+  sortBySectionNumber: function () {
+    console.log("sortBySectionNumber");
   },
   render: function () {
     var sections = [];
