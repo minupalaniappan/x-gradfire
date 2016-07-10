@@ -458,7 +458,7 @@ var SortBy = React.createClass({
     })
   },
   change: function(event){
-    this.setState({value: event.target.value}, this.props.sortPreference());
+    this.setState({value: event.target.value}, this.props.sortPreference(event.target.value));
   },
   render: function () {
     return (
@@ -557,10 +557,10 @@ var SectionBody = React.createClass({
   },
   sortPreference: function(pref) {
     switch (pref) {
-      case 'seatsAvailable':
+      case 'Seats Available':
         this.sortBySeatsAvailable();
         break;
-      case 'sectionNumber':
+      case 'Section Number':
         this.sortBySectionNumber();
         break;
       default:
@@ -579,8 +579,11 @@ var SectionBody = React.createClass({
       options: window.COURSE['instructors'],
       filterByTeacher: this.filterTeacher
     }
+    var sortprops = {
+      sortPreference: this.sortPreference
+    }
     var filterBy = <FilterByTeacher {...filterprops}/>
-    var sort = <SortBy />
+    var sort = <SortBy {...sortprops}/>
     for (var i = 0; i < window.COURSE['sections'].length; i++) {
       var course = window.COURSE['sections'][i];
       var sectionprops = {
@@ -592,7 +595,11 @@ var SectionBody = React.createClass({
         crn: course['crn'],
         meetings: course['meetings_sorted_time'],
         action: this.commitAction,
-        id: course['id']
+        id: course['id'],
+        subject: window.COURSE['subject'],
+        number: window.COURSE['number'],
+        term: window.COURSE['term_month'],
+        year: window.COURSE['term_year']
       }
       sections.push(<Section ref = {course['id']} {...sectionprops} />)
     }
@@ -612,12 +619,26 @@ var SectionBody = React.createClass({
 });
 
 var Section = React.createClass({
-  determineState: function () {
-    return ("add");
+  determineState: function (props) {
+    if (!window.ADDED_COURSES.length)
+      return ("add");
+    var termCourses = window.ADDED_COURSES.filter(function (val) {
+      return ((props.term === val[0][1] && props.year === val[0][0]));
+    });
+    if (!termCourses.length)
+      return ("add");
+    var courseWithSameSubjectAndNumber = termCourses[0][1].filter(function (val) {
+      return ((props.subject === val['subject'] && props.number === val['number']))
+    });
+    if (!courseWithSameSubjectAndNumber.length)
+      return ("add");
+    else if (props.id === courseWithSameSubjectAndNumber[0]['id'])
+      return ("delete");
+    return ("swap");
   },
   getInitialState: function () {
     return({
-      action: this.determineState(),
+      action: this.determineState(this.props),
       isShown: true
     })
   },
