@@ -56,9 +56,12 @@ def questions_from_completed_courses(courses, user_id):
 
     return questions
 
-def questions_and_answers_for_course(subject, number, user_id):
-    cur = db_conn.cursor()
-    cur.execute("""select row_to_json(question_and_answers) as questions from
+def _subjectNumberPairsForCourses(courses):
+ return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
+
+def questions_and_answers_for_courses(courses, user_id):
+    # TODO add title as another dimension here to allow PE courses...
+    q = """select row_to_json(question_and_answers) as questions from
         (select q.*, sum(vote) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
         (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
@@ -73,15 +76,45 @@ def questions_and_answers_for_course(subject, number, user_id):
         from course_questions as q
         left join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
-        WHERE q.subject = %s AND q.number = %s AND NOT q.deleted
+        WHERE (q.subject || ' ' || q.number) = ANY(%s) AND NOT q.deleted
         group by q.id, students.id
-        ORDER BY votable, votes DESC, timestamp DESC) question_and_answers;""", (user_id, user_id, subject, number))
+        ORDER BY votable, votes DESC, timestamp DESC) question_and_answers;"""
+
+    subjectNumberPairs = _subjectNumberPairsForCourses(courses)
+    cur = db_conn.cursor()
+    cur.execute(q, (user_id, user_id, subjectNumberPairs))
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
     questions = [add_user_answered(question, user_id) for question in questions]
 
     return questions
+
+def answers_for_courses(courses, user_id):
+    q = """select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+            (%s = ANY(array_agg(voters.id))) user_voted,
+                array_remove(array_agg(CASE WHEN
+                    voters.role != 'student' AND voters.id != a.user_id
+                    THEN voters.name
+                    ELSE null END), null) endorsements,
+                sum(vote) votes
+            from course_answers a
+            join students on students.id = a.user_id
+            join course_votes votes on votes.answer_id = a.id
+            left join students voters on voters.id = votes.user_id
+            left join course_questions q on q.id = a.question_id
+            where (q.subject || ' ' || q.number) = ANY(%s)
+                AND NOT a.deleted
+            group by a.id, students.id
+            ORDER BY students.role = 'student', sum(vote)) as ans"""
+    cur = db_conn.cursor()
+    subjectNumberPairs = _subjectNumberPairsForCourses(courses)
+    cur.execute(q, (user_id, subjectNumberPairs))
+
+    return cur.fetchone()[0]
+
+def questions_and_answers_for_course(subject, number, user_id):
+    return questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id)
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):

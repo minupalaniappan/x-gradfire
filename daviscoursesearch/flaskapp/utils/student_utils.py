@@ -614,6 +614,7 @@ def _parse_transcript_lines(lines):
 
   return course
 
+
 def parse_transcript(transcript_text):
   """
   Returns tuple (completed_courses, tentative_courses, course_equivalences)
@@ -848,3 +849,4 @@ def ical_from_added_courses(user_id, term_year, term_month):
     add_course_to_calendar(cal, course)
 
   return cal.to_ical()
+

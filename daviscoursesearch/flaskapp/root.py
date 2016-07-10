@@ -20,8 +20,7 @@ import json
 import urllib.parse
 import math
 import time
-from .service import schedule as scheduleMod
-
+from . import service
 app = Flask(__name__)
 app.debug = (config.host != '0.0.0.0')
 app.config.from_object(__name__)
@@ -637,7 +636,7 @@ def paginate_link(page):
 @auth_required
 def schedule(term_year, term_session):
     context = template_context()
-    schedData = scheduleMod.getSchedule(context, term_year, term_session)
+    schedData = service.schedule.getSchedule(context, term_year, term_session)
     return render_template('pages/schedule.html',
         days=json.dumps(const.SCHEDULE_DAYS), schedule_term=schedData, **context)
 
@@ -677,8 +676,12 @@ def privacy():
     return render_template('static/privacy.html', **template_context())
 
 @app.route('/feed')
+@auth_required
 def feed():
-    return render_template('feed.html', **template_context())
+    context = template_context()
+    user_id = session['user_id']
+    feed_context = service.feed.context(user_id, context['added_courses'])
+    return render_template('feed.html', **feed_context, **context)
 
 @app.route('/profile/qa')
 def userQA():

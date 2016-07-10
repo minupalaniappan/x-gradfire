@@ -130,5 +130,15 @@
         </div>
     </div>
 </section>
+<script id="recentQuestions" type="text/json">
+{{ recentQuestions | tojson }}
+</script>
+<script id="answersRelevantToSchedule" type="text/json">
+{{ answersRelevantToSchedule | tojson }}
+</script>
+<script type="text/javascript">
+window.recentQuestions = JSON.parse(document.getElementById('recentQuestions').textContent);
+window.answersRelevantToSchedule = JSON.parse(document.getElementById('answersRelevantToSchedule').textContent);
+</script>
 
 {% include 'common/footer.html' %}
