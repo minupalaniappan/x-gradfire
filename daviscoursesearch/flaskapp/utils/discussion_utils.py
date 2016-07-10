@@ -15,6 +15,12 @@ class LimitOneError(Exception):
 class UnverifiedUserError(Exception):
     pass
 
+def discourseTeamUserId():
+    cur = db_conn.cursor()
+    cur.execute("SELECT id FROM students WHERE email = 'team@ucdiscourse.com'")
+
+    return cur.fetchone()[0]
+
 def convert_timestamps(question):
     # str->datetime on timestamps for questions and answers
     # 2016-05-09 16:33:56.096404
@@ -40,9 +46,9 @@ def escape_user_content(question):
 
 def add_user_answered(question, user_id):
     if any(answer['user_id'] == user_id for answer in question['answers']):
-        question['user_answered'] = True
+        question['userAnswered'] = True
     else:
-        question['user_answered'] = False
+        question['userAnswered'] = False
 
     return question
 

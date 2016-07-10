@@ -772,7 +772,7 @@ def credited_courses_for_user(user_id): # TODO find occurances and change to exp
 
   return cur.fetchall()
 
-def completed_courses_and_urls(user_id):
+def completed_courses_and_urls(user_id, transfer_courses=True):
   completed_courses = list()
 
   cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
@@ -783,17 +783,20 @@ def completed_courses_and_urls(user_id):
   for course in courses:
     completed_courses.append({
       'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
+      'term_year': course['term_year'],
+      'term_month': course['term_month'],
       'subject': course['subject'],
       'number': course['number'],
       'url': url_for_section(course)
     })
 
-  cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s ORDER BY term_year DESC, term_month DESC", (user_id,))
-  for equivalence in cur.fetchall():
-    completed_courses.append({
-      'course': equivalence['description'],
-      'url': ''
-    })
+  if transfer_courses:
+    cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s ORDER BY term_year DESC, term_month DESC", (user_id,))
+    for equivalence in cur.fetchall():
+      completed_courses.append({
+        'course': equivalence['description'],
+        'url': ''
+      })
 
   return completed_courses
 

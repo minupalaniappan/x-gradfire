@@ -1,0 +1,1 @@
+update students set email = 'team@ucdiscourse.com' where name = 'Discourse';

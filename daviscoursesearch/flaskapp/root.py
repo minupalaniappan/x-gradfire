@@ -613,7 +613,7 @@ def profile():
         return render_template('pages/student_profile.html', **context,
             relevant_questions=questions_from_completed_courses(completed_courses, session['user_id']),
             progress_up_to_date=user_progress_is_current(session['user_id']),
-            completed_courses=completed_courses,
+            completed_courses=service.profile.completedCoursesByTerm(session['user_id']),
             major_progress=major_progress_by_id,
             ge_req_progress=sorted_progress,
             major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
