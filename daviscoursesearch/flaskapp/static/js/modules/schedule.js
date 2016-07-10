@@ -14,21 +14,23 @@ var Term = React.createClass({
       display: 'none'
     };
     let displayBlock = {
-      display: 'none'
+      display: 'block'
     };
     var termdata = this.props.days;
+    var term = this.props.term;
     // Construct each day included in the term
-    var days =  termdata.map(function(obj,idx) {
+    var days = [];
+    termdata.forEach(function (obj) {
       var dayProps = {
-        day: idx,
-        meetings: obj,
-        term: this.props.term
+        day: obj['day'],
+        meetings: obj['meetings'],
+        term: term
       }
-      return (<Day {...dayProps} />)
-    })
+      days.push(<Day {...dayProps} />);
+    });
     return (
       //If we want to show this term, we show it.
-      <div style={(this.state.isShown) ? displayNone : displayBlock}>
+      <div style={(!this.state.isShown) ? displayNone : displayBlock}>
         { days }
       </div>
     )
@@ -40,17 +42,20 @@ var Day = React.createClass({
   level of the tree */
   render: function () {
     var meetingsdata = this.props.meetings;
-    var meetings = meetingsdata.map(function(obj, idx) {
+    var meetings = [];
+    var term = this.props.term;
+    var id = this.props.id;
+    meetingsdata.forEach(function(obj) {
       var meetingProps = {
-        className: this.props.className,
-        session: obj['prettyType'],
-        classroom: obj['location'],
-        time: obj['start_time'] + " " + obj['end_time'],
-        term: this.props.term,
-        id: this.props.id
+        className: obj['courseName'],
+        session: obj['session'],
+        classroom: obj['classroom'],
+        time: obj['time'],
+        term: term,
+        id: id
       }
       // construct each meeting with the props given above
-      return (<Meeting {...meetingProps} />);
+      meetings.push(<Meeting {...meetingProps} />);
     });
     // return the day and all the course children underneath it
     return (
@@ -101,7 +106,7 @@ var Meeting = React.createClass({
       display: 'none'
     };
     let displayBlock = {
-      display: 'none'
+      display: 'block'
     };
     // construct the course
     return (
@@ -119,8 +124,8 @@ var Meeting = React.createClass({
 /**** END OF REACT CODE ****/
 
 var loadMeetings = function () {
-  var term = window.ADDED_COURSES[0];
-  var scheduleBlock = window.ADDED_COURSES[1];
+  var term = window.ADDED_COURSES_BY_TERM[0]['term'];
+  var scheduleBlock = window.ADDED_COURSES_BY_TERM[0]['days'];
   var termProps = {
     term: term,
     days: scheduleBlock
@@ -131,7 +136,7 @@ var loadMeetings = function () {
 
 
 export var _init = function() {
-  this.loadMeetings();
+  loadMeetings();
 }
 
   // Where is ADDED_COURSES_BY_TERM populated
