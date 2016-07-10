@@ -117,22 +117,22 @@ var Meeting = React.createClass({
 });
 
 /**** END OF REACT CODE ****/
-var added_sections = [];
 
-var setupScheduleForTerm = function(term) {
-      var term_code = common.termCodeFromArr(term);
-      var sectionsByTerm = _.find(window.ADDED_COURSES_BY_TERM, function(courses_by_term) {
-        return courses_by_term[0] == term_code;
-      });
-      if(!sectionsByTerm) {
-        return;
-      }
-      added_sections = sectionsByTerm[1]; // 1th element is list of sections, 0th is term
-    }
-export var _init = function() {
-    setupScheduleForTerm(window.TERM);
-
+var loadMeetings = function () {
+  var term = window.ADDED_COURSES[0];
+  var scheduleBlock = window.ADDED_COURSES[1];
+  var termProps = {
+    term: term,
+    days: scheduleBlock
   }
+  ReactDOM.render(<Term {...termProps}/>, document.getElementsByClassName("schedule")[0]);
+}
+
+
+
+export var _init = function() {
+  this.loadMeetings();
+}
 
   // Where is ADDED_COURSES_BY_TERM populated
   // Can I get a clean list of the avail quarters?
