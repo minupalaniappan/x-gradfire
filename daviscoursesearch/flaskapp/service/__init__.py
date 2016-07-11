@@ -1,3 +1,4 @@
 from . import schedule
 from . import feed
 from . import profile
+from . import uni_profile
