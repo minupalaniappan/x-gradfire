@@ -2,14 +2,7 @@ import * as common from 'common'
 
 export var TermBody = React.createClass({
   render: function () {
-    var termsdata = this.props.allTerms;
-    var terms = termsdata.map(function(obj, idx) {
-      var termProps = {
-        'quarter': obj['quarter'],
-        'courses': obj['courses'],
-      }
-      return (<Term {...termProps} />)
-    });
+    var terms = loadCoursesTaken();
     return (
       <div>{ terms }</div>
     )
@@ -139,6 +132,35 @@ export var ProgressBody = React.createClass({
   }
 });
 
+export function loadCoursesTaken() {
+
+  /*var termsdata = this.props.allTerms;
+    var terms = termsdata.map(function(obj, idx) {
+      var termProps = {
+        'quarter': obj['quarter'],
+        'courses': obj['courses'],
+      }
+      return (<Term {...termProps} />)
+    });*/
+  var terms = [];
+  var questions = _.groupBy(window.QUESTIONS, function(question){ return (question['term_year']) });
+  for (key in questions) {
+    questions[key] = _.groupBy(questions[key], function(course) { return (course['term_month']) });
+  }
+  for (year in questions) {
+    for (month in questions[year]) {
+      var course = questions[year][month];
+      var termprops = {
+        term: month,
+        year: year,
+        courses: course
+      }
+      terms.push(<Term {...termprops} />);
+    }
+  }
+  return (terms);
+}
+
 export function loadProgress() {
   var elems = [];
   for (key in window.MAJOR_PROGRESS){
@@ -176,6 +198,8 @@ export function buildProgressCard(card, type, name) {
   return (renderedProgress);
 }
 
+
 export function _init() {
+  loadCoursesTaken();
   ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }
