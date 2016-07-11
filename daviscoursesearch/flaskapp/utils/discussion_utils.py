@@ -26,7 +26,7 @@ def convert_timestamps(question):
     # 2016-05-09 16:33:56.096404
     question['timestamp'] = datetime.strptime(question['timestamp'], '%Y-%m-%dT%H:%M:%S.%f')
     #question['timestamp'] = dateutil.parser.parse(question['timestamp']) # fix to avoid using the T in the format
-    for answer in question['answers']:
+    for answer in question.get('answers', []):
         answer['timestamp'] = datetime.strptime(answer['timestamp'], '%Y-%m-%dT%H:%M:%S.%f')
 
     return question
@@ -64,6 +64,45 @@ def questions_from_completed_courses(courses, user_id):
 
 def _subjectNumberPairsForCourses(courses):
  return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
+
+def questionsAskedByUser(user_id):
+    q = """select row_to_json(question_row) as questions FROM (select q.*, sum(vote) votes
+            FROM course_questions AS q
+            LEFT JOIN course_votes votes on votes.question_id = q.id
+            WHERE q.user_id = %s
+            GROUP BY q.id) as question_row;
+        """
+    cur = db_conn.cursor()
+    cur.execute(q, (user_id,))
+
+    questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
+    questions = [escape_user_content(question) for question in questions]
+
+    return questions
+
+def answersGivenByUser(user_id):
+    query = """
+            select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+            (%s = ANY(array_agg(voters.id))) user_voted,
+                array_remove(array_agg(CASE WHEN
+                    voters.role != 'student' AND voters.id != a.user_id
+                    THEN voters.name
+                    ELSE null END), null) endorsements,
+                sum(vote) votes
+            from course_answers a
+            join students on students.id = a.user_id
+            join course_votes votes on votes.answer_id = a.id
+            left join students voters on voters.id = votes.user_id
+            left join course_questions q on q.id = a.question_id
+            where a.user_id = %s
+                AND NOT a.deleted
+            group by a.id, students.id
+            ORDER BY students.role = 'student', sum(vote)) as ans
+    """
+    cur = db_conn.cursor()
+    cur.execute(query, (user_id, user_id))
+
+    return cur.fetchone()[0]
 
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
@@ -130,7 +169,7 @@ def store_question(subject, number, term_year, term_month, question, user_id):
     try:
         cur.execute("""INSERT INTO course_questions (user_id, question, subject, number, term_year, term_month)
             VALUES (%s, %s, %s, %s, %s, %s)
-            RETURNING id""", (user_id, question.strip(), subject, number, term_year, term_month))
+            RETURNING id""", (user_id, html.escape(question.strip()), subject, number, term_year, term_month))
     except psycopg2.IntegrityError as e:
         print(e)
         raise DuplicateSubmissionError()
@@ -149,7 +188,7 @@ def store_answer(question_id, user_id, answer):
     cur = db_conn.cursor()
     try:
         cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
-            (user_id, question_id, answer.strip()))
+            (user_id, question_id, html.escape(answer.strip())))
     except psycopg2.IntegrityError:
         raise LimitOneError()
 

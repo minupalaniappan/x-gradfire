@@ -684,5 +684,8 @@ def feed():
     return render_template('feed.html', **feed_context, **context)
 
 @app.route('/profile/qa')
+@auth_required
 def userQA():
-    return render_template('pages/user_qa.html', **template_context())
+    return render_template('pages/user_qa.html',
+        contributions=service.profile.contributions(session['user_id']),
+        **template_context())

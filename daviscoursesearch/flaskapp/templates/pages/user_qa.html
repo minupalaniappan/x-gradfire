@@ -89,4 +89,10 @@
     </section>
 </section>
 
+<script type="text/json" id="contributionsJson">
+{{ contributions | tojson }}
+</script>
+<script type="text/javascript">
+window.contributions = JSON.parse(document.getElementById('contributionsJson').textContent);
+</script>
 {% include 'common/footer.html' %}

@@ -1,5 +1,5 @@
 from ..utils.student_utils import completed_courses_and_urls
-from ..utils.discussion_utils import questions_and_answers_for_courses, discourseTeamUserId
+from ..utils.discussion_utils import questions_and_answers_for_courses, discourseTeamUserId, questionsAskedByUser, answersGivenByUser
 from itertools import groupby, chain
 
 def _coursesAnnotatedWithContext(courses, user_id):
@@ -35,3 +35,14 @@ def completedCoursesByTerm(user_id):
     courses = _coursesAnnotatedWithContext(completed_courses, user_id)
 
     return _coursesGroupedByTerm(courses)
+
+def contributions(user_id):
+    questions = questionsAskedByUser(user_id)
+    answers = answersGivenByUser(user_id)
+    for question in questions:
+        question['type'] = 'question'
+    for answer in answers:
+        answer['type'] = 'answer'
+
+    return sorted(questions + answers, key=lambda contrib: contrib['timestamp'], reverse=True)
+
