@@ -9,6 +9,19 @@ var Term = React.createClass({
       isShown: true
     })
   },
+  delTheCourse: function (elem) { //we will delete all meetings under that type of class
+    common.delCourse(elem.id);
+    var dayRefs = this.refs;
+    for (var day in dayRefs) {
+      var meetings = dayRefs[day]['props']['meetings'];
+      meetings.forEach(function(val) {
+        var meeting = val;
+        var reactref = dayRefs[day]['refs'][parseInt(meeting['id'])];
+        if (elem['className'] === meeting['courseName'])
+          reactref.setState({ isDeleted: true });
+      });
+    }
+  },
   render: function () {
     let displayNone = {
       display: 'none'
@@ -20,13 +33,15 @@ var Term = React.createClass({
     var term = this.props.term;
     // Construct each day included in the term
     var days = [];
+    var deletefunc = this.delTheCourse;
     termdata.forEach(function (obj) {
       var dayProps = {
         day: obj['day'],
         meetings: obj['meetings'],
-        term: term
+        term: term,
+        termScopeDelete: deletefunc
       }
-      days.push(<Day {...dayProps} />);
+      days.push(<Day ref = {obj['day']} {...dayProps} />);
     });
     return (
       //If we want to show this term, we show it.
@@ -45,6 +60,7 @@ var Day = React.createClass({
     var meetings = [];
     var term = this.props.term;
     var id = this.props.id;
+    var deleteFunc = this.props.termScopeDelete;
     meetingsdata.forEach(function(obj) {
       var meetingProps = {
         className: obj['courseName'],
@@ -52,10 +68,11 @@ var Day = React.createClass({
         classroom: obj['classroom'],
         time: obj['time'],
         term: term,
-        id: id
+        id: id,
+        deleteCourse: deleteFunc
       }
       // construct each meeting with the props given above
-      meetings.push(<Meeting {...meetingProps} />);
+      meetings.push(<Meeting ref = {obj['id']} {...meetingProps} />);
     });
     // return the day and all the course children underneath it
     return (
@@ -77,30 +94,6 @@ var Meeting = React.createClass({
       isDeleted: false //currently not deleted
     });
   },
-  onDeleteCourse: function () { //we will delete all meetings under that type of class
-    common.delCourse(this.props.id)
-    this.setState({
-      isDeleted: true
-    });
-    var currentMeeting = {
-      'className': this.props.className,
-      'term': this.props.term
-    }
-    var meetings = document.getElementsByClassName("course");
-    meetings.forEach(function (value) { //determine if a given meeting is the same course
-      var potentialMeeting = {
-        'className': value.props.className,
-        'term': value.props.term
-      }
-      if (this.validateSameCourse(currentMeeting, potentialMeeting))
-        value.setState({ isDeleted: true });
-    });
-
-  },
-  validateSameCourse: function (deletedMeeting, potentialMeeting) {
-    return (deletedMeeting['className'] === potentialMeeting['className']
-            && deletedMeeting['term'] === potentialMeeting['term'])
-  },
   render: function() {
     let displayNone = {
       display: 'none'
@@ -115,8 +108,9 @@ var Meeting = React.createClass({
         <span className="course-type">{this.props.session}</span>
         <span className="course-location">{this.props.classroom}</span>
         <span className="course-time">{this.props.time}</span>
-        <span className="course-remove" onClick = {this.onDeleteCourse}><i className="fa fa-close"></i></span>
+        <span className="course-remove" onClick={() => this.props.deleteCourse(this.props)}><i className="fa fa-close"></i></span>
       </li>
+
     );
   }
 });
