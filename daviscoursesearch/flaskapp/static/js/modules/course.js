@@ -696,14 +696,53 @@ var SectionMeetings = React.createClass({
   }
 });
 
+var QuestionBody = React.createClass({
+  render: function () {
+    var questions = [];
+    var courseQuestions = window.COURSE['questions'];
+    console.log(courseQuestions);
+    courseQuestions.forEach(function (val) {
+      var qProps = {
+        responseCount: val['answers'].length,
+        qid: val['id'],
+        subject: val['subject'],
+        number: val['number'],
+        question: val['question'],
+        questionVoteCount: val['votes'],
+        IMG: "",
+        contributor: val['asker'],
+        userid: val['user_id'],
+        role: val['role_desc'],
+        timestamp: val['timestamp'],
+        type: "question",
+        voted: val['user_voted'],
+        votable: val['votable'],
+        answers: val['answers'],
+        withComments: true,
+        userAnswered: val['userAnswered'],
+        showReply: false
+      }
+      questions.push(<common.Question {...qProps}/>)
+    });
+    return (
+      <div>
+        { questions }
+      </div>
+    )
+  }
+ });
+
+
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
-  setupEnrollment();
+  //setupEnrollment();
   initialpopulateTeacher();
   var resetButton = document.getElementById('resetButton');
   if($("#instructor_analytics").css('display') != 'none') {
     populateTeacher();
   }
-  ReactDOM.render(<SectionBody />, document.getElementsByClassName("modal-body")[0])
+  console.log("hit");
+  ReactDOM.render(<SectionBody />, document.getElementsByClassName("modal-body")[0]);
+  ReactDOM.render(<QuestionBody />, document.getElementsByClassName("questions-list")[0])
 };
 

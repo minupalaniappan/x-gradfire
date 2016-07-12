@@ -15,26 +15,25 @@ export var Term = React.createClass({
     classes
   */
   render: function () {
-    var courses;
+    var courses = [];
     var coursesdata = this.props.courses; //answers array
-    courses = coursesdata.map(function(obj, num){ //iterate through this array
+    coursesdata.forEach(function(obj) {
       var classprops = {
-        teacher: obj['teacher'],
+        teacher: "Sean Davis",
         subject: obj['subject'],
         number: obj['number'],
-        title: obj['number'],
-        questionCount: 0, //must be replaced
-        category: 'Computer Science',
+        title: obj['course'], //must be replaced
+        questionCount: obj['questionCount'], //must be replaced
+        category: obj['subject'],
         url: obj['url'],
-        hasAnswered: false,
-        qid: obj['id']
+        hasAnswered: obj['hasAnswered'],
+        qid: obj['adviceQuestionId']
       }
-      return (<Class {...classprops} />);
-    });
-
+      courses.push(<TermCourse {...classprops} />)
+    })
     return (
-      <div>
-        <h4 class="term-title">{this.props.quarter}</h4>
+      <div className = "term">
+        <h4 className ="term-title">{this.props.term}, {this.props.year}</h4>
         <div className = "courses-list">
           { courses }
         </div>
@@ -43,7 +42,7 @@ export var Term = React.createClass({
   }
 });
 
-export var Class = React.createClass({
+export var TermCourse = React.createClass({
   /* The props for this element include
     teacher
     subject
@@ -75,13 +74,14 @@ export var Class = React.createClass({
     var responseProps = {
       requiredToDOM: false,
       hasSkip: true,
-      qid: 124 //must be replaced
+      qid: this.props.qid, //must be replaced
+      showReply: true
     }
     var responseBox = <common.Respond {...responseProps} />;
     return (
       <li className="course">
           <p className="course-professor">{this.props.teacher}</p>
-          <a className="course-title" href="{this.props.url}">
+          <a className="course-title" href={this.props.url}>
               <span>{this.props.subject} {this.props.number}</span>: {this.props.title}
           </a>
           <div className="course-action">
@@ -89,7 +89,7 @@ export var Class = React.createClass({
               <span className="questions-count">{this.props.questionCount} unanswered questions</span>
           </div>
           <p className="course-category">{this.props.category}</p>
-          <div style={(!this.props.hasAnswered || this.state.responseForm) ? displayNone : {}}>{ responseBox }</div>
+          <div style={(!this.state.answered || this.state.responseForm) ? displayNone : {}}>{ responseBox }</div>
       </li>
     )
   }
@@ -133,31 +133,16 @@ export var ProgressBody = React.createClass({
 });
 
 export function loadCoursesTaken() {
-
-  /*var termsdata = this.props.allTerms;
-    var terms = termsdata.map(function(obj, idx) {
-      var termProps = {
-        'quarter': obj['quarter'],
-        'courses': obj['courses'],
-      }
-      return (<Term {...termProps} />)
-    });*/
   var terms = [];
-  var questions = _.groupBy(window.QUESTIONS, function(question){ return (question['term_year']) });
-  for (key in questions) {
-    questions[key] = _.groupBy(questions[key], function(course) { return (course['term_month']) });
-  }
-  for (year in questions) {
-    for (month in questions[year]) {
-      var course = questions[year][month];
-      var termprops = {
-        term: month,
-        year: year,
-        courses: course
-      }
-      terms.push(<Term {...termprops} />);
+  var termdata = window.COMPLETED_COURSES;
+  termdata.forEach(function (val) {
+    var termprops = {
+      term: val[0][1],
+      year: val[0][0],
+      courses: val[1]
     }
-  }
+    terms.push(<Term {...termprops} />);
+  });
   return (terms);
 }
 
@@ -200,6 +185,6 @@ export function buildProgressCard(card, type, name) {
 
 
 export function _init() {
-  loadCoursesTaken();
+  ReactDOM.render(<TermBody />, document.getElementsByClassName("term-list")[0]);
   ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }

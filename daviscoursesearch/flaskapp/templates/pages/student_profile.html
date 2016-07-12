@@ -96,33 +96,6 @@
             </div>
         </section>
         <div class="term-list">
-            <div class="term">
-                <h4 class="term-title">Spring Quarter 2016</h4>
-                <div class="courses-list">
-                    <li class="course">
-                        <p class="course-professor">Melissa Chandon</p>
-                        <a class="course-title" href="#">
-                            <span>DES 015</span>: Form and Color
-                        </a>
-                        <div class="course-action">
-                            <a class="btn btn-small btn-gray" href="#">GIVE ADVICE</a>
-                            <span class="questions-count">11 unanswered questions</span>
-                        </div>
-                        <p class="course-category">Design</p>
-                    </li>
-                    <li class="course">
-                        <p class="course-professor">Melissa Chandon</p>
-                        <a class="course-title" href="#">
-                            <span>DES 015</span>: Form and Color
-                        </a>
-                        <div class="course-action">
-                            <a class="btn btn-small btn-gray" href="#">GIVE ADVICE</a>
-                            <span class="questions-count">11 unanswered questions</span>
-                        </div>
-                        <p class="course-category">Design</p>
-                    </li>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -140,41 +113,11 @@
     </div>
   </section>
   <section id = "answerQuestions">
-
   </section>
   <section id = "progress_card">
     <section id = "major_row" class="area_container"></section>
   </section>
-<div>
-  <section>
-    <p class = "totalQuestions">{{ relevant_questions | length }} unanswered questions</p>
-    <div class = "questionsAllAnswered" style = "display: none">
-      <p>Questions all answered</p>
-    </div>
-    {% for q in relevant_questions %}
-      {{ questionCard(q) }}
-    {% endfor %}
-  </section>
-  <section>
-    <div class = "course_list" id = "total">
-      <div>
-        <p>All courses</p>
-      </div>
-      <div>
-        {% for course in completed_courses %}
-          {{ course }}
-          <div>
-            {{ course }}
-            <a href = '{{course["url"]}}'>{{course["course"]}}</a>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  <section>
-    <div id = "test"></div>
-  </section>
-</div>
+
 
 <script type="text/javascript">
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');

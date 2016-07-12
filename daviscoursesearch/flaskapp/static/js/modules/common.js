@@ -1,6 +1,7 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 
 var sassVariables;
+
 export var API = {
       addQuestion: '/api/add_question',
       addAnswer: '/api/add_answer',
@@ -117,78 +118,92 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
-export var QAcommon = React.createClass({
-  /* QA common is the class that is the body for
-  both questions and answers. */
+export var Answer = React.createClass({
+  /* props
+    initialVoteCount
+    voted
+    questionID
+    role
+    subject
+    number
+    questionTimeStamp
+    commentcontributor
+    answer
+    question
+  */
   getInitialState: function() {
     return ({
-      voteCount: this.props.initialVoteCount, //current votes for the question
-      votable: this.determinevotable(), //determine if current user can vote on it
-      voted: this.props.voted //has this current user voted
+      voteCount: this.props.commentVoteCount, //current votes for the question
+      voted: this.props.voted, //has this current user voted
+      isDeleted: false
     });
   },
-  isOwner: function() {
-    //determine if this user wrote the question
-    return (this.props.userid == window.USER_META['id'])
+  onDeleteQuestion: function() {
+    //delete question
+    //var form_data = new FormData();
+    //form_data.append('answer_id', this.props.cid); //preparing to delete
+    //postFormData(API.delAnswer, form_data); //deleted
+    this.setState({ //the state changes, so this is where we can update the dom using the state
+      isDeleted: true //isDelete turns to true realtime
+    });
   },
-  determinevotable: function() {
-     //if they are the owner, if user has already voted on it, if the question/comment can be voted on
-    if (this.isOwner() || !this.props.voted || this.props.votable)
-      return false
-    //if all cases are false, then they are eligible to vote
-    return true
-  },
-  determineBadge: function(role) {
-    //determine if this user should have a verified badge
-    if (role !== 'student')
-      return true //this means they are either a counselor or instructor
-    return false //student
-  },
-  onVote: function(type) {
+  onVote: function() {
     //increment vote count if they are eligible to vote or have not voted
-    if(this.state.votable || !this.state.voted) {
+    if(window.USER_META['id'] !== this.props.userid) {
       this.setState({
         voteCount: this.state.voteCount + 1, //increment vote
         voted: true, //they have now voted
-        votable: false //after voting, state changes to now false
       });
       //write a new FormData with the id and type of element they voted on
-      var form_data = new FormData();
-      form_data.append('item_id', this.props.qid); //the id of the object
-      form_data.append('type', this.props.type); //question or comment
+      //var form_data = new FormData();
+      //form_data.append('item_id', this.props.cid); //the id of the object
+      //form_data.append('type', "comment"); //question or comment
       postFormData(API.upvote, form_data); //sent
     }
   },
-  render: function() {
-    /*render the common elements of questions and answers
-    subject, course number, content, voteCount, profile img src
-    the contributor name, the timestamp
-    Example
-      <p>ECS | 30</p>
-      <p>"content"</p>
-      <p>8 votes</p>
-      <profile img>
-      <p>Verified</p>
-      <p>Christopher Nitta</p>
-      <p>Mar. 3 2016, 5PM</p>
-    */
-    let displayNone = { //use this to determine if there should be a verified badge
+  determineBadge: function() {
+    //determine if this user should have a verified badge
+    if (this.props.role !== 'student')
+      return true //this means they are either a counselor or instructor
+    return false //student
+  },
+  render: function () {
+    var displayNone = {
       display: 'none'
-    };
-
+    }
+    if(this.props.userid == window.USER_META['id'])
+      del = (<a onClick = {this.onDeleteQuestion}>Delete</a>);
     return (
-      <div>
-        <p>{this.props.subject} | {this.props.number}</p>
-        <p>{this.props.content}</p>
-        <p>{this.state.voteCount} votes</p>
-        <p style = {this.determineBadge(this.props.role) ? displayNone : {}} >Verified</p>
-        <img src = {this.props.IMG } />
-        <p>{this.props.contributor}</p>
-        <p>{this.props.timestamp}</p>
-      </div>
+      <li className="question answer">
+          <div className="question-notes">
+              <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
+              <span className="time">{this.props.questionTimeStamp}</span><span className="dot"></span>
+              <span className="vote-count">{this.state.voteCount} Votes</span>
+          </div>
+          <div className="question-title">
+              <span>{this.props.question}</span>
+          </div>
+          <div className="answer-user">
+              <div className="user-image"></div>
+              <div className="user-info">
+                  <span className="name">{this.props.contributor}</span>&nbsp;-&nbsp;<span class="major">Design</span>
+                  <span className="dot"></span>
+                  <p style = {this.determineBadge() ? displayNone : {}} >Verified</p>
+                  <span className="time">{this.props.timeStamp}</span>
+              </div>
+          </div>
+          <div className="answer-post">
+              <p>{this.props.answer}</p>
+          </div>
+          { del }
+          <button onClick = {this.onVote} className="btn btn-gray btn-vote" type="button" style={(this.props.voted) ? displayNone : {}}>
+            VOTE
+          </button>
+      </li>
     )
   }
 });
+
 
 export var Question = React.createClass({
   /*The initial state for question simply includes the
@@ -197,16 +212,36 @@ export var Question = React.createClass({
   */
   getInitialState: function() {
     return ({
-      responseCount: this.props.initialCommentCount, //will change when user responds
-      isDeleted: false //currently not deleted
+      answerCount: this.props.responseCount, //will change when user responds
+      isDeleted: false, //currently not deleted
+      voted: this.props.voted,
+      voteCount: this.props.questionVoteCount,
+      responseBox: false
     });
+  },
+  addComment: function () {
+    this.setState({
+      responseBox: true
+    });
+    console.log(this.state.responseBox);
+  },
+  addVote: function () {
+    this.setState({
+      voteCount: this.state.voteCount + 1, //increment vote
+      voted: true, //they have now voted
+    });
+    //write a new FormData with the id and type of element they voted on
+    //var form_data = new FormData();
+    //form_data.append('answer_id', this.props.cid); //the id of the object
+    //form_data.append('type', "comment"); //question or comment
+    //postFormData(API.upvote, form_data); //sent
   },
   /* Delete the question */
   onDeleteQuestion: function() {
     //delete question
-    var form_data = new FormData();
-    form_data.append('question_id', this.props.qid); //preparing to delete
-    postFormData(API.delQuestion, form_data); //deleted
+    //var form_data = new FormData();
+    //form_data.append('question_id', this.props.qid); //preparing to delete
+    //postFormData(API.delQuestion, form_data); //deleted
     this.setState({ //the state changes, so this is where we can update the dom using the state
       isDeleted: true //isDelete turns to true realtime
     });
@@ -215,7 +250,7 @@ export var Question = React.createClass({
   onRespond: function() {
     //increment comment count
     this.setState({
-      responseCount: this.state.responseCount + 1 //realtime, responseCount ups by 1
+      answerCount: this.state.answerCount + 1 //realtime, responseCount ups by 1
     });
   },
   render: function() {
@@ -225,144 +260,83 @@ export var Question = React.createClass({
     };
 
     //properties common among questions and answers
-    var question, del; //we will use these to set their display for when the question is deleted or not
-    var commonprops = {
-      subject: this.props.subject, //course subject
-      number: this.props.number, //course number
-      content: this.props.content, //question content
-      voteCount: this.props.initialVoteCount, //current question vote count
-      IMG: this.props.IMG, //profile img of the question asker
-      contributor: this.props.contributor, //profile name of the question asker
-      userid: this.props.userid, //id of the question asker
-      role: this.props.role, //role of the asker
-      timestamp: this.props.timestamp, //time stamp of when the question was posted
-      type: this.props.type, //will be "question", check the driver code in profile.js
-      voted: this.props.voted, //has the current user voted this question
-      votable: this.props.votable, //can this question be voted on
-      qid: this.props.qid //the question id
-    }
-    //properties common among all responses
+    var question, del, reply, vote, comments, respond;
 
-    if(this.props.userid == window.USER_META['id']) //if they are the owner, it can have the delete button
-      del = (
-        <a onClick = {this.onDeleteQuestion}>Delete</a> //triggers onDeleteQuestion when clicked
-      );
+    if(this.props.userid == window.USER_META['id'])
+      del = (<a onClick = {this.onDeleteQuestion}>Delete</a>);
+    if(!this.props.userAnswered)
+      reply = (<button className="btn btn-primary btn-reply" type="button" onClick = {this.addComment}>REPLY</button>)
+    if(!this.state.voted)
+      vote = (<button className="btn btn-gray btn-vote" type="button" onClick = {this.addVote}>VOTE</button>)
+
+    var responseProps = {
+      subject: this.props.subject,
+      number: this.props.number,
+      IMG: "",
+      qid: this.props.qid,
+      replyButton: this.props.showReply
+    }
+
     if(!this.state.isDeleted) {
-      var commonContent = <QAcommon {...commonprops} />; //will be the question header
-      var comments; //lets see if we want to show comments or if it has comments
-      var responseForm = <Respond {...commonprops} /> //response form
+      var responseForm = <Respond {...responseProps} /> //response form
 
       //if there are more than 0 comments and we want to show comments
-      if (this.props.initialCommentCount && withComments) {
+      if (this.props.responseCount && this.props.withComments) {
         var commentsdata = this.props.answers; //answers array
-        comments = commentsdata.map(function(obj, num){ //iterate through this array
+        var comments = [];
+        commentsdata.forEach(function(obj){ //iterate through this array
           var commentprops = {
             subject: this.props.subject, //subject of question
             number: this.props.number, //class num of question
-            content: obj['answer'], //answer to the comment
-            voteCount: obj['votes'], //votes on the comment
+            question: this.props.question,
+            questionTimeStamp: this.props.timestamp,
+            answer: obj['answer'], //answer to the comment
+            commentVoteCount: obj['votes'], //votes on the comment
             IMG: "", //profile img of the contributor to the comment
             contributor: obj['answerer'], //the name of the contributor
             userid: obj['user_id'], //commenter id
             role: obj['role'], //commenter role
-            timestamp: obj['timestamp'], //timestamp of the comment
+            timeStamp: obj['timestamp'], //timestamp of the comment
             type: "comment", //of type comment
             voted: obj['user_voted'], //has the user voted on this comment
-            votable: true, //will always be able to vote on comment
             cid: obj['id'], //comment id
             qid: this.props.qid //parent question id
           }
-          return (<Comment {...commentprops} />);
+          comments.push(<Answer {...commentprops}/>);
         });
       }
       question = (
-        <div>
-          { commonContent }
-          { del }
-          <div style={(!this.props.withComments) ? displayNone : {}}>
+        <li className="question" style={(this.state.isDeleted) ? displayNone : {}}>
+          <div className="question-notes">
+              <span className="time">{this.props.timestamp}</span><span className="dot"></span>
+              <span className="answer-count">{this.state.answerCount} Answers</span><span className="dot"></span>
+              <span className="vote-count">{this.state.voteCount} Votes</span>
+          </div>
+          <div className="question-title">
+              <span>{this.props.question}</span>
+          </div>
+          <div className="question-actions">
+              { reply }
+              { vote }
+              { del }
+          </div>
+          <div>
             { comments }
           </div>
-          <div style={(this.props.userAnswered) ? displayNone : {}}>
+          <div style={(!this.state.responseBox) ? displayNone : {}}>
             { responseForm }
           </div>
-        </div>
+        </li>
       )
     }
     //Generate the question
     return (
       //the inline style is to determine if it should be there or  not
-      <div>
-        { question }
-      </div>
+      <div>{ question }</div>
     )
   }
 });
 
-export var Comment = React.createClass({
-  /* The initial state of a comment does not include
-  a response count. Only the isDeleted flag is set */
-
-  /* COMMENT IS UNTESTED */
-
-  getInitialState: function() {
-    return({
-      isDeleted: false, //comment won't be deleted on load
-    })
-  },
-  /* Delete the comment */
-  onDeleteComment: function() {
-    var form_data = new FormData();
-    form_data.append('answer_id', answer_id); //prep delete
-    DCS.common.postFormData(API.delAnswer, form_data); //delete
-    this.setState({
-      isDeleted: true //real time set the state
-    });
-  },
-  render: function() {
-    /* Properties common among all questions and answers */
-    var comment, del; //we will use these to set their display for when the comment is deleted or not
-    var commonprops = {
-      subject: this.props.subject,
-      number: this.props.number,
-      content: this.props.content,
-      voteCount: this.props.initialVoteCount,
-      IMG: this.props.IMG,
-      contributor: this.props.contributor,
-      userid: this.props.userid,
-      role: this.props.role,
-      timestamp: this.props.timestamp,
-      type: this.props.type,
-      voted: this.props.voted,
-      votable: this.props.votable,
-    }
-    /* Properties common among all answers */
-    var cprops = {
-      cid: this.props.cid, // the comment id
-      qid: this.props.qid // its question parent id
-    }
-
-    if(this.props.userid == window.USER_META['id'])
-      del = (
-        <a onClick = {this.onDeleteComment}>Delete</a> //if this user is the writer of the comment, add delete
-      );
-    if(!this.state.isDeleted)
-      comment = (
-        <div {...this.cprops}>
-          <QAcommon {...this.commonprops}>
-          </QAcommon>
-          { del }
-        </div>
-      )
-
-    /* Generate the comment */
-    return(
-      //inline style to determine if it should be seen or not
-      <div>
-        { comment }
-      </div>
-    )
-  }
-});
 export var Respond = React.createClass({
   // var newStyle = {"color":"red", "text-align":"center"}; // example
   /* The initial state of the response box is "". We will also check
@@ -373,12 +347,20 @@ export var Respond = React.createClass({
   getInitialState: function () {
     return({
       response: '',
-      isRespondable: this.checkResponable //check if user is eligible to Respond
+      isRespondable: this.checkResponable, //check if user is eligible to Respond
+      isShown: false
     })
   },
-  checkResponsable: function () {
-    //Have they answered it or did they contribute the question
-    return (!(this.props.isOwner()));
+  hideResponseBox: function () {
+    this.setState({
+      isShown: false
+    });
+  },
+  showResponseBox: function () {
+    var curState = this.state.isShown;
+    this.setState({
+      isShown: !curState
+    });
   },
   setResponse: function (e) {
     //setResponse listens to the onChange and sets the value of the content at all times
@@ -392,13 +374,13 @@ export var Respond = React.createClass({
       this.setState({
         isRespondable: false //user cannot Respond anymore
       });
-      form_data.append('question_id', this.props.qid); //fetch the question id to post to
-      form_data.append('answer', this.state.response); //fetch the current state of response
-      form_data.append('user_id', window.USER_META['id']); //tie it to user id
+      //form_data.append('question_id', this.props.qid); //fetch the question id to post to
+      //form_data.append('answer', this.state.response); //fetch the current state of response
+      //form_data.append('user_id', window.USER_META['id']); //tie it to user id
       //post the comment with an empty binding to DCS.course. Not needed
-      this.postFormData(DCS.common.API.addAnswer, form_data);
-      if(this.props.requiredToDOM) //if you want to add the comment immidietly to the DOM
-        this.postCommentToDOM("", form_data);
+      //this.postFormData(DCS.common.API.addAnswer, form_data);
+      //if(this.props.requiredToDOM) //if you want to add the comment immidietly to the DOM
+        //this.postCommentToDOM("", form_data);
     }
   },
   postCommentToDOM: function (course, json) {
@@ -426,7 +408,7 @@ export var Respond = React.createClass({
       //get the specific question
       questionArr.filter(question => question.getAttribute("data-qid") > String(this.props.qid));
       //when you filter as such, you will only need to refer to the first element
-      ReactDOM.render(<Comment {...commentprops} />, questionArr[0]);
+      ReactDOM.render(<Answer {...commentprops} />, questionArr[0]);
     }
   },
   determineSkip: function () { //determine what type of Respond form we have (i.e skip vs no skip)
@@ -440,12 +422,20 @@ export var Respond = React.createClass({
     };
     return (
       <div>
-        <button name = "reply">Reply</button>
-        <button name = "skip" style={(!this.props.hasSkip) ? displayNone : {}}>Skip</button>
-        <form onSubmit = {this.sendResponse}>
-          <input type = "text" placeholder = "type a response" onChange={this.setResponse} />
-          <input type = "submit" value = "Submit"/>
-        </form>
+        <div className="question-actions">
+            <button className="btn btn-primary btn-reply" type="button" style={(!this.props.replyButton) ? displayNone : {}} onClick = {this.showResponseBox}>REPLY</button>
+            <button className="btn btn-link btn-skip" type="button" style={(!this.props.hasSkip) ? displayNone : {}}>SKIP</button>
+            <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
+        </div>
+        <div className="question-reply" style={(this.state.isShown) ? {} : displayNone}>
+            <form onSubmit = {this.sendResponse}>
+              <textarea className="form-input" placeholder="Type a response" onChange={this.setResponse}></textarea>
+              <div className="reply-actions">
+                <button className="btn btn-link btn-cancel-reply" type="button" onClick = {this.hideResponseBox}>CANCEL</button>
+                <button className="btn btn-primary btn-submit-reply" type="submit">SUBMIT</button>
+              </div>
+            </form>
+        </div>
       </div>
     )
   }

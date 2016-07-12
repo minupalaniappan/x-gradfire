@@ -3,38 +3,6 @@
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
 
-{% macro sectionList(section) %}
-    <div class="course-section-inner metaData">
-        <h4 class="courseNum" crn="{{ section['crn'] }}">{{ section['section'] }}</h4>
-        <div class="section-info tableMeta">
-            <span class="instructor">Instructor: <strong>{{ section['instructor'] }}</strong></span><span class="dot"></span>
-            <span class="seats" seats = "{{ section['available_seats'] }}">Seats: <strong>{{ section['available_seats'] ~ ' of ' ~ section['max_enrollment']}}</strong></span><span class="dot"></span>
-            <span class="waitlist" waitlist = "{{ section['waitlist_length'] }}">Waitlist: <strong>{{ section['waitlist_length'] }}</strong></span><span class="dot"></span>
-            <span class="crn">CRN: <strong>{{ section['crn'] }}</strong></span>
-        </div>
-    </div>
-    <div class="meeting-types meetingWrapper">
-        {#<div id="meetingClone" style="display: none">
-          {{ event({}) }}
-        </div>#}
-        {% for meeting in section['meetings_sorted_time'] %}
-            {{ event(meeting) }}
-        {% endfor %}
-    </div>
-    <button class="courseBtn btn btn-small btn-dark-blue" id="addBtn" courseID = "{{ section['id'] }}" crn = "{{ section['crn'] }}"  event="false">ADD</button>
-{% endmacro %}
-
-{% macro event(meet) %}
-  <div class="meeting meetingContainer">
-    <h5 class="type">{{ meet['prettyType'] }}</h5>
-    <p class="location">{{ meet['location'] }}</p>
-    <div class="timeAndDay">
-      <p class="timeSpan">{{ meet['start_time'] }} to {{ meet['end_time'] }}</p>
-      <p class="days">{{ meet['days']|join(', ') }}</p>
-    </div>
-  </div>
-{% endmacro %}
-
 <section class="main-inner clearfix">
     <div class="course-left main-inner-col">
         <div class="course-main">
@@ -52,23 +20,6 @@
                 <button class="btn btn-primary" type="button">ASK A QUESTION</button>
             </div>
             <ul class="questions-list">
-                {% for question in course['questions'] %}
-                    <li class="question">
-                        <div class="question-notes">
-                            <span class="time">1 hr</span><span class="dot"></span>
-                            <span class="answer-count">6 Answers</span><span class="dot"></span>
-                            <span class="vote-count">2 Votes</span>
-                        </div>
-                        <div class="question-title">
-                            <span>{{ question['question'] }}</span>
-                        </div>
-                        <div class="question-actions">
-                            <button class="btn btn-primary btn-reply" type="button">REPLY</button>
-                            <button class="btn btn-gray btn-vote" type="button">VOTE</button>
-                            <button class="btn btn-icon btn-link btn-save saved" type="button"><i class="fa fa-star"></i></button>
-                        </div>
-                    </li>
-                {% endfor %}
             </ul>
         </div>
     </div>
@@ -140,36 +91,6 @@
             </div>
             <div class="modal-body">
                 <div class="filters">
-                    <!--<div class="filter form-group">
-                        <label>Filter by professor</label>
-                        <div class="dropdown-wrapper">
-                            <div class="dropdown-select">
-                                <div class="dropdown-select-text dropdown-small">
-                                    <span class="dropdown-select-value">All</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
-                                </div>
-                                <select id="teachers">
-                                    <option>All</option>
-                                    {% for instructor in course['instructors'] %}
-                                        <option>{{ instructor['name'] }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="filter form-group">
-                        <label>Sort</label>
-                        <div class="dropdown-wrapper">
-                            <div class="dropdown-select">
-                                <div class="dropdown-select-text dropdown-small">
-                                    <span class="dropdown-select-value">Seats Available</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
-                                </div>
-                                <select id="sorts">
-                                    <option value = "seatsAvailable">Seats Available</option>
-                                    <option value = "sectionNumber">Section Number</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div> -->
                 </div>
                 <div id="sectionList">
                 </div>
