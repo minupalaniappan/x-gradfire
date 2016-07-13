@@ -163,9 +163,16 @@ export var QuestionBar = React.createClass ({
 export var OwnerBar = React.createClass ({
   render: function () {
     var del;
-    if (this.props.userid === window.USER_META['id'])
+    if (this.props.userid === window.USER_META['id']) {
       del = (<a onClick={() => this.props.delete()}>Delete</a>);
-    return ({ del });
+    } else {
+      del = (<a></a>);
+    }
+    return (
+      <div>
+        { del }
+      </div>
+    );
   }
 });
 
@@ -245,7 +252,7 @@ export var Answer = React.createClass({
       timestamp: this.props.timestamp
     }
     var delprops = {
-      id: this.props.cid,
+      userid: this.props.userid,
       delete: this.delete,
       userid: this.props.userid
     }
@@ -379,7 +386,7 @@ export var Question = React.createClass ({
       hasVoted: this.props.hasVoted
     }
     var delprops = {
-      id: this.props.qid,
+      userid: this.props.userid,
       delete: this.delete,
       userid: this.props.userid
     }
@@ -397,8 +404,9 @@ export var Question = React.createClass ({
       display: 'none'
     }
     var answers = [];
-    if (this.props.answers) {
-      this.props.answers.forEach(function (answer) {
+    var answerdata = this.props.answers;
+    if (this.props.answers.length) {
+      answerdata.forEach(function (answer) {
         var answerprop = {
           votes: answer['votes'],
           timestamp: answer['timestamp'],
