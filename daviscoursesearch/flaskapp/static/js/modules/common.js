@@ -118,13 +118,6 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
-
-
-
-
-
-
-
 export var MetaData = React.createClass({
   getInitialState: function () {
     return ({
@@ -133,8 +126,8 @@ export var MetaData = React.createClass({
   },
   render: function () {
     if (this.props.isQuestion) {
-      var totalAnswers = return(<span className="answer-count">{this.props.answerCount} Answers</span>);
-      var extraDot = return(<span className="dot"></span>);
+      var totalAnswers = (<span className="answer-count">{this.props.answerCount} Answers</span>);
+      var extraDot = (<span className="dot"></span>);
     }
     return (
       <div className="question-notes">
@@ -147,9 +140,14 @@ export var MetaData = React.createClass({
 });
 
 export var QuestionBar = React.createClass ({
+  getInitialState: function () {
+    return ({
+      text: 'REPLY'
+    })
+  },
   render: function () {
     if(!this.props.userAnswered)
-      reply = (<button className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>REPLY</button>)
+      reply = (<button className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>{this.state.text}</button>)
     if(!this.props.hasSkip)
       skip = (<button className="btn btn-link btn-skip" type="button" onClick={() => this.props.skip()}>SKIP</button>)
     return (
@@ -163,17 +161,19 @@ export var QuestionBar = React.createClass ({
 });
 
 export var OwnerBar = React.createClass ({
-  var del;
-  if (this.props.userid === window.USER_META['id'])
-    del = (<a onClick={() => this.props.delete()}>Delete</a>);
   render: function () {
+    var del;
+    if (this.props.userid === window.USER_META['id'])
+      del = (<a onClick={() => this.props.delete()}>Delete</a>);
     return ({ del });
   }
 });
 
 export var VoteBar = React.createClass ({
   getInitialState: function () {
-    voted: this.props.hasVoted
+    return ({
+      voted: this.props.hasVoted
+    })
   },
   render: function () {
     let displayNone = {
@@ -214,10 +214,12 @@ export var AnswerHeader = React.createClass({
 
 export var Answer = React.createClass({
   getInitialState: function () {
-    isShown: true
+    return ({
+      isShown: true
+    })
   },
   vote: function () {
-    var ref = this.refs[this.props.cid];
+    var ref = this;
     var metaElem = ref.children[0];
     var voteElem = ref.children[4];
     voteElem.setState({
@@ -228,7 +230,7 @@ export var Answer = React.createClass({
     });
   },
   delete: function () {
-    var ref = this.refs[this.props.cid];
+    var ref = this;
     ref.setState({
       isShown: false
     })
@@ -269,7 +271,7 @@ export var Answer = React.createClass({
 
 export var SingleAnswer = React.createClass({
   vote: function () {
-    var ref = this.refs[this.props.cid];
+    var ref = this;
     var metaElem = ref.children[0];
     var voteElem = ref.children[4];
     voteElem.setState({
@@ -291,7 +293,7 @@ export var SingleAnswer = React.createClass({
     var answerheaderprops = {
       contributor: this.props.contributor,
       role: this.props.role,
-      timestamp: this.props.timestamp
+      timestamp: this.props.commenttimestamp
     }
     var voteprops = {
       id: this.props.cid,
@@ -315,19 +317,47 @@ export var SingleAnswer = React.createClass({
 });
 
 export var Question = React.createClass ({
+  getInitialState: function () {
+    return ({
+      isShown: true
+    })
+  },
   reply: function () {
-
+    var responseBox = this.children[5];
+    var replybtn = this.children[2].children[0];
+    var currentText = replybtn.state.text;
+    responseBox.setState({
+      isShown: !responseBox.state.isShown
+    });
+    replybtn.setState({
+      text: function () {
+        if (replybtn.state.text === 'REPLY')
+          return ('CLOSE');
+        return ('REPLY')
+      }
+    });
   },
   skip: function () {
-
+    this.setState({
+      isShown: false
+    });
   },
-  vote: function (id) {
-
+  vote: function () {
+    var metaElem = this.children[0];
+    var voteElem = this.children[4];
+    voteElem.setState({
+      'voted': true
+    });
+    metaElem.setState({
+      'votes': metaElem.state.votes + 1
+    });
   },
-  delete: function (id) {
-
+  delete: function () {
+    this.setState({
+      isShown: false
+    });
   },
-  addAnswer: function () {
+  addAnswer: function (content) {
 
   },
   render: function () {
@@ -363,14 +393,34 @@ export var Question = React.createClass ({
     var del = (<OwnerBar {...delprops}/>);
     var vote = (<VoteBar {...voteprops}/>);
     var response = (<Response {...responseprops} />);
+    var displayNone = {
+      display: 'none'
+    }
+    var answers = [];
+    if (this.props.answers) {
+      this.props.answers.forEach(function (answer) {
+        var answerprop = {
+          votes: answer['votes'],
+          timestamp: answer['timestamp'],
+          contributor: answer['answerer'],
+          role: answer['role_desc'],
+          cid: answer['id'],
+          userid: answer['user_id'],
+          hasVoted: answer['user_voted'],
+          answer: answer['answer']
+        }
+        answers.push(<Answer {...answerprop} />);
+      })
+    }
     return (
-      <div ref = {this.props.qid}>
+      <div ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
         { header }
         { question }
         { actionbar }
         { del }
         { vote }
         { response }
+        { answers }
       </div>
     )
   }
@@ -394,7 +444,7 @@ export var Response = React.createClass({
     };
     return (
       <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
-          <form onSubmit = {this.props.sendResponse}>
+          <form onSubmit = {this.props.sendResponse(this.state.response)}>
             <textarea className="form-input" placeholder="Type a response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
               <button className="btn btn-primary btn-submit-reply" type="submit">SUBMIT</button>
