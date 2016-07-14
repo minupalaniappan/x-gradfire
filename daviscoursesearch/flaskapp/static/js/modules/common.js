@@ -213,7 +213,7 @@ export var AnswerHeader = React.createClass({
       <div className="answer-user">
           <div className="user-image"></div>
           <div className="user-info">
-              <span className="name">{this.props.contributor}</span>&nbsp;-&nbsp;<span class="major">Design</span>
+              <span className="name">{this.props.contributor}</span>&nbsp;-&nbsp;<span className="major">Design</span>
               <span className="dot"></span>
               <p style = {this.determineBadge() ? displayNone : {}}>Verified</p>
               <span className="time">{this.props.timestamp}</span>
@@ -283,8 +283,8 @@ export var Answer = React.createClass({
 export var SingleAnswer = React.createClass({
   vote: function () {
     var ref = this;
-    var metaElem = ref.children[0];
-    var voteElem = ref.children[4];
+    var metaElem = ref.refs['meta'];
+    var voteElem = ref.refs['vote'];
     voteElem.setState({
       'voted': true
     });
@@ -311,16 +311,17 @@ export var SingleAnswer = React.createClass({
       vote: this.vote,
       hasVoted: this.props.hasVoted
     }
-    var header = (<MetaData {...headerprops}/>);
+    var header = (<MetaData ref = {'meta'} {...headerprops}/>);
+    var questioncontent = (<div className="question-title"><span>{this.props.question}</span></div>);
     var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
     var answerheader = (<AnswerHeader {...answerheaderprops}/>);
-    var vote = (<VoteBar {...voteprops}/>);
+    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
       <div ref = {this.props.cid}>
         { header }
         { answerheader }
         { answercontent }
-        <a class="btn btn-light-blue btn-small" href="#">READ MORE</a>
+        <a className="btn btn-light-blue btn-small" href="#">READ MORE</a>
         { vote }
       </div>
     )
@@ -339,7 +340,6 @@ export var Question = React.createClass ({
     return ('REPLY')
   },
   reply: function () {
-    console.log(this.refs);
     var responseBox = this.refs['response'];
     var replybtn = this.refs['actionbar'];
     var currentText = replybtn.state.text;
@@ -415,7 +415,7 @@ export var Question = React.createClass ({
     }
     var answers = [];
     var answerdata = this.props.answers;
-    if (this.props.answers.length) {
+    if (this.props.answers) {
       answerdata.forEach(function (answer) {
         var answerprop = {
           votes: answer['votes'],

@@ -681,7 +681,7 @@ def feed():
     context = template_context()
     user_id = session['user_id']
     feed_context = service.feed.context(user_id, context['added_courses'])
-    return render_template('feed.html', **feed_context, **context)
+    return render_template('pages/feed.html', **feed_context, **context)
 
 @app.route('/profile/qa')
 @auth_required

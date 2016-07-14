@@ -10,6 +10,7 @@ import * as login from 'login'
 import * as signup from 'modules/signup'
 import * as transcript_upload from 'transcript_upload'
 import * as user_settings from 'user_settings'
+import * as feed from 'feed'
 
 var initByPage = {
   'index': index._init,
@@ -21,7 +22,8 @@ var initByPage = {
   'login': login._init,
   'signup': signup._init,
   'transcript_upload': transcript_upload._init,
-  'user_settings': user_settings._init
+  'user_settings': user_settings._init,
+  'feed': feed._init
 };
 
 var start = function() {

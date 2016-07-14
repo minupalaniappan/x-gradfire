@@ -68,9 +68,12 @@ export var TermCourse = React.createClass({
     var currentIsShown = responseBox.state.isShown;
     var currentAdviceText = this.state.advice;
     responseBox.setState({
-      isShown: !currentIsShown,
+      isShown: !currentIsShown
+    });
+    this.setState({
       advice: this.determineBtnText(currentAdviceText)
     });
+
   },
   addAdvice: function () {
 
@@ -85,7 +88,7 @@ export var TermCourse = React.createClass({
     }
     var responseBox = <common.Response ref = {'response'} {...responseProps} />;
     return (
-      <li className="course">
+      <li className="course" ref = {this.props.qid}>
           <p className="course-professor">{this.props.teacher}</p>
           <a className="course-title" href={this.props.url}>
               <span>{this.props.subject} {this.props.number}</span>: {this.props.title}
