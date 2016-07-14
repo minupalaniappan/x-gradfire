@@ -378,7 +378,9 @@ export var Question = React.createClass ({
     }
     var questionbarprops = {
       userAnswered: this.props.userAnswered,
-      hasSkip: this.props.hasSkip
+      hasSkip: this.props.hasSkip,
+      reply: this.reply,
+      skip: this.skip
     }
     var voteprops = {
       id: this.props.qid,
