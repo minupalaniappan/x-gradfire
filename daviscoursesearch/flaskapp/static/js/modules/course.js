@@ -732,7 +732,6 @@ export var _init = function() {
   if($("#instructor_analytics").css('display') != 'none') {
     populateTeacher();
   }
-  console.log("hit");
   ReactDOM.render(<SectionBody />, document.getElementsByClassName("modal-body")[0]);
   ReactDOM.render(<QuestionBody />, document.getElementsByClassName("questions-list")[0])
 };

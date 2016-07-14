@@ -149,15 +149,30 @@ export var QuestionBar = React.createClass ({
     })
   },
   render: function () {
-    var skip, reply;
+    var skip, reply, vote, del;
+    var voteprops = {
+      id: this.props.qid,
+      vote: this.props.vote,
+      hasVoted: this.props.hasVoted
+    }
+    var delprops = {
+      userid: this.props.userid,
+      delete: this.props.delete,
+      userid: this.props.userid
+    }
+
     if(!this.props.userAnswered)
       reply = (<button ref = {'reply'} className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>{this.state.text}</button>)
     if(this.props.hasSkip)
       skip = (<button ref = {'skip'} className="btn btn-link btn-skip" type="button" onClick={() => this.props.skip()}>SKIP</button>)
+    var del = (<OwnerBar {...delprops}/>);
+    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
       <div className="question-actions">
         { reply }
+        { vote }
         { skip }
+        { del }
         <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
       </div>
     )
@@ -183,18 +198,22 @@ export var OwnerBar = React.createClass ({
 export var VoteBar = React.createClass ({
   getInitialState: function () {
     return ({
-      voted: this.props.hasVoted
+      voted: this.props.hasVoted,
+      text: this.fetchvotetext(this.props.hasVoted)
     })
+  },
+  fetchvotetext: function (flag) {
+    if(flag)
+      return ('Voted');
+    return ('Vote')
   },
   render: function () {
     let displayNone = {
       display: 'none'
     };
-    vote = (<button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.vote()} style={(this.state.voted) ? displayNone : {}}>VOTE</button>)
+    vote = (<button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>)
     return(
-      <div>
-        { vote }
-      </div>
+      <button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>
     )
   }
 });
@@ -234,10 +253,11 @@ export var Answer = React.createClass({
     var metaElem = ref.children[0];
     var voteElem = ref.children[4];
     voteElem.setState({
-      'voted': true
+      voted: true,
+      text: voteElem.fetchvotetext(true)
     });
     metaElem.setState({
-      'votes': metaElem.state.votes + 1
+      votes: metaElem.state.votes + 1
     });
   },
   delete: function () {
@@ -286,10 +306,11 @@ export var SingleAnswer = React.createClass({
     var metaElem = ref.refs['meta'];
     var voteElem = ref.refs['vote'];
     voteElem.setState({
-      'voted': true
+      voted: true,
+      text: voteElem.fetchvotetext(true)
     });
     metaElem.setState({
-      'votes': metaElem.state.votes + 1
+      votes: metaElem.state.votes + 1
     });
   },
   render: function () {
@@ -357,13 +378,14 @@ export var Question = React.createClass ({
   },
   vote: function () {
     var metaElem = this.refs['meta'];
-    var voteElem = this.refs['vote'];
+    var voteElem = this.refs['actionbar'].refs['vote'];
     if (!voteElem.state.voted) {
       voteElem.setState({
-        'voted': true
+        voted: true,
+        text: voteElem.fetchvotetext(true)
       });
       metaElem.setState({
-        'votes': metaElem.state.votes + 1
+        votes: metaElem.state.votes + 1
       });
     }
   },
@@ -388,17 +410,12 @@ export var Question = React.createClass ({
       userAnswered: this.props.userAnswered,
       hasSkip: this.props.hasSkip,
       reply: this.reply,
-      skip: this.skip
-    }
-    var voteprops = {
+      skip: this.skip,
       id: this.props.qid,
-      vote: this.vote,
-      hasVoted: this.props.hasVoted
-    }
-    var delprops = {
+      hasVoted: this.props.hasVoted,
       userid: this.props.userid,
-      delete: this.delete,
-      userid: this.props.userid
+      vote: this.vote,
+      delete: this.delete
     }
     var responseprops = {
       id: this.props.qid,
@@ -407,15 +424,14 @@ export var Question = React.createClass ({
     var header = (<MetaData ref = {'meta'} {...headerprops}/>);
     var question = (<div className="question-title"><span>{this.props.question}</span></div>);
     var actionbar = (<QuestionBar ref = {'actionbar'} {...questionbarprops}/>);
-    var del = (<OwnerBar {...delprops}/>);
-    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     var response = (<Response ref = {'response'} {...responseprops} />);
     var displayNone = {
       display: 'none'
     }
     var answers = [];
     var answerdata = this.props.answers;
-    if (this.props.answers) {
+
+    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
       answerdata.forEach(function (answer) {
         var answerprop = {
           votes: answer['votes'],
@@ -435,8 +451,6 @@ export var Question = React.createClass ({
         { header }
         { question }
         { actionbar }
-        { del }
-        { vote }
         { response }
         { answers }
       </div>
