@@ -54,30 +54,36 @@ export var TermCourse = React.createClass({
   */
   getInitialState: function() {
     return({
-      responseForm: false, //comment won't be deleted on load
       answered: this.props.hasAnswered,
       advice: 'Give Advice'
     })
   },
+  determineBtnText: function (text) {
+    if (text === 'Give Advice')
+      return ('Close');
+    return ('Give Advice');
+  },
   onClickAdvice: function () {
-    if(!this.state.responseForm) {
-      this.setState({
-        responseForm: true,
-        advice: 'Close'
-      });
-    }
+    var responseBox = this.refs['response'];
+    var currentIsShown = responseBox.state.isShown;
+    var currentAdviceText = this.state.advice;
+    responseBox.setState({
+      isShown: !currentIsShown,
+      advice: this.determineBtnText(currentAdviceText)
+    });
+  },
+  addAdvice: function () {
+
   },
   render: function () {
     let displayNone = {
       display: 'none'
     };
     var responseProps = {
-      requiredToDOM: false,
-      hasSkip: true,
-      qid: this.props.qid, //must be replaced
-      showReply: true
+      id: this.props.qid, //must be replaced
+      sendResponse: this.addAdvice
     }
-    var responseBox = <common.Respond {...responseProps} />;
+    var responseBox = <common.Response ref = {'response'} {...responseProps} />;
     return (
       <li className="course">
           <p className="course-professor">{this.props.teacher}</p>
@@ -89,7 +95,7 @@ export var TermCourse = React.createClass({
               <span className="questions-count">{this.props.questionCount} unanswered questions</span>
           </div>
           <p className="course-category">{this.props.category}</p>
-          <div style={(!this.state.answered || this.state.responseForm) ? displayNone : {}}>{ responseBox }</div>
+          <div>{ responseBox }</div>
       </li>
     )
   }
