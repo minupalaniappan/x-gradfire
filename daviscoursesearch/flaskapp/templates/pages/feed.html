@@ -1,0 +1,43 @@
+{% set page = 'feed' %}
+
+{% include 'common/header.html' %}
+
+<section class="tip">
+    <p>Tip: Your feed consists of questions from courses you've taken and answers from questions you've asked or saved.</p>
+    <span class="close-tip">x</span>
+</section>
+<section class="main-inner clearfix">
+    <div class="feed-left main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">Recent Questions</h3>
+            <div class="page-header-right">
+                <a class="btn btn-gray btn-small" href="/profile/qa">VIEW MY QUESTIONS &amp; ANSWERS</a>
+            </div>
+        </section>
+        <div class="listings">
+            <ul class="questions-list">
+            </ul>
+        </div>
+    </div>
+    <div class="feed-right main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">Related Answers</h3>
+        </section>
+        <div class="listings">
+            <ul class="questions-list answers-list">
+            </ul>
+        </div>
+    </div>
+</section>
+<script id="recentQuestions" type="text/json">
+{{ recentQuestions | tojson }}
+</script>
+<script id="answersRelevantToSchedule" type="text/json">
+{{ answersRelevantToSchedule | tojson }}
+</script>
+<script type="text/javascript">
+window.recentQuestions = JSON.parse(document.getElementById('recentQuestions').textContent);
+window.answersRelevantToSchedule = JSON.parse(document.getElementById('answersRelevantToSchedule').textContent);
+</script>
+
+{% include 'common/footer.html' %}
