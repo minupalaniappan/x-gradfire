@@ -77,15 +77,23 @@ export var ClassFilter = React.createClass({
 			type: 'all'
 		});
 	},
+	fetchAllSubjects: function () {
+		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
+		subjects = subjects.filter(function (val) {
+			return (val !== undefined);
+		});
+		return (subjects);
+	},
 	render: function () {
+		this.fetchAllSubjects();
 		var active = {
 			background: 'gray'
 		}
 		return (
 			<nav>
-				<ul class="nav courses">
+				<ul className="nav courses">
 	                <label>Courses</label>
-	                <li class="active">
+	                <li className="active">
 	                    <a>All Courses</a>
 	                </li>
 	                <li>
@@ -140,8 +148,6 @@ export var ClassFilter = React.createClass({
 });*/
 
 export function _init() {
-	console.log("hit");
-	ReactDOM.render(<TypeFilter />, document.getElementsByClassName("main-inner-col")[0]);
-	ReactDOM.render(<Sort />, document.getElementsByClassName("main-inner-col")[0]);
+	ReactDOM.render(<ClassFilter />, document.getElementsByClassName("main-inner-col")[0]);
 
 }
