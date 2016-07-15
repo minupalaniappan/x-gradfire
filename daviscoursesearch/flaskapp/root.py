@@ -125,7 +125,7 @@ def home():
     if context['user_meta']:
         return redirect(url_for('profile'))
 
-    return render_template('index.html', **context)
+    return render_template('pages/index.html', **context)
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
