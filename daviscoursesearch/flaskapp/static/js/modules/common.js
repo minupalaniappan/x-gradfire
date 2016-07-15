@@ -398,13 +398,15 @@ export var Question = React.createClass ({
   addAnswer: function (content) {
     var replybtn = this.refs['actionbar'];
     var response = this.refs['response'];
-    replybtn.setState({
-      text: 'Replied!',
-      hasAnswered: true
-    });
-    response.setState({
-      isShown: false
-    });
+    if (response.state.response) {
+      replybtn.setState({
+        text: 'Replied!',
+        hasAnswered: true
+      });
+      response.setState({
+        isShown: false
+      });
+    }
   },
   render: function () {
     var headerprops = {

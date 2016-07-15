@@ -128,16 +128,28 @@ export var TermCourse = React.createClass({
     var responseBox = this.refs['response'];
     var currentIsShown = responseBox.state.isShown;
     var currentAdviceText = this.state.advice;
-    responseBox.setState({
-      isShown: !currentIsShown
-    });
-    this.setState({
-      advice: this.determineBtnText(currentAdviceText)
-    });
-
+    if (!this.state.answered) {
+      responseBox.setState({
+        isShown: !currentIsShown
+      });
+      this.setState({
+        advice: this.determineBtnText(currentAdviceText)
+      });
+    }
   },
   addAdvice: function () {
-
+    var replybtn = this;
+    console.log(this);
+    var response = this.refs['response'];
+    if (response.state.response) {
+      this.setState({
+        advice: 'Advice sent!',
+        answered: true
+      });
+      response.setState({
+        isShown: false
+      });
+    }
   },
   render: function () {
     let displayNone = {
