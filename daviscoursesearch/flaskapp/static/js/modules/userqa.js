@@ -71,6 +71,35 @@ export var Sort = React.createClass({
 	}
 });
 
+export var ClassFilter = React.createClass({
+	getInitialState: function () {
+		return ({
+			type: 'all'
+		});
+	},
+	render: function () {
+		var active = {
+			background: 'gray'
+		}
+		return (
+			<nav>
+				<ul class="nav courses">
+	                <label>Courses</label>
+	                <li class="active">
+	                    <a>All Courses</a>
+	                </li>
+	                <li>
+	                    <a>DES 115</a>
+	                </li>
+	                <li>
+	                    <a>DES 49</a>
+	                </li>
+	            </ul>
+			</nav>
+		)
+	}
+})
+
 /*export var Filters = React.createClass({
 	fetchSubjects: function () {
 
