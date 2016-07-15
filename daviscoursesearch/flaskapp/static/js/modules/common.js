@@ -184,14 +184,12 @@ export var OwnerBar = React.createClass ({
   render: function () {
     var del;
     if (this.props.userid === window.USER_META['id']) {
-      del = (<a onClick={() => this.props.delete()}>Delete</a>);
+      del = (<button className="btn btn-link" onClick={() => this.props.delete()}>DELETE</button>);
     } else {
-      del = (<a></a>);
+      del = (null);
     }
     return (
-      <div>
-        { del }
-      </div>
+      del
     );
   }
 });
@@ -458,7 +456,7 @@ export var Question = React.createClass ({
       })
     }
     return (
-      <div ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
+      <div className="question" ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
         { header }
         { question }
         { actionbar }

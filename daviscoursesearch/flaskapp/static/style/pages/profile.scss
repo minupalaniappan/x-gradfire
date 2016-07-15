@@ -133,10 +133,13 @@
 
     .term-list {
         .term {
+            border-bottom: 0px;
+            padding-bottom: 0px;
+
             .term-title {
                 border-bottom: 1px solid $super-light-gray;
                 padding-bottom: 7px;
             }
         }
-    }
+    } // end .term-list
 }

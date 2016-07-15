@@ -94,9 +94,9 @@ export var Term = React.createClass({
     return (
       <div className = "term">
         <h4 className ="term-title">{this.props.term}, {this.props.year}</h4>
-        <div className = "courses-list">
+        <ul className = "courses-list">
           { courses }
-        </div>
+        </ul>
       </div>
     )
   }
@@ -180,15 +180,15 @@ export var Progress = React.createClass({
       display: "none"
     };
     return (
-      <div>
+      <li>
         <span>{this.props.title}</span>
         <div className="progress-bar-wrapper">
             <div className="progress-bar" id="major1_progress" style={percentageStyle}>
-                <span className="progress-percentage" id="major1_progress_percentage">{this.props.percentage}</span>
+                <span className="progress-percentage" id="major1_progress_percentage">{this.props.percentage}%</span>
             </div>
         </div>
         <a href="{this.props.query}" style={(this.props.isMajor) ? majorDisplay : {}}>find classes</a>
-      </div>
+      </li>
     )
   }
 });
@@ -214,12 +214,10 @@ export var ProgressSection = React.createClass({
     var title = this.props.title;
     var cards = this.props.cards;
     return (
-      <div>
-        { title }
-        <div>
-          { cards }
-        </div>
-      </div>
+      <ul id={ title }>
+        <label>{ title }</label>
+        { cards }
+      </ul>
     )
   }
 });

@@ -476,8 +476,18 @@ questions & answers
         }
     }
 
+    .question-actions {
+        position: relative;
+
+        .btn-reply {
+            margin-right: 5px;
+        }
+    }
+
     .btn-save {
-        float: right;
+        bottom: 0;
+        position: absolute;
+        right: 0;
 
         &.saved {
             color: $secondary;

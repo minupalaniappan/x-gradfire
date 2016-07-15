@@ -1208,8 +1208,14 @@ questions & answers
     display: block;
     font-size: 18px;
     margin: 4px 0px 15px 0px; }
+  .question .question-actions {
+    position: relative; }
+    .question .question-actions .btn-reply {
+      margin-right: 5px; }
   .question .btn-save {
-    float: right; }
+    bottom: 0;
+    position: absolute;
+    right: 0; }
     .question .btn-save.saved {
       color: #F8C032; }
   .question:last-child {
@@ -1626,9 +1632,12 @@ modal
       float: right;
       font-size: 10px;
       margin: 2px 10px 0px 0px; }
-#page_profile .term-list .term .term-title {
-  border-bottom: 1px solid #e1e1e1;
-  padding-bottom: 7px; }
+#page_profile .term-list .term {
+  border-bottom: 0px;
+  padding-bottom: 0px; }
+  #page_profile .term-list .term .term-title {
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 7px; }
 
 #page_login {
   background: #4A90E2;
