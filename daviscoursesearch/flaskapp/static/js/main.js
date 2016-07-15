@@ -11,6 +11,7 @@ import * as signup from 'modules/signup'
 import * as transcript_upload from 'transcript_upload'
 import * as user_settings from 'user_settings'
 import * as feed from 'feed'
+import * as myqa from 'myqa'
 
 var initByPage = {
   'index': index._init,
@@ -23,7 +24,8 @@ var initByPage = {
   'signup': signup._init,
   'transcript_upload': transcript_upload._init,
   'user_settings': user_settings._init,
-  'feed': feed._init
+  'feed': feed._init,
+  'myqa': myqa._init
 };
 
 var start = function() {
