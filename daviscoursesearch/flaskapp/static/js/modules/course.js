@@ -431,7 +431,7 @@ var FilterByTeacher = React.createClass({
     var optionsdata = this.props.options;
     var optionelems = optionsdata.map(function(obj, idx) {
       return (<option>{ obj['name'] }</option>)
-    })
+    });
     return (
       <div className="filter form-group">
           <label>Filter by professor</label>

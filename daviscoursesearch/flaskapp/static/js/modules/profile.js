@@ -1,10 +1,67 @@
 import * as common from 'common'
 
-export var TermBody = React.createClass({
+export var CourseFilter = React.createClass({
+  getInitialState: function () {
+    return ({
+      value: 'All'
+    })
+  },
+  change: function(event){
+    this.setState({value: event.target.value}, this.props.filterByTopic(event.target.value));
+  },
   render: function () {
-    var terms = loadCoursesTaken();
+    var optionelems = [];
+    window.GE_PROGRESS.forEach(function(obj) {
+      optionelems.push((<option>{ obj[0] }</option>))
+    });
     return (
-      <div>{ terms }</div>
+      <div className="dropdown-wrapper">
+        <div className="dropdown-select">
+            <div className="dropdown-select-text dropdown-small">
+                <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+            </div>
+            <select value={this.state.value} onChange={this.change}>
+                <option value = "All">{"All"}</option>
+                { optionelems }
+            </select>
+        </div>
+      </div>
+    )
+  }
+})
+
+export var TermBody = React.createClass({
+  filterByTopic: function (fullfilment) {
+    if (fullfilment === 'All') {
+      this.showAll();
+    } else {
+      this.showOneFullfilment(fullfilment);
+    }
+  },
+  showAll: function () {
+    console.log(this);
+  },
+  showOneFullfilment: function (fullfilment) {
+    console.log(fullfilment);
+  },
+  render: function () {
+    var filterprops = {
+      filterByTopic: this.filterByTopic
+    }
+
+    var terms = loadCoursesTaken();
+    var filter = (<CourseFilter {...filterprops}/>);
+
+    return (
+      <div>
+        <section className="page-header">
+            <h3 className="page-title">Courses Taken</h3>
+            <div className="page-header-right">
+              { filter }
+            </div>
+        </section>
+        <div className = "term-list">{ terms }</div>
+      </div>
     )
   }
 });
@@ -15,9 +72,12 @@ export var Term = React.createClass({
     classes
   */
   render: function () {
-    var courses = [];
     var coursesdata = this.props.courses; //answers array
+    var elem = this;
+    var courses = [];
     coursesdata.forEach(function(obj) {
+      //var fullfilment = this.fetchFullfilment(obj);
+      //console.log(fullfilment);
       var classprops = {
         teacher: "Sean Davis",
         subject: obj['subject'],
@@ -29,7 +89,7 @@ export var Term = React.createClass({
         hasAnswered: obj['hasAnswered'],
         qid: obj['adviceQuestionId']
       }
-      courses.push(<TermCourse {...classprops} />)
+      courses.push(<TermCourse {...classprops}/>)
     })
     return (
       <div className = "term">
@@ -55,7 +115,8 @@ export var TermCourse = React.createClass({
   getInitialState: function() {
     return({
       answered: this.props.hasAnswered,
-      advice: 'Give Advice'
+      advice: 'Give Advice',
+      isShown: true
     })
   },
   determineBtnText: function (text) {
@@ -88,13 +149,13 @@ export var TermCourse = React.createClass({
     }
     var responseBox = <common.Response ref = {'response'} {...responseProps} />;
     return (
-      <li className="course" ref = {this.props.qid}>
+      <li className="course" style={(!this.state.isShown) ? displayNone : {}}>
           <p className="course-professor">{this.props.teacher}</p>
           <a className="course-title" href={this.props.url}>
               <span>{this.props.subject} {this.props.number}</span>: {this.props.title}
           </a>
           <div className="course-action">
-              <a onClick = {this.onClickAdvice}className="btn btn-small btn-gray" style={(!this.props.hasAnswered) ? displayNone : {}}>{this.state.advice}</a>
+              <a onClick = {this.onClickAdvice}className="btn btn-small btn-gray" style={(this.props.hasAnswered) ? displayNone : {}}>{this.state.advice}</a>
               <span className="questions-count">{this.props.questionCount} unanswered questions</span>
           </div>
           <p className="course-category">{this.props.category}</p>
@@ -203,7 +264,6 @@ export function loadProgress() {
 }
 
 export function buildProgressCard(card, type, name) {
-  console.log(card);
   var isMajor, props, query, category, percentage;
   if (type === 'major') {
     isMajor = true;
@@ -219,7 +279,7 @@ export function buildProgressCard(card, type, name) {
 
   props = {
     title: card[0],
-    percentage: Math.round(percentage) + "%",
+    percentage: Math.round(percentage),
     query: query,
     isMajor: isMajor,
     category: category
@@ -231,6 +291,6 @@ export function buildProgressCard(card, type, name) {
 
 
 export function _init() {
-  ReactDOM.render(<TermBody />, document.getElementsByClassName("term-list")[0]);
+  ReactDOM.render(<TermBody />, document.getElementsByClassName("bottom-right")[0]);
   ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }
