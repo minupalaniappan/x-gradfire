@@ -301,14 +301,14 @@ def handle_reset_password(user_id):
 
 @app.route('/send_password_reset', methods=['GET'])
 def send_password_reset_form():
-    return render_template('send_password_reset.html', **template_context())
+    return render_template('pages/send_password_reset.html', **template_context())
 
 @app.route('/send_password_reset', methods=['POST'])
 def handle_send_password_reset():
     user_email = request.form.get('email').strip()
     send_reset_email(user_email)
 
-    return render_template('send_password_reset.html', sent=True, **template_context())
+    return render_template('pages/send_password_reset.html', sent=True, **template_context())
 
 @app.route('/signup', methods=['GET'])
 def signup_form(**kwargs):

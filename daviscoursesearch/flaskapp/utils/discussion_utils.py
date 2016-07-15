@@ -102,7 +102,11 @@ def answersGivenByUser(user_id):
     cur = db_conn.cursor()
     cur.execute(query, (user_id, user_id))
 
-    return cur.fetchone()[0]
+    answers = cur.fetchone()[0]
+    for answer in answers:
+        convert_timestamps(answer)
+
+    return answers
 
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
