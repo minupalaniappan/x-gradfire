@@ -145,7 +145,8 @@ export var MetaData = React.createClass({
 export var QuestionBar = React.createClass ({
   getInitialState: function () {
     return ({
-      text: 'REPLY'
+      text: 'REPLY',
+      hasAnswered: this.props.userAnswered
     })
   },
   render: function () {
@@ -363,13 +364,15 @@ export var Question = React.createClass ({
   reply: function () {
     var responseBox = this.refs['response'];
     var replybtn = this.refs['actionbar'];
-    var currentText = replybtn.state.text;
-    responseBox.setState({
-      isShown: !responseBox.state.isShown
-    });
-    replybtn.setState({
-      text: this.determineReplyText(currentText)
-    });
+    if(!replybtn.state.hasAnswered) {
+      var currentText = replybtn.state.text;
+      responseBox.setState({
+        isShown: !responseBox.state.isShown
+      });
+      replybtn.setState({
+        text: this.determineReplyText(currentText)
+      });
+    }
   },
   skip: function () {
     this.setState({
@@ -395,7 +398,15 @@ export var Question = React.createClass ({
     });
   },
   addAnswer: function (content) {
-
+    var replybtn = this.refs['actionbar'];
+    var response = this.refs['response'];
+    replybtn.setState({
+      text: 'Replied!',
+      hasAnswered: true
+    });
+    response.setState({
+      isShown: false
+    });
   },
   render: function () {
     var headerprops = {
@@ -476,10 +487,10 @@ export var Response = React.createClass({
     };
     return (
       <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
-          <form onSubmit = {this.props.sendResponse(this.state.response)}>
+          <form>
             <textarea className="form-input" placeholder="Type a response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
-              <button className="btn btn-primary btn-submit-reply" type="submit">SUBMIT</button>
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
             </div>
           </form>
       </div>
