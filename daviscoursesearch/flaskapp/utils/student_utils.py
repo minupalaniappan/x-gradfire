@@ -776,17 +776,19 @@ def completed_courses_and_urls(user_id, transfer_courses=True):
   completed_courses = list()
 
   cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
-  cur.execute("""SELECT term_year, term_month, subject, number, title, title_url_component FROM courses
+  cur.execute("""SELECT id, term_year, term_month, subject, number, title, title_url_component, units_hi, courses.ge_areas FROM courses
     JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s
     ORDER BY term_year DESC, term_month DESC;""", (user_id,))
   courses = cur.fetchall()
   for course in courses:
     completed_courses.append({
+      # 'impacted_areas': list(impacted_areas_for_course(user_id, course).keys()),
       'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
       'term_year': course['term_year'],
       'term_month': course['term_month'],
       'subject': course['subject'],
       'number': course['number'],
+      'ge_areas': course['ge_areas'],
       'url': url_for_section(course)
     })
 
