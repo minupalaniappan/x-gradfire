@@ -120,7 +120,6 @@ export var Progress = React.createClass({
     };
     return (
       <div>
-        <label>{this.props.category}</label>
         <span>{this.props.title}</span>
         <div className="progress-bar-wrapper">
             <div className="progress-bar" id="major1_progress" style={percentageStyle}>
@@ -135,9 +134,32 @@ export var Progress = React.createClass({
 
 export var ProgressBody = React.createClass({
   render: function () {
+    var body = [];
     var totalElems = loadProgress();
-    progressBody = (<div>{ totalElems }</div>)
+    totalElems.forEach(function (section) {
+      var sectionprops = {
+        title: section[0].props.category,
+        cards: section
+      }
+      body.push(<ProgressSection {...sectionprops} />);
+    });
+    progressBody = (<div>{ body }</div>)
     return(<div>{ progressBody }</div>);
+  }
+});
+
+export var ProgressSection = React.createClass({
+  render: function () {
+    var title = this.props.title;
+    var cards = this.props.cards;
+    return (
+      <div>
+        { title }
+        <div>
+          { cards }
+        </div>
+      </div>
+    )
   }
 });
 
@@ -156,38 +178,53 @@ export function loadCoursesTaken() {
 }
 
 export function loadProgress() {
-  var elems = [];
+  var majors = [];
+  var coreliteracies = [];
+  var topicalbreadth = [];
   for (key in window.MAJOR_PROGRESS){
     var major = window.USER_META['majors'].filter(function(major_option) {
       return major_option['id'] == key;
     })[0];
-    elems.push(buildProgressCard(window.MAJOR_PROGRESS[key], 'major', major['name']));
+    majors.push(buildProgressCard(window.MAJOR_PROGRESS[key], 'major', major['name']));
   }
   for (var i = 0; i < window.GE_PROGRESS.length; i++) {
-    elems.push(buildProgressCard(window.GE_PROGRESS[i], 'ge'));
+    switch (window.GE_PROGRESS[i][1]['category']) {
+      case 'Core Literacies':
+        coreliteracies.push(buildProgressCard(window.GE_PROGRESS[i], 'ge'));
+        break;
+      case 'Topical Breadth':
+        topicalbreadth.push(buildProgressCard(window.GE_PROGRESS[i], 'ge'));
+        break;
+      default:
+        break;
+    }
   }
-  return (elems);
+  return ([majors, coreliteracies, topicalbreadth]);
 }
 
 export function buildProgressCard(card, type, name) {
-  var props;
-  if(type === 'major') { //build major card
-    props = {
-      title: name,
-      percentage: card['completion'] * 100,
-      query: '',
-      isMajor: true,
-      category: 'Major'
-    }
-  } else { //build ge card
-    props = {
-      title: card[0],
-      percentage: card[1]['completion'] * 100,
-      query: card['url'],
-      isMajor: false,
-      category: card[1]['category']
-    }
+  console.log(card);
+  var isMajor, props, query, category, percentage;
+  if (type === 'major') {
+    isMajor = true;
+    category = name;
+    query = '';
+    percentage = card['completion'] * 100;
+  } else {
+    isMajor = false;
+    category = card[1]['category'];
+    query = card['url'];
+    percentage = card[1]['completion'] * 100;
   }
+
+  props = {
+    title: card[0],
+    percentage: Math.round(percentage) + "%",
+    query: query,
+    isMajor: isMajor,
+    category: category
+  }
+
   var renderedProgress = <Progress {...props}/>;
   return (renderedProgress);
 }
