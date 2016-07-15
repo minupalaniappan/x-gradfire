@@ -2,6 +2,12 @@ import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 
 var sassVariables;
 
+var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
+
+export function createReactRootIndex () {
+    return Math.ceil(Math.random() * GLOBAL_MOUNT_POINT_MAX);
+  }
+
 export var API = {
       addQuestion: '/api/add_question',
       addAnswer: '/api/add_answer',
