@@ -39,10 +39,45 @@ export var TermBody = React.createClass({
     }
   },
   showAll: function () {
-    console.log(this);
+    for (id in this.refs) {
+      this.refs[id].setState({
+        isShown: true
+      });
+      for (course in this.refs[id].refs) {
+        var uniqcourse = this.refs[id].refs[course];
+        uniqcourse.setState({
+          isShown: true
+        });
+      }
+    }
   },
   showOneFullfilment: function (fullfilment) {
-    console.log(fullfilment);
+    this.showAll();
+    for (id in this.refs) {
+      var hasNone = false; // check if it has any courses when filtered
+      var term = this.refs[id];
+      for (course in this.refs[id].refs) {
+        var hasFullfilment = false;
+        var uniqcourse = this.refs[id].refs[course];
+        uniqcourse.props.areas.forEach(function (area) {
+          if (fullfilment === area) {
+            hasFullfilment = true;
+            hasNone = true;
+          }
+        });
+        console.log(hasFullfilment);
+        if (!hasFullfilment) {
+          uniqcourse.setState({
+            isShown: false
+          })
+        }
+      }
+      if (!hasNone) {
+        term.setState({
+            isShown: false
+        })
+      }
+    }
   },
   render: function () {
     var filterprops = {
@@ -71,13 +106,16 @@ export var Term = React.createClass({
     term, year
     classes
   */
+  getInitialState: function () {
+    return ({
+      isShown: true
+    });
+  },
   render: function () {
     var coursesdata = this.props.courses; //answers array
     var elem = this;
     var courses = [];
     coursesdata.forEach(function(obj) {
-      //var fullfilment = this.fetchFullfilment(obj);
-      //console.log(fullfilment);
       var classprops = {
         teacher: "Sean Davis",
         subject: obj['subject'],
@@ -87,12 +125,16 @@ export var Term = React.createClass({
         category: obj['subject'],
         url: obj['url'],
         hasAnswered: obj['hasAnswered'],
-        qid: obj['adviceQuestionId']
+        qid: obj['adviceQuestionId'],
+        areas: obj['ge_areas']
       }
-      courses.push(<TermCourse {...classprops}/>)
-    })
+      courses.push(<TermCourse ref = {obj['course']} {...classprops}/>);
+    });
+    let displayNone = {
+      display: 'none'
+    };
     return (
-      <div className = "term">
+      <div className = "term" style={(!this.state.isShown) ? displayNone : {}}>
         <h4 className ="term-title">{this.props.term}, {this.props.year}</h4>
         <ul className = "courses-list">
           { courses }
@@ -139,7 +181,6 @@ export var TermCourse = React.createClass({
   },
   addAdvice: function () {
     var replybtn = this;
-    console.log(this);
     var response = this.refs['response'];
     if (response.state.response) {
       this.setState({
@@ -243,7 +284,8 @@ export function loadCoursesTaken() {
       year: val[0][0],
       courses: val[1]
     }
-    terms.push(<Term {...termprops} />);
+    var id = termprops['term']+termprops['year'];
+    terms.push(<Term ref = {id} {...termprops} />);
   });
   return (terms);
 }
