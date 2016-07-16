@@ -325,7 +325,8 @@ export var SingleAnswer = React.createClass({
       answerCount: null,
       subject: this.props.subject,
       number: this.props.number,
-      timestamp: this.props.timestamp
+      timestamp: this.props.timestamp.
+      type: 'answer'
     }
     var answerheaderprops = {
       contributor: this.props.contributor,
@@ -421,7 +422,8 @@ export var Question = React.createClass ({
       answerCount: this.props.count,
       subject: this.props.subject,
       number: this.props.number,
-      timestamp: this.props.timestamp
+      timestamp: this.props.timestamp,
+      type: 'question'
     }
     var questionbarprops = {
       userAnswered: this.props.userAnswered,

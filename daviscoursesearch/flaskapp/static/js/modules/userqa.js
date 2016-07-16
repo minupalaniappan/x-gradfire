@@ -195,6 +195,27 @@ export var FilterBody = React.createClass({
 	}
 });
 
+export var ContentList = React.createClass({
+	loadAllContent: function () {
+		var elems = [];
+		var content = window.contributions;
+		content.forEach(function (module) {
+			switch(module['type']) {
+				case 'question':
+					break;
+				case 'answer':
+					break;
+				default:
+					break;
+			}
+		});
+		return (elems);
+	},
+	render: function () {
+
+	}
+});
+
 export function _init() {
 	ReactDOM.render(<FilterBody />, document.getElementsByClassName("main-inner-col")[0]);
 
