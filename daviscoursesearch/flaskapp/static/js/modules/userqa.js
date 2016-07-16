@@ -57,10 +57,18 @@ export var TypeFilter = React.createClass({
 			change: this.change,
 			name: 'My Answers'
 		}
+		var allelem = (<LiElement {...all}/>);
+		var questionelem = (<LiElement {...myquestions}/>);
+		var savedelem = (<LiElement {...savedquestions}/>);
+		var answerelem = (<LiElement {...myanswers}/>);
 		return (
 			<nav>
 				<ul className="nav show">
 		            <label>Show</label>
+		            { allelem }
+		            { questionelem }
+		            { savedelem }
+		            { answerelem }
 		        </ul>
 	        </nav>
 	    )
@@ -76,25 +84,40 @@ export var Sort = React.createClass({
 	change: function(event){
 	   this.setState({
 	   		type: event.target.getAttribute('value')
-	   })
+	   });
 	},
 	render: function () {
 		var active = {
 			background: 'gray'
 		}
+		var recent = {
+			currentstate: this.state.type,
+			value: 'recent',
+			change: this.change,
+			name: 'Most recent'
+		}
+		var voted = {
+			currentstate: this.state.type,
+			value: 'voted',
+			change: this.change,
+			name: 'Most voted'
+		}
+		var answered = {
+			currentstate: this.state.type,
+			value: 'answers',
+			change: this.change,
+			name: 'Most answers'
+		}
+		var recentelem = (<LiElement {...recent}/>);
+		var votedelem = (<LiElement {...voted}/>);
+		var answeredelem = (<LiElement {...answered}/>);
 		return (
 			<nav>
 				<ul className="nav sort-by">
 		            <label>Sort by</label>
-		            <li style={(this.state.type === 'recent') ? active : {}} value = "recent" onClick = {this.change}>
-		                <a value = "recent">Most recent</a>
-		            </li>
-		            <li style={(this.state.type === 'voted') ? active : {}} value = "voted" onClick = {this.change}>
-		                <a value = "voted">Most voted</a>
-		            </li>
-		            <li style={(this.state.type === 'answers') ? active : {}} value = "answers" onClick = {this.change}>
-		                <a value = "answers">Most answers</a>
-		            </li>
+		            { recentelem }
+		            { votedelem }
+		            { answeredelem }
 		        </ul>
 	        </nav>
 	    )
