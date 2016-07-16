@@ -11,7 +11,7 @@ export var RecentQuestions = React.createClass({
 		        votes: val['votes'],
 		        timestamp: val['timestamp'],
 		        userAnswered: val['user_answered'],
-		        hasSkip: true,
+		        hasSkip: false,
 		        id: val['id'],
 		        answers: 0,
 		        userid: val['user_id'],

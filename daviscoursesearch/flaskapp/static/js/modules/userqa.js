@@ -200,10 +200,38 @@ export var ContentList = React.createClass({
 		var elems = [];
 		var content = window.contributions;
 		content.forEach(function (module) {
+			var props;
 			switch(module['type']) {
 				case 'question':
+					props = {
+						subject: module['subject'],
+				        number: module['number'],
+				        votes: module['votes'],
+				        timestamp: module['timestamp'],
+				        userAnswered: module['user_answered'],
+				        hasSkip: true,
+				        id: module['id'],
+				        answers: 0,
+				        userid: module['user_id'],
+				        question: module['question']
+					}
+					elems.push(<common.Question {...props}/>);
 					break;
 				case 'answer':
+					props = {
+						answer: module['answer'],
+				        question: 'This is dummy data for the question',
+				        subject: 'XXX',
+				        number: 'YYY',
+				        timestamp: 'ZZZ',
+				        votes: module['votes'],
+				        contributor: module['answerer'],
+				        role: module['role'],
+				        commenttimestamp: module['timestamp'],
+				        cid: module['id'],
+				        hasVoted: module['user_voted']
+					}
+					elems.push(<common.SingleAnswer {...props}/>);
 					break;
 				default:
 					break;
@@ -212,11 +240,16 @@ export var ContentList = React.createClass({
 		return (elems);
 	},
 	render: function () {
-
+		var elems = this.loadAllContent();
+		return (
+			<div>
+				{ elems }
+			</div>
+		)
 	}
 });
 
 export function _init() {
 	ReactDOM.render(<FilterBody />, document.getElementsByClassName("main-inner-col")[0]);
-
+	ReactDOM.render(<ContentList />, document.getElementsByClassName("questions-list")[0]);
 }
