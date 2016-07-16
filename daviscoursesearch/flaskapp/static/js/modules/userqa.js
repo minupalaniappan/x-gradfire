@@ -3,15 +3,16 @@ import * as common from 'common'
 export var LiElement = React.createClass({
 	getInitialState: function () {
 		return ({
-			type: this.props.currentstate
+			isShown: this.props.isShown
 		})
 	},
 	render: function () {
 		var active = {
-			background: 'gray'
+			background: '#e1e1e1'
 		}
+
 		return (
-			<li style={(this.state.type === this.props.value) ? active : {}} value = { this.props.value } onClick = {() => this.props.change(this.props.value)}>
+			<li style={(this.state.isShown) ? active : {}} value = { this.props.value } onClick = {() => this.props.change(this.props.value)}>
                 <a value = { this.props.value }>{ this.props.name }</a>
             </li>
 		)
@@ -19,48 +20,49 @@ export var LiElement = React.createClass({
 });
 
 export var TypeFilter = React.createClass({
-	getInitialState: function () {
-		return ({
-			type: 'all'
-		});
-	},
 	change: function(event){
-	   this.setState({
-	   		type: event.target.getAttribute('value')
-	   });
+	   for (key in this.refs) {
+	   		if (key === event) {
+	   			this.refs[key].setState({
+			   		isShown: true
+			   	});
+	   		} else {
+	   			this.refs[key].setState({
+	   				isShown: false
+	   			})
+	   		}
+	   }
+
 	},
 	render: function () {
-		var active = {
-			background: 'gray'
-		}
 		var all = {
-			currentstate: this.state.type,
+			isShown: true,
 			value: 'all',
 			change: this.change,
 			name: 'All'
 		}
 		var myquestions = {
-			currentstate: this.state.type,
+			isShown: false,
 			value: 'myquestions',
 			change: this.change,
 			name: 'My questions'
 		}
 		var savedquestions = {
-			currentstate: this.state.type,
+			isShown: false,
 			value: 'savedquestions',
 			change: this.change,
 			name: 'Saved Questions'
 		}
 		var myanswers = {
-			currentstate: this.state.type,
+			isShown: false,
 			value: 'myanswers',
 			change: this.change,
 			name: 'My Answers'
 		}
-		var allelem = (<LiElement {...all}/>);
-		var questionelem = (<LiElement {...myquestions}/>);
-		var savedelem = (<LiElement {...savedquestions}/>);
-		var answerelem = (<LiElement {...myanswers}/>);
+		var allelem = (<LiElement ref = {'all'} {...all}/>);
+		var questionelem = (<LiElement ref = {'myquestions'} {...myquestions}/>);
+		var savedelem = (<LiElement ref = {'savedquestions'} {...savedquestions}/>);
+		var answerelem = (<LiElement ref = {'myanswers'} {...myanswers}/>);
 		return (
 			<nav>
 				<ul className="nav show">
@@ -76,41 +78,41 @@ export var TypeFilter = React.createClass({
 });
 
 export var Sort = React.createClass({
-	getInitialState: function () {
-		return ({
-			type: 'recent'
-		});
-	},
 	change: function(event){
-	   this.setState({
-	   		type: event.target.getAttribute('value')
-	   });
+	   for (key in this.refs) {
+	   		if (key === event) {
+	   			this.refs[key].setState({
+			   		isShown: true
+			   	});
+	   		} else {
+	   			this.refs[key].setState({
+	   				isShown: false
+	   			})
+	   		}
+	   }
 	},
 	render: function () {
-		var active = {
-			background: 'gray'
-		}
 		var recent = {
-			currentstate: this.state.type,
+			isShown: true,
 			value: 'recent',
 			change: this.change,
 			name: 'Most recent'
 		}
 		var voted = {
-			currentstate: this.state.type,
+			isShown: false,
 			value: 'voted',
 			change: this.change,
 			name: 'Most voted'
 		}
 		var answered = {
-			currentstate: this.state.type,
+			isShown: false,
 			value: 'answers',
 			change: this.change,
 			name: 'Most answers'
 		}
-		var recentelem = (<LiElement {...recent}/>);
-		var votedelem = (<LiElement {...voted}/>);
-		var answeredelem = (<LiElement {...answered}/>);
+		var recentelem = (<LiElement ref = {'recent'} {...recent}/>);
+		var votedelem = (<LiElement ref = {'voted'} {...voted}/>);
+		var answeredelem = (<LiElement ref = {'answers'} {...answered}/>);
 		return (
 			<nav>
 				<ul className="nav sort-by">
@@ -125,97 +127,75 @@ export var Sort = React.createClass({
 });
 
 export var ClassFilter = React.createClass({
-	getInitialState: function () {
-		return ({
-			type: 'all'
-		});
-	},
 	change: function(event){
-	   this.setState({
-	   		type: event.target.getAttribute('value')
-	   })
+	   for (key in this.refs) {
+	   		if (key === event) {
+	   			this.refs[key].setState({
+			   		isShown: true
+			   	});
+	   		} else {
+	   			this.refs[key].setState({
+	   				isShown: false
+	   			})
+	   		}
+	   }
 	},
-	fetchAllSubjects: function (style) {
+	fetchAllSubjects: function () {
 		var subjectelements = [];
 		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
 		subjects = subjects.filter(function (val) {
 			return (val !== undefined);
 		});
-
+		current = this;
 		subjects.forEach(function (subject) {
-			subjectelements.push(
-				<li style={(this.state.type === subject) ? style : {}} value = "answers" onClick = {this.change}>
-	                <a value = "answers"></a>
-	            </li>
-			);
+			var subjectprops = {
+				isShown: false,
+				value: subject,
+				change: current.change,
+				name: subject
+			}
+			subjectelements.push(<LiElement ref = {subject} {...subjectprops} />);
 		});
-		return (subjects);
+		return (subjectelements);
 
 	},
 	render: function () {
-		var active = {
-			background: 'gray'
+		var defaultprop = {
+			isShown: true,
+			value: 'all',
+			change: this.change,
+			name: 'All courses'
 		}
-		this.fetchAllSubjects(active);
+		var defaultall = (<LiElement ref = {'all'} {...defaultprop} />);
+		var subjectelems = this.fetchAllSubjects();
 		return (
 			<nav>
 				<ul className="nav courses">
 	                <label>Courses</label>
-	                <li style={(this.state.type === 'all') ? active : {}} value = "all" onClick = {this.change}>
-		                <a value = "all">All Courses</a>
-		            </li>
-	                <li>
-	                    <a>DES 115</a>
-	                </li>
-	                <li>
-	                    <a>DES 49</a>
-	                </li>
+	                { defaultall }
+		            { subjectelems }
 	            </ul>
 			</nav>
 		)
 	}
-})
+});
 
-/*export var Filters = React.createClass({
-	fetchSubjects: function () {
-
-	},
+export var FilterBody = React.createClass({
 	render: function () {
+		var typefilter = (<TypeFilter />);
+		var sort = (<Sort />);
+		var classfilter = (<ClassFilter />);
 		return (
-			<sidebar class="main-inner-col">
-		        <nav>
-		            <ul class="nav sort-by">
-		                <label>Sort by</label>
-		                <li class="active">
-		                    <a>Most Recent</a>
-		                </li>
-		                <li>
-		                    <a>Most Voted</a>
-		                </li>
-		                <li>
-		                    <a>Most Answers</a>
-		                </li>
-		            </ul>
-		            <ul class="nav courses">
-		                <label>Courses</label>
-		                <li class="active">
-		                    <a>All Courses</a>
-		                </li>
-		                <li>
-		                    <a>DES 115</a>
-		                </li>
-		                <li>
-		                    <a>DES 49</a>
-		                </li>
-		            </ul>
-		        </nav>
-		    </sidebar>
-
+			<div>
+				{ typefilter }
+				{ sort }
+				{ classfilter }
+			</div>
 		)
 	}
-});*/
+});
 
 export function _init() {
-	ReactDOM.render(<ClassFilter />, document.getElementsByClassName("main-inner-col")[0]);
+	ReactDOM.render(<FilterBody />, document.getElementsByClassName("main-inner-col")[0]);
 
 }
