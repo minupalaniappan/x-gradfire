@@ -1,5 +1,23 @@
 import * as common from 'common'
 
+export var LiElement = React.createClass({
+	getInitialState: function () {
+		return ({
+			type: this.props.currentstate
+		})
+	},
+	render: function () {
+		var active = {
+			background: 'gray'
+		}
+		return (
+			<li style={(this.state.type === this.props.value) ? active : {}} value = { this.props.value } onClick = {() => this.props.change(this.props.value)}>
+                <a value = { this.props.value }>{ this.props.name }</a>
+            </li>
+		)
+	}
+});
+
 export var TypeFilter = React.createClass({
 	getInitialState: function () {
 		return ({
@@ -9,28 +27,40 @@ export var TypeFilter = React.createClass({
 	change: function(event){
 	   this.setState({
 	   		type: event.target.getAttribute('value')
-	   })
+	   });
 	},
 	render: function () {
 		var active = {
 			background: 'gray'
 		}
+		var all = {
+			currentstate: this.state.type,
+			value: 'all',
+			change: this.change,
+			name: 'All'
+		}
+		var myquestions = {
+			currentstate: this.state.type,
+			value: 'myquestions',
+			change: this.change,
+			name: 'My questions'
+		}
+		var savedquestions = {
+			currentstate: this.state.type,
+			value: 'savedquestions',
+			change: this.change,
+			name: 'Saved Questions'
+		}
+		var myanswers = {
+			currentstate: this.state.type,
+			value: 'myanswers',
+			change: this.change,
+			name: 'My Answers'
+		}
 		return (
 			<nav>
 				<ul className="nav show">
 		            <label>Show</label>
-		            <li style={(this.state.type === 'all') ? active : {}} value = "all" onClick = {this.change}>
-		                <a value = "all">All</a>
-		            </li>
-		            <li style={(this.state.type === 'questions') ? active : {}} value = "questions" onClick = {this.change}>
-		                <a value = "questions">My Questions</a>
-		            </li>
-		            <li style={(this.state.type === 'savedquestions') ? active : {}} value = "savedquestions" onClick = {this.change}>
-		                <a value = "savedquestions">Saved Questions</a>
-		            </li>
-		            <li style={(this.state.type === 'answers') ? active : {}} value = "answers" onClick = {this.change}>
-		                <a value = "answers">My Answers</a>
-		            </li>
 		        </ul>
 	        </nav>
 	    )
@@ -77,25 +107,40 @@ export var ClassFilter = React.createClass({
 			type: 'all'
 		});
 	},
-	fetchAllSubjects: function () {
+	change: function(event){
+	   this.setState({
+	   		type: event.target.getAttribute('value')
+	   })
+	},
+	fetchAllSubjects: function (style) {
+		var subjectelements = [];
 		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
 		subjects = subjects.filter(function (val) {
 			return (val !== undefined);
 		});
+
+		subjects.forEach(function (subject) {
+			subjectelements.push(
+				<li style={(this.state.type === subject) ? style : {}} value = "answers" onClick = {this.change}>
+	                <a value = "answers"></a>
+	            </li>
+			);
+		});
 		return (subjects);
+
 	},
 	render: function () {
-		this.fetchAllSubjects();
 		var active = {
 			background: 'gray'
 		}
+		this.fetchAllSubjects(active);
 		return (
 			<nav>
 				<ul className="nav courses">
 	                <label>Courses</label>
-	                <li className="active">
-	                    <a>All Courses</a>
-	                </li>
+	                <li style={(this.state.type === 'all') ? active : {}} value = "all" onClick = {this.change}>
+		                <a value = "all">All Courses</a>
+		            </li>
 	                <li>
 	                    <a>DES 115</a>
 	                </li>
