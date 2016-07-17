@@ -4,7 +4,7 @@ var FilterableScheduleTable = React.createClass({
   getInitialState: function() {
     return {
       quarterSelection: this.props.year + '' + this.props.term,
-      quarterText: this.props.quarters[0].value,
+      quarterText: this.props.currTerm,
       year: this.props.year,
       term: this.props.term,
     };
@@ -233,11 +233,14 @@ var loadMeetings = function () {
   var key = window.ADDED_COURSES_BY_TERM[0]['key'];
   var terms = window.ADDED_COURSES_BY_TERM[0]['terms'];
   var scheduleBlock = window.ADDED_COURSES_BY_TERM[0]['schedule'];
+  var currTerm = window.PRETTY_SESSION_BY_MONTH[term] + ' ' + year;
+  console.log(currTerm);
   var termProps = {
     year: year,
     term: term,
     schedule: scheduleBlock,
-    quarters: terms
+    quarters: terms,
+    currTerm: currTerm
   }
   ReactDOM.render(
     <FilterableScheduleTable key={key} {...termProps}/>,

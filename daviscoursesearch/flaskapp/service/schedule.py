@@ -24,16 +24,10 @@ def filter_sections(sections_without_tuple_key):
     for term in sections_without_tuple_key:
         # We will save the values of the quarter names in order
         # to use them for the drop down on the schedule page
-        last2 = term[0][-2:]
-        if last2 == "01":
-            term_str = "Winter "
-        elif last2 == "04":
-            term_str = "Spring "
-        elif last2 == "10":
-            term_str = "Fall "
-        else:
-            term_str = "Summer "
-        term_str = term_str + term[0][:4]
+        last2 = term[0][-1:]
+        if(len(term[0]) == 6):
+            last2 = term[0][-2:]
+        term_str = const.PRETTY_SESSION_BY_MONTH[int(last2)] + ' ' + term[0][:4]
         json_terms.append({ 'key' : term[0], 'value' : term_str})
         # until here is just for the creation of the drop down (TODO: improve this code)
         days = {'M':[],'T':[],'W':[],'R':[],'F':[]}
@@ -91,7 +85,7 @@ def getSchedule(context, term_year, term_session):
             for term, sections in sections_without_tuple_key]
 
     context['schedule_added_courses_json'] = filter_sections(sections_without_tuple_key).replace("'", "\\'")
-    print(context['schedule_added_courses_json'])
+    #print(context['schedule_added_courses_json'])
     context['period_minutes'] = 30
     context['schedule_days'] = const.SCHEDULE_DAYS
     return (term_year, term_month)
