@@ -7,7 +7,7 @@ var route = "daviscoursesearch/flaskapp/static/js/";
 
 var includePathOptions = {
     include: {},
-    paths: ['daviscoursesearch/flaskapp/static/js/modules'],
+    paths: ['daviscoursesearch/flaskapp/static/js/modules', 'daviscoursesearch/flaskapp/templates/pages/answer.html'],
     external: [],
     extensions: ['.js']
 };

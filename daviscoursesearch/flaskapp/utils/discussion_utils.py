@@ -120,7 +120,7 @@ def questions_and_answers_for_courses(courses, user_id):
             array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements, sum(vote) votes
             from course_answers a
             join students on students.id = a.user_id
-            join course_votes votes on votes.answer_id = a.id
+            left join course_votes votes on votes.answer_id = a.id
             left join students voters on voters.id = votes.user_id
             where a.question_id = q.id and NOT a.deleted
             group by a.id, students.id

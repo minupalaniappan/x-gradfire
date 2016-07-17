@@ -1,0 +1,10 @@
+{% set page = 'question' %}
+{% include 'common/header.html' %}
+window.question: {{ question }}
+<script id="question_json" type="text/json">
+{{- question | tojson -}}
+</script>
+<script type="text/javascript">
+window.question = JSON.parse(document.getElementById('question_json').textContent);
+</script>
+{% include 'common/footer.html' %}

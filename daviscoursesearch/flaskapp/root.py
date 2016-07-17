@@ -455,6 +455,23 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     except StopIteration:
         # TODO return 404
         pass
+
+@app.route('/course/<subject>/<number>/question/<int:question_id>')
+def question_thread(subject=None, number=None, question_id=None):
+    context = template_context()
+    context['question'] = service.question.question_thread_for_question(subject, number, question_id)
+
+    return render_template('pages/question.html', **context)
+
+
+@app.route('/course/<subject>/<number>/question/<int:question_id>/answer/<int:answer_id>')
+def answer(subject=None, number=None, question_id=None, answer_id=None):
+    context = template_context()
+    context['question'] = service.question.question_thread_for_question(subject, number, question_id)
+    context['answerId'] = answer_id
+
+    return render_template('pages/answer.html', **context)
+
 @app.route('/ads/course/<int:term_year>/<term_session>/<subject>/<number>', defaults={'title': None})
 @app.route('/ads/course/<int:term_year>/<term_session>/<subject>/<number>/<title>')
 def course_ad(term_year=None, term_session=None, subject=None, number=None, title=None):

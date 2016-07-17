@@ -12,6 +12,8 @@ import * as transcript_upload from 'transcript_upload'
 import * as user_settings from 'user_settings'
 import * as feed from 'feed'
 import * as userqa from 'userqa'
+import * as answer from 'answer'
+import * as question from 'question'
 
 var initByPage = {
   'index': index._init,
@@ -25,7 +27,9 @@ var initByPage = {
   'transcript_upload': transcript_upload._init,
   'user_settings': user_settings._init,
   'feed': feed._init,
-  'userqa': userqa._init
+  'userqa': userqa._init,
+  'answer': answer._init,
+  'question': question._init
 };
 
 var start = function() {
