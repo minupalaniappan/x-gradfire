@@ -162,19 +162,11 @@ export var ClassFilter = React.createClass({
 
 	},
 	render: function () {
-		var defaultprop = {
-			isShown: true,
-			value: 'all',
-			change: this.change,
-			name: 'All courses'
-		}
-		var defaultall = (<LiElement ref = {'all'} {...defaultprop} />);
 		var subjectelems = this.fetchAllSubjects();
 		return (
 			<nav>
 				<ul className="nav courses">
 	                <label>Courses</label>
-	                { defaultall }
 		            { subjectelems }
 	            </ul>
 			</nav>
@@ -215,7 +207,8 @@ export var ContentList = React.createClass({
 				        id: module['id'],
 				        answers: 0,
 				        userid: module['user_id'],
-				        question: module['question']
+				        question: module['question'],
+				        type: module['type']
 					}
 					elems.push(<common.Question ref = {module['id']} {...props}/>);
 					break;
@@ -231,7 +224,8 @@ export var ContentList = React.createClass({
 				        role: module['role'],
 				        commenttimestamp: module['timestamp'],
 				        cid: module['id'],
-				        hasVoted: module['user_voted']
+				        hasVoted: module['user_voted'],
+				        type: module['type']
 					}
 					elems.push(<common.SingleAnswer ref = {module['cid']} {...props}/>);
 					break;
@@ -253,7 +247,35 @@ export var ContentList = React.createClass({
 
 export var Body = React.createClass({
 	filterListBasedOnType: function (type) {
-		console.log(type);
+		var elems = this.refs.contentlist.refs;
+		switch(type) {
+			case 'all':
+				for (elem in elems) {
+					elems[elem].setState({
+						isShown: true
+					});
+				}
+				break;
+			case 'myquestions':
+				for (elem in elems) {
+					var currentelem = elems[elem].props;
+					console.log(currentelem);
+					if (currentelem['type'] !== 'question' || currentelem['user_id'] !== window.USER_META['id'])
+					{
+						elems[elem].setState({
+							isShown: false
+						})
+					}
+				}
+				break;
+			case 'savedquestions':
+				break;
+			case 'myanswers':
+				break;
+			default:
+				break;
+		}
+		console.log(this.refs.contentlist);
 	},
 	sortListBasedOnMetric: function (metric) {
 		console.log(metric);
