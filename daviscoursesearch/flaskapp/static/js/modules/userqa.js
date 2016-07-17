@@ -32,7 +32,7 @@ export var TypeFilter = React.createClass({
 	   			})
 	   		}
 	   }
-
+	   this.props.alterlist(event);
 	},
 	render: function () {
 		var all = {
@@ -90,6 +90,7 @@ export var Sort = React.createClass({
 	   			})
 	   		}
 	   }
+	   this.props.sortlist(event);
 	},
 	render: function () {
 		var recent = {
@@ -139,6 +140,7 @@ export var ClassFilter = React.createClass({
 	   			})
 	   		}
 	   }
+	   this.props.classfilter(event);
 	},
 	fetchAllSubjects: function () {
 		var subjectelements = [];
@@ -250,13 +252,22 @@ export var ContentList = React.createClass({
 });
 
 export var Body = React.createClass({
+	filterListBasedOnType: function (type) {
+		console.log(type);
+	},
+	sortListBasedOnMetric: function (metric) {
+		console.log(metric);
+	},
+	filterBySubject: function (subject) {
+		console.log(subject);
+	},
 	render: function () {
 		var functionprops = {
-			changeList:
-			sortlist:
-			classfilter:
+			changeList: this.filterListBasedOnType,
+			sortlist: this.sortListBasedOnMetric,
+			classfilter: this.filterBySubject
 		}
-		var filterbody = (<FilterBody ref = {'filter'}/>);
+		var filterbody = (<FilterBody ref = {'filter'} {...functionprops}/>);
 		var contentlist = (<ContentList ref = {'contentlist'}/>);
 		return (
 			<div>
