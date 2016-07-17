@@ -88,6 +88,9 @@ def answersGivenByUser(user_id):
                     voters.role != 'student' AND voters.id != a.user_id
                     THEN voters.name
                     ELSE null END), null) endorsements,
+                q.question question,
+                q.subject subject,
+                q.number number,
                 sum(vote) votes
             from course_answers a
             join students on students.id = a.user_id
@@ -96,7 +99,7 @@ def answersGivenByUser(user_id):
             left join course_questions q on q.id = a.question_id
             where a.user_id = %s
                 AND NOT a.deleted
-            group by a.id, students.id
+            group by a.id, students.id, q.id
             ORDER BY students.role = 'student', sum(vote)) as ans
     """
     cur = db_conn.cursor()
