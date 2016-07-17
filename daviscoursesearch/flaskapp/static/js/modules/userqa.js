@@ -186,11 +186,11 @@ export var FilterBody = React.createClass({
 		var sort = (<Sort />);
 		var classfilter = (<ClassFilter />);
 		return (
-			<div>
+			<sidebar className="main-inner-col">
 				{ typefilter }
 				{ sort }
 				{ classfilter }
-			</div>
+    		</sidebar>
 		)
 	}
 });
@@ -215,7 +215,7 @@ export var ContentList = React.createClass({
 				        userid: module['user_id'],
 				        question: module['question']
 					}
-					elems.push(<common.Question {...props}/>);
+					elems.push(<common.Question ref = {module['id']} {...props}/>);
 					break;
 				case 'answer':
 					props = {
@@ -231,7 +231,7 @@ export var ContentList = React.createClass({
 				        cid: module['id'],
 				        hasVoted: module['user_voted']
 					}
-					elems.push(<common.SingleAnswer {...props}/>);
+					elems.push(<common.SingleAnswer ref = {module['cid']} {...props}/>);
 					break;
 				default:
 					break;
@@ -242,14 +242,33 @@ export var ContentList = React.createClass({
 	render: function () {
 		var elems = this.loadAllContent();
 		return (
+            <ul className="questions-list answers-list">
+            	{ elems }
+            </ul>
+		)
+	}
+});
+
+export var Body = React.createClass({
+	render: function () {
+		var filterbody = (<FilterBody ref = {'filter'}/>);
+		var contentlist = (<ContentList ref = {'contentlist'}/>);
+		return (
 			<div>
-				{ elems }
+				{ filterbody }
+				<section className="main-content user-qa-list main-inner-col">
+			        <section className="page-header">
+			            <h3 className="page-title">My Questions &amp; Answers</h3>
+			        </section>
+			        <div className="listings">
+			            { contentlist }
+			        </div>
+		    	</section>
 			</div>
 		)
 	}
 });
 
 export function _init() {
-	ReactDOM.render(<FilterBody />, document.getElementsByClassName("main-inner-col")[0]);
-	ReactDOM.render(<ContentList />, document.getElementsByClassName("questions-list")[0]);
+	ReactDOM.render(<Body />, document.getElementsByClassName("main-inner clearfix")[0]);
 }
