@@ -182,9 +182,9 @@ export var ClassFilter = React.createClass({
 
 export var FilterBody = React.createClass({
 	render: function () {
-		var typefilter = (<TypeFilter />);
-		var sort = (<Sort />);
-		var classfilter = (<ClassFilter />);
+		var typefilter = (<TypeFilter alterlist={this.props.changeList} />);
+		var sort = (<Sort sortlist={this.props.sortlist}/>);
+		var classfilter = (<ClassFilter classfilter={this.props.classfilter}/>);
 		return (
 			<sidebar className="main-inner-col">
 				{ typefilter }
@@ -251,6 +251,11 @@ export var ContentList = React.createClass({
 
 export var Body = React.createClass({
 	render: function () {
+		var functionprops = {
+			changeList:
+			sortlist:
+			classfilter:
+		}
 		var filterbody = (<FilterBody ref = {'filter'}/>);
 		var contentlist = (<ContentList ref = {'contentlist'}/>);
 		return (
