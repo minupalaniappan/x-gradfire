@@ -16,14 +16,9 @@
 			<ul class="nav sort-by">
 				<label>Sort by</label>
 				{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
-				<select id = 'sortSelect'>
-					{% for display, value in sort_options %}
-						<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
-				    {% endfor %}
-				</select>
 				{% for display, value in sort_options %}
 					<li {{ 'class="selected"' if request.args.get('sort') == value }}>
-						<a href="{{ value }}">{{ display }}</a>
+						<a href="{{ url_modify_keys(_raw=True, sort=value) }}">{{ display }}</a>
 					</li>
 				{% endfor %}
 			</ul>
@@ -87,7 +82,7 @@
 			{% if instructors %}
 				<p id = "instructor_total">{{ instructors | length }} instructors</p>
 			{% endif %}
-			<p id = "course_total">{{ courses | length }} courses for "{{ q }}"</p>
+			<p id = "course_total">{{ courses | length }} courses for {{ title }}</p>
 			<div class="course-keys">
 				<label class="key major"><span></span>Major</label>
 				<label class="key ge"><span></span>General Education</label>

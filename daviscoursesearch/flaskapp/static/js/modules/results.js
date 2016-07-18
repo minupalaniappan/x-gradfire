@@ -21,8 +21,4 @@ export function _init() {
   for(var i = 0; i < filter_checkboxes.length; i++) {
     filter_checkboxes[i].addEventListener('change', onFilterChange);
   }
-  sortSelect.addEventListener('change', function(e) {
-    var attr = sortSelect.value;
-    common.refreshWithNewParam('sort', attr);
-  });
 }

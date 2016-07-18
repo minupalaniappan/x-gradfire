@@ -415,13 +415,6 @@ def search():
         courses_ge_areas=courses_ge_areas,
         **context)
 
-def course_url_for_section(section):
-    return url_for('course',
-        term_year=section['term_year'],
-        term_session=const.TERM_SESSION_BY_MONTH[section['term_month']],
-        subject=section['subject'],
-        number=section['number'])
-
 @app.route('/course/<int:term_year>/<term_session>/<subject>/<number>', defaults={'title': None})
 @app.route('/course/<int:term_year>/<term_session>/<subject>/<number>/<title>')
 def course(term_year=None, term_session=None, subject=None, number=None, title=None):
@@ -618,30 +611,11 @@ def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
-    ge_req_progress = ge_completion_by_area(session['user_id'])
-
-    major_progress_by_id = major_completion_by_major_id(session['user_id'])
-
-    ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
-    sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
-
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
-        return render_template('pages/student_profile.html', **context,
-            relevant_questions=questions_from_completed_courses(completed_courses, session['user_id']),
-            progress_up_to_date=user_progress_is_current(session['user_id']),
-            completed_courses=service.profile.completedCoursesByTerm(session['user_id']),
-            major_progress=major_progress_by_id,
-            ge_req_progress=sorted_progress,
-            major_progress_json=json.dumps(major_progress_by_id).replace("'", "\\'"),
-            ge_progress_json=json.dumps(sorted_progress).replace("'", "\\'"),
-            course_url_for_section=course_url_for_section,
-            ge_category_minimums=const.CAT_MINIMUMS)
+        return render_template('pages/student_profile.html', **context, **service.profile.context(context))
     else:
-        return render_template('teacher_profile.html',
-            classesTaught=service.uni_profile.classesTaughtByInstructor(0),
-            questionsForClasses=service.uni_profile.questionsForInstructorCourses(0),
-            **context)
+        return render_template('teacher_profile.html', **context, **service.uni_profile.context(context))
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

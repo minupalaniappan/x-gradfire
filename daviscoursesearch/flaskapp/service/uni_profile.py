@@ -4,3 +4,9 @@ def classesTaughtByInstructor(instructor_id):
 
 def questionsForInstructorCourses(instructor_id):
     return []
+
+def context(template_context):
+    return {
+        "classesTaught" : classesTaughtByInstructor(0),
+        "questionsForClasses" : questionsForInstructorCourses(0),
+    }
