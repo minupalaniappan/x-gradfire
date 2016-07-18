@@ -1,3 +1,4 @@
+
 function answerId()  {
     var lastQueryComponent = window.location.pathname.split('/').pop();
     return lastQueryComponent.replace(/[^\d]/g, ''); // strip any query string to isolate the answer ID

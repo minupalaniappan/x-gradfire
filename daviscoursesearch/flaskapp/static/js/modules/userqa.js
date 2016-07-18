@@ -195,6 +195,7 @@ export var ContentList = React.createClass({
 		var content = window.contributions;
 		content.forEach(function (module) {
 			var props;
+			var id = module['type']+module['id'];
 			switch(module['type']) {
 				case 'question':
 					props = {
@@ -210,7 +211,7 @@ export var ContentList = React.createClass({
 				        question: module['question'],
 				        type: module['type']
 					}
-					elems.push(<common.Question ref = {module['id']} {...props}/>);
+					elems.push(<common.Question ref = {id} {...props}/>);
 					break;
 				case 'answer':
 					props = {
@@ -225,9 +226,10 @@ export var ContentList = React.createClass({
 				        commenttimestamp: module['timestamp'],
 				        cid: module['id'],
 				        hasVoted: module['user_voted'],
-				        type: module['type']
+				        type: module['type'],
+				        userid: module['user_id']
 					}
-					elems.push(<common.SingleAnswer ref = {module['cid']} {...props}/>);
+					elems.push(<common.SingleAnswer ref = {id} {...props}/>);
 					break;
 				default:
 					break;
@@ -238,7 +240,7 @@ export var ContentList = React.createClass({
 	render: function () {
 		var elems = this.loadAllContent();
 		return (
-            <ul className="questions-list answers-list">
+			<ul className="questions-list answers-list">
             	{ elems }
             </ul>
 		)
@@ -246,36 +248,49 @@ export var ContentList = React.createClass({
 });
 
 export var Body = React.createClass({
+	clearAll: function () {
+		var elems = this.refs.contentlist.refs;
+		for (elem in elems) {
+			elems[elem].setState({
+				isShown: true
+			});
+		}
+	},
 	filterListBasedOnType: function (type) {
 		var elems = this.refs.contentlist.refs;
 		switch(type) {
 			case 'all':
-				for (elem in elems) {
-					elems[elem].setState({
-						isShown: true
-					});
-				}
+				this.clearAll();
 				break;
 			case 'myquestions':
+				this.clearAll();
 				for (elem in elems) {
 					var currentelem = elems[elem].props;
-					console.log(currentelem);
-					if (currentelem['type'] !== 'question' || currentelem['user_id'] !== window.USER_META['id'])
+					if (currentelem['type'] !== 'question' || currentelem['userid'] !== window.USER_META['id'])
 					{
 						elems[elem].setState({
 							isShown: false
-						})
+						});
 					}
 				}
 				break;
 			case 'savedquestions':
 				break;
 			case 'myanswers':
+				this.clearAll();
+				for (elem in elems) {
+					var currentelem = elems[elem].props;
+					if (currentelem['type'] !== 'answer' || currentelem['userid'] !== window.USER_META['id'])
+					{
+						elems[elem].setState({
+							isShown: false
+						});
+					}
+				}
 				break;
 			default:
 				break;
 		}
-		console.log(this.refs.contentlist);
 	},
 	sortListBasedOnMetric: function (metric) {
 		console.log(metric);
@@ -289,8 +304,8 @@ export var Body = React.createClass({
 			sortlist: this.sortListBasedOnMetric,
 			classfilter: this.filterBySubject
 		}
-		var filterbody = (<FilterBody ref = {'filter'} {...functionprops}/>);
-		var contentlist = (<ContentList ref = {'contentlist'}/>);
+		var filterbody = (<FilterBody {...functionprops}/>);
+		var contentlist = (<ContentList ref={'contentlist'}/>);
 		return (
 			<div>
 				{ filterbody }
@@ -299,7 +314,7 @@ export var Body = React.createClass({
 			            <h3 className="page-title">My Questions &amp; Answers</h3>
 			        </section>
 			        <div className="listings">
-			            { contentlist }
+			        	{ contentlist }
 			        </div>
 		    	</section>
 			</div>

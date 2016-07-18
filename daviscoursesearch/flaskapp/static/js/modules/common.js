@@ -306,6 +306,11 @@ export var Answer = React.createClass({
 });
 
 export var SingleAnswer = React.createClass({
+  getInitialState: function () {
+    return ({
+      isShown: true
+    })
+  },
   vote: function () {
     var ref = this;
     var metaElem = ref.refs['meta'];
@@ -319,6 +324,9 @@ export var SingleAnswer = React.createClass({
     });
   },
   render: function () {
+    let displayNone = {
+      display: 'none'
+    };
     var headerprops = {
       votes: this.props.votes,
       isQuestion: false,
@@ -343,7 +351,7 @@ export var SingleAnswer = React.createClass({
     var answerheader = (<AnswerHeader {...answerheaderprops}/>);
     var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
-      <div ref = {this.props.cid}>
+      <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
         { header }
         { answerheader }
         { answercontent }
