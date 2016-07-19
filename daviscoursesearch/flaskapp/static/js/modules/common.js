@@ -104,6 +104,12 @@ export function delCourse(course_id, callback) {
       form_data.append('course_id', course_id);
       postFormData(endpoint, form_data, callback);
     }
+export function addAnswer(answer) {
+      var form_data = new FormData();
+      form_data.append('answer', answer);
+      form_data.append('user_id', window.USER_META['id']);
+      postFormData(API.addAnswer, form_data);
+    }
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -414,6 +420,10 @@ export var Question = React.createClass ({
   addAnswer: function (content) {
     var replybtn = this.refs['actionbar'];
     var response = this.refs['response'];
+
+    /* API CALL */
+    addAnswer(response.state.response);
+
     if (response.state.response) {
       replybtn.setState({
         text: 'Replied!',
