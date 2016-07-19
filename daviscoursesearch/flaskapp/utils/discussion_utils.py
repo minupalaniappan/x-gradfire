@@ -63,7 +63,7 @@ def url_for_answer(question, answer):
   return url_for('answer',
                   subject=question['subject'],
                   number=question['number'],
-                  question_id=question['id'],
+                  question_id=answer['question_id'],
                   answer_id=answer['id'])
 
 def add_url_to_question(question):
@@ -97,6 +97,7 @@ def questionsAskedByUser(user_id):
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
+    questions = [add_url_to_question(question) for question in questions]
 
     return questions
 
