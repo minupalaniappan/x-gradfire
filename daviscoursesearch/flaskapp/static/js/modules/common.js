@@ -141,7 +141,7 @@ export var MetaData = React.createClass({
     return (
       <div className="question-notes">
           <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <span className="time">{this.props.timestamp}</span><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
           <span className="vote-count">{this.state.votes} Votes</span>{ extraDot } { totalAnswers }
       </div>
     )
@@ -278,7 +278,8 @@ export var Answer = React.createClass({
     var headerprops = {
       contributor: this.props.contributor,
       role: this.props.role,
-      timestamp: this.props.timestamp
+      timestamp: this.props.timestamp,
+      url: this.props.url
     }
     var delprops = {
       userid: this.props.userid,
@@ -333,7 +334,8 @@ export var SingleAnswer = React.createClass({
       answerCount: null,
       subject: this.props.subject,
       number: this.props.number,
-      timestamp: this.props.timestamp
+      timestamp: this.props.timestamp,
+      url: this.props.url
     }
     var answerheaderprops = {
       contributor: this.props.contributor,
@@ -430,6 +432,7 @@ export var Question = React.createClass ({
       subject: this.props.subject,
       number: this.props.number,
       timestamp: this.props.timestamp,
+      url: this.props.url
     }
     var questionbarprops = {
       userAnswered: this.props.userAnswered,

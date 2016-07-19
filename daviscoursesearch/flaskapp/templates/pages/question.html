@@ -1,6 +1,7 @@
 {% set page = 'question' %}
 {% include 'common/header.html' %}
-window.question: {{ question }}
+<ul class = "questions-list">
+</ul>
 <script id="question_json" type="text/json">
 {{- question | tojson -}}
 </script>
