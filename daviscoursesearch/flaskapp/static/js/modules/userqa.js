@@ -184,7 +184,8 @@ export var ContentList = React.createClass({
 				        answers: 0,
 				        userid: module['user_id'],
 				        question: module['question'],
-				        type: module['type']
+				        type: module['type'],
+				        url: module['url']
 					}
 					elems.push(<common.Question ref = {id} {...props}/>);
 					break;
@@ -202,7 +203,8 @@ export var ContentList = React.createClass({
 				        cid: module['id'],
 				        hasVoted: module['user_voted'],
 				        type: module['type'],
-				        userid: module['user_id']
+				        userid: module['user_id'],
+				        url: module['url']
 					}
 					elems.push(<common.SingleAnswer ref = {id} {...props}/>);
 					break;

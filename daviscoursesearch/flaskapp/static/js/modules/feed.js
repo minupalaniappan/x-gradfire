@@ -15,7 +15,8 @@ export var RecentQuestions = React.createClass({
 		        id: val['id'],
 		        answers: 0,
 		        userid: val['user_id'],
-		        question: val['question']
+		        question: val['question'],
+		        url: val['url']
 		    }
 		    recentquestions.push(<common.Question {...qProps} />)
 		});
@@ -44,7 +45,8 @@ export var RelatedAnswers = React.createClass({
 		        role: val['role'],
 		        commenttimestamp: val['timestamp'],
 		        cid: val['id'],
-		        hasVoted: val['user_voted']
+		        hasVoted: val['user_voted'],
+		        url: val['url']
 		    }
 		    recentanswers.push(<common.SingleAnswer {...aProps} />)
 		});

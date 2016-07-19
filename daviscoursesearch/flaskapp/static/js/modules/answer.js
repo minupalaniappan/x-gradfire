@@ -19,7 +19,8 @@ export var placeAnswer = function () {
 	    role: answer['role'],
 	    commenttimestamp: answer['timestamp'],
 	    cid: answer['id'],
-	    hasVoted: answer['user_voted']
+	    hasVoted: answer['user_voted'],
+	    url: answer['url']
 	}
 	var elem = (<common.SingleAnswer {...aProps} />);
 	ReactDOM.render(elem, document.getElementsByClassName('answers-list')[0]);

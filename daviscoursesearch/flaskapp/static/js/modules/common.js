@@ -246,7 +246,7 @@ export var AnswerHeader = React.createClass({
               <span className="name">{this.props.contributor}</span>&nbsp;-&nbsp;<span className="major">Design</span>
               <span className="dot"></span>
               <p style = {this.determineBadge() ? displayNone : {}}>Verified</p>
-              <span className="time">{this.props.timestamp}</span>
+              <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a>
           </div>
       </div>
     )
@@ -479,7 +479,8 @@ export var Question = React.createClass ({
           cid: answer['id'],
           userid: answer['user_id'],
           hasVoted: answer['user_voted'],
-          answer: answer['answer']
+          answer: answer['answer'],
+          url: answer['url']
         }
         answers.push(<Answer {...answerprop} />);
       })

@@ -4,6 +4,7 @@ import html
 import json
 import psycopg2
 from datetime import datetime
+from flask import url_for
 #import dateutil.parser
 
 class DuplicateSubmissionError(Exception):
@@ -50,6 +51,25 @@ def add_user_answered(question, user_id):
     else:
         question['userAnswered'] = False
 
+    return question
+
+def url_for_question(question):
+  return url_for('question_thread',
+                  subject=question['subject'],
+                  number=question['number'],
+                  question_id=question['id'])
+
+def url_for_answer(question, answer):
+  return url_for('answer',
+                  subject=question['subject'],
+                  number=question['number'],
+                  question_id=question['id'],
+                  answer_id=answer['id'])
+
+def add_url_to_question(question):
+    question['url'] = url_for_question(question)
+    for answer in question.get('answers', []):
+        answer['url'] = url_for_answer(question, answer)
     return question
 
 def questions_from_completed_courses(courses, user_id):
@@ -139,6 +159,7 @@ def questions_and_answers_for_courses(courses, user_id):
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
     questions = [add_user_answered(question, user_id) for question in questions]
+    questions = [add_url_to_question(question) for question in questions]
 
     return questions
 
