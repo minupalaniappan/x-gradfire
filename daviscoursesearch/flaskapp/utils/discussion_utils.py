@@ -171,7 +171,10 @@ def answers_for_courses(courses, user_id):
                     voters.role != 'student' AND voters.id != a.user_id
                     THEN voters.name
                     ELSE null END), null) endorsements,
-                sum(vote) votes
+                sum(vote) votes,
+                q.question question,
+                q.subject subject,
+                q.number number
             from course_answers a
             join students on students.id = a.user_id
             join course_votes votes on votes.answer_id = a.id
