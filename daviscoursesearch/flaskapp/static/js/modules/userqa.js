@@ -34,6 +34,25 @@ export var TypeFilter = React.createClass({
 	   }
 	   this.props.alterlist(event);
 	},
+	fetchAllSubjects: function () {
+		var subjectelements = [];
+		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
+		subjects = subjects.filter(function (val) {
+			return (val !== undefined);
+		});
+		current = this;
+		subjects.forEach(function (subject) {
+			var subjectprops = {
+				isShown: false,
+				value: subject,
+				change: current.change,
+				name: subject
+			}
+			subjectelements.push(<LiElement ref = {subject} {...subjectprops} />);
+		});
+		return (subjectelements);
+
+	},
 	render: function () {
 		var all = {
 			isShown: true,
@@ -63,6 +82,7 @@ export var TypeFilter = React.createClass({
 		var questionelem = (<LiElement ref = {'myquestions'} {...myquestions}/>);
 		var savedelem = (<LiElement ref = {'savedquestions'} {...savedquestions}/>);
 		var answerelem = (<LiElement ref = {'myanswers'} {...myanswers}/>);
+		var subjectelems = this.fetchAllSubjects();
 		return (
 			<nav>
 				<ul className="nav show">
@@ -72,6 +92,10 @@ export var TypeFilter = React.createClass({
 		            { savedelem }
 		            { answerelem }
 		        </ul>
+		        <ul className="nav courses">
+	                <label>Courses</label>
+		            { subjectelems }
+	            </ul>
 	        </nav>
 	    )
 	}
@@ -127,63 +151,14 @@ export var Sort = React.createClass({
 	}
 });
 
-export var ClassFilter = React.createClass({
-	change: function(event){
-	   for (key in this.refs) {
-	   		if (key === event) {
-	   			this.refs[key].setState({
-			   		isShown: true
-			   	});
-	   		} else {
-	   			this.refs[key].setState({
-	   				isShown: false
-	   			})
-	   		}
-	   }
-	   this.props.classfilter(event);
-	},
-	fetchAllSubjects: function () {
-		var subjectelements = [];
-		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
-		subjects = subjects.filter(function (val) {
-			return (val !== undefined);
-		});
-		current = this;
-		subjects.forEach(function (subject) {
-			var subjectprops = {
-				isShown: false,
-				value: subject,
-				change: current.change,
-				name: subject
-			}
-			subjectelements.push(<LiElement ref = {subject} {...subjectprops} />);
-		});
-		return (subjectelements);
-
-	},
-	render: function () {
-		var subjectelems = this.fetchAllSubjects();
-		return (
-			<nav>
-				<ul className="nav courses">
-	                <label>Courses</label>
-		            { subjectelems }
-	            </ul>
-			</nav>
-		)
-	}
-});
-
 export var FilterBody = React.createClass({
 	render: function () {
 		var typefilter = (<TypeFilter alterlist={this.props.changeList} />);
 		var sort = (<Sort sortlist={this.props.sortlist}/>);
-		var classfilter = (<ClassFilter classfilter={this.props.classfilter}/>);
 		return (
 			<sidebar className="main-inner-col">
 				{ typefilter }
 				{ sort }
-				{ classfilter }
     		</sidebar>
 		)
 	}
@@ -289,20 +264,26 @@ export var Body = React.createClass({
 				}
 				break;
 			default:
+				this.clearAll();
+				for (elem in elems) {
+					var currentelem = elems[elem].props;
+					if (currentelem['subject'] !== type)
+					{
+						elems[elem].setState({
+							isShown: false
+						});
+					}
+				}
 				break;
 		}
 	},
 	sortListBasedOnMetric: function (metric) {
 		console.log(metric);
 	},
-	filterBySubject: function (subject) {
-		console.log(subject);
-	},
 	render: function () {
 		var functionprops = {
 			changeList: this.filterListBasedOnType,
-			sortlist: this.sortListBasedOnMetric,
-			classfilter: this.filterBySubject
+			sortlist: this.sortListBasedOnMetric
 		}
 		var filterbody = (<FilterBody {...functionprops}/>);
 		var contentlist = (<ContentList ref={'contentlist'}/>);
