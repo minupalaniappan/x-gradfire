@@ -59,10 +59,10 @@ def url_for_question(question):
                   number=question['number'],
                   question_id=question['id'])
 
-def url_for_answer(question, answer):
+def url_for_answer(answer):
   return url_for('answer',
-                  subject=question['subject'],
-                  number=question['number'],
+                  subject=answer['subject'],
+                  number=answer['number'],
                   question_id=answer['question_id'],
                   answer_id=answer['id'])
 
