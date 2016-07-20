@@ -69,7 +69,7 @@ def url_for_answer(answer):
 def add_url_to_question(question):
     question['url'] = url_for_question(question)
     for answer in question.get('answers', []):
-        answer['url'] = url_for_answer(question, answer)
+        answer['url'] = url_for_answer(answer)
     return question
 
 def questions_from_completed_courses(courses, user_id):
@@ -129,6 +129,7 @@ def answersGivenByUser(user_id):
     answers = cur.fetchone()[0]
     for answer in answers:
         convert_timestamps(answer)
+        answer['url'] = url_for_answer(answer)
 
     return answers
 

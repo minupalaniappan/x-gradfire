@@ -341,12 +341,12 @@ export var SingleAnswer = React.createClass({
       subject: this.props.subject,
       number: this.props.number,
       timestamp: this.props.timestamp,
-      url: this.props.url
     }
     var answerheaderprops = {
       contributor: this.props.contributor,
       role: this.props.role,
-      timestamp: this.props.commenttimestamp
+      timestamp: this.props.commenttimestamp,
+      url: this.props.url
     }
     var voteprops = {
       id: this.props.cid,
