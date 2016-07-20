@@ -215,8 +215,8 @@ export var VoteBar = React.createClass ({
   },
   fetchvotetext: function (flag) {
     if(flag)
-      return ('Voted');
-    return ('Vote')
+      return ('VOTED');
+    return ('VOTE')
   },
   render: function () {
     let displayNone = {
@@ -516,7 +516,7 @@ export var Response = React.createClass({
     return (
       <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
           <form>
-            <textarea className="form-input" placeholder="Type a response" onChange={this.setResponse}></textarea>
+            <textarea className="form-input" placeholder="Enter your response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
             </div>

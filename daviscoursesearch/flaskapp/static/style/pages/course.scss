@@ -100,7 +100,7 @@
         }
     } // end .course-questions
 
-    .modal .modal-body {
+    .modal-body {
         .filter {
             display: inline-block;
             margin-right: 15px;
@@ -123,6 +123,7 @@
             .btn {
                 position: absolute;
                 right: 0;
+                text-transform: uppercase;
                 top: 0;
             }
         }

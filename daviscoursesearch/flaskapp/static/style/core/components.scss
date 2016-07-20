@@ -500,40 +500,38 @@ questions & answers
     }
 
     // user is replying to question
-    &.open {
-        .question-actions .btn {
-            vertical-align: top;
+    .question-actions .btn.open {
+        vertical-align: top;
+    }
+
+    .btn-reply.open {
+        background: #fafafa;
+        border: 1px solid $super-light-gray;
+        border-bottom-color: #fafafa;
+        border-radius: 3px 3px 0px 0px;
+        color: $light-gray;
+        padding-bottom: 12px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .question-reply {
+        background: #fafafa;
+        border: 1px solid $super-light-gray;
+        border-radius: 0px 3px 3px 3px;
+        padding: 15px;
+        position: relative;
+        top: -1px;
+        z-index: 1;
+
+        textarea {
+            height: 225px;
+            resize: none;
         }
 
-        .btn-reply {
-            background: #fafafa;
-            border: 1px solid $super-light-gray;
-            border-bottom-color: #fafafa;
-            border-radius: 3px 3px 0px 0px;
-            color: $light-gray;
-            padding-bottom: 12px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .question-reply {
-            background: #fafafa;
-            border: 1px solid $super-light-gray;
-            border-radius: 0px 3px 3px 3px;
-            padding: 15px;
-            position: relative;
-            top: -1px;
-            z-index: 1;
-
-            textarea {
-                height: 225px;
-                resize: none;
-            }
-
-            .reply-actions {
-                margin-top: 15px;
-                text-align: right;
-            }
+        .reply-actions {
+            margin-top: 15px;
+            text-align: right;
         }
     }
 } // end .question

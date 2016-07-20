@@ -65,9 +65,10 @@ navbar
     .logo {
         display: inline-block;
         padding: 15px 0px;
+        vertical-align: middle;
         width: 115px;
 
-        a:after {
+        &:after {
             display: none;
         }
     }
@@ -87,6 +88,10 @@ navbar
         ul, li {
             list-style: none;
             margin: 0;
+        }
+
+        > ul {
+            padding: 0px;
         }
 
         > ul > li {
@@ -183,6 +188,67 @@ navbar
             visibility: visible;
         }
     } // end .nav-right
+
+    .mobile-link {
+        display: none;
+        height: 25px;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        width: 25px;
+
+        .mobile-hamburger {
+            border-top: 2px solid $default;
+            display: inline-block;
+            height: auto;
+            position: relative;
+            @include transition(all 0.25s);
+            width: 100%;
+
+            &:before,
+            &:after {
+                border-top: 2px solid $default;
+                content: ' ';
+                height: 0;
+                left: 0;
+                position: absolute;
+                right: 0;
+                @include transition(all 0.25s);
+            }
+
+            &:before {
+                top: -8px;
+            }
+
+            &:after {
+                bottom: -6px;
+            }
+        }
+    } // .end mobile-link
+
+    &.nav-open {
+        .mobile-link {
+            .mobile-hamburger {
+                border-color: transparent;
+
+                &:before,
+                &:after {
+                    -webkit-transform-origin: 50% 50%;
+                    -ms-transform-origin: 50% 50%;
+                    transform-origin: 50% 50%;
+                    top: 0;
+                }
+
+                &:before {
+                    @include transform(rotate3d(0, 0, 1, 45deg));
+                }
+
+                &:after {
+                    @include transform(rotate3d(0, 0, 1, -45deg));
+                }
+            }
+        } // end .mobile-link
+    } // end &.nav-open
 } // end .navbar
 
 /*
@@ -284,3 +350,33 @@ sidebar {
         }
     } // end .nav
 } // end sidebar
+
+// media query for navbar,
+@media (max-width: 850px) {
+    .navbar {
+        .navigation {
+            display: block;
+            float: none;
+            margin-top: 0px;
+            padding: 0px;
+            position: absolute;
+        }
+
+        .mobile-link {
+            display: inline-block;
+        }
+    } // end .navbar
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0px 20px;
+    }
+
+    .navbar {
+        .search-form {
+            max-width: 300px;
+            width: 60%;
+        }
+    }
+}

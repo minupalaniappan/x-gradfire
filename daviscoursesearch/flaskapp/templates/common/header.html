@@ -33,17 +33,14 @@
     {% if page != "index" and page != "login" %}
       <header class="navbar">
         <div class="container">
-            <div class="logo">
-              <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+            <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
                 <img src="{{ url_for('static', filename = 'imgs/logo.png') }}">
-              </a>
-            </div>
+            </a>
             <div class="search-form">
               <form id="searchform" action="/search">
                 {% if '1' in request.args.getlist('satisfy_major') %}
                   <input type="hidden" name="satisfy_major" value="1" />
                 {% endif %}
-
                 {% if '1' in request.args.getlist('satisfy_my_ge') %}
                   <input type="hidden" name="satisfy_my_ge" value="1" />
                 {% endif %}
@@ -54,26 +51,12 @@
                 </div>
               </form>
             </div>
-            <div class="nav-right" id="user_actions">
+            <a class="mobile-link nh">
+                <span class="mobile-hamburger"></span>
+            </a>
+            <div class="navigation nav-right" id="user_actions">
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
-                  {#
-                  <div id="calendar_dropdown">
-                    <a href="{{ schedule_endpoint }}"><p>Schedule</p></a>
-                    <div id = "schedule_container">
-                        <div class = "arrow-up"></div>
-                        <div class = "dropdown" id = "schedule_dropdown">
-                          <div class = "wrapper-block">
-                            <div class = "inner-wrapper-block">
-                              <a class = "viewText" href = "{{ schedule_endpoint }}">View</a> <span class = "text-small" id = "addedClassesCounter">0</span><span class = "lengthText"> added classes</span>
-                            </div>
-                          </div>
-                        </div>
-                    </div>
-                  </div>
-                  <a class = "nav_bar" id = "settings_dropdown" href = "/preferences"><p >Settings</p></a>
-                  <a class = "nav_bar" id = "logout_header" href="/logout"><p>Sign Out</p></a>
-                  #}
                   <ul>
                     <li>
                       <a href="/feed">Feed</a>

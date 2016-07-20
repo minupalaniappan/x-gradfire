@@ -36,7 +36,7 @@ a {
         width: 100%;
     }
 
-    &:hover {
+    &:hover:not(.nh) {
         color: $primary;
 
         &:after {

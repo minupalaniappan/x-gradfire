@@ -662,7 +662,7 @@ var Section = React.createClass({
       return (<SectionMeetings {...props} />);
     });
     return (
-      <div style={(!this.state.isShown) ? displayNone : displayBlock}>
+      <div className="course-section" style={(!this.state.isShown) ? displayNone : displayBlock}>
         <div className="course-section-inner metaData">
             <h4 className="courseNum">{ this.props.section }</h4>
             <div className="section-info tableMeta">
@@ -673,7 +673,7 @@ var Section = React.createClass({
             </div>
         </div>
         <button className="btn btn-small btn-dark-blue action" onClick={() => this.props.action(this.props.id)}>{this.state.action}</button>
-        <div>
+        <div className="meeting-types meetingWrapper">
           { meetingElems }
         </div>
       </div>
