@@ -61,8 +61,8 @@ def url_for_question(question):
 
 def url_for_answer(answer):
   return url_for('answer',
-                  subject=answer['subject'],
-                  number=answer['number'],
+                  subject='ECS',
+                  number='060',
                   question_id=answer['question_id'],
                   answer_id=answer['id'])
 

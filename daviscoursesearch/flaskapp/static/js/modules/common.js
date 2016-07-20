@@ -8,6 +8,11 @@ export function createReactRootIndex () {
     return Math.ceil(Math.random() * GLOBAL_MOUNT_POINT_MAX);
   }
 
+export function prettyDateAndTime() {
+    var now = new Date();
+    return [(now.getMonth() + 1), now.getDate(), now.getFullYear()].join('/');
+  }
+
 export var API = {
       addQuestion: '/api/add_question',
       addAnswer: '/api/add_answer',
@@ -355,11 +360,13 @@ export var SingleAnswer = React.createClass({
     }
     var header = (<MetaData ref = {'meta'} {...headerprops}/>);
     var questioncontent = (<div className="question-title"><span>{this.props.question}</span></div>);
+    var questioncontent = (<div className="question-post"><p>{this.props.question}</p></div>)
     var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
     var answerheader = (<AnswerHeader {...answerheaderprops}/>);
     var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
       <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
+        { questioncontent }
         { header }
         { answerheader }
         { answercontent }
@@ -373,7 +380,8 @@ export var SingleAnswer = React.createClass({
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({
-      isShown: true
+      isShown: true,
+      answer: null
     })
   },
   determineReplyText: function (text) {
@@ -423,7 +431,6 @@ export var Question = React.createClass ({
 
     /* API CALL */
     addAnswer(response.state.response);
-
     if (response.state.response) {
       replybtn.setState({
         text: 'Replied!',
@@ -433,6 +440,49 @@ export var Question = React.createClass ({
         isShown: false
       });
     }
+
+    if (this.props.addToDOM)
+      this.placeAnswerToThread(response.state.response);
+  },
+  placeAnswerToThread: function (response) {
+    var answerprop = {
+      votes: 0,
+      timestamp: prettyDateAndTime(),
+      contributor: window.USER_META['name'],
+      role: window.USER_META['role'],
+      cid: 0,
+      userid: window.USER_META['id'],
+      hasVoted: false,
+      answer: response,
+      url: ""
+    }
+    return (<Answer {...answerprop} />);
+  },
+  renderAnswers: function (answerdata) {
+    var answers = [];
+    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
+      answerdata.forEach(function (answer) {
+        var answerprop = {
+          votes: answer['votes'],
+          timestamp: answer['timestamp'],
+          contributor: answer['answerer'],
+          role: answer['role_desc'],
+          cid: answer['id'],
+          userid: answer['user_id'],
+          hasVoted: answer['user_voted'],
+          answer: answer['answer'],
+          url: answer['url']
+        }
+        answers.push(<Answer {...answerprop} />);
+      })
+    }
+    return (answers);
+  },
+  componentWillMount: function () {
+    var reactelems = this.renderAnswers(this.props.answers);
+    this.setState({
+      answers: reactelems
+    });
   },
   render: function () {
     var headerprops = {
@@ -466,32 +516,17 @@ export var Question = React.createClass ({
     var displayNone = {
       display: 'none'
     }
-    var answers = [];
-    var answerdata = this.props.answers;
 
-    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
-      answerdata.forEach(function (answer) {
-        var answerprop = {
-          votes: answer['votes'],
-          timestamp: answer['timestamp'],
-          contributor: answer['answerer'],
-          role: answer['role_desc'],
-          cid: answer['id'],
-          userid: answer['user_id'],
-          hasVoted: answer['user_voted'],
-          answer: answer['answer'],
-          url: answer['url']
-        }
-        answers.push(<Answer {...answerprop} />);
-      })
-    }
     return (
       <div className="question" ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
         { header }
         { question }
         { actionbar }
         { response }
-        { answers }
+        { this.state.answer }
+        <div ref = {'answerlist'}>
+          { this.state.answers }
+        </div>
       </div>
     )
   }

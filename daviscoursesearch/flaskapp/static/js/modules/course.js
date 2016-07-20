@@ -712,7 +712,8 @@ var QuestionBody = React.createClass({
         userid: val['user_id'],
         answers: val['answers'],
         question: val['question'],
-        url: val['url']
+        url: val['url'],
+        addToDOM: true
       }
       questions.push(<common.Question {...qProps}/>)
     });
