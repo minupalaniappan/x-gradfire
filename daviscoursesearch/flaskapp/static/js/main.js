@@ -42,3 +42,8 @@ if(typeof $ != 'undefined') {
 else {
   window.onload = start;
 }
+
+$('.mobile-link').on('click', function(e) {
+    e.preventDefault();
+    $('body').toggleClass('nav-open');
+});
