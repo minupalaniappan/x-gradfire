@@ -39,6 +39,15 @@ export var GE_CATEGORY_ORDER = ['Topical Breadth', 'Core Literacies'];
 export function termCodeFromArr(term) {
       return term[0] + '' + term[1];
     }
+export function formatDate(date) {
+    var cts = new Date(date);
+    var month = cts.getMonth();
+    var day = cts.getDate();
+    if(month<10)   month = '0' + month;
+    if(day<10)   day = '0' + day;
+    return cts.getFullYear() + '-' + month + '-' + day +
+              ' ' + cts.getHours() + ':' + cts.getMinutes();
+  }
 export function refreshWithNewParam(key, value) {
       var params = getUrlParameters();
       params[key] = value;
@@ -145,6 +154,7 @@ export var MetaData = React.createClass({
     });
   },
   render: function () {
+    var cdate = formatDate(this.props.timestamp);
     if (this.props.isQuestion) {
       var totalAnswers = (<span className="answer-count">{this.props.answerCount} Answers</span>);
       var extraDot = (<span className="dot"></span>);
@@ -152,7 +162,7 @@ export var MetaData = React.createClass({
     return (
       <div className="question-notes">
           <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
           <span className="vote-count">{this.state.votes} Votes</span>{ extraDot } { totalAnswers }
       </div>
     )
