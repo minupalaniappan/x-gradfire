@@ -456,7 +456,11 @@ export var Question = React.createClass ({
       answer: response,
       url: ""
     }
-    return (<Answer {...answerprop} />);
+    var currentAnswerList = this.state.answers;
+    currentAnswerList.push(<Answer {...answerprop} />);
+    this.setState({
+      answers: currentAnswerList
+    })
   },
   renderAnswers: function (answerdata) {
     var answers = [];
