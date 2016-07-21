@@ -786,10 +786,20 @@ var QuestionPrompt = React.createClass({
 });
 
 var QuestionBody = React.createClass({
-  render: function () {
-    var questions = [];
-    var courseQuestions = window.COURSE['questions'];
-    courseQuestions.forEach(function (val) {
+  getInitialState: function () {
+    return ({
+      questions: null
+    })
+  },
+  componentWillMount: function () {
+    var reactquestions = this.renderQuestions(window.COURSE['questions']);
+    this.setState({
+      questions: reactquestions
+    });
+  },
+  renderQuestions: function (data) {
+    questions = [];
+    data.forEach(function (val) {
       var qProps = {
         subject: val['subject'],
         number: val['number'],
@@ -806,19 +816,48 @@ var QuestionBody = React.createClass({
       }
       questions.push(<common.Question key={common.createReactRootIndex()} {...qProps}/>)
     });
+    return (questions);
+  },
+  addQuestionToList: function () {
+    var questionPrompt = this.refs['questionPrompt'];
+    var responseBox = questionPrompt.refs['addQuestionToRepository'];
+    var questionContent = responseBox.state.response;
+
+    var addedQuestionProps = {
+      subject: window.COURSE['subject'],
+      number: window.COURSE['number'],
+      votes: 0,
+      timestamp: common.prettyDateAndTime(),
+      userAnswered: false,
+      hasSkip: false,
+      id: 666,
+      userid: window.USER_META['id'],
+      answers: 0,
+      question: questionContent,
+      url: "",
+      addToDOM: true
+    }
+
+    var currentQuestionList = this.state.questions;
+    currentQuestionList.unshift(<common.Question {...addedQuestionProps}/>);
+    this.setState({
+      questions: currentQuestionList
+    });
+
+  },
+  render: function () {
 
     var questionPromptProps = {
       id: 666,
       addQuestionToRepository: this.addQuestionToList
     }
-
-    var courseQuestionPrompt = (<QuestionPrompt {...questionPromptProps}/>);
+    var courseQuestionPrompt = (<QuestionPrompt ref = {'questionPrompt'} {...questionPromptProps}/>);
 
     return (
       <div>
         { courseQuestionPrompt }
         <div className="questions-list">
-        { questions }
+          { this.state.questions }
         </div>
       </div>
     )
