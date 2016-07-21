@@ -59,6 +59,29 @@
             </p>
         </div>
         <section class="page-header">
+            <h3 class="page-title">Grades</h3>
+        </section>
+        <div id = "distribution">
+          {% if course['grades'] %}
+            <div>
+              <div>
+                <div class = "select_container">
+                  <div class = "selectform">
+                    <select id = "select_teacher_per_term_data" name="historical_data_seperate">
+                    </select>
+                  </div>
+                  <p>in</p>
+                  <div class = "selectform">
+                    <select id = "per_term_data" name = "fetch_per_term_data"></select>
+                  </div>
+                </div>
+              </div>
+              <div id = 'appendGrades'>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+        <section class="page-header">
             <h3 class="page-title">Related Courses</h3>
         </section>
         <div class="related-courses">
@@ -88,29 +111,6 @@
             </div>
         </div>
     </div>
-</div>
-
-<div id = "distribution">
-  {% if course['grades'] %}
-    <div>
-      <div>
-        <p>Grade Distributions</p>
-        <p>for</p>
-        <div class = "select_container">
-          <div class = "selectform">
-            <select id = "select_teacher_per_term_data" name="historical_data_seperate">
-            </select>
-          </div>
-          <p>in</p>
-          <div class = "selectform">
-            <select id = "per_term_data" name = "fetch_per_term_data"></select>
-          </div>
-        </div>
-      </div>
-      <div id = 'appendGrades'>
-      </div>
-    </div>
-  {% endif %}
 </div>
 <div id = 'enrollment'>
     <p>Enrollment</p>
