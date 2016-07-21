@@ -750,6 +750,13 @@ var QuestionPrompt = React.createClass({
   toggleAskAndClose: function (currentState) {
     if (currentState)
       return ("Close")
+
+    this.refs['addQuestionToRepository'].setState({
+      response: ''
+    }, function () {
+
+    });
+
     return ("Ask")
   },
   toggleResponseBox: function () {
@@ -843,6 +850,17 @@ var QuestionBody = React.createClass({
     this.setState({
       questions: currentQuestionList
     });
+
+    var QuestionBox = this.refs['questionPrompt'];
+
+    QuestionBox.setState({
+      prompt: 'Ask'
+    });
+
+    QuestionBox.refs['addQuestionToRepository'].setState({
+      isShown: false
+    });
+
 
   },
   render: function () {

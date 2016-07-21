@@ -563,9 +563,9 @@ export var Response = React.createClass({
       display: 'none'
     };
     return (
-      <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
+      <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}}>
           <form>
-            <textarea className="form-input" placeholder="Enter your response" onChange={this.setResponse}></textarea>
+            <textarea className="form-input" placeholder="Enter your response" onChange={this.setResponse} value = {this.state.response}></textarea>
             <div className="reply-actions">
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
             </div>
