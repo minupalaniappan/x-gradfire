@@ -734,6 +734,57 @@ var SectionMeetings = React.createClass({
   }
 });
 
+var QuestionPrompt = React.createClass({
+  getInitialState: function () {
+    return ({
+      prompt: this.determineUser()
+    })
+  },
+  determineUser: function () {
+    if (window.USER_META) {
+      return ("Ask")
+    } else {
+      return ("Sign up to ask a question");
+    }
+  },
+  toggleAskAndClose: function (currentState) {
+    if (currentState)
+      return ("Close")
+    return ("Ask")
+  },
+  toggleResponseBox: function () {
+    questionResponseBoxState = this.refs['addQuestionToRepository'];
+    var currentStateOfResponse = questionResponseBoxState.state.isShown;
+    questionResponseBoxState.setState({
+      isShown: !currentStateOfResponse,
+    });
+    this.setState({
+      prompt: this.toggleAskAndClose(!currentStateOfResponse)
+    })
+  },
+  render: function () {
+    var responseBoxProps = {
+      id: this.props.id,
+      sendResponse: this.props.addQuestionToRepository
+    }
+
+    var questionResponseBox = (<common.Response ref = {'addQuestionToRepository'} {...responseBoxProps}/>);
+
+    return (
+      <div>
+        <section className="page-header">
+            <h3 className="page-title">Questions</h3>
+        </section>
+        <div className="ask-question-wrapper">
+            <span>Ask anything about this course.</span>
+            <button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>
+        </div>
+        { questionResponseBox }
+      </div>
+    )
+  }
+});
+
 var QuestionBody = React.createClass({
   render: function () {
     var questions = [];
@@ -755,9 +806,20 @@ var QuestionBody = React.createClass({
       }
       questions.push(<common.Question key={common.createReactRootIndex()} {...qProps}/>)
     });
+
+    var questionPromptProps = {
+      id: 666,
+      addQuestionToRepository: this.addQuestionToList
+    }
+
+    var courseQuestionPrompt = (<QuestionPrompt {...questionPromptProps}/>);
+
     return (
       <div>
+        { courseQuestionPrompt }
+        <div className="questions-list">
         { questions }
+        </div>
       </div>
     )
   }
@@ -787,5 +849,5 @@ export var _init = function() {
     instructors:instructors
   }
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} {...modalProps} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("questions-list")[0])
+  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
 };
