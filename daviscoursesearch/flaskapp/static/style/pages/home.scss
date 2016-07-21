@@ -31,111 +31,113 @@
             float: left;
             width: 50%;
         }
+    }
 
-        .home-tips {
-            h1 {
-                font-style: italic;
-                font-size: 32px;
-                font-weight: 400;
-                margin-bottom: 35px;
-            }
+    .home-tips {
+        h1 {
+            font-style: italic;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 35px;
+        }
 
-            .tips-list {
-                list-style: none;
-                margin: 0;
-                padding: 0;
-            }
+        // why discourse list
+        .wdc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
 
-            .tip {
-                margin-bottom: 30px;
+        .single {
+            margin-bottom: 30px;
 
-                h3 {
-                    font-weight: 300;
+            h3 {
+                font-weight: 300;
 
-                    span {
-                        font-weight: 700;
-                    }
-                }
-
-                .tip-detail {
-                    color: $super-light-blue;
-                    display: block;
-                    font-style: italic;
+                span {
+                    font-weight: 700;
                 }
             }
-        } // end .home-tips
 
-        .home-signup-form {
-            .inner {
-                padding-left: 50px;
-            }
-
-            h1 {
-                font-size: 32px;
-                font-weight: 400;
-            }
-
-            .signup-tip {
+            .single-detail {
                 color: $super-light-blue;
-                font-style: italic;
-            }
-
-            #signup {
-                margin-top: 30px;
-            }
-
-            .form-input {
-                border: 0px;
-            }
-
-            label {
-                color: $super-light-blue;
-            }
-
-            .btn {
                 display: block;
-                font-size: 16px;
-                letter-spacing: 2px;
-                padding: 20px;
-                width: 100%;
+                font-style: italic;
+            }
+        }
+    } // end .home-tips
 
-                i {
-                    font-size: 18px;
-                    margin-left: 5px;
-                    -webkit-animation-name: animateArrow;
-                    animation-name: animateArrow;
+    .home-signup-form {
+        .inner {
+            padding-left: 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        .signup-tip {
+            color: $super-light-blue;
+            font-style: italic;
+        }
+
+        #signup {
+            margin-top: 30px;
+        }
+
+        .form-input {
+            border: 0px;
+        }
+
+        label {
+            color: $super-light-blue;
+        }
+
+        .btn {
+            display: block;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 20px;
+            width: 100%;
+
+            i {
+                font-size: 18px;
+                margin-left: 5px;
+                -webkit-animation-name: animateArrow;
+                animation-name: animateArrow;
+            }
+        }
+
+        .tab {
+            div {
+                background: #ffffff;
+                color: $light-gray;
+                display: inline-block;
+                float: left;
+                padding: 15px 40px;
+                text-align: center;
+
+                &.onSelect {
+                    background: $secondary;
+                    color: #ffffff;
+                }
+
+                &:first-child {
+                    border-radius: 3px 0px 0px 3px;
+                }
+
+                &:last-child {
+                    border-radius: 0px 3px 3px 0px;
                 }
             }
+        } // end .tab
 
-            .tab {
-                div {
-                    background: #ffffff;
-                    color: $light-gray;
-                    display: inline-block;
-                    float: left;
-                    padding: 15px 40px;
-
-                    &.onSelect {
-                        background: $secondary;
-                        color: #ffffff;
-                    }
-
-                    &:first-child {
-                        border-radius: 3px 0px 0px 3px;
-                    }
-
-                    &:last-child {
-                        border-radius: 0px 3px 3px 0px;
-                    }
-                }
-            } // end .tab
-
-            #add_major,
-            .remove-major {
-                color: $super-light-blue;
-            }
-        } // end .home-signup-form
-    } // end .home-center
+        #add_major,
+        .remove-major {
+            color: $super-light-blue;
+        }
+    } // end .home-signup-form
 
     .home-search {
         padding: 50px 0px;
@@ -152,17 +154,40 @@
 
         .form-input {
             border-radius: 3px 0px 0px 3px;
-            display: inline-block;
-            vertical-align: middle;
-            width: 480px;
         }
 
         .btn.btn-primary {
             border-radius: 0px 3px 3px 0px;
-            display: inline-block;
-            margin-left: -4px;
-            padding: 16px 30px;
-            vertical-align: middle;
+            padding: 17px 30px;
         }
     } // end .home-search
+}
+
+@media (max-width: 789px) {
+    #page_index {
+        .home-center {
+            padding: 75px 0px 25px 0px;
+        }
+
+        .home-center > div {
+            display: block;
+            float: none;
+            width: 100%;
+        }
+
+        .home-tips {
+            border-bottom: 1px solid $super-light-blue;
+            margin-bottom: 35px;
+        }
+
+        .home-signup-form {
+            .inner {
+                padding-left: 0px;
+            }
+
+            .tab div {
+                padding: 15px 20px;
+            }
+        }
+    } // end #page_index
 }
