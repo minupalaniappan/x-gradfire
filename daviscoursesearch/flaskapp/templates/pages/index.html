@@ -19,22 +19,22 @@
         <div class="home-center clearfix">
             <div class="home-tips">
                 <h1>Make your college experience easier to manage.</h1>
-                <ul class="tips-list">
-                    <li class="tip">
+                <ul class="wdc-list">
+                    <li class="single">
                         <h3><span>Track</span> your graduation progress</h3>
-                        <span class="tip-detail">Know your academic standing</span>
+                        <span class="single-detail">Know your academic standing</span>
                     </li>
-                    <li class="tip">
+                    <li class="single">
                         <h3><span>Manage</span> your schedule</h3>
-                        <span class="tip-detail">Make the best use of your time</span>
+                        <span class="single-detail">Make the best use of your time</span>
                     </li>
-                    <li class="tip">
+                    <li class="single">
                         <h3><span>Connect</span> with other students</h3>
-                        <span class="tip-detail">Ask and share tips about classes</span>
+                        <span class="single-detail">Ask and share tips about classes</span>
                     </li>
-                    <li class="tip">
+                    <li class="single">
                         <h3><span>Get</span> course data for free</h3>
-                        <span class="tip-detail">Yes - we have grade distribution data!</span>
+                        <span class="single-detail">Yes - we have grade distribution data!</span>
                     </li>
                 </ul>
             </div>
@@ -79,9 +79,11 @@
     <div class="container">
         <h3>Try it out, search for a class or professor.</h3>
         <form id="searchform" action="/search">
-            <div class = "searchterm">
+            <div class="searchterm form-group inline">
                 <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" class="form-input" placeholder="e.g CMN 10 or Bobby Johnson">
-                <input class="btn btn-primary" type="submit" value="SEARCH">
+                <span class="form-group-btn">
+                    <input class="btn btn-primary" type="submit" value="SEARCH">
+                </span>
             </div>
         </form>
     </div>
