@@ -3,8 +3,14 @@ import * as common from 'common'
 export var LiElement = React.createClass({
 	getInitialState: function () {
 		return ({
-			isShown: this.props.isShown
+			isShown: this.determineIsShown(),
 		})
+	},
+	determineIsShown: function () {
+		return (this.props.ofState === this.props.value);
+	},
+	change: function () {
+		this.props.change(this.props);
 	},
 	render: function () {
 		var active = {
@@ -12,163 +18,155 @@ export var LiElement = React.createClass({
 		}
 
 		return (
-			<li style={(this.state.isShown) ? active : {}} value = { this.props.value } onClick = {() => this.props.change(this.props.value)}>
+			<li style={(this.state.isShown) ? active : {}} value = { this.props.value } onClick = {this.change}>
                 <a value = { this.props.value }>{ this.props.name }</a>
             </li>
 		)
 	}
 });
 
-export var TypeFilter = React.createClass({
-	change: function(event){
-	   for (key in this.refs) {
-	   		if (key === event) {
-	   			this.refs[key].setState({
-			   		isShown: true
-			   	});
-	   		} else {
-	   			this.refs[key].setState({
-	   				isShown: false
-	   			})
-	   		}
-	   }
-	   this.props.alterlist(event);
+export var SideBar = React.createClass({
+	getInitialState: function () {
+		return ({
+			filter: this.props.filter,
+			sort: this.props.sort,
+			filters: null,
+			sorts: null
+		})
+	},
+	returnFilters: function () {
+		var filters = ({
+			all: 'All',
+			myquestions: 'My Questions',
+			savedquestions: 'Saved Questions',
+			myanswers: 'My Answers'
+		});
+
+		return (filters);
 	},
 	fetchAllSubjects: function () {
-		var subjectelements = [];
 		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
 		subjects = subjects.filter(function (val) {
 			return (val !== undefined);
 		});
-		current = this;
-		subjects.forEach(function (subject) {
-			var subjectprops = {
-				isShown: false,
-				value: subject,
-				change: current.change,
-				name: subject
-			}
-			subjectelements.push(<LiElement ref = {subject} {...subjectprops} />);
+
+		return (subjects);
+	},
+	returnSorts: function () {
+		var sorts = ({
+			recent: 'Most recent',
+			vote: 'Most upvotes',
+			answers: 'Most answers',
 		});
-		return (subjectelements);
+
+		return (sorts);
+	},
+	change: function (element) {
+		var type = element.type;
+		var value = element.value;
+		switch (type) {
+			case 'filter':
+				this.setState({
+					filter: value
+				}, function () {
+					this.rerenderSideBar();
+				});
+				break;
+			case 'sort':
+				this.setState({
+					sort: value
+				}, function () {
+					this.rerenderSideBar();
+				});
+				break;
+			default:
+				break;
+		}
+	},
+	rerenderSideBar: function () {
+		var filterReactElements = this.renderFilterReactElements();
+		var sortReactElements = this.renderSortReactElements();
+
+		this.setState({
+			filters: null,
+			sorts: null
+		}, function () {
+			this.setState({
+				filters: filterReactElements,
+				sorts: sortReactElements
+			});
+		});
+	},
+	buildSideBarElementsInReact: function (value, name, type) {
+		var props = {
+			value: value,
+			name: name,
+			change: this.change,
+			ofState: this.state.filter,
+			type: type
+		}
+		var elem = (<LiElement {...props}/>);
+		return (elem);
+	},
+	renderFilterReactElements: function () {
+		var filters = this.returnFilters();
+		var filtersInReact = [];
+		for (filter in filters)
+			filtersInReact.push(this.buildSideBarElementsInReact(filter, filters[filter], 'filter'));
+
+		return (filtersInReact);
+	},
+	renderSortReactElements: function () {
+		var sorts = this.returnSorts();
+		var sortsInReact = [];
+		for (sort in sorts)
+			sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
+
+		return (sortsInReact);
+	},
+	componentWillMount: function () {
+		var filterReactElements = this.renderFilterReactElements();
+		var sortReactElements = this.renderSortReactElements();
+		this.setState({
+			filters: filterReactElements,
+			sorts: sortReactElements
+		});
+
+		console.log(filterReactElements);
 
 	},
 	render: function () {
-		var all = {
-			isShown: true,
-			value: 'all',
-			change: this.change,
-			name: 'All'
-		}
-		var myquestions = {
-			isShown: false,
-			value: 'myquestions',
-			change: this.change,
-			name: 'My questions'
-		}
-		var savedquestions = {
-			isShown: false,
-			value: 'savedquestions',
-			change: this.change,
-			name: 'Saved Questions'
-		}
-		var myanswers = {
-			isShown: false,
-			value: 'myanswers',
-			change: this.change,
-			name: 'My Answers'
-		}
-		var allelem = (<LiElement ref = {'all'} {...all}/>);
-		var questionelem = (<LiElement ref = {'myquestions'} {...myquestions}/>);
-		var savedelem = (<LiElement ref = {'savedquestions'} {...savedquestions}/>);
-		var answerelem = (<LiElement ref = {'myanswers'} {...myanswers}/>);
-		var subjectelems = this.fetchAllSubjects();
 		return (
-			<nav>
-				<ul className="nav show">
-		            <label>Show</label>
-		            { allelem }
-		            { questionelem }
-		            { savedelem }
-		            { answerelem }
-		        </ul>
-		        <ul className="nav courses">
-	                <label>Courses</label>
-		            { subjectelems }
-	            </ul>
-	        </nav>
-	    )
-	}
-});
-
-export var Sort = React.createClass({
-	change: function(event){
-	   for (key in this.refs) {
-	   		if (key === event) {
-	   			this.refs[key].setState({
-			   		isShown: true
-			   	});
-	   		} else {
-	   			this.refs[key].setState({
-	   				isShown: false
-	   			})
-	   		}
-	   }
-	   this.props.sortlist(event);
-	},
-	render: function () {
-		var recent = {
-			isShown: true,
-			value: 'recent',
-			change: this.change,
-			name: 'Most recent'
-		}
-		var voted = {
-			isShown: false,
-			value: 'voted',
-			change: this.change,
-			name: 'Most voted'
-		}
-		var answered = {
-			isShown: false,
-			value: 'answers',
-			change: this.change,
-			name: 'Most answers'
-		}
-		var recentelem = (<LiElement ref = {'recent'} {...recent}/>);
-		var votedelem = (<LiElement ref = {'voted'} {...voted}/>);
-		var answeredelem = (<LiElement ref = {'answers'} {...answered}/>);
-		return (
-			<nav>
-				<ul className="nav sort-by">
-		            <label>Sort by</label>
-		            { recentelem }
-		            { votedelem }
-		            { answeredelem }
-		        </ul>
-	        </nav>
-	    )
-	}
-});
-
-export var FilterBody = React.createClass({
-	render: function () {
-		var typefilter = (<TypeFilter alterlist={this.props.changeList} />);
-		var sort = (<Sort sortlist={this.props.sortlist}/>);
-		return (
-			<sidebar className="main-inner-col">
-				{ typefilter }
-				{ sort }
-    		</sidebar>
+			<div>
+				<nav>
+					<ul className="nav show">
+			            <label>Show</label>
+			            { this.state.filters }
+			        </ul>
+			        <ul className="nav courses">
+		                <label>Courses</label>
+		            </ul>
+		        </nav>
+		        <nav>
+					<ul className="nav sort-by">
+			            <label>Sort by</label>
+			            { this.state.sorts }
+			        </ul>
+		        </nav>
+		    </div>
 		)
 	}
 });
 
 export var ContentList = React.createClass({
-	loadAllContent: function () {
+	getInitialState: function () {
+		return ({
+			content: null
+		})
+	},
+ 	renderAllContent: function (data) {
 		var elems = [];
-		var content = window.contributions;
-		content.forEach(function (module) {
+		data.forEach(function (module) {
 			var props;
 			var id = module['type']+module['id'];
 			switch(module['type']) {
@@ -212,92 +210,93 @@ export var ContentList = React.createClass({
 					break;
 			}
 		});
+		elems = this.filterBy(elems, this.props.filter);
+		elems = this.sortBy(elems, this.props.sort);
 		return (elems);
 	},
+	componentWillMount: function () {
+	    var contentelems = this.renderAllContent(window.contributions);
+	    this.setState({
+	      content: contentelems
+	    });
+	},
+	filterBy: function (elems, method) {
+		switch (method) {
+			case 'all':
+			case 'myquestions':
+			case 'savedquestions':
+			case 'myanswers':
+			default:
+				break;
+		}
+	},
+	sortBy: function (elems, method) {
+		switch (method) {
+			case 'recent':
+			case 'voted':
+			case 'answers':
+			default:
+				break;
+		}
+	},
 	render: function () {
-		var elems = this.loadAllContent();
 		return (
 			<ul className="questions-list answers-list">
-            	{ elems }
+            	{ this.state.content }
             </ul>
 		)
 	}
 });
 
 export var Body = React.createClass({
-	clearAll: function () {
-		var elems = this.refs.contentlist.refs;
-		for (elem in elems) {
-			elems[elem].setState({
-				isShown: true
-			});
-		}
+	getInitialState: function () {
+		return ({
+			filter: 'all',
+			sort: 'recent',
+			sidebar: null,
+			contentlist: null
+		});
 	},
-	filterListBasedOnType: function (type) {
-		var elems = this.refs.contentlist.refs;
-		switch(type) {
-			case 'all':
-				this.clearAll();
-				break;
-			case 'myquestions':
-				this.clearAll();
-				for (elem in elems) {
-					var currentelem = elems[elem].props;
-					if (currentelem['type'] !== 'question' || currentelem['userid'] !== window.USER_META['id'])
-					{
-						elems[elem].setState({
-							isShown: false
-						});
-					}
-				}
-				break;
-			case 'savedquestions':
-				break;
-			case 'myanswers':
-				this.clearAll();
-				for (elem in elems) {
-					var currentelem = elems[elem].props;
-					if (currentelem['type'] !== 'answer' || currentelem['userid'] !== window.USER_META['id'])
-					{
-						elems[elem].setState({
-							isShown: false
-						});
-					}
-				}
-				break;
-			default:
-				this.clearAll();
-				for (elem in elems) {
-					var currentelem = elems[elem].props;
-					if (currentelem['subject'] !== type)
-					{
-						elems[elem].setState({
-							isShown: false
-						});
-					}
-				}
-				break;
+	componentWillMount: function () {
+		var props = {
+			filter: 'all',
+			sort: 'recent'
 		}
+
+		var sidebar = (<SideBar {...props} />);
+		var contentlist = (<ContentList {...props} />);
+
+		this.setState({
+			sidebar: sidebar,
+			contentlist: contentlist
+		})
 	},
-	sortListBasedOnMetric: function (metric) {
-		console.log(metric);
+	rebuildContent: function () {
+		var currentState = this.state;
+		var newSort = currentState.sidebar.state.sort;
+		var newFilter = currentState.sidebar.state.filter;
+
+		var props = {
+			filter: newFilter,
+			sort: newSort
+		}
+
+		var contentlist = (<ContentList {...props} />);
+
+		this.setState({
+			contentlist: contentlist
+		})
 	},
 	render: function () {
-		var functionprops = {
-			changeList: this.filterListBasedOnType,
-			sortlist: this.sortListBasedOnMetric
-		}
-		var filterbody = (<FilterBody {...functionprops}/>);
-		var contentlist = (<ContentList ref={'contentlist'}/>);
 		return (
 			<div>
-				{ filterbody }
+				{ this.state.sidebar }
 				<section className="main-content user-qa-list main-inner-col">
 			        <section className="page-header">
 			            <h3 className="page-title">My Questions &amp; Answers</h3>
 			        </section>
 			        <div className="listings">
-			        	{ contentlist }
+			        	{ this.state.contentlist }
 			        </div>
 		    	</section>
 			</div>
