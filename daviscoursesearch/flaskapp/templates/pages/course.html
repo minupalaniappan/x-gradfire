@@ -8,7 +8,7 @@
         <div class="course-main">
             <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
             <p class="course-title">{{ course['title'] }}</p>
-            <span class="course-tip">Popular among design majors</span>
+            <!-- <span class="course-tip">Popular among design majors</span> -->
             <button class="btn btn-primary" id="sectionModal" data-toggle="modal" data-target="#sModal" data-keyboard="true">VIEW SECTIONS</button>
         </div>
         <div class="course-questions">
@@ -59,6 +59,7 @@
             </p>
         </div>
         <section class="page-header">
+<<<<<<< Updated upstream
             <h3 class="page-title">Grades</h3>
         </section>
         <div id = "distribution">
@@ -78,6 +79,36 @@
               </div>
               <div id = 'appendGrades'>
               </div>
+=======
+            <h3 class="page-title">Grade Distributions</h3>
+        </section>
+        <div id="distribution">
+          {% if course['grades'] %}
+            <div class="form-group dropdown-group">
+                <label>Professor</label>
+                <div class="dropdown-wrapper">
+                    <div class="dropdown-select">
+                        <div class="dropdown-select-text dropdown-small">
+                            <span class="dropdown-select-value">James Housefield</span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                        </div>
+                        <select id="select_teacher_per_term_data" name="historical_data_seperate">
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group dropdown-group">
+                <label>Term</label>
+                <div class="dropdown-wrapper">
+                    <div class="dropdown-select">
+                        <div class="dropdown-select-text dropdown-small">
+                            <span class="dropdown-select-value"></span><i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                        </div>
+                        <select id="per_term_data" name="fetch_per_term_data"></select>
+                    </div>
+                </div>
+            </div>
+            <div id = 'appendGrades'>
+>>>>>>> Stashed changes
             </div>
           {% endif %}
         </div>

@@ -232,6 +232,11 @@ sidebar {
             line-height: 20px;
             margin-bottom: 10px;
             padding-bottom: 5px;
+
+            i {
+                display: none;
+                float: right;
+            }
         }
 
         a {
@@ -381,7 +386,7 @@ sidebar {
             }
 
             .input-wi i {
-                left: 10px;
+                left: 8px;
             }
         }
 
@@ -446,6 +451,46 @@ sidebar {
 @media (max-width: 768px) {
     .container {
         padding: 0px 20px;
+    }
+
+    #main {
+        padding: 50px 0px;
+    }
+
+    .main-inner {
+        display: block;
+
+        .main-inner-col {
+            display: block;
+            margin-bottom: 25px;
+            width: 100% !important;
+
+            &:first-child,
+            &:last-child {
+                padding-left: 0px;
+                padding-right: 0px;
+            }
+
+            &:last-child {
+                margin-bottom: 0px;
+            }
+        } // end .main-inner-col
+    } // end .main-inner
+
+    sidebar {
+        .nav {
+            max-height: 26px;
+            overflow: hidden;
+            transition: max-height 0.25s;
+
+            &.open {
+                max-height: 100%;
+            }
+
+            label i {
+                display: inline-block;
+            }
+        } // end .nav
     }
 }
 

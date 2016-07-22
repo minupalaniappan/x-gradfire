@@ -48,6 +48,10 @@
     } // end .results-title
 
     .course {
+        .course-title {
+            padding-right: 90px;
+        }
+
         .dots {
             left: -8px;
             position: absolute;
@@ -55,7 +59,7 @@
 
             .dot {
                 display: block;
-                
+
                 &.major {
                     background: $primary;
                     margin-bottom: 2px;
@@ -67,4 +71,16 @@
             }
         }
     } // end .course
+}
+
+@media (max-width: 500px) {
+    #page_results {
+        .results-title {
+            .course-keys {
+                margin-top: 5px;
+                position: relative;
+                top: 0;
+            }
+        }
+    }
 }

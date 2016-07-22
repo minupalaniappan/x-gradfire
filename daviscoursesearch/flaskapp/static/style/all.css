@@ -846,6 +846,9 @@ sidebar {
       line-height: 20px;
       margin-bottom: 10px;
       padding-bottom: 5px; }
+      sidebar .nav label i {
+        display: none;
+        float: right; }
     sidebar .nav a {
       color: #333333; }
       sidebar .nav a:after {
@@ -942,7 +945,7 @@ sidebar {
     .navbar .search-form .input-wi .form-input {
       padding-left: 25px; }
     .navbar .search-form .input-wi i {
-      left: 10px; }
+      left: 8px; }
   .navbar .navigation {
     background: #ffffff;
     bottom: 0;
@@ -981,7 +984,31 @@ sidebar {
       transform: translateX(0px); } }
 @media (max-width: 768px) {
   .container {
-    padding: 0px 20px; } }
+    padding: 0px 20px; }
+
+  #main {
+    padding: 50px 0px; }
+
+  .main-inner {
+    display: block; }
+    .main-inner .main-inner-col {
+      display: block;
+      margin-bottom: 25px;
+      width: 100% !important; }
+      .main-inner .main-inner-col:first-child, .main-inner .main-inner-col:last-child {
+        padding-left: 0px;
+        padding-right: 0px; }
+      .main-inner .main-inner-col:last-child {
+        margin-bottom: 0px; }
+
+  sidebar .nav {
+    max-height: 26px;
+    overflow: hidden;
+    transition: max-height 0.25s; }
+    sidebar .nav.open {
+      max-height: 100%; }
+    sidebar .nav label i {
+      display: inline-block; } }
 @media (max-width: 500px) {
   footer a {
     margin: 0px 10px; } }
@@ -1015,6 +1042,9 @@ input fields, form inputs
       vertical-align: middle;
       white-space: nowrap;
       width: 1%; }
+  .form-group.dropdown-group label {
+    color: #999999;
+    font-size: 12px; }
 
 .form-input {
   background: #ffffff;
@@ -1028,6 +1058,7 @@ input fields, form inputs
   outline: none;
   padding: 15px 20px;
   position: relative;
+  -webkit-user-select: auto;
   width: 100%; }
   .form-input.input-small {
     font-size: 12px;
@@ -1055,9 +1086,10 @@ input fields, form inputs
   .input-wi i {
     color: #999999;
     left: 15px;
-    margin-top: -7px;
+    margin-top: -8px;
     position: absolute;
-    top: 50%; }
+    top: 50%;
+    z-index: 2; }
   .input-wi .form-input {
     padding-left: 40px; }
     .input-wi .form-input.input-small {
@@ -1079,26 +1111,17 @@ buttons
   vertical-align: middle; }
   .btn:after {
     display: none; }
-  .btn:hover {
-    background: #7e8a99;
-    color: #ffffff; }
   .btn.btn-primary {
-    background: #4A90E2; }
-    .btn.btn-primary:hover {
-      background: #3483de; }
+    background: #4A90E2;
+    color: #ffffff; }
   .btn.btn-white {
     background: #ffffff;
     color: #333333; }
   .btn.btn-gray {
     background: #e1e1e1;
     color: #999999; }
-    .btn.btn-gray:hover {
-      background: #d4d4d4;
-      color: #666666; }
   .btn.btn-secondary {
     background: #F8C032; }
-    .btn.btn-secondary:hover {
-      background: #f7b819; }
   .btn.btn-link {
     background: none;
     color: #999999; }
@@ -1108,30 +1131,18 @@ buttons
   .btn.btn-light-blue {
     background: #B9C7D7;
     color: #ffffff; }
-    .btn.btn-light-blue:hover {
-      background: #a9bace;
-      color: #ffffff; }
   .btn.btn-inverted {
     background: rgba(140, 151, 164, 0);
     border: 1px solid #8c97a4;
     color: #8c97a4; }
-    .btn.btn-inverted:hover {
-      background: #8c97a4;
-      color: #ffffff; }
     .btn.btn-inverted.btn-white {
       background: rgba(255, 255, 255, 0);
       border: 1px solid #ffffff;
       color: #ffffff; }
-      .btn.btn-inverted.btn-white:hover {
-        background: white;
-        color: #333333; }
     .btn.btn-inverted.btn-gray {
       background: rgba(225, 225, 225, 0);
       border: 1px solid #e1e1e1;
       color: #999999; }
-      .btn.btn-inverted.btn-gray:hover {
-        background: #e1e1e1;
-        color: #333333; }
   .btn.btn-small {
     font-size: 10px;
     padding: 8px 15px; }
@@ -1313,6 +1324,22 @@ questions & answers
   margin: 0;
   padding: 0; }
 
+.question-reply {
+  background: #fafafa;
+  border: 1px solid #e1e1e1;
+  border-radius: 3px;
+  margin-top: 25px;
+  padding: 15px;
+  position: relative;
+  top: -1px;
+  z-index: 1; }
+  .question-reply textarea {
+    height: 225px;
+    resize: none; }
+  .question-reply .reply-actions {
+    margin-top: 15px;
+    text-align: right; }
+
 .question {
   border-bottom: 1px solid #e1e1e1;
   list-style: none;
@@ -1336,12 +1363,8 @@ questions & answers
     position: relative; }
     .question .question-actions .btn-reply {
       margin-right: 5px; }
-  .question .btn-save {
-    bottom: 0;
-    position: absolute;
-    right: 0; }
-    .question .btn-save.saved {
-      color: #F8C032; }
+  .question .btn-save.saved {
+    color: #F8C032; }
   .question:last-child {
     border-bottom: 0px;
     margin-bottom: 0px; }
@@ -1357,19 +1380,8 @@ questions & answers
     position: relative;
     z-index: 2; }
   .question .question-reply {
-    background: #fafafa;
-    border: 1px solid #e1e1e1;
     border-radius: 0px 3px 3px 3px;
-    padding: 15px;
-    position: relative;
-    top: -1px;
-    z-index: 1; }
-    .question .question-reply textarea {
-      height: 225px;
-      resize: none; }
-    .question .question-reply .reply-actions {
-      margin-top: 15px;
-      text-align: right; }
+    margin-top: 0px; }
 
 .answer .answer-user {
   display: table;
@@ -1430,9 +1442,37 @@ modal
 .modal .modal-body {
   padding: 0px 35px 15px 35px; }
 
-@media (max-width: 768px) {
-  .form-input {
-    font-size: 16px; } }
+@media (min-width: 767px) {
+  .btn:hover {
+    background: #7e8a99;
+    color: #ffffff; }
+  .btn.btn-primary:hover {
+    background: #3483de;
+    color: #ffffff; }
+  .btn.btn-gray:hover {
+    background: #d4d4d4;
+    color: #666666; }
+  .btn.btn-secondary:hover {
+    background: #f7b819; }
+  .btn.btn-light-blue:hover {
+    background: #a9bace;
+    color: #ffffff; }
+  .btn.btn-link:hover {
+    background: none;
+    color: #666666; }
+  .btn.btn-inverted:hover {
+    background: #8c97a4;
+    color: #ffffff; }
+  .btn.btn-inverted.btn-white:hover {
+    background: white;
+    color: #333333; }
+  .btn.btn-inverted.btn-gray:hover {
+    background: #e1e1e1;
+    color: #333333; } }
+@media (max-width: 600px) {
+  .page-header .page-header-right {
+    float: none;
+    text-align: left; } }
 #page_index .home-wrapper {
   background: #4A90E2;
   padding: 50px 0px; }
@@ -1572,6 +1612,8 @@ modal
         color: #F8C032; }
         #page_results .results-title .course-keys .key.ge span {
           background: #F8C032; }
+#page_results .course .course-title {
+  padding-right: 90px; }
 #page_results .course .dots {
   left: -8px;
   position: absolute;
@@ -1584,11 +1626,17 @@ modal
     #page_results .course .dots .dot.ge {
       background: #F8C032; }
 
+@media (max-width: 500px) {
+  #page_results .results-title .course-keys {
+    margin-top: 5px;
+    position: relative;
+    top: 0; } }
 #page_course .course-left {
   border-right: 1px solid #e1e1e1;
   padding-right: 30px;
   width: 65%; }
 #page_course .course-right {
+  max-width: 395px;
   padding-left: 30px;
   width: 35%; }
 #page_course .course-main {
@@ -1611,18 +1659,21 @@ modal
     right: 30px;
     top: 5px; }
 #page_course .page-header {
-  margin-bottom: 15px; }
-#page_course .course-info {
-  border-bottom: 1px solid #e1e1e1;
-  margin-bottom: 30px; }
-  #page_course .course-info .course-terms span {
-    color: #999999; }
-  #page_course .course-info .course-terms .current-term {
-    color: #333333; }
-  #page_course .course-info .course-seats .seats-available {
-    font-weight: 700; }
-  #page_course .course-info .course-fulfillments span {
-    display: block; }
+  border-top: 1px solid #e1e1e1;
+  margin: 30px 0px 15px 0px;
+  padding-top: 25px; }
+  #page_course .page-header:first-child {
+    border: 0px;
+    margin: 0px 0px 15px 0px;
+    padding-top: 0px; }
+#page_course .course-info .course-terms span {
+  color: #999999; }
+#page_course .course-info .course-terms .current-term {
+  color: #333333; }
+#page_course .course-info .course-seats .seats-available {
+  font-weight: 700; }
+#page_course .course-info .course-fulfillments span {
+  display: block; }
 #page_course .related-courses ul {
   list-style: none;
   margin: 0;
@@ -1680,6 +1731,14 @@ modal
   #page_course .modal-body .meeting p {
     margin-bottom: 4px; }
 
+@media (max-width: 768px) {
+  #page_course .course-left {
+    border-bottom: 1px solid #e1e1e1;
+    border-right: 0px;
+    padding-right: 0px; }
+  #page_course .course-right {
+    max-width: 100%;
+    padding-left: 0px; } }
 #page_instructor #main > #instructor_content {
   max-width: 600px; }
 #page_instructor .course {
@@ -1775,6 +1834,9 @@ modal
   #page_profile .term-list .term .term-title {
     border-bottom: 1px solid #e1e1e1;
     padding-bottom: 7px; }
+#page_profile .course-title,
+#page_profile .course-category {
+  padding-right: 125px; }
 
 #page_login {
   background: #4A90E2;
@@ -1827,6 +1889,12 @@ modal
   margin-top: 65px; }
 #page_schedule h4 {
   font-weight: 400; }
+#page_schedule .day {
+  border-bottom: 1px solid #e1e1e1;
+  margin-bottom: 35px; }
+  #page_schedule .day:last-child {
+    border-bottom: 0px;
+    margin-bottom: 0px; }
 #page_schedule .courses-list {
   border-bottom: 1px solid #e1e1e1;
   margin-bottom: 30px;
@@ -1845,7 +1913,9 @@ modal
     #page_schedule .course .course-title a {
       display: inline-block; }
   #page_schedule .course span {
-    display: inline-block; }
+    display: inline-block;
+    padding-right: 10px;
+    vertical-align: top; }
   #page_schedule .course .course-type {
     width: 15%; }
   #page_schedule .course .course-location {
@@ -1857,10 +1927,31 @@ modal
   #page_schedule .course .course-remove {
     color: #999999;
     font-size: 12px;
+    padding-right: 0px;
     position: absolute;
     right: 0;
     top: 0; }
 
+@media (max-width: 768px) {
+  #page_schedule .page-title {
+    display: block; }
+  #page_schedule .download-schedule,
+  #page_schedule .dropdown-wrapper {
+    position: relative;
+    text-align: left; }
+  #page_schedule .dropdown-wrapper {
+    display: inline-block;
+    margin: 10px 0px; }
+  #page_schedule .course {
+    margin-bottom: 25px; }
+    #page_schedule .course span:not(.course-remove) {
+      display: block;
+      padding-right: 25px;
+      width: 100% !important; }
+    #page_schedule .course .course-time {
+      margin-top: 10px; }
+  #page_schedule .schedule {
+    margin-top: 50px; } }
 #page_feed .main-inner > div {
   display: inline-block;
   float: left; }

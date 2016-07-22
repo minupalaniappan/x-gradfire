@@ -118,10 +118,11 @@ export function delCourse(course_id, callback) {
       form_data.append('course_id', course_id);
       postFormData(endpoint, form_data, callback);
     }
-export function addAnswer(answer) {
+export function addAnswer(answerText, questionId) {
       var form_data = new FormData();
       form_data.append('answer', answer);
-      form_data.append('user_id', window.USER_META['id']);
+
+      form_data.append('question_id', questionId);
       postFormData(API.addAnswer, form_data);
     }
 export function requestWithCallback(callback) {
@@ -201,7 +202,7 @@ export var QuestionBar = React.createClass ({
         { vote }
         { skip }
         { del }
-        <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
+        <button className="btn btn-link btn-save" type="button">SAVE</button>
       </div>
     )
   }

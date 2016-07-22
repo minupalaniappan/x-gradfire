@@ -121,7 +121,6 @@ export var SideBar = React.createClass({
 		var sortsInReact = [];
 		for (sort in sorts)
 			sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
-
 		return (sortsInReact);
 	},
 	componentWillMount: function () {
