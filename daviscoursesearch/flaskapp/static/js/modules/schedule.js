@@ -45,8 +45,8 @@ var FilterableScheduleTable = React.createClass({
       <div>
         <section className="page-header">
             <h3 className="page-title">My Schedule</h3>
-            <DownloadButton {...linkProps} />
             <FilterBar key={barKey} {...filterBarProps} />
+            <DownloadButton {...linkProps} />
         </section>
         {terms}
       </div>
@@ -96,7 +96,7 @@ var Term = React.createClass({
     });
     return (
       //If we want to show this term, we show it.
-      <div style={!(this.props.term===this.props.quarterSelection) ? displayNone : displayBlock}>
+      <div className="schedule" style={!(this.props.term===this.props.quarterSelection) ? displayNone : displayBlock}>
         { days }
       </div>
     )
@@ -127,7 +127,7 @@ var Day = React.createClass({
     });
     // return the day and all the course children underneath it
     return (
-      <div>
+      <div className="day">
         <h4>{this.props.day}</h4>
         <ul className="courses-list">
           { meetings }
@@ -244,7 +244,7 @@ var loadMeetings = function () {
   }
   ReactDOM.render(
     <FilterableScheduleTable key={key} {...termProps}/>,
-    document.getElementsByClassName("schedule")[0]);
+    document.getElementsByClassName("term-schedule")[0]);
 }
 
 export var _init = function() {

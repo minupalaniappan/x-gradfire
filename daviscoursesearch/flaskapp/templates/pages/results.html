@@ -14,7 +14,7 @@
 	<sidebar class="main-inner-col">
 		<nav>
 			<ul class="nav sort-by">
-				<label>Sort by</label>
+				<label>Sort by <i class="fa fa-caret-down"></i></label>
 				{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
 				{% for display, value in sort_options %}
 					<li {{ 'class="selected"' if request.args.get('sort') == value }}>
@@ -23,11 +23,11 @@
 				{% endfor %}
 			</ul>
 			<ul class="nav quarter">
-				<label>Quarter</label>
+				<label>Quarter <i class="fa fa-caret-down"></i></label>
 				{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
 			</ul>
 			<ul class="nav filters">
-				<label>Filters</label>
+				<label>Filters <i class="fa fa-caret-down"></i></label>
 				{% if user_meta %}
 					<li>
 						{{ filter_checkbox('pslz_prereq') }}
@@ -64,7 +64,7 @@
 				</li>
 			</ul>
 			<ul class="nav fulfillments">
-				<label>Fulfillments</label>
+				<label>Fulfillments <i class="fa fa-caret-down"></i></label>
 				{% if courses_ge_areas %}
 					{% for area, completed in courses_ge_areas %}
 						{% set code = ge_codes_by_area[area] %}
@@ -102,7 +102,7 @@
 						{{ '<span class="dot ge"></span>'|safe if course['student_unsatisfied_ge'] }}
 					</div>
 					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>:&nbsp;{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}</a>
-					<div class="course-avg-grade">Average grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
+					<div class="course-avg-grade">Avg. Grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
 					<div class="course-info">
 						<span class="units">{{ course['units_frmt'] }} units</span>
 						<span class="dot"></span>

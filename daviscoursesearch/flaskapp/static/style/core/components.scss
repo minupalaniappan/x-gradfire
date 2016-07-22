@@ -45,6 +45,13 @@ input fields, form inputs
             width: 1%;
         }
     } // end &.inline
+
+    &.dropdown-group {
+        label {
+            color: $light-gray;
+            font-size: 12px;
+        }
+    }
 } // end .form-group
 
 .form-input {
@@ -59,6 +66,7 @@ input fields, form inputs
     outline: none;
     padding: 15px 20px;
     position: relative;
+    -webkit-user-select: auto;
     width: 100%;
 
     &.input-small {
@@ -97,9 +105,10 @@ input fields, form inputs
     i {
         color: $light-gray;
         left: 15px;
-        margin-top: -7px;
+        margin-top: -8px;
         position: absolute;
         top: 50%;
+        z-index: 2;
     }
 
     .form-input {
@@ -130,17 +139,9 @@ buttons
         display: none;
     }
 
-    &:hover {
-        background: darken($primary-dark, 5%);
-        color: #ffffff;
-    }
-
     &.btn-primary {
         background: $primary;
-
-        &:hover {
-            background: darken($primary, 5%);
-        }
+        color: #ffffff;
     }
 
     &.btn-white {
@@ -151,19 +152,10 @@ buttons
     &.btn-gray {
         background: $super-light-gray;
         color: $light-gray;
-
-        &:hover {
-            background: darken($super-light-gray, 5%);
-            color: $gray;
-        }
     }
 
     &.btn-secondary {
         background: $secondary;
-
-        &:hover {
-            background: darken($secondary, 5%);
-        }
     }
 
     &.btn-link {
@@ -179,11 +171,6 @@ buttons
     &.btn-light-blue {
         background: $light-blue;
         color: #ffffff;
-
-        &:hover {
-            background: darken($light-blue, 5%);
-            color: #ffffff;
-        }
     }
 
     &.btn-inverted {
@@ -191,31 +178,16 @@ buttons
         border: 1px solid #8c97a4;
         color: #8c97a4;
 
-        &:hover {
-            background: rgba(140,151,164,1);
-            color: #ffffff;
-        }
-
         &.btn-white {
             background: rgba(255,255,255,0);
             border: 1px solid #ffffff;
             color: #ffffff;
-
-            &:hover {
-                background: rgba(255,255,255,1);
-                color: $default;
-            }
         }
 
         &.btn-gray {
             background: rgba(225,225,225,0);
             border: 1px solid $super-light-gray;
             color: $light-gray;
-
-            &:hover {
-                background: rgba(225,225,225,1);
-                color: $default;
-            }
         }
     } // end .btn-inverted
 
@@ -474,6 +446,27 @@ questions & answers
     padding: 0;
 }
 
+.question-reply {
+    background: #fafafa;
+    border: 1px solid $super-light-gray;
+    border-radius: 3px;
+    margin-top: 25px;
+    padding: 15px;
+    position: relative;
+    top: -1px;
+    z-index: 1;
+
+    textarea {
+        height: 225px;
+        resize: none;
+    }
+
+    .reply-actions {
+        margin-top: 15px;
+        text-align: right;
+    }
+}
+
 .question {
     border-bottom: 1px solid $super-light-gray;
     list-style: none;
@@ -515,10 +508,6 @@ questions & answers
     }
 
     .btn-save {
-        bottom: 0;
-        position: absolute;
-        right: 0;
-
         &.saved {
             color: $secondary;
         }
@@ -546,23 +535,8 @@ questions & answers
     }
 
     .question-reply {
-        background: #fafafa;
-        border: 1px solid $super-light-gray;
         border-radius: 0px 3px 3px 3px;
-        padding: 15px;
-        position: relative;
-        top: -1px;
-        z-index: 1;
-
-        textarea {
-            height: 225px;
-            resize: none;
-        }
-
-        .reply-actions {
-            margin-top: 15px;
-            text-align: right;
-        }
+        margin-top: 0px;
     }
 } // end .question
 
@@ -653,8 +627,60 @@ modal
     }
 } // end .modal
 
-@media (max-width: 768px) {
-    .form-input {
-        font-size: 16px;
+@media (min-width: 767px) {
+    .btn {
+        &:hover {
+            background: darken($primary-dark, 5%);
+            color: #ffffff;
+        }
+
+        &.btn-primary:hover {
+            background: darken($primary, 5%);
+            color: #ffffff;
+        }
+        &.btn-gray:hover {
+            background: darken($super-light-gray, 5%);
+            color: $gray;
+        }
+
+        &.btn-secondary:hover {
+            background: darken($secondary, 5%);
+        }
+
+        &.btn-light-blue:hover {
+            background: darken($light-blue, 5%);
+            color: #ffffff;
+        }
+
+        &.btn-link:hover {
+            background: none;
+            color: $gray;
+        }
+
+        &.btn-inverted {
+            &:hover {
+                background: rgba(140,151,164,1);
+                color: #ffffff;
+            }
+
+            &.btn-white:hover {
+                background: rgba(255,255,255,1);
+                color: $default;
+            }
+
+            &.btn-gray:hover {
+                background: rgba(225,225,225,1);
+                color: $default;
+            }
+        } // end .btn-inverted
+    } // end .btn
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        .page-header-right {
+            float: none;
+            text-align: left;
+        }
     }
 }

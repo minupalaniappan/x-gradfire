@@ -742,13 +742,14 @@ var QuestionPrompt = React.createClass({
   },
   determineUser: function () {
     if (window.USER_META) {
-      return ("Ask")
+      return ("ASK A QUESTION")
     } else {
       return ("Sign up to ask a question");
     }
   },
   toggleAskAndClose: function (currentState) {
     if (currentState)
+<<<<<<< Updated upstream
       return ("Close")
 
     this.refs['addQuestionToRepository'].setState({
@@ -758,6 +759,10 @@ var QuestionPrompt = React.createClass({
     });
 
     return ("Ask")
+=======
+      return ("CANCEL")
+    return ("ASK A QUESTION")
+>>>>>>> Stashed changes
   },
   toggleResponseBox: function () {
     questionResponseBoxState = this.refs['addQuestionToRepository'];
@@ -786,7 +791,9 @@ var QuestionPrompt = React.createClass({
             <span>Ask anything about this course.</span>
             <button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>
         </div>
-        { questionResponseBox }
+        <div className="ask-question">
+          { questionResponseBox }
+        </div>
       </div>
     )
   }

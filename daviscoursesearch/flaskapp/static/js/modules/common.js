@@ -202,7 +202,7 @@ export var QuestionBar = React.createClass ({
         { vote }
         { skip }
         { del }
-        <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
+        <button className="btn btn-link btn-save" type="button">SAVE</button>
       </div>
     )
   }

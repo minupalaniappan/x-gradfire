@@ -86,14 +86,14 @@ export var TypeFilter = React.createClass({
 		return (
 			<nav>
 				<ul className="nav show">
-		            <label>Show</label>
+		            <label>Show <i className="fa fa-caret-down"></i></label>
 		            { allelem }
 		            { questionelem }
 		            { savedelem }
 		            { answerelem }
 		        </ul>
 		        <ul className="nav courses">
-	                <label>Courses</label>
+	                <label>Courses <i className="fa fa-caret-down"></i></label>
 		            { subjectelems }
 	            </ul>
 	        </nav>
@@ -141,7 +141,7 @@ export var Sort = React.createClass({
 		return (
 			<nav>
 				<ul className="nav sort-by">
-		            <label>Sort by</label>
+		            <label>Sort by <i className="fa fa-caret-down"></i></label>
 		            { recentelem }
 		            { votedelem }
 		            { answeredelem }
