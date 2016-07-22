@@ -7,7 +7,15 @@ export var LiElement = React.createClass({
 		})
 	},
 	determineIsShown: function () {
-		return (this.props.ofState === this.props.value);
+		switch (this.props.type) {
+			case 'sort':
+				return (this.props.ofStateSort === this.props.value)
+			case 'filter':
+				return (this.props.ofStateFilter === this.props.value)
+			default:
+				return;
+				break;
+		}
 	},
 	change: function () {
 		this.props.change(this.props);
@@ -102,7 +110,8 @@ export var SideBar = React.createClass({
 			value: value,
 			name: name,
 			change: this.change,
-			ofState: this.state.filter,
+			ofStateFilter: this.state.filter,
+			ofStateSort: this.state.sort,
 			type: type
 		}
 		var elem = (<LiElement {...props}/>);

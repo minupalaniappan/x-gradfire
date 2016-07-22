@@ -749,7 +749,6 @@ var QuestionPrompt = React.createClass({
   },
   toggleAskAndClose: function (currentState) {
     if (currentState)
-<<<<<<< Updated upstream
       return ("Close")
 
     this.refs['addQuestionToRepository'].setState({
@@ -759,10 +758,6 @@ var QuestionPrompt = React.createClass({
     });
 
     return ("Ask")
-=======
-      return ("CANCEL")
-    return ("ASK A QUESTION")
->>>>>>> Stashed changes
   },
   toggleResponseBox: function () {
     questionResponseBoxState = this.refs['addQuestionToRepository'];
