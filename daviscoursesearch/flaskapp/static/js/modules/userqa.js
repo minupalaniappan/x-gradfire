@@ -49,16 +49,21 @@ export var SideBar = React.createClass({
 			savedquestions: 'Saved Questions',
 			myanswers: 'My Answers'
 		});
+		filters = this.fetchAllSubjects(filters);
 
 		return (filters);
 	},
-	fetchAllSubjects: function () {
+	fetchAllSubjects: function (obj) {
 		var subjects = _.uniq(_.pluck(window.contributions, 'subject'));
 		subjects = subjects.filter(function (val) {
 			return (val !== undefined);
 		});
 
-		return (subjects);
+		subjects.forEach(function (subject) {
+			obj.subject = subject;
+		});
+
+		return (obj);
 	},
 	returnSorts: function () {
 		var sorts = ({
@@ -139,13 +144,10 @@ export var SideBar = React.createClass({
 			filters: filterReactElements,
 			sorts: sortReactElements
 		});
-
-		console.log(filterReactElements);
-
 	},
 	render: function () {
 		return (
-			<div>
+			<sidebar className="main-inner-col">
 				<nav>
 					<ul className="nav show">
 			            <label>Show</label>
@@ -161,7 +163,7 @@ export var SideBar = React.createClass({
 			            { this.state.sorts }
 			        </ul>
 		        </nav>
-		    </div>
+		    </sidebar>
 		)
 	}
 });
@@ -237,6 +239,8 @@ export var ContentList = React.createClass({
 			default:
 				break;
 		}
+
+		return (elems);
 	},
 	sortBy: function (elems, method) {
 		switch (method) {
@@ -246,6 +250,8 @@ export var ContentList = React.createClass({
 			default:
 				break;
 		}
+
+		return (elems);
 	},
 	render: function () {
 		return (
