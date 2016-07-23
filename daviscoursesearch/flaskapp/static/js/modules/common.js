@@ -39,6 +39,13 @@ export var GE_CATEGORY_ORDER = ['Topical Breadth', 'Core Literacies'];
 export function termCodeFromArr(term) {
       return term[0] + '' + term[1];
     }
+export function formatDate(date) {
+    var cts = new Date(date);
+    var month = ("0" + cts.getMonth()).slice(-2);
+    var day = ("0" + cts.getDate()).slice(-2);
+    return cts.getFullYear() + '-' + month + '-' + day +
+              ' ' + cts.getHours() + ':' + cts.getMinutes();
+  }
 export function refreshWithNewParam(key, value) {
       var params = getUrlParameters();
       params[key] = value;
@@ -135,6 +142,14 @@ export function addAnswer(answer, question_id) {
       //form_data.append('user_id', window.USER_META['id']);
       postFormData(API.addAnswer, form_data);
     }
+export function delAnswer(question_id) {
+      var form_data = new FormData();
+      //console.log("Adding answer");
+      form_data.append('answer', answer);
+      form_data.append('question_id', question_id);
+      //form_data.append('user_id', window.USER_META['id']);
+      postFormData(API.addAnswer, form_data);
+    }
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -165,6 +180,7 @@ export var MetaData = React.createClass({
     });
   },
   render: function () {
+    var cdate = formatDate(this.props.timestamp);
     if (this.props.isQuestion) {
       var totalAnswers = (<span className="answer-count">{this.props.answerCount} Answers</span>);
       var extraDot = (<span className="dot"></span>);
@@ -172,7 +188,7 @@ export var MetaData = React.createClass({
     return (
       <div className="question-notes">
           <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
           <span className="vote-count">{this.state.votes} Votes</span>{ extraDot } { totalAnswers }
       </div>
     )
@@ -386,6 +402,7 @@ export var SingleAnswer = React.createClass({
     var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
       <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
+        { questioncontent }
         { header }
         { answerheader }
         { answercontent }
@@ -399,7 +416,8 @@ export var SingleAnswer = React.createClass({
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({
-      isShown: true
+      isShown: true,
+      answer: null
     })
   },
   determineReplyText: function (text) {
@@ -459,6 +477,52 @@ export var Question = React.createClass ({
         isShown: false
       });
     }
+    if (this.props.addToDOM)
+      this.placeAnswerToThread(response.state.response);
+  },
+  placeAnswerToThread: function (response) {
+    var answerprop = {
+      votes: 0,
+      timestamp: prettyDateAndTime(),
+      contributor: window.USER_META['name'],
+      role: window.USER_META['role'],
+      cid: 0,
+      userid: window.USER_META['id'],
+      hasVoted: false,
+     answer: response,
+      url: ""
+    }
+    var currentAnswerList = this.state.answers;
+    currentAnswerList.push(<Answer {...answerprop} />);
+    this.setState({
+      answers: currentAnswerList
+    })
+  },
+  renderAnswers: function (answerdata) {
+    var answers = [];
+    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
+      answerdata.forEach(function (answer) {
+        var answerprop = {
+          votes: answer['votes'],
+          timestamp: answer['timestamp'],
+          contributor: answer['answerer'],
+          role: answer['role_desc'],
+          cid: answer['id'],
+          userid: answer['user_id'],
+          hasVoted: answer['user_voted'],
+          answer: answer['answer'],
+          url: answer['url']
+        }
+        answers.push(<Answer {...answerprop} />);
+      })
+    }
+    return (answers);
+  },
+  componentWillMount: function () {
+    var reactelems = this.renderAnswers(this.props.answers);
+    this.setState({
+      answers: reactelems
+     });
   },
   render: function () {
     var respondFunc = this.addAnswerHandler;
@@ -518,7 +582,10 @@ export var Question = React.createClass ({
         { question }
         { actionbar }
         { response }
-        { answers }
+        { this.state.answer }
+        <div ref = {'answerlist'}>
+          { this.state.answers }
+        </div>
       </div>
     )
   }
