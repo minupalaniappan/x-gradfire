@@ -77,28 +77,31 @@ export var SideBar = React.createClass({
 	change: function (element) {
 		var type = element.type;
 		var value = element.value;
+		var answerFilterisSelected = false;
+		if (value === 'answers')
+			answerFilterisSelected = true;
 		switch (type) {
 			case 'filter':
 				this.setState({
 					filter: value
 				}, function () {
-					this.rerenderSideBar();
+					this.rerenderSideBar(answerFilterisSelected);
 				});
 				break;
 			case 'sort':
 				this.setState({
 					sort: value
 				}, function () {
-					this.rerenderSideBar();
+					this.rerenderSideBar(answerFilterisSelected);
 				});
 				break;
 			default:
 				break;
 		}
 	},
-	rerenderSideBar: function () {
+	rerenderSideBar: function (isAnswerFilterSelected) {
 		var filterReactElements = this.renderFilterReactElements();
-		var sortReactElements = this.renderSortReactElements();
+		var sortReactElements = this.renderSortReactElements(isAnswerFilterSelected);
 
 		this.setState({
 			filters: null,
@@ -130,16 +133,18 @@ export var SideBar = React.createClass({
 
 		return (filtersInReact);
 	},
-	renderSortReactElements: function () {
+	renderSortReactElements: function (answerFilterisSelected) {
 		var sorts = this.returnSorts();
 		var sortsInReact = [];
-		for (sort in sorts)
-			sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
+		for (sort in sorts) {
+			if (sort === 'answers' && !answerFilterisSelected)
+				sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
+		}
 		return (sortsInReact);
 	},
 	componentWillMount: function () {
 		var filterReactElements = this.renderFilterReactElements();
-		var sortReactElements = this.renderSortReactElements();
+		var sortReactElements = this.renderSortReactElements(false);
 		this.setState({
 			filters: filterReactElements,
 			sorts: sortReactElements
@@ -195,7 +200,7 @@ export var ContentList = React.createClass({
 				        type: module['type'],
 				        url: module['url']
 					}
-					elems.push(<common.Question ref = {id} {...props}/>);
+					elems.push(<common.Question {...props}/>);
 					break;
 				case 'answer':
 					props = {
@@ -214,7 +219,7 @@ export var ContentList = React.createClass({
 				        userid: module['user_id'],
 				        url: module['url']
 					}
-					elems.push(<common.SingleAnswer ref = {id} {...props}/>);
+					elems.push(<common.SingleAnswer {...props}/>);
 					break;
 				default:
 					break;
@@ -233,10 +238,17 @@ export var ContentList = React.createClass({
 	filterBy: function (elems, method) {
 		switch (method) {
 			case 'all':
+				break;
 			case 'myquestions':
+				elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'question');
+				break;
 			case 'savedquestions':
+				break;
 			case 'myanswers':
+				elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'answer');
+				break;
 			default:
+				elems.filter (elem => elem.props.subject === method);
 				break;
 		}
 
@@ -245,8 +257,13 @@ export var ContentList = React.createClass({
 	sortBy: function (elems, method) {
 		switch (method) {
 			case 'recent':
+				break;
 			case 'voted':
+				elems.sort((a, b) => b.props.votes - a.props.votes);
+				break;
 			case 'answers':
+				elems.sort((a, b) => b.props.answers - a.props.votes);
+				break;
 			default:
 				break;
 		}
