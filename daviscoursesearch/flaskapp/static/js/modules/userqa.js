@@ -82,12 +82,11 @@ export var SideBar = React.createClass({
 
 		return (filtersInReact);
 	},
-	renderSortReactElements: function (answerFilterisSelected) {
+	renderSortReactElements: function () {
 		var sorts = this.returnSorts();
 		var sortsInReact = [];
 		for (sort in sorts) {
-			if (sort === 'answers' && !answerFilterisSelected)
-				sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
+			sortsInReact.push(this.buildSideBarElementsInReact(sort, sorts[sort], 'sort'));
 		}
 		return (sortsInReact);
 	},
@@ -249,7 +248,7 @@ export var Body = React.createClass({
 				newFilter = props.value;
 				break;
 			case 'sort':
-				newSort = props.sort;
+				newSort = props.value;
 				break;
 			default:
 				break;
