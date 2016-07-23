@@ -110,7 +110,7 @@ var Day = React.createClass({
     var meetingsdata = this.props.meetings;
     var meetings = [];
     var term = this.props.term;
-    var id = this.props.id;
+    //var id = this.props.id;
     var deleteFunc = this.props.termScopeDelete;
     meetingsdata.forEach(function(obj) {
       var meetingProps = {
@@ -119,7 +119,7 @@ var Day = React.createClass({
         classroom: obj['classroom'],
         time: obj['time'],
         term: term,
-        id: id,
+        id: obj['id'],
         deleteCourse: deleteFunc
       }
       // construct each meeting with the props given above
@@ -234,7 +234,6 @@ var loadMeetings = function () {
   var terms = window.ADDED_COURSES_BY_TERM[0]['terms'];
   var scheduleBlock = window.ADDED_COURSES_BY_TERM[0]['schedule'];
   var currTerm = window.PRETTY_SESSION_BY_MONTH[term] + ' ' + year;
-  console.log(currTerm);
   var termProps = {
     year: year,
     term: term,

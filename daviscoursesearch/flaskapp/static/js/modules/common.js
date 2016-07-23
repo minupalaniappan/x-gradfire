@@ -39,15 +39,6 @@ export var GE_CATEGORY_ORDER = ['Topical Breadth', 'Core Literacies'];
 export function termCodeFromArr(term) {
       return term[0] + '' + term[1];
     }
-export function formatDate(date) {
-    var cts = new Date(date);
-    var month = cts.getMonth();
-    var day = cts.getDate();
-    if(month<10)   month = '0' + month;
-    if(day<10)   day = '0' + day;
-    return cts.getFullYear() + '-' + month + '-' + day +
-              ' ' + cts.getHours() + ':' + cts.getMinutes();
-  }
 export function refreshWithNewParam(key, value) {
       var params = getUrlParameters();
       params[key] = value;
@@ -106,23 +97,42 @@ export function headerDropdown() {
     }
 export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
-
       var form_data = new FormData();
       form_data.append('course_id', course_id);
+      //form_data.append('user_id', window.USER_META['id']);
       postFormData(endpoint, form_data, callback);
     }
 export function delCourse(course_id, callback) {
       endpoint = '/api/del_course';
-
       var form_data = new FormData();
       form_data.append('course_id', course_id);
+      //form_data.append('user_id', window.USER_META['id']);
       postFormData(endpoint, form_data, callback);
     }
-export function addAnswer(answerText, questionId) {
+export function addQuestion(question) {
       var form_data = new FormData();
+      //console.log("Adding question");
+      form_data.append('subject', window.COURSE['subject']);
+      form_data.append('number', window.COURSE['number']);
+      form_data.append('term_year', window.COURSE['term_year']);
+      form_data.append('term_month', window.COURSE['term_month']);
+      form_data.append('question', question);
+      //form_data.append('user_id', window.USER_META['id']);
+      postFormData(API.addQuestion, form_data);
+    }
+export function delQuestion(question_id) {
+      var form_data = new FormData();
+      //console.log("Delete question");
+      form_data.append('question_id', question_id);
+      //form_data.append('user_id', window.USER_META['id']);
+      postFormData(API.delQuestion, form_data);
+    }
+export function addAnswer(answer, question_id) {
+      var form_data = new FormData();
+      //console.log("Adding answer");
       form_data.append('answer', answer);
-
-      form_data.append('question_id', questionId);
+      form_data.append('question_id', question_id);
+      //form_data.append('user_id', window.USER_META['id']);
       postFormData(API.addAnswer, form_data);
     }
 export function requestWithCallback(callback) {
@@ -155,7 +165,6 @@ export var MetaData = React.createClass({
     });
   },
   render: function () {
-    var cdate = formatDate(this.props.timestamp);
     if (this.props.isQuestion) {
       var totalAnswers = (<span className="answer-count">{this.props.answerCount} Answers</span>);
       var extraDot = (<span className="dot"></span>);
@@ -163,7 +172,7 @@ export var MetaData = React.createClass({
     return (
       <div className="question-notes">
           <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
           <span className="vote-count">{this.state.votes} Votes</span>{ extraDot } { totalAnswers }
       </div>
     )
@@ -202,7 +211,7 @@ export var QuestionBar = React.createClass ({
         { vote }
         { skip }
         { del }
-        <button className="btn btn-link btn-save" type="button">SAVE</button>
+        <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
       </div>
     )
   }
@@ -289,6 +298,7 @@ export var Answer = React.createClass({
   },
   delete: function () {
     var ref = this;
+    console.log('delete');
     ref.setState({
       isShown: false
     })
@@ -371,13 +381,11 @@ export var SingleAnswer = React.createClass({
     }
     var header = (<MetaData ref = {'meta'} {...headerprops}/>);
     var questioncontent = (<div className="question-title"><span>{this.props.question}</span></div>);
-    var questioncontent = (<div className="question-post"><p>{this.props.question}</p></div>)
     var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
     var answerheader = (<AnswerHeader {...answerheaderprops}/>);
     var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
     return (
       <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
-        { questioncontent }
         { header }
         { answerheader }
         { answercontent }
@@ -391,8 +399,7 @@ export var SingleAnswer = React.createClass({
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({
-      isShown: true,
-      answer: null
+      isShown: true
     })
   },
   determineReplyText: function (text) {
@@ -432,16 +439,17 @@ export var Question = React.createClass ({
     }
   },
   delete: function () {
+    delQuestion(this.props.qid);
     this.setState({
       isShown: false
     });
   },
-  addAnswer: function (content) {
+  addAnswerHandler: function (content) {
     var replybtn = this.refs['actionbar'];
     var response = this.refs['response'];
-
     /* API CALL */
-    addAnswer(response.state.response);
+    addAnswer(response.state.response, this.props.qid);
+
     if (response.state.response) {
       replybtn.setState({
         text: 'Replied!',
@@ -451,55 +459,9 @@ export var Question = React.createClass ({
         isShown: false
       });
     }
-
-    if (this.props.addToDOM)
-      this.placeAnswerToThread(response.state.response);
-  },
-  placeAnswerToThread: function (response) {
-    var answerprop = {
-      votes: 0,
-      timestamp: prettyDateAndTime(),
-      contributor: window.USER_META['name'],
-      role: window.USER_META['role'],
-      cid: 0,
-      userid: window.USER_META['id'],
-      hasVoted: false,
-      answer: response,
-      url: ""
-    }
-    var currentAnswerList = this.state.answers;
-    currentAnswerList.push(<Answer {...answerprop} />);
-    this.setState({
-      answers: currentAnswerList
-    })
-  },
-  renderAnswers: function (answerdata) {
-    var answers = [];
-    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
-      answerdata.forEach(function (answer) {
-        var answerprop = {
-          votes: answer['votes'],
-          timestamp: answer['timestamp'],
-          contributor: answer['answerer'],
-          role: answer['role_desc'],
-          cid: answer['id'],
-          userid: answer['user_id'],
-          hasVoted: answer['user_voted'],
-          answer: answer['answer'],
-          url: answer['url']
-        }
-        answers.push(<Answer {...answerprop} />);
-      })
-    }
-    return (answers);
-  },
-  componentWillMount: function () {
-    var reactelems = this.renderAnswers(this.props.answers);
-    this.setState({
-      answers: reactelems
-    });
   },
   render: function () {
+    var respondFunc = this.addAnswerHandler;
     var headerprops = {
       votes: this.props.votes,
       isQuestion: true,
@@ -522,7 +484,7 @@ export var Question = React.createClass ({
     }
     var responseprops = {
       id: this.props.qid,
-      sendResponse: this.addAnswer
+      sendResponse: respondFunc
     }
     var header = (<MetaData ref = {'meta'} {...headerprops}/>);
     var question = (<div className="question-title"><span>{this.props.question}</span></div>);
@@ -531,17 +493,32 @@ export var Question = React.createClass ({
     var displayNone = {
       display: 'none'
     }
+    var answers = [];
+    var answerdata = this.props.answers;
 
+    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
+      answerdata.forEach(function (answer) {
+        var answerprop = {
+          votes: answer['votes'],
+          timestamp: answer['timestamp'],
+          contributor: answer['answerer'],
+          role: answer['role_desc'],
+          cid: answer['id'],
+          userid: answer['user_id'],
+          hasVoted: answer['user_voted'],
+          answer: answer['answer'],
+          url: answer['url']
+        }
+        answers.push(<Answer {...answerprop} />);
+      })
+    }
     return (
       <div className="question" ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
         { header }
         { question }
         { actionbar }
         { response }
-        { this.state.answer }
-        <div ref = {'answerlist'}>
-          { this.state.answers }
-        </div>
+        { answers }
       </div>
     )
   }
@@ -559,16 +536,21 @@ export var Response = React.createClass({
       response: e.target.value,
     });
   },
+  sendResponseHandler: function(e) {
+    this.props.sendResponse(e);
+    this.state.response = '';
+    this.refs.formInputText.value = '';
+  },
   render: function () {
     let displayNone = {
       display: 'none'
     };
     return (
-      <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}}>
+      <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
           <form>
-            <textarea className="form-input" placeholder="Enter your response" onChange={this.setResponse} value = {this.state.response}></textarea>
+            <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.sendResponseHandler(this.state.response)}>SUBMIT</button>
             </div>
           </form>
       </div>
