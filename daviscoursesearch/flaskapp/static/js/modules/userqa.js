@@ -1,22 +1,6 @@
 import * as common from 'common'
 
 export var LiElement = React.createClass({
-	getInitialState: function () {
-		return ({
-			isShown: this.determineIsShown(),
-		})
-	},
-	determineIsShown: function () {
-		switch (this.props.type) {
-			case 'sort':
-				return (this.props.ofStateSort === this.props.value)
-			case 'filter':
-				return (this.props.ofStateFilter === this.props.value)
-			default:
-				return;
-				break;
-		}
-	},
 	change: function () {
 		this.props.change(this.props);
 	},
@@ -26,7 +10,7 @@ export var LiElement = React.createClass({
 		}
 
 		return (
-			<li style={(this.state.isShown) ? active : {}} value = { this.props.value } onClick = {this.change}>
+			<li style={(this.props.isShown) ? active : {}} value = { this.props.value } onClick = {this.change}>
                 <a value = { this.props.value }>{ this.props.name }</a>
             </li>
 		)
@@ -34,14 +18,6 @@ export var LiElement = React.createClass({
 });
 
 export var SideBar = React.createClass({
-	getInitialState: function () {
-		return ({
-			filter: this.props.filter,
-			sort: this.props.sort,
-			filters: null,
-			sorts: null
-		})
-	},
 	returnFilters: function () {
 		var filters = ({
 			all: 'All',
@@ -50,7 +26,6 @@ export var SideBar = React.createClass({
 			myanswers: 'My Answers'
 		});
 		filters = this.fetchAllSubjects(filters);
-
 		return (filters);
 	},
 	fetchAllSubjects: function (obj) {
@@ -74,52 +49,26 @@ export var SideBar = React.createClass({
 
 		return (sorts);
 	},
-	change: function (element) {
-		var type = element.type;
-		var value = element.value;
-		var answerFilterisSelected = false;
-		if (value === 'answers')
-			answerFilterisSelected = true;
+	determineSelection: function (type, value) {
+		var filter = this.props.filter;
+		var sort = this.props.sort;
+
 		switch (type) {
 			case 'filter':
-				this.setState({
-					filter: value
-				}, function () {
-					this.rerenderSideBar(answerFilterisSelected);
-				});
+				return (filter === value);
 				break;
 			case 'sort':
-				this.setState({
-					sort: value
-				}, function () {
-					this.rerenderSideBar(answerFilterisSelected);
-				});
-				break;
-			default:
+				return (sort === value);
 				break;
 		}
-	},
-	rerenderSideBar: function (isAnswerFilterSelected) {
-		var filterReactElements = this.renderFilterReactElements();
-		var sortReactElements = this.renderSortReactElements(isAnswerFilterSelected);
 
-		this.setState({
-			filters: null,
-			sorts: null
-		}, function () {
-			this.setState({
-				filters: filterReactElements,
-				sorts: sortReactElements
-			});
-		});
 	},
 	buildSideBarElementsInReact: function (value, name, type) {
 		var props = {
 			value: value,
 			name: name,
-			change: this.change,
-			ofStateFilter: this.state.filter,
-			ofStateSort: this.state.sort,
+			change: this.props.change,
+			isShown: this.determineSelection(type, value),
 			type: type
 		}
 		var elem = (<LiElement {...props}/>);
@@ -142,21 +91,15 @@ export var SideBar = React.createClass({
 		}
 		return (sortsInReact);
 	},
-	componentWillMount: function () {
-		var filterReactElements = this.renderFilterReactElements();
-		var sortReactElements = this.renderSortReactElements(false);
-		this.setState({
-			filters: filterReactElements,
-			sorts: sortReactElements
-		});
-	},
 	render: function () {
+		var filters = this.renderFilterReactElements();
+		var sorts = this.renderSortReactElements();
 		return (
 			<sidebar className="main-inner-col">
 				<nav>
 					<ul className="nav show">
 			            <label>Show</label>
-			            { this.state.filters }
+			            { filters }
 			        </ul>
 			        <ul className="nav courses">
 		                <label>Courses</label>
@@ -165,7 +108,7 @@ export var SideBar = React.createClass({
 		        <nav>
 					<ul className="nav sort-by">
 			            <label>Sort by</label>
-			            { this.state.sorts }
+			            { sorts }
 			        </ul>
 		        </nav>
 		    </sidebar>
@@ -174,11 +117,6 @@ export var SideBar = React.createClass({
 });
 
 export var ContentList = React.createClass({
-	getInitialState: function () {
-		return ({
-			content: null
-		})
-	},
  	renderAllContent: function (data) {
 		var elems = [];
 		data.forEach(function (module) {
@@ -229,11 +167,9 @@ export var ContentList = React.createClass({
 		elems = this.sortBy(elems, this.props.sort);
 		return (elems);
 	},
-	componentWillMount: function () {
+	fetchElements: function () {
 	    var contentelems = this.renderAllContent(window.contributions);
-	    this.setState({
-	      content: contentelems
-	    });
+	    return (contentelems);
 	},
 	filterBy: function (elems, method) {
 		switch (method) {
@@ -271,9 +207,10 @@ export var ContentList = React.createClass({
 		return (elems);
 	},
 	render: function () {
+		var contentelems = this.fetchElements();
 		return (
 			<ul className="questions-list answers-list">
-            	{ this.state.content }
+            	{ contentelems }
             </ul>
 		)
 	}
@@ -285,13 +222,14 @@ export var Body = React.createClass({
 			filter: 'all',
 			sort: 'recent',
 			sidebar: null,
-			contentlist: null
+			contentlist: null,
 		});
 	},
 	componentWillMount: function () {
 		var props = {
 			filter: 'all',
-			sort: 'recent'
+			sort: 'recent',
+			change: this.onChange
 		}
 
 		var sidebar = (<SideBar {...props} />);
@@ -300,23 +238,42 @@ export var Body = React.createClass({
 		this.setState({
 			sidebar: sidebar,
 			contentlist: contentlist
-		})
+		});
 	},
-	rebuildContent: function () {
-		var currentState = this.state;
-		var newSort = currentState.sidebar.state.sort;
-		var newFilter = currentState.sidebar.state.filter;
+	onChange: function (props) {
+		var newFilter = this.state.filter;
+		var newSort = this.state.sort;
+		var typeChanged = null;
+		switch (props.type) {
+			case 'filter':
+				newFilter = props.value;
+				break;
+			case 'sort':
+				newSort = props.sort;
+				break;
+			default:
+				break;
+		}
+
+
+		var elemprops = {
+			filter: newFilter,
+			sort: newSort,
+			change: this.onChange
+		}
+
+		var sidebar = (<SideBar {...elemprops} />);
+		var contentlist = (<ContentList {...elemprops} />);
 
 		var props = {
 			filter: newFilter,
-			sort: newSort
+			sort: newSort,
+			sidebar: sidebar,
+			contentlist: contentlist
 		}
 
-		var contentlist = (<ContentList {...props} />);
+		this.setState(props);
 
-		this.setState({
-			contentlist: contentlist
-		})
 	},
 	render: function () {
 		return (
