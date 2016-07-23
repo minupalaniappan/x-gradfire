@@ -774,7 +774,6 @@ var QuestionPrompt = React.createClass({
       id: this.props.id,
       sendResponse: this.props.addQuestionToRepository
     }
-
     var questionResponseBox = (<common.Response ref = {'addQuestionToRepository'} {...responseBoxProps}/>);
 
     return (
@@ -816,7 +815,7 @@ var QuestionBody = React.createClass({
         timestamp: val['timestamp'],
         userAnswered: val['user_answered'],
         hasSkip: false,
-        id: val['id'],
+        qid: val['id'],
         userid: val['user_id'],
         answers: val['answers'],
         question: val['question'],
@@ -832,6 +831,7 @@ var QuestionBody = React.createClass({
     var responseBox = questionPrompt.refs['addQuestionToRepository'];
     var questionContent = responseBox.state.response;
 
+    common.addQuestion(questionContent);
     var addedQuestionProps = {
       subject: window.COURSE['subject'],
       number: window.COURSE['number'],
@@ -839,7 +839,7 @@ var QuestionBody = React.createClass({
       timestamp: common.prettyDateAndTime(),
       userAnswered: false,
       hasSkip: false,
-      id: 666,
+      id: 123,
       userid: window.USER_META['id'],
       answers: 0,
       question: questionContent,
@@ -862,13 +862,10 @@ var QuestionBody = React.createClass({
     QuestionBox.refs['addQuestionToRepository'].setState({
       isShown: false
     });
-
-
   },
   render: function () {
-
     var questionPromptProps = {
-      id: 666,
+      id: 123,
       addQuestionToRepository: this.addQuestionToList
     }
     var courseQuestionPrompt = (<QuestionPrompt ref = {'questionPrompt'} {...questionPromptProps}/>);
@@ -887,7 +884,7 @@ var QuestionBody = React.createClass({
 
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
-  //setupEnrollment();
+  setupEnrollment();
   initialpopulateTeacher();
   var resetButton = document.getElementById('resetButton');
   if($("#instructor_analytics").css('display') != 'none') {

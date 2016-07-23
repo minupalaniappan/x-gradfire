@@ -32,11 +32,13 @@ def filter_sections(sections_without_tuple_key):
         # until here is just for the creation of the drop down (TODO: improve this code)
         days = {'M':[],'T':[],'W':[],'R':[],'F':[]}
         for course in term[1]:
-            name = course['subject'] + ' ' + course['number'] + ' ' + course['section'] + ' - ' + course['title']
+            name = course['subject'] + ' ' + course['number'] + ' ' + \
+                    course['section'] + ' - ' + course['title']
             for meets in course['meetings_sorted_time'] :
                 session = meets['prettyType']
                 classroom = meets['location']
-                time = meets['start_time'] + ' - ' + meets['end_time']
+                time = ('' if meets['start_time'] is None else meets['start_time'] ) + ' - ' + \
+                       ('' if meets['end_time'] is None else meets['end_time'] )
                 sortBy = meets['start_time_minutes']
                 for day in meets['days']:
                     days[day].append({ 'courseName' : name ,
