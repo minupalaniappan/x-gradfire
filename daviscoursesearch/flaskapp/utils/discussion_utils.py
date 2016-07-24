@@ -183,7 +183,7 @@ def answers_for_courses(courses, user_id):
             left join course_questions q on q.id = a.question_id
             where (q.subject || ' ' || q.number) = ANY(%s)
                 AND NOT a.deleted
-            group by a.id, students.id
+            group by a.id, students.id, q.id
             ORDER BY students.role = 'student', sum(vote)) as ans"""
     cur = db_conn.cursor()
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
