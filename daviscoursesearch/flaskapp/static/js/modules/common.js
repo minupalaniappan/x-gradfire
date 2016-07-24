@@ -79,7 +79,6 @@ export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      //form_data.append('user_id', window.USER_META['id']);
       postFormData(endpoint, form_data, callback);
     }
 export function delCourse(course_id, callback) {
@@ -353,15 +352,6 @@ export var SingleAnswer = React.createClass({
     let displayNone = {
       display: 'none'
     };
-    var headerprops = {
-      votes: this.props.votes,
-      isQuestion: false,
-      answerCount: null,
-      subject: this.props.subject,
-      number: this.props.number,
-      timestamp: this.props.timestamp,
-      answerCount: this.props.count
-    }
     var answerheaderprops = {
       contributor: this.props.contributor,
       role: this.props.role,
@@ -373,7 +363,6 @@ export var SingleAnswer = React.createClass({
       vote: this.vote,
       hasVoted: this.props.hasVoted
     }
-    var header = (<MetaData ref = {'meta'} {...headerprops}/>);
     var questioncontent = (<div className="question-title"><span>{this.props.question}</span></div>);
     var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
     var answerheader = (<AnswerHeader {...answerheaderprops}/>);
@@ -381,7 +370,6 @@ export var SingleAnswer = React.createClass({
     return (
       <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
         { questioncontent }
-        { header }
         { answerheader }
         { answercontent }
         <a className="btn btn-light-blue btn-small" href="#">READ MORE</a>
