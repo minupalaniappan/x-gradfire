@@ -175,15 +175,17 @@ export var ContentList = React.createClass({
 			case 'all':
 				break;
 			case 'myquestions':
-				elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'question');
+				elems = elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'question');
+				console.log(elems);
 				break;
 			case 'savedquestions':
+				elems = elems.filter (elem => elem.props.type === 'question');
 				break;
 			case 'myanswers':
-				elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'answer');
+				elems = elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'answer');
 				break;
 			default:
-				elems.filter (elem => elem.props.subject === method);
+				elems = elems.filter (elem => elem.props.subject === method);
 				break;
 		}
 
@@ -194,10 +196,10 @@ export var ContentList = React.createClass({
 			case 'recent':
 				break;
 			case 'voted':
-				elems.sort((a, b) => b.props.votes - a.props.votes);
+				elems = elems.sort((a, b) => b.props.votes - a.props.votes);
 				break;
 			case 'answers':
-				elems.sort((a, b) => b.props.answers - a.props.votes);
+				elems = elems.sort((a, b) => b.props.answers - a.props.votes);
 				break;
 			default:
 				break;
