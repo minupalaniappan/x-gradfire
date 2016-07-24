@@ -65,17 +65,6 @@ export var indefiniteArticleByLetter = {
       'P': 'a',
       'N': 'a'
     }
-export function presentDefaultScreen() {
-      $('#day_table').remove();
-      var textContainer = document.getElementById('schedule_content');
-      var scheduleText = document.getElementsByClassName('header-medium pad');
-      var scheduleTextDetail = document.createElement('p');
-      scheduleText[0].className = 'defaultText';
-      scheduleTextDetail.textContent = 'You currently have no classes added to your calendar 😣'
-      scheduleTextDetail.className = 'text-medium';
-      textContainer.appendChild(scheduleTextDetail);
-      $('.document_wrapper').remove();
-    }
 export function getUrlParameters() {
       var vars = {}, hash;
       var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
@@ -85,22 +74,6 @@ export function getUrlParameters() {
           vars[hash[0]] = decodeURIComponent(hash[1]).replace('+', ' ');
       }
       return vars;
-    }
-export function headerDropdown() {
-      $('#calendar_dropdown > a').click(function(e) {
-          // Only show dropdown at size > medium
-          if(sassVariables
-            && document.documentElement.clientWidth > parseInt(sassVariables['medium-width'])) {
-            e.stopPropagation();
-            $( "#schedule_container" ).toggle();
-            return false;
-          }
-      }.bind(this));
-      $(document).click(function(e) {
-          if(!$(e.target).parents('#schedule_container').length) {
-            $('#schedule_container').fadeOut();
-          }
-      });
     }
 export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
@@ -173,16 +146,20 @@ export function postFormData(endpoint, form_data, callback) {
 export var MetaData = React.createClass({
   getInitialState: function () {
     var votes = this.props.votes;
+    var answers = this.props.answerCount;
     if (votes === null)
       votes = 0;
+    if (answers === null)
+      answers = 0;
     return ({
-      votes: votes
+      votes: votes,
+      answers: answers
     });
   },
   render: function () {
     var cdate = formatDate(this.props.timestamp);
     if (this.props.isQuestion) {
-      var totalAnswers = (<span className="answer-count">{this.props.answerCount} Answers</span>);
+      var totalAnswers = (<span className="answer-count">{this.state.answers} Answers</span>);
       var extraDot = (<span className="dot"></span>);
     }
     return (
@@ -383,6 +360,7 @@ export var SingleAnswer = React.createClass({
       subject: this.props.subject,
       number: this.props.number,
       timestamp: this.props.timestamp,
+      answerCount: this.props.count
     }
     var answerheaderprops = {
       contributor: this.props.contributor,
@@ -481,6 +459,7 @@ export var Question = React.createClass ({
       this.placeAnswerToThread(response.state.response);
   },
   placeAnswerToThread: function (response) {
+    var metaElem = this.refs['meta'];
     var answerprop = {
       votes: 0,
       timestamp: prettyDateAndTime(),
@@ -489,14 +468,18 @@ export var Question = React.createClass ({
       cid: 0,
       userid: window.USER_META['id'],
       hasVoted: false,
-     answer: response,
+      answer: response,
       url: ""
     }
     var currentAnswerList = this.state.answers;
     currentAnswerList.push(<Answer {...answerprop} />);
     this.setState({
       answers: currentAnswerList
-    })
+    }, function () {
+      metaElem.setState({
+        answers: metaElem.state.answers + 1
+      });
+    });
   },
   renderAnswers: function (answerdata) {
     var answers = [];

@@ -132,6 +132,7 @@ export var ContentList = React.createClass({
 				        hasSkip: true,
 				        id: module['id'],
 				        answers: 0,
+				        count: null,
 				        userid: module['user_id'],
 				        question: module['question'],
 				        type: module['type'],
@@ -154,7 +155,8 @@ export var ContentList = React.createClass({
 				        hasVoted: module['user_voted'],
 				        type: module['type'],
 				        userid: module['user_id'],
-				        url: module['url']
+				        url: module['url'],
+				        count: null
 					}
 					elems.push(<common.SingleAnswer {...props}/>);
 					break;

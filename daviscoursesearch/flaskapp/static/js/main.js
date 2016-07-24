@@ -1,4 +1,5 @@
 import * as common from 'common'
+import * as unpacker from 'unpacker'
 import * as constants from 'constants'
 import * as index from 'index'
 import * as profile  from 'profile'
