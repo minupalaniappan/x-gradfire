@@ -1,5 +1,4 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
-import * as unpacker from 'unpacker'
 
 var sassVariables;
 
@@ -185,48 +184,11 @@ export var Question = React.createClass ({
   },
   deleteAnswer: function (id) {
 
-<<<<<<< Updated upstream
   },
   skipQuestion: function () {
 
   },
   saveAnswer: function (id) {
-=======
-    if(!this.props.userAnswered)
-      reply = (<button ref = {'reply'} className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>{this.state.text}</button>)
-    if(this.props.hasSkip)
-      skip = (<button ref = {'skip'} className="btn btn-link btn-skip" type="button" onClick={() => this.props.skip()}>SKIP</button>)
-    var del = (<OwnerBar {...delprops}/>);
-    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
-    return (
-      <div className="question-actions">
-        { reply }
-        { vote }
-        <button className="btn btn-link btn-save" type="button">SAVE</button>
-        { skip }
-        { del }
-      </div>
-    )
-  }
-});
-
-export var OwnerBar = React.createClass ({
-  render: function () {
-    var del;
-    let displayNone = {
-      display: 'none'
-    };
-    if (this.props.userid === window.USER_META['id']) {
-      del = (<button className="btn btn-link btn-delete" onClick={() => this.props.delete()}>DELETE</button>);
-    } else {
-      del = (<button className="btn btn-link btn-delete" style={ displayNone } onClick={() => this.props.delete()}>DELETE</button>);
-    }
-    return (
-      del
-    );
-  }
-});
->>>>>>> Stashed changes
 
   },
   voteQuestion: function () {
@@ -235,20 +197,7 @@ export var OwnerBar = React.createClass ({
       votes: ++this.state.votes
     });
   },
-<<<<<<< Updated upstream
   voteAnswer: function (id) {
-=======
-  render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    vote = (<button className="btn btn-link btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>)
-    return(
-      <button className="btn btn-link btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>
-    )
-  }
-});
->>>>>>> Stashed changes
 
   },
   toggleResponseBox: function () {
@@ -269,7 +218,7 @@ export var OwnerBar = React.createClass ({
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {
-      var props = unpacker.unpackAnswer(answer);
+      var props = unpacker(answer);
       props.deleteAnswer = this.deleteAnswer;
       props.saveAnswer = this.saveAnswer;
       props.voteAnswer = this.voteAnswer;
@@ -302,7 +251,7 @@ export var OwnerBar = React.createClass ({
         <div>
           <div className="question-notes">
             <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+            <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
           </div>
