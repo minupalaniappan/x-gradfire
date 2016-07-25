@@ -1,4 +1,5 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
+import * as unpacker from 'unpacker'
 
 var sassVariables;
 
@@ -268,7 +269,7 @@ export var OwnerBar = React.createClass ({
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {
-      var props = unpacker(answer);
+      var props = unpacker.unpackAnswer(answer);
       props.deleteAnswer = this.deleteAnswer;
       props.saveAnswer = this.saveAnswer;
       props.voteAnswer = this.voteAnswer;
@@ -301,7 +302,7 @@ export var OwnerBar = React.createClass ({
         <div>
           <div className="question-notes">
             <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
+            <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
           </div>
