@@ -1,4 +1,5 @@
 import * as common from 'common'
+import * as unpacker from 'unpacker'
 
 var sectionModalParameters = {};
    var errors = {
@@ -734,7 +735,7 @@ var SectionMeetings = React.createClass({
   }
 });
 
-var QuestionPrompt = React.createClass({
+/*var QuestionPrompt = React.createClass({
   getInitialState: function () {
     return ({
       prompt: this.determineUser()
@@ -791,91 +792,22 @@ var QuestionPrompt = React.createClass({
       </div>
     )
   }
-});
+});*/
 
 var QuestionBody = React.createClass({
-  getInitialState: function () {
-    return ({
-      questions: null
-    })
-  },
-  componentWillMount: function () {
-    var reactquestions = this.renderQuestions(window.COURSE['questions']);
-    this.setState({
-      questions: reactquestions
+  renderQuestions: function (questions) {
+    questions.forEach(question => {
+      questionElems = [];
+      var props = unpacker.unpackQuestion(question);
+      questionElems.push(<common.Question key={common.createReactRootIndex()} {...props}/>)
     });
-  },
-  renderQuestions: function (data) {
-    questions = [];
-    data.forEach(function (val) {
-      var qProps = {
-        subject: val['subject'],
-        number: val['number'],
-        votes: val['votes'],
-        timestamp: val['timestamp'],
-        userAnswered: val['user_answered'],
-        hasSkip: false,
-        qid: val['id'],
-        userid: val['user_id'],
-        answers: val['answers'],
-        question: val['question'],
-        url: val['url'],
-        addToDOM: true
-      }
-      questions.push(<common.Question key={common.createReactRootIndex()} {...qProps}/>)
-    });
-    return (questions);
-  },
-  addQuestionToList: function () {
-    var questionPrompt = this.refs['questionPrompt'];
-    var responseBox = questionPrompt.refs['addQuestionToRepository'];
-    var questionContent = responseBox.state.response;
-
-    common.addQuestion(questionContent);
-    var addedQuestionProps = {
-      subject: window.COURSE['subject'],
-      number: window.COURSE['number'],
-      votes: 0,
-      timestamp: common.prettyDateAndTime(),
-      userAnswered: false,
-      hasSkip: false,
-      id: 123,
-      userid: window.USER_META['id'],
-      answers: 0,
-      question: questionContent,
-      url: "",
-      addToDOM: true
-    }
-
-    var currentQuestionList = this.state.questions;
-    currentQuestionList.unshift(<common.Question {...addedQuestionProps}/>);
-    this.setState({
-      questions: currentQuestionList
-    });
-
-    var QuestionBox = this.refs['questionPrompt'];
-
-    QuestionBox.setState({
-      prompt: 'Ask'
-    });
-
-    QuestionBox.refs['addQuestionToRepository'].setState({
-      isShown: false
-    });
+    return (questionElems);
   },
   render: function () {
-    var questionPromptProps = {
-      id: 123,
-      addQuestionToRepository: this.addQuestionToList
-    }
-    var courseQuestionPrompt = (<QuestionPrompt ref = {'questionPrompt'} {...questionPromptProps}/>);
-
+    var elems = this.renderQuestions(window.COURSE['questions']);
     return (
-      <div>
-        { courseQuestionPrompt }
-        <div className="questions-list">
-          { this.state.questions }
-        </div>
+      <div className="questions-list">
+        { elems }
       </div>
     )
   }

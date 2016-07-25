@@ -226,11 +226,13 @@ export var Question = React.createClass ({
       answersList.push(<Answer ref = {this.props} {...props} />);
     });
 
-    this.props.localAnswers = answersList;
+    return (answersList);
   },
   render: function () {
-
-    this.buildAnswerSlug(this.props.answers);
+    var answers;
+    if (Array.isArray(this.props.answers)) {
+       answers = this.buildAnswerSlug(this.props.answers);
+    }
 
     var replyText = this.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = this.mapElementTextToState('userVoted', this.state.userVoted);
@@ -266,7 +268,7 @@ export var Question = React.createClass ({
           </div>
           { responseBox }
           <div>
-            { this.props.localAnswers }
+            { answers }
           </div>
         </div>
     )
