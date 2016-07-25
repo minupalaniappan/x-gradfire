@@ -11,6 +11,7 @@
         position: absolute;
         right: 0;
         top: 0;
+        z-index: 2;
     }
 
     .schedule {
@@ -74,11 +75,12 @@
         .course-time {
             color: $default;
             font-weight: 700;
-            width: 13%;
+            width: 15%;
         }
 
         .course-remove {
             color: $light-gray;
+            cursor: pointer;
             font-size: 12px;
             padding-right: 0px;
             position: absolute;

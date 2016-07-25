@@ -1,5 +1,9 @@
 // buttons, fields, questions, etc.
 
+* {
+    outline: none;
+}
+
 /*
 input fields, form inputs
 */
@@ -160,7 +164,7 @@ buttons
 
     &.btn-link {
         background: none;
-        color: $light-gray;
+        color: $gray;
     }
 
     &.btn-icon {
@@ -504,6 +508,14 @@ questions & answers
 
         .btn-reply {
             margin-right: 5px;
+        }
+
+        .btn-link {
+            padding: 10px;
+        }
+
+        .btn-delete {
+            color: $light-gray;
         }
     }
 
