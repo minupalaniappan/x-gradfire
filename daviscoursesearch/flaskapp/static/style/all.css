@@ -1012,6 +1012,9 @@ sidebar {
 @media (max-width: 500px) {
   footer a {
     margin: 0px 10px; } }
+* {
+  outline: none; }
+
 /*
 input fields, form inputs
 */
@@ -1124,7 +1127,7 @@ buttons
     background: #F8C032; }
   .btn.btn-link {
     background: none;
-    color: #999999; }
+    color: #666666; }
   .btn.btn-icon {
     font-size: 16px;
     line-height: 14px; }
@@ -1363,6 +1366,10 @@ questions & answers
     position: relative; }
     .question .question-actions .btn-reply {
       margin-right: 5px; }
+    .question .question-actions .btn-link {
+      padding: 10px; }
+    .question .question-actions .btn-delete {
+      color: #999999; }
   .question .btn-save.saved {
     color: #F8C032; }
   .question:last-child {
@@ -1690,6 +1697,10 @@ modal
     margin-right: 5px; }
 #page_course .course-questions .questions-list {
   margin-top: 30px; }
+#page_course #distribution .form-group {
+  display: inline-block; }
+  #page_course #distribution .form-group label {
+    font-size: 10px; }
 #page_course .modal-body .filter {
   display: inline-block;
   margin-right: 15px; }
@@ -1731,6 +1742,12 @@ modal
   #page_course .modal-body .meeting p {
     margin-bottom: 4px; }
 
+@media (max-width: 850px) {
+  #page_course .course-main .btn {
+    margin-top: 5px;
+    position: relative;
+    right: 0;
+    top: 0; } }
 @media (max-width: 768px) {
   #page_course .course-left {
     border-bottom: 1px solid #e1e1e1;
@@ -1837,6 +1854,8 @@ modal
 #page_profile .course-title,
 #page_profile .course-category {
   padding-right: 125px; }
+#page_profile .course-title:after {
+  display: none; }
 
 #page_login {
   background: #4A90E2;
@@ -1884,7 +1903,8 @@ modal
 #page_schedule .dropdown-wrapper {
   position: absolute;
   right: 0;
-  top: 0; }
+  top: 0;
+  z-index: 2; }
 #page_schedule .schedule {
   margin-top: 65px; }
 #page_schedule h4 {
@@ -1923,9 +1943,10 @@ modal
   #page_schedule .course .course-time {
     color: #333333;
     font-weight: 700;
-    width: 13%; }
+    width: 15%; }
   #page_schedule .course .course-remove {
     color: #999999;
+    cursor: pointer;
     font-size: 12px;
     padding-right: 0px;
     position: absolute;

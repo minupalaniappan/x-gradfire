@@ -107,6 +107,16 @@
         }
     } // end .course-questions
 
+    #distribution {
+        .form-group {
+            display: inline-block;
+
+            label {
+                font-size: 10px;
+            }
+        }
+    }
+
     .modal-body {
         .filter {
             display: inline-block;
@@ -176,6 +186,19 @@
             }
         }
     } // end .modal .modal-body
+}
+
+@media (max-width:850px) {
+    #page_course {
+        .course-main {
+            .btn {
+                margin-top: 5px;
+                position: relative;
+                right: 0;
+                top: 0;
+            }
+        }
+    }
 }
 
 @media (max-width: 768px) {

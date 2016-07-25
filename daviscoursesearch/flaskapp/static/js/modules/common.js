@@ -184,11 +184,48 @@ export var Question = React.createClass ({
   },
   deleteAnswer: function (id) {
 
+<<<<<<< Updated upstream
   },
   skipQuestion: function () {
 
   },
   saveAnswer: function (id) {
+=======
+    if(!this.props.userAnswered)
+      reply = (<button ref = {'reply'} className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>{this.state.text}</button>)
+    if(this.props.hasSkip)
+      skip = (<button ref = {'skip'} className="btn btn-link btn-skip" type="button" onClick={() => this.props.skip()}>SKIP</button>)
+    var del = (<OwnerBar {...delprops}/>);
+    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
+    return (
+      <div className="question-actions">
+        { reply }
+        { vote }
+        <button className="btn btn-link btn-save" type="button">SAVE</button>
+        { skip }
+        { del }
+      </div>
+    )
+  }
+});
+
+export var OwnerBar = React.createClass ({
+  render: function () {
+    var del;
+    let displayNone = {
+      display: 'none'
+    };
+    if (this.props.userid === window.USER_META['id']) {
+      del = (<button className="btn btn-link btn-delete" onClick={() => this.props.delete()}>DELETE</button>);
+    } else {
+      del = (<button className="btn btn-link btn-delete" style={ displayNone } onClick={() => this.props.delete()}>DELETE</button>);
+    }
+    return (
+      del
+    );
+  }
+});
+>>>>>>> Stashed changes
 
   },
   voteQuestion: function () {
@@ -197,7 +234,20 @@ export var Question = React.createClass ({
       votes: ++this.state.votes
     });
   },
+<<<<<<< Updated upstream
   voteAnswer: function (id) {
+=======
+  render: function () {
+    let displayNone = {
+      display: 'none'
+    };
+    vote = (<button className="btn btn-link btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>)
+    return(
+      <button className="btn btn-link btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>
+    )
+  }
+});
+>>>>>>> Stashed changes
 
   },
   toggleResponseBox: function () {
