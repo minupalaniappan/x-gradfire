@@ -120,7 +120,7 @@ export function delAnswer(question_id) {
       form_data.append('answer', answer);
       form_data.append('question_id', question_id);
       //form_data.append('user_id', window.USER_META['id']);
-      postFormData(API.addAnswer, form_data);
+      postFormData(API.delAnswer, form_data);
     }
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
@@ -142,190 +142,161 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
-export var MetaData = React.createClass({
+export var Question = React.createClass ({
   getInitialState: function () {
-    var votes = this.props.votes;
-    var answers = this.props.answerCount;
-    if (votes === null)
-      votes = 0;
-    if (answers === null)
-      answers = 0;
     return ({
-      votes: votes,
-      answers: answers
+      isDeleted: this.props.deleted,
+      votes: this.props.votes,
+      userAnswered: this.props.userAnswered,
+      userVoted: this.props.user_voted,
+      isSkipped: false,
+      responseBoxIsShown: false,
+    })
+  },
+  mapElementTextToState: function (type, state, state2) {
+    switch (type) {
+      case 'reply':
+        if (state)
+          return 'Replied';
+        else if (state2)
+          return 'Close';
+        else
+          return 'Reply';
+        break;
+      case 'userVoted':
+        if (state)
+          return 'Voted';
+        return 'Vote';
+        break;
+      case 'isSkipped':
+        if (state)
+          return 'Skipped';
+        return 'Skip';
+        break;
+      default:
+        break;
+    }
+  },
+  deleteQuestion: function () {
+    this.setState({
+      isDeleted: true
+    }, delQuestion(this.props.id));
+  },
+  deleteAnswer: function (id) {
+
+  },
+  skipQuestion: function () {
+
+  },
+  saveAnswer: function (id) {
+
+  },
+  voteQuestion: function () {
+    this.setState({
+      userVoted: true,
+      votes: ++this.state.votes
     });
   },
-  render: function () {
-    var cdate = formatDate(this.props.timestamp);
-    if (this.props.isQuestion) {
-      var totalAnswers = (<span className="answer-count">{this.state.answers} Answers</span>);
-      var extraDot = (<span className="dot"></span>);
-    }
-    return (
-      <div className="question-notes">
-          <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
-          <span className="vote-count">{this.state.votes} Votes</span>{ extraDot } { totalAnswers }
-      </div>
-    )
-  }
-});
+  voteAnswer: function (id) {
 
-export var QuestionBar = React.createClass ({
-  getInitialState: function () {
-    return ({
-      text: 'REPLY',
-      hasAnswered: this.props.userAnswered
-    })
+  },
+  toggleResponseBox: function () {
+    this.setState({
+      responseBoxIsShown: !this.state.responseBoxIsShown
+    });
+  },
+  submitAnswer: function (answer) {
+
+    if (this.props.localAnswers)
+      this.props.localAnswers.push(<Answer {...props} />);
+
+    this.setState({
+      userAnswered: true,
+      responseBoxIsShown: false
+    }, addAnswer(answer, this.props.id));
+  },
+  buildAnswerSlug: function (answers) {
+    var answersList = [];
+    answers.forEach(answer => {
+      var props = unpacker(answer);
+      props.deleteAnswer = this.deleteAnswer;
+      props.saveAnswer = this.saveAnswer;
+      props.voteAnswer = this.voteAnswer;
+      answersList.push(<Answer ref = {this.props} {...props} />);
+    });
+
+    this.props.localAnswers = answersList;
   },
   render: function () {
-    var skip, reply, vote, del;
-    var voteprops = {
-      id: this.props.qid,
-      vote: this.props.vote,
-      hasVoted: this.props.hasVoted
-    }
-    var delprops = {
-      userid: this.props.userid,
-      delete: this.props.delete,
-      userid: this.props.userid
-    }
 
-    if(!this.props.userAnswered)
-      reply = (<button ref = {'reply'} className="btn btn-primary btn-reply" type="button" onClick={() => this.props.reply()}>{this.state.text}</button>)
-    if(this.props.hasSkip)
-      skip = (<button ref = {'skip'} className="btn btn-link btn-skip" type="button" onClick={() => this.props.skip()}>SKIP</button>)
-    var del = (<OwnerBar {...delprops}/>);
-    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
+    this.buildAnswerSlug(this.props.answers);
+
+    var replyText = this.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
+    var voteText = this.mapElementTextToState('userVoted', this.state.userVoted);
+    var skipText = this.mapElementTextToState('isSkipped', this.state.isSkipped);
+
+    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion;
+    if (this.props.owner)
+      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.deleteQuestion}></button>);
+    if (!this.props.owner) {
+      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      saveQuestion = (<button className="btn btn-icon btn-link btn-save" type="button" onClick={this.saveQuestion}><i className="fa fa-star-o"></i></button>);
+      skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
+      voteQuestion = (<button className="btn btn-gray btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
+    }
+    if (this.state.responseBoxIsShown)
+      responseBox = (<Response sendResponse={this.submitAnswer} />);
+
     return (
-      <div className="question-actions">
-        { reply }
-        { vote }
-        { skip }
-        { del }
-        <button className="btn btn-icon btn-link btn-save" type="button"><i className="fa fa-star-o"></i></button>
-      </div>
-    )
-  }
-});
-
-export var OwnerBar = React.createClass ({
-  render: function () {
-    var del;
-    if (this.props.userid === window.USER_META['id']) {
-      del = (<button className="btn btn-link" onClick={() => this.props.delete()}>DELETE</button>);
-    } else {
-      del = (null);
-    }
-    return (
-      del
-    );
-  }
-});
-
-export var VoteBar = React.createClass ({
-  getInitialState: function () {
-    return ({
-      voted: this.props.hasVoted,
-      text: this.fetchvotetext(this.props.hasVoted)
-    })
-  },
-  fetchvotetext: function (flag) {
-    if(flag)
-      return ('VOTED');
-    return ('VOTE')
-  },
-  render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    vote = (<button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>)
-    return(
-      <button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.vote()}>{ this.state.text }</button>
-    )
-  }
-});
-
-export var AnswerHeader = React.createClass({
-  determineBadge: function () {
-    if (this.props.role !== 'student')
-      return true
-    return false
-  },
-  render: function () {
-    var displayNone = {
-      display: 'none'
-    }
-    return (
-      <div className="answer-user">
-          <div className="user-image"></div>
-          <div className="user-info">
-              <span className="name">{this.props.contributor}</span>&nbsp;-&nbsp;<span className="major">Design</span>
-              <span className="dot"></span>
-              <p style = {this.determineBadge() ? displayNone : {}}>Verified</p>
-              <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a>
+        <div>
+          <div className="question-notes">
+            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
+            <a href = {this.props.url}><span className="time">{cdate}</span></a><span className="dot"></span>
+            <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
+            <span className="answer-count">{this.state.answercount} Answers</span>
           </div>
-      </div>
+          <div className="question-title"><span>{this.props.question}</span></div>
+          <div className="question-actions">
+            { replyQuestion }
+            { voteQuestion }
+            { skipQuestion }
+            { deleteQuestion }
+            { saveQuestion }
+          </div>
+          { responseBox }
+          <div>
+            { this.props.localAnswers }
+          </div>
+        </div>
     )
   }
 });
 
 export var Answer = React.createClass({
-  getInitialState: function () {
-    return ({
-      isShown: true
-    })
-  },
-  vote: function () {
-    var ref = this;
-    var metaElem = ref.children[0];
-    var voteElem = ref.children[4];
-    voteElem.setState({
-      voted: true,
-      text: voteElem.fetchvotetext(true)
-    });
-    metaElem.setState({
-      votes: metaElem.state.votes + 1
-    });
-  },
-  delete: function () {
-    var ref = this;
-    console.log('delete');
-    ref.setState({
-      isShown: false
-    })
-  },
   render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    var headerprops = {
-      contributor: this.props.contributor,
-      role: this.props.role,
-      timestamp: this.props.timestamp,
-      url: this.props.url
+    var deleteAnswer, saveAnswer, voteAnswer;
+    if (this.props.owner)
+      deleteAnswer = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer(this.props.id)}></button>);
+    if (!this.props.owner) {
+      saveAnswer = (<button className="btn btn-icon btn-link btn-save" type="button" onClick={this.props.saveAnswer(this.props.id)}><i className="fa fa-star-o"></i></button>);
+      voteAnswer = (<button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer(this.props.id)}>{ this.props.voteText }</button>)
     }
-    var delprops = {
-      userid: this.props.userid,
-      delete: this.delete,
-      userid: this.props.userid
-    }
-    var voteprops = {
-      id: this.props.cid,
-      vote: this.vote,
-      hasVoted: this.props.hasVoted
-    }
-    var answerheader = (<AnswerHeader {...headerprops}/>);
-    var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
-    var del = (<OwnerBar {...delprops}/>);
-    var vote = (<VoteBar {...voteprops}/>);
     return (
-      <li className="question answer" ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
-        { answerheader }
-        { answercontent }
-        { del }
-        { vote }
-      </li>
+      <li className="question answer">
+            <div className="answer-user">
+              <div className="user-info">
+                    <span className="name">{this.props.answerer}</span>&nbsp;-&nbsp;<span className="major">{ this.props.major }</span><span className="dot"></span>
+                    <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+                    <span className="vote-count">{this.props.votes} Votes</span>
+              </div>
+          </div>
+            <div className="answer-post"><p>{this.props.answer}</p></div>
+            <div className="answer-actions">
+              { voteAnswer }
+              { saveAnswer }
+              { deleteAnswer }
+            </div>
+        </li>
     )
   }
 });
@@ -333,262 +304,68 @@ export var Answer = React.createClass({
 export var SingleAnswer = React.createClass({
   getInitialState: function () {
     return ({
-      isShown: true
-    })
-  },
-  vote: function () {
-    var ref = this;
-    var metaElem = ref.refs['meta'];
-    var voteElem = ref.refs['vote'];
-    voteElem.setState({
-      voted: true,
-      text: voteElem.fetchvotetext(true)
-    });
-    metaElem.setState({
-      votes: metaElem.state.votes + 1
-    });
-  },
-  render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    var answerheaderprops = {
-      contributor: this.props.contributor,
-      role: this.props.role,
-      timestamp: this.props.commenttimestamp,
-      url: this.props.url
-    }
-    var voteprops = {
-      id: this.props.cid,
-      vote: this.vote,
-      hasVoted: this.props.hasVoted
-    }
-    var questioncontent = (<div className="question-title"><span>{this.props.question}</span></div>);
-    var answercontent = (<div className="answer-post"><p>{this.props.answer}</p></div>);
-    var answerheader = (<AnswerHeader {...answerheaderprops}/>);
-    var vote = (<VoteBar ref = {'vote'} {...voteprops}/>);
-    return (
-      <div ref = {this.props.cid} style={(!this.state.isShown) ? displayNone : {}}>
-        { questioncontent }
-        { answerheader }
-        { answercontent }
-        <a className="btn btn-light-blue btn-small" href="#">READ MORE</a>
-        { vote }
-      </div>
-    )
-  }
-});
-
-export var Question = React.createClass ({
-  getInitialState: function () {
-    return ({
-      isShown: true,
-      answer: null
-    })
-  },
-  determineReplyText: function (text) {
-    if (text === 'REPLY')
-      return ('CLOSE');
-    return ('REPLY')
-  },
-  reply: function () {
-    var responseBox = this.refs['response'];
-    var replybtn = this.refs['actionbar'];
-    if(!replybtn.state.hasAnswered) {
-      var currentText = replybtn.state.text;
-      responseBox.setState({
-        isShown: !responseBox.state.isShown
-      });
-      replybtn.setState({
-        text: this.determineReplyText(currentText)
-      });
-    }
-  },
-  skip: function () {
-    this.setState({
-      isShown: false
-    });
-  },
-  vote: function () {
-    var metaElem = this.refs['meta'];
-    var voteElem = this.refs['actionbar'].refs['vote'];
-    if (!voteElem.state.voted) {
-      voteElem.setState({
-        voted: true,
-        text: voteElem.fetchvotetext(true)
-      });
-      metaElem.setState({
-        votes: metaElem.state.votes + 1
-      });
-    }
-  },
-  delete: function () {
-    delQuestion(this.props.qid);
-    this.setState({
-      isShown: false
-    });
-  },
-  addAnswerHandler: function (content) {
-    var replybtn = this.refs['actionbar'];
-    var response = this.refs['response'];
-    /* API CALL */
-    addAnswer(response.state.response, this.props.qid);
-
-    if (response.state.response) {
-      replybtn.setState({
-        text: 'Replied!',
-        hasAnswered: true
-      });
-      response.setState({
-        isShown: false
-      });
-    }
-    if (this.props.addToDOM)
-      this.placeAnswerToThread(response.state.response);
-  },
-  placeAnswerToThread: function (response) {
-    var metaElem = this.refs['meta'];
-    var answerprop = {
-      votes: 0,
-      timestamp: prettyDateAndTime(),
-      contributor: window.USER_META['name'],
-      role: window.USER_META['role'],
-      cid: 0,
-      userid: window.USER_META['id'],
-      hasVoted: false,
-      answer: response,
-      url: ""
-    }
-    var currentAnswerList = this.state.answers;
-    currentAnswerList.push(<Answer {...answerprop} />);
-    this.setState({
-      answers: currentAnswerList
-    }, function () {
-      metaElem.setState({
-        answers: metaElem.state.answers + 1
-      });
-    });
-  },
-  renderAnswers: function (answerdata) {
-    var answers = [];
-    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
-      answerdata.forEach(function (answer) {
-        var answerprop = {
-          votes: answer['votes'],
-          timestamp: answer['timestamp'],
-          contributor: answer['answerer'],
-          role: answer['role_desc'],
-          cid: answer['id'],
-          userid: answer['user_id'],
-          hasVoted: answer['user_voted'],
-          answer: answer['answer'],
-          url: answer['url']
-        }
-        answers.push(<Answer {...answerprop} />);
-      })
-    }
-    return (answers);
-  },
-  componentWillMount: function () {
-    var reactelems = this.renderAnswers(this.props.answers);
-    this.setState({
-      answers: reactelems
-     });
-  },
-  render: function () {
-    var respondFunc = this.addAnswerHandler;
-    var headerprops = {
+      isDeleted: this.props.deleted,
       votes: this.props.votes,
-      isQuestion: true,
-      answerCount: this.props.count,
-      subject: this.props.subject,
-      number: this.props.number,
-      timestamp: this.props.timestamp,
-      url: this.props.url
-    }
-    var questionbarprops = {
-      userAnswered: this.props.userAnswered,
-      hasSkip: this.props.hasSkip,
-      reply: this.reply,
-      skip: this.skip,
-      id: this.props.qid,
-      hasVoted: this.props.hasVoted,
-      userid: this.props.userid,
-      vote: this.vote,
-      delete: this.delete
-    }
-    var responseprops = {
-      id: this.props.qid,
-      sendResponse: respondFunc
-    }
-    var header = (<MetaData ref = {'meta'} {...headerprops}/>);
-    var question = (<div className="question-title"><span>{this.props.question}</span></div>);
-    var actionbar = (<QuestionBar ref = {'actionbar'} {...questionbarprops}/>);
-    var response = (<Response ref = {'response'} {...responseprops} />);
-    var displayNone = {
-      display: 'none'
-    }
-    var answers = [];
-    var answerdata = this.props.answers;
+      userVoted: this.props.user_voted,
+    })
+  },
+  deleteAnswer: function (id) {
+    this.setState({
+      isDeleted: true
+    });
+  },
+  voteAnswer: function (id) {
+    this.setState({
+      votes: ++this.props.votes,
+      userVoted: true
+    });
+  },
+  saveAnswer: function (id) {
 
-    if (Object.keys(answerdata).length !== 0 && this.props.answers) {
-      answerdata.forEach(function (answer) {
-        var answerprop = {
-          votes: answer['votes'],
-          timestamp: answer['timestamp'],
-          contributor: answer['answerer'],
-          role: answer['role_desc'],
-          cid: answer['id'],
-          userid: answer['user_id'],
-          hasVoted: answer['user_voted'],
-          answer: answer['answer'],
-          url: answer['url']
-        }
-        answers.push(<Answer {...answerprop} />);
-      })
+  },
+  buildAnswer: function () {
+    var props = {
+      votes: this.state.votes,
+      owner: this.props.owner,
+      deleteAnswer: this.deleteAnswer,
+      saveAnswer: this.saveAnswer,
+      voteAnswer: this.voteAnswer,
+      id: this.props.id,
+      answerer: this.props.answerer,
+      major: 'Design',
+      url: this.props.url,
+      timestamp: this.props.timestamp,
+      votes: this.state.votes,
+      answer: this.props.answer,
+      voteText: Question.mapElementTextToState(this.state.userVoted)
     }
+    return (<Answer {...props} />);
+  },
+  render: function () {
+    var answer = this.buildAnswer();
     return (
-      <div className="question" ref = {this.props.qid} style={(!this.state.isShown) ? displayNone : {}}>
-        { header }
-        { question }
-        { actionbar }
-        { response }
-        { this.state.answer }
-        <div ref = {'answerlist'}>
-          { this.state.answers }
-        </div>
+      <div>
+        <p>{this.props.subject}  {this.props.number} {this.state.answercount}</p>
+        <p>{ this.props.question }</p>
+        { answer }
       </div>
     )
   }
-});
+})
 
 export var Response = React.createClass({
-  getInitialState: function () {
-    return({
-      response: '',
-      isShown: false
-    })
-  },
   setResponse: function (e) {
     this.setState({
       response: e.target.value,
     });
   },
-  sendResponseHandler: function(e) {
-    this.props.sendResponse(e);
-    this.state.response = '';
-    this.refs.formInputText.value = '';
-  },
   render: function () {
-    let displayNone = {
-      display: 'none'
-    };
     return (
-      <div className="question-reply" style={(!this.state.isShown) ? displayNone : {}} ref = {this.props.id}>
+      <div className="question-reply">
           <form>
             <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.sendResponseHandler(this.state.response)}>SUBMIT</button>
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
             </div>
           </form>
       </div>
