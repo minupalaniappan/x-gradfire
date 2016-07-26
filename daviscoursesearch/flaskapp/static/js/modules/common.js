@@ -1,5 +1,6 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 import * as unpacker from 'unpacker'
+import * as update from 'update'
 
 var sassVariables;
 
@@ -193,13 +194,13 @@ export var Question = React.createClass ({
       votes: ++this.state.votes
     });
   },
-  deleteAnswer: function () {
+  deleteAnswer: function (id) {
 
   },
-  saveAnswer: function () {
+  saveAnswer: function (id) {
 
   },
-  voteAnswer: function () {
+  voteAnswer: function (id) {
 
   },
   toggleResponseBox: function () {
