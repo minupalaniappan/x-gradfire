@@ -189,24 +189,34 @@ export var Question = React.createClass ({
 
   },
   voteQuestion: function () {
-    this.setState({
-      userVoted: true,
-      votes: ++this.state.votes
-    });
+    if (!this.state.userVoted) {
+      this.setState({
+        userVoted: true,
+        votes: ++this.state.votes
+      });
+    }
   },
   deleteAnswer: function (id) {
-
+    var currentdata = this.state.answerdata;
+    this.setState({
+      answerdata: update.deleteAnswer(currentdata, id)
+    });
   },
   saveAnswer: function (id) {
 
   },
   voteAnswer: function (id) {
-
+    var currentdata = this.state.answerdata;
+    this.setState({
+      answerdata: update.voteAnswer(currentdata, id)
+    });
   },
   toggleResponseBox: function () {
-    this.setState({
-      responseBoxIsShown: !this.state.responseBoxIsShown
-    });
+    if (!this.state.userAnswered) {
+      this.setState({
+        responseBoxIsShown: !this.state.responseBoxIsShown
+      });
+    }
   },
   submitAnswer: function (answer) {
 
