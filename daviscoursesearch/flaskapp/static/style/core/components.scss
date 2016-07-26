@@ -535,7 +535,8 @@ questions & answers
         vertical-align: top;
     }
 
-    .btn-reply.open {
+    .btn-reply.open,
+    .btn-reply.open:hover {
         background: #fafafa;
         border: 1px solid $super-light-gray;
         border-bottom-color: #fafafa;
@@ -554,41 +555,68 @@ questions & answers
 
 .answer {
     .answer-user {
-        display: table;
-        margin-bottom: 10px;
-        width: 100%;
+        margin-bottom: 8px;
+    }
 
-        .user-image {
-            background: $super-light-gray;
-            border-radius: 50%;
-            display: table-cell;
-            height: 30px;
-            width: 30px;
-            vertical-align: middle;
+    .user-info {
+        font-size: 16px;
+        margin-bottom: 3px;
+
+        .name {
+            font-weight: 700;
         }
 
-        .user-info {
-            display: table-cell;
-            font-size: 12px;
-            padding-left: 10px;
-            vertical-align: middle;
-
-            .major {
-                font-style: italic;
-            }
-
-            .time {
-                color: $light-gray;
-                display: block;
-                font-style: italic;
-            }
+        .major {
+            font-style: italic;
         }
-    } // end .answer-user
+
+        .time {
+            color: $light-gray;
+            display: block;
+            font-style: italic;
+        }
+    }
+
+    .user-notes {
+        color: $light-gray;
+        font-size: 12px;
+
+        span {
+            display: inline-block;
+        }
+
+        .course-taken {
+            float: right;
+            font-style: italic;
+        }
+
+        .dot {
+            margin: 0px 3px 0px 6px;
+        }
+    }
 
     .answer-post {
         color: $gray;
     }
 } // end .answer
+
+.question-answers {
+    border-top: 1px solid $super-light-gray;
+    margin-top: 20px;
+    padding: 25px 0px 0px 35px;
+
+    .answer {
+        border-bottom: 1px solid $super-light-gray;
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+
+        &:last-child {
+            border-bottom: 0px;
+            margin-bottom: 0px;
+            padding-bottom: 0px;
+        }
+    }
+}
 
 /*
 modal

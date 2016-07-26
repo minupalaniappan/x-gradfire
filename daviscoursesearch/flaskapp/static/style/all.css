@@ -1377,7 +1377,8 @@ questions & answers
     margin-bottom: 0px; }
   .question .question-actions .btn.open {
     vertical-align: top; }
-  .question .btn-reply.open {
+  .question .btn-reply.open,
+  .question .btn-reply.open:hover {
     background: #fafafa;
     border: 1px solid #e1e1e1;
     border-bottom-color: #fafafa;
@@ -1391,29 +1392,43 @@ questions & answers
     margin-top: 0px; }
 
 .answer .answer-user {
-  display: table;
-  margin-bottom: 10px;
-  width: 100%; }
-  .answer .answer-user .user-image {
-    background: #e1e1e1;
-    border-radius: 50%;
-    display: table-cell;
-    height: 30px;
-    width: 30px;
-    vertical-align: middle; }
-  .answer .answer-user .user-info {
-    display: table-cell;
-    font-size: 12px;
-    padding-left: 10px;
-    vertical-align: middle; }
-    .answer .answer-user .user-info .major {
-      font-style: italic; }
-    .answer .answer-user .user-info .time {
-      color: #999999;
-      display: block;
-      font-style: italic; }
+  margin-bottom: 8px; }
+.answer .user-info {
+  font-size: 16px;
+  margin-bottom: 3px; }
+  .answer .user-info .name {
+    font-weight: 700; }
+  .answer .user-info .major {
+    font-style: italic; }
+  .answer .user-info .time {
+    color: #999999;
+    display: block;
+    font-style: italic; }
+.answer .user-notes {
+  color: #999999;
+  font-size: 12px; }
+  .answer .user-notes span {
+    display: inline-block; }
+  .answer .user-notes .course-taken {
+    float: right;
+    font-style: italic; }
+  .answer .user-notes .dot {
+    margin: 0px 3px 0px 6px; }
 .answer .answer-post {
   color: #666666; }
+
+.question-answers {
+  border-top: 1px solid #e1e1e1;
+  margin-top: 20px;
+  padding: 25px 0px 0px 35px; }
+  .question-answers .answer {
+    border-bottom: 1px solid #e1e1e1;
+    margin-bottom: 25px;
+    padding-bottom: 25px; }
+    .question-answers .answer:last-child {
+      border-bottom: 0px;
+      margin-bottom: 0px;
+      padding-bottom: 0px; }
 
 /*
 modal

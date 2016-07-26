@@ -837,5 +837,5 @@ export var _init = function() {
     instructors:instructors
   }
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} {...modalProps} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
+  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("questions-list")[0])
 };

@@ -255,15 +255,18 @@ export var Question = React.createClass ({
     if (this.props.owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.deleteQuestion}></button>);
     if (!this.props.owner) {
-      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
-      saveQuestion = (<button className="btn btn-icon btn-link btn-save" type="button" onClick={this.saveQuestion}><i className="fa fa-star-o"></i></button>);
+      if (this.state.responseBoxIsShown)
+        replyQuestion = (<button className="btn btn-primary btn-reply open" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      else
+        replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
-      voteQuestion = (<button className="btn btn-gray btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
+      voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
     }
     if (this.state.responseBoxIsShown)
       responseBox = (<Response sendResponse={this.submitAnswer} />);
     return (
-        <div>
+        <div className="question">
           <div className="question-notes">
             <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
             <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
@@ -274,12 +277,12 @@ export var Question = React.createClass ({
           <div className="question-actions">
             { replyQuestion }
             { voteQuestion }
+            { saveQuestion }
             { skipQuestion }
             { deleteQuestion }
-            { saveQuestion }
           </div>
           { responseBox }
-          <div>
+          <div className="question-answers">
             { answers }
           </div>
         </div>
@@ -293,20 +296,21 @@ export var Answer = React.createClass({
     if (this.props.owner)
       deleteAnswer = (<button className="btn btn-link btn-delete" type="button" onClick={() => this.props.deleteAnswer()}></button>);
     if (!this.props.owner) {
-      saveAnswer = (<button className="btn btn-icon btn-link btn-save" type="button" onClick={() => this.props.saveAnswer()}><i className="fa fa-star-o"></i></button>);
+      saveAnswer = (<button className="btn btn-link btn-save" type="button" onClick={() => this.props.saveAnswer()}>Save</button>);
       voteAnswer = (<button className="btn btn-gray btn-vote" type="button" onClick={() => this.props.voteAnswer()}>{ this.props.voteText }</button>)
     }
     return (
-      <li className="question answer">
+        <li className="answer">
             <div className="answer-user">
-              <div className="user-info">
-                    <span className="name">{this.props.answerer}</span>&nbsp;-&nbsp;<span className="major">{ this.props.major }</span><span className="dot"></span>
-                    <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
-                    <span className="vote-count">{this.props.votes} Votes</span>
-              </div>
-          </div>
+                <div className="user-info">
+                    <span className="name">{this.props.answerer}</span>&nbsp;-&nbsp;<span className="major">{ this.props.major }</span>
+                </div>
+                <div className="user-notes">
+                    <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
+                </div>
+            </div>
             <div className="answer-post"><p>{this.props.answer}</p></div>
-            <div className="answer-actions">
+            <div className="question-actions">
               { voteAnswer }
               { saveAnswer }
               { deleteAnswer }
@@ -380,7 +384,7 @@ export var Response = React.createClass({
           <form>
             <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse}></textarea>
             <div className="reply-actions">
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>SUBMIT</button>
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {() => this.props.sendResponse(this.state.response)}>Submit</button>
             </div>
           </form>
       </div>
