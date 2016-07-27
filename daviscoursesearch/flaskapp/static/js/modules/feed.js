@@ -33,22 +33,8 @@ export var RelatedAnswers = React.createClass({
 	render: function () {
 		var recentanswers = [];
 		var data = window.answersRelevantToSchedule;
-		data.forEach(function (val) {
-			var aProps = {
-		        answer: val['answer'],
-		        question: 'This is dummy data for the question',
-		        subject: 'XXX',
-		        number: 'YYY',
-		        timestamp: 'ZZZ',
-		        votes: val['votes'],
-		        contributor: val['answerer'],
-		        role: val['role'],
-		        commenttimestamp: val['timestamp'],
-		        cid: val['id'],
-		        hasVoted: val['user_voted'],
-		        url: val['url']
-		    }
-		    recentanswers.push(<common.SingleAnswer {...aProps} />)
+		data.forEach(answer => {
+			recentanswers.push(<common.SingleAnswer answer = {answer} />);
 		});
 		return (
 			<div>

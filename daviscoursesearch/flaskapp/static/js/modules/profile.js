@@ -1,4 +1,5 @@
 import * as common from 'common'
+import * as update from 'update'
 
 export var CourseFilter = React.createClass({
   getInitialState: function () {
@@ -157,58 +158,40 @@ export var TermCourse = React.createClass({
   getInitialState: function() {
     return({
       answered: this.props.hasAnswered,
-      advice: 'Give Advice',
-      isShown: true
+      advice: update.mapElementTextToState('advice', false, this.props.hasAnswered),
+      isShown: false
     })
   },
-  determineBtnText: function (text) {
-    if (text === 'Give Advice')
-      return ('Close');
-    return ('Give Advice');
-  },
   onClickAdvice: function () {
-    var responseBox = this.refs['response'];
-    var currentIsShown = responseBox.state.isShown;
-    var currentAdviceText = this.state.advice;
-    if (!this.state.answered) {
-      responseBox.setState({
-        isShown: !currentIsShown
-      });
-      this.setState({
-        advice: this.determineBtnText(currentAdviceText)
-      });
-    }
+    this.setState({
+      advice: update.mapElementTextToState('advice', !this.state.isShown, this.state.answered),
+      isShown: !this.state.isShown
+    });
   },
-  addAdvice: function () {
-    var replybtn = this;
-    var response = this.refs['response'];
-    if (response.state.response) {
+  addAdvice: function (content) {
+    if (content) {
       this.setState({
-        advice: 'Advice sent!',
+        advice: update.mapElementTextToState('advice', true, true),
         answered: true
-      });
-      response.setState({
+      }, this.setState({
         isShown: false
-      });
+      }));
     }
   },
   render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    var responseProps = {
-      id: this.props.qid, //must be replaced
-      sendResponse: this.addAdvice
-    }
-    var responseBox = <common.Response ref = {'response'} {...responseProps} />;
+    var responseBox, adviceBox;
+    if (this.state.isShown)
+      responseBox = (<common.Response ref = {'response'} sendResponse = {this.addAdvice} />);
+    if (!this.state.answered)
+      adviceBox = (<a onClick = {this.onClickAdvice} className="btn btn-small btn-gray">{this.state.advice}</a>)
     return (
-      <li className="course" style={(!this.state.isShown) ? displayNone : {}}>
+      <li className="course">
           <p className="course-professor">{this.props.teacher}</p>
           <a className="course-title" href={this.props.url}>
               <span>{this.props.subject} {this.props.number}</span>: {this.props.title}
           </a>
           <div className="course-action">
-              <a onClick = {this.onClickAdvice}className="btn btn-small btn-gray" style={(this.props.hasAnswered) ? displayNone : {}}>{this.state.advice}</a>
+              { adviceBox }
               <span className="questions-count">{this.props.questionCount} unanswered questions</span>
           </div>
           <p className="course-category">{this.props.category}</p>

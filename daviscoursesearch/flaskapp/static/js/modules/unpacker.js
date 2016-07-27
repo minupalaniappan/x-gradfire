@@ -37,7 +37,8 @@ export function unpackAnswer (obj) {
 			url: obj.url,
 			user_id: obj.user_id,
 			user_voted: obj.user_voted,
-			votes: obj.votes
+			votes: obj.votes,
+			major: 'Design'
 		}
 	)
 

@@ -1,5 +1,6 @@
 import * as common from 'common'
 import * as unpacker from 'unpacker'
+import * as update from 'update'
 
 var sectionModalParameters = {};
    var errors = {
@@ -735,47 +736,30 @@ var SectionMeetings = React.createClass({
   }
 });
 
-/*var QuestionPrompt = React.createClass({
+var QuestionPrompt = React.createClass({
   getInitialState: function () {
     return ({
-      prompt: this.determineUser()
+      isShown: false,
+      prompt: update.mapElementTextToState('prompt', false)
     })
-  },
-  determineUser: function () {
-    if (window.USER_META) {
-      return ("ASK A QUESTION")
-    } else {
-      return ("Sign up to ask a question");
-    }
-  },
-  toggleAskAndClose: function (currentState) {
-    if (currentState)
-      return ("Close")
-
-    this.refs['addQuestionToRepository'].setState({
-      response: ''
-    }, function () {
-
-    });
-
-    return ("Ask")
   },
   toggleResponseBox: function () {
-    questionResponseBoxState = this.refs['addQuestionToRepository'];
-    var currentStateOfResponse = questionResponseBoxState.state.isShown;
-    questionResponseBoxState.setState({
-      isShown: !currentStateOfResponse,
-    });
     this.setState({
-      prompt: this.toggleAskAndClose(!currentStateOfResponse)
-    })
+      isShown: !this.state.isShown,
+      prompt: update.mapElementTextToState('prompt', !this.state.isShown)
+    });
+  },
+  addQuestion: function (response) {
+    this.props.writeQuestion(response);
+    this.setState({
+      isShown: false,
+      prompt: update.mapElementTextToState('prompt', false)
+    });
   },
   render: function () {
-    var responseBoxProps = {
-      id: this.props.id,
-      sendResponse: this.props.addQuestionToRepository
-    }
-    var questionResponseBox = (<common.Response ref = {'addQuestionToRepository'} {...responseBoxProps}/>);
+    var questionResponseBox;
+    if (this.state.isShown)
+      questionResponseBox = (<common.Response sendResponse={this.addQuestion}/>);
 
     return (
       <div>
@@ -792,9 +776,39 @@ var SectionMeetings = React.createClass({
       </div>
     )
   }
-});*/
+});
 
 var QuestionBody = React.createClass({
+  getInitialState: function () {
+    return ({
+      questiondata: this.props.questions
+    })
+  },
+  sendQuestion: function (response) {
+    var question = {
+      answers: [],
+      asker: window.USER_META['name'],
+      deleted: false,
+      id: 5389625,
+      number: window.COURSE['number'],
+      question: response,
+      role_desc: "",
+      subject: window.COURSE['subject'],
+      term_month: null,
+      term_year: null,
+      timestamp: Date.now(),
+      url: "",
+      userAnswered: false,
+      user_id: window.USER_META['id'],
+      user_voted: null,
+      votable: true,
+      votes: 0
+    }
+    var questionList = update.addItem(this.state.questiondata, question);
+    this.setState({
+      questiondata: questionList
+    });
+  },
   renderQuestions: function (questions) {
     questions.forEach(question => {
       questionElems = [];
@@ -804,10 +818,16 @@ var QuestionBody = React.createClass({
     return (questionElems);
   },
   render: function () {
-    var elems = this.renderQuestions(window.COURSE['questions']);
+    var elems, responseBox;
+    responseBox = (<QuestionPrompt writeQuestion = {this.sendQuestion}/>)
+    if (Array.isArray(this.state.questiondata))
+      elems = this.renderQuestions(this.state.questiondata);
     return (
-      <div className="questions-list">
-        { elems }
+      <div>
+        { responseBox }
+        <div className="questions-list">
+          { elems }
+        </div>
       </div>
     )
   }
@@ -837,5 +857,5 @@ export var _init = function() {
     instructors:instructors
   }
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} {...modalProps} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("questions-list")[0])
+  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
 };
