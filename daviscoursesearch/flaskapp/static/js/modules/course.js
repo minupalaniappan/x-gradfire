@@ -811,8 +811,8 @@ var QuestionBody = React.createClass({
     });
   },
   renderQuestions: function (questions) {
+    questionElems = [];
     questions.forEach(question => {
-      questionElems = [];
       var props = unpacker.unpackQuestion(question);
       questionElems.push(<common.Question key={common.createReactRootIndex()} {...props}/>)
     });
@@ -822,7 +822,7 @@ var QuestionBody = React.createClass({
     var elems, responseBox;
     responseBox = (<QuestionPrompt writeQuestion = {this.sendQuestion}/>)
     if (Array.isArray(this.state.questiondata))
-      elems = this.renderQuestions(this.state.questiondata);
+      elems = (this.renderQuestions(this.state.questiondata));
     return (
       <div>
         { responseBox }
