@@ -26,7 +26,7 @@ export function voteAnswer (obj, id) {
 }
 
 export function removeCoursesFromTerm (terms, ge) {
-	var dupeterms = terms;
+	var dupeterms = JSON.parse(JSON.stringify(terms));
 	if (ge === 'All')
 		return (dupeterms);
 	dupeterms.forEach(term => {

@@ -36,27 +36,22 @@ export var TermBody = React.createClass({
   },
   loadCoursesTaken: function (terms) {
     var termelems = [];
-    terms.forEach(term => {
-      var id = term[0][0]+term[0][1];
-      termelems.push(<Term ref = {id} term= { term } />);
+    terms.forEach(ter => {
+      var id = ter[0][0]+ter[0][1];
+      termelems.push(<Term ref = {id} term= { ter } />);
     });
     return (termelems);
   },
   filterCourses: function (ge) {
-    console.log(ge);
+    console.log(this.props.terms);
     this.setState({
-      terms: this.props.terms,
+      terms: update.removeCoursesFromTerm(this.props.terms, ge),
       ge: ge
-    }, function () {
-      this.setState({
-        terms: update.removeCoursesFromTerm(this.props.terms, ge)
-      });
     });
   },
   render: function () {
     var filter = (<CourseFilter ge = {this.state.ge} filterByTopic = {this.filterCourses}/>);
     var terms = this.loadCoursesTaken(this.state.terms);
-
     return (
       <div>
         <section className="page-header">
