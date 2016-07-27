@@ -785,6 +785,7 @@ var QuestionBody = React.createClass({
     })
   },
   sendQuestion: function (response) {
+    common.addQuestion(response);
     var question = {
       answers: [],
       asker: window.USER_META['name'],
@@ -849,7 +850,7 @@ export var _init = function() {
   var year = window.COURSE['term_year'];
   var instructors =  window.COURSE['instructors'];
   var modalProps = {
-    sections : sections,
+    sections: sections,
     subject: subject,
     number: number,
     term: term,
@@ -857,5 +858,5 @@ export var _init = function() {
     instructors:instructors
   }
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} {...modalProps} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
+  ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
 };

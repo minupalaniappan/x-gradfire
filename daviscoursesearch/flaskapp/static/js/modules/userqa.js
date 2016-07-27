@@ -141,24 +141,8 @@ export var ContentList = React.createClass({
 					elems.push(<common.Question {...props}/>);
 					break;
 				case 'answer':
-					props = {
-						answer: module['answer'],
-				        question: 'This is dummy data for the question',
-				        subject: 'XXX',
-				        number: 'YYY',
-				        timestamp: 'ZZZ',
-				        votes: module['votes'],
-				        contributor: module['answerer'],
-				        role: module['role'],
-				        commenttimestamp: module['timestamp'],
-				        cid: module['id'],
-				        hasVoted: module['user_voted'],
-				        type: module['type'],
-				        userid: module['user_id'],
-				        url: module['url'],
-				        count: null
-					}
-					elems.push(<common.SingleAnswer {...props}/>);
+					console.log(module);
+					elems.push(<common.SingleAnswer answer={module}/>);
 					break;
 				default:
 					break;

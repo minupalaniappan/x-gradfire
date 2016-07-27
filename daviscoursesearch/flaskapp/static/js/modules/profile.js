@@ -2,26 +2,22 @@ import * as common from 'common'
 import * as update from 'update'
 
 export var CourseFilter = React.createClass({
-  getInitialState: function () {
-    return ({
-      value: 'All'
-    })
-  },
-  change: function(event){
-    this.setState({value: event.target.value}, this.props.filterByTopic(event.target.value));
+  change: function(){
+    var event = document.getElementById("fullfilments");
+    this.props.filterByTopic(event.options[event.selectedIndex].value);
   },
   render: function () {
     var optionelems = [];
-    window.GE_PROGRESS.forEach(function(obj) {
-      optionelems.push((<option>{ obj[0] }</option>))
+    window.GE_PROGRESS.forEach(prog => {
+      optionelems.push((<option value = {prog[0]}>{ prog[0] }</option>));
     });
     return (
       <div className="dropdown-wrapper">
         <div className="dropdown-select">
             <div className="dropdown-select-text dropdown-small">
-                <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                <span className="dropdown-select-value">{this.props.ge}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
             </div>
-            <select value={this.state.value} onChange={this.change}>
+            <select id = "fullfilments" onChange={this.change}>
                 <option value = "All">{"All"}</option>
                 { optionelems }
             </select>
@@ -32,61 +28,34 @@ export var CourseFilter = React.createClass({
 })
 
 export var TermBody = React.createClass({
-  filterByTopic: function (fullfilment) {
-    if (fullfilment === 'All') {
-      this.showAll();
-    } else {
-      this.showOneFullfilment(fullfilment);
-    }
+  getInitialState: function () {
+    return ({
+      terms: this.props.terms,
+      ge: 'All'
+    });
   },
-  showAll: function () {
-    for (id in this.refs) {
-      this.refs[id].setState({
-        isShown: true
+  loadCoursesTaken: function (terms) {
+    var termelems = [];
+    terms.forEach(term => {
+      var id = term[0][0]+term[0][1];
+      termelems.push(<Term ref = {id} term= { term } />);
+    });
+    return (termelems);
+  },
+  filterCourses: function (ge) {
+    console.log(ge);
+    this.setState({
+      terms: this.props.terms,
+      ge: ge
+    }, function () {
+      this.setState({
+        terms: update.removeCoursesFromTerm(this.props.terms, ge)
       });
-      for (course in this.refs[id].refs) {
-        var uniqcourse = this.refs[id].refs[course];
-        uniqcourse.setState({
-          isShown: true
-        });
-      }
-    }
-  },
-  showOneFullfilment: function (fullfilment) {
-    this.showAll();
-    for (id in this.refs) {
-      var hasNone = false; // check if it has any courses when filtered
-      var term = this.refs[id];
-      for (course in this.refs[id].refs) {
-        var hasFullfilment = false;
-        var uniqcourse = this.refs[id].refs[course];
-        uniqcourse.props.areas.forEach(function (area) {
-          if (fullfilment === area) {
-            hasFullfilment = true;
-            hasNone = true;
-          }
-        });
-        console.log(hasFullfilment);
-        if (!hasFullfilment) {
-          uniqcourse.setState({
-            isShown: false
-          })
-        }
-      }
-      if (!hasNone) {
-        term.setState({
-            isShown: false
-        })
-      }
-    }
+    });
   },
   render: function () {
-    var filterprops = {
-      filterByTopic: this.filterByTopic
-    }
-
-    var terms = loadCoursesTaken();
-    var filter = (<CourseFilter {...filterprops}/>);
+    var filter = (<CourseFilter ge = {this.state.ge} filterByTopic = {this.filterCourses}/>);
+    var terms = this.loadCoursesTaken(this.state.terms);
 
     return (
       <div>
@@ -103,40 +72,15 @@ export var TermBody = React.createClass({
 });
 
 export var Term = React.createClass({
-  /* The props for this element include
-    term, year
-    classes
-  */
-  getInitialState: function () {
-    return ({
-      isShown: true
-    });
-  },
   render: function () {
-    var coursesdata = this.props.courses; //answers array
-    var elem = this;
+    var termdata = this.props.term; //answers array
     var courses = [];
-    coursesdata.forEach(function(obj) {
-      var classprops = {
-        teacher: "Sean Davis",
-        subject: obj['subject'],
-        number: obj['number'],
-        title: obj['course'], //must be replaced
-        questionCount: obj['questionCount'], //must be replaced
-        category: obj['subject'],
-        url: obj['url'],
-        hasAnswered: obj['hasAnswered'],
-        qid: obj['adviceQuestionId'],
-        areas: obj['ge_areas']
-      }
-      courses.push(<TermCourse ref = {obj['course']} {...classprops}/>);
+    termdata[1].forEach(course => {
+      courses.push(<TermCourse {...course}/>);
     });
-    let displayNone = {
-      display: 'none'
-    };
     return (
-      <div className = "term" style={(!this.state.isShown) ? displayNone : {}}>
-        <h4 className ="term-title">{this.props.term}, {this.props.year}</h4>
+      <div className = "term">
+        <h4 className ="term-title">{termdata[0][1]}, {termdata[0][0]}</h4>
         <ul className = "courses-list">
           { courses }
         </ul>
@@ -146,15 +90,6 @@ export var Term = React.createClass({
 });
 
 export var TermCourse = React.createClass({
-  /* The props for this element include
-    teacher
-    subject
-    number
-    title
-    userHasAnswered
-    Questions
-    Category
-  */
   getInitialState: function() {
     return({
       answered: this.props.hasAnswered,
@@ -186,15 +121,15 @@ export var TermCourse = React.createClass({
       adviceBox = (<a onClick = {this.onClickAdvice} className="btn btn-small btn-gray">{this.state.advice}</a>)
     return (
       <li className="course">
-          <p className="course-professor">{this.props.teacher}</p>
+          <p className="course-professor">{'Sean Davis'}</p>
           <a className="course-title" href={this.props.url}>
-              <span>{this.props.subject} {this.props.number}</span>: {this.props.title}
+              <span>{this.props.subject} {this.props.number}</span>: {this.props.course}
           </a>
           <div className="course-action">
               { adviceBox }
               <span className="questions-count">{this.props.questionCount} unanswered questions</span>
           </div>
-          <p className="course-category">{this.props.category}</p>
+          <p className="course-category">{this.props.subject}</p>
           <div>{ responseBox }</div>
       </li>
     )
@@ -202,12 +137,6 @@ export var TermCourse = React.createClass({
 });
 
 export var Progress = React.createClass({
-  /* Required props
-    title
-    percentage
-    query
-    isMajor
-  */
   render: function () {
     let percentageStyle = { //the width of the bar
       width: this.props.percentage + "%"
@@ -257,21 +186,6 @@ export var ProgressSection = React.createClass({
     )
   }
 });
-
-export function loadCoursesTaken() {
-  var terms = [];
-  var termdata = window.COMPLETED_COURSES;
-  termdata.forEach(function (val) {
-    var termprops = {
-      term: val[0][1],
-      year: val[0][0],
-      courses: val[1]
-    }
-    var id = termprops['term']+termprops['year'];
-    terms.push(<Term ref = {id} {...termprops} />);
-  });
-  return (terms);
-}
 
 export function loadProgress() {
   var majors = [];
@@ -326,6 +240,6 @@ export function buildProgressCard(card, type, name) {
 
 
 export function _init() {
-  ReactDOM.render(<TermBody />, document.getElementsByClassName("bottom-right")[0]);
+  ReactDOM.render(<TermBody terms = {window.COMPLETED_COURSES}/>, document.getElementsByClassName("bottom-right")[0]);
   ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
 }

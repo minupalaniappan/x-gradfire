@@ -202,7 +202,6 @@ export var Question = React.createClass ({
     }
   },
   submitAnswer: function (answer) {
-    console.log("HIT");
     var answerobject = {
       answer: answer,
       answerer: window.USER_META['name'],
@@ -354,8 +353,8 @@ export var SingleAnswer = React.createClass({
     var answer = this.buildAnswer();
     return (
       <div>
-        <p>{this.props.subject}  {this.props.number} {this.state.answercount}</p>
-        <p>{ this.props.question }</p>
+        <p>{this.props.answer.subject}  {this.props.answer.number} {this.props.answer.answercount}</p>
+        <p>{ this.props.answer.question }</p>
         { answer }
       </div>
     )

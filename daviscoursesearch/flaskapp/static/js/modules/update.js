@@ -25,6 +25,22 @@ export function voteAnswer (obj, id) {
 	return (obj);
 }
 
+export function removeCoursesFromTerm (terms, ge) {
+	var dupeterms = terms;
+	if (ge === 'All')
+		return (dupeterms);
+	dupeterms.forEach(term => {
+		term[1].forEach(course => {
+			var flag = false;
+			if (course['ge_areas'].indexOf(ge) !== -1)
+				flag = true;
+			if (flag)
+				term[1].splice(term[1].indexOf(course), 1);
+		});
+	});
+	return (dupeterms);
+}
+
 export function mapElementTextToState (type, state, state2) {
     switch (type) {
       case 'reply':
