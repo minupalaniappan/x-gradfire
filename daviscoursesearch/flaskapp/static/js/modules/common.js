@@ -153,7 +153,8 @@ export var Question = React.createClass ({
       userVoted: this.props.user_voted,
       isSkipped: false,
       responseBoxIsShown: false,
-      answerdata: this.props.answers
+      answerdata: this.props.answers,
+      replyBtnClasses: 'btn btn-primary btn-reply'
     })
   },
   mapElementTextToState: function (type, state, state2) {
@@ -213,8 +214,13 @@ export var Question = React.createClass ({
   },
   toggleResponseBox: function () {
     if (!this.state.userAnswered) {
+      if(this.state.responseBoxIsShown) {
+        this.setState({replyBtnClasses: "btn btn-primary btn-reply"});
+      } else {
+        this.setState({replyBtnClasses: "btn btn-primary btn-reply open"});
+      }
       this.setState({
-        responseBoxIsShown: !this.state.responseBoxIsShown
+        responseBoxIsShown: !this.state.responseBoxIsShown,
       });
     }
   },
@@ -247,18 +253,18 @@ export var Question = React.createClass ({
     var voteText = this.mapElementTextToState('userVoted', this.state.userVoted);
     var skipText = this.mapElementTextToState('isSkipped', this.state.isSkipped);
 
-    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion, answers;
+    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion, answers, questionAnswers;
 
-    if (Array.isArray(this.state.answerdata))
-      answers = this.buildAnswerSlug(this.state.answerdata);
+    if(this.state.answerdata.length > 0) {
+      if (Array.isArray(this.state.answerdata))
+        answers = this.buildAnswerSlug(this.state.answerdata);
+        questionAnswers = <div className="question-answers">{ answers }</div>
+    }
 
     if (this.props.owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.deleteQuestion}></button>);
     if (!this.props.owner) {
-      if (this.state.responseBoxIsShown)
-        replyQuestion = (<button className="btn btn-primary btn-reply open" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
-      else
-        replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      replyQuestion = (<button className={this.state.replyBtnClasses} type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
       voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
@@ -282,9 +288,7 @@ export var Question = React.createClass ({
             { deleteQuestion }
           </div>
           { responseBox }
-          <div className="question-answers">
-            { answers }
-          </div>
+          { questionAnswers }
         </div>
     )
   }

@@ -45,7 +45,7 @@ else {
   window.onload = start;
 }
 
-$('.mobile-link').on('click', function(e) {
-    e.preventDefault();
-    $('body').toggleClass('nav-open');
+document.getElementsByClassName('mobile-link')[0].addEventListener("click", function(event){
+    event.preventDefault()
+    document.body.classList.toggle('nav-open');
 });

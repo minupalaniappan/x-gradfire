@@ -397,7 +397,7 @@ sidebar {
             left: 0;
             margin-top: 0px;
             opacity: 0;
-            padding: 0px;
+            padding: 0px 35px;;
             position: fixed;
             right: 0;
             top: 50px;
@@ -408,6 +408,7 @@ sidebar {
             li a {
                 color: $default;
                 font-size: 16px;
+                padding: 20px 0px;
             }
 
             li {
@@ -476,6 +477,12 @@ sidebar {
             }
         } // end .main-inner-col
     } // end .main-inner
+
+    .nav-open {
+        .navbar .navigation {
+            padding: 0px 20px;
+        }
+    }
 
     sidebar {
         .nav {

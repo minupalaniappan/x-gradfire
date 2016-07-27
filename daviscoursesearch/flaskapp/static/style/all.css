@@ -953,7 +953,7 @@ sidebar {
     left: 0;
     margin-top: 0px;
     opacity: 0;
-    padding: 0px;
+    padding: 0px 35px;
     position: fixed;
     right: 0;
     top: 50px;
@@ -962,7 +962,8 @@ sidebar {
     z-index: 999; }
     .navbar .navigation li a {
       color: #333333;
-      font-size: 16px; }
+      font-size: 16px;
+      padding: 20px 0px; }
     .navbar .navigation li {
       display: block;
       transform: translateX(-10px);
@@ -1000,6 +1001,9 @@ sidebar {
         padding-right: 0px; }
       .main-inner .main-inner-col:last-child {
         margin-bottom: 0px; }
+
+  .nav-open .navbar .navigation {
+    padding: 0px 20px; }
 
   sidebar .nav {
     max-height: 26px;
