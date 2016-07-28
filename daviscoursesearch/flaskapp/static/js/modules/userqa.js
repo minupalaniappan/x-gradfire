@@ -61,7 +61,6 @@ export var SideBar = React.createClass({
 				return (sort === value);
 				break;
 		}
-
 	},
 	buildSideBarElementsInReact: function (value, name, type) {
 		var props = {
@@ -119,15 +118,13 @@ export var ContentList = React.createClass({
  	renderAllContent: function (data) {
 		var elems = [];
 		data.forEach(item => {
-			var id = item['type']+item['id'];
 			switch(item['type']) {
 				case 'question':
-					item.id = id;
+					item.deleteQuestion = function () {};
 					item.answers = [];
 					elems.push(<common.Question {...item}/>);
 					break;
 				case 'answer':
-					item.id = id;
 					elems.push(<common.SingleAnswer answer={item}/>);
 					break;
 				default:

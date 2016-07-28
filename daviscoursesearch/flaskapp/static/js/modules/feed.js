@@ -5,6 +5,7 @@ export var RecentQuestions = React.createClass({
 		var recentquestions = [];
 		var data = window.recentQuestions;
 		data.forEach(question => {
+			question.deleteQuestion = function () {};
 		    recentquestions.push(<common.Question {...question} />)
 		});
 		return (
