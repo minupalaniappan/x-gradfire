@@ -107,6 +107,8 @@ export var TermCourse = React.createClass({
         isShown: false
       }));
     }
+    common.addAnswer(content, this.props.adviceQuestionId);
+
   },
   render: function () {
     var responseBox, adviceBox;
