@@ -87,43 +87,45 @@ export function delCourse(course_id, callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      //form_data.append('user_id', window.USER_META['id']);
       postFormData(endpoint, form_data, callback);
     }
-export function addQuestion(question) {
+export function addQuestion(response, callback) {
       var form_data = new FormData();
-      //console.log("Adding question");
+      var question = null;
       form_data.append('subject', window.COURSE['subject']);
       form_data.append('number', window.COURSE['number']);
       form_data.append('term_year', window.COURSE['term_year']);
       form_data.append('term_month', window.COURSE['term_month']);
-      form_data.append('question', question);
-      //form_data.append('user_id', window.USER_META['id']);
-      postFormData(API.addQuestion, form_data);
+      form_data.append('question', response);
+      postFormData(API.addQuestion, form_data, form_data => {
+        callback(form_data);
+      });
     }
 export function delQuestion(question_id) {
       var form_data = new FormData();
-      //console.log("Delete question");
       form_data.append('question_id', question_id);
-      //form_data.append('user_id', window.USER_META['id']);
       postFormData(API.delQuestion, form_data);
     }
-export function addAnswer(answer, question_id) {
+export function addAnswer(answer, question_id, callback) {
       var form_data = new FormData();
-      //console.log("Adding answer");
-      form_data.append('answer', answer);
       form_data.append('question_id', question_id);
-      //form_data.append('user_id', window.USER_META['id']);
-      postFormData(API.addAnswer, form_data);
+      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('answer', answer);
+      postFormData(API.addAnswer, form_data, form_data => {
+        callback(form_data);
+      });
     }
-export function delAnswer(question_id) {
+export function delAnswer(answer_id) {
       var form_data = new FormData();
-      //console.log("Adding answer");
-      form_data.append('answer', answer);
-      form_data.append('question_id', question_id);
-      //form_data.append('user_id', window.USER_META['id']);
+      form_data.append('answer_id', answer_id);
       postFormData(API.delAnswer, form_data);
     }
+export function upvote(item_id, type) {
+      var form_data = new FormData();
+      form_data.append('item_id', item_id);
+      form_data.append('type', type);
+      postFormData(API.upvote, form_data);
+}
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -172,22 +174,27 @@ export var Question = React.createClass ({
         userVoted: true,
         votes: ++this.state.votes
       });
+      upvote(this.props.id, 'question');
     }
   },
   deleteAnswer: function (id) {
     var currentdata = this.state.answerdata;
     this.setState({
       answerdata: update.deleteAnswer(currentdata, id)
-    });
+    }, delAnswer(id));
   },
   saveAnswer: function (id) {
 
   },
   voteAnswer: function (id) {
     var currentdata = this.state.answerdata;
-    this.setState({
-      answerdata: update.voteAnswer(currentdata, id)
-    });
+    var currentanswer = update.fetchAnswerById(currentdata, id);
+    if (!currentanswer.user_voted) {
+      this.setState({
+        answerdata: update.voteAnswer(currentdata, id)
+      });
+      upvote(id, 'answer');
+    }
   },
   toggleResponseBox: function () {
     if (!this.state.userAnswered) {
@@ -202,30 +209,20 @@ export var Question = React.createClass ({
     }
   },
   submitAnswer: function (answer) {
-    var answerobject = {
-      answer: answer,
-      answerer: window.USER_META['name'],
-      deleted: false,
-      endorsements: [],
-      id: 328938652,
-      question_id: this.props.id,
-      role: window.USER_META['role'],
-      role_desc: "",
-      timestamp: Date.now(),
-      url: "",
-      user_id: window.USER_META['id'],
-      user_voted: false,
-      votes: 0
-    }
-    console.log()
-    var newanswerdata = update.addItem(this.state.answerdata, answerobject);
-    this.setState({
-      answerdata: newanswerdata
-    }, this.setState({
-      answercount: ++this.state.answercount,
-      userAnswered: true,
-      responseBoxIsShown: false
-    }, addAnswer(answer, this.props.id)));
+
+    addAnswer(answer, this.props.id, (payload) => {
+      var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, payload['id'], this.props.id);
+      console.log(this.state.answerdata);
+      var newanswerdata = update.addItem(this.state.answerdata, answerobject);
+      this.setState({
+        answerdata: newanswerdata
+      }, this.setState({
+        answercount: ++this.state.answercount,
+        userAnswered: true,
+        responseBoxIsShown: false
+      }));
+    });
+
   },
   buildAnswerSlug: function (answers) {
     var answersList = [];
@@ -330,13 +327,16 @@ export var SingleAnswer = React.createClass({
   deleteAnswer: function (id) {
     this.setState({
       isDeleted: true
-    });
+    }, delAnswer(id));
   },
   voteAnswer: function (id) {
-    this.setState({
-      votes: ++this.props.votes,
-      userVoted: true
-    });
+    if (!this.state.userVoted) {
+      this.setState({
+        votes: ++this.props.votes,
+        userVoted: true
+      });
+      upvote(id, 'answer');
+    }
   },
   saveAnswer: function (id) {
 

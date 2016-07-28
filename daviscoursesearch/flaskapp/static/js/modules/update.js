@@ -1,9 +1,4 @@
-export function addItem (arr, obj) {
-	if (!arr)
-		arr = [];
-	arr.push(obj);
-	return (arr);
-}
+import * as common from 'common'
 
 export function deleteAnswer (obj, id) {
 	obj.forEach(answer => {
@@ -15,6 +10,13 @@ export function deleteAnswer (obj, id) {
 	return (obj);
 }
 
+export function fetchAnswerById (answers, id) {
+	answers.forEach(answer => {
+		if (answer['id'] === id)
+			return (answer);
+	});
+}
+
 export function voteAnswer (obj, id) {
 	obj.forEach(answer => {
 		if (answer['id'] === id) {
@@ -23,6 +25,61 @@ export function voteAnswer (obj, id) {
 		}
 	});
 	return (obj);
+}
+
+export function constructQuestion (user, response, course, id) {
+	return (
+		{
+			answers: [],
+			asker: user.name,
+			deleted: false,
+			id: id,
+			number: course.number,
+			question: response,
+			role_desc: user.role_desc,
+			subject: course.subject,
+			term_month: course.term_month,
+			term_year: course.term_year,
+			timestamp: common.prettyDateAndTime(),
+			url: "",
+			userAnswered: false,
+			user_id: user.id,
+			user_voted: false,
+			votable: true,
+			votes: 0
+		}
+	)
+}
+
+export function constructAnswer (user, response, course, id, questionid) {
+	return (
+		{
+			answer: response,
+			answerer: user.name,
+			deleted: false,
+			endorsements: [],
+			id: id,
+			question_id: questionid,
+			role: user.role,
+			role_desc: user.role_desc,
+			timestamp: common.prettyDateAndTime(),
+			url: "",
+			user_id: user.id,
+			user_voted: false,
+			votes: 0,
+			major: 'Design'
+		}
+	)
+}
+
+
+
+
+export function addItem (arr, obj) {
+	if (!Array.isArray(arr))
+		arr = [];
+	arr.push(obj);
+	return (arr);
 }
 
 export function removeCoursesFromTerm (terms, ge) {

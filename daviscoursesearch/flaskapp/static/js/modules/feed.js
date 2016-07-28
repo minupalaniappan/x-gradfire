@@ -4,21 +4,8 @@ export var RecentQuestions = React.createClass({
 	render: function () {
 		var recentquestions = [];
 		var data = window.recentQuestions;
-		data.forEach(function (val) {
-			var qProps = {
-		        subject: val['subject'],
-		        number: val['number'],
-		        votes: val['votes'],
-		        timestamp: val['timestamp'],
-		        userAnswered: val['user_answered'],
-		        hasSkip: false,
-		        id: val['id'],
-		        answers: 0,
-		        userid: val['user_id'],
-		        question: val['question'],
-		        url: val['url']
-		    }
-		    recentquestions.push(<common.Question {...qProps} />)
+		data.forEach(question => {
+		    recentquestions.push(<common.Question {...question} />)
 		});
 		return (
 			<div>

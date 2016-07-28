@@ -785,29 +785,12 @@ var QuestionBody = React.createClass({
     })
   },
   sendQuestion: function (response) {
-    common.addQuestion(response);
-    var question = {
-      answers: [],
-      asker: window.USER_META['name'],
-      deleted: false,
-      id: 5389625,
-      number: window.COURSE['number'],
-      question: response,
-      role_desc: "",
-      subject: window.COURSE['subject'],
-      term_month: null,
-      term_year: null,
-      timestamp: Date.now(),
-      url: "",
-      userAnswered: false,
-      user_id: window.USER_META['id'],
-      user_voted: null,
-      votable: true,
-      votes: 0
-    }
-    var questionList = update.addItem(this.state.questiondata, question);
-    this.setState({
-      questiondata: questionList
+    common.addQuestion(response, (payload) => {
+      var question = update.constructQuestion(window.USER_META, response, window.COURSE, payload['id']);
+      var questionList = update.addItem(this.state.questiondata, question);
+      this.setState({
+        questiondata: questionList
+      });
     });
   },
   renderQuestions: function (questions) {
