@@ -784,9 +784,15 @@ var QuestionBody = React.createClass({
       questiondata: this.props.questions
     })
   },
+  deleteQuestion: function (id) {
+    this.setState({
+      questiondata: update.deleteItem(this.state.questiondata, id)
+    }, common.delQuestion(id));
+  },
   sendQuestion: function (response) {
     common.addQuestion(response, (payload) => {
-      var question = update.constructQuestion(window.USER_META, response, window.COURSE, payload['id']);
+      var jsnpayload = JSON.parse(payload)
+      var question = update.constructQuestion(window.USER_META, response, window.COURSE, jsnpayload['question_id']);
       var questionList = update.addItem(this.state.questiondata, question);
       this.setState({
         questiondata: questionList
@@ -796,7 +802,8 @@ var QuestionBody = React.createClass({
   renderQuestions: function (questions) {
     questionElems = [];
     questions.forEach(question => {
-      question.hasSkip = false
+      question.hasSkip = false;
+      question.deleteQuestion = this.deleteQuestion;
       questionElems.push(<common.Question key={common.createReactRootIndex()} {...question}/>)
     });
     return (questionElems);

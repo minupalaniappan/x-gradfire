@@ -118,31 +118,17 @@ export var SideBar = React.createClass({
 export var ContentList = React.createClass({
  	renderAllContent: function (data) {
 		var elems = [];
-		data.forEach(function (module) {
-			var props;
-			var id = module['type']+module['id'];
-			switch(module['type']) {
+		data.forEach(item => {
+			var id = item['type']+item['id'];
+			switch(item['type']) {
 				case 'question':
-					props = {
-						subject: module['subject'],
-				        number: module['number'],
-				        votes: module['votes'],
-				        timestamp: module['timestamp'],
-				        userAnswered: module['user_answered'],
-				        hasSkip: true,
-				        id: module['id'],
-				        answers: 0,
-				        count: null,
-				        userid: module['user_id'],
-				        question: module['question'],
-				        type: module['type'],
-				        url: module['url']
-					}
-					elems.push(<common.Question {...props}/>);
+					item.id = id;
+					item.answers = [];
+					elems.push(<common.Question {...item}/>);
 					break;
 				case 'answer':
-					console.log(module);
-					elems.push(<common.SingleAnswer answer={module}/>);
+					item.id = id;
+					elems.push(<common.SingleAnswer answer={item}/>);
 					break;
 				default:
 					break;
@@ -162,7 +148,6 @@ export var ContentList = React.createClass({
 				break;
 			case 'myquestions':
 				elems = elems.filter (elem => window.USER_META['id'] === elem.props.userid && elem.props.type === 'question');
-				console.log(elems);
 				break;
 			case 'savedquestions':
 				elems = elems.filter (elem => elem.props.type === 'question');

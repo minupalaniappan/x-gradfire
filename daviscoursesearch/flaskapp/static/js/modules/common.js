@@ -156,15 +156,9 @@ export var Question = React.createClass ({
       isSkipped: false,
       responseBoxIsShown: false,
       answerdata: this.props.answers,
-      replyBtnClasses: 'btn btn-primary btn-reply',
       answercount: this.props.answers.length
     })
 
-  },
-  deleteQuestion: function () {
-    this.setState({
-      isDeleted: true
-    }, delQuestion(this.props.id));
   },
   skipQuestion: function () {
   },
@@ -180,7 +174,9 @@ export var Question = React.createClass ({
   deleteAnswer: function (id) {
     var currentdata = this.state.answerdata;
     this.setState({
-      answerdata: update.deleteAnswer(currentdata, id)
+      answerdata: update.deleteItem(currentdata, id),
+      answercount: --this.state.answercount,
+      userAnswered: false
     }, delAnswer(id));
   },
   saveAnswer: function (id) {
@@ -198,21 +194,15 @@ export var Question = React.createClass ({
   },
   toggleResponseBox: function () {
     if (!this.state.userAnswered) {
-      if(this.state.responseBoxIsShown) {
-        this.setState({replyBtnClasses: "btn btn-primary btn-reply"});
-      } else {
-        this.setState({replyBtnClasses: "btn btn-primary btn-reply open"});
-      }
       this.setState({
         responseBoxIsShown: !this.state.responseBoxIsShown,
       });
     }
   },
   submitAnswer: function (answer) {
-
     addAnswer(answer, this.props.id, (payload) => {
-      var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, payload['id'], this.props.id);
-      console.log(this.state.answerdata);
+      var jsnpayload = JSON.parse(payload)
+      var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
       var newanswerdata = update.addItem(this.state.answerdata, answerobject);
       this.setState({
         answerdata: newanswerdata
@@ -243,7 +233,7 @@ export var Question = React.createClass ({
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var skipText = update.mapElementTextToState('isSkipped', this.state.isSkipped);
 
-    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion, answers, questionAnswers, body;
+    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion, answers, questionAnswers;
 
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
@@ -252,8 +242,8 @@ export var Question = React.createClass ({
     }
 
     if (this.props.user_id === window.USER_META['id'])
-      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.deleteQuestion}>Delete</button>);
-    replyQuestion = (<button className={this.state.replyBtnClasses} type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
+    replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
@@ -283,7 +273,24 @@ export var Question = React.createClass ({
         </div>
       )
     return (
-      <div>{ body }</div>
+      <div className="question">
+        <div className="question-notes">
+          <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+          <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
+          <span className="answer-count">{this.state.answercount} Answers</span>
+        </div>
+        <div className="question-title"><span>{this.props.question}</span></div>
+        <div className="question-actions">
+          { replyQuestion }
+          { voteQuestion }
+          { saveQuestion }
+          { skipQuestion }
+          { deleteQuestion }
+        </div>
+        { responseBox }
+        { questionAnswers }
+      </div>
     )
   }
 });

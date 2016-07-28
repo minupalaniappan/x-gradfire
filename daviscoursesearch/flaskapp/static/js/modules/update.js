@@ -1,14 +1,15 @@
 import * as common from 'common'
 
-export function deleteAnswer (obj, id) {
-	obj.forEach(answer => {
-		if (answer['id'] === id) {
-			answer['deleted'] = true;
-			obj.splice(obj.indexOf(answer), 1);
+export function deleteItem (items, id) {
+	items.forEach(item => {
+		if (item['id'] === id) {
+			item['deleted'] = true;
+			items.splice(items.indexOf(item), 1);
 		}
 	});
-	return (obj);
+	return (items);
 }
+
 
 export function fetchAnswerById (answers, id) {
 	answers.forEach(answer => {
@@ -26,6 +27,7 @@ export function voteAnswer (obj, id) {
 	});
 	return (obj);
 }
+
 
 export function constructQuestion (user, response, course, id) {
 	return (
