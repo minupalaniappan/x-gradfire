@@ -255,8 +255,10 @@ export var Question = React.createClass ({
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.deleteQuestion}>Delete</button>);
     replyQuestion = (<button className={this.state.replyBtnClasses} type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
-    skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
-    voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
+    if (this.props.hasSkip)
+      skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
+    if (this.props.votable && this.props.user_id !== window.USER_META['id'])
+      voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
     if (this.state.responseBoxIsShown)
       responseBox = (<Response sendResponse={this.submitAnswer} />);
     if (!this.state.isDeleted)

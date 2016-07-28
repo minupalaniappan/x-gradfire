@@ -796,8 +796,8 @@ var QuestionBody = React.createClass({
   renderQuestions: function (questions) {
     questionElems = [];
     questions.forEach(question => {
-      var props = unpacker.unpackQuestion(question);
-      questionElems.push(<common.Question key={common.createReactRootIndex()} {...props}/>)
+      question.hasSkip = false
+      questionElems.push(<common.Question key={common.createReactRootIndex()} {...question}/>)
     });
     return (questionElems);
   },
