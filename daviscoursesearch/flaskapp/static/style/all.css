@@ -2003,4 +2003,15 @@ modal
 #page_feed .feed-right {
   width: 35%; }
 
+#page_question .main-inner-col:first-child,
+#page_answer .main-inner-col:first-child {
+  width: 70%; }
+#page_question .question .question-title span,
+#page_answer .question .question-title span {
+  color: #333333;
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 5px 0; }
+
 /*# sourceMappingURL=all.css.map */
