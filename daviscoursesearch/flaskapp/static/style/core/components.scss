@@ -515,7 +515,7 @@ questions & answers
         }
 
         .btn-delete {
-            color: $light-gray;
+            color: $red;
         }
     }
 
@@ -601,9 +601,10 @@ questions & answers
 } // end .answer
 
 .question-answers {
+    background: #f5f5f5;
     border-top: 1px solid $super-light-gray;
     margin-top: 20px;
-    padding: 25px 0px 0px 35px;
+    padding: 30px;
 
     .answer {
         border-bottom: 1px solid $super-light-gray;
@@ -616,7 +617,11 @@ questions & answers
             padding-bottom: 0px;
         }
     }
-}
+
+    .question-actions .btn:first-child.btn-link {
+        padding-left: 0px;
+    }
+} // end .question-answers
 
 /*
 modal
