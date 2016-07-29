@@ -1,102 +1,74 @@
 import * as common from 'common'
+import * as update from 'update'
 
-var FilterableScheduleTable = React.createClass({
-  getInitialState: function() {
-    return {
-      quarterSelection: this.props.year + '' + this.props.term,
-      quarterText: this.props.currTerm,
-      year: this.props.year,
-      term: this.props.term,
-    };
+var ScheduleBody = React.createClass({
+  getInitialState: function () {
+    var initialTerm = this.props.terms[0]['terms'][0];
+    return ({
+      termdata: update.fetchTerm(initialTerm['key'], this.props.terms[0]['schedule']),
+      term: initialTerm['key'],
+      prettyQuarter: initialTerm['value']
+    })
   },
-  handleUserInput: function(quarterSelection, quarterText, year, term) {
+  changeTerm: function (event) {
+    var newTerm = update.fetchTerm(event.target.value, this.props.terms[0]['schedule']);
     this.setState({
-      quarterSelection: quarterSelection,
-      quarterText: quarterText,
-      year: year,
-      term: term
-    });
+      termdata: newTerm,
+      term: event.target.value,
+      prettyQuarter: event.target[event.target.selectedIndex].text
+    })
   },
-  render: function() {
-    terms = [];
-    var barKey = common.createReactRootIndex();
-    var allTerms = this.props.schedule;
-    var qSelection = this.state.quarterSelection;
-    var qText = this.state.quarterText;
-    var filterBarProps = {
-      quarters: this.props.quarters,
-      quarterSelection: qSelection,
-      quarterText: qText,
-      onUserInput: this.handleUserInput
-    }
-    var linkProps = {
-      year: this.state.year,
-      term: this.state.term
-    }
-    allTerms.forEach(function (term) {
-      var termProps = {
-        term: term['term'],
-        days: term['days'],
-        quarterSelection: qSelection
-      }
-      terms.push(<Term key={term['term']} {...termProps}/>);
+  getTerms: function (terms) {
+    var termarr = [];
+    terms.forEach(term => {
+      termarr.push((<option value = {term['key']}>{term['value']}</option>));
     });
+    return (termarr);
+  },
+  deleteCourse: function (props) {
+    console.log(props);
+  },
+  render: function () {
+    var rows = this.getTerms(this.props.terms[0]['terms']);
+    var term = (<Term termdata = {this.state.termdata} deleteCourse={this.deleteCourse}/>);
     return (
       <div>
         <section className="page-header">
             <h3 className="page-title">My Schedule</h3>
-            <FilterBar key={barKey} {...filterBarProps} />
-            <DownloadButton {...linkProps} />
+            <div className="dropdown-wrapper">
+              <form className="dropdown-select">
+                <div className="dropdown-select-text dropdown-small">
+                    <span className="dropdown-select-value">
+                      {this.state.prettyQuarter}
+                    </span>
+                    <i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                </div>
+                <select onChange={this.changeTerm} value = {this.state.term}>
+                    {rows}
+                </select>
+              </form>
+            </div>
+            <div className="download-schedule">
+                <a className="btn btn-primary" href={'/api/schedule_ics/' + this.state.year + '/' + this.state.term}>Download Schedule</a>
+            </div>
         </section>
-        {terms}
+        { term }
       </div>
-    );
-   }
- });
 
- /*
-   The term represents all the days that are included in the term.
- */
+    );
+  }
+});
 
 var Term = React.createClass({
-  delTheCourse: function (elem) {
-    //we will delete all meetings under that type of class
-    common.delCourse(elem.id);
-    var dayRefs = this.refs;
-    for (var day in dayRefs) {
-      var meetings = dayRefs[day]['props']['meetings'];
-      meetings.forEach(function(val) {
-        var meeting = val;
-        var reactref = dayRefs[day]['refs'][parseInt(meeting['id'])];
-        if (elem['className'] === meeting['courseName'])
-          reactref.setState({ isDeleted: true });
-      });
-    }
-  },
   render: function () {
-    let displayNone = {
-      display: 'none'
-    };
-    let displayBlock = {
-      display: 'block'
-    };
-    var termdata = this.props.days;
-    var term = this.props.term;
-    // Construct each day included in the term
     var days = [];
-    var deletefunc = this.delTheCourse;
-    termdata.forEach(function (obj) {
-      var dayProps = {
-        day: obj['day'],
-        meetings: obj['meetings'],
-        term: term,
-        termScopeDelete: deletefunc
-      }
-      days.push(<Day key={obj['key']} ref={obj['day']} {...dayProps} />);
+    var daysdata = this.props.termdata;
+    daysdata.forEach(day => {
+        day.deleteCourse = this.props.deleteCourse;
+        days.push(<Day {...day}/>);
     });
     return (
-      //If we want to show this term, we show it.
-      <div className="schedule" style={!(this.props.term===this.props.quarterSelection) ? displayNone : displayBlock}>
+      <div className="schedule">
         { days }
       </div>
     )
@@ -104,28 +76,13 @@ var Term = React.createClass({
 });
 
 var Day = React.createClass({
-  /* The day includes all Meetings for that day. This is the second
-  level of the tree */
   render: function () {
     var meetingsdata = this.props.meetings;
     var meetings = [];
-    var term = this.props.term;
-    //var id = this.props.id;
-    var deleteFunc = this.props.termScopeDelete;
-    meetingsdata.forEach(function(obj) {
-      var meetingProps = {
-        className: obj['courseName'],
-        session: obj['session'],
-        classroom: obj['classroom'],
-        time: obj['time'],
-        term: term,
-        id: obj['id'],
-        deleteCourse: deleteFunc
-      }
-      // construct each meeting with the props given above
-      meetings.push(<Meeting key={obj['key']} ref = {obj['id']} {...meetingProps} />);
+    meetingsdata.forEach(meeting => {
+      meeting.deleteCourse = this.props.deleteCourse;
+      meetings.push(<Meeting {...meeting} />);
     });
-    // return the day and all the course children underneath it
     return (
       <div className="day">
         <h4>{this.props.day}</h4>
@@ -138,114 +95,20 @@ var Day = React.createClass({
 });
 
 var Meeting = React.createClass({
-  /* lowest level of the schedule chain.
-  Here we include the meta data for each meeting */
-  getInitialState: function() {
-    return ({
-      isDeleted: false //currently not deleted
-    });
-  },
-  render: function() {
-    let displayNone = {
-      display: 'none'
-    };
-    let displayBlock = {
-      display: 'block'
-    };
-    // construct the course
+  render: function () {
     return (
-      <li className="course" style={(this.state.isDeleted) ? displayNone : displayBlock}>
-        <span className="course-title"><a href="#">{this.props.className}</a></span>
+      <li className="course">
+        <span className="course-title"><a href="#">{this.props.courseName}</a></span>
         <span className="course-type">{this.props.session}</span>
         <span className="course-location">{this.props.classroom}</span>
         <span className="course-time">{this.props.time}</span>
-        <span className="course-remove" onClick={() => this.props.deleteCourse(this.props)}><i className="fa fa-close"></i></span>
+        <span className="course-remove" onClick={this.props.deleteCourse.bind(null, this.props)}><i className="fa fa-close"></i></span>
       </li>
-
-    );
+    )
   }
 });
-
-var FilterDropOverlay = React.createClass({
-  render: function() {
-    return (
-      <div className="dropdown-select-text dropdown-small">
-          <span className="dropdown-select-value">
-            {this.props.quarterText}
-          </span>
-          <i className="dropdown-select-arrow fa fa-chevron-down"></i>
-      </div>
-    );
-  }
-});
-
-var FilterBar = React.createClass({
-  handleChange: function(e) {
-    var qText = this.refs.quarterSelectInput[this.refs.quarterSelectInput.selectedIndex].text;
-    var year = this.refs.quarterSelectInput.value.substring(0,4);
-    var term = this.refs.quarterSelectInput.value.substring(4,6);
-    this.props.onUserInput(
-      this.refs.quarterSelectInput.value, qText, year, term
-    );
-    this.props.quarterText = qText;
-  },
-  render: function() {
-    var rows = [];
-    var lastCategory = null;
-    this.props.quarters.forEach(function(quarter) {
-      rows.push(<option key={quarter.key} value={quarter.key}>{quarter.value}</option>);
-    }.bind(this));
-    var overlayProps = {
-      quarterText: this.props.quarterText
-    }
-    return (
-      <div className="dropdown-wrapper">
-        <form className="dropdown-select">
-          <FilterDropOverlay {...overlayProps} />
-          <select
-            defaultValue={this.props.quarterSelection}
-            ref="quarterSelectInput"
-            onChange={this.handleChange}>
-              {rows}
-          </select>
-        </form>
-      </div>
-     );
-   }
- });
-
-var DownloadButton = React.createClass({
- render: function() {
-   var href = '/api/schedule_ics/' + this.props.year + '/' + this.props.term;
-   return(
-     <div className="download-schedule">
-         <a className="btn btn-primary"
-         href={'/api/schedule_ics/' + this.props.year + '/' + this.props.term}>Download Schedule</a>
-     </div>
-   );
- }
-});
-/**** END OF REACT CODE ****/
-
-var loadMeetings = function () {
-  var year = window.TERM[0];
-  var term = window.TERM[1];
-  var key = window.ADDED_COURSES_BY_TERM[0]['key'];
-  var terms = window.ADDED_COURSES_BY_TERM[0]['terms'];
-  var scheduleBlock = window.ADDED_COURSES_BY_TERM[0]['schedule'];
-  var currTerm = window.PRETTY_SESSION_BY_MONTH[term] + ' ' + year;
-  var termProps = {
-    year: year,
-    term: term,
-    schedule: scheduleBlock,
-    quarters: terms,
-    currTerm: currTerm
-  }
-  ReactDOM.render(
-    <FilterableScheduleTable key={key} {...termProps}/>,
-    document.getElementsByClassName("term-schedule")[0]);
-}
 
 export var _init = function() {
-  loadMeetings();
+  var dupeData = JSON.parse(JSON.stringify(window.ADDED_COURSES_BY_TERM));
+  ReactDOM.render(<ScheduleBody terms={dupeData}/>, document.getElementsByClassName("term-schedule")[0]);
 }

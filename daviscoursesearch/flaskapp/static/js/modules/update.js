@@ -135,3 +135,15 @@ export function mapElementTextToState (type, state, state2) {
         break;
     }
 }
+
+export function fetchTerm (key, terms) {
+	var termToReturn;
+	terms.forEach(term => {
+		if (key == term['term']) {
+			termToReturn = term['days'];
+		}
+	});
+
+	return (termToReturn);
+}
+
