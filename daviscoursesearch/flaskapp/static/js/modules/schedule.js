@@ -26,7 +26,7 @@ var ScheduleBody = React.createClass({
     return (termarr);
   },
   deleteCourse: function (props) {
-    common.delCourse(parseInt(props.id));
+    common.delCourse(parseInt(props.courseid));
     this.setState({
       termdata: update.deleteMeeting(props.id, this.state.termdata)
     });
@@ -114,6 +114,8 @@ var Meeting = React.createClass({
 });
 
 export var _init = function() {
-  var dupeData = JSON.parse(JSON.stringify(window.ADDED_COURSES_BY_TERM));
-  ReactDOM.render(<ScheduleBody terms={dupeData}/>, document.getElementsByClassName("term-schedule")[0]);
+  if (window.ADDED_COURSES.length) {
+    var dupeData = JSON.parse(JSON.stringify(window.ADDED_COURSES_BY_TERM));
+    ReactDOM.render(<ScheduleBody terms={dupeData}/>, document.getElementsByClassName("term-schedule")[0]);
+  }
 }

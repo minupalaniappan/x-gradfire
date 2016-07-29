@@ -42,6 +42,7 @@ def filter_sections(sections_without_tuple_key):
                 sortBy = meets['start_time_minutes']
                 for day in meets['days']:
                     days[day].append({ 'courseName' : name ,
+                                       'courseid' : course['id'],
                                        'sortBy' : sortBy,
                                        'session' : session,
                                        'classroom' : classroom,
