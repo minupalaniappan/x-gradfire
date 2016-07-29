@@ -141,9 +141,24 @@ export function fetchTerm (key, terms) {
 	terms.forEach(term => {
 		if (key == term['term']) {
 			termToReturn = term['days'];
+			termToReturn.forEach(day => {
+				if (!day['meetings'].length)
+					termToReturn.splice(termToReturn.indexOf(day), 1);
+			})
 		}
 	});
-
 	return (termToReturn);
+}
+
+export function deleteMeeting (crn, term) {
+	term.forEach(day => {
+		var meetings = day['meetings'];
+		meetings.forEach(meeting => {
+			if (crn === meeting['id'])
+				meetings.splice(meetings.indexOf(meeting), 1);
+		});
+		if (!meetings.length)
+			term.splice(term.indexOf(day), 1);
+	});
 }
 

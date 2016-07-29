@@ -26,11 +26,16 @@ var ScheduleBody = React.createClass({
     return (termarr);
   },
   deleteCourse: function (props) {
-    console.log(props);
+    common.delCourse(parseInt(props.id));
+    this.setState({
+      termdata: update.deleteMeeting(props.id, this.state.termdata)
+    });
   },
   render: function () {
     var rows = this.getTerms(this.props.terms[0]['terms']);
-    var term = (<Term termdata = {this.state.termdata} deleteCourse={this.deleteCourse}/>);
+    var term;
+    if (this.state.termdata)
+      term = (<Term termdata = {this.state.termdata} deleteCourse={this.deleteCourse}/>);
     return (
       <div>
         <section className="page-header">
