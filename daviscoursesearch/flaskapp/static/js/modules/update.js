@@ -162,3 +162,28 @@ export function deleteMeeting (crn, term) {
 	});
 }
 
+export function filterSections (sections, name) {
+	sections.forEach(section => {
+		if (name !== section['instructor'])
+			sections.splice(sections.indexOf(section), 1);
+	});
+}
+
+export function sortSections (sections, sortby) {
+	sections = _.sortBy(sections, section => {
+		switch (sortby) {
+			case 'seats':
+				return (section['total_available_seats']);
+				break;
+			case 'crn':
+				return (parseInt(section['crn']));
+				break;
+			default:
+				break;
+		}
+	});
+}
+
+
+
+

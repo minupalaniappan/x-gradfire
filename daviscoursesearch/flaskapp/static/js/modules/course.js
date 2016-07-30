@@ -420,231 +420,101 @@ var showStatsOnGradeChart = function(instructorGradeStats) {
     });
 };
 
-var FilterByTeacher = React.createClass({
-  getInitialState: function () {
-    return ({
-      value: 'All'
-    })
-  },
-  change: function(event){
-    this.setState({value: event.target.value}, this.props.filterByTeacher(event.target.value));
-  },
-  render: function () {
-    var optionsdata = this.props.options;
-    var optionelems = optionsdata.map(function(obj, idx) {
-      return (<option key={common.createReactRootIndex()}>{ obj['name'] }</option>)
-    });
-    return (
-      <div className="filter form-group">
-          <label>Filter by professor</label>
-          <div className="dropdown-wrapper">
-              <div className="dropdown-select">
-                  <div className="dropdown-select-text dropdown-small">
-                      <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
-                  </div>
-                  <select id="teachers" onChange={this.change} value={this.state.value}>
-                      <option value = "All">{"All"}</option>
-                      { optionelems }
-                  </select>
-              </div>
-          </div>
-      </div>
-    )
-  }
-});
-
-var SortBy = React.createClass({
-  getInitialState: function () {
-    return ({
-      value: 'Seats Available'
-    })
-  },
-  change: function(event){
-    this.setState({value: event.target.value}, this.props.sortPreference(event.target.value));
-  },
-  render: function () {
-    return (
-      <div className="filter form-group">
-          <label>Sort</label>
-          <div className="dropdown-wrapper">
-              <div className="dropdown-select">
-                  <div className="dropdown-select-text dropdown-small">
-                      <span className="dropdown-select-value">{this.state.value}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
-                  </div>
-                  <select id="sorts" onChange={this.change} value={this.state.value}>
-                      <option value = "Seats Available">Seats Available</option>
-                      <option value = "Section Number">Section Number</option>
-                  </select>
-              </div>
-          </div>
-      </div>
-    )
-  }
-});
-
 var SectionBody = React.createClass({
-  getInitialState: function() {
-    return {
-      sections: this.props.sections,
-    };
+  getInitialState: function () {
+    return ({
+      sort: 'seats',
+      filter: 'all',
+      add: null
+    });
   },
-  changeToSwap: function () {
-    for (var key in this.refs) {
-      if (this.refs[key].state.action === 'add') {
-        this.refs[key].setState({
-          action: 'swap'
-        });
-      }
-    }
+  renderSections: function () {
+    var sections = JSON.parse(JSON.stringify(this.props.sections));
+    if (this.state.filter !== 'all')
+      update.filterSections(sections, this.state.filter);
+    update.sortSections(sections, this.state.sort);
+
+    var sectionsInReact = [];
+    sections.forEach(section => {
+      if (!this.state.add)
+        section.action = 'add';
+      else if (this.state.add === section['id'])
+        section.action = 'delete';
+      else
+        section.action = 'swap';
+      sectionsInReact.push((<Section key = {section['id']} handleChange = {this.handleButtonClick} {...section} />));
+    });
+
+    return (sectionsInReact);
+
   },
-  changeToAdd: function () {
-    for (var key in this.refs) {
-      this.refs[key].setState({
-        action: 'add'
-      });
-    }
+  fetchTeachers: function () {
+    var teacheroptions = [];
+    window.COURSE['instructors'].forEach(teacher => {
+      teacheroptions.push(<option value = {teacher['name']}>{teacher['name']}</option>);
+    });
   },
-  findDelete: function () {
-    for (var key in this.refs) {
-      if (this.refs[key].state.action === 'delete') {
-        return(this.refs[key]);
-      }
-    }
+  alterFilter: function (event) {
+    this.setState({
+      filter: event.target.value
+    });
   },
-  addCourse: function (obj) {
-    common.addCourse(obj.props.id);
-    obj.setState({action: 'delete'}, this.changeToSwap());
+  alterSort: function (event) {
+    this.setState({
+      sort: event.target.value
+    });
   },
-  delCourse: function (obj) {
-    common.delCourse(obj.props.id);
-    this.changeToAdd();
-  },
-  swapCourse: function (obj) {
-    var toBeDeleted = this.findDelete();
-    toBeDeleted.setState({action: 'swap'}, this.addCourse(obj));
-  },
-  commitAction: function (id) {
-    var obj = this.refs[id];
-    switch(obj.state.action) {
+  handleButtonClick: function (props) {
+    var id = props.id;
+    switch (props.action) {
       case 'add':
-        this.addCourse(obj);
+        common.addCourse(id);
+        this.setState({
+          add: id
+        });
         break;
       case 'delete':
-        this.delCourse(obj);
         break;
       case 'swap':
-        this.swapCourse(obj);
         break;
       default:
         break;
     }
-  },
-  showAll: function() {
-    for (var key in this.refs) {
-      this.refs[key].setState({
-        isShown: true
-      });
-    }
-  },
-  showForThisTeacher: function (teacher) {
-    this.showAll();
-    for (var key in this.refs) {
-      if (this.refs[key].props.instructor !== teacher) {
-        this.refs[key].setState({
-          isShown: false
-        });
-      }
-    }
-  },
-  filterTeacher: function(teacher) {
-    if (teacher === 'All')
-      this.showAll();
-    else
-      this.showForThisTeacher(teacher);
-  },
-  sortPreference: function(pref) {
-    switch (pref) {
-      case 'Seats Available':
-        this.sortBySeatsAvailable();
-        break;
-      case 'Section Number':
-        this.sortBySectionNumber();
-        break;
-      default:
-        break;
-    }
-  },
-  sortBySeatsAvailable: function () {
-    //console.log("sortBySeatsAvailable");
-    var sections = this.state.sections;
-    // Partition sections
-     var sectionsPartitionedBySeatsAvailable = _.partition(sections,
-       function(section) {
-         return section['available_seats'] == 0;
-     });
-     var sectionsWithoutSeatsAvailable = sectionsPartitionedBySeatsAvailable[0];
-     var sectionsWithSeatsAvailable = sectionsPartitionedBySeatsAvailable[1];
-     // Sort
-     sectionsWithSeatsAvailable = _.sortBy(sectionsWithSeatsAvailable,
-       function(section) {
-         return section['available_seats'];
-     });
-     sectionsWithoutSeatsAvailable = _.sortBy(sectionsWithoutSeatsAvailable,
-       function(section) {
-         return section['waitlist_length'];
-     });
-     this.setState({sections :
-       sectionsWithSeatsAvailable.concat(sectionsWithoutSeatsAvailable)
-     });
-  },
-  sortBySectionNumber: function () {
-    //console.log("sortBySectionNumber");
-    var sections = this.state.sections;
-    sections = _.sortBy(sections, function(section) {
-      return section['section'];
-    });
-    this.setState({ sections : sections });
   },
   render: function () {
-    var subject = this.props.subject;
-    var number = this.props.number;
-    var term = this.props.term_month;
-    var year = this.props.term_year;
-    var sectionsList = [];
-    var filterprops = {
-      options: this.props.instructors,
-      filterByTeacher: this.filterTeacher
-    }
-    var sortprops = {
-      sortPreference: this.sortPreference
-    }
-    var filterBy = <FilterByTeacher key={common.createReactRootIndex()} {...filterprops}/>
-    var sort = <SortBy {...sortprops}/>
-    var handler = this.commitAction;
-    this.state.sections.forEach(function(course) {
-      var sectionprops = {
-        section: course.section,
-        instructor: course.instructor,
-        availableseats: course.available_seats,
-        totalseats: course.max_enrollment,
-        waitlist: course.waitlist_length,
-        crn: course.crn,
-        meetings: course.meetings_sorted_time,
-        onAction: handler,
-        id: course.id,
-        subject: subject,
-        number: number,
-        term: term,
-        year: year
-      }
-      sectionsList.push(<Section key={common.createReactRootIndex()} ref = {course.id} {...sectionprops} />)
-    });
-
+    var teachers = this.fetchTeachers();
+    var sectionsList = this.renderSections();
     return (
       <div>
         <div className = "filters">
-          { filterBy }
-          { sort }
+          <div className="filter form-group">
+              <label>Filter by professor</label>
+              <div className="dropdown-wrapper">
+                  <div className="dropdown-select">
+                      <div className="dropdown-select-text dropdown-small">
+                          <span className="dropdown-select-value">{this.state.filter}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                      </div>
+                      <select id="teachers" onChange={this.alterFilter} value={this.state.filter}>
+                          <option value = "All">{"All"}</option>
+                          { teachers }
+                      </select>
+                  </div>
+              </div>
+          </div>
+          <div className="filter form-group">
+              <label>Sort</label>
+              <div className="dropdown-wrapper">
+                  <div className="dropdown-select">
+                      <div className="dropdown-select-text dropdown-small">
+                          <span className="dropdown-select-value">{this.state.sort}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
+                      </div>
+                      <select id="sorts" onChange={this.alterSort} value={this.state.sort}>
+                          <option value = "seats">Seats Available</option>
+                          <option value = "crn">Section Number</option>
+                      </select>
+                  </div>
+              </div>
+          </div>
         </div>
         <div id = "sectionList">
           { sectionsList }
@@ -655,64 +525,28 @@ var SectionBody = React.createClass({
 });
 
 var Section = React.createClass({
-  determineState: function (props) {
-    if (!window.ADDED_COURSES.length)
-      return ("add");
-    var termCourses = window.ADDED_COURSES.filter(function (val) {
-      return ((props.term === val[0][1] && props.year === val[0][0]));
+  buildMeetings: function () {
+    var meetings = [];
+    this.props.meetings.forEach(meeting => {
+      meetings.push(<SectionMeetings {...meeting} />);
     });
-    if (!termCourses.length)
-      return ("add");
-    var courseWithSameSubjectAndNumber = termCourses[0][1].filter(function (val) {
-      return ((props.subject === val['subject'] && props.number === val['number']))
-    });
-    if (!courseWithSameSubjectAndNumber.length)
-      return ("add");
-    else if (props.id === courseWithSameSubjectAndNumber[0]['id'])
-      return ("delete");
-    return ("swap");
-  },
-  getInitialState: function () {
-    return({
-      action: this.determineState(this.props),
-      isShown: true
-    })
-  },
-  handleChange: function() {
-    var id = this.props.id;
-    this.props.onAction(id);
+
+    return (meetings);
   },
   render: function () {
-    let displayNone = {
-      display: 'none'
-    }
-    let displayBlock = {
-      display: 'block'
-    }
-    var meetings = this.props.meetings;
-    var meetingElems = meetings.map(function(obj, idx) {
-      var props = {
-        type: obj['prettyType'],
-        location: obj['location'],
-        start: obj['start_time'],
-        end: obj['end_time'],
-        days: obj['days']
-      }
-      // construct each meeting with the props given above
-      return (<SectionMeetings key={common.createReactRootIndex()} {...props} />);
-    });
+    var meetingElems = this.buildMeetings();
     return (
-      <div className="course-section" style={(!this.state.isShown) ? displayNone : displayBlock}>
+      <div className="course-section">
         <div className="course-section-inner metaData">
             <h4 className="courseNum">{ this.props.section }</h4>
             <div className="section-info tableMeta">
                 <span className="instructor">Instructor: <strong>{ this.props.instructor }</strong></span><span className="dot"></span>
-                <span className="seats">Seats: <strong>{ this.props.availableseats } of { this.props.totalseats }</strong></span><span className="dot"></span>
-                <span className="waitlist">Waitlist: <strong>{ this.props.waitlist }</strong></span><span className="dot"></span>
+                <span className="seats">Seats: <strong>{ this.props.available_seats } of { this.props.max_enrollment }</strong></span><span className="dot"></span>
+                <span className="waitlist">Waitlist: <strong>{ this.props.total_waitlist_length }</strong></span><span className="dot"></span>
                 <span className="crn">CRN: <strong>{ this.props.crn }</strong></span>
             </div>
         </div>
-        <button className="btn btn-small btn-dark-blue action" onClick={this.handleChange}>{this.state.action}</button>
+        <button className="btn btn-small btn-dark-blue action" onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
         <div className="meeting-types meetingWrapper">
           { meetingElems }
         </div>
@@ -728,13 +562,14 @@ var SectionMeetings = React.createClass({
         <h5 className="type">{ this.props.type }</h5>
         <p className="location">{ this.props.location }</p>
         <div className="timeAndDay">
-          <p className="timeSpan">{ this.props.start } to { this.props.end }</p>
+          <p className="timeSpan">{ this.props.start_time } to { this.props.end_time }</p>
           <p className="days">{ this.props.days }</p>
         </div>
       </div>
     )
   }
 });
+
 
 var QuestionPrompt = React.createClass({
   getInitialState: function () {
@@ -847,6 +682,8 @@ export var _init = function() {
     year: year,
     instructors:instructors
   }
-  ReactDOM.render(<SectionBody key={common.createReactRootIndex()} {...modalProps} />, document.getElementsByClassName("modal-body")[0]);
+
+  var sections = JSON.parse(JSON.stringify(window.COURSE['sections']));
+  ReactDOM.render(<SectionBody key={common.createReactRootIndex()} sections = {sections} />, document.getElementsByClassName("modal-body")[0]);
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
 };
