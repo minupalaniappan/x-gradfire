@@ -468,7 +468,7 @@ var SectionBody = React.createClass({
     var id = props.id;
     switch (props.action) {
       case 'add':
-        common.addCourse(id);
+        common.addCourse(id, "");
         this.setState({
           add: id
         });
