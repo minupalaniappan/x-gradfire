@@ -432,7 +432,7 @@ var SectionBody = React.createClass({
     var sections = JSON.parse(JSON.stringify(this.props.sections));
     if (this.state.filter !== 'all')
       update.filterSections(sections, this.state.filter);
-    update.sortSections(sections, this.state.sort);
+    sections = update.sortSections(sections, this.state.sort);
 
     var sectionsInReact = [];
     sections.forEach(section => {
@@ -453,6 +453,8 @@ var SectionBody = React.createClass({
     window.COURSE['instructors'].forEach(teacher => {
       teacheroptions.push(<option value = {teacher['name']}>{teacher['name']}</option>);
     });
+
+    return (teacheroptions);
   },
   alterFilter: function (event) {
     this.setState({
@@ -495,7 +497,7 @@ var SectionBody = React.createClass({
                           <span className="dropdown-select-value">{this.state.filter}</span><i className="dropdown-select-arrow fa fa-chevron-down"></i>
                       </div>
                       <select id="teachers" onChange={this.alterFilter} value={this.state.filter}>
-                          <option value = "All">{"All"}</option>
+                          <option value = "all">{"All"}</option>
                           { teachers }
                       </select>
                   </div>

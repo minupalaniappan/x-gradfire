@@ -170,10 +170,11 @@ export function filterSections (sections, name) {
 }
 
 export function sortSections (sections, sortby) {
+	var temp = [2, 3, 5, 6];
 	sections = _.sortBy(sections, section => {
 		switch (sortby) {
 			case 'seats':
-				return (section['total_available_seats']);
+				return (section['available_seats']);
 				break;
 			case 'crn':
 				return (parseInt(section['crn']));
@@ -182,6 +183,8 @@ export function sortSections (sections, sortby) {
 				break;
 		}
 	});
+
+	return (sections);
 }
 
 
