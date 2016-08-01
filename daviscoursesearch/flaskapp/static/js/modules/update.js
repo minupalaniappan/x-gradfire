@@ -170,7 +170,6 @@ export function filterSections (sections, name) {
 }
 
 export function sortSections (sections, sortby) {
-	var temp = [2, 3, 5, 6];
 	sections = _.sortBy(sections, section => {
 		switch (sortby) {
 			case 'seats':
@@ -187,6 +186,47 @@ export function sortSections (sections, sortby) {
 	return (sections);
 }
 
+
+export function filterQA (content, filterby) {
+	switch(filterby) {
+		case 'myquestions':
+			content = content.filter(item => {
+				return (item['type'] === 'question' && item['user_id'] === window.USER_META['id']);
+			});
+			break;
+		case 'myanswers':
+			content = content.filter(item => {
+				return (item['type'] === 'answer' && item['user_id'] === window.USER_META['id']);
+			});
+			break;
+		case 'saved':
+			break;
+		default:
+			break;
+	}
+
+	return (content);
+}
+
+export function sortQA (content, filterby) {
+	content = _.sortBy(content, item => {
+		switch (filterby) {
+			case 'recent':
+				return (item['timestamp']);
+				break;
+			case 'votes':
+				return (item['votes']);
+				break;
+			case 'answers':
+				return (item['id']);
+				break;
+			default:
+				break;
+		}
+	});
+
+	return (content);
+}
 
 
 
