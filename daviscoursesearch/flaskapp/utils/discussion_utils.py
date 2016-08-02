@@ -86,7 +86,7 @@ def _subjectNumberPairsForCourses(courses):
  return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
 
 def questionsAskedByUser(user_id):
-    q = """select row_to_json(question_row) as questions FROM (select q.*, sum(vote) votes
+    q = """select row_to_json(question_row) as questions FROM (select q.*, sum(vote) votes, true is_owner
             FROM course_questions AS q
             LEFT JOIN course_votes votes on votes.question_id = q.id
             WHERE q.user_id = %s
@@ -98,7 +98,6 @@ def questionsAskedByUser(user_id):
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
     questions = [add_url_to_question(question) for question in questions]
-
     return questions
 
 def answersGivenByUser(user_id):
@@ -112,7 +111,8 @@ def answersGivenByUser(user_id):
                 q.question question,
                 q.subject subject,
                 q.number number,
-                sum(vote) votes
+                coalesce(sum(vote), 0) votes,
+                true is_owner
             from course_answers a
             join students on students.id = a.user_id
             join course_votes votes on votes.answer_id = a.id
@@ -133,13 +133,21 @@ def answersGivenByUser(user_id):
 
     return answers
 
+def add_answer_count(question):
+    question['answer_count'] = len(question['answers'])
+
+    return question
+
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
     q = """select row_to_json(question_and_answers) as questions from
         (select q.*, sum(vote) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
+        (%s = q.user_id) is_owner,
         (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
-            array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements, sum(vote) votes
+            array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
+            sum(vote) votes,
+            (a.user_id = %s) is_owner
             from course_answers a
             join students on students.id = a.user_id
             left join course_votes votes on votes.answer_id = a.id
@@ -156,14 +164,15 @@ def questions_and_answers_for_courses(courses, user_id):
 
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
     cur = db_conn.cursor()
-    cur.execute(q, (user_id, user_id, subjectNumberPairs))
+    cur.execute(q, (user_id, user_id, user_id, user_id, subjectNumberPairs))
 
     questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
     questions = [escape_user_content(question) for question in questions]
     questions = [add_user_answered(question, user_id) for question in questions]
     questions = [add_url_to_question(question) for question in questions]
+    questions = map(add_answer_count, questions)
 
-    return questions
+    return list(questions)
 
 def answers_for_courses(courses, user_id):
     q = """select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
@@ -175,7 +184,8 @@ def answers_for_courses(courses, user_id):
                 sum(vote) votes,
                 q.question question,
                 q.subject subject,
-                q.number number
+                q.number number,
+                (a.user_id = %s) is_owner
             from course_answers a
             join students on students.id = a.user_id
             join course_votes votes on votes.answer_id = a.id
@@ -187,7 +197,7 @@ def answers_for_courses(courses, user_id):
             ORDER BY students.role = 'student', sum(vote)) as ans"""
     cur = db_conn.cursor()
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
-    cur.execute(q, (user_id, subjectNumberPairs))
+    cur.execute(q, (user_id, user_id, subjectNumberPairs))
 
     return cur.fetchone()[0]
 

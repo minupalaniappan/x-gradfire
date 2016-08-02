@@ -201,8 +201,7 @@ def verify_login(email, password):
 from .course_utils import get_courses, course_query, add_enrollment_aggregates,  sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 
 def added_courses_for_student(user_id):
-  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),),
-      where_conditions=[('courses.term_year >= %s', const.CURRENT_TERM[0]), ('courses.term_month >= %s', const.CURRENT_TERM[1])])
+  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),))
 
   query = query.merge(meetings_course_query())
   add_enrollment_aggregates(query)
