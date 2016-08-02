@@ -1,5 +1,4 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
-import * as unpacker from 'unpacker'
 import * as update from 'update'
 
 var sassVariables;
@@ -217,12 +216,11 @@ export var Question = React.createClass ({
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {
-      var props = unpacker.unpackAnswer(answer);
-      props.deleteAnswer = this.deleteAnswer;
-      props.saveAnswer = this.saveAnswer;
-      props.voteAnswer = this.voteAnswer;
-      props.voteText = update.mapElementTextToState('userVoted', answer.userVoted);
-      answersList.push(<Answer key = {this.props.id} {...props} />);
+      answer.deleteAnswer = this.deleteAnswer;
+      answer.saveAnswer = this.saveAnswer;
+      answer.voteAnswer = this.voteAnswer;
+      answer.voteText = update.mapElementTextToState('userVoted', answer.userVoted);
+      answersList.push(<Answer key = {this.props.id} {...answer} />);
     });
 
     return (answersList);
