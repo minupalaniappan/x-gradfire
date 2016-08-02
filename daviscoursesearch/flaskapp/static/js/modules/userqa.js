@@ -55,10 +55,18 @@ export var UserQA = React.createClass({
 					<nav>
 						<ul className="nav show">
 				            <label>Show</label>
-				            <li><a onClick={this.changeFilter} data = {'all'}>All</a></li>
-				            <li><a onClick={this.changeFilter} data = {'myquestions'}>My Questions</a></li>
-				            <li><a onClick={this.changeFilter} data = {'myanswers'}>My Answers</a></li>
-				            <li><a onClick={this.changeFilter} data = {'saved'}>Saved</a></li>
+				            <li style={(this.state.filter === 'all') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeFilter} data = {'all'}>All</a>
+				            </li>
+				            <li style={(this.state.filter === 'myquestions') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeFilter} data = {'myquestions'}>My Questions</a>
+				            </li>
+				            <li style={(this.state.filter === 'myanswers') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeFilter} data = {'myanswers'}>My Answers</a>
+				            </li>
+				            <li style={(this.state.filter === 'saved') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeFilter} data = {'saved'}>Saved</a>
+				            </li>
 				        </ul>
 				        <ul className="nav courses">
 			                <label>Courses</label>
@@ -67,9 +75,15 @@ export var UserQA = React.createClass({
 			        <nav>
 						<ul className="nav sort-by">
 				            <label>Sort by</label>
-				            <li><a onClick={this.changeSort} data = {'recent'}>Recent</a></li>
-				            <li><a onClick={this.changeSort} data = {'votes'}>Votes</a></li>
-				            <li><a onClick={this.changeSort} data = {'answers'}>Answers</a></li>
+				            <li style={(this.state.sort === 'recent') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeSort} data = {'recent'}>Recent</a>
+				            </li>
+				            <li style={(this.state.sort === 'votes') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeSort} data = {'votes'}>Votes</a>
+				            </li>
+				            <li style={(this.state.sort === 'answers') ? {background: '#e1e1e1'} : {}}>
+				            	<a onClick={this.changeSort} data = {'answers'}>Answers</a>
+				            </li>
 				        </ul>
 			        </nav>
 			    </sidebar>
