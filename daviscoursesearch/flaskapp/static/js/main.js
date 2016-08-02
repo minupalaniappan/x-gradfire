@@ -1,5 +1,6 @@
 import * as common from 'common'
 import * as update from 'update'
+import * as graph from 'graph'
 import * as constants from 'constants'
 import * as index from 'index'
 import * as profile  from 'profile'

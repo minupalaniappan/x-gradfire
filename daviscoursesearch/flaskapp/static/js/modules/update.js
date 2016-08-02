@@ -228,5 +228,22 @@ export function sortQA (content, filterby) {
 	return (content);
 }
 
+export function fetchInstructorsForGradeDistribution (grades) {
+	return (_.uniq(_.pluck(grades, 'instructor')));
+}
 
+export function fetchTerms (grades, ins) {
+	var terms = _.pick(_.where(grades, {instructor : ins}), 'term_month', 'term_year');
+	return (terms);
+}
+
+export function findGradeDistributionData (grades, ins, term, year) {
+	var key = {
+		instructor: ins,
+		term_month: term,
+		term_year: year
+	}
+
+	return(_.findWhere(grades, key));
+}
 
