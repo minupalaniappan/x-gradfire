@@ -43,7 +43,6 @@ export var TermBody = React.createClass({
     return (termelems);
   },
   filterCourses: function (ge) {
-    console.log(this.props.terms);
     this.setState({
       terms: update.removeCoursesFromTerm(this.props.terms, ge),
       ge: ge
