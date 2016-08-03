@@ -51,7 +51,8 @@ def ensure_verified_session():
 def auth_required(func):
     @wraps(func)
     def verify_auth(*args, **kwargs):
-        if not verify_session(session.get('user_id'), session.get('token')):
+        if not verify_session(session.get('user_id'), session.get('token')) or
+            (request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
             session.clear()
             return redirect(url_for('login'))
 
@@ -130,21 +131,23 @@ def home():
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
 def api_major_reqs_by_id():
-    if user_is_admin(session.get('user_id')):
-        return get_major_req_json(request.args.get('major_id'))
+    return get_major_req_json(request.args.get('major_id'))
 
 @app.route("/admin/api/store_major_reqs", methods=['POST'])
 @auth_required
 def api_store_major_reqs():
-    if user_is_admin(session.get('user_id')):
-        store_major_reqs(request.form['major_id'], request.form['major_req_json'])
-        return 'success'
+    store_major_reqs(request.form['major_id'], request.form['major_req_json'])
+    return 'success'
 
 @app.route("/admin/")
 @auth_required
 def admin_home():
-    if user_is_admin(session.get('user_id')):
-        return render_template('admin/index.html', **template_context())
+    return render_template('admin/index.html', **template_context())
+
+@app.route('/admin/email')
+@auth_required
+def admin_home():
+    return render_template('admin/email.html', **template_context())
 
 @app.route('/admin/users')
 @auth_required
