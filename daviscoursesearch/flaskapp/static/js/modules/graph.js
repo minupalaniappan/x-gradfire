@@ -79,10 +79,18 @@ var GradeDistributionBody = React.createClass({
 	}
 });
 
+
+
 var GradeChart = React.createClass({
+	componentDidMount: function () {
+	    this.updateCanvas();
+    },
+    updateCanvas: function () {
+        const ctx = this.refs.canvas.getContext('2d');
+    },
 	render: function () {
 		return (
-			<chart.Line data={this.props.data} options={this.props.options} width="1100" height="150" />
+			<canvas ref = "canvas" width={300} height={300}/>
 		)
 	}
 });
