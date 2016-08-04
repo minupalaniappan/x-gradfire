@@ -180,10 +180,11 @@ export function fetchIdForSectionBody (course, addedcourses) {
 }
 
 export function filterSections (sections, name) {
-	sections.forEach(section => {
-		if (name !== section['instructor'])
-			sections.splice(sections.indexOf(section), 1);
+	sections = sections.filter(section => {
+		return (name === section['instructor'])
 	});
+
+	return (sections);
 }
 
 export function sortSections (sections, sortby) {

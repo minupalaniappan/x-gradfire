@@ -265,7 +265,7 @@ var SectionBody = React.createClass({
   renderSections: function () {
     var sections = JSON.parse(JSON.stringify(this.props.sections));
     if (this.state.filter !== 'all')
-      update.filterSections(sections, this.state.filter);
+      sections = update.filterSections(sections, this.state.filter);
     sections = update.sortSections(sections, this.state.sort);
 
     var sectionsInReact = [];
