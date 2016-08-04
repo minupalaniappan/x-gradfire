@@ -98,7 +98,7 @@ export function removeCoursesFromTerm (terms, ge) {
 	dupeterms = dupeterms.filter(term => {
 		return (term[1].length);
 	});
-	console.log(dupeterms);
+
 	return (dupeterms);
 }
 
@@ -173,9 +173,10 @@ export function fetchIdForSectionBody (course, addedcourses) {
 		term_year: course['term_year']
 	}
 
-	console.log(_.findWhere(courses, courseMetaData));
-	console.log(_.intersection(_.findWhere(courses, courseMetaData), courses));
-
+	if (_.findWhere(courses, courseMetaData))
+		return (_.findWhere(courses, courseMetaData)['id']);
+	else
+		return (null);
 }
 
 export function filterSections (sections, name) {
