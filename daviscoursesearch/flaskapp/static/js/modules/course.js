@@ -302,7 +302,6 @@ var SectionBody = React.createClass({
   },
   addCourse: function (id) {
     common.addCourse(id, (payload) => {
-      console.log(payload);
       this.setState({
         add: id
       });
@@ -310,15 +309,14 @@ var SectionBody = React.createClass({
   },
   delCourse: function (id) {
     common.delCourse(id, (payload) => {
-      console.log(payload);
       this.setState({
         add: null
       });
     });
   },
   swapCourse: function (id1, id2) {
-    delCourse(id1);
-    addCourse(id2);
+    this.delCourse(id1);
+    this.addCourse(id2);
   },
   handleButtonClick: function (props) {
     var id = props.id;
