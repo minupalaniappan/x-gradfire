@@ -53,6 +53,7 @@ export var GradeDistributionBody = React.createClass({
 		var instructors = this.buildInstructors();
 		var terms = this.buildTerms();
 		var chart = this.buildChart();
+
 		return (
 			<div>
 				<div className="form-group">
@@ -99,12 +100,16 @@ export var GradeChart = React.createClass({
 	componentDidMount: function () {
 	    this.updateCanvas();
     },
+    componentDidUpdate: function () {
+    	this.updateCanvas();
+    },
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
     	var grades = this.props.data;
+
     	var indexOfAverageGrade = grades['letters'].indexOf(grades['avg_letter_grade']);
 
     	backgroundColorArray = [];
