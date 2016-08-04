@@ -76,18 +76,6 @@ var ENROLLMENT_DATASET_INDICES = {
       historicalWaitlist: 5,
       historicalDays: 6
 };
-var listenForInstructorChange = function() {
-      var teacherList = document.getElementById('teachers');
-      teacherList.addEventListener("change", function(option) {
-        var teacherSelected = option.target.value;
-        if(teacherSelected == 'All') {
-          delete sectionModalParameters['teacher'];
-        } else {
-          sectionModalParameters['teacher'] = teacherSelected;
-        }
-        showSections();
-      });
-};
 var setupEnrollment = function() {
   var enrollment_samples = window.COURSE['live_enrollment'];
   var live = dataForEnrollmentChart(enrollment_samples, window.COURSE['total_max_enrollment']);
@@ -271,7 +259,7 @@ var SectionBody = React.createClass({
     return ({
       sort: 'seats',
       filter: 'all',
-      add: null
+      add: update.fetchIdForSectionBody(window.COURSE, window.ADDED_COURSES)
     });
   },
   renderSections: function () {
@@ -511,22 +499,6 @@ var QuestionBody = React.createClass({
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
   setupEnrollment();
-  var resetButton = document.getElementById('resetButton');
-  var sections = window.COURSE['sections'];
-  var subject = window.COURSE['subject'];
-  var number = window.COURSE['number'];
-  var term = window.COURSE['term_month'];
-  var year = window.COURSE['term_year'];
-  var instructors =  window.COURSE['instructors'];
-  var modalProps = {
-    sections: sections,
-    subject: subject,
-    number: number,
-    term: term,
-    year: year,
-    instructors:instructors
-  }
-
   var sections = JSON.parse(JSON.stringify(window.COURSE['sections']));
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
