@@ -1,7 +1,8 @@
+import * as common from 'common'
 import * as update from 'update'
 
 
-var GradeDistributionBody = React.createClass({
+export var GradeDistributionBody = React.createClass({
 	getInitialState: function () {
 		return ({
 			instructor: this.props.instructor,
@@ -23,7 +24,7 @@ var GradeDistributionBody = React.createClass({
 		var options = [];
 
 		terms.forEach(term => {
-			options.push(<option value = {term['term_month'], term['term_year']}>{term['term_month'], term['term_year']}</option>);
+			options.push(<option value = {term['term_month'] + "," + term['term_year']}>{term['term_month'] + "," + term['term_year']}</option>);
 		});
 
 		return (options);
@@ -38,21 +39,31 @@ var GradeDistributionBody = React.createClass({
 
 		return (<GradeChart data={chartObject} />);
 	},
+	changeInstructor: function (event) {
+		this.setState({
+			instructor: event.target.value
+		});
+	},
+	changeTerm: function (event) {
+		this.setState({
+			term: event.target.value
+		});
+	},
 	render: function () {
 		var instructors = this.buildInstructors();
 		var terms = this.buildTerms();
 		var chart = this.buildChart();
 		return (
 			<div>
-				<div class="form-group">
+				<div className="form-group">
 	                <label>PROFESSOR</label>
-	                <div class="dropdown-wrapper">
-	                    <div class="dropdown-select">
-	                        <div class="dropdown-select-text dropdown-small">
-	                            <span class="dropdown-select-value">
+	                <div className="dropdown-wrapper">
+	                    <div className="dropdown-select">
+	                        <div className="dropdown-select-text dropdown-small">
+	                            <span className="dropdown-select-value">
 	                                {this.state.instructor}
 	                            </span>
-	                            <i class="dropdown-select-arrow fa fa-chevron-down"></i>
+	                            <i className="dropdown-select-arrow fa fa-chevron-down"></i>
 	                        </div>
 	                        <select id = "select_teacher_per_term_data" onChange={this.changeInstructor} value = {this.state.instructor}>
 	                        	{ instructors }
@@ -60,18 +71,21 @@ var GradeDistributionBody = React.createClass({
 	                    </div>
 	                </div>
 	            </div>
-	            <div class="dropdown-wrapper">
-	                <div class="dropdown-select">
-	                    <div class="dropdown-select-text dropdown-small">
-	                        <span class="dropdown-select-value">
-	                            {this.state.term}
-	                        </span>
-	                        <i class="dropdown-select-arrow fa fa-chevron-down"></i>
-	                    </div>
-	                    <select id = "select_teacher_per_term_data" onChange={this.changeTerm} value = {this.state.term}>
-	                    	{ terms }
-	                    </select>
-	                </div>
+	            <div className="form-group">
+	                <label>TERMS</label>
+	                <div className="dropdown-wrapper">
+		                <div className="dropdown-select">
+		                    <div className="dropdown-select-text dropdown-small">
+		                        <span className="dropdown-select-value">
+		                            {this.state.term}
+		                        </span>
+		                        <i className="dropdown-select-arrow fa fa-chevron-down"></i>
+		                    </div>
+		                    <select id = "select_teacher_per_term_data" onChange={this.changeTerm} value = {this.state.term}>
+		                    	{ terms }
+		                    </select>
+		                </div>
+		            </div>
 	            </div>
 	            { chart }
             </div>
@@ -81,16 +95,88 @@ var GradeDistributionBody = React.createClass({
 
 
 
-var GradeChart = React.createClass({
+export var GradeChart = React.createClass({
 	componentDidMount: function () {
 	    this.updateCanvas();
     },
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
+        this.loadGraph(ctx);
     },
-	render: function () {
+    loadGraph: function (ctxRef) {
+    	var grades = this.props.data;
+    	var indexOfAverageGrade = grades['letters'].indexOf(grades['avg_letter_grade']);
+
+    	backgroundColorArray = [];
+	    hoverBackgroundColorArray = [];
+	    borderColorArray = [];
+	    borderColorHoverArray = [];
+
+	    for (var i = 0; i < grades['letters'].length; i++) {
+		    if(i == indexOfAverageGrade) {
+		      backgroundColorArray.push("#FFBFCA");
+		      hoverBackgroundColorArray.push("#FA98A9");
+		      borderColorArray.push("#FF5471");
+		      borderColorHoverArray.push("#FF3657");
+		    } else {
+		      backgroundColorArray.push("#c6f6eb");
+		      hoverBackgroundColorArray.push("#84ecd4");
+		      borderColorArray.push("#65F7D6");
+		      borderColorHoverArray.push("#50DEBD");
+		    }
+		}
+
+		var data = {
+		    labels: grades['letters'],
+		    datasets: [{
+		        label: "Grade Distributions for " + grades['instructor'],
+		        backgroundColor: backgroundColorArray,
+		        borderColor: borderColorArray,
+		        borderWidth: 1,
+		        hoverBackgroundColor: hoverBackgroundColorArray,
+		        hoverBorderColor: borderColorHoverArray,
+		        data: grades['distributions']
+		    }],
+		};
+
+		var myBarChart = new Chart(ctxRef, {
+	        type: 'bar',
+	        data: data,
+	        options: {
+		        legend: {
+		          display: false
+		        },
+		        animation: false,
+		        scales: {
+		          yAxes: [{
+		            ticks: {
+		              callback: function(value, index, ticks) {
+		                return (value + '%');
+		              }
+		            },
+		          }]
+		        },
+		        tooltips : {
+		          callbacks: {
+		             title: function(tooltipItems, data) {
+		              return(grades['counts'][tooltipItems[0]['index']] + " students");
+		            },
+		             label: function(tooltipItems, data) {
+		              if(indexOfAverageGrade == tooltipItems['index']) {
+		                return("Average: " + grades['distributions'][tooltipItems['index']].toFixed(2) + "%");
+		              } else {
+		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "%");
+		              }
+		            }
+		          }
+		        }
+	        }
+	    });
+
+    },
+ 	render: function () {
 		return (
-			<canvas ref = "canvas" width={300} height={300}/>
+			<div><canvas ref = "canvas" width={300} height={300}/></div>
 		)
 	}
 });

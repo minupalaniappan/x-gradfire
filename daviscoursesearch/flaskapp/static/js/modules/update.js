@@ -233,17 +233,20 @@ export function fetchInstructorsForGradeDistribution (grades) {
 }
 
 export function fetchTerms (grades, ins) {
-	var terms = _.pick(_.where(grades, {instructor : ins}), 'term_month', 'term_year');
-	return (terms);
+	var instructorTerms = _.where(grades, {instructor : ins});
+	var results = _.map(instructorTerms, term => {
+	    return _.pick(term, 'term_month', 'term_year');
+	});
+
+	return (results);
 }
 
 export function findGradeDistributionData (grades, ins, term, year) {
 	var key = {
 		instructor: ins,
-		term_month: term,
-		term_year: year
+		term_month: parseInt(term),
+		term_year: parseInt(year)
 	}
-
 	return(_.findWhere(grades, key));
 }
 
