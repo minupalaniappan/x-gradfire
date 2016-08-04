@@ -266,7 +266,7 @@ var setupEnrollment = function() {
   });
 };
 
-var initialpopulateTeacher = function() {
+/*var initialpopulateTeacher = function() {
   $("#section_instructor_select").change(onInstructorChange.bind(this));
   $("#select_teacher_per_term_data").change(populateTeacher.bind(this));
   $("#per_term_data").change(populateTerm.bind(this));
@@ -351,7 +351,7 @@ var loadGraph = function() {
     })[0];
 
     showStatsOnGradeChart(instructorGradeStats);
-};
+};*/
 var showStatsOnGradeChart = function(instructorGradeStats) {
   var ctx = $("#display_grade_spread").get(0).getContext("2d");
   var idxOfAverage = instructorGradeStats['letters'].indexOf(instructorGradeStats['avg_letter_grade']);
@@ -665,11 +665,7 @@ var QuestionBody = React.createClass({
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
   setupEnrollment();
-  initialpopulateTeacher();
   var resetButton = document.getElementById('resetButton');
-  if($("#instructor_analytics").css('display') != 'none') {
-    populateTeacher();
-  }
   var sections = window.COURSE['sections'];
   var subject = window.COURSE['subject'];
   var number = window.COURSE['number'];
@@ -686,6 +682,11 @@ export var _init = function() {
   }
 
   var sections = JSON.parse(JSON.stringify(window.COURSE['sections']));
+  var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
+  var instructor = instructors[0];
+  var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
+  term = term['term_month'] +"," + term['term_year'];
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} sections = {sections} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
+  ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0]);
+  ReactDOM.render(<graph.GradeDistributionBody instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
 };
