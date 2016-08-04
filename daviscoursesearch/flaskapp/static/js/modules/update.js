@@ -90,14 +90,15 @@ export function removeCoursesFromTerm (terms, ge) {
 	if (ge === 'All')
 		return (dupeterms);
 	dupeterms.forEach(term => {
-		term[1].filter(course => {
+		term[1] = term[1].filter(course => {
 			return (course['ge_areas'].indexOf(ge) !== -1);
 		});
 	});
 
-	dupeterms.filter(term => {
+	dupeterms = dupeterms.filter(term => {
 		return (term[1].length);
 	});
+	console.log(dupeterms);
 	return (dupeterms);
 }
 
