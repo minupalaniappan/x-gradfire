@@ -10,7 +10,6 @@ export function deleteItem (items, id) {
 	return (items);
 }
 
-
 export function fetchAnswerById (answers, id) {
 	answers.forEach(answer => {
 		if (answer['id'] === id)
@@ -48,7 +47,8 @@ export function constructQuestion (user, response, course, id) {
 			user_id: user.id,
 			user_voted: false,
 			votable: true,
-			votes: 0
+			votes: 0,
+			is_owner: true
 		}
 	)
 }
@@ -69,7 +69,8 @@ export function constructAnswer (user, response, course, id, questionid) {
 			user_id: user.id,
 			user_voted: false,
 			votes: 0,
-			major: 'Design'
+			major: 'Design',
+			is_owner: true
 		}
 	)
 }
@@ -160,6 +161,20 @@ export function deleteMeeting (crn, term) {
 		if (!meetings.length)
 			term.splice(term.indexOf(day), 1);
 	});
+}
+
+export function fetchIdForSectionBody (course, addedcourses) {
+	var courses = _.flatten(addedcourses);
+	var courseMetaData = {
+		subject: course['subject'],
+		number: course['number'],
+		term_month: course['term_month'],
+		term_year: course['term_year']
+	}
+
+	console.log(_.findWhere(courses, courseMetaData));
+	console.log(_.intersection(_.findWhere(courses, courseMetaData), courses));
+
 }
 
 export function filterSections (sections, name) {

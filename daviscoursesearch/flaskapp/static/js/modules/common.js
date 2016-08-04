@@ -239,7 +239,7 @@ export var Question = React.createClass ({
         questionAnswers = (<div className="question-answers">{ answers }</div>)
     }
 
-    if (this.props.user_id === window.USER_META['id'])
+    if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
     replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
@@ -296,9 +296,9 @@ export var Question = React.createClass ({
 export var Answer = React.createClass({
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
-    if (this.props.user_id === window.USER_META['id'])
+    if (this.props.is_owner)
       deleteAnswer = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button>);
-    if (!(this.props.user_id === window.USER_META['id'])) {
+    if (!(this.props.is_owner)) {
       saveAnswer = (<button className="btn btn-link btn-save" type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button>);
       voteAnswer = (<button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button>)
     }
