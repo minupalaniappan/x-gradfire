@@ -80,13 +80,17 @@ export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, callback);
+      postFormData(endpoint, form_data, form_data => {
+        callback(form_data);
+      });
     }
 export function delCourse(course_id, callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, callback);
+      postFormData(endpoint, form_data, form_data => {
+        callback(form_data);
+      });
     }
 export function addQuestion(response, callback) {
       var form_data = new FormData();

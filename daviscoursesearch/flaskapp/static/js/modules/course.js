@@ -300,18 +300,37 @@ var SectionBody = React.createClass({
       sort: event.target.value
     });
   },
+  addCourse: function (id) {
+    common.addCourse(id, (payload) => {
+      console.log(payload);
+      this.setState({
+        add: id
+      });
+    });
+  },
+  delCourse: function (id) {
+    common.delCourse(id, (payload) => {
+      console.log(payload);
+      this.setState({
+        add: null
+      });
+    });
+  },
+  swapCourse: function (id1, id2) {
+    delCourse(id1);
+    addCourse(id2);
+  },
   handleButtonClick: function (props) {
     var id = props.id;
     switch (props.action) {
       case 'add':
-        common.addCourse(id, "");
-        this.setState({
-          add: id
-        });
+        this.addCourse(id);
         break;
       case 'delete':
+        this.delCourse(id);
         break;
       case 'swap':
+        this.swapCourse(this.state.add, id);
         break;
       default:
         break;
