@@ -101,6 +101,9 @@ export var GradeChart = React.createClass({
 	    this.updateCanvas();
     },
     componentDidUpdate: function () {
+    	if (window.COURSE['gradechart'])
+    		window.COURSE['gradechart'].destroy();
+
     	this.updateCanvas();
     },
     updateCanvas: function () {
@@ -108,8 +111,8 @@ export var GradeChart = React.createClass({
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
-    	var grades = this.props.data;
 
+    	var grades = this.props.data;
     	var indexOfAverageGrade = grades['letters'].indexOf(grades['avg_letter_grade']);
 
     	backgroundColorArray = [];
@@ -177,6 +180,8 @@ export var GradeChart = React.createClass({
 		        }
 	        }
 	    });
+
+	    window.COURSE['gradechart'] = myBarChart;
 
     },
  	render: function () {
