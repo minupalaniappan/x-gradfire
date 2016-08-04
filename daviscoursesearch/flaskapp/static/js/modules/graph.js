@@ -186,7 +186,7 @@ export var GradeChart = React.createClass({
     },
  	render: function () {
 		return (
-			<div><canvas ref = "canvas" width={300} height={300}/></div>
+			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
 		)
 	}
 });
