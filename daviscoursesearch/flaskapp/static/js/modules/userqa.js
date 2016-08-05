@@ -102,5 +102,7 @@ export var UserQA = React.createClass({
 
 export function _init() {
 	var contributions = JSON.parse(JSON.stringify(window.contributions));
+	console.log("hit");
+	console.log(contributions);
 	ReactDOM.render(<UserQA content={contributions}/>, document.getElementsByClassName("main-inner clearfix")[0]);
 }

@@ -151,6 +151,7 @@ export function postFormData(endpoint, form_data, callback) {
 
 export var Question = React.createClass ({
   getInitialState: function () {
+    console.log(this.props.endorsements);
     return ({
       isDeleted: this.props.deleted,
       votes: this.props.votes,
@@ -159,7 +160,8 @@ export var Question = React.createClass ({
       isSkipped: false,
       responseBoxIsShown: false,
       answerdata: this.props.answers,
-      answercount: this.props.answers.length
+      answercount: this.props.answers.length,
+      endorsements: this.props.endorsements
     })
 
   },
@@ -171,6 +173,12 @@ export var Question = React.createClass ({
         userVoted: true,
         votes: ++this.state.votes
       });
+
+      /*if (window.USER_META['role'] !== 'student')
+        this.setState({
+          endorsements: this.state.endorsements.concat(window.USER['name'])
+        });*/
+
       upvote(this.props.id, 'question');
     }
   },
@@ -190,7 +198,7 @@ export var Question = React.createClass ({
     var currentanswer = update.fetchAnswerById(currentdata, id);
     if (!currentanswer.user_voted) {
       this.setState({
-        answerdata: update.voteAnswer(currentdata, id)
+        answerdata: update.voteAnswer(window.USER, currentdata, id)
       });
       upvote(id, 'answer');
     }
@@ -203,18 +211,20 @@ export var Question = React.createClass ({
     }
   },
   submitAnswer: function (answer) {
-    addAnswer(answer, this.props.id, (payload) => {
-      var jsnpayload = JSON.parse(payload)
-      var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
-      var newanswerdata = update.addItem(this.state.answerdata, answerobject);
-      this.setState({
-        answerdata: newanswerdata
-      }, this.setState({
-        answercount: ++this.state.answercount,
-        userAnswered: true,
-        responseBoxIsShown: false
-      }));
-    });
+    if (answer) {
+      addAnswer(answer, this.props.id, (payload) => {
+        var jsnpayload = JSON.parse(payload)
+        var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
+        var newanswerdata = update.addItem(this.state.answerdata, answerobject);
+        this.setState({
+          answerdata: newanswerdata
+        }, this.setState({
+          answercount: ++this.state.answercount,
+          userAnswered: true,
+          responseBoxIsShown: false
+        }));
+      });
+    }
 
   },
   buildAnswerSlug: function (answers) {
@@ -261,6 +271,7 @@ export var Question = React.createClass ({
             <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
+            { this.props.endorsements }
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           <div className="question-actions">
@@ -314,6 +325,7 @@ export var Answer = React.createClass({
                 </div>
                 <div className="user-notes">
                     <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
+                    { this.props.endorsements }
                 </div>
             </div>
             <div className="answer-post"><p>{this.props.answer}</p></div>
@@ -333,6 +345,7 @@ export var SingleAnswer = React.createClass({
       isDeleted: this.props.deleted,
       votes: this.props.votes,
       userVoted: this.props.user_voted,
+      endorsements: this.props.endorsements
     })
   },
   deleteAnswer: function (id) {
@@ -346,6 +359,12 @@ export var SingleAnswer = React.createClass({
         votes: ++this.props.votes,
         userVoted: true
       });
+
+    if (window.USER_META['role'] !== 'student')
+      this.setState({
+        endorsements: this.state.endorsements.concat(window.USER['name']);
+      });
+
       upvote(id, 'answer');
     }
   },
@@ -379,10 +398,11 @@ export var Response = React.createClass({
     })
   },
   setResponse: function (e) {
-    if (e.target.value)
+    if (e.target.value) {
       this.setState({
         response: e.target.value,
       });
+    }
   },
   render: function () {
     return (

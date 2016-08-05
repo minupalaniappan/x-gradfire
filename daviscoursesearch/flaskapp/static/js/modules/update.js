@@ -17,11 +17,13 @@ export function fetchAnswerById (answers, id) {
 	});
 }
 
-export function voteAnswer (obj, id) {
+export function voteAnswer (user, obj, id) {
 	obj.forEach(answer => {
 		if (answer['id'] === id) {
 			answer['votes']++;
 			answer['user_voted'] = true;
+			if (user['role'] !== 'student')
+				answer['endorsements'].push(user['name']);
 		}
 	});
 	return (obj);
