@@ -151,7 +151,6 @@ export function postFormData(endpoint, form_data, callback) {
 
 export var Question = React.createClass ({
   getInitialState: function () {
-    console.log(this.props.endorsements);
     return ({
       isDeleted: this.props.deleted,
       votes: this.props.votes,
@@ -161,7 +160,6 @@ export var Question = React.createClass ({
       responseBoxIsShown: false,
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
-      endorsements: this.props.endorsements
     })
 
   },
@@ -173,11 +171,6 @@ export var Question = React.createClass ({
         userVoted: true,
         votes: ++this.state.votes
       });
-
-      /*if (window.USER_META['role'] !== 'student')
-        this.setState({
-          endorsements: this.state.endorsements.concat(window.USER['name'])
-        });*/
 
       upvote(this.props.id, 'question');
     }
@@ -271,7 +264,6 @@ export var Question = React.createClass ({
             <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
-            { this.props.endorsements }
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           <div className="question-actions">
@@ -342,10 +334,10 @@ export var Answer = React.createClass({
 export var SingleAnswer = React.createClass({
   getInitialState: function () {
     return ({
-      isDeleted: this.props.deleted,
-      votes: this.props.votes,
-      userVoted: this.props.user_voted,
-      endorsements: this.props.endorsements
+      isDeleted: this.props.answer.deleted,
+      votes: this.props.answer.votes,
+      userVoted: this.props.answer.user_voted,
+      endorsements: this.props.answer.endorsements
     })
   },
   deleteAnswer: function (id) {
@@ -356,13 +348,13 @@ export var SingleAnswer = React.createClass({
   voteAnswer: function (id) {
     if (!this.state.userVoted) {
       this.setState({
-        votes: ++this.props.votes,
+        votes: ++this.props.answer.votes,
         userVoted: true
       });
 
     if (window.USER_META['role'] !== 'student')
       this.setState({
-        endorsements: this.state.endorsements.concat(window.USER['name']);
+        endorsements: this.state.endorsements.concat(window.USER['name'])
       });
 
       upvote(id, 'answer');
