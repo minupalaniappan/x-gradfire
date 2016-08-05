@@ -1,11 +1,9 @@
 import * as common from 'common'
 
 export function deleteItem (items, id) {
-	items.forEach(item => {
-		if (item['id'] === id) {
-			item['deleted'] = true;
-			items.splice(items.indexOf(item), 1);
-		}
+	items = items.filter(item => {
+		item['deleted'] = true;
+		return (item['id'] !== id)
 	});
 	return (items);
 }
