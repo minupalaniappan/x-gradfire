@@ -5,11 +5,14 @@ export var UserQA = React.createClass({
 	getInitialState: function () {
 		return ({
 			filter: 'all',
-			sort: 'recent'
+			sort: 'recent',
+			content: JSON.parse(JSON.stringify(this.props.content))
 		});
 	},
 	deleteQuestion: function (id) {
-		console.log(id);
+	    this.setState({
+	      content: update.deleteItem(this.state.content, id)
+	    }, common.delQuestion(id));
 	},
 	changeFilter: function (event) {
 		this.setState({
@@ -23,7 +26,7 @@ export var UserQA = React.createClass({
 	},
  	renderContent: function () {
 		var elements = [];
-		var content = JSON.parse(JSON.stringify(this.props.content));
+		var content = this.state.content;
 
 		if (this.state.filter !== 'all')
 			content = update.filterQA(content, this.state.filter);
