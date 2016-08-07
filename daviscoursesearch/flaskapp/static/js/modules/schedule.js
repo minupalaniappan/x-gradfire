@@ -26,7 +26,7 @@ var ScheduleBody = React.createClass({
     return (termarr);
   },
   deleteCourse: function (props) {
-    common.delCourse(parseInt(props.courseid));
+    common.delCourse(parseInt(props.courseid), "");
     this.setState({
       termdata: update.deleteMeeting(props.id, this.state.termdata)
     });
