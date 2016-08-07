@@ -399,7 +399,7 @@ var Section = React.createClass({
                 <span className="crn">CRN: <strong>{ this.props.crn }</strong></span>
             </div>
         </div>
-        <button className="btn btn-small btn-dark-blue action" onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
+        <button className="btn btn-small btn-primary action" onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
         <div className="meeting-types meetingWrapper">
           { meetingElems }
         </div>
