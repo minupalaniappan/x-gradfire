@@ -40,8 +40,11 @@ export var GradeDistributionBody = React.createClass({
 		return (<GradeChart data={chartObject} />);
 	},
 	changeInstructor: function (event) {
+		var newTerm = update.fetchTerms(window.COURSE['grades'], event.target.value)[0];
+		var termVal = newTerm['term_month'] + "," + newTerm['term_year'];
 		this.setState({
-			instructor: event.target.value
+			instructor: event.target.value,
+			term: termVal
 		});
 	},
 	changeTerm: function (event) {
