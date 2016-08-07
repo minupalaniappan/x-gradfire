@@ -248,7 +248,7 @@ export var Question = React.createClass ({
 
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
-      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+    replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
@@ -374,10 +374,12 @@ export var SingleAnswer = React.createClass({
   render: function () {
     var answer = this.buildAnswer();
     return (
-      <div>
-        <p>{this.props.answer.subject}  {this.props.answer.number} {this.props.answer.answercount}</p>
-        <p>{ this.props.answer.question }</p>
-        { answer }
+      <div className="question answer">
+        <div className="question-notes"><span className="course-code">{this.props.answer.subject} {this.props.answer.number}</span><span class="dot"></span>{this.props.answer.answercount}</div>
+        <div className="question-title"><span>{ this.props.answer.question }</span></div>
+        <div className="question-answers">
+          { answer }
+        </div>
       </div>
     )
   }
