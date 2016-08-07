@@ -248,7 +248,7 @@ export var Question = React.createClass ({
 
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
-    replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
