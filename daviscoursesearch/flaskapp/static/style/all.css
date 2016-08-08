@@ -1129,15 +1129,20 @@ buttons
     color: #999999; }
   .btn.btn-secondary {
     background: #F8C032; }
-  .btn.btn-link {
-    background: none;
-    color: #666666; }
   .btn.btn-icon {
     font-size: 16px;
     line-height: 14px; }
   .btn.btn-light-blue {
     background: #B9C7D7;
     color: #ffffff; }
+  .btn.btn-delete {
+    background: #D0021B;
+    color: #ffffff; }
+  .btn.btn-link {
+    background: none !important;
+    color: #666666; }
+    .btn.btn-link.btn-delete {
+      color: #D0021B; }
   .btn.btn-inverted {
     background: rgba(140, 151, 164, 0);
     border: 1px solid #8c97a4;
@@ -1372,8 +1377,6 @@ questions & answers
       margin-right: 5px; }
     .question .question-actions .btn-link {
       padding: 10px; }
-    .question .question-actions .btn-delete {
-      color: #D0021B; }
   .question .btn-save.saved {
     color: #F8C032; }
   .question:last-child {
@@ -1486,9 +1489,14 @@ modal
   .btn.btn-light-blue:hover {
     background: #a9bace;
     color: #ffffff; }
+  .btn.btn-delete:hover {
+    background: #b70218;
+    color: #ffffff; }
   .btn.btn-link:hover {
-    background: none;
+    background: none !important;
     color: #666666; }
+    .btn.btn-link:hover.btn-delete {
+      color: #D0021B; }
   .btn.btn-inverted:hover {
     background: #8c97a4;
     color: #ffffff; }
@@ -1497,7 +1505,10 @@ modal
     color: #333333; }
   .btn.btn-inverted.btn-gray:hover {
     background: #e1e1e1;
-    color: #333333; } }
+    color: #333333; }
+  .btn.btn-inverted.btn-delete:hover {
+    background: #d0021b;
+    color: #ffffff; } }
 @media (max-width: 600px) {
   .page-header .page-header-right {
     float: none;
