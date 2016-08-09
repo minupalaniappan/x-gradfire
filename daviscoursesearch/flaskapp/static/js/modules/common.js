@@ -340,11 +340,6 @@ export var SingleAnswer = React.createClass({
       endorsements: this.props.answer.endorsements
     })
   },
-  deleteAnswer: function (id) {
-    this.setState({
-      isDeleted: true
-    }, delAnswer(id));
-  },
   voteAnswer: function (id) {
     if (!this.state.userVoted) {
       this.setState({
@@ -367,7 +362,7 @@ export var SingleAnswer = React.createClass({
     var answer = this.props.answer;
     answer.saveAnswer = this.saveAnswer;
     answer.voteAnswer = this.voteAnswer;
-    answer.deleteAnswer = this.deleteAnswer;
+    answer.deleteAnswer = this.props.answer.deleteAnswer;
     answer.major = 'Design';
     return (<Answer {...answer}/>);
   },
@@ -411,5 +406,6 @@ export var Response = React.createClass({
     )
   }
 });
+
 
 loadSassVariables();
