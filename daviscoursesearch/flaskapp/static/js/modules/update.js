@@ -206,22 +206,11 @@ export function sortSections (sections, sortby) {
 
 
 export function filterQA (content, filterby) {
-	switch(filterby) {
-		case 'myquestions':
-			content = content.filter(item => {
-				return (item['type'] === 'question' && item['user_id'] === window.USER_META['id']);
-			});
-			break;
-		case 'myanswers':
-			content = content.filter(item => {
-				return (item['type'] === 'answer' && item['user_id'] === window.USER_META['id']);
-			});
-			break;
-		case 'saved':
-			break;
-		default:
-			break;
-	}
+	if (filterby === 'all')
+		return (content);
+	content = content.filter(item => {
+		return (item['subject'] === filterby);
+	});
 
 	return (content);
 }
@@ -244,6 +233,10 @@ export function sortQA (content, filterby) {
 	});
 
 	return (content);
+}
+
+export function fetchCourses (content) {
+	return (_.uniq(_.pluck(content, 'subject')))
 }
 
 export function fetchInstructorsForGradeDistribution (grades) {

@@ -1,14 +1,15 @@
-{% set page = 'userqa' %}
+{% set page = 'write' %}
 {% set header_scripts = ['lib/underscore.js'] %}
 {% include 'common/header.html' %}
 
 <section class="main-inner clearfix">
 </section>
 
-<script type="text/json" id="contributionsJson">
-{{ contributions | tojson }}
+<script id="questions" type="text/json">
+{{ questions | tojson }}
 </script>
 <script type="text/javascript">
-window.contributions = JSON.parse(document.getElementById('contributionsJson').textContent);
+window.questions = JSON.parse(document.getElementById('questions').textContent);
 </script>
+
 {% include 'common/footer.html' %}
