@@ -15,7 +15,6 @@ import * as user_settings from 'user_settings'
 import * as userqa from 'userqa'
 import * as read from 'read'
 import * as write from 'write'
-import * as answer from 'answer'
 import * as question from 'question'
 
 var initByPage = {
@@ -31,7 +30,6 @@ var initByPage = {
   'user_settings': user_settings._init,
   'read': read._init,
   'write': write._init,
-  'answer': answer._init,
   'question': question._init
 };
 
