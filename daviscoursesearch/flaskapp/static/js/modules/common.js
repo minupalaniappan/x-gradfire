@@ -351,7 +351,6 @@ export var SingleAnswer = React.createClass({
       this.setState({
         endorsements: this.state.endorsements.concat(window.USER['name'])
       });
-
       upvote(id, 'answer');
     }
   },

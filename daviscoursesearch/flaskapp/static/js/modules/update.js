@@ -138,6 +138,23 @@ export function mapElementTextToState (type, state, state2) {
     }
 }
 
+export function mapClassesForScheduleModal (action) {
+	switch (action) {
+		case 'add':
+			return ('btn btn-small action btn-primary');
+			break;
+		case 'delete':
+			return ('btn btn-small action btn-delete');
+			break;
+		case 'swap':
+			return ('btn btn-small action btn-gray');
+			break;
+		default:
+			return;
+			break;
+	}
+}
+
 export function fetchTerm (key, terms) {
 	var termToReturn;
 	terms.forEach(term => {
@@ -260,4 +277,5 @@ export function findGradeDistributionData (grades, ins, term, year) {
 	}
 	return(_.findWhere(grades, key));
 }
+
 

@@ -388,14 +388,6 @@ var Section = React.createClass({
   },
   render: function () {
     var meetingElems = this.buildMeetings();
-    if(this.props.action == "add") {
-      var classes = "btn btn-small action btn-primary";
-    } else if(this.props.action == "delete") {
-      var classes = "btn btn-small action btn-delete";
-    } else {
-      var classes = "btn btn-small action btn-gray";
-    }
-
     return (
       <div className="course-section">
         <div className="course-section-inner metaData">
@@ -407,7 +399,7 @@ var Section = React.createClass({
                 <span className="crn">CRN: <strong>{ this.props.crn }</strong></span>
             </div>
         </div>
-        <button className={classes} onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
+        <button className={update.mapClassesForScheduleModal(this.props.action)} onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
         <div className="meeting-types meetingWrapper">
           { meetingElems }
         </div>
