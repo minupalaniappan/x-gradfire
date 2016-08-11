@@ -19,6 +19,14 @@ export var UserQA = React.createClass({
 	    		common.delAnswer(id);
 	    });
 	},
+	deleteAnswerAfterRespond(id, reactElement, response) {
+		if (response)
+	      common.addAnswer(response, id, (payload) => {
+	        this.setState({
+			    content: update.deleteItem(this.state.content, id)
+			});
+	      });
+	},
 	changeFilter: function (event) {
 		this.setState({
 			filter: event.target.getAttribute("data")
@@ -44,12 +52,11 @@ export var UserQA = React.createClass({
 	renderQuestions: function (content) {
 		var elements = [];
 		content.forEach(item => {
-			item.answers = [];
 			item.hasSkip = false;
 			item.deleteQuestion = this.delete;
-			elements.push(<common.Question {...item}/>);
+			item.deleteAnswerAfterRespond = this.deleteAnswerAfterRespond;
+			elements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
 		});
-
 		return (elements);
 	},
 	renderAnswers: function (content) {
