@@ -233,7 +233,6 @@ export var Question = React.createClass ({
     return (answersList);
   },
   render: function () {
-
     var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var skipText = update.mapElementTextToState('isSkipped', this.state.isSkipped);
@@ -254,8 +253,12 @@ export var Question = React.createClass ({
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
     if (this.props.votable && this.props.user_id !== window.USER_META['id'])
       voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
-    if (this.state.responseBoxIsShown)
-      responseBox = (<Response sendResponse={this.submitAnswer} />);
+    if (this.state.responseBoxIsShown) {
+      if (this.props.deleteAnswerAfterRespond)
+        responseBox = (<Response sendResponse={this.props.deleteAnswerAfterRespond.bind(null, this.props.id, this)} />);
+      else
+        responseBox = (<Response sendResponse={this.submitAnswer} />);
+    }
     if (!this.state.isDeleted)
       body = (
         <div className="question">
