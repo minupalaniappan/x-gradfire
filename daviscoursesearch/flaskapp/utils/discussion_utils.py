@@ -86,7 +86,7 @@ def _subjectNumberPairsForCourses(courses):
  return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
 
 def questionsAskedByUser(user_id):
-    q = """select row_to_json(question_row) as questions FROM (select q.*, sum(vote) votes, true is_owner
+    q = """select row_to_json(question_row) as questions FROM (select q.*, coalesce(sum(vote), 0) votes, true is_owner
             FROM course_questions AS q
             LEFT JOIN course_votes votes on votes.question_id = q.id
             WHERE q.user_id = %s
@@ -141,12 +141,12 @@ def add_answer_count(question):
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
     q = """select row_to_json(question_and_answers) as questions from
-        (select q.*, sum(vote) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
+        (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
         (%s = q.user_id) is_owner,
-        (select coalesce(json_agg(ans), '{ }') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+        (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
             array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
-            sum(vote) votes,
+            coalesce(sum(vote), 0) votes,
             (a.user_id = %s) is_owner
             from course_answers a
             join students on students.id = a.user_id
@@ -160,7 +160,7 @@ def questions_and_answers_for_courses(courses, user_id):
         left join students on students.id = q.user_id
         WHERE (q.subject || ' ' || q.number) = ANY(%s) AND NOT q.deleted
         group by q.id, students.id
-        ORDER BY votable, votes DESC, timestamp DESC) question_and_answers;"""
+        ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers;"""
 
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
     cur = db_conn.cursor()
@@ -181,7 +181,7 @@ def answers_for_courses(courses, user_id):
                     voters.role != 'student' AND voters.id != a.user_id
                     THEN voters.name
                     ELSE null END), null) endorsements,
-                sum(vote) votes,
+                coalesce(sum(vote), 0) votes,
                 q.question question,
                 q.subject subject,
                 q.number number,
