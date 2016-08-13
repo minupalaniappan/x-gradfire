@@ -686,3 +686,15 @@ def userQA():
     return render_template('pages/user_qa.html',
         contributions=service.profile.contributions(session['user_id']),
         **template_context())
+
+@app.route('/read')
+@auth_required
+def read():
+    context = template_context()
+    return render_template('pages/read.html', answers=service.feed.answersRelevantToUserSchedule(session['user_id'], context['added_courses']['sections']), **context)
+
+@app.route('/write')
+@auth_required
+def write():
+    context = template_context()
+    return render_template('pages/write.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context)

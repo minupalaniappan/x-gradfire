@@ -80,13 +80,17 @@ export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, callback);
+      postFormData(endpoint, form_data, form_data => {
+        callback(form_data);
+      });
     }
 export function delCourse(course_id, callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, callback);
+      postFormData(endpoint, form_data, form_data => {
+        callback(form_data);
+      });
     }
 export function addQuestion(response, callback) {
       var form_data = new FormData();
@@ -155,7 +159,7 @@ export var Question = React.createClass ({
       isSkipped: false,
       responseBoxIsShown: false,
       answerdata: this.props.answers,
-      answercount: this.props.answers.length
+      answercount: this.props.answers.length,
     })
 
   },
@@ -167,6 +171,7 @@ export var Question = React.createClass ({
         userVoted: true,
         votes: ++this.state.votes
       });
+
       upvote(this.props.id, 'question');
     }
   },
@@ -186,7 +191,7 @@ export var Question = React.createClass ({
     var currentanswer = update.fetchAnswerById(currentdata, id);
     if (!currentanswer.user_voted) {
       this.setState({
-        answerdata: update.voteAnswer(currentdata, id)
+        answerdata: update.voteAnswer(window.USER, currentdata, id)
       });
       upvote(id, 'answer');
     }
@@ -199,18 +204,20 @@ export var Question = React.createClass ({
     }
   },
   submitAnswer: function (answer) {
-    addAnswer(answer, this.props.id, (payload) => {
-      var jsnpayload = JSON.parse(payload)
-      var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
-      var newanswerdata = update.addItem(this.state.answerdata, answerobject);
-      this.setState({
-        answerdata: newanswerdata
-      }, this.setState({
-        answercount: ++this.state.answercount,
-        userAnswered: true,
-        responseBoxIsShown: false
-      }));
-    });
+    if (answer) {
+      addAnswer(answer, this.props.id, (payload) => {
+        var jsnpayload = JSON.parse(payload)
+        var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
+        var newanswerdata = update.addItem(this.state.answerdata, answerobject);
+        this.setState({
+          answerdata: newanswerdata
+        }, this.setState({
+          answercount: ++this.state.answercount,
+          userAnswered: true,
+          responseBoxIsShown: false
+        }));
+      });
+    }
 
   },
   buildAnswerSlug: function (answers) {
@@ -226,7 +233,6 @@ export var Question = React.createClass ({
     return (answersList);
   },
   render: function () {
-
     var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var skipText = update.mapElementTextToState('isSkipped', this.state.isSkipped);
@@ -239,7 +245,7 @@ export var Question = React.createClass ({
         questionAnswers = (<div className="question-answers">{ answers }</div>)
     }
 
-    if (this.props.user_id === window.USER_META['id'])
+    if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
     replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>Save</button>);
@@ -247,8 +253,12 @@ export var Question = React.createClass ({
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
     if (this.props.votable && this.props.user_id !== window.USER_META['id'])
       voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
-    if (this.state.responseBoxIsShown)
-      responseBox = (<Response sendResponse={this.submitAnswer} />);
+    if (this.state.responseBoxIsShown) {
+      if (this.props.deleteAnswerAfterRespond)
+        responseBox = (<Response sendResponse={this.props.deleteAnswerAfterRespond.bind(null, this.props.id, this)} />);
+      else
+        responseBox = (<Response sendResponse={this.submitAnswer} />);
+    }
     if (!this.state.isDeleted)
       body = (
         <div className="question">
@@ -296,9 +306,9 @@ export var Question = React.createClass ({
 export var Answer = React.createClass({
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
-    if (this.props.user_id === window.USER_META['id'])
+    if (this.props.is_owner)
       deleteAnswer = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button>);
-    if (!(this.props.user_id === window.USER_META['id'])) {
+    if (!(this.props.is_owner)) {
       saveAnswer = (<button className="btn btn-link btn-save" type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button>);
       voteAnswer = (<button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button>)
     }
@@ -310,6 +320,7 @@ export var Answer = React.createClass({
                 </div>
                 <div className="user-notes">
                     <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
+                    { this.props.endorsements }
                 </div>
             </div>
             <div className="answer-post"><p>{this.props.answer}</p></div>
@@ -326,21 +337,22 @@ export var Answer = React.createClass({
 export var SingleAnswer = React.createClass({
   getInitialState: function () {
     return ({
-      isDeleted: this.props.deleted,
-      votes: this.props.votes,
-      userVoted: this.props.user_voted,
+      isDeleted: this.props.answer.deleted,
+      votes: this.props.answer.votes,
+      userVoted: this.props.answer.user_voted,
+      endorsements: this.props.answer.endorsements
     })
-  },
-  deleteAnswer: function (id) {
-    this.setState({
-      isDeleted: true
-    }, delAnswer(id));
   },
   voteAnswer: function (id) {
     if (!this.state.userVoted) {
       this.setState({
-        votes: ++this.props.votes,
+        votes: ++this.props.answer.votes,
         userVoted: true
+      });
+
+    if (window.USER_META['role'] !== 'student')
+      this.setState({
+        endorsements: this.state.endorsements.concat(window.USER['name'])
       });
       upvote(id, 'answer');
     }
@@ -352,17 +364,19 @@ export var SingleAnswer = React.createClass({
     var answer = this.props.answer;
     answer.saveAnswer = this.saveAnswer;
     answer.voteAnswer = this.voteAnswer;
-    answer.deleteAnswer = this.deleteAnswer;
+    answer.deleteAnswer = this.props.answer.deleteAnswer;
     answer.major = 'Design';
     return (<Answer {...answer}/>);
   },
   render: function () {
     var answer = this.buildAnswer();
     return (
-      <div>
-        <p>{this.props.answer.subject}  {this.props.answer.number} {this.props.answer.answercount}</p>
-        <p>{ this.props.answer.question }</p>
-        { answer }
+      <div className="question answer">
+        <div className="question-notes"><span className="course-code">{this.props.answer.subject} {this.props.answer.number}</span><span class="dot"></span>{this.props.answer.answercount}</div>
+        <div className="question-title"><span>{ this.props.answer.question }</span></div>
+        <div className="question-answers">
+          { answer }
+        </div>
       </div>
     )
   }
@@ -375,10 +389,11 @@ export var Response = React.createClass({
     })
   },
   setResponse: function (e) {
-    if (e.target.value)
+    if (e.target.value) {
       this.setState({
         response: e.target.value,
       });
+    }
   },
   render: function () {
     return (
@@ -393,5 +408,6 @@ export var Response = React.createClass({
     )
   }
 });
+
 
 loadSassVariables();

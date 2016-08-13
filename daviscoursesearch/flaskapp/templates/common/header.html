@@ -60,7 +60,10 @@
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
                     <li>
-                      <a href="/feed">Feed</a>
+                      <a href="/write">Write</a>
+                    </li>
+                    <li>
+                      <a href="/read">Read</a>
                     </li>
                     <li>
                       <a href="{{ schedule_endpoint }}">Schedule</a>
@@ -70,9 +73,6 @@
                       <ul class="dropdown-menu">
                         <li>
                           <a href="/profile">Profile</a>
-                        </li>
-                        <li>
-                          <a href="/profile/qa">My Q&amp;As</a>
                         </li>
                         <li>
                           <a href="/settings">Settings</a>

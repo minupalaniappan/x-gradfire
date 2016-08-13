@@ -162,11 +162,6 @@ buttons
         background: $secondary;
     }
 
-    &.btn-link {
-        background: none;
-        color: $gray;
-    }
-
     &.btn-icon {
         font-size: 16px;
         line-height: 14px;
@@ -175,6 +170,20 @@ buttons
     &.btn-light-blue {
         background: $light-blue;
         color: #ffffff;
+    }
+
+    &.btn-delete {
+        background: $red;
+        color: #ffffff;
+    }
+
+    &.btn-link {
+        background: none !important;
+        color: $gray;
+
+        &.btn-delete {
+            color: $red;
+        }
     }
 
     &.btn-inverted {
@@ -513,10 +522,6 @@ questions & answers
         .btn-link {
             padding: 10px;
         }
-
-        .btn-delete {
-            color: $red;
-        }
     }
 
     .btn-save {
@@ -619,7 +624,7 @@ questions & answers
     }
 
     .question-actions .btn:first-child.btn-link {
-        padding-left: 0px;
+        padding: 0px;
     }
 } // end .question-answers
 
@@ -683,6 +688,7 @@ modal
             background: darken($primary, 5%);
             color: #ffffff;
         }
+
         &.btn-gray:hover {
             background: darken($super-light-gray, 5%);
             color: $gray;
@@ -697,9 +703,18 @@ modal
             color: #ffffff;
         }
 
+        &.btn-delete:hover {
+            background: darken($red, 5%);
+            color: #ffffff;
+        }
+
         &.btn-link:hover {
-            background: none;
+            background: none !important;
             color: $gray;
+
+            &.btn-delete {
+                color: $red;
+            }
         }
 
         &.btn-inverted {
@@ -716,6 +731,11 @@ modal
             &.btn-gray:hover {
                 background: rgba(225,225,225,1);
                 color: $default;
+            }
+
+            &.btn-delete:hover {
+                background: rgba(208,2,27,1);
+                color: #ffffff;
             }
         } // end .btn-inverted
     } // end .btn

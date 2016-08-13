@@ -76,18 +76,6 @@ var ENROLLMENT_DATASET_INDICES = {
       historicalWaitlist: 5,
       historicalDays: 6
 };
-var listenForInstructorChange = function() {
-      var teacherList = document.getElementById('teachers');
-      teacherList.addEventListener("change", function(option) {
-        var teacherSelected = option.target.value;
-        if(teacherSelected == 'All') {
-          delete sectionModalParameters['teacher'];
-        } else {
-          sectionModalParameters['teacher'] = teacherSelected;
-        }
-        showSections();
-      });
-};
 var setupEnrollment = function() {
   var enrollment_samples = window.COURSE['live_enrollment'];
   var live = dataForEnrollmentChart(enrollment_samples, window.COURSE['total_max_enrollment']);
@@ -266,172 +254,18 @@ var setupEnrollment = function() {
   });
 };
 
-var initialpopulateTeacher = function() {
-  $("#section_instructor_select").change(onInstructorChange.bind(this));
-  $("#select_teacher_per_term_data").change(populateTeacher.bind(this));
-  $("#per_term_data").change(populateTerm.bind(this));
-  var instructors = window.COURSE['grades'].map(function(grade) {
-    return grade['instructor'];
-  });
-  var instructorsDeDuped = _.uniq(instructors);
-  instructorsDeDuped.forEach(function(teacher) {
-    $('#select_teacher_per_term_data').append($("<option></option>").attr("value", teacher).text(teacher));
-  });
-};
-
-var populateTeacher = function() {
-  var flag = true;
-  $('#grade_spread').empty();
-  $('#per_term_data').find('option').remove().end();
-    var instructor = $("#select_teacher_per_term_data").find('option:selected').text();
-    for (grade in window.COURSE['grades']) {
-      if(window.COURSE['grades'][grade]['instructor'] === instructor){
-        var quarter_grade = window.COURSE['grades'][grade];
-        var term_name = "";
-        switch(quarter_grade['term_month']) {
-          case 10:
-            term_name = "Fall";
-            break;
-          case 1:
-            term_name = "Winter";
-            break;
-          case 3:
-            term_name = "Spring";
-            break;
-          default:
-            term_name = null;
-            break;
-        }
-        $('#per_term_data').append($("<option></option>").attr("value", quarter_grade['term_month']).text(term_name + ", " + quarter_grade['term_year']));
-        for (section_grade in window.COURSE['grades']){
-          if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && quarter_grade['term_month'] === window.COURSE['grades'][section_grade]['term_month'] && quarter_grade['term_year'] === window.COURSE['grades'][section_grade]['term_year']) {
-            populateTerm();
-            flag = false;
-          }
-        }
-      }
-    }
-    if (!$("#per_term_data option").length) {
-      $('#per_term_data').append($("<option></option>").attr("value", null).text("NO DATA"));
-      $('#grade_spread').append("<p>No data, sorry!</p>");
-      $('#display_grade_spread').remove();
-    }
-};
-
-var onInstructorChange = function() {
-  $("#section_list li").each(function() {
-      $(this).remove();
-  });
-};
-var populateTerm = function() {
-  var flag = true;
-  $('#grade_spread').empty();
-  var instructor = $("select[name='historical_data_seperate']").find('option:selected').text();
-  var term = $("select[name='fetch_per_term_data']").find('option:selected');
-  if(term === "NO DATA"){
-    $('#grade_spread').append("<p>No data, sorry!</p>");
-  } else {
-    for (section_grade in window.COURSE['grades']){
-      if(flag && instructor === window.COURSE['grades'][section_grade]['instructor'] && term.val() === String(window.COURSE['grades'][section_grade]['term_month']) && term.text().substring(term.text().length-4, term.text().length) === String(window.COURSE['grades'][section_grade]['term_year'])) {
-          flag = false;
-      }
-    }
-  }
-  loadGraph();
-};
-var loadGraph = function() {
-    $('#display_grade_spread').remove();
-    $('#appendGrades').append('<canvas id="display_grade_spread" style = "height: auto; width: 100%"></canvas>');
-    var instructor = $("#select_teacher_per_term_data option:selected").text();
-    var term_spec = $("select[name='fetch_per_term_data']").find('option:selected');
-    var term_month = term_spec.val();
-    var term_year = term_spec.text().substring(term_spec.text().length-4, term_spec.text().length);
-    var instructorGradeStats = window.COURSE['grades'].filter(function(grade) {
-      return grade['instructor'] == instructor && grade['term_year'] == term_year && grade['term_month'] == term_month;
-    })[0];
-
-    showStatsOnGradeChart(instructorGradeStats);
-};
-var showStatsOnGradeChart = function(instructorGradeStats) {
-  var ctx = $("#display_grade_spread").get(0).getContext("2d");
-  var idxOfAverage = instructorGradeStats['letters'].indexOf(instructorGradeStats['avg_letter_grade']);
-  backgroundColorArray = [];
-  hoverBackgroundColorArray = [];
-  borderColorArray = [];
-  borderColorHoverArray = [];
-  for (var i = 0; i < instructorGradeStats['letters'].length; i++) {
-    if(i == idxOfAverage) {
-      backgroundColorArray.push("#FFBFCA");
-      hoverBackgroundColorArray.push("#FA98A9");
-      borderColorArray.push("#FF5471");
-      borderColorHoverArray.push("#FF3657");
-    } else {
-      backgroundColorArray.push("#c6f6eb");
-      hoverBackgroundColorArray.push("#84ecd4");
-      borderColorArray.push("#65F7D6");
-      borderColorHoverArray.push("#50DEBD");
-    }
-  }
-
-  var data = {
-    labels: instructorGradeStats['letters'],
-    datasets: [{
-        label: "Grade Distributions for " + instructorGradeStats['instructor'],
-        backgroundColor: backgroundColorArray,
-        borderColor: borderColorArray,
-        borderWidth: 1,
-        hoverBackgroundColor: hoverBackgroundColorArray,
-        hoverBorderColor: borderColorHoverArray,
-        data: instructorGradeStats['distributions']
-      }],
-  };
-  var myBarChart = new Chart(ctx, {
-      type: 'bar',
-      data: data,
-      options: {
-        legend: {
-          display: false
-        },
-        animation: false,
-        scales: {
-          yAxes: [{
-            ticks: {
-              callback: function(value, index, ticks) {
-                return (value + '%');
-              }
-            },
-          }]
-        },
-        tooltips : {
-          callbacks: {
-             title: function(tooltipItems, data) {
-              return(instructorGradeStats['counts'][tooltipItems[0]['index']] + " students");
-            },
-             label: function(tooltipItems, data) {
-              if(idxOfAverage == tooltipItems['index']) {
-                return("Average: " + instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
-              } else {
-                return(instructorGradeStats['distributions'][tooltipItems['index']].toFixed(2) + "%");
-              }
-            }
-          }
-        }
-      }
-    });
-};
-
 var SectionBody = React.createClass({
   getInitialState: function () {
     return ({
       sort: 'seats',
       filter: 'all',
-      add: null
+      add: update.fetchIdForSectionBody(window.COURSE, window.ADDED_COURSES)
     });
   },
   renderSections: function () {
     var sections = JSON.parse(JSON.stringify(this.props.sections));
     if (this.state.filter !== 'all')
-      update.filterSections(sections, this.state.filter);
+      sections = update.filterSections(sections, this.state.filter);
     sections = update.sortSections(sections, this.state.sort);
 
     var sectionsInReact = [];
@@ -466,18 +300,35 @@ var SectionBody = React.createClass({
       sort: event.target.value
     });
   },
+  addCourse: function (id) {
+    common.addCourse(id, (payload) => {
+      this.setState({
+        add: id
+      });
+    });
+  },
+  delCourse: function (id) {
+    common.delCourse(id, (payload) => {
+      this.setState({
+        add: null
+      });
+    });
+  },
+  swapCourse: function (id1, id2) {
+    this.delCourse(id1);
+    this.addCourse(id2);
+  },
   handleButtonClick: function (props) {
     var id = props.id;
     switch (props.action) {
       case 'add':
-        common.addCourse(id, "");
-        this.setState({
-          add: id
-        });
+        this.addCourse(id);
         break;
       case 'delete':
+        this.delCourse(id);
         break;
       case 'swap':
+        this.swapCourse(this.state.add, id);
         break;
       default:
         break;
@@ -548,7 +399,7 @@ var Section = React.createClass({
                 <span className="crn">CRN: <strong>{ this.props.crn }</strong></span>
             </div>
         </div>
-        <button className="btn btn-small btn-dark-blue action" onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
+        <button className={update.mapClassesForScheduleModal(this.props.action)} onClick={this.props.handleChange.bind(null, this.props)}>{this.props.action}</button>
         <div className="meeting-types meetingWrapper">
           { meetingElems }
         </div>
@@ -665,27 +516,12 @@ var QuestionBody = React.createClass({
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
   setupEnrollment();
-  initialpopulateTeacher();
-  var resetButton = document.getElementById('resetButton');
-  if($("#instructor_analytics").css('display') != 'none') {
-    populateTeacher();
-  }
-  var sections = window.COURSE['sections'];
-  var subject = window.COURSE['subject'];
-  var number = window.COURSE['number'];
-  var term = window.COURSE['term_month'];
-  var year = window.COURSE['term_year'];
-  var instructors =  window.COURSE['instructors'];
-  var modalProps = {
-    sections: sections,
-    subject: subject,
-    number: number,
-    term: term,
-    year: year,
-    instructors:instructors
-  }
-
   var sections = JSON.parse(JSON.stringify(window.COURSE['sections']));
+  var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
+  var instructor = instructors[0];
+  var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
+  term = term['term_month'] +"," + term['term_year'];
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} sections = {sections} />, document.getElementsByClassName("modal-body")[0]);
-  ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0])
+  ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0]);
+  ReactDOM.render(<graph.GradeDistributionBody instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
 };

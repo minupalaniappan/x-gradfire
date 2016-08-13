@@ -1,0 +1,15 @@
+{% set page = 'read' %}
+{% set header_scripts = ['lib/underscore.js'] %}
+{% include 'common/header.html' %}
+
+<section class="main-inner clearfix">
+</section>
+
+<script id="answers" type="text/json">
+{{ answers | tojson }}
+</script>
+<script type="text/javascript">
+window.answers = JSON.parse(document.getElementById('answers').textContent);
+</script>
+
+{% include 'common/footer.html' %}
