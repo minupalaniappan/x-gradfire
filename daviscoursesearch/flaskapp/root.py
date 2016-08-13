@@ -27,9 +27,10 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
-from werkzeug.contrib.profiler import ProfilerMiddleware
-app.config['PROFILE'] = True
-app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30])
+# Profiler
+# from werkzeug.contrib.profiler import ProfilerMiddleware
+# app.config['PROFILE'] = True
+# app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30])
 
 @app.errorhandler(Exception)
 def handle_exception(error):
@@ -131,6 +132,7 @@ def home():
     if context['user_meta']:
         return redirect(url_for('profile'))
 
+    context['majors'] =    majors_by_id()
     return render_template('pages/index.html', **context)
 
 @app.route("/admin/api/major_reqs_by_id")
@@ -534,11 +536,11 @@ def apiDelAnswer():
 def add_question():
     user_meta = user_meta_by_id(session.get('user_id'))
     try:
-        question_id = store_question(request.form['subject'], request.form['number'],
+        question = store_question(request.form['subject'], request.form['number'],
             request.form['term_year'], request.form['term_month'],
             request.form['question'], user_meta['id'])
 
-        return json.dumps({'question_id': question_id})
+        return json.dumps(question)
     except DuplicateSubmissionError:
         return json.dumps({'error': 'dupe'})
     except UnverifiedUserError:
@@ -619,6 +621,7 @@ def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
+
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('pages/student_profile.html', **context, **service.profile.context(context))
