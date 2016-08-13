@@ -27,6 +27,10 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
+from werkzeug.contrib.profiler import ProfilerMiddleware
+app.config['PROFILE'] = True
+app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30])
+
 @app.errorhandler(Exception)
 def handle_exception(error):
     exception_summary = {
@@ -94,7 +98,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
     elif isinstance(session.get('term_month'), str): # Patch 1/30/16
         session['term_month'] = int(session.get('term_month'))
-    user_id = session.get('user_id', 0)
+    user_id = session.get('user_id', None)
+
     added_courses = added_courses_for_student(user_id)
 
     if not user_meta:
