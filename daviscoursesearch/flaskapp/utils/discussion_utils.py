@@ -145,21 +145,21 @@ def questionQueryForUserId(userId):
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
     q = """select row_to_json(question_and_answers) as questions from
-    (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
-            (%s = q.user_id) is_owner,
-            (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
-                (%s = ANY(array_agg(voters.id))) user_voted,
-                array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
-                coalesce(sum(vote), 0) votes,
-                (a.user_id = %s) is_owner
-                from course_answers a
-                join students on students.id = a.user_id
-                left join course_votes votes on votes.answer_id = a.id
-                left join students voters on voters.id = votes.user_id
-                where a.question_id = q.id and NOT a.deleted
-                group by a.id, students.id
-                ORDER BY students.role = 'student', sum(vote)) as ans) as answers
-            from course_questions as q
+        (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
+        (%s = q.user_id) is_owner,
+        (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+            (%s = ANY(array_agg(voters.id))) user_voted,
+            array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
+            coalesce(sum(vote), 0) votes,
+            (a.user_id = %s) is_owner
+            from course_answers a
+            join students on students.id = a.user_id
+            left join course_votes votes on votes.answer_id = a.id
+            left join students voters on voters.id = votes.user_id
+            where a.question_id = q.id and NOT a.deleted
+            group by a.id, students.id
+            ORDER BY students.role = 'student', sum(vote)) as ans) as answers
+        from course_questions as q
         left join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
         WHERE (q.subject || ' ' || q.number) = ANY(%s) AND NOT q.deleted
