@@ -51,8 +51,8 @@ def ensure_verified_session():
 def auth_required(func):
     @wraps(func)
     def verify_auth(*args, **kwargs):
-        if not verify_session(session.get('user_id'), session.get('token')) or
-            (request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
+        if not verify_session(session.get('user_id'), session.get('token')) or (
+            request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
             session.clear()
             return redirect(url_for('login'))
 
@@ -146,7 +146,7 @@ def admin_home():
 
 @app.route('/admin/email')
 @auth_required
-def admin_home():
+def admin_email():
     return render_template('admin/email.html', **template_context())
 
 @app.route('/admin/users')
