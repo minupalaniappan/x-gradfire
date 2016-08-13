@@ -27,6 +27,11 @@ app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
+# Profiler
+# from werkzeug.contrib.profiler import ProfilerMiddleware
+# app.config['PROFILE'] = True
+# app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30])
+
 @app.errorhandler(Exception)
 def handle_exception(error):
     exception_summary = {
@@ -51,8 +56,8 @@ def ensure_verified_session():
 def auth_required(func):
     @wraps(func)
     def verify_auth(*args, **kwargs):
-        if not verify_session(session.get('user_id'), session.get('token')) or
-            (request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
+        if not verify_session(session.get('user_id'), session.get('token')) or (
+            request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
             session.clear()
             return redirect(url_for('login'))
 
@@ -94,7 +99,8 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_year'], session['term_month'] = const.ACTIVE_TERM
     elif isinstance(session.get('term_month'), str): # Patch 1/30/16
         session['term_month'] = int(session.get('term_month'))
-    user_id = session.get('user_id', 0)
+    user_id = session.get('user_id', None)
+
     added_courses = added_courses_for_student(user_id)
 
     if not user_meta:
@@ -126,6 +132,7 @@ def home():
     if context['user_meta']:
         return redirect(url_for('profile'))
 
+    context['majors'] =    majors_by_id()
     return render_template('pages/index.html', **context)
 
 @app.route("/admin/api/major_reqs_by_id")
@@ -146,7 +153,7 @@ def admin_home():
 
 @app.route('/admin/email')
 @auth_required
-def admin_home():
+def admin_email():
     return render_template('admin/email.html', **template_context())
 
 @app.route('/admin/users')
@@ -529,11 +536,11 @@ def apiDelAnswer():
 def add_question():
     user_meta = user_meta_by_id(session.get('user_id'))
     try:
-        question_id = store_question(request.form['subject'], request.form['number'],
+        question = store_question(request.form['subject'], request.form['number'],
             request.form['term_year'], request.form['term_month'],
             request.form['question'], user_meta['id'])
 
-        return json.dumps({'question_id': question_id})
+        return json.dumps(question)
     except DuplicateSubmissionError:
         return json.dumps({'error': 'dupe'})
     except UnverifiedUserError:
@@ -614,6 +621,7 @@ def profile():
     if request.args.get('resend_verification'):
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
+
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('pages/student_profile.html', **context, **service.profile.context(context))
