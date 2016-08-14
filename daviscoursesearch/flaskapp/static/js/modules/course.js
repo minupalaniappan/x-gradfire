@@ -479,9 +479,8 @@ var QuestionBody = React.createClass({
   },
   sendQuestion: function (response) {
     common.addQuestion(response, (payload) => {
-      var jsnpayload = JSON.parse(payload)
-      var question = update.constructQuestion(window.USER_META, response, window.COURSE, jsnpayload['question_id']);
-      var questionList = update.addItem(this.state.questiondata, question);
+      var jsnpayload = JSON.parse(payload);
+      var questionList = update.addItem(this.state.questiondata, jsnpayload);
       this.setState({
         questiondata: questionList
       });
