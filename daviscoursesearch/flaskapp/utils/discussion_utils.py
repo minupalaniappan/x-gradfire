@@ -265,6 +265,11 @@ def add_vote(user_id, item_id, item_type):
     cur.execute("INSERT INTO course_votes (user_id, question_id, answer_id, vote) VALUES (%s, %s, %s, %s)",
         (user_id, question_id, answer_id, 1))
 
+def saveQuestion(user_id, question_id):
+    cur = db_conn.cursor()
+    cur.execute("INSERT INTO saved_questions (user_id, question_id) VALUES (%s, %s)",
+        (user_id, question_id))
+
 def deleteQuestion(user_id, question_id):
     cur = db_conn.cursor()
     try:

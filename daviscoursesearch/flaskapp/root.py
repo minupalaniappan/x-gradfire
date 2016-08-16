@@ -531,6 +531,11 @@ def apiDelAnswer():
     deleteAnswer(user_meta['id'], request.form['answer_id'])
     return '1'
 
+@app.route('/api/save_question', methods=['POST'])
+@auth_required
+def apiSaveQuestion():
+    return service.api.saveQuestion(session.get('user_id'), request.form['question_id'])
+
 @app.route('/api/add_question', methods=['POST'])
 @auth_required
 def add_question():
