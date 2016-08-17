@@ -19,6 +19,7 @@ export var API = {
       addAnswer: '/api/add_answer',
       delQuestion: '/api/del_question',
       delAnswer: '/api/del_answer',
+      saveQuestion: '/api/save_question',
       upvote: '/api/qa_upvote'
     }
 export function loadSassVariables() {
@@ -80,18 +81,20 @@ export function addCourse(course_id, callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, form_data => {
-        callback(form_data);
-      });
+      postFormData(endpoint, form_data, callback);
     }
 export function delCourse(course_id, callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
       form_data.append('course_id', course_id);
-      postFormData(endpoint, form_data, form_data => {
-        callback(form_data);
-      });
+      postFormData(endpoint, form_data, callback);
     }
+export function saveQuestion(question_id, callback) {
+  var form_data = new FormData();
+  form_data.append(question_id);
+  postFormData(API.saveQuestion, form_data, callback);
+}
+
 export function addQuestion(response, callback) {
       var form_data = new FormData();
       var question = null;
@@ -100,9 +103,7 @@ export function addQuestion(response, callback) {
       form_data.append('term_year', window.COURSE['term_year']);
       form_data.append('term_month', window.COURSE['term_month']);
       form_data.append('question', response);
-      postFormData(API.addQuestion, form_data, form_data => {
-        callback(form_data);
-      });
+      postFormData(API.addQuestion, form_data, callback);
     }
 export function delQuestion(question_id) {
       var form_data = new FormData();
@@ -114,9 +115,7 @@ export function addAnswer(answer, question_id, callback) {
       form_data.append('question_id', question_id);
       form_data.append('user_id', window.USER_META['id']);
       form_data.append('answer', answer);
-      postFormData(API.addAnswer, form_data, form_data => {
-        callback(form_data);
-      });
+      postFormData(API.addAnswer, form_data, callback);
     }
 export function delAnswer(answer_id) {
       var form_data = new FormData();

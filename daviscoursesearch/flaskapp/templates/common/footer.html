@@ -77,6 +77,7 @@
 <script>
   {% if user_meta %}
     window.USER_META = {{ user_meta | tojson }};
+    window.SAVED_QUESTIONS = {{ saved_questions | tojson }};
     window.intercomSettings = {
       app_id: "fiyo7fml",
       user_id: {{ user_meta['id'] }},
