@@ -138,13 +138,20 @@ def add_answer_count(question):
 
     return question
 
-def questionQueryForUserId(userId):
-    query = """
-
+def question_query_for_user_id(user_id, filter_sql_and_values):
     """
-def questions_and_answers_for_courses(courses, user_id):
-    # TODO add title as another dimension here to allow PE courses...
-    q = """select row_to_json(question_and_answers) as questions from
+    Parameters
+    user_id
+    filter_sql_and_values tuple of (sql (str), values (list))
+    """
+    try:
+        filter_sql = filter_sql_and_values[0]
+        values = filter_sql_and_values[1:]
+    except ValueError:
+        filter_sql = filter_sql_and_values
+        values = []
+
+    query = """select row_to_json(question_and_answers) as questions from
         (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
         (%s = q.user_id) is_owner,
         (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
@@ -162,17 +169,26 @@ def questions_and_answers_for_courses(courses, user_id):
         from course_questions as q
         left join course_votes votes on votes.question_id = q.id
         left join students on students.id = q.user_id
-        WHERE (q.subject || ' ' || q.number) = ANY(%s) AND NOT q.deleted
+        WHERE {} AND NOT q.deleted
         group by q.id, students.id
-        ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers;"""
+        ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers;""".format(filter_sql)
+
+    return (query, (user_id, user_id, user_id, user_id, *values))
+
+def questions_and_answers_for_courses(courses, user_id):
+    # TODO add title as another dimension here to allow PE courses...
 
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
+    q, values = question_query_for_user_id(user_id, ("(q.subject || ' ' || q.number) = ANY(%s)", subjectNumberPairs))
     cur = db_conn.cursor()
-    cur.execute(q, (user_id, user_id, user_id, user_id, subjectNumberPairs))
+    cur.execute(q, values)
 
-    questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
+    return transformQuestionRows(cur.fetchall(), user_id)
+
+def transformQuestionRows(questions, userId):
+    questions = [convert_timestamps(question[0]) for question in questions]
     questions = [escape_user_content(question) for question in questions]
-    questions = [add_user_answered(question, user_id) for question in questions]
+    questions = [add_user_answered(question, userId) for question in questions]
     questions = [add_url_to_question(question) for question in questions]
     questions = map(add_answer_count, questions)
 
@@ -207,6 +223,13 @@ def answers_for_courses(courses, user_id):
 
 def questions_and_answers_for_course(subject, number, user_id):
     return questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id)
+
+def saved_questions_for_user(user_id):
+    query, values = question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
+    cur = db_conn.cursor()
+    cur.execute(query, values)
+
+    return transformQuestionRows(cur.fetchall(), user_id)
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):
@@ -267,7 +290,7 @@ def add_vote(user_id, item_id, item_type):
 
 def saveQuestion(user_id, question_id):
     cur = db_conn.cursor()
-    cur.execute("INSERT INTO saved_questions (user_id, question_id) VALUES (%s, %s)",
+    cur.execute("INSERT INTO users_saved_questions (user_id, question_id) VALUES (%s, %s)",
         (user_id, question_id))
 
 def deleteQuestion(user_id, question_id):

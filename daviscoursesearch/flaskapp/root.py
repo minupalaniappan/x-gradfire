@@ -9,7 +9,7 @@ from .utils.discussion_utils import questions_and_answers_for_course, store_answ
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils.prereq_utils import store_prereq_json
-from .utils import utils
+from .utils import utils, discussion_utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
@@ -101,9 +101,11 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         session['term_month'] = int(session.get('term_month'))
     user_id = session.get('user_id', None)
 
-    added_courses = added_courses_for_student(user_id)
+    added_courses = []
+    if user_id:
+        added_courses = added_courses_for_student(user_id)
 
-    if not user_meta:
+    if user_id and not user_meta:
         user_meta = user_meta_by_id(user_id)
 
     try:
@@ -113,6 +115,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 
     return {
             'active_terms': utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
+            'saved_questions': discussion_utils.saved_questions_for_user(user_id),
             'added_courses': added_courses,
             'user_meta': user_meta,
             'sessions': const.TERM_SESSION_BY_MONTH,
