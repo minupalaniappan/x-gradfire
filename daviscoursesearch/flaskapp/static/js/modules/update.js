@@ -107,6 +107,10 @@ export function mapElementTextToState (type, state, state2) {
       		return 'Advice sent!'
       	else
       		return 'Give advice'
+      case 'isSaved':
+      	if (state)
+      		return ("Saved")
+      	return ("Save")
       default:
         break;
     }
@@ -127,6 +131,17 @@ export function mapClassesForScheduleModal (action) {
 			return;
 			break;
 	}
+}
+
+export function determineWordCountClass (wordcount) {
+	if (wordcount > 350)
+		return ({ color: 'green' });
+	else if (wordcount > 150)
+		return ({ color: 'blue' });
+	else if (wordcount > 0)
+		return ({ color: 'red' });
+	else
+		return ({ color: 'black' });
 }
 
 export function fetchTerm (key, terms) {
