@@ -154,6 +154,7 @@ def question_query_for_user_id(user_id, filter_sql_and_values):
     query = """select row_to_json(question_and_answers) as questions from
         (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
         (%s = q.user_id) is_owner,
+        (EXISTS (SELECT 1 FROM users_saved_questions saved WHERE saved.user_id = %s AND saved.question_id = q.id)) is_saved,
         (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
             array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
@@ -173,7 +174,7 @@ def question_query_for_user_id(user_id, filter_sql_and_values):
         group by q.id, students.id
         ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers;""".format(filter_sql)
 
-    return (query, (user_id, user_id, user_id, user_id, *values))
+    return (query, (user_id, user_id, user_id, user_id, user_id, *values))
 
 def questions_and_answers_for_courses(courses, user_id):
     # TODO add title as another dimension here to allow PE courses...
