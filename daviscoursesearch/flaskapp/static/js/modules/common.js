@@ -89,12 +89,6 @@ export function delCourse(course_id, callback) {
       form_data.append('course_id', course_id);
       postFormData(endpoint, form_data, callback);
     }
-export function saveQuestion(question_id, callback) {
-  var form_data = new FormData();
-  form_data.append(question_id);
-  postFormData(API.saveQuestion, form_data, callback);
-}
-
 export function addQuestion(response, callback) {
       var form_data = new FormData();
       var question = null;
@@ -113,6 +107,7 @@ export function delQuestion(question_id) {
 export function saveQuestion(question_id) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
+      form_data.append('user_id', window.USER_META['id']);
       postFormData(API.saveQuestion, form_data);
     }
 export function addAnswer(answer, question_id, callback) {
@@ -164,7 +159,7 @@ export var Question = React.createClass ({
       responseBoxIsShown: false,
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
-      isSaved: this.props.isSaved
+      isSaved: this.props.is_saved
     })
 
   },
@@ -188,11 +183,12 @@ export var Question = React.createClass ({
       userAnswered: false
     }, delAnswer(id));
   },
-  saveAnswer: function (id) {
+  saveCurrentQuestion: function (id) {
     this.setState({
       isSaved: true
     }, (id) => {
-      saveQuestion(id);
+      console.log(this.props.id);
+      saveQuestion(this.props.id);
     })
   },
   voteAnswer: function (id) {
@@ -259,7 +255,7 @@ export var Question = React.createClass ({
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
     replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
-    saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveQuestion}>{ saveText }</button>);
+    saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
     if (this.props.votable && this.props.user_id !== window.USER_META['id'])
@@ -414,7 +410,6 @@ export var Response = React.createClass({
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
-    console.log(wcClass);
     return (
       <div className="question-reply">
           <form>
