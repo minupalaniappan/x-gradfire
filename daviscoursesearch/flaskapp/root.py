@@ -688,20 +688,9 @@ def faq():
 def privacy():
     return render_template('static/privacy.html', **template_context())
 
-@app.route('/feed')
-@auth_required
-def feed():
-    context = template_context()
-    user_id = session['user_id']
-    feed_context = service.feed.context(user_id, context['added_courses'])
-    return render_template('pages/feed.html', **feed_context, **context)
-
-@app.route('/profile/qa')
-@auth_required
-def userQA():
-    return render_template('pages/user_qa.html',
-        contributions=service.profile.contributions(session['user_id']),
-        **template_context())
+@app.route('/saved')
+def saved():
+    return render_template('pages/saved.html', **template_context())
 
 @app.route('/read')
 @auth_required

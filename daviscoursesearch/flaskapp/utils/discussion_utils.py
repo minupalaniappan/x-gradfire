@@ -227,9 +227,9 @@ def questions_and_answers_for_course(subject, number, user_id):
 
 def saved_questions_for_user(user_id):
     query, values = question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
+    print (query, values)
     cur = db_conn.cursor()
     cur.execute(query, values)
-
     return transformQuestionRows(cur.fetchall(), user_id)
 
 def store_question(subject, number, term_year, term_month, question, user_id):
