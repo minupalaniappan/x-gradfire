@@ -57,7 +57,7 @@
       window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
     </script>
     <!-- Use non minified for Development -->
-    {% for script in footer_scripts|default([]) + ['lib/react.js'] + ['lib/react-dom.js'] + ['compiled.js'] %}
+    {% for script in footer_scripts|default([]) + ['lib/react.js'] + ['lib/react-dom.js'] + ['compiled.js'] + ['react-infinite.min.js'] %}
       <script type="text/javascript" src="{{ url_for('static', filename='js/{}'.format(script)) ~ '?' ~ cache_buster }}"></script>
     {% endfor %}
   </div>
