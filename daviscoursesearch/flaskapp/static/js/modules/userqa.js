@@ -1,5 +1,6 @@
 import * as common from 'common'
 import * as update from 'update'
+import * as infiniteload from 'infiniteload'
 
 export var UserQA = React.createClass({
 	getInitialState: function () {
@@ -50,14 +51,7 @@ export var UserQA = React.createClass({
 
 	},
 	renderQuestions: function (content) {
-		var elements = [];
-		content.forEach(item => {
-			item.hasSkip = false;
-			item.deleteQuestion = this.delete;
-			item.deleteAnswerAfterRespond = this.deleteAnswerAfterRespond;
-			elements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
-		});
-		return (elements);
+		return (<infiniteload.InfiniteQuestionList content={content} />);
 	},
 	renderAnswers: function (content) {
 		var elements = [];
