@@ -9,7 +9,7 @@ export var CourseFilter = React.createClass({
   render: function () {
     var optionelems = [];
     window.GE_PROGRESS.forEach(prog => {
-      optionelems.push((<option value = {prog[0]}>{ prog[0] }</option>));
+      optionelems.push((<option key={common.createReactRootIndex()} value = {prog[0]}>{ prog[0] }</option>));
     });
     return (
       <div className="dropdown-wrapper">
@@ -38,7 +38,7 @@ export var TermBody = React.createClass({
     var termelems = [];
     terms.forEach(ter => {
       var id = ter[0][0]+ter[0][1];
-      termelems.push(<Term ref = {id} term= { ter } />);
+      termelems.push(<Term key={common.createReactRootIndex()} ref = {id} term= { ter } />);
     });
     return (termelems);
   },
@@ -49,7 +49,7 @@ export var TermBody = React.createClass({
     });
   },
   render: function () {
-    var filter = (<CourseFilter ge = {this.state.ge} filterByTopic = {this.filterCourses}/>);
+    var filter = (<CourseFilter key={common.createReactRootIndex()} ge = {this.state.ge} filterByTopic = {this.filterCourses}/>);
     var terms = this.loadCoursesTaken(this.state.terms);
     return (
       <div>
@@ -70,7 +70,7 @@ export var Term = React.createClass({
     var termdata = this.props.term; //answers array
     var courses = [];
     termdata[1].forEach(course => {
-      courses.push(<TermCourse {...course}/>);
+      courses.push(<TermCourse key={common.createReactRootIndex()} {...course}/>);
     });
     return (
       <div className = "term">
@@ -112,7 +112,7 @@ export var TermCourse = React.createClass({
   render: function () {
     var responseBox, adviceBox;
     if (this.state.isShown)
-      responseBox = (<common.Response ref = {'response'} sendResponse = {this.addAdvice} />);
+      responseBox = (<common.Response key={common.createReactRootIndex()} ref = {'response'} sendResponse = {this.addAdvice} />);
     if (!this.state.answered)
       adviceBox = (<a onClick = {this.onClickAdvice} className="btn btn-small btn-gray">{this.state.advice}</a>)
     return (
@@ -163,7 +163,7 @@ export var ProgressBody = React.createClass({
         title: section[0].props.category,
         cards: section
       }
-      body.push(<ProgressSection {...sectionprops} />);
+      body.push(<ProgressSection key={common.createReactRootIndex()} {...sectionprops} />);
     });
     progressBody = (<div>{ body }</div>)
     return(<div>{ progressBody }</div>);
@@ -230,12 +230,12 @@ export function buildProgressCard(card, type, name) {
     category: category
   }
 
-  var renderedProgress = <Progress {...props}/>;
+  var renderedProgress = <Progress key={common.createReactRootIndex()} {...props}/>;
   return (renderedProgress);
 }
 
 
 export function _init() {
-  ReactDOM.render(<TermBody terms = {window.COMPLETED_COURSES}/>, document.getElementsByClassName("bottom-right")[0]);
-  ReactDOM.render(<ProgressBody />, document.getElementsByClassName("progress-list")[0]);
+  ReactDOM.render(<TermBody key={common.createReactRootIndex()} terms = {window.COMPLETED_COURSES}/>, document.getElementsByClassName("bottom-right")[0]);
+  ReactDOM.render(<ProgressBody key={common.createReactRootIndex()} />, document.getElementsByClassName("progress-list")[0]);
 }

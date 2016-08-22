@@ -252,10 +252,16 @@ export var Question = React.createClass ({
         questionAnswers = (<div className="question-answers">{ answers }</div>)
     }
 
+    if (!window.USER_META) {
+      replyQuestion = (<a href = {'/signup'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
+      saveQuestion = (<a href = {'/signup'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
+    } else {
+      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
+    }
+
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
-    replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
-    saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
     if (this.props.votable && this.props.user_id !== window.USER_META['id'])

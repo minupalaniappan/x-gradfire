@@ -286,7 +286,7 @@ var SectionBody = React.createClass({
   fetchTeachers: function () {
     var teacheroptions = [];
     window.COURSE['instructors'].forEach(teacher => {
-      teacheroptions.push(<option value = {teacher['name']}>{teacher['name']}</option>);
+      teacheroptions.push(<option key={common.createReactRootIndex()} value = {teacher['name']}>{teacher['name']}</option>);
     });
 
     return (teacheroptions);
@@ -382,7 +382,7 @@ var Section = React.createClass({
   buildMeetings: function () {
     var meetings = [];
     this.props.meetings.forEach(meeting => {
-      meetings.push(<SectionMeetings {...meeting} />);
+      meetings.push(<SectionMeetings key={common.createReactRootIndex()} {...meeting} />);
     });
 
     return (meetings);
@@ -446,9 +446,14 @@ var QuestionPrompt = React.createClass({
     });
   },
   render: function () {
-    var questionResponseBox;
+    var questionResponseBox, askAQuestion;
     if (this.state.isShown)
-      questionResponseBox = (<common.Response sendResponse={this.addQuestion}/>);
+      questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion}/>);
+    if (!window.USER_META) {
+      askAQuestion = (<a href = {'/signup'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>)
+    } else {
+      askAQuestion = (<button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
+    }
 
     return (
       <div>
@@ -457,7 +462,7 @@ var QuestionPrompt = React.createClass({
         </section>
         <div className="ask-question-wrapper">
             <span>Ask anything about this course.</span>
-            <button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>
+            { askAQuestion }
         </div>
         <div className="ask-question">
           { questionResponseBox }
@@ -488,11 +493,11 @@ var QuestionBody = React.createClass({
     });
   },
   renderQuestions: function (questions) {
-    return (<infiniteload.InfiniteList content={questions} type={'question'}/>);
+    return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={questions} type={'question'}/>);
   },
   render: function () {
     var elems, responseBox;
-    responseBox = (<QuestionPrompt writeQuestion = {this.sendQuestion}/>)
+    responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion}/>)
     if (Array.isArray(this.state.questiondata))
       elems = (this.renderQuestions(this.state.questiondata));
     return (
@@ -517,5 +522,5 @@ export var _init = function() {
   term = term['term_month'] +"," + term['term_year'];
   ReactDOM.render(<SectionBody key={common.createReactRootIndex()} sections = {sections} />, document.getElementsByClassName("modal-body")[0]);
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0]);
-  ReactDOM.render(<graph.GradeDistributionBody instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
+  ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
 };
