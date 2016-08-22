@@ -3,7 +3,6 @@ import * as userqa from 'userqa'
 
 export var InfiniteList = React.createClass({
 	getInitialState: function () {
-		console.log("Initial state triggered");
 		return ({
 			elements: this.buildElements(0, 4),
 			isInfiniteLoading: false,
@@ -13,7 +12,6 @@ export var InfiniteList = React.createClass({
 	buildElements: function (start, end) {
 		var stringOfElements = [];
 		var data = this.props.content;
-		console.log(data);
 		for (var i = start; i < end; i++) {
 			var item = data[i];
 			if (item) {
@@ -56,8 +54,8 @@ export var InfiniteList = React.createClass({
         }
 	},
 	elementInfiniteLoad: function() {
-        return <div className="infinite-list-item">
-            <img src = {'/static/imgs/load.gif'}/>
+        return <div style = {{textAlign: 'center'}}>
+            <img src = {'/static/imgs/load.gif'} width = "30" height = "30"/>
         </div>;
     },
     render: function() {

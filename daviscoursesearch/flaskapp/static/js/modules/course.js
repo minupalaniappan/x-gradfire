@@ -1,6 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as graph from 'graph'
+import * as infiniteload from 'infiniteload'
 
 var sectionModalParameters = {};
    var errors = {
