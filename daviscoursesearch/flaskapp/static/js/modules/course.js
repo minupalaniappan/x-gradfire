@@ -487,13 +487,7 @@ var QuestionBody = React.createClass({
     });
   },
   renderQuestions: function (questions) {
-    questionElems = [];
-    questions.forEach(question => {
-      question.hasSkip = false;
-      question.deleteQuestion = this.deleteQuestion;
-      questionElems.push(<common.Question key={common.createReactRootIndex()} {...question}/>)
-    });
-    return (questionElems);
+    return (<infiniteload.InfiniteList content={questions} type={'question'}/>);
   },
   render: function () {
     var elems, responseBox;

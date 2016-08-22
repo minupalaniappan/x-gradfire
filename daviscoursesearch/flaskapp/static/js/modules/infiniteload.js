@@ -1,39 +1,59 @@
 import * as common from 'common'
 import * as userqa from 'userqa'
 
-export var InfiniteQuestionList = React.createClass({
+export var InfiniteList = React.createClass({
 	getInitialState: function () {
+		console.log("Initial state triggered");
 		return ({
 			elements: this.buildElements(0, 4),
-			isInfiniteLoading: false
+			isInfiniteLoading: false,
+			page: 1
 		})
 	},
 	buildElements: function (start, end) {
-		var questions = [];
+		var stringOfElements = [];
 		var data = this.props.content;
+		console.log(data);
 		for (var i = start; i < end; i++) {
 			var item = data[i];
-			item.hasSkip = false;
-			item.deleteQuestion = userqa.UserQA.delete;
-			item.deleteAnswerAfterRespond = userqa.UserQA.deleteAnswerAfterRespond;
-			questions.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
+			if (item) {
+				if (this.props.type === 'question') {
+					item.hasSkip = false;
+					item.deleteQuestion = userqa.UserQA.delete;
+					item.deleteAnswerAfterRespond = userqa.UserQA.deleteAnswerAfterRespond;
+					stringOfElements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
+				} else {
+					item.deleteAnswer = userqa.UserQA.delete;
+					stringOfElements.push(<common.SingleAnswer key={common.createReactRootIndex()} answer={item}/>);
+				}
+			}
 		}
 
-		return (questions);
+		return (stringOfElements);
 	},
 	handleInfiniteLoad: function () {
 		var that = this;
-        this.setState({
-            isInfiniteLoading: true
-        });
-        setTimeout(function() {
-            var elemLength = that.state.elements.length,
-                newElements = that.buildElements(elemLength, elemLength + 4);
-            that.setState({
-                isInfiniteLoading: false,
+		if ((this.props.content.length - that.state.page * 4) > 4) {
+	        this.setState({
+	        	page: ++this.state.page,
+	            isInfiniteLoading: true
+	        });
+	        setTimeout(function() {
+	            var elemLength = that.state.elements.length,
+	                newElements = that.buildElements(elemLength, elemLength + 4);
+	            that.setState({
+	                isInfiniteLoading: false,
+	                elements: that.state.elements.concat(newElements)
+	            });
+	        }, 2500);
+        } else {
+        	var itemsLeft = ((that.state.page * 4) - this.props.content.length);
+        	var elemLength = that.state.elements.length,
+	                newElements = that.buildElements(elemLength, elemLength + itemsLeft);
+	        that.setState({
                 elements: that.state.elements.concat(newElements)
             });
-        }, 2500);
+        }
 	},
 	elementInfiniteLoad: function() {
         return <div className="infinite-list-item">

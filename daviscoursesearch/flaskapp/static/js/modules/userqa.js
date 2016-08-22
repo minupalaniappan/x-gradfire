@@ -51,16 +51,10 @@ export var UserQA = React.createClass({
 
 	},
 	renderQuestions: function (content) {
-		return (<infiniteload.InfiniteQuestionList content={content} />);
+		return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={content} type={'question'}/>);
 	},
 	renderAnswers: function (content) {
-		var elements = [];
-		content.forEach(item => {
-			item.deleteAnswer = this.delete;
-			elements.push(<common.SingleAnswer answer={item}/>);
-		});
-
-		return (elements);
+		return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={content} type={'answer'}/>);
 	},
 	fetchCourseFilters: function () {
 		var courseFilters = update.fetchCourses(this.state.content);
