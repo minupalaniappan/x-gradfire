@@ -464,6 +464,8 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     try:
         resp = make_response(render_template('pages/course.html',
             course=course_detail,
+            grade_views=grade_views,
+            max_grade_views=const.MAX_GRADE_VIEWS,
             show_grade_distrib=show_grade_distrib,
             **context))
         if not context['user_meta']:
