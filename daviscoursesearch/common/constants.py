@@ -3,6 +3,7 @@ from itertools import chain
 from .subjects_by_keyword import SUBJECTS_BY_KEYWORD
 import datetime
 
+MAX_GRADE_VIEWS = 3
 USER_ROLES = ['student', 'employee']
 REGISTRATION_START_DATES_BY_TERM = {
     (2016, 1): datetime.date(2015, 11, 2),
