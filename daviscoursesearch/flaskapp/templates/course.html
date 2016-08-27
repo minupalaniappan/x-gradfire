@@ -155,7 +155,7 @@
       <p>Description</p>
       <p>{{ course['description'] }}</p>
     </div>
-    {% if course['grades'] %}
+    {% if course['grades'] and show_grade_distrib %}
       <div id = 'gradeDistribution'>
         <div id = 'gradeFormContainer'>
           <p class="sectionTitle">Grade Distributions</p>
