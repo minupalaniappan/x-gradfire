@@ -58,11 +58,12 @@
                 {% endif %}
             </p>
         </div>
+
         <section class="page-header">
             <h3 class="page-title">Grades</h3>
         </section>
         <div id="distribution">
-            <!--{% if course['grades'] %}
+        {% if course['grades'] and show_grade_distrib %}
                 <div class="form-group">
                     <label>PROFESSOR</label>
                     <div class="dropdown-wrapper">
@@ -93,8 +94,10 @@
                 </div>
                 <div id='appendGrades'>
                 </div>
-            {% endif %}-->
         </div>
+        {% elif not show_grade_distrib %}
+            <a href="/signup">Sign up to view more grade distributions</a>
+        {% endif %}
         <section class="page-header">
             <h3 class="page-title">Enrollment</h3>
         </section>
