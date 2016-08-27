@@ -15,6 +15,7 @@ from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 from itertools import chain
+from . import service
 import copy
 import json
 import urllib.parse
@@ -454,10 +455,21 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     course_detail['json'] = utils.stringify_obj_for_json(copy.deepcopy(course_detail))
     course_detail['json'] = json.dumps(course_detail['json']).replace("'", "\\'").replace('\\"', '\\\\"')
 
+    show_grade_distrib = True
+    grade_views = 1
+    if not context['user_meta'] and course_detail['grades']:
+        grade_views = int(request.cookies.get('grade_views', grade_views))
+        show_grade_distrib = service.course.show_grade_distrib(grade_views)
+
     try:
-        return render_template('pages/course.html',
+        resp = make_response(render_template('pages/course.html',
             course=course_detail,
-            **context)
+            show_grade_distrib=show_grade_distrib,
+            **context))
+        if not context['user_meta']:
+            resp.set_cookie('grade_views', str(grade_views + 1))
+
+        return resp
     except StopIteration:
         # TODO return 404
         pass
