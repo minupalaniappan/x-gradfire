@@ -1,0 +1,157 @@
+{% set page = 'course' %}
+{% set header_scripts = ['lib/moment.min.js', 'lib/chart.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js', 'loader.js', 'lib/bootstrap.min.js'] %}
+{% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
+{% include 'common/header.html' %}
+
+<section class="main-inner clearfix">
+    <div class="course-left main-inner-col">
+        <div class="course-main">
+            <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
+            <p class="course-title">{{ course['title'] }}</p>
+            <!-- <span class="course-tip">Popular among design majors</span> -->
+            <button class="btn btn-primary" id="sectionModal" data-toggle="modal" data-target="#sModal" data-keyboard="true">VIEW SECTIONS</button>
+        </div>
+        <div class="course-questions">
+        </div>
+    </div>
+    <div class="course-right main-inner-col">
+        <section class="page-header">
+            <h3 class="page-title">Course Description</h3>
+        </section>
+        <div class="course-info">
+            <p class="course-description">{{ course['description'] }}</p>
+            <p class="course-terms"><strong>Terms Offered</strong>: <span class="current-term">Fall 2016</span>, <span>Winter 2017</span></p>
+            <p><strong>Units</strong>: {{ course['units_frmt'] }}</p>
+            <p class="course-seats"><strong>Seats Available</strong>: <span class="seats-available">{{ course['total_available_seats'] }}</span>/{{ course['total_max_enrollment'] }}</p>
+            <p class="course-fulfillments">
+                <strong>Fulfillments</strong>:<br>
+                {% for ge in course['ge_areas'] %}
+                    <span>{{ ge }}</span>
+                {% endfor %}
+            </p>
+            <p>
+                <strong>Prerequisites</strong>:<br>
+                {% if course['prerequisites'] %}
+                    {{ course['prerequisites'] }}
+                {% else %}
+                    none
+                {% endif %}
+            </p>
+            <p>
+                <strong>Instructors This Quarter</strong>:<br>
+                {% if course['instructors'] | length == 0 %}
+                    TBA
+                {% else %}
+                    {% for instructor in course['instructors'] %}
+                        <a href="{{ instructor['url'] }}">{{ instructor['name'] }}</a><br>
+                    {% endfor %}
+                {% endif %}
+            </p>
+            <p>
+                <strong>Textbooks</strong>:<br>
+                {% if course['textbooks'] | length == 0 %}
+                    None
+                {% else %}
+                    {% for textbook in course['textbooks'] %}
+                        <a href="{{ textbook['url'] }}" target="_blank">{{ textbook['title'] }}</a><br>
+                    {% endfor %}
+                {% endif %}
+            </p>
+        </div>
+        <section class="page-header">
+            <h3 class="page-title">Grades</h3>
+        </section>
+        <div id="distribution">
+            <!--{% if course['grades'] %}
+                <div class="form-group">
+                    <label>PROFESSOR</label>
+                    <div class="dropdown-wrapper">
+                        <div class="dropdown-select">
+                            <div class="dropdown-select-text dropdown-small">
+                                <span class="dropdown-select-value">
+                                    Professor Name
+                                </span>
+                                <i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                            </div>
+                            <select id = "select_teacher_per_term_data" name="historical_data_seperate"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>TERM</label>
+                    <div class="dropdown-wrapper">
+                        <div class="dropdown-select">
+                            <div class="dropdown-select-text dropdown-small">
+                                <span class="dropdown-select-value">
+                                    Term Name
+                                </span>
+                                <i class="dropdown-select-arrow fa fa-chevron-down"></i>
+                            </div>
+                            <select id="per_term_data" name="fetch_per_term_data"></select>
+                        </div>
+                    </div>
+                </div>
+                <div id='appendGrades'>
+                </div>
+            {% endif %}-->
+        </div>
+        <section class="page-header">
+            <h3 class="page-title">Enrollment</h3>
+        </section>
+        <div id = 'enrollment'>
+            {% if course['live_enrollment'] or course['historical_enrollment'] %}
+                <p><span>{{ pretty_sessions[course['term_month']] }} {{ course['term_year'] }}</span>{{ ' / ' ~ course['historical_enrollment']['session'] if course['historical_enrollment'] }}</p>
+              <section id="enrollment">
+                <div id="chart_div"></div>
+                <p id="xAxisLabel">Days Since First Pass Time</p>
+              </section>
+            {% else %}
+              <section id="enrollment">
+                  <p>Enrollment unavailable</p>
+              </section>
+            {% endif %}
+        </div>
+        <section class="page-header">
+            <h3 class="page-title">Related Courses</h3>
+        </section>
+        <div class="related-courses">
+            <ul class="related-course-list">
+                {% for related in course['related'] %}
+                    <li><a href="{{ related['url'] }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<div id="sModal" class="modal fade" role="dialog" tabindex='-1'>
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><span>{{ course['subject'] ~ ' ' ~ course['number'] }}</span> Sections</h3>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="filters">
+                </div>
+                <div id="sectionList">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% if 'user_id' in session and course['impacted_areas'] %}
+  <div>
+    <p>How this course helps you</p>
+    <div id = "progressContainer"></div>
+  </div>
+{% endif %}
+
+<script type="text/javascript">
+  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+  window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
+</script>
+
+{% include 'common/footer.html' %}
