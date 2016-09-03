@@ -58,12 +58,17 @@ navbar
     position: relative;
     z-index: 99;
 
+    .container {
+        display: table;
+        width: 100%;
+    }
+
     .container > div {
         vertical-align: middle;
     }
 
     .logo {
-        display: inline-block;
+        display: table-cell;
         padding: 15px 0px;
         vertical-align: middle;
         width: 115px;
@@ -74,9 +79,8 @@ navbar
     }
 
     .search-form {
-        display: inline-block;
-        margin-left: 15px;
-        width: 300px;
+        display: table-cell;
+        padding: 0px 15px 0px 15px;
     }
 
     ul, li {
@@ -89,13 +93,21 @@ navbar
     }
 
     .nav-right {
-        display: inline-block;
-        float: right;
+        display: table-cell;
         font-size: 12px;
         letter-spacing: 0.25px;
+        width: 430px;
 
         > ul {
             padding: 0px;
+        }
+
+        li > button {
+            background: $primary;
+            color: white;
+            padding: 3px 5px 3px 5px;
+            border-radius: 3px;
+            border: none;
         }
 
         li > a {

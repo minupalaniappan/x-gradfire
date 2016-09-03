@@ -59,6 +59,9 @@
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
+                    <li>
+                      <button class ="ask-question">Ask Question</button>
+                    </li>
                     {% if user_meta['role'] == 'student' %}
                     <li>
                       <a href="/mycourses">Courses</a>
