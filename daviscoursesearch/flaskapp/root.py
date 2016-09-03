@@ -646,9 +646,9 @@ def profile():
 
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
-        return render_template('pages/student_profile.html', **context, **service.profile.context(context))
+        return render_template('pages/student_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
     else:
-        return render_template('teacher_profile.html', **context, **service.uni_profile.context(context))
+        return render_template('teacher_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.uni_profile.context(context))
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
@@ -717,3 +717,13 @@ def read():
 def write():
     context = template_context()
     return render_template('pages/write.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context)
+
+@app.route('/mycourses')
+@auth_required
+def mycourses():
+    return render_template('pages/mycourses.html', **template_context())
+
+@app.route('/notifications')
+@auth_required
+def notifications():
+    return render_template('pages/notifications.html', **template_context())

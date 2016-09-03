@@ -9,7 +9,6 @@
             <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
             <p class="course-title">{{ course['title'] }}</p>
             <!-- <span class="course-tip">Popular among design majors</span> -->
-            <button class="btn btn-primary" id="sectionModal" data-toggle="modal" data-target="#sModal" data-keyboard="true">VIEW SECTIONS</button>
         </div>
         <div class="course-questions">
         </div>
@@ -44,16 +43,6 @@
                 {% else %}
                     {% for instructor in course['instructors'] %}
                         <a href="{{ instructor['url'] }}">{{ instructor['name'] }}</a><br>
-                    {% endfor %}
-                {% endif %}
-            </p>
-            <p>
-                <strong>Textbooks</strong>:<br>
-                {% if course['textbooks'] | length == 0 %}
-                    None
-                {% else %}
-                    {% for textbook in course['textbooks'] %}
-                        <a href="{{ textbook['url'] }}" target="_blank">{{ textbook['title'] }}</a><br>
                     {% endfor %}
                 {% endif %}
             </p>
@@ -126,31 +115,6 @@
         </div>
     </div>
 </section>
-
-
-<div id="sModal" class="modal fade" role="dialog" tabindex='-1'>
-    <div class="modal-dialog">
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><span>{{ course['subject'] ~ ' ' ~ course['number'] }}</span> Sections</h3>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="filters">
-                </div>
-                <div id="sectionList">
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% if 'user_id' in session and course['impacted_areas'] %}
-  <div>
-    <p>How this course helps you</p>
-    <div id = "progressContainer"></div>
-  </div>
-{% endif %}
 
 <script type="text/javascript">
   window.COURSE = JSON.parse('{{ course['json'] | safe }}');

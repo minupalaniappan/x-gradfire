@@ -21,7 +21,7 @@
 {% endmacro %}
 
 <section class="main-inner clearfix profile-top">
-    <div class="top-left main-inner-col">
+    <div class="main-inner-col">
         <section class="page-header">
             <h3 class="page-title">My Profile</h3>
             {# if not progress_up_to_date #}
@@ -39,33 +39,6 @@
             </ul>
         </div>
     </div>
-    <div class="top-right main-inner-col">
-        <section class="page-header">
-            <h3 class="page-title">Engagement</h3>
-            <div class="page-header-right">
-                <a class="btn btn-small btn-light-blue" href="/write">ANSWER QUESTIONS</a>
-            </div>
-        </section>
-        <div class="profile-engagement">
-            <ul>
-                <li>
-                    <strong>980</strong><span>views</span>
-                </li>
-                <li>
-                    <strong>1.3k</strong><span>words</span>
-                </li>
-                <li>
-                    <strong>150</strong><span>votes</span>
-                </li>
-                <li>
-                    <strong>7</strong><span>questions</span>
-                </li>
-                <li>
-                    <strong>10</strong><span>answers</span>
-                </li>
-            </ul>
-        </div>
-    </div>
 </section>
 <section class="main-inner clearfix profile-bottom">
     <div class="bottom-left main-inner-col">
@@ -78,24 +51,25 @@
     <div class="bottom-right main-inner-col">
     </div>
 </section>
-  <section>
-    <div>
-      <div class = "verification_block">
-          {% if not user_meta['verified'] and not request.args['resent_verification'] %}
-            <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
-          {% elif request.args['resent_verification'] %}
-            <section>Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
-          {% elif request.args['verified'] %}
-            <section>Verified</section>
-          {% endif %}
-      </div>
+<section>
+  <div>
+    <div class = "verification_block">
+        {% if not user_meta['verified'] and not request.args['resent_verification'] %}
+          <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
+        {% elif request.args['resent_verification'] %}
+          <section>Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
+        {% elif request.args['verified'] %}
+          <section>Verified</section>
+        {% endif %}
     </div>
-  </section>
-  <section id = "answerQuestions">
-  </section>
-  <section id = "progress_card">
-    <section id = "major_row" class="area_container"></section>
-  </section>
+  </div>
+</section>
+
+<section class = "main-inner clearfix" id = "feed">
+  <h3 class="page-title">Questions for you</h3>
+</section>
+
+
 
 
 <script type="text/javascript">
@@ -103,7 +77,7 @@
   window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
   window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
-  window.QUESTIONS = JSON.parse('{{ relevant_questions | tojson | safe }}');
+  window.QUESTIONS = JSON.parse('{{ questions | tojson | safe }}');
   window.COMPLETED_COURSES = JSON.parse('{{ completed_courses | tojson | safe }}');
 </script>
 {% include 'common/footer.html' %}

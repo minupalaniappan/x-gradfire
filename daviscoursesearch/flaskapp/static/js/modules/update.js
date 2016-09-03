@@ -49,31 +49,11 @@ export function constructAnswer (user, response, course, id, questionid) {
 	)
 }
 
-
-
-
 export function addItem (arr, obj) {
 	if (!Array.isArray(arr))
 		arr = [];
 	arr.push(obj);
 	return (arr);
-}
-
-export function removeCoursesFromTerm (terms, ge) {
-	var dupeterms = JSON.parse(JSON.stringify(terms));
-	if (ge === 'All')
-		return (dupeterms);
-	dupeterms.forEach(term => {
-		term[1] = term[1].filter(course => {
-			return (course['ge_areas'].indexOf(ge) !== -1);
-		});
-	});
-
-	dupeterms = dupeterms.filter(term => {
-		return (term[1].length);
-	});
-
-	return (dupeterms);
 }
 
 export function mapElementTextToState (type, state, state2) {
@@ -116,22 +96,6 @@ export function mapElementTextToState (type, state, state2) {
     }
 }
 
-export function mapClassesForScheduleModal (action) {
-	switch (action) {
-		case 'add':
-			return ('btn btn-small action btn-primary');
-			break;
-		case 'delete':
-			return ('btn btn-small action btn-delete');
-			break;
-		case 'swap':
-			return ('btn btn-small action btn-gray');
-			break;
-		default:
-			return;
-			break;
-	}
-}
 
 export function determineWordCountClass (wordcount) {
 	if (wordcount > 350)
@@ -157,59 +121,6 @@ export function fetchTerm (key, terms) {
 	});
 	return (termToReturn);
 }
-
-export function deleteMeeting (crn, term) {
-	term.forEach(day => {
-		var meetings = day['meetings'];
-		meetings.forEach(meeting => {
-			if (crn === meeting['id'])
-				meetings.splice(meetings.indexOf(meeting), 1);
-		});
-		if (!meetings.length)
-			term.splice(term.indexOf(day), 1);
-	});
-}
-
-export function fetchIdForSectionBody (course, addedcourses) {
-	var courses = _.flatten(addedcourses);
-	var courseMetaData = {
-		subject: course['subject'],
-		number: course['number'],
-		term_month: course['term_month'],
-		term_year: course['term_year']
-	}
-
-	if (_.findWhere(courses, courseMetaData))
-		return (_.findWhere(courses, courseMetaData)['id']);
-	else
-		return (null);
-}
-
-export function filterSections (sections, name) {
-	sections = sections.filter(section => {
-		return (name === section['instructor'])
-	});
-
-	return (sections);
-}
-
-export function sortSections (sections, sortby) {
-	sections = _.sortBy(sections, section => {
-		switch (sortby) {
-			case 'seats':
-				return (section['available_seats']);
-				break;
-			case 'crn':
-				return (parseInt(section['crn']));
-				break;
-			default:
-				break;
-		}
-	});
-
-	return (sections);
-}
-
 
 export function filterQA (content, filterby) {
 	if (filterby === 'all')

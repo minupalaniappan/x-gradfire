@@ -114,9 +114,6 @@
 							{% endif %}
 						</span>
 					</div>
-					{% if course['prerequisites'] %}
-						<p class="course-prereqs">Prerequisites: {{ course['prerequisites'] }}</p>
-					{% endif %}
 					{% if course['desc_headline'] %}
 						<p class="course-description">{{ course['desc_headline']|safe }}</p>
 					{% else %}
