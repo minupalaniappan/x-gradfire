@@ -81,6 +81,10 @@ navbar
     .search-form {
         display: table-cell;
         padding: 0px 15px 0px 15px;
+
+        .hidden {
+            display: none;
+        }
     }
 
     ul, li {

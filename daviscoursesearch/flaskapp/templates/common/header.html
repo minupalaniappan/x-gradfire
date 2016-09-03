@@ -48,7 +48,12 @@
                 <div class="input-wi" id="query_input_container">
                   <input class="hidden" type="submit" value=""/>
                   <i class="fa fa-search"></i>
-                  <input tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
+                  <input trigger="0" tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
+                </div>
+                <div class="input-wi hidden" id="question_input_container">
+                  <input class="hidden" type="submit" value=""/>
+                  <i class="fa fa-paper-plane"></i>
+                  <input trigger="1" tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Ask a question" name="q" id="query_input_large" class="form-input input-small">
                 </div>
               </form>
             </div>
@@ -60,7 +65,7 @@
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
                     <li>
-                      <button class ="ask-question">Ask Question</button>
+                      <button class ="ask-question" id="toggleSearchMedium" trigger="0">Ask a question</button>
                     </li>
                     {% if user_meta['role'] == 'student' %}
                     <li>
@@ -89,6 +94,17 @@
             </div>
         </div>
       </header>
+      <script type="text/javascript">
+        var toggle = document.getElementById("toggleSearchMedium");
+        var searchClass = document.getElementById("query_input_container");
+        var askQuestion = document.getElementById("question_input_container");
+        toggle.onclick = () => {
+          searchClass.classList.toggle("hidden");
+          askQuestion.classList.toggle("hidden");
+
+          $(toggle).html($(toggle).html() == 'Ask a question' ? 'Search courses' : 'Ask a question');
+        }
+      </script>
       <section id="main">
         <div class="container" id="{{ page }}_content">
     {% endif %}
