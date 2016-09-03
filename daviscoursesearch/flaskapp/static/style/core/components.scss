@@ -122,8 +122,22 @@ input fields, form inputs
             padding-left: 35px;
         }
     }
-
 } // end .input-wi
+
+.qinputcontainer {
+    display: table;
+    width: 100%;
+    input {
+        display: table-cell;
+    }
+    input:nth-child(3) {
+        width: 80%
+    }
+    input:nth-child(4) {
+        width: 18%;
+        margin-left: 5px;
+    }
+}
 
 /*
 buttons
