@@ -659,14 +659,6 @@ def paginate_link(page):
     else:
         return request.url + '?page={}'.format(page)
 
-@app.route('/schedule/<int:term_year>/<term_session>')
-@auth_required
-def schedule(term_year, term_session):
-    context = template_context()
-    schedData = service.schedule.getSchedule(context, term_year, term_session)
-    return render_template('pages/schedule.html',
-        days=json.dumps(const.SCHEDULE_DAYS), schedule_term=schedData, **context)
-
 @app.route('/sitemap')
 def sitemap():
     term_range = list(utils.term_range(const.LOWEST_TERM, const.MAX_TERM))
@@ -701,22 +693,6 @@ def faq():
 @app.route('/privacy')
 def privacy():
     return render_template('static/privacy.html', **template_context())
-
-@app.route('/saved')
-def saved():
-    return render_template('pages/saved.html', **template_context())
-
-@app.route('/read')
-@auth_required
-def read():
-    context = template_context()
-    return render_template('pages/read.html', answers=service.feed.answersRelevantToUserSchedule(session['user_id'], context['added_courses']['sections']), **context)
-
-@app.route('/write')
-@auth_required
-def write():
-    context = template_context()
-    return render_template('pages/write.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context)
 
 @app.route('/mycourses')
 @auth_required
