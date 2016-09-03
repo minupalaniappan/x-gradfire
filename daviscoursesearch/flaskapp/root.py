@@ -648,7 +648,7 @@ def profile():
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('pages/student_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
     else:
-        return render_template('teacher_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.uni_profile.context(context))
+        return render_template('pages/teacher_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.uni_profile.context(context))
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query

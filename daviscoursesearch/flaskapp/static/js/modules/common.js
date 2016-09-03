@@ -421,7 +421,7 @@ export var Response = React.createClass({
           <form>
             <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse} maxLength="500"></textarea>
             <div className="reply-actions">
-              <p style={wcClass}>{ wc }</p>
+              <div className = "wc-container" style={wcClass}><h6 className="wc-style">{ wc }</h6></div>
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
             </div>
           </form>

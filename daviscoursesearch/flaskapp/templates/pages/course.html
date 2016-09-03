@@ -8,7 +8,6 @@
         <div class="course-main">
             <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
             <p class="course-title">{{ course['title'] }}</p>
-            <!-- <span class="course-tip">Popular among design majors</span> -->
         </div>
         <div class="course-questions">
         </div>
@@ -87,22 +86,6 @@
         {% elif not show_grade_distrib %}
             <a href="/signup">Sign up to view more grade distributions</a>
         {% endif %}
-        <section class="page-header">
-            <h3 class="page-title">Enrollment</h3>
-        </section>
-        <div id = 'enrollment'>
-            {% if course['live_enrollment'] or course['historical_enrollment'] %}
-                <p><span>{{ pretty_sessions[course['term_month']] }} {{ course['term_year'] }}</span>{{ ' / ' ~ course['historical_enrollment']['session'] if course['historical_enrollment'] }}</p>
-              <section id="enrollment">
-                <div id="chart_div"></div>
-                <p id="xAxisLabel">Days Since First Pass Time</p>
-              </section>
-            {% else %}
-              <section id="enrollment">
-                  <p>Enrollment unavailable</p>
-              </section>
-            {% endif %}
-        </div>
         <section class="page-header">
             <h3 class="page-title">Related Courses</h3>
         </section>

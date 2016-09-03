@@ -99,13 +99,13 @@ export function mapElementTextToState (type, state, state2) {
 
 export function determineWordCountClass (wordcount) {
 	if (wordcount > 350)
-		return ({ color: 'green' });
+		return ({ backgroundColor: '#56B68B' });
 	else if (wordcount > 150)
-		return ({ color: 'blue' });
+		return ({ backgroundColor: '#4593ED' });
 	else if (wordcount > 0)
-		return ({ color: 'red' });
+		return ({ backgroundColor: '#ED4577' });
 	else
-		return ({ color: 'black' });
+		return ({ backgroundColor: '#595959' });
 }
 
 export function fetchTerm (key, terms) {
