@@ -345,12 +345,10 @@ var QuestionBody = React.createClass({
 export var _init = function() {
   ENROLLMENT_NUM_TICKS = 10;
   setupEnrollment();
-  var sections = JSON.parse(JSON.stringify(window.COURSE['sections']));
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
   var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
   term = term['term_month'] +"," + term['term_year'];
-  ReactDOM.render(<SectionBody key={common.createReactRootIndex()} sections = {sections} />, document.getElementsByClassName("modal-body")[0]);
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0]);
   ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
 

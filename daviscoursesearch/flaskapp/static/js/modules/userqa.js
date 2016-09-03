@@ -14,10 +14,7 @@ export var UserQA = React.createClass({
 	    this.setState({
 	      content: update.deleteItem(this.state.content, id)
 	    }, () => {
-	    	if (!this.props.isWrite)
-	    		common.delQuestion(id);
-	    	else
-	    		common.delAnswer(id);
+	    	common.delQuestion(id);
 	    });
 	},
 	deleteAnswerAfterRespond(id, reactElement, response) {
@@ -45,8 +42,6 @@ export var UserQA = React.createClass({
 			content = update.filterQA(content, this.state.filter);
 		content = update.sortQA(content, this.state.sort);
 
-		if (this.props.isWrite)
-			return (this.renderAnswers(content))
 		return (this.renderQuestions(content));
 
 	},
