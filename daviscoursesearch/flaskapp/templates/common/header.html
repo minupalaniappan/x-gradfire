@@ -89,8 +89,14 @@
                     </li>
                   </ul>
               {% else %}
-                  <a href="/login"><p id="login">SIGN IN</p></a>
-                  <a id="signup" href="/signup"><button id = "signupButton">JOIN DISCOURSE</button></a>
+                  <ul class = "logged-out-container">
+                    <li>
+                      <a href="/login">Login</a>
+                    </li>
+                    <li>
+                      <a href="/signup">Join</a>
+                    </li>
+                  </ul>
               {% endif %}
             </div>
         </div>

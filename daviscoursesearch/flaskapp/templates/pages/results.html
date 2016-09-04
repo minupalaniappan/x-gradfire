@@ -102,8 +102,10 @@
 						{{ '<span class="dot ge"></span>'|safe if course['student_unsatisfied_ge'] }}
 					</div>
 					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>:&nbsp;{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}</a>
+					<button class="course-top-review"><h6>View top review</h6></button>
 					<div class="course-avg-grade">Avg. Grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
 					<div class="course-info">
+						<i class="fa fa-check fa-1x"></i>
 						<span class="units">{{ course['units_frmt'] }} units</span>
 						<span class="dot"></span>
 						<span class="seats">

@@ -119,6 +119,11 @@ navbar
             display: block;
             padding: 20px 20px 19px 20px;
         }
+        .logged-out-container {
+            li {
+                float: right;
+            }
+        }
     } // end .nav-right
 
     .mobile-link {

@@ -49,7 +49,18 @@
 
     .course {
         .course-title {
-            padding-right: 90px;
+            padding-right: 10px;
+        }
+        .course-title, .fa, .course-top-review {
+            vertical-align: middle;
+        }
+
+        .course-top-review {
+            padding: 3px 5px 3px 5px;
+            background-color: $primary;
+            border-radius: 3px;
+            color: white;
+            border: none;
         }
 
         .dots {
