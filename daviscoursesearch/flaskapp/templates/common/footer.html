@@ -1,39 +1,21 @@
-    {% if page != "index" %}
-                {% macro dropdownSection(course) %}
-                  <div class = "idContainer" id = "{{ course['id'] }}">
-                    <a href = "{{ course['url'] }}" class = "link">
-                      {{ course['subject'] }} {{ course['number'] }}
-                    </a>
-                    <div class = "metaDataDropDown">
-                      <p class="section">{{ course['section'] }}</p>
-                      <p class = "crn">{{ course['crn'] }}</p>
-                    </div>
-                    <div class = "instructorData">
-                      <p class = "instructor">{{ course['instructor'] }}</p>
-                    </div>
-                    <div class = "delAction">
-                       <button class = "delBtn" courseID = "{{ course['id'] }}">Delete</button>
-                    </div>
-                  </div>
-                {% endmacro %}
-                {% macro dropdownSectionTermMonth(course) %}
-                  <div class = "termContainer" termMonth = "{{ course['term_month'] }}" termYear = "{{ course['term_year'] }}">
-                    <p class = "metaData">{{ course['term_month'] }} | {{ course['term_year'] }}</p>
-                    <div class = "classWrapper">
-                      <div style = "display: none"; id = "dropdownClone" class = "dropDownCloneContainer">
-                        {{ dropdownSection({}) }}
-                      </div>
-                    </div>
-                  </div>
-                {% endmacro %}
-                <div id = "termContainerClone" style = "display: none";>
-                  {{ dropdownSectionTermMonth({}) }}
-                </div>
-
-            </div>
-        </section>
-    {% endif %}
     <footer class="stickyFooter">
+      <div class ="registerFooter">
+        <div class = "registerFooter-header">
+          <i class="fa fa-times-circle"></i>
+          <h5>Make an account today!</h5>
+        </div>
+        <div class = "name-container">
+          <input type="text" placeholder="First name" class="form-input input-small">
+          <input type="text" placeholder="Last name" class="form-input input-small">
+        </div>
+        <input type="text" placeholder="Email address (.edu)" class="form-input input-small">
+        <input type="text" placeholder="Enter a password" class="form-input input-small">
+        <div class = "transcript-shortcut">
+          <input type="text" placeholder="Paste your transcript" class="form-input input-small">
+          <button class = "register-btn">Oasis</button>
+        </div>
+        <button class = "register-btn register-btn-go">Submit</button>
+      </div>
       <div class="container">
           <a href="/about">About</a>
           <a href="mailto:team@ucdiscourse.com">Contact</a>

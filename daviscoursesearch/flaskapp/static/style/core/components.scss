@@ -142,6 +142,21 @@ input fields, form inputs
 /*
 buttons
 */
+
+.register-btn {
+    height: 30px;
+    border: none;
+    color: white;
+    background-color: $green;
+    border-radius: 3px;
+    width: 100%;
+}
+
+.register-btn-go {
+    margin-top: 5px;
+    background-color: $primary;
+}
+
 .btn {
     background: $primary-dark;
     border: 0px;

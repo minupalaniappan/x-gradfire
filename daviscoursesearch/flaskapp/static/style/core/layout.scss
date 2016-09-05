@@ -200,6 +200,51 @@ footer {
         margin: 0px 15px;
         text-decoration: none;
     }
+    .registerFooter {
+        position: fixed;
+        background-color: #fafafa;
+        border: 1px solid $super-light-gray;
+        padding: 5px 15px 20px 15px;
+        bottom: 150px;
+        color: $gray;
+        right: calc(50% - 600px);
+        border-radius: 3px;
+        .registerFooter-header {
+            h5, i {
+                line-height: 38px;
+            }
+            h5 {
+                display: inline-block;
+            }
+            i {
+                float: left;
+            }
+        }
+        input {
+            margin: 5px 0px 5px 0px;
+        }
+        .transcript-shortcut {
+            display: table;
+            width: 100%;
+            input, button {
+                display: table-cell;
+            }
+            input {
+                width: 78%;
+                margin-right: 5px;
+            }
+            button {
+                width: 20%;
+            }
+        }
+        .name-container {
+            input:first-child, input:nth-child(2) {
+                display: inline-block;
+                width: auto;
+                margin: 10px 0px 5px 0px;
+            }
+        }
+    }
 }
 
 .main-content {
