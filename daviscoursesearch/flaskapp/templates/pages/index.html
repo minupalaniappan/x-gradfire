@@ -9,35 +9,14 @@
         <header class="home-nav">
             <div class="logo">
                 <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                    <img src="{{ url_for('static', filename = 'imgs/logo_white.png') }}">
+                    <p class = "thin-black">dis<span class = "bold-blue">course</span></p>
                 </a>
             </div>
             <div class="home-nav-right">
-                <a class="btn btn-white btn-inverted" href="/login">LOG IN</a>
+                <a class="btn btn-green" href="/login">LOG IN</a>
             </div>
         </header>
         <div class="home-center clearfix">
-            <div class="home-tips">
-                <h1>Make your college experience easier to manage.</h1>
-                <ul class="wdc-list">
-                    <li class="single">
-                        <h3><span>Track</span> your graduation progress</h3>
-                        <span class="single-detail">Know your academic standing</span>
-                    </li>
-                    <li class="single">
-                        <h3><span>Manage</span> your schedule</h3>
-                        <span class="single-detail">Make the best use of your time</span>
-                    </li>
-                    <li class="single">
-                        <h3><span>Connect</span> with other students</h3>
-                        <span class="single-detail">Ask and share tips about classes</span>
-                    </li>
-                    <li class="single">
-                        <h3><span>Get</span> course data for free</h3>
-                        <span class="single-detail">Yes - we have grade distribution data!</span>
-                    </li>
-                </ul>
-            </div>
             <div class="home-signup-form">
                 <div class="inner">
                     <h1>Sign Up</h1>

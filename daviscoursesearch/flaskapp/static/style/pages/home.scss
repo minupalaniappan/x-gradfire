@@ -1,6 +1,6 @@
 #page_index {
     .home-wrapper {
-        background: $primary;
+        background: $ultra-light-gray;
         padding: 50px 0px;
     }
 
@@ -25,47 +25,7 @@
         margin: 0 auto;
         max-width: 1000px;
         padding: 100px 0px;
-
-        &> div {
-            display: inline-block;
-            float: left;
-            width: 50%;
-        }
     }
-
-    .home-tips {
-        h1 {
-            font-style: italic;
-            font-size: 32px;
-            font-weight: 400;
-            margin-bottom: 35px;
-        }
-
-        // why discourse list
-        .wdc-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .single {
-            margin-bottom: 30px;
-
-            h3 {
-                font-weight: 300;
-
-                span {
-                    font-weight: 700;
-                }
-            }
-
-            .single-detail {
-                color: $super-light-blue;
-                display: block;
-                font-style: italic;
-            }
-        }
-    } // end .home-tips
 
     .home-signup-form {
         .inner {

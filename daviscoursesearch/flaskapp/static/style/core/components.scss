@@ -178,6 +178,11 @@ buttons
         color: #ffffff;
     }
 
+    &.btn-green {
+        background: $green;
+        color: #ffffff;
+    }
+
     &.btn-white {
         background: #ffffff;
         color: $default;

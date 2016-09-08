@@ -23,7 +23,7 @@ a {
     text-decoration: none;
     transition: color 0.25s;
 
-    &:after {
+    /*&:after {
         border-bottom: 1px solid $primary;;
         bottom: 0px;
         content: ' ';
@@ -34,7 +34,7 @@ a {
         transform: translateY(6px);
         right: 0;
         width: 100%;
-    }
+    }*/
 }
 
 @media (min-width: 767px) {

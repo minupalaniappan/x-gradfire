@@ -50,6 +50,21 @@ html {
 .clearfix { display: block; }
 
 /*
+Logo
+*/
+.thin-black {
+    font-family: Lato;
+    font-weight: 400;
+    color: black;
+}
+
+.bold-blue {
+    font-family: Lato;
+    font-weight: 700;
+    color: $primary;
+}
+
+/*
 navbar
 */
 .navbar {
