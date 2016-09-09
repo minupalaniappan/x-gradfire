@@ -108,8 +108,14 @@
         toggle.onclick = () => {
           searchClass.classList.toggle("hidden");
           askQuestion.classList.toggle("hidden");
-
+          clearValues($(askQuestion).children( ":text" ));
+          clearValues($(searchClass).children( ":text" ))
           $(toggle).html($(toggle).html() == 'Ask a question' ? 'Back to search' : 'Ask a question');
+        }
+        var clearValues = function (arr) {
+          $.each(arr, (index, value) => {
+            $(value).val("");
+          });
         }
       </script>
       <section id="main">

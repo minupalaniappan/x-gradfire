@@ -212,7 +212,6 @@ export var Question = React.createClass ({
     if (answer) {
       addAnswer(answer, this.props.id, (payload) => {
         var jsnpayload = JSON.parse(payload);
-        console.log(jsnpayload);
         var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
         var newanswerdata = update.addItem(this.state.answerdata, answerobject);
         this.setState({
