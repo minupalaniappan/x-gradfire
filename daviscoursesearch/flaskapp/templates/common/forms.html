@@ -57,20 +57,14 @@
   </div>
 {%- endmacro %}
 
-  {% macro role_select() -%}
-  <div class="instructorContainer">
-    <label class = "text-medium spacing" id = "roleBox">Select Role</label>
-    <div class="spacing" id = "selectRole">
-      <div class="">
-        <div class="selectform">
-          <select class="" name="roleSelect">
-            <option value="instructor">Instructor</option>
-            <option value="adviser">Adviser</option>
-            <option value="administration">Administration</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-      </div>
-    </div>
+{% macro role_select() -%}
+  <div class = "role-select-container">
+    <select class = "role-select">
+      <option>I am a student</option>
+      <option>I am an instructor</option>
+      <option>I am a counselor</option>
+      <option>Other</option>
+    </select>
+    <i class="dropdown-select-arrow fa fa-chevron-down"></i>
   </div>
-  {%- endmacro %}
+{%- endmacro %}

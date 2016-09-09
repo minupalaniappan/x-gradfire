@@ -1,10 +1,11 @@
 {
     "default": "#333333",
-    "ultra-light-gray": "#f5f5f5",
+    "ultra-light-gray": "#FCFCFC",
     "super-light-gray": "#e1e1e1",
     "green": "#56B68B",
     "light-gray": "#999999",
     "gray": "#666666",
+    "dark-gray": "#3A3A3A",
     "super-light-blue": "#AADCFF",
     "light-blue": "#B9C7D7",
     "primary": "#4A90E2",

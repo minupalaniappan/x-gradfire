@@ -174,7 +174,7 @@ buttons
     }
 
     &.btn-primary {
-        background: $primary;
+        background-color: $primary;
         color: #ffffff;
     }
 
@@ -272,6 +272,23 @@ tip
     }
 }
 
+.role-select-container {
+    .role-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        border: 1px solid $super-light-gray;
+        background-color: white;
+        border-radius: 3px;
+        padding: 15px 20px;
+        width: 100%;
+    }
+    i {
+        position: relative;
+        top: -33px;
+        left: 180px;
+    }
+}
+
 .dropdown-select {
     position: relative;
 
@@ -302,9 +319,7 @@ tip
     }
 
     select {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
+
         bottom: 0;
         height: 100%;
         left: 0;
@@ -730,6 +745,11 @@ modal
 
         &.btn-primary:hover {
             background: darken($primary, 5%);
+            color: #ffffff;
+        }
+
+        &.btn-green {
+            background: darken($green, 5%);
             color: #ffffff;
         }
 

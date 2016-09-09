@@ -39,7 +39,7 @@ a {
 
 @media (min-width: 767px) {
     // only show hover state for desktop
-    a:hover:not(.nh) {
+    a:hover:not(.nm) {
         color: $primary;
 
         &:after {
