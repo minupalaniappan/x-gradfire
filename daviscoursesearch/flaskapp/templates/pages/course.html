@@ -100,8 +100,21 @@
 </section>
 
 <script type="text/javascript">
-  window.COURSE = JSON.parse('{{ course['json'] | safe }}');
-  window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
+    window.COURSE = JSON.parse('{{ course['json'] | safe }}');
+    window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
+    if (window.USER_META) {
+        searchClass.classList.toggle("hidden");
+        askQuestion.classList.toggle("hidden");
+        var toggle = document.getElementById("toggleSearchMedium");
+        $(toggle).html($(toggle).html() == 'Back to search' ? 'Ask a question' : 'Back to search');
+        $('#questionDirection').val(window.COURSE['subject'] + " " + window.COURSE['number']);
+        toggle.onclick = () => {
+            searchClass.classList.toggle("hidden");
+            askQuestion.classList.toggle("hidden");
+            $(toggle).html($(toggle).html() == 'Back to search' ? 'Ask a question' : 'Back to search');
+            $('#questionDirection').val(window.COURSE['subject'] + " " + window.COURSE['number']);
+        }
+    }
 </script>
 
 {% include 'common/footer.html' %}

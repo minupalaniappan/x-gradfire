@@ -78,14 +78,26 @@
 		</nav>
 	</sidebar>
 	<section class="main-content results-listing main-inner-col">
-		<div class="results-title">
-			{% if instructors %}
-				<p id = "instructor_total">{{ instructors | length }} instructors</p>
-			{% endif %}
-			<p id = "course_total">{{ courses | length }} courses for {{ title }}</p>
-			<div class="course-keys">
-				<label class="key major"><span></span>Major</label>
-				<label class="key ge"><span></span>General Education</label>
+		<div class="results-change-container">
+			<div class = "change">
+				{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
+				<select id = 'sortSelect'>
+					{% for display, value in sort_options %}
+						<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
+				    {% endfor %}
+				</select>
+				<select>
+					<option>Fall</option>
+					<option>Winter</option>
+					<option>Spring</option>
+				</select>
+				<a rel="nofollow" href="{{ url_toggle_filter('grades') }}">Has grade data</a>
+			</div>
+			<div class = "results">
+				{% if instructors %}
+					<p id = "instructor_total">{{ instructors | length }} instructors</p>
+				{% endif %}
+				<p id = "course_total">{{ courses | length }} courses for {{ title }}</p>
 			</div>
 		</div>
 		<ul class="courses-list">
@@ -96,11 +108,6 @@
 			{% endfor %}
 			{% for course in courses %}
 				<li class="course">
-					<div class="dots">
-						{{ '<span class="dot major"></span>'|safe if course['student_major_hard_req'] }}
-						{{ '<span class="dot major"></span>'|safe if course['student_major_option'] }}
-						{{ '<span class="dot ge"></span>'|safe if course['student_unsatisfied_ge'] }}
-					</div>
 					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>:&nbsp;{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}</a>
 					<button class="course-top-review"><h6>View top review</h6></button>
 					<div class="course-avg-grade">Avg. Grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
