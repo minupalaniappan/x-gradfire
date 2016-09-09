@@ -253,8 +253,8 @@ export var Question = React.createClass ({
     }
 
     if (!window.USER_META) {
-      replyQuestion = (<a href = {'/signup'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
-      saveQuestion = (<a href = {'/signup'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
+      replyQuestion = (<a href = {'/'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
+      saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
     } else {
       replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);

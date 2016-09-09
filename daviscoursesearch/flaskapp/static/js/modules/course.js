@@ -35,7 +35,7 @@ var QuestionPrompt = React.createClass({
     if (this.state.isShown)
       questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion}/>);
     if (!window.USER_META) {
-      askAQuestion = (<a href = {'/signup'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>)
+      askAQuestion = (<a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>)
     } else {
       askAQuestion = (<button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
     }
