@@ -23,32 +23,19 @@
 <section class="main-inner clearfix profile-top">
     <div class="main-inner-col">
         <section class="page-header">
-            <h3 class="page-title">My Profile</h3>
+            <h3 class="page-title">{{ user_meta['name'] }}</h3>
             {# if not progress_up_to_date #}
             <div class="page-header-right transcript-info">
-                <span>transcript last updated: 6/20/16</span>
                 <a class="btn btn-light-blue btn-small" href="/settings">UPDATE TRANSCRIPT</a>
             </div>
             {# endif #}
         </section>
         <div class="profile-info">
             <ul>
-                <li>{{ user_meta['name'] }}</li>
                 <li>{{ user_meta['email'] }}</li>
                 <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
             </ul>
         </div>
-    </div>
-</section>
-<section class="main-inner clearfix profile-bottom">
-    <div class="bottom-left main-inner-col">
-        <section class="page-header">
-            <h3 class="page-title">Academic Progress</h3>
-        </section>
-        <div class="progress-list">
-        </div>
-    </div>
-    <div class="bottom-right main-inner-col">
     </div>
 </section>
 <section>

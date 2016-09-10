@@ -5,6 +5,13 @@
 }
 
 /*
+qa components
+*/
+.user-qa-list {
+    width: 80%;
+}
+
+/*
 input fields, form inputs
 */
 .form-group {
@@ -353,13 +360,17 @@ page header
 */
 .page-header {
     color: $gray;
-    margin-bottom: 35px;
     position: relative;
-
+    padding-bottom: 10px;
     .page-title {
         color: $default;
         display: inline-block;
         margin: 0 0 5px 0;
+        line-height: 25px;
+    }
+    .page-unanswered {
+        float: right;
+        line-height: 25px;
     }
 
     p {

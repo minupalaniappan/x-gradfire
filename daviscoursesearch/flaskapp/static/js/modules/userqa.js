@@ -97,7 +97,7 @@ export var UserQA = React.createClass({
 				<section className="main-content user-qa-list main-inner-col">
 			        <section className="page-header">
 			            <h3 className="page-title">{this.props.title}</h3>
-			            <label>{this.state.content.length} unanswered questions</label>
+			            <label className="page-unanswered">{this.state.content.length} unanswered questions</label>
 			        </section>
 			        <div className="listings">
 			        	{ content }
