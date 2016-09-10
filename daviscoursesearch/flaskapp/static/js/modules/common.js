@@ -219,7 +219,7 @@ export var QuestionLauncher = React.createClass({
           <input id ="questionDirection" type="text" name="" placeholder="Ask in" className="form-input input-small" style = {{paddingLeft: 5 + 'px'}} onChange={this.setCourse} value={this.state.raw_pretty}/>
         </div>);
     return (
-      <div>
+      <div className = "questionLauncherContainer">
         {launchState}
         <button className ="ask-question" id="toggleSearchMedium" onClick={this.changeMode} type="button">{this.determineDialogue(this.state.mode)}</button>
       </div>);

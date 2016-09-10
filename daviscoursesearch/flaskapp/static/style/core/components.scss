@@ -133,7 +133,6 @@ input fields, form inputs
 
 .qinputcontainer {
     display: table;
-    width: 100%;
     input {
         display: table-cell;
     }
@@ -143,6 +142,21 @@ input fields, form inputs
     input:nth-child(4) {
         width: 18%;
         margin-left: 5px;
+    }
+}
+
+#query_input_container {
+    padding-right: 20px;
+}
+
+.questionLauncherContainer {
+    display: table;
+    width: 100%;
+    div {
+        width: 80%;
+    }
+    div, button {
+        display: table-cell;
     }
 }
 
