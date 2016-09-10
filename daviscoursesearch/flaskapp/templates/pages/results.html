@@ -1,7 +1,6 @@
 {% set page = 'results' %}
-{% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
+{% set header_scripts = ['lib/jquery-2.2.0.min.js', 'loader.js'] %}
 {% set title = request.args.get('q') %}
-
 {% include 'common/header.html' %}
 
 {% import 'common/term_navigation.html' as term_nav with context %}
@@ -11,87 +10,21 @@
 {% endmacro %}
 
 <section class="main-inner">
-	<sidebar class="main-inner-col">
-		<nav>
-			<ul class="nav sort-by">
-				<label>Sort by <i class="fa fa-caret-down"></i></label>
-				{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
-				{% for display, value in sort_options %}
-					<li {{ 'class="selected"' if request.args.get('sort') == value }}>
-						<a href="{{ url_modify_keys(_raw=True, sort=value) }}">{{ display }}</a>
-					</li>
-				{% endfor %}
-			</ul>
-			<ul class="nav quarter">
-				<label>Quarter <i class="fa fa-caret-down"></i></label>
-				{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
-			</ul>
-			<ul class="nav filters">
-				<label>Filters <i class="fa fa-caret-down"></i></label>
-				{% if user_meta %}
-					<li>
-						{{ filter_checkbox('pslz_prereq') }}
-						<a href="{{ url_toggle_filter('pslz_prereq') }}">Classes I Can Take </a>
-					</li>
-					<li>
-						{{ filter_checkbox('pslz_major') }}
-						<a href="{{ url_toggle_filter('pslz_major') }}">My Major Reqs</a>
-					</li>
-					<li>
-						{{ filter_checkbox('pslz_ge') }}
-						<a href="{{ url_toggle_filter('pslz_ge') }}">My GE Reqs</a>
-					</li>
-					<li>
-						{{ filter_checkbox('pslz_no_cc') }}
-						<a href="{{ url_toggle_filter('pslz_no_cc') }}">Hide completed</a>
-					</li>
-				{% endif %}
-				<li>
-					{{ filter_checkbox('grades') }}
-					<a rel="nofollow" href="{{ url_toggle_filter('grades') }}">Has grade data</a>
-				</li>
-				<li>
-					{{ filter_checkbox('seats_avail') }}
-					<a rel="nofollow" href="{{ url_toggle_filter('seats_avail') }}">Only open classes</a>
-				</li>
-				<li>
-					{{ filter_checkbox('ld', default=True) }}
-					<a rel="nofollow" href="{{ url_toggle_filter('ld', default=True) }}">Lower Division</a>
-				</li>
-				<li>
-					{{ filter_checkbox('ud', default=True) }}
-					<a rel="nofollow" href="{{ url_toggle_filter('ud', default=True) }}">Upper Division</a>
-				</li>
-			</ul>
-			<ul class="nav fulfillments">
-				<label>Fulfillments <i class="fa fa-caret-down"></i></label>
-				{% if courses_ge_areas %}
-					{% for area, completed in courses_ge_areas %}
-						{% set code = ge_codes_by_area[area] %}
-						<li>
-							{{ filter_checkbox(code) }}
-								<a rel="nofollow"  {{ 'class="completed_area"'|safe if completed }} href="{{ url_toggle_filter(code) }}">{{ area }}</a>
-						</li>
-					{% endfor %}
-				{% endif %}
-			</ul>
-		</nav>
-	</sidebar>
-	<section class="main-content results-listing main-inner-col">
+	<section class="results-listing">
 		<div class="results-change-container">
 			<div class = "change">
-				{% set sort_options = [('Popularity', 'size'), ('Average Grade', 'avg_grade'), ('% Available', 'seats_avail'), ('Course Number', 'number')] %}
-				<select id = 'sortSelect'>
-					{% for display, value in sort_options %}
-						<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
-				    {% endfor %}
-				</select>
-				<select>
-					<option>Fall</option>
-					<option>Winter</option>
-					<option>Spring</option>
-				</select>
-				<a rel="nofollow" href="{{ url_toggle_filter('grades') }}">Has grade data</a>
+				{% set sort_options = [('Forum', 'size'), ('Grades', 'avg_grade'), ('Seats', 'seats_avail'), ('Code', 'number')] %}
+				<div class = "changeContainer">
+					<select id = 'sortSelect'>
+						{% for display, value in sort_options %}
+							<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
+					    {% endfor %}
+					</select>
+					<i class="fa fa-sort-desc"></i>
+				</div>
+				{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
+				<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "filterNav {{ 'highlighted' if request.args.get('grades')|int() == 1 }}">Has grade data</a>
+				<a rel="nofollow" href="{{ url_toggle_filter('pslz_no_cc') }}" class = "filterNav {{ 'highlighted' if request.args.get('pslz_no_cc')|int() == 1 }}">Hide completed</a>
 			</div>
 			<div class = "results">
 				{% if instructors %}

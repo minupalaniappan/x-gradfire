@@ -27,17 +27,14 @@
 {% endmacro %}
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}
-    <section id='toggleContent'>
-        <div class = "wrapperForTerms">
+    <div class = "changeContainer">
+        <select id = "term_select">
             {% for term in terms %}
                 {% set session = pretty_sessions[term[1]] %}
-                <div {{ 'class=currentTerm' if term == currentTerm }} class = "specficTermWrapper">
-                    <a href="{{ urlFormat.format(year=term[0], month=term[1], session=sessions[term[1]]) }}">
-                        {{ pretty_sessions[term[1]] }}
-                    </a>
-                </div>
+                <option {{ 'class=currentTerm' if term == currentTerm }} class = "specficTermWrapper">{{ pretty_sessions[term[1]] }}</option>
             {% endfor %}
-        </div>
-    </section>
+        </select>
+        <i class="fa fa-sort-desc"></i>
+    </div>
 {% endmacro %}
 

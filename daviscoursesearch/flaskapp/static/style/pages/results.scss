@@ -1,13 +1,33 @@
 #page_results {
+    #main {
+        padding-top: 15px;
+    }
     .results-change-container {
         border-bottom: 1px solid $super-light-gray;
-        padding: 10px 0px 10px 0px;
+        display: table;
+        width: 100%;
+        padding-bottom: 5px;
         div {
-            display: inline-block;
+            display: table-cell;
+            div, a {
+                display: inline-block;
+            }
+            a:hover {
+                background-color: $super-light-gray;
+                border-radius: 3px;
+            }
         }
-        div:nth-child(2) {
-            float: right;
+        .filterNav {
+            padding: 8px 10px;
+            margin-left: 10px;
         }
+        .highlighted {
+            background-color: $super-light-gray;
+            border-radius: 3px;
+        }
+    }
+    .results {
+        text-align: right;
     }
     .results-title {
         border-bottom: 1px solid $super-light-gray;
@@ -19,7 +39,9 @@
             margin-bottom: 0px;
         }
     } // end .results-title
-
+    .courses-list {
+        padding-top: 20px;
+    }
     .course {
         .course-title {
             padding-right: 10px;

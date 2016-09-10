@@ -272,6 +272,23 @@ tip
     }
 }
 
+.changeContainer {
+    margin-right: 10px;
+    #sortSelect, #term_select {
+        padding: 8px 10px;
+        padding-left: 0px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        border: none;
+        background-color: white;
+    }
+}
+
+.fa-sort-desc {
+    padding-bottom: 10px;
+    vertical-align: middle;
+}
+
 .role-select-container {
     .role-select {
         -webkit-appearance: none;
