@@ -46,4 +46,7 @@ document.getElementsByClassName('mobile-link')[0].addEventListener("click", func
     document.body.classList.toggle('nav-open');
 });
 
-ReactDOM.render(<common.QuestionLauncher key={common.createReactRootIndex()} mode={0}/>, document.getElementById('questionLauncher'));
+if (document.body.dataset.page !== 'course')
+  ReactDOM.render(<common.QuestionLauncher key={common.createReactRootIndex()} mode={0}/>, document.getElementById('questionLauncher'));
+else
+  ReactDOM.render(<common.QuestionLauncher key={common.createReactRootIndex()} mode={1} subject={window.COURSE['subject']} number = {window.COURSE['number']} pretty = {window.COURSE['subject'] + " " + window.COURSE['number']}/>, document.getElementById('questionLauncher'));

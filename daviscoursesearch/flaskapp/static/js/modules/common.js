@@ -149,9 +149,22 @@ export function postFormData(endpoint, form_data, callback) {
     }
 
 export var QuestionLauncher = React.createClass({
+  getDefaultProps: function() {
+    return ({
+      subject: '',
+      number: '',
+      pretty: ''
+    });
+  },
   getInitialState: function () {
     return ({
       mode: this.props.mode,
+      question: '',
+      subject: this.props.subject,
+      number: this.props.number,
+      query: '',
+      pretty: this.props.pretty,
+      raw_pretty: this.props.pretty
     });
   },
   determineDialogue: function (target) {
@@ -161,8 +174,32 @@ export var QuestionLauncher = React.createClass({
   },
   changeMode: function () {
     this.setState({
-      mode: !this.state.mode
-    })
+      mode: !this.state.mode,
+      question: '',
+      query: '',
+      subject: '',
+      number: '',
+      pretty: '',
+      raw_pretty: ''
+    });
+
+  },
+  setQuery: function (e) {
+    if (e.target.value)
+      this.setState({
+        query: e.target.value,
+      });
+  },
+  setQuestion: function (e) {
+    if (e.target.value)
+      this.setState({
+        question: e.target.value,
+      });
+  },
+  setCourse: function (e) {
+    this.setState({
+      raw_pretty: e.target.value
+    });
   },
   render: function () {
     var launchState;
@@ -171,15 +208,15 @@ export var QuestionLauncher = React.createClass({
         <div className="input-wi" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
           <i className="fa fa-search"></i>
-          <input type="text" placeholder="Search Classes or Professors" name="q" id="query_input_large" className="form-input input-small" />
+          <input type="text" placeholder="Search Classes or Professors" name="q" id="query_input_large" className="form-input input-small" onChange={this.setQuery} value={this.state.query}/>
         </div>);
     else
       launchState = (
         <div id="question_input_container" className="input-wi qinputcontainer">
           <input className="hidden" type="submit" value=""/>
           <i className="fa fa-paper-plane"></i>
-          <input type="text" placeholder="Ask a question" name="q" id="query_input_large" className="form-input input-small" />
-          <input id ="questionDirection" type="text" name="" placeholder="Ask in" className="form-input input-small" style = {{paddingLeft: 5 + 'px'}} />
+          <input type="text" placeholder="Ask a question" name="q" id="query_input_large" className="form-input input-small" onChange={this.setQuestion} value={this.state.question}/>
+          <input id ="questionDirection" type="text" name="" placeholder="Ask in" className="form-input input-small" style = {{paddingLeft: 5 + 'px'}} onChange={this.setCourse} value={this.state.raw_pretty}/>
         </div>);
     return (
       <div>
