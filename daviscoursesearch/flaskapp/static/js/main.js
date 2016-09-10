@@ -45,3 +45,5 @@ document.getElementsByClassName('mobile-link')[0].addEventListener("click", func
     event.preventDefault()
     document.body.classList.toggle('nav-open');
 });
+
+ReactDOM.render(<common.QuestionLauncher key={common.createReactRootIndex()} mode={0}/>, document.getElementById('questionLauncher'));

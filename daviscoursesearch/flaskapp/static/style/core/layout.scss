@@ -104,6 +104,14 @@ navbar
         .hidden {
             display: none;
         }
+
+        button {
+            background: $primary;
+            color: white;
+            padding: 3px 5px 3px 5px;
+            border-radius: 3px;
+            border: none;
+        }
     }
 
     ul, li {
@@ -123,14 +131,6 @@ navbar
 
         > ul {
             padding: 0px;
-        }
-
-        li > button {
-            background: $primary;
-            color: white;
-            padding: 3px 5px 3px 5px;
-            border-radius: 3px;
-            border: none;
         }
 
         li > a {

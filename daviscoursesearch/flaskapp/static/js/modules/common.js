@@ -148,6 +148,47 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
+export var QuestionLauncher = React.createClass({
+  getInitialState: function () {
+    return ({
+      mode: this.props.mode,
+    });
+  },
+  determineDialogue: function (target) {
+    if (!target)
+      return ("Ask a question");
+    return ("Search a class");
+  },
+  changeMode: function () {
+    this.setState({
+      mode: !this.state.mode
+    })
+  },
+  render: function () {
+    var launchState;
+    if (!this.state.mode)
+      launchState = (
+        <div className="input-wi" id="query_input_container">
+          <input className="hidden" type="submit" value=""/>
+          <i className="fa fa-search"></i>
+          <input type="text" placeholder="Search Classes or Professors" name="q" id="query_input_large" className="form-input input-small" />
+        </div>);
+    else
+      launchState = (
+        <div id="question_input_container" className="input-wi qinputcontainer">
+          <input className="hidden" type="submit" value=""/>
+          <i className="fa fa-paper-plane"></i>
+          <input type="text" placeholder="Ask a question" name="q" id="query_input_large" className="form-input input-small" />
+          <input id ="questionDirection" type="text" name="" placeholder="Ask in" className="form-input input-small" style = {{paddingLeft: 5 + 'px'}} />
+        </div>);
+    return (
+      <div>
+        {launchState}
+        <button className ="ask-question" id="toggleSearchMedium" onClick={this.changeMode} type="button">{this.determineDialogue(this.state.mode)}</button>
+      </div>);
+  }
+});
+
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({

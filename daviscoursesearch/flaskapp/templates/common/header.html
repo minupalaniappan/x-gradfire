@@ -45,16 +45,7 @@
                 {% if '1' in request.args.getlist('satisfy_my_ge') %}
                   <input type="hidden" name="satisfy_my_ge" value="1" />
                 {% endif %}
-                <div class="input-wi" id="query_input_container">
-                  <input class="hidden" type="submit" value=""/>
-                  <i class="fa fa-search"></i>
-                  <input trigger="0" tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
-                </div>
-                <div id="question_input_container" class="input-wi qinputcontainer hidden">
-                  <input class="hidden" type="submit" value=""/>
-                  <i class="fa fa-paper-plane"></i>
-                  <input trigger="1" tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Ask a question" name="q" id="query_input_large" class="form-input input-small">
-                  <input id ="questionDirection" type="text" name="" placeholder="Ask in" class="form-input input-small" style = "padding-left: 5px">
+                <div id = "questionLauncher">
                 </div>
               </form>
             </div>
@@ -65,9 +56,6 @@
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
-                    <li>
-                      <button class ="ask-question" id="toggleSearchMedium" trigger="0">Ask a question</button>
-                    </li>
                     {% if user_meta['role'] == 'student' %}
                     <li>
                       <a href="/mycourses">Courses</a>
