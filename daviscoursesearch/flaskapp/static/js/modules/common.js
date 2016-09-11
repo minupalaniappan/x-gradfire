@@ -168,33 +168,35 @@ export var QuestionLauncher = React.createClass({
     });
   },
   determineDialogue: function (target) {
+    if (this.state.question && this.state.raw_pretty)
+      return ("Submit it");
     if (!target)
       return ("Ask a question");
     return ("Search a class");
   },
   changeMode: function () {
-    this.setState({
-      mode: !this.state.mode,
-      question: '',
-      query: '',
-      subject: '',
-      number: '',
-      pretty: '',
-      raw_pretty: ''
-    });
-
+    if (this.state.question && this.state.raw_pretty)
+      console.log("Sending the question");
+    else
+      this.setState({
+        mode: !this.state.mode,
+        question: '',
+        query: '',
+        subject: '',
+        number: '',
+        pretty: '',
+        raw_pretty: ''
+      });
   },
   setQuery: function (e) {
-    if (e.target.value)
-      this.setState({
-        query: e.target.value,
-      });
+    this.setState({
+      query: e.target.value,
+    });
   },
   setQuestion: function (e) {
-    if (e.target.value)
-      this.setState({
-        question: e.target.value,
-      });
+    this.setState({
+      question: e.target.value,
+    });
   },
   setCourse: function (e) {
     this.setState({
