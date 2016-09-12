@@ -681,19 +681,6 @@ def subjects_for_term(term_year, term_session):
 def ucd_textbook_market():
     return render_template('blog/ucd_textbook_market.html', **template_context())
 
-@app.route('/about')
-def about():
-    return render_template('static/about.html', **template_context())
-@app.route('/team')
-def team():
-    return render_template('static/team.html', **template_context())
-@app.route('/faq')
-def faq():
-    return render_template('static/faq.html', **template_context())
-@app.route('/privacy')
-def privacy():
-    return render_template('static/privacy.html', **template_context())
-
 @app.route('/mycourses')
 @auth_required
 def mycourses():
@@ -703,3 +690,16 @@ def mycourses():
 @auth_required
 def notifications():
     return render_template('pages/notifications.html', **template_context())
+
+@app.route('/about')
+def about():
+    return render_template('pages/about.html', **template_context())
+@app.route('/team')
+def team():
+    return render_template('pages/team.html', **template_context())
+@app.route('/faq')
+def faq():
+    return render_template('pages/faq.html', **template_context())
+@app.route('/privacy')
+def privacy():
+    return render_template('pages/privacy.html', **template_context())

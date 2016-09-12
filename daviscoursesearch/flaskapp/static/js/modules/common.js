@@ -99,6 +99,16 @@ export function addQuestion(response, callback) {
       form_data.append('question', response);
       postFormData(API.addQuestion, form_data, callback);
     }
+export function addQuestionWithParams(response, subject, number, term_year, term_month, callback) {
+      var form_data = new FormData();
+      var question = null;
+      form_data.append('subject', subject);
+      form_data.append('number', number);
+      form_data.append('term_year', term_year);
+      form_data.append('term_month', term_month);
+      form_data.append('question', response);
+      postFormData(API.addQuestion, form_data, callback);
+    }
 export function delQuestion(question_id) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
@@ -148,6 +158,40 @@ export function postFormData(endpoint, form_data, callback) {
       xhr.send(form_data);
     }
 
+export var SaveCourse = React.createClass({
+  getInitialState: function () {
+    return({
+      mode: this.props.initialMode
+    });
+  },
+  addCourse: function () {
+    this.setState({
+      mode: 'delete'
+    }, this.APIaddCourse());
+  },
+  deleteCourse: function () {
+    this.setState({
+      mode: 'add'
+    }, this.APIdeleteCourse());
+  },
+  APIaddCourse: function () {
+    console.log("API called");
+  },
+  APIdeleteCourse: function () {
+    console.log("API called");
+  },
+  render: function () {
+    var currentMode;
+    console.log(this.props.initialMode);
+    console.log(this.state.mode);
+    if (this.state.mode === 'add')
+      currentMode = (<i className="fa fa-check fa-3x" onClick={this.addCourse}></i>);
+    else
+      currentMode = (<i className="fa fa-times fa-3x" onClick={this.deleteCourse}></i>);
+    return (<div>{currentMode}</div>);
+  }
+});
+
 export var QuestionLauncher = React.createClass({
   getDefaultProps: function() {
     return ({
@@ -175,18 +219,28 @@ export var QuestionLauncher = React.createClass({
     return ("Search a class");
   },
   changeMode: function () {
-    if (this.state.question && this.state.raw_pretty)
-      console.log("Sending the question");
-    else
-      this.setState({
-        mode: !this.state.mode,
-        question: '',
-        query: '',
-        subject: '',
-        number: '',
-        pretty: '',
-        raw_pretty: ''
-      });
+      if (this.state.question && this.state.raw_pretty) {
+        this.setState({
+          subject: this.state.raw_pretty.split(" ")[0],
+          number: this.state.raw_pretty.split(" ")[1],
+        }, this.writeQuestionFromLauncher(this.state.raw_pretty.split(" ")[0], this.state.raw_pretty.split(" ")[1]));
+      } else {
+        this.setState({
+          mode: !this.state.mode,
+          question: '',
+          query: '',
+          subject: '',
+          number: '',
+          pretty: '',
+          raw_pretty: ''
+        });
+    }
+  },
+  writeQuestionFromLauncher: function (subject, number) {
+    addQuestionWithParams(subject, number, '', '', this.state.question, (payload) => {
+      var jsnpayload = JSON.parse(payload);
+      console.log(payload);
+    });
   },
   setQuery: function (e) {
     this.setState({

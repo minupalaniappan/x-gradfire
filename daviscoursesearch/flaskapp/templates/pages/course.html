@@ -6,8 +6,11 @@
 <section class="main-inner clearfix">
     <div class="course-left main-inner-col">
         <div class="course-main">
-            <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
-            <p class="course-title">{{ course['title'] }}</p>
+            <div class = "course-header-container">
+                <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
+                <p class="course-title">{{ course['title'] }}</p>
+            </div>
+            <div id = "course-add-delete-container"></div>
         </div>
         <div class="course-questions">
         </div>

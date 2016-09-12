@@ -86,6 +86,13 @@ navbar
         vertical-align: middle;
     }
 
+    #user_actions {
+        text-align: right;
+        .dropdown {
+            text-align: left;
+        }
+    }
+
     .logo {
         display: table-cell;
         padding: 15px 0px;

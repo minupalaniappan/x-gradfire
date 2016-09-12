@@ -98,5 +98,5 @@ export var _init = function() {
   term = term['term_month'] +"," + term['term_year'];
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />, document.getElementsByClassName("course-questions")[0]);
   ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
-
+  ReactDOM.render(<common.SaveCourse initialMode={'add'} />, document.getElementById('course-add-delete-container'));
 };

@@ -27,10 +27,7 @@
 				<a rel="nofollow" href="{{ url_toggle_filter('pslz_no_cc') }}" class = "filterNav {{ 'highlighted' if request.args.get('pslz_no_cc')|int() == 1 }}">Hide completed</a>
 			</div>
 			<div class = "results">
-				{% if instructors %}
-					<p id = "instructor_total">{{ instructors | length }} instructors</p>
-				{% endif %}
-				<p id = "course_total">{{ courses | length }} courses for {{ title }}</p>
+				<p>{{ instructors | length +  courses | length}} results</p>
 			</div>
 		</div>
 		<ul class="courses-list">
