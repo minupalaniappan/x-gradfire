@@ -298,9 +298,13 @@ def add_enrollment_aggregates(course_query):
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
       SUM(available_seats) total_available_seats
-    FROM courses
+    FROM courses agg
     {}
-    GROUP BY term_year, term_month, subject, number, title) course_agg
+    WHERE agg.subject = courses.subject AND agg.number = courses.number
+      AND agg.title = courses.title
+      AND agg.term_year = courses.term_year
+      AND agg.term_month = courses.term_month
+    GROUP BY agg.term_year, agg.term_month, agg.subject, agg.number, agg.title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
