@@ -8,8 +8,8 @@
     <div class="container">
         <header class="home-nav">
             <div class="logo">
-                <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                    <p class = "thin-black">dis<span class = "bold-blue">course</span></p>
+                <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+                    <img src="{{ url_for('static', filename = 'imgs/courscript.jpg') }}">
                 </a>
             </div>
             <div class="home-nav-right">

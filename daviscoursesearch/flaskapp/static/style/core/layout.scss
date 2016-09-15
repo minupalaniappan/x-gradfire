@@ -95,9 +95,10 @@ navbar
 
     .logo {
         display: table-cell;
-        padding: 15px 0px;
+        /* padding: 15px 0px; */
         vertical-align: middle;
         width: 115px;
+        padding-top: 4px;
 
         &:after {
             display: none;
