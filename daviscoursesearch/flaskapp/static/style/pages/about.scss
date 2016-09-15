@@ -1,0 +1,109 @@
+#page_about {
+	.container {
+		max-width: 900px;
+	}
+	p {
+		line-height: normal;
+		margin-bottom: 0px;
+	}
+	header {
+		.search-form, .navigation {
+			display: none;
+		}
+		.logo {
+			display: inline-block;
+		}
+	}
+	.about {
+		max-width: 900px;
+		margin: 0 auto;
+		.about-title, .about-subheader, .about-storyTitle, .about-featureheader, .about-featurebody,
+		.about-person, .about-function {
+			font-family: 'Lato','Helvetica Neue', Helvetica, Arial, sans-serif;
+			font-weight: 400;
+		}
+
+		.about-title, .about-storyTitle {
+			font-weight: 700;
+		}
+
+		.about-featurebody {
+			font-weight: 300;
+			font-size: 16px;
+			color: $navy-gray;
+			line-height: 1.5em;
+			padding: 10px 0px 15px 0px;
+		}
+
+		.about-title {
+			color: $dark-gray;
+			font-size: 35px;
+			margin-bottom: 6px;
+		}
+
+		.about-subheader {
+			color: $light-gray;
+			font-size: 25px;
+		}
+
+		.about-storyTitle {
+			color: $navy-gray;
+			font-size: 24px;
+			margin-bottom: 18px;
+		}
+
+		.about-featureheader {
+			color: $light-gray;
+			font-size: 19px;
+			margin-bottom: 4px;
+		}
+
+		.banner {
+			padding: 10px 0px 50px 0px;
+			text-align: left;
+		}
+
+		.storyline {
+			padding: 10px 0px 10px 0px;
+			.subFeature {
+				.subHeader {
+					border-bottom: 1px solid $super-light-gray;
+					padding: 4px 0px 8px 0px;
+				}
+			}
+			.resource {
+				text-decoration: underline;
+				display: inline-block;
+				margin-right: 10px;
+			}
+		}
+
+		.team {
+			padding: 20px 0px 20px 0px;
+			.person {
+				display: inline-block;
+				margin-right: 10px;
+				.about-person {
+					padding: 5px 0px 5px 0px;
+					font-weight: 300;
+					color: $dark-gray;
+					font-size: 15px;
+					span {
+						font-weight: 400;
+						font-size: 15px;
+					}
+				}
+				.about-function {
+					color: $navy-blue;
+				}
+				img {
+					margin: 10px 10px 10px 0px;
+					width: 358px;
+					height: 230px;
+					object-fit: cover;
+					border-radius: 3px;
+				}
+			}
+		}
+	}
+}
