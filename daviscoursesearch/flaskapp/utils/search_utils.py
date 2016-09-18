@@ -243,6 +243,7 @@ def personalize_sql_query_for_search(course_query, request_args, user_meta):
 
 def add_major_requirements_to_search(course_query, user_id):
   course_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
+
   course_query.joins += (
     ('JOIN', """students ON students.id = %s""", user_id),
     ('LEFT JOIN', """majors_required_courses mrc ON
@@ -252,6 +253,10 @@ def add_major_requirements_to_search(course_query, user_id):
     ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s
       AND sgp.is_complete = false
       AND sgp.ge_area = ANY(courses.ge_areas)""", user_id),)
+
+def add_answer_count_to_search(course_query):
+  course_query.fields += ("""(SELECT count(1) FROM course_answers a
+    JOIN course_questions q ON q.subject = courses.subject AND q.number = courses.number AND q.id = a.question_id) answer_count""",)
 
 @redis_lru(slice=slice(2))
 @timeit
@@ -285,6 +290,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   sql_query.where_conditions += (('courses.from_transcript = false',), ('courses.term_year = %s AND courses.term_month = %s', *term))
   add_average_grade_to_course_query(sql_query)
   add_enrollment_aggregates(sql_query)
+  add_answer_count_to_search(sql_query)
   if user_meta:
     add_major_requirements_to_search(sql_query, user_meta['id'])
 

@@ -6,7 +6,9 @@ from itertools import chain
 def recentQuestionsForUser(user_id):
     # Should this include tentative courses too?
     completed_courses = student_utils.completed_courses_and_urls(user_id, transfer_courses=False)
-    return questions_and_answers_for_courses(completed_courses, user_id)
+
+    questions = questions_and_answers_for_courses(completed_courses, user_id)
+    return [question for question in questions if not question['userAnswered']]
 
 def answersRelevantToUserSchedule(user_id, added_courses):
     # answers to questions user has scheduled
