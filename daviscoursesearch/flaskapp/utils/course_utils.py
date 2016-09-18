@@ -9,6 +9,7 @@ from flask import url_for
 from datetime import datetime
 from itertools import groupby, chain
 from math import ceil
+from operator import itemgetter
 import json
 import re
 import psycopg2
@@ -275,6 +276,13 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
 
   return courses
 
+# Postgres 9.5 query planner no longer performs a smart join w/ subquery,
+# so in addition to joining on fields, we must add a where condition
+# to avoid a full table sort on courses...
+AGG_UNIQUE_COURSE_CONDITIONS = """agg.subject = courses.subject AND agg.number = courses.number
+      AND agg.title = courses.title
+      AND agg.term_year = courses.term_year
+      AND agg.term_month = courses.term_month"""
 def add_enrollment_aggregates(course_query):
   """
   Aggregates course query to class level from section level. Any WHERE conditions in the provided
@@ -282,17 +290,17 @@ def add_enrollment_aggregates(course_query):
   Conditions that refer to an aggregate are preserved in the original course query
   """
   where_conditions_non_agg = [condition for condition in course_query.where_conditions if 'courses.' in condition[0]]
+  if any('tsquery' in join[0] for join in course_query.joins):
+    where_conditions_non_agg += ('ts_rank(title_desc_tsv, tsquery) > 1e-20',)
   where_conditions_aggregate = [condition for condition in course_query.where_conditions if condition not in where_conditions_non_agg]
-  existing_where_conditions = ' AND '.join([''] + [condition[0] for condition in where_conditions_non_agg])
-  if existing_where_conditions:
-    existing_where_conditions = 'WHERE true' +  existing_where_conditions
+  sql_conditions_non_agg = list(map(itemgetter(0), where_conditions_non_agg))
+  sql_conditions_non_agg = [sql.replace('courses.', 'agg.') for sql in sql_conditions_non_agg] + [AGG_UNIQUE_COURSE_CONDITIONS]
+  where_conditions_lateral_join = 'WHERE {}'.format(' AND '.join(sql_conditions_non_agg)) if sql_conditions_non_agg else ''
   existing_values = [condition[1:] for condition in where_conditions_non_agg if isinstance(condition, tuple) and len(condition) > 1]
   existing_values = list(chain(*existing_values))
 
   course_query.where_conditions = where_conditions_aggregate
   course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
-  if any('tsquery' in join[0] for join in course_query.joins):
-    where_conditions_non_agg += ('ts_rank(title_desc_tsv, tsquery) > 1e-20',)
   course_query.joins += (
     ('JOIN LATERAL', """(SELECT subject, number, title, term_year, term_month,
       SUM(max_enrollment) total_max_enrollment,
@@ -300,16 +308,12 @@ def add_enrollment_aggregates(course_query):
       SUM(available_seats) total_available_seats
     FROM courses agg
     {}
-    WHERE agg.subject = courses.subject AND agg.number = courses.number
-      AND agg.title = courses.title
-      AND agg.term_year = courses.term_year
-      AND agg.term_month = courses.term_month
-    GROUP BY agg.term_year, agg.term_month, agg.subject, agg.number, agg.title) course_agg
+    GROUP BY term_year, term_month, subject, number, title) course_agg
     ON course_agg.subject = courses.subject
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""".format(existing_where_conditions), *existing_values),)
+      AND course_agg.term_month = courses.term_month""".format(where_conditions_lateral_join), *existing_values),)
 
   # Remove all where conditions except aggregates
   if course_query.group_by:

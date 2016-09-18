@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-
+trap "kill 0" SIGINT
 mkdir -p secret
 [ -f /secret/secret_key ] || echo "secret" > secret/secret_key
 [ -f /secret/aws_creds ] || echo "," > secret/aws_creds
