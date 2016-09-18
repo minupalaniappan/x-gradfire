@@ -29,9 +29,10 @@ app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
 
 # Profiler
-# from werkzeug.contrib.profiler import ProfilerMiddleware
-# app.config['PROFILE'] = True
-# app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30])
+# if app.debug:
+#     from werkzeug.contrib.profiler import ProfilerMiddleware
+#     app.config['PROFILE'] = True
+#     app.wsgi_app = ProfilerMiddleware(app.wsgi_app, restrictions=[30], sort_by=['cumtime'])
 
 @app.errorhandler(Exception)
 def handle_exception(error):
