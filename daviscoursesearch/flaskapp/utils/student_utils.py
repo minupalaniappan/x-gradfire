@@ -695,6 +695,7 @@ def parse_transcript(transcript_text):
       record = {'id': course_id,
         'units': re.sub('[^\.0-9]', '', course['units']),
         'letter_grading': letter_grading,
+        'letter_grade': course.get('grade'),
         'ge_areas': course.get('ge_areas')}
 
       if (int(course['term'].year), int(course['term'].session.value)) >= const.CURRENT_TERM:
@@ -725,8 +726,8 @@ def handle_transcript(user_id, transcript_text):
     completed_course['from_transcript'] = True
     try:
       cur.execute("""INSERT INTO students_completed_courses
-        (student_id, course_id, letter_grading, units, ge_areas, from_transcript)
-        VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", completed_course)
+        (student_id, course_id, letter_grading, letter_grade, units, ge_areas, from_transcript)
+        VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(letter_grade)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", completed_course)
     except psycopg2.IntegrityError as e:
       # Course completion already stored; move along
       pass
