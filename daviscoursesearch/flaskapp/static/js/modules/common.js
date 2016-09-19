@@ -184,15 +184,11 @@ export var SaveCourse = React.createClass({
     }, this.APIdeleteCourse());
   },
   APIaddCourse: function () {
-    console.log("API called");
   },
   APIdeleteCourse: function () {
-    console.log("API called");
   },
   render: function () {
     var currentMode;
-    console.log(this.props.initialMode);
-    console.log(this.state.mode);
     if (this.state.mode === 'add')
       currentMode = (<i className="fa fa-check fa-3x" onClick={this.addCourse}></i>);
     else
@@ -604,7 +600,7 @@ export var Response = React.createClass({
     return (
       <div className="question-reply">
           <form>
-            <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse} maxLength="500"></textarea>
+            <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
             <div className="reply-actions">
               <div className = "wc-container" style={wcClass}><h6 className="wc-style">{ wc }</h6></div>
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>

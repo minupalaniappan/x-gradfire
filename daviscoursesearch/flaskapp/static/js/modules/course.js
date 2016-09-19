@@ -12,9 +12,14 @@ var sectionModalParameters = {};
 
 var QuestionPrompt = React.createClass({
   getInitialState: function () {
+    var focusFlagForQuestion = common.getUrlParameters()['ask'];
+    if (parseInt(focusFlagForQuestion))
+      focusFlagForQuestion = true;
+    else
+      focusFlagForQuestion = false;
     return ({
-      isShown: false,
-      prompt: update.mapElementTextToState('prompt', false)
+      isShown: focusFlagForQuestion,
+      prompt: update.mapElementTextToState('prompt', focusFlagForQuestion)
     })
   },
   toggleResponseBox: function () {
@@ -33,16 +38,20 @@ var QuestionPrompt = React.createClass({
   render: function () {
     var questionResponseBox, askAQuestion;
     if (this.state.isShown)
-      questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion}/>);
+      questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     if (!window.USER_META)
       askAQuestion = (<div className = "ask-question-wrapper"><span>Ask anything about this course.</span><a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a></div>);
-
+    else
+      askAQuestion = (<button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
     return (
       <div>
         <section className="page-header">
             <h3 className="page-title">Questions</h3>
         </section>
-        { askAQuestion }
+        <div className="ask-question-wrapper">
+            <span>Ask anything about this course.</span>
+            { askAQuestion }
+        </div>
         <div className="ask-question">
           { questionResponseBox }
         </div>
