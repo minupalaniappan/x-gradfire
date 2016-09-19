@@ -487,7 +487,7 @@ def question_thread(subject=None, number=None, question_id=None):
     context = template_context()
     try:
         user_id = context.get('user_meta').get('id')
-    except ValueError:
+    except AttributeError:
         user_id = None
     context['question'] = service.question.question_thread_for_question(subject, number, question_id, user_id)
     return render_template('pages/question.html', **context)
@@ -496,7 +496,11 @@ def question_thread(subject=None, number=None, question_id=None):
 @app.route('/course/<subject>/<number>/question/<int:question_id>/answer/<int:answer_id>')
 def answer(subject=None, number=None, question_id=None, answer_id=None):
     context = template_context()
-    context['question'] = service.question.question_thread_for_question(subject, number, question_id)
+    try:
+        user_id = context.get('user_meta').get('id')
+    except AttributeError:
+        user_id = None
+    context['question'] = service.question.question_thread_for_question(subject, number, question_id, user_id)
     context['answerId'] = answer_id
 
     return render_template('pages/answer.html', **context)
