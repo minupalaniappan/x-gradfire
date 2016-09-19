@@ -16,7 +16,7 @@ import * as userqa from 'userqa'
 import * as mycourses from 'mycourses'
 import * as notifications from 'notifications'
 import * as question from 'question'
-import * as answer from 'answer'
+import * as answer from 'modules/answer'
 
 var initByPage = {
   'index': index._init,

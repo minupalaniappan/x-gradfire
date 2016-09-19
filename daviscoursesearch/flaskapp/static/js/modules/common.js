@@ -482,12 +482,17 @@ export var Answer = React.createClass({
 
 export var SingleAnswer = React.createClass({
   getInitialState: function () {
+    var answer = this.fetchAnswer();
     return ({
-      isDeleted: this.props.answer.deleted,
-      votes: this.props.answer.votes,
-      userVoted: this.props.answer.user_voted,
-      endorsements: this.props.answer.endorsements
-    })
+      isDeleted: answer.deleted,
+      votes: answer.votes,
+      userVoted: answer.user_voted,
+      endorsements: answer.endorsements
+    });
+  },
+  fetchAnswer: function () {
+    var answer = update.fetchAnswerById(this.props.question.answers, this.props.answerId);
+    return (answer);
   },
   voteAnswer: function (id) {
     if (!this.state.userVoted) {
@@ -506,11 +511,14 @@ export var SingleAnswer = React.createClass({
   saveAnswer: function (id) {
 
   },
+  deleteAnswer: function (id) {
+
+  },
   buildAnswer: function () {
-    var answer = this.props.answer;
+    var answer = this.fetchAnswer();
     answer.saveAnswer = this.saveAnswer;
     answer.voteAnswer = this.voteAnswer;
-    answer.deleteAnswer = this.props.answer.deleteAnswer;
+    answer.deleteAnswer = this.deleteAnswer;
     answer.major = 'Design';
     return (<Answer {...answer}/>);
   },
@@ -518,8 +526,8 @@ export var SingleAnswer = React.createClass({
     var answer = this.buildAnswer();
     return (
       <div className="question answer">
-        <div className="question-notes"><span className="course-code">{this.props.answer.subject} {this.props.answer.number}</span><span class="dot"></span>{this.props.answer.answercount}</div>
-        <div className="question-title"><span>{ this.props.answer.question }</span></div>
+        <div className="question-notes"><span className="course-code">{this.props.question.subject} {this.props.question.number}</span><span className="dot"></span>{this.props.question.answercount}</div>
+        <div className="question-title"><span>{ this.props.question.question }</span></div>
         <div className="question-answers">
           { answer }
         </div>

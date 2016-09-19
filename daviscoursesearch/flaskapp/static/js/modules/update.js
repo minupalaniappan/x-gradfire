@@ -9,10 +9,13 @@ export function deleteItem (items, id) {
 }
 
 export function fetchAnswerById (answers, id) {
+	var answerValue;
 	answers.forEach(answer => {
-		if (answer['id'] === id)
-			return (answer);
+		if (answer['id'] === id) {
+			answerValue = answer;
+		}
 	});
+	return (answerValue);
 }
 
 export function voteAnswer (user, obj, id) {

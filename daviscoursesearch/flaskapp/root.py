@@ -484,6 +484,7 @@ def question_thread(subject=None, number=None, question_id=None):
     except AttributeError:
         user_id = None
     context['question'] = service.question.question_thread_for_question(subject, number, question_id, user_id)
+    return render_template('pages/question.html', **context)
 
 
 @app.route('/course/<subject>/<number>/question/<int:question_id>/answer/<int:answer_id>')
