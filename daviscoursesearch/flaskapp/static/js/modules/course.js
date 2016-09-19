@@ -13,7 +13,7 @@ var sectionModalParameters = {};
 var QuestionPrompt = React.createClass({
   getInitialState: function () {
     var focusFlagForQuestion = common.getUrlParameters()['ask'];
-    if (parseInt(focusFlagForQuestion))
+    if (parseInt(focusFlagForQuestion) && window.USER_META)
       focusFlagForQuestion = true;
     else
       focusFlagForQuestion = false;
@@ -49,7 +49,6 @@ var QuestionPrompt = React.createClass({
             <h3 className="page-title">Questions</h3>
         </section>
         <div className="ask-question-wrapper">
-            <span>Ask anything about this course.</span>
             { askAQuestion }
         </div>
         <div className="ask-question">
