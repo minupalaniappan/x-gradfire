@@ -174,9 +174,9 @@ export var GradeChart = React.createClass({
 		            },
 		             label: function(tooltipItems, data) {
 		              if(indexOfAverageGrade == tooltipItems['index']) {
-		                return("Average: " + grades['distributions'][tooltipItems['index']].toFixed(2) + "%");
+		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s (average)");
 		              } else {
-		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "%");
+		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
 		              }
 		            }
 		          }
