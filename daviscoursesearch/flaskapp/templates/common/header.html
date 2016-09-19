@@ -45,7 +45,10 @@
                 {% if '1' in request.args.getlist('satisfy_my_ge') %}
                   <input type="hidden" name="satisfy_my_ge" value="1" />
                 {% endif %}
-                <div id = "questionLauncher">
+                <div class="input-wi" id="query_input_container">
+                  <input class="hidden" type="submit" value=""/>
+                  <i class="fa fa-search"></i>
+                  <input tabindex="1" type="text" value="{{ request.args.get('q', '') }}" placeholder="Search Classes or Professors" name="q" id="query_input_large" class="form-input input-small">
                 </div>
               </form>
             </div>
