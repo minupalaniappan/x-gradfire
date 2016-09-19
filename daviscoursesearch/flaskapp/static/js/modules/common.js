@@ -524,9 +524,10 @@ export var SingleAnswer = React.createClass({
   },
   render: function () {
     var answer = this.buildAnswer();
+    console.log(this.props.question);
     return (
       <div className="question answer">
-        <div className="question-notes"><span className="course-code">{this.props.question.subject} {this.props.question.number}</span><span className="dot"></span>{this.props.question.answercount}</div>
+        <div className="question-notes"><span className="course-code">{this.props.question.subject} {this.props.question.number}</span><span className="dot"></span>{this.props.question.answer_count} answer</div>
         <div className="question-title"><span>{ this.props.question.question }</span></div>
         <div className="question-answers">
           { answer }
