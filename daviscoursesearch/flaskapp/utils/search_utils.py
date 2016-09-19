@@ -40,7 +40,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   subject_candidates = []
 
   if not any(token.type == 'subject_code' for token in tokens):
-      subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords, tokens)
+      subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords)
       unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
       unmatched_keywords = [kw for kw in unmatched_keywords if kw]
       if subject_candidates:
@@ -127,7 +127,7 @@ def _log_search_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
-def subject_candidates_for_keywords(keywords, tokens):
+def subject_candidates_for_keywords(keywords):
   cur = db_conn.cursor()
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(keywords)

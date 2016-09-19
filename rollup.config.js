@@ -17,8 +17,8 @@ export default {
   moduleName: 'discourse',
   plugins: [ json(), babel({
     babelrc: false,
-    presets: ['react', 'es2015-rollup'],
+    presets: ['react', 'es2015-rollup', "stage-2"],
     exclude: 'node_modules/**'
-  }), includePaths(includePathOptions)],
+  }, "transform-object-rest-spread"), includePaths(includePathOptions)],
   dest: route + 'compiled.js'
 };
