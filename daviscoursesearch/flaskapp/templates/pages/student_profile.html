@@ -3,57 +3,28 @@
 {% set header_scripts = ['lib/chart.min.js','lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
 {% include 'common/header.html' %}
 
-{% macro questionCard (question) %}
-<div class = "questionCard" cardID = "{{ question['questionId'] }}">
-  <div class = "questionMetaData">
-    <p>{{ question['subject'] }} {{ question['number'] }}</p>
-  </div>
-  <div class = "questionContent">
-    <p>{{ question['questionText'] }}</p>
-  </div>
-  <div class = "questionResponse">
-    {% set questionPlaceholder = 'Answer this question' if user_meta['verified'] else 'Verify your email to answer.' %}
-      <input {{ 'disabled' if not user_meta['verified'] }} name="profileCardResponse" class = "questionResponseText" placeholder = "{{ questionPlaceholder }}" />
-
-    <button cardID = "{{ question['questionId'] }}" class = "questionSend">Submit</button>
-  </div>
-</div>
-{% endmacro %}
-
-<section class="main-inner clearfix profile-top">
-    <div class="main-inner-col">
-        <section class="page-header">
-            <h3 class="page-title">{{ user_meta['name'] }}</h3>
-            {# if not progress_up_to_date #}
-            <div class="page-header-right transcript-info">
-                <a class="btn btn-light-blue btn-small" href="/settings">UPDATE TRANSCRIPT</a>
-            </div>
-            {# endif #}
-        </section>
-        <div class="profile-info">
-            <ul>
-                <li>{{ user_meta['email'] }}</li>
-                <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
-            </ul>
-        </div>
-    </div>
-</section>
-<section>
-  <div>
-    <div class = "verification_block">
-        {% if not user_meta['verified'] and not request.args['resent_verification'] %}
-          <section><a href="{{ url_for('profile', resend_verification=1) }}">Verify account</a></section>
-        {% elif request.args['resent_verification'] %}
-          <section>Re-sent verification email to {{ user_meta['email'] }}. If this address is incorrect, please <a href="/preferences">update your address</a>.</section>
-        {% elif request.args['verified'] %}
-          <section>Verified</section>
-        {% endif %}
-    </div>
-  </div>
-</section>
-
-<section class = "main-inner clearfix" id = "feed">
-  <h3 class="page-title">Questions for you</h3>
+<section class = "main-inner ">
+  <section class="profile-top main-inner-col">
+      <div>
+          <section class="page-header">
+              <h3 class="page-title">{{ user_meta['name'] }}</h3>
+              {# if not progress_up_to_date #}
+              <div class="transcript-info">
+                  <a class="btn btn-light-blue btn-small" href="/settings">UPDATE TRANSCRIPT</a>
+              </div>
+              {# endif #}
+          </section>
+          <div class="profile-info">
+              <ul>
+                  <li>{{ user_meta['email'] }}</li>
+                  <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
+              </ul>
+          </div>
+      </div>
+  </section>
+  <section class = "main-inner-col" id = "feed">
+    <h3 class="page-title">Questions for you</h3>
+  </section>
 </section>
 
 

@@ -70,24 +70,22 @@ export var UserQA = React.createClass({
 		var courses = this.fetchCourseFilters();
 		return (
 			<div>
-				<sidebar className="main-inner-col">
-					<nav>
-			            <select onChange={this.changeFilter}>
-			            	{ courses }
-			            </select>
-			        </nav>
-			        <nav>
-			        	<select onChange={this.changeSort}>
-			        		<option value = "recent">Recent</option>
-			        		<option value = "votes">Votes</option>
-			        		<option value = "answers">Answers</option>
-			        	</select>
-			        </nav>
-			    </sidebar>
 				<section className="main-content user-qa-list main-inner-col">
 			        <section className="page-header">
 			            <h3 className="page-title">{this.props.title}</h3>
 			            <label className="page-unanswered">{this.state.content.length} unanswered questions</label>
+			            <nav>
+				            <select onChange={this.changeFilter}>
+				            	{ courses }
+				            </select>
+				        </nav>
+				        <nav>
+				        	<select onChange={this.changeSort}>
+				        		<option value = "recent">Recent</option>
+				        		<option value = "votes">Votes</option>
+				        		<option value = "answers">Answers</option>
+				        	</select>
+				        </nav>
 			        </section>
 			        <div className="listings">
 			        	{ content }
