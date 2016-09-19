@@ -16,6 +16,7 @@ import * as userqa from 'userqa'
 import * as mycourses from 'mycourses'
 import * as notifications from 'notifications'
 import * as question from 'question'
+import * as answer from 'answer'
 
 var initByPage = {
   'index': index._init,
@@ -29,7 +30,8 @@ var initByPage = {
   'user_settings': user_settings._init,
   'mycourses': mycourses._init,
   'notifications': notifications._init,
-  'question': question._init
+  'question': question._init,
+  'answer': answer._init
 };
 
 var start = function() {

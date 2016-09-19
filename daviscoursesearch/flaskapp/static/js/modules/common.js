@@ -526,7 +526,13 @@ export var SingleAnswer = React.createClass({
       </div>
     )
   }
-})
+});
+
+export var SingleQuestion = React.createClass({
+  render: function () {
+    return (<Question {...this.props}/>);
+  }
+});
 
 export var Response = React.createClass({
   getInitialState: function () {

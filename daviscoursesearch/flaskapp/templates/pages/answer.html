@@ -1,8 +1,10 @@
 {% set page = 'answer' %}
+{% set header_scripts = ['lib/underscore.js'] %}
 {% include 'common/header.html' %}
-<ul class="questions-list answers-list">
-</ul>
-<script id="question_json" type="text/json">
-{{- question | tojson -}}
+<div class="main-inner-col" id = "answer-slug">
+</div>
+<script type="text/javascript">
+    window.question = JSON.parse('{{ question | tojson | safe }}');
+    window.answer_id = JSON.parse('{{ answerId | tojson | safe }}');
 </script>
 {% include 'common/footer.html' %}
