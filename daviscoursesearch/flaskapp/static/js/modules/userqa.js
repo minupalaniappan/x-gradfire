@@ -27,12 +27,12 @@ export var UserQA = React.createClass({
 	},
 	changeFilter: function (event) {
 		this.setState({
-			filter: event.target.getAttribute("data")
+			filter: event.target.value
 		});
 	},
 	changeSort: function (event) {
 		this.setState({
-			sort: event.target.getAttribute("data")
+			sort: event.target.value
 		});
 	},
  	renderContent: function () {
@@ -54,11 +54,12 @@ export var UserQA = React.createClass({
 	fetchCourseFilters: function () {
 		var courseFilters = update.fetchCourses(this.state.content);
 		var filterElems = [];
+		filterElems.push(
+			<option value={'all'}>{'All'}</option>
+		)
 		courseFilters.forEach(subject => {
 			filterElems.push(
-				<li style={(this.state.filter === subject) ? {background: '#e1e1e1'} : {}}>
-				    <a onClick={this.changeFilter} data = {subject}>{ subject }</a>
-				</li>
+				<option value={subject}>{subject}</option>
 			)
 		});
 
@@ -71,27 +72,16 @@ export var UserQA = React.createClass({
 			<div>
 				<sidebar className="main-inner-col">
 					<nav>
-						<ul className="nav show">
-				            <label>Courses</label>
-				            <li style={(this.state.filter === 'all') ? {background: '#e1e1e1'} : {}}>
-				            	<a onClick={this.changeFilter} data = {'all'}>All</a>
-				            </li>
-				            { courses }
-				        </ul>
+			            <select onChange={this.changeFilter}>
+			            	{ courses }
+			            </select>
 			        </nav>
 			        <nav>
-						<ul className="nav sort-by">
-				            <label>Sort by</label>
-				            <li style={(this.state.sort === 'recent') ? {background: '#e1e1e1'} : {}}>
-				            	<a onClick={this.changeSort} data = {'recent'}>Recent</a>
-				            </li>
-				            <li style={(this.state.sort === 'votes') ? {background: '#e1e1e1'} : {}}>
-				            	<a onClick={this.changeSort} data = {'votes'}>Votes</a>
-				            </li>
-				            <li style={(this.state.sort === 'answers') ? {background: '#e1e1e1'} : {}}>
-				            	<a onClick={this.changeSort} data = {'answers'}>Answers</a>
-				            </li>
-				        </ul>
+			        	<select onChange={this.changeSort}>
+			        		<option value = "recent">Recent</option>
+			        		<option value = "votes">Votes</option>
+			        		<option value = "answers">Answers</option>
+			        	</select>
 			        </nav>
 			    </sidebar>
 				<section className="main-content user-qa-list main-inner-col">
