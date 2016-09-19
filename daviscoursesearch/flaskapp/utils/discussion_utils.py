@@ -59,17 +59,17 @@ def url_for_question(question):
                   number=question['number'],
                   question_id=question['id'])
 
-def url_for_answer(answer):
+def url_for_answer(answer, subject, number):
   return url_for('answer',
-                  subject='ECS',
-                  number='060',
+                  subject=subject,
+                  number=number,
                   question_id=answer['question_id'],
                   answer_id=answer['id'])
 
 def add_url_to_question(question):
     question['url'] = url_for_question(question)
     for answer in question.get('answers', []):
-        answer['url'] = url_for_answer(answer)
+        answer['url'] = url_for_answer(answer, question['subject'], question['number'])
     return question
 
 def questions_from_completed_courses(courses, user_id):

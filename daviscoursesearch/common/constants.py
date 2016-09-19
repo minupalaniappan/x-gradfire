@@ -306,6 +306,8 @@ SUBJECT_CODES_BY_NAME = {
     'Workload': 'WLD'
 }
 
+SUBJECT_NAMES_BY_CODE = {v: k for k,v in SUBJECT_CODES_BY_NAME.items()}
+
 CONJUNCTIONS = ['and']
 
 TERM_SESSION_BY_MONTH = {

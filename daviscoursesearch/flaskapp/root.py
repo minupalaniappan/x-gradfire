@@ -104,9 +104,10 @@ def template_context(user_meta=None, term_year=None, term_month=None):
     user_id = session.get('user_id', None)
 
     added_courses = []
+    notifications = []
     if user_id:
         added_courses = added_courses_for_student(user_id)
-
+        notifications = service.notifications.notifications_for_user(user_id)
     if user_id and not user_meta:
         user_meta = user_meta_by_id(user_id)
 
@@ -115,6 +116,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
     except TypeError:
         pass
 
+    notifications = service.notifications.notifications_for_user(user_id)
     return {
             'active_terms': utils.term_range(const.CURRENT_TERM, const.MAX_TERM),
             'saved_questions': discussion_utils.saved_questions_for_user(user_id),
@@ -128,7 +130,9 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
             'current_term': const.CURRENT_TERM,
             'active_term': const.ACTIVE_TERM,
-            'env': 'production' if config.db_name == 'dcs_dev' else 'dev'
+            'env': 'production' if config.db_name == 'dcs_dev' else 'dev',
+            'notifications': notifications,
+            'has_unread_notifications': any(not notif['read'] for notif in notifications)
         }
 
 @app.route("/")
@@ -477,11 +481,15 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         # TODO return 404
         pass
 
+
 @app.route('/course/<subject>/<number>/question/<int:question_id>')
 def question_thread(subject=None, number=None, question_id=None):
     context = template_context()
-    context['question'] = service.question.question_thread_for_question(subject, number, question_id)
-
+    try:
+        user_id = context.get('user_meta').get('id')
+    except ValueError:
+        user_id = None
+    context['question'] = service.question.question_thread_for_question(subject, number, question_id, user_id)
     return render_template('pages/question.html', **context)
 
 
@@ -534,6 +542,12 @@ def instructor(instructor_id=None):
         term_session_by_month=const.PRETTY_SESSION_BY_MONTH,
         lowest_term=const.LOWEST_TERM,
         **template_context())
+
+@app.route('/api/autocomplete')
+def apiAutocomplete():
+    query = request.args.get('q')
+
+    return service.api.autocompleteCourse(query)
 
 @app.route('/api/del_question', methods=['POST'])
 @auth_required

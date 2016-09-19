@@ -129,6 +129,7 @@ navbar
 
     li {
         display: inline-block;
+        position: relative
     }
 
     .nav-right {
@@ -140,12 +141,24 @@ navbar
         > ul {
             padding: 0px;
         }
-
+        li {
+            padding: 20px 20px 19px 20px;
+        }
         li > a {
             color: $light-gray;
             display: block;
-            padding: 20px 20px 19px 20px;
         }
+        .notif-indicator {
+            background: $primary;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+        }
+
         .logged-out-container {
             li {
                 float: right;

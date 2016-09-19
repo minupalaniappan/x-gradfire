@@ -1,12 +1,12 @@
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 import * as update from 'update'
-
+import Autocomplete from 'autocomplete'
 var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
 
 export function createReactRootIndex () {
-    return Math.ceil(Math.random() * GLOBAL_MOUNT_POINT_MAX);
+    return Math.ceil(Math.random()  * GLOBAL_MOUNT_POINT_MAX);
   }
 
 export function prettyDateAndTime() {
@@ -20,7 +20,8 @@ export var API = {
       delQuestion: '/api/del_question',
       delAnswer: '/api/del_answer',
       saveQuestion: '/api/save_question',
-      upvote: '/api/qa_upvote'
+      upvote: '/api/qa_upvote',
+      autoComplete: '/api/autocomplete'
     }
 export function loadSassVariables() {
       if(sassVariables) {
@@ -30,7 +31,8 @@ export function loadSassVariables() {
         sassVariables = JSON.parse(resp);
       };
       getWithCallback('/static/style/variables.json', callback.bind(this));
-    }
+  }
+
 export function getWithCallback(endpoint, callback) {
       var xhr = requestWithCallback(callback);
       xhr.open('GET', endpoint);
@@ -39,10 +41,10 @@ export function getWithCallback(endpoint, callback) {
 
 export var GE_CATEGORY_ORDER = ['Topical Breadth', 'Core Literacies'];
 export function termCodeFromArr(term) {
-      return term[0] + '' + term[1];
+      return term[0] +  '' + term[1];
     }
 export function formatDate(date) {
-    var cts = new Date(date);
+    var cts =  new Date(date);
     var month = ("0" + cts.getMonth()).slice(-2);
     var day = ("0" + cts.getDate()).slice(-2);
     return cts.getFullYear() + '-' + month + '-' + day +
@@ -138,6 +140,13 @@ export function upvote(item_id, type) {
       form_data.append('type', type);
       postFormData(API.upvote, form_data);
 }
+
+export function autoCompleteQuery(query, callback) {
+  var form_data = new FormData();
+  form_data.append('q', query);
+  postFormData(API.autoComplete, form_data, callback);
+}
+
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -208,7 +217,8 @@ export var QuestionLauncher = React.createClass({
       number: this.props.number,
       query: '',
       pretty: this.props.pretty,
-      raw_pretty: this.props.pretty
+      raw_pretty: this.props.pretty,
+      results: []
     });
   },
   determineDialogue: function (target) {
@@ -257,14 +267,41 @@ export var QuestionLauncher = React.createClass({
       raw_pretty: e.target.value
     });
   },
+
   render: function () {
     var launchState;
+
     if (!this.state.mode)
       launchState = (
         <div className="input-wi" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
           <i className="fa fa-search"></i>
-          <input type="text" placeholder="Search Classes or Professors" name="q" id="query_input_large" className="form-input input-small" onChange={this.setQuery} value={this.state.query}/>
+          <Autocomplete
+            inputProps={{name: "q", id: "query_input_large", className: "form-input input-small"}}
+            ref="autocomplete"
+            value={this.state.query}
+            items={this.state.results}
+            getItemValue={(item) => item.name}
+            onSelect={(value, item) => {
+              // set the menu to only the selected item
+              this.setState({ value, results: [ item ] })
+              // or you could reset it to a default list again
+              // this.setState({ unitedStates: getStates() })
+            }}
+            onChange={(event, value) => {
+              this.setState({ value, loading: true })
+              autoCompleteQuery(value, (items) => {
+                this.setState({ results: JSON.parse(items), loading: false })
+              })
+            }}
+            renderItem={(item, isHighlighted) => (
+              <div
+                style={isHighlighted ? styles.highlightedItem : styles.item}
+                key={item.abbr}
+                id={item.abbr}
+              >{item.name}</div>
+            )}
+          />
         </div>);
     else
       launchState = (

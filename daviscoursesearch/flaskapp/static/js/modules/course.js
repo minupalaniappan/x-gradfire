@@ -90,6 +90,15 @@ var QuestionBody = React.createClass({
   }
  });
 
+var RegisterToViewGrades = React.createClass({
+  render: function() {
+    return (
+      <div>
+
+      </div>
+    );
+  }
+})
 
 export var _init = function() {
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
