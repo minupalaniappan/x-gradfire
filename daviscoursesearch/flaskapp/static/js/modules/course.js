@@ -42,7 +42,7 @@ var QuestionPrompt = React.createClass({
     if (!window.USER_META)
       askAQuestion = (<div className = "ask-question-wrapper"><span>Ask anything about this course.</span><a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a></div>);
     else
-      askAQuestion = (<button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
+      askAQuestion = (<div className = "ask-question-wrapper"><span>Ask anything about this course.</span><button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button></div>);
     return (
       <div>
         <section className="page-header">
