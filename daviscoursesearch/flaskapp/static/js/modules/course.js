@@ -59,6 +59,21 @@ var QuestionPrompt = React.createClass({
   }
 });
 
+var AdviceBody = React.createClass({
+  getInitialState: function () {
+    return ({
+      advicedata: this.props.advice
+    });
+  },
+  render: function () {
+    return (
+      <section className="page-header">
+        <h3 className="page-title">Advice</h3>
+      </section>
+    );
+  }
+})
+
 var QuestionBody = React.createClass({
   getInitialState: function () {
     return ({
@@ -113,6 +128,8 @@ export var _init = function() {
   var instructor = instructors[0];
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />,
   document.getElementsByClassName("course-questions")[0]);
+  ReactDOM.render(<AdviceBody advice={''} key={common.createReactRootIndex()} />,
+  document.getElementsByClassName("course-advice")[0]);
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 
