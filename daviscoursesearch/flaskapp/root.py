@@ -602,9 +602,14 @@ def add_answer():
 @app.route('/api/add_course', methods=['POST'])
 @auth_required
 def add_course():
-    course_id = request.form['course_id']
     user_id = session['user_id']
-    add_course_for_student(user_id, course_id)
+    subject = request.form['subject']
+    number = request.form['number']
+    title = request.form['title']
+    term_year = request.form['term_year']
+    term_month = request.form['term_month']
+    add_course_for_student(user_id, subject, number, title, term_year, term_month)
+
     return '1'
 
 @app.route('/api/qa_upvote', methods=['POST'])
@@ -617,9 +622,14 @@ def qa_vote():
 @app.route('/api/del_course', methods=['POST'])
 @auth_required
 def del_course():
-    course_id = request.form['course_id']
     user_id = session['user_id']
-    del_course_for_student(user_id, course_id)
+    subject = request.form['subject']
+    number = request.form['number']
+    title = request.form['title']
+    term_year = request.form['term_year']
+    term_month = request.form['term_month']
+    del_course_for_student(user_id, subject, number, title, term_year, term_month)
+
     return '1'
 
 @app.route('/api/log_error', methods=['POST'])

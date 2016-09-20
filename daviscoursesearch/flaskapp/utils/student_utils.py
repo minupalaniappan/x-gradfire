@@ -208,23 +208,19 @@ def added_courses_for_student(user_id):
   sections = course_query(*query.sql_and_values(), omit_sections=True)
   sections = [normalize_section_meetings(section) for section in sections]
   sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
-  sections_by_term = groupby(sections_sorted_by_term, key=lambda section: (section['term_year'], section['term_month']))
-  sections_by_term = [(term, list(sections)) for term, sections in sections_by_term]
-  sections_by_term_stringified = [(term, [stringify_obj_for_json(section) for section in sections])
-    for term, sections in sections_by_term]
-  sections_by_term = OrderedDict(sections_by_term)
+  [stringify_obj_for_json(section) for section in sections_sorted_by_term]
 
-  return {'sections': sections_by_term, 'json': json.dumps(sections_by_term_stringified).replace("'", "\\'").replace('\\"', '\\\\"')}
+  return {'sections': sections_sorted_by_term, 'json': json.dumps(sections_sorted_by_term).replace("'", "\\'").replace('\\"', '\\\\"')}
 
-def add_course_for_student(user_id, course_id):
+def add_course_for_student(user_id, subject, number, title, term_year, term_month):
   cur = db_conn.cursor()
-  cur.execute("INSERT INTO students_added_courses (student_id, course_id) VALUES (%s, %s)",
-    (user_id, course_id))
+  cur.execute("INSERT INTO students_added_courses (student_id, subject, number, title, term_year, term_month) VALUES (%s, %s, %s, %s, %s, %s)",
+    (user_id, subject, number, title, term_year, term_month))
 
-def del_course_for_student(user_id, course_id):
+def del_course_for_student(user_id, subject, number, title, term_year, term_month):
   cur = db_conn.cursor()
-  cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND course_id = %s",
-    (user_id, course_id))
+  cur.execute("DELETE FROM students_added_courses WHERE student_id = %s AND subject = %s AND number = %s AND title = %s AND term_year = %s AND term_month = %s",
+    (user_id, subject, number, title, term_year, term_month))
 
 def update_user(user_id, name=None, majors=None, current_password=None, new_password=None):
   cur = db_conn.cursor()

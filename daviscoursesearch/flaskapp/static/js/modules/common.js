@@ -79,16 +79,27 @@ export function getUrlParameters() {
       }
       return vars;
     }
-export function addCourse(course_id, callback) {
+export function addCourse(callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
-      form_data.append('course_id', course_id);
+      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('subject', window.COURSE['subject']);
+      form_data.append('number', window.COURSE['number']);
+      form_data.append('title', window.COURSE['title']);
+      form_data.append('term_year', window.COURSE['term_year']);
+      form_data.append('term_month', window.COURSE['term_month']);
+
       postFormData(endpoint, form_data, callback);
     }
-export function delCourse(course_id, callback) {
+export function delCourse(callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
-      form_data.append('course_id', course_id);
+      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('subject', window.COURSE['subject']);
+      form_data.append('number', window.COURSE['number']);
+      form_data.append('title', window.COURSE['title']);
+      form_data.append('term_year', window.COURSE['term_year']);
+      form_data.append('term_month', window.COURSE['term_month']);
       postFormData(endpoint, form_data, callback);
     }
 export function addQuestion(response, callback) {
@@ -175,21 +186,17 @@ export var SaveCourse = React.createClass({
   },
   addCourse: function () {
     this.setState({
-      mode: 'delete'
-    }, this.APIaddCourse());
+      mode: true
+    }, addCourse());
   },
   deleteCourse: function () {
     this.setState({
-      mode: 'add'
-    }, this.APIdeleteCourse());
-  },
-  APIaddCourse: function () {
-  },
-  APIdeleteCourse: function () {
+      mode: false
+    }, delCourse());
   },
   render: function () {
     var currentMode;
-    if (this.state.mode === 'add')
+    if (!this.state.mode)
       currentMode = (<i className="fa fa-check fa-3x" onClick={this.addCourse}></i>);
     else
       currentMode = (<i className="fa fa-times fa-3x" onClick={this.deleteCourse}></i>);

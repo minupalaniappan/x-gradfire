@@ -155,8 +155,9 @@ export function sortQA (content, filterby) {
 	return (content);
 }
 
-export function fetchCourses (content) {
-	return (_.uniq(_.pluck(content, 'subject')))
+export function hasCourse (subject, number, content) {
+	return ((_.uniq(_.pluck(content, 'subject')))[0] === subject &&
+			(_.uniq(_.pluck(content, 'number')))[0] === number)
 }
 
 export function fetchInstructorsForGradeDistribution (grades) {
