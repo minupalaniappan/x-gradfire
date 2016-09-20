@@ -102,6 +102,7 @@ let Autocomplete = React.createClass({
   },
 
   handleKeyDown (event) {
+    console.log('keydown ', event)
     if (this.keyDownHandlers[event.key])
       this.keyDownHandlers[event.key].call(this, event)
     else {
@@ -113,12 +114,14 @@ let Autocomplete = React.createClass({
   },
 
   handleChange (event) {
+    console.log('change ' + event.target.value)
     this._performAutoCompleteOnKeyUp = true
     this.props.onChange(event, event.target.value)
   },
 
-  handleKeyUp () {
+  handleKeyUp (event) {
     if (this._performAutoCompleteOnKeyUp) {
+      console.log('keyup ', event)
       this._performAutoCompleteOnKeyUp = false
       this.maybeAutoCompleteText()
     }
@@ -235,7 +238,7 @@ let Autocomplete = React.createClass({
   setMenuPositions () {
     var node = this.refs.input
     var rect = node.getBoundingClientRect()
-    var computedStyle = global.window.getComputedStyle(node)
+    var computedStyle = window.getComputedStyle(node)
     var marginBottom = parseInt(computedStyle.marginBottom, 10) || 0;
     var marginLeft = parseInt(computedStyle.marginLeft, 10) || 0;
     var marginRight = parseInt(computedStyle.marginRight, 10) || 0;

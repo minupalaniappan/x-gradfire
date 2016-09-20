@@ -149,15 +149,8 @@ input fields, form inputs
     padding-right: 20px;
 }
 
-.questionLauncherContainer {
-    display: table;
-    width: 100%;
-    div {
-        width: 80%;
-    }
-    div, button {
-        display: table-cell;
-    }
+.autocomplete-item {
+    display: block
 }
 
 /*

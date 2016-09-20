@@ -1,6 +1,8 @@
+'use strict';
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 import * as update from 'update'
 import Autocomplete from 'autocomplete'
+import "../../../../../node_modules/whatwg-fetch/fetch";
 var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
@@ -153,9 +155,15 @@ export function upvote(item_id, type) {
 }
 
 export function autoCompleteQuery(query, callback) {
-  var form_data = new FormData();
-  form_data.append('q', query);
-  postFormData(API.autoComplete, form_data, callback);
+  fetch(API.autoComplete + '?q=' + query)
+  .then(function(resp) {
+    if(resp.ok) {
+      resp.text().then(callback);
+    }
+    else {
+
+    }
+  });
 }
 
 export function requestWithCallback(callback) {
@@ -204,78 +212,16 @@ export var SaveCourse = React.createClass({
   }
 });
 
-export var QuestionLauncher = React.createClass({
-  getDefaultProps: function() {
-    return ({
-      subject: '',
-      number: '',
-      pretty: ''
-    });
-  },
+export var AutocompleteSearch = React.createClass({
   getInitialState: function () {
     return ({
-      mode: this.props.mode,
-      question: '',
-      subject: this.props.subject,
-      number: this.props.number,
       query: '',
-      pretty: this.props.pretty,
-      raw_pretty: this.props.pretty,
-      results: []
+      results: [],
+      loading: false
     });
   },
-  determineDialogue: function (target) {
-    if (this.state.question && this.state.raw_pretty)
-      return ("Submit it");
-    if (!target)
-      return ("Ask a question");
-    return ("Search a class");
-  },
-  changeMode: function () {
-      if (this.state.question && this.state.raw_pretty) {
-        this.setState({
-          subject: this.state.raw_pretty.split(" ")[0],
-          number: this.state.raw_pretty.split(" ")[1],
-        }, this.writeQuestionFromLauncher(this.state.raw_pretty.split(" ")[0], this.state.raw_pretty.split(" ")[1]));
-      } else {
-        this.setState({
-          mode: !this.state.mode,
-          question: '',
-          query: '',
-          subject: '',
-          number: '',
-          pretty: '',
-          raw_pretty: ''
-        });
-    }
-  },
-  writeQuestionFromLauncher: function (subject, number) {
-    addQuestionWithParams(subject, number, '', '', this.state.question, (payload) => {
-      var jsnpayload = JSON.parse(payload);
-      console.log(payload);
-    });
-  },
-  setQuery: function (e) {
-    this.setState({
-      query: e.target.value,
-    });
-  },
-  setQuestion: function (e) {
-    this.setState({
-      question: e.target.value,
-    });
-  },
-  setCourse: function (e) {
-    this.setState({
-      raw_pretty: e.target.value
-    });
-  },
-
   render: function () {
-    var launchState;
-
-    if (!this.state.mode)
-      launchState = (
+    var queryInputContainer  = (
         <div className="input-wi" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
           <i className="fa fa-search"></i>
@@ -284,14 +230,12 @@ export var QuestionLauncher = React.createClass({
             ref="autocomplete"
             value={this.state.query}
             items={this.state.results}
-            getItemValue={(item) => item.name}
+            getItemValue={(item) => item}
             onSelect={(value, item) => {
-              // set the menu to only the selected item
               this.setState({ value, results: [ item ] })
-              // or you could reset it to a default list again
-              // this.setState({ unitedStates: getStates() })
             }}
             onChange={(event, value) => {
+              this.setState({ query: event.target.value })
               this.setState({ value, loading: true })
               autoCompleteQuery(value, (items) => {
                 this.setState({ results: JSON.parse(items), loading: false })
@@ -299,25 +243,18 @@ export var QuestionLauncher = React.createClass({
             }}
             renderItem={(item, isHighlighted) => (
               <div
-                style={isHighlighted ? styles.highlightedItem : styles.item}
-                key={item.abbr}
-                id={item.abbr}
-              >{item.name}</div>
+                key={item.key}
+                id={item.key}
+                class="autocomplete-item"
+              ><a href={item.url}>{item.type}: {item.name}</a></div>
             )}
           />
         </div>);
-    else
-      launchState = (
-        <div id="question_input_container" className="input-wi qinputcontainer">
-          <input className="hidden" type="submit" value=""/>
-          <i className="fa fa-paper-plane"></i>
-          <input type="text" placeholder="Ask a question" name="q" id="query_input_large" className="form-input input-small" onChange={this.setQuestion} value={this.state.question}/>
-          <input id ="questionDirection" type="text" name="" placeholder="Ask in" className="form-input input-small" style = {{paddingLeft: 5 + 'px'}} onChange={this.setCourse} value={this.state.raw_pretty}/>
-        </div>);
+
     return (
       <div className = "questionLauncherContainer">
-        {launchState}
-        <button className ="ask-question" id="toggleSearchMedium" onClick={this.changeMode} type="button">{this.determineDialogue(this.state.mode)}</button>
+        {queryInputContainer}
+        <button className ="ask-question" id="toggleSearchMedium" type="button">Search</button>
       </div>);
   }
 });

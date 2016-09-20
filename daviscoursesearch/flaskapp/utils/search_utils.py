@@ -127,17 +127,22 @@ def _log_search_query(query, tokens):
   }
   logger.debug(json.dumps(log_info))
 
-def subject_candidates_for_keywords(keywords):
+def subject_candidates_for_keywords(keywords, prefix_match=False):
   cur = db_conn.cursor()
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(keywords)
-  for idx in range(0, len(keywords)):
-    cur.execute("""SELECT * FROM (SELECT code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
+  query = """SELECT * FROM (SELECT (keywords ~* (%s)) prefix_match, code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
       FROM subjects, to_tsquery('english', %s) query
-      ORDER BY rnk DESC) AS tmp WHERE rnk > 1e-10""", (candidate_tsquery,)) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
+      ORDER BY rnk DESC, (keywords ~ %s)) AS tmp WHERE rnk > 1e-10 OR prefix_match"""
 
+  for idx in range(0, len(keywords)):
+    fields = ('\\m' + keywords[idx], candidate_tsquery, '^' + keywords[idx])
+    cur.execute(query, fields) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
+    print(cur.query)
     subject_rankings = cur.fetchall()
-    subject_candidates = [(code, re.findall('<(.+?)>', matches)) for code, rank, matches in subject_rankings if rank > 0]
+    print(subject_rankings)
+    subject_candidates = [(code, re.findall('<(.+?)>', matches)) for prefix_match, code, rank, matches in subject_rankings if prefix_match or rank > 0]
+    print(subject_candidates)
     if subject_candidates:
       subject_candidate_sets.append(subject_candidates)
 
