@@ -713,7 +713,9 @@ def ucd_textbook_market():
 @app.route('/mycourses')
 @auth_required
 def mycourses():
-    return render_template('pages/mycourses.html', **template_context())
+    completed_courses = completed_courses_and_urls(session['user_id'])
+
+    return render_template('pages/mycourses.html', completed_courses=completed_courses, **template_context())
 
 @app.route('/notifications')
 @auth_required
