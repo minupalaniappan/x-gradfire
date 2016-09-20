@@ -226,7 +226,7 @@ export var AutocompleteSearch = React.createClass({
           <input className="hidden" type="submit" value=""/>
           <i className="fa fa-search"></i>
           <Autocomplete
-            inputProps={{name: "q", id: "query_input_large", className: "form-input input-small"}}
+            inputProps={{name: "q", id: "query_input_large", className: "form-input input-small", placeholder: "Search for a course or professor"}}
             ref="autocomplete"
             value={this.state.query}
             items={this.state.results}
@@ -254,7 +254,6 @@ export var AutocompleteSearch = React.createClass({
     return (
       <div className = "questionLauncherContainer">
         {queryInputContainer}
-        <button className ="ask-question" id="toggleSearchMedium" type="button">Search</button>
       </div>);
   }
 });
