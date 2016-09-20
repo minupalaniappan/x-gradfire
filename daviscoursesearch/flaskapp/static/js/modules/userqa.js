@@ -53,16 +53,11 @@ export var UserQA = React.createClass({
 	},
 	fetchCourseFilters: function () {
 		var courseFilters = update.fetchCourses(this.state.content);
-		var filterElems = [];
-		filterElems.push(
-			<option key={common.createReactRootIndex()}value={'all'}>{'All'}</option>
-		)
+		var filterElems = [], select;
+		filterElems.push(<option key={common.createReactRootIndex()} value={'all'}>{'All'}</option>);
 		courseFilters.forEach(subject => {
-			filterElems.push(
-				<option key={common.createReactRootIndex()} value={subject}>{subject}</option>
-			)
+			filterElems.push(<option key={common.createReactRootIndex()} value={subject}>{subject}</option>);
 		});
-
 		return (filterElems);
 	},
 	render: function () {
@@ -71,21 +66,23 @@ export var UserQA = React.createClass({
 		return (
 			<div>
 				<section className="main-content user-qa-list main-inner-col">
-			        <section className="page-header">
+			        <section className="page-header page-header-table">
 			            <h3 className="page-title">{this.props.title}</h3>
-			            <label className="page-unanswered">{this.state.content.length} unanswered questions</label>
-			            <nav>
-				            <select onChange={this.changeFilter}>
-				            	{ courses }
-				            </select>
-				        </nav>
-				        <nav>
-				        	<select onChange={this.changeSort}>
-				        		<option value = "recent">Recent</option>
-				        		<option value = "votes">Votes</option>
-				        		<option value = "answers">Answers</option>
-				        	</select>
-				        </nav>
+			            <div className = "page-filter-questions">
+				            <label className="page-unanswered">{this.state.content.length} unanswered questions</label>
+			            	<div className = "filter-select-container">
+					            <select onChange={this.changeFilter} className = "filter-select" value={this.state.filter}>
+					            	{ courses }
+					            </select>
+				            </div>
+				        	<div className = "filter-select-container">
+					        	<select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
+					        		<option value = "recent">Recent</option>
+					        		<option value = "votes">Votes</option>
+					        		<option value = "answers">Answers</option>
+					        	</select>
+				        	</div>
+				        </div>
 			        </section>
 			        <div className="listings">
 			        	{ content }

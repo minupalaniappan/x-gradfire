@@ -307,8 +307,7 @@ export var Question = React.createClass ({
     if (!currentanswer.user_voted) {
       this.setState({
         answerdata: update.voteAnswer(window.USER, currentdata, id)
-      });
-      upvote(id, 'answer');
+      }, upvote(id, 'answer'));
     }
   },
   toggleResponseBox: function () {

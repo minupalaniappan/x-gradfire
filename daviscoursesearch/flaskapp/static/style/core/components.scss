@@ -324,6 +324,19 @@ tip
     }
 }
 
+.filter-select-container {
+    display: inline-block;
+    margin-left: 5px;
+    .filter-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        border: 1px solid $super-light-gray;
+        background-color: white;
+        padding: 7px 8px;
+        border-radius: 3px;
+    }
+}
+
 .dropdown-select {
     position: relative;
 
@@ -373,14 +386,16 @@ page header
     color: $gray;
     position: relative;
     padding-bottom: 10px;
+    .transcript-info {
+        margin-top: 10px;
+    }
     .page-title {
         color: $default;
-        display: inline-block;
         margin: 0 0 5px 0;
         line-height: 25px;
     }
     .page-unanswered {
-        float: right;
+        display: block;
         line-height: 25px;
     }
 
@@ -395,6 +410,17 @@ page header
         .btn {
             text-align: center;
         }
+    }
+}
+
+.page-header-table {
+    display: table;
+    width: 100%;
+    .page-title, .page-filter-questions {
+        display: table-cell;
+    }
+    .page-filter-questions {
+        text-align: right;
     }
 }
 
