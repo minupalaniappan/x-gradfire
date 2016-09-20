@@ -164,6 +164,10 @@ export function fetchInstructorsForGradeDistribution (grades) {
 	return (_.uniq(_.pluck(grades, 'instructor')));
 }
 
+export function fetchCourses (content) {
+	return (_.uniq(_.pluck(content, 'subject')))
+}
+
 export function fetchTerms (grades, ins) {
 	var instructorTerms = _.where(grades, {instructor : ins});
 	var results = _.map(instructorTerms, term => {

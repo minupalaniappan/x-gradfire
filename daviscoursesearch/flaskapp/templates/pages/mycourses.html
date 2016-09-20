@@ -1,8 +1,8 @@
 {% set page = 'mycourses' %}
 {% set header_scripts = ['lib/underscore.js'] %}
 {% include 'common/header.html' %}
-<div id = "saved_courses"></div>
-<div id = "previous_courses"></div>
+<div class = "course-block" id = "saved_courses"></div>
+<div class = "course-block" id = "previous_courses"></div>
 <script type="text/javascript">
   window.completed_courses = JSON.parse('{{ completed_courses | tojson | safe }}');
 </script>

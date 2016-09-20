@@ -9,10 +9,17 @@ var Course = React.createClass({
 	    });
   	},
 	render: function () {
+		var statistic;
+		if (this.props.type === 'follow')
+			statistic = (<p>{this.props.answer_count} <span>total answers</span></p>);
+		else
+			statistic = (<p><span>Answer </span>{this.props.unanswered_question_count}<span> question(s)</span></p>);
 		return (
-			<div>
-				<p>{this.props.subject}{this.props.number}: {this.props.description}</p>
-				<p>{this.props.unanswered_question_count}</p><p>{this.props.answer_count}</p>
+			<div className = "course-my">
+				<p className = "course-title">{this.props.subject}{this.props.number}: <span>{this.props.title}</span></p>
+				<div className = "course-stats">
+					{ statistic }
+				</div>
 			</div>
 		);
 	}
@@ -21,20 +28,34 @@ var Course = React.createClass({
 var SavedList = React.createClass({
 	render: function () {
 		var saved = [];
+		var units = 0;
 		window.ADDED_COURSES.forEach((entry) => {
-			saved.push(<Course {...entry} key={common.createReactRootIndex()}/>);
+			units += entry['units_low'];
+			saved.push(<Course {...entry} key={common.createReactRootIndex()} type={'follow'}/>);
 		});
-		return (<div>{saved}</div>);
+		return (
+		<div>
+			<h3 className="page-title">Following</h3><p className = "units">{units} units</p>
+			{saved}
+		</div>
+		);
 	}
 });
 
 var CompletedList = React.createClass({
 	render: function () {
 		var completed = [];
+		var units = 0;
 		window.completed_courses.forEach((entry) => {
-			completed.push(<Course {...entry} key={common.createReactRootIndex()}/>);
+			units += entry['units_low'];
+			completed.push(<Course {...entry} key={common.createReactRootIndex()} type={'completed'}/>);
 		});
-		return (<div>{completed}</div>);
+		return (
+			<div>
+				<h3 className="page-title">Completed</h3><p className = "units">{units} units</p>
+				{completed}
+			</div>
+		);
 	}
 });
 

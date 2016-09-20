@@ -55,11 +55,11 @@ export var UserQA = React.createClass({
 		var courseFilters = update.fetchCourses(this.state.content);
 		var filterElems = [];
 		filterElems.push(
-			<option value={'all'}>{'All'}</option>
+			<option key={common.createReactRootIndex()}value={'all'}>{'All'}</option>
 		)
 		courseFilters.forEach(subject => {
 			filterElems.push(
-				<option value={subject}>{subject}</option>
+				<option key={common.createReactRootIndex()} value={subject}>{subject}</option>
 			)
 		});
 
