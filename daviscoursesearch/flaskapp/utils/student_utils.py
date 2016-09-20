@@ -814,7 +814,7 @@ def completed_courses_and_urls(user_id, transfer_courses=True):
 
 def url_for_course_if_exists(course, completed_courses):
   try:
-    return next(completed['url'] for completed in completed_courses if completed['course'] == course)
+    return next(completed['url'] for completed in completed_courses if '{} {}'.format(completed['subject'], completed['number']) == course)
   except StopIteration:
     return ''
 
