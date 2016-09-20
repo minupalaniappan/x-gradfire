@@ -283,7 +283,7 @@ AGG_UNIQUE_COURSE_CONDITIONS = """agg.subject = courses.subject AND agg.number =
       AND agg.title = courses.title
       AND agg.term_year = courses.term_year
       AND agg.term_month = courses.term_month"""
-def add_enrollment_aggregates(course_query):
+def add_enrollment_aggregates(course_query, user_id=None):
   """
   Aggregates course query to class level from section level. Any WHERE conditions in the provided
   course_query are added onto a new JOIN which performs the aggregation.
@@ -300,12 +300,24 @@ def add_enrollment_aggregates(course_query):
   existing_values = list(chain(*existing_values))
 
   course_query.where_conditions = where_conditions_aggregate
-  course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment', 'total_available_seats', 'total_waitlist_length')
+  course_query.fields += ('COALESCE(total_max_enrollment, 0) total_max_enrollment',
+    'total_available_seats',
+    'total_waitlist_length',
+    'unanswered_question_count',
+    'answer_count')
+
   course_query.joins += (
     ('JOIN LATERAL', """(SELECT subject, number, title, term_year, term_month,
       SUM(max_enrollment) total_max_enrollment,
       SUM(waitlist_length) total_waitlist_length,
-      SUM(available_seats) total_available_seats
+      SUM(available_seats) total_available_seats,
+      (SELECT count(*) FROM course_answers a
+        JOIN course_questions q ON q.id = a.question_id
+        AND q.subject = courses.subject AND q.number = courses.number) answer_count,
+      (SELECT count(*) FROM course_questions q
+         WHERE NOT deleted
+         AND NOT EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id AND a.user_id = %s)
+         AND subject = agg.subject AND number = agg.number) unanswered_question_count
     FROM courses agg
     {}
     GROUP BY term_year, term_month, subject, number, title) course_agg
@@ -313,11 +325,12 @@ def add_enrollment_aggregates(course_query):
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""".format(where_conditions_lateral_join), *existing_values),)
+      AND course_agg.term_month = courses.term_month""".format(where_conditions_lateral_join), user_id, *existing_values),)
 
   # Remove all where conditions except aggregates
   if course_query.group_by:
-    course_query.group_by += ('total_max_enrollment, total_available_seats, total_waitlist_length',)
+    course_query.group_by += ('total_max_enrollment', 'total_available_seats', 'total_waitlist_length',
+     'unanswered_question_count', 'answer_count')
 
 def average_grade_from_avg_order(avg_order):
   return next(letter for letter, order in const.GRADE_ORDER_BY_LETTER.items()

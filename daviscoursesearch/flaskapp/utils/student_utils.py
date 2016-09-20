@@ -201,7 +201,13 @@ def verify_login(email, password):
 from .course_utils import get_courses, course_query, add_enrollment_aggregates,  sections_for_query, meetings_course_query, normalize_section_meetings, add_course_from_transcript, url_for_section
 
 def added_courses_for_student(user_id):
-  query = CourseQuery(joins=(('JOIN', "students_added_courses sac ON sac.course_id = courses.id AND sac.student_id = %s", user_id),))
+  query = CourseQuery(joins=(('JOIN', """students_added_courses sac ON
+  sac.subject = courses.subject AND
+  sac.number = courses.number AND
+  sac.term_year = courses.term_year AND
+  sac.term_month = courses.term_month AND
+  sac.title = courses.title AND
+  sac.student_id = %s""", (user_id, )),))
 
   query = query.merge(meetings_course_query())
   add_enrollment_aggregates(query)
@@ -769,34 +775,42 @@ def credited_courses_for_user(user_id): # TODO find occurances and change to exp
   return cur.fetchall()
 
 def completed_courses_and_urls(user_id, transfer_courses=True):
-  completed_courses = list()
+  query = CourseQuery(joins=(('JOIN', """students_completed_courses scc ON
+  scc.course_id = courses.id
+  AND scc.student_id = %s""", (user_id, )),))
+  add_enrollment_aggregates(query)
+  sections = course_query(*query.sql_and_values(), omit_sections=True)
+  return sections
 
-  cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
-  cur.execute("""SELECT id, term_year, term_month, subject, number, title, title_url_component, units_hi, courses.ge_areas FROM courses
-    JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s
-    ORDER BY term_year DESC, term_month DESC;""", (user_id,))
-  courses = cur.fetchall()
-  for course in courses:
-    completed_courses.append({
-      # 'impacted_areas': list(impacted_areas_for_course(user_id, course).keys()),
-      'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
-      'term_year': course['term_year'],
-      'term_month': course['term_month'],
-      'subject': course['subject'],
-      'number': course['number'],
-      'ge_areas': course['ge_areas'],
-      'url': url_for_section(course)
-    })
+# def completed_courses_and_urls(user_id, transfer_courses=True):
+#   completed_courses = list()
 
-  if transfer_courses:
-    cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s ORDER BY term_year DESC, term_month DESC", (user_id,))
-    for equivalence in cur.fetchall():
-      completed_courses.append({
-        'course': equivalence['description'],
-        'url': ''
-      })
+#   cur = db_conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+#   cur.execute("""SELECT id, term_year, term_month, subject, number, title, title_url_component, units_hi, courses.ge_areas FROM courses
+#     JOIN students_completed_courses scc on scc.course_id = courses.id and scc.student_id = %s
+#     ORDER BY term_year DESC, term_month DESC;""", (user_id,))
+#   courses = cur.fetchall()
+#   for course in courses:
+#     completed_courses.append({
+#       # 'impacted_areas': list(impacted_areas_for_course(user_id, course).keys()),
+#       'course': '{} {}: {}'.format(course['subject'], course['number'], course['title']),
+#       'term_year': course['term_year'],
+#       'term_month': course['term_month'],
+#       'subject': course['subject'],
+#       'number': course['number'],
+#       'ge_areas': course['ge_areas'],
+#       'url': url_for_section(course)
+#     })
 
-  return completed_courses
+#   if transfer_courses:
+#     cur.execute("SELECT description FROM students_course_equivalences WHERE student_id = %s ORDER BY term_year DESC, term_month DESC", (user_id,))
+#     for equivalence in cur.fetchall():
+#       completed_courses.append({
+#         'course': equivalence['description'],
+#         'url': ''
+#       })
+
+#   return completed_courses
 
 def url_for_course_if_exists(course, completed_courses):
   try:
