@@ -649,6 +649,11 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
+@app.route('/api/user/unanswered_questions')
+@auth_required
+def user_unanswered_questions():
+    return service.feed.recentQuestionsForUser(session.get('user_id'), page=int(request.args.get('page', 1)), sort=request.args.get('sort', 'recent'))
+
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
 def transcript_upload():

@@ -132,12 +132,12 @@ def subject_candidates_for_keywords(keywords, prefix_match=False):
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(keywords)
 
-  query = """SELECT * FROM (SELECT (keywords ~* (%s)) prefix_match, code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
+  query = """SELECT * FROM (SELECT (keywords ~* (%s) OR code ~* %s) prefix_match, code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
       FROM subjects, to_tsquery('english', %s) query
-      ORDER BY rnk DESC, (keywords ~ %s)) AS tmp WHERE rnk > 1e-10 OR prefix_match"""
+      ORDER BY rnk DESC, (keywords ~* %s), (code ~* %s)) AS tmp WHERE rnk > 1e-10 OR prefix_match"""
 
   for idx in range(0, len(keywords)):
-    fields = ('\\m' + keywords[idx], candidate_tsquery, '^' + keywords[idx])
+    fields = ('\\m' + keywords[idx], '^' + keywords[idx], candidate_tsquery, '^' + keywords[idx], '^' + keywords[idx])
     cur.execute(query, fields) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
     subject_rankings = cur.fetchall()
 

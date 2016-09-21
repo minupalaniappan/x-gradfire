@@ -93,11 +93,12 @@ let Autocomplete = React.createClass({
     if (this.state.isOpen === true && this.state.highlightedIndex !== null) {
       var itemNode = this.refs[`item-${this.state.highlightedIndex}`]
       var menuNode = this.refs.menu
-      scrollIntoView(
-        findDOMNode(itemNode),
-        findDOMNode(menuNode),
-        { onlyScrollIfNeeded: true }
-      )
+      itemNode.scrollIntoView()
+      // scrollIntoView(
+      //   findDOMNode(itemNode),
+      //   findDOMNode(menuNode),
+      //   { onlyScrollIfNeeded: true }
+      // )
     }
   },
 
@@ -114,14 +115,12 @@ let Autocomplete = React.createClass({
       }
   },
   handleChange (event) {
-    console.log('change ' + event.target.value)
     this._performAutoCompleteOnKeyUp = true
     this.props.onChange(event, event.target.value)
   },
 
   handleKeyUp (event) {
     if (this._performAutoCompleteOnKeyUp) {
-      console.log('keyup ', event)
       this._performAutoCompleteOnKeyUp = false
       this.maybeAutoCompleteText()
     }

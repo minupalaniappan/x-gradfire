@@ -1,29 +1,14 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as infiniteload from 'infiniteload'
+import { Questions } from 'api'
 
 export var UserQA = React.createClass({
 	getInitialState: function () {
 		return ({
 			filter: 'all',
-			sort: 'recent',
-			content: JSON.parse(JSON.stringify(this.props.content))
+			sort: 'recent'
 		});
-	},
-	delete: function (id) {
-	    this.setState({
-	      content: update.deleteItem(this.state.content, id)
-	    }, () => {
-	    	common.delQuestion(id);
-	    });
-	},
-	deleteAnswerAfterRespond(id, reactElement, response) {
-		if (response)
-	      common.addAnswer(response, id, (payload) => {
-	        this.setState({
-			    content: update.deleteItem(this.state.content, id)
-			});
-	      });
 	},
 	changeFilter: function (event) {
 		this.setState({
@@ -35,48 +20,25 @@ export var UserQA = React.createClass({
 			sort: event.target.value
 		});
 	},
- 	renderContent: function () {
-		var content = this.state.content;
-
-		if (this.state.filter !== 'all')
-			content = update.filterQA(content, this.state.filter);
-		content = update.sortQA(content, this.state.sort);
-
-		return (this.renderQuestions(content));
-
+	fetchQuestionsWithCallback: function(page, callback) {
+		Questions.unansweredByUser(page, this.state.sort, (questions) => {
+			var components = questions.map((question) => <common.Question key={common.createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete}/>);
+			callback(components)
+		})
 	},
-	renderQuestions: function (content) {
-		return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={content} type={'question'}/>);
-	},
-	renderAnswers: function (content) {
-		return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={content} type={'answer'}/>);
-	},
-	fetchCourseFilters: function () {
-		var courseFilters = update.fetchCourses(this.state.content);
-		var filterElems = [], select;
-		filterElems.push(<option key={common.createReactRootIndex()} value={'all'}>{'All'}</option>);
-		courseFilters.forEach(subject => {
-			filterElems.push(<option key={common.createReactRootIndex()} value={subject}>{subject}</option>);
-		});
-		return (filterElems);
+	renderQuestions: function () {
+		return (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'question'}/>);
 	},
 	render: function () {
-		var content = this.renderContent();
-		var courses = this.fetchCourseFilters();
+		var questions = this.renderQuestions();
 		return (
 			<div>
 				<section className="main-content user-qa-list main-inner-col">
 			        <section className="page-header page-header-table">
 			            <h3 className="page-title">{this.props.title}</h3>
 			            <div className = "page-filter-questions">
-				            <label className="page-unanswered">{this.state.content.length} unanswered questions</label>
-			            	<div className = "filter-select-container">
-					            <select onChange={this.changeFilter} className = "filter-select" value={this.state.filter}>
-					            	{ courses }
-					            </select>
-				            </div>
 				        	<div className = "filter-select-container">
-					        	<select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
+					        	<label>Sort</label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
 					        		<option value = "recent">Recent</option>
 					        		<option value = "votes">Votes</option>
 					        		<option value = "answers">Answers</option>
@@ -85,7 +47,7 @@ export var UserQA = React.createClass({
 				        </div>
 			        </section>
 			        <div className="listings">
-			        	{ content }
+			        	{ questions }
 			        </div>
 		    	</section>
 			</div>

@@ -1,14 +1,20 @@
 from ..utils.discussion_utils import questions_and_answers_for_courses,answers_for_courses
-from ..utils import student_utils
+from ..utils import student_utils, utils
 from ...common.constants import CURRENT_TERM
 from itertools import chain
+import json
 
-def recentQuestionsForUser(user_id):
+QUESTIONS_PER_PAGE = 10
+def recentQuestionsForUser(user_id, sort='recent', page=1):
+    """
+    page start at 1
+    """
     # Should this include tentative courses too?
     completed_courses = student_utils.completed_courses_and_urls(user_id, transfer_courses=False)
 
-    questions = questions_and_answers_for_courses(completed_courses, user_id)
-    return [question for question in questions if not question['userAnswered']]
+    questions = questions_and_answers_for_courses(completed_courses, user_id, sort=sort, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE)
+    unansweredQuestions = [question for question in questions if not question['userAnswered']]
+    return json.dumps(unansweredQuestions, cls=utils.SchemaEncoder)
 
 def answersRelevantToUserSchedule(user_id, added_courses):
     # answers to questions user has scheduled

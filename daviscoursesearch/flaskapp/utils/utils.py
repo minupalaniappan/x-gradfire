@@ -5,10 +5,21 @@ from ...common import constants as const
 from ...common import logging
 from ...common import config
 from .db_utils import redis_conn
+import json
 import redis
 import re
 import time
 import pickle
+
+class SchemaEncoder(json.JSONEncoder):
+    """Encoder for converting Model objects into JSON."""
+
+    def default(self, obj):
+        if isinstance(obj, datetime):
+            return obj.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+        elif isinstance(obj, Model):
+            return obj.__json__()
+        return json.JSONEncoder.default(self, obj)
 
 def stringify_obj_for_json(course):
   for key, value in course.items():
