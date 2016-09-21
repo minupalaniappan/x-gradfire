@@ -4,6 +4,8 @@
 <div class="main-inner-col" id = "question-slug">
 </div>
 <script type="text/javascript">
+	window.related_questions = JSON.parse('{{ related_questions | tojson | safe }}');
     window.question = JSON.parse('{{ question | tojson | safe }}');
+    console.log(window.related_questions);
 </script>
 {% include 'common/footer.html' %}
