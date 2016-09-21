@@ -55,19 +55,14 @@
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
-                    {% if user_meta['role'] == 'student' %}
                     <li>
-                      <a href="/mycourses">Courses</a>
-                    </li>
-                    {% endif %}
-                    <li>
-                      <a href="/notifications">Notifications</a>
-                      {% if has_unread_notifications %}
-                      <span class="notif-indicator"></span>
-                      {% endif %}
+                      <a href="/stream">Stream</a>
                     </li>
                     <li class="dropdown">
                       <a href="/profile">{{user_meta['name']}}</a>
+                      {% if has_unread_notifications %}
+                      <span class="notif-indicator"></span>
+                      {% endif %}
                       <ul class="dropdown-menu">
                         <li>
                           <a href="/settings">Settings</a>

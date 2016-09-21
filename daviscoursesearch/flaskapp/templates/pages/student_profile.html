@@ -22,8 +22,9 @@
           </div>
       </div>
   </section>
-  <section class = "main-inner-col" id = "feed">
-    <h3 class="page-title">Questions for you</h3>
+  <section class = "main-inner-col">
+    <div class = "course-block" id = "saved_courses"></div>
+    <div class = "course-block" id = "previous_courses"></div>
   </section>
 </section>
 
@@ -31,11 +32,10 @@
 
 
 <script type="text/javascript">
+  window.completed_courses = JSON.parse('{{ completed_courses | tojson | safe }}');
   window.GE_PROGRESS = JSON.parse('{{ ge_progress_json | safe }}');
   window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
   window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
-  window.QUESTIONS = JSON.parse('{{ questions | tojson | safe }}');
-  window.COMPLETED_COURSES = JSON.parse('{{ completed_courses | tojson | safe }}');
 </script>
 {% include 'common/footer.html' %}

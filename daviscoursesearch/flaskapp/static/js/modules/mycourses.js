@@ -25,7 +25,7 @@ var Course = React.createClass({
 	}
 });
 
-var SavedList = React.createClass({
+export var SavedList = React.createClass({
 	render: function () {
 		var saved = [];
 		var units = 0;
@@ -42,7 +42,7 @@ var SavedList = React.createClass({
 	}
 });
 
-var CompletedList = React.createClass({
+export var CompletedList = React.createClass({
 	render: function () {
 		var completed = [];
 		var units = 0;
@@ -58,9 +58,3 @@ var CompletedList = React.createClass({
 		);
 	}
 });
-
-
-export function _init() {
-	ReactDOM.render(<SavedList />, document.getElementById('saved_courses'));
-	ReactDOM.render(<CompletedList />, document.getElementById('previous_courses'));
-}

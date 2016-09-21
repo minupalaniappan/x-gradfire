@@ -1,0 +1,13 @@
+{% set title = 'Stream' %}
+{% set page = 'stream' %}
+{% set header_scripts = ['lib/chart.min.js','lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
+{% include 'common/header.html' %}
+
+<section class = "main-inner-col" id = "stream">
+	<h3 class="page-title">Questions for you</h3>
+</section>
+
+<script type="text/javascript">
+	  window.QUESTIONS = JSON.parse('{{ questions | tojson | safe }}');
+</script>
+{% include 'common/footer.html' %}

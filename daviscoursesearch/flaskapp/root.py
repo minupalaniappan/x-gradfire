@@ -139,9 +139,9 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 def home():
     context = template_context()
     if context['user_meta']:
-        return redirect(url_for('profile'))
+        return redirect(url_for('stream'))
 
-    context['majors'] =    majors_by_id()
+    context['majors'] = majors_by_id()
     return render_template('pages/index.html', **context)
 
 @app.route("/admin/api/major_reqs_by_id")
@@ -665,6 +665,13 @@ def transcript_upload():
             # TODO log me + transcript text
         return redirect(url_for('profile', ))
 
+@app.route("/stream")
+@auth_required
+def stream():
+    context = template_context()
+    return render_template('pages/stream.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
+
+
 @app.route("/profile")
 @auth_required
 def profile():
@@ -675,9 +682,9 @@ def profile():
 
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
-        return render_template('pages/student_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
+        return render_template('pages/student_profile.html', **context, **service.profile.context(context))
     else:
-        return render_template('pages/teacher_profile.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.uni_profile.context(context))
+        return render_template('pages/teacher_profile.html', **context, **service.uni_profile.context(context))
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
@@ -709,13 +716,6 @@ def subjects_for_term(term_year, term_session):
 @app.route('/blog/uc-davis-textbook-market')
 def ucd_textbook_market():
     return render_template('blog/ucd_textbook_market.html', **template_context())
-
-@app.route('/mycourses')
-@auth_required
-def mycourses():
-    completed_courses = completed_courses_and_urls(session['user_id'])
-
-    return render_template('pages/mycourses.html', completed_courses=completed_courses, **template_context())
 
 @app.route('/notifications')
 @auth_required

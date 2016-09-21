@@ -56,12 +56,11 @@ def context(template_context):
 
     ge_req_progress = [(k, v) for k, v in ge_req_progress.items()]
     sorted_progress = sorted(ge_req_progress, key=lambda tup: tup[1]['completion'])
-
     completed_courses = completed_courses_and_urls(user_id)
     return {
         "relevant_questions" : questions_from_completed_courses(completed_courses, user_id),
         "progress_up_to_date" : user_progress_is_current(user_id),
-        "completed_courses" : completedCoursesByTerm(user_id),
+        "completed_courses" : completed_courses,
         "major_progress" : major_progress_by_id,
         "ge_req_progress" : sorted_progress,
         "major_progress_json" : json.dumps(major_progress_by_id).replace("'", "\\'"),
