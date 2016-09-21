@@ -26,33 +26,17 @@ export var UserQA = React.createClass({
 			callback(components)
 		})
 	},
-	renderQuestions: function (content) {
+	renderQuestions: function () {
 		return (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'question'}/>);
 	},
-	fetchCourseFilters: function () {
-		return [];
-		var courseFilters = update.fetchCourses(this.state.content);
-		var filterElems = [], select;
-		filterElems.push(<option key={common.createReactRootIndex()} value={'all'}>{'All'}</option>);
-		courseFilters.forEach(subject => {
-			filterElems.push(<option key={common.createReactRootIndex()} value={subject}>{subject}</option>);
-		});
-		return (filterElems);
-	},
 	render: function () {
-		var content = this.renderQuestions();
-		var courses = this.fetchCourseFilters();
+		var questions = this.renderQuestions();
 		return (
 			<div>
 				<section className="main-content user-qa-list main-inner-col">
 			        <section className="page-header page-header-table">
 			            <h3 className="page-title">{this.props.title}</h3>
 			            <div className = "page-filter-questions">
-			            	<div className = "filter-select-container">
-					            <select onChange={this.changeFilter} className = "filter-select" value={this.state.filter}>
-					            	{ courses }
-					            </select>
-				            </div>
 				        	<div className = "filter-select-container">
 					        	<select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
 					        		<option value = "recent">Recent</option>
@@ -63,7 +47,7 @@ export var UserQA = React.createClass({
 				        </div>
 			        </section>
 			        <div className="listings">
-			        	{ content }
+			        	{ questions }
 			        </div>
 		    	</section>
 			</div>
