@@ -341,6 +341,7 @@ def handle_signup():
         user_id = add_user(form_stripped.get('email', ''), form_stripped.get('password', ''),
             form_stripped.get('name', ''), form_stripped.get('userRole'), major_ids)
     except SignupError as e:
+        print (str(e))
         return signup_form(errors=[str(e)])
     if form_stripped.get('userRole') == 'student':
         resp = make_response(redirect(url_for('transcript_upload')))

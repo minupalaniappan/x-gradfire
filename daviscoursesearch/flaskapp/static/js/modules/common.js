@@ -395,27 +395,6 @@ export var Question = React.createClass ({
       else
         responseBox = (<Response sendResponse={this.submitAnswer} />);
     }
-    if (!this.state.isDeleted)
-      body = (
-        <div className="question">
-          <div className="question-notes">
-            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
-            <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
-            <span className="answer-count">{this.state.answercount} Answers</span>
-          </div>
-          <div className="question-title"><span>{this.props.question}</span></div>
-          <div className="question-actions">
-            { replyQuestion }
-            { voteQuestion }
-            { saveQuestion }
-            { skipQuestion }
-            { deleteQuestion }
-          </div>
-          { responseBox }
-          { questionAnswers }
-        </div>
-      )
     return (
       <div className="question">
         <div className="question-notes">
@@ -532,6 +511,27 @@ export var SingleQuestion = React.createClass({
     return (<Question {...this.props}/>);
   }
 });
+
+export var RelatedQuestion = React.createClass({
+  getInitialState: function () {
+    return ({
+      followed: this.props.isFollowed
+    })
+  },
+  render: function () {
+    var savedState = update.mapElementTextToState('isSaved', this.state.followed);
+    if (!window.USER_META)
+      saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
+    else
+      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={Question.saveCurrentQuestion}>{ savedState }</button>);
+    return (
+      <div className="question">
+        <a href = {this.props.url}><div>{this.props.question}</div></a>
+      </div>
+    );
+  }
+});
+
 
 export var Response = React.createClass({
   getInitialState: function () {

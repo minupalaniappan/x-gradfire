@@ -225,7 +225,6 @@ buttons
     display: inline-block;
     font-size: 12px;
     outline: none;
-    padding: 10px 20px;
     transition: background 0.25s, color 0.25s;
     vertical-align: middle;
 
@@ -236,6 +235,7 @@ buttons
     &.btn-primary {
         background-color: $primary;
         color: #ffffff;
+        padding: 10px 20px;
     }
 
     &.btn-green {
@@ -698,6 +698,7 @@ questions & answers
         padding-bottom: 5px;
         .btn-reply {
             margin-right: 5px;
+            padding: 10px 20px;
         }
 
         .btn-link {

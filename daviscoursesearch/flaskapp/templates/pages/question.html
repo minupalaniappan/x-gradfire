@@ -1,11 +1,14 @@
 {% set page = 'question' %}
 {% set header_scripts = ['lib/underscore.js'] %}
 {% include 'common/header.html' %}
-<div class="main-inner-col" id = "question-slug">
+<div class="main-inner-question-col" id = "question-slug">
+</div>
+<div class="main-inner-question-col">
+    <h3 class="page-title">Related questions</h3>
+	<div id = "related-slug"></div>
 </div>
 <script type="text/javascript">
 	window.related_questions = JSON.parse('{{ related_questions | tojson | safe }}');
     window.question = JSON.parse('{{ question | tojson | safe }}');
-    console.log(window.related_questions);
 </script>
 {% include 'common/footer.html' %}

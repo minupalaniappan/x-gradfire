@@ -1,7 +1,28 @@
 #page_question,
 #page_answer {
-    .main-inner-col:first-child {
-        width: 70%;
+    .container {
+        width: 100%;
+    }
+    .main-inner-question-col {
+        display: table-cell;
+    }
+    .main-inner-question-col:first-child {
+        width: 50%;
+        padding-right: 50px;
+    }
+    .main-inner-question-col:nth-child(2) {
+        width: 20%;
+        margin-right: 50px;
+        .question {
+            margin-bottom: 0px;
+            padding-bottom: 0px;
+            padding: 8px 0px 8px 0px;
+            border-bottom: none;
+            max-width: 250px;
+            a:hover {
+                text-decoration: underline;
+            }
+        }
     }
 
     .question .question-title span {
