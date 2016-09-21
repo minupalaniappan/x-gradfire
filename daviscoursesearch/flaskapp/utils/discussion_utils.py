@@ -194,6 +194,14 @@ def questions_and_answers_for_courses(courses, user_id, sort='recent', limit='AL
 
     return transformQuestionRows(cur.fetchall(), user_id)
 
+def questions_and_answers_for_subject(subject, user_id, sort='recent', limit='ALL', offset=0):
+    q, values = question_query_for_user_id(user_id, ('q.subject = %s', subject), sort=sort, limit=limit, offset=offset)
+
+    cur = db_conn.cursor()
+    cur.execute(q, values)
+
+    return transformQuestionRows(cur.fetchall(), user_id)
+
 def transformQuestionRows(questions, userId):
     questions = [convert_timestamps(question[0]) for question in questions]
     questions = [escape_user_content(question) for question in questions]
