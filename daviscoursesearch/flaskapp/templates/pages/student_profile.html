@@ -22,20 +22,24 @@
           </div>
           <div class="profile-tabs">
               <ul>
-                  <li class = "tabs-children">Responses</li>
-                  <li class = "tabs-children">Questions</li>
-                  <li class = "tabs-children">Saved courses</li>
-                  <li class = "tabs-children">Completed courses</li>
+                  <li class = "tabs-children selected" value = "your_answers">Your Answers</li>
+                  <li class = "tabs-children" value = "your_questions">Your Questions</li>
+                  <li class = "tabs-children" value = "questions_you_follow">Questions you follow</li>
+                  <li class = "tabs-children" value = "thoughts">Thoughts</li>
+                  <li class = "tabs-children" value = "saved_courses">Saved courses</li>
+                  <li class = "tabs-children" value = "completed_courses">Completed courses</li>
               </ul>
           </div>
       </div>
   </section>
-  <div id = "feature-panel">
-    <section class = "main-inner-col">
+  <section class = "main-inner-col">
+      <div class = "course-block" id = "your_answers"></div>
+      <div class = "course-block" id = "your_questions"></div>
+      <div class = "course-block" id = "questions_you_follow"></div>
+      <div class = "course-block" id = "thoughts"></div>
       <div class = "course-block" id = "saved_courses"></div>
-      <div class = "course-block" id = "previous_courses"></div>
-    </section>
-  </div>
+      <div class = "course-block" id = "completed_courses"></div>
+  </section>
 </section>
 
 

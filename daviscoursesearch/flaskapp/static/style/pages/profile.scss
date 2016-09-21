@@ -1,3 +1,8 @@
+.course-block {
+    padding: 0px 0px 25px 0px;
+    display: none;
+}
+
 #page_profile {
     .top-left,
     .top-right {
@@ -16,6 +21,7 @@
         border-bottom: 1px solid $super-light-gray;
         margin-bottom: 30px;
         padding-bottom: 30px;
+        width: 20%;
     }
 
     .top-left {
@@ -42,13 +48,19 @@
     }
 
     .profile-tabs {
+        padding: 20px 0px 10px 0px;
         ul {
             li {
-                padding: 8px 5px 8px 5px;
+                padding: 8px 5px 8px 0px;
                 border-radius: 3px;
+                width: 190px;
                 &.selected {
                     background-color: $super-light-gray;
+                    padding-left: 10px;
                 }
+            }
+            li:hover {
+                cursor: pointer;
             }
         }
     }

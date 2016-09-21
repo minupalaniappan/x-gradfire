@@ -5,10 +5,19 @@ import * as mycourses from 'mycourses'
 import { Questions } from 'api'
 
 function selectTabToDisplay () {
-	var tabs = document.getElementsByClassName('tabs-children');
+	var tabs = Array.from(document.getElementsByClassName('tabs-children'));
+	var blocks = Array.from(document.getElementsByClassName('course-block'));
+	console.log(tabs);
 	tabs.forEach((elem) => {
 		elem.addEventListener("click", (event) => {
-			console.log(event);
+			blocks.forEach((block) => {
+				block.style.display = 'none';
+			});
+			tabs.forEach((elem) => {
+				elem.className = 'tabs-children';
+			});
+			event.target.className = 'tabs-children selected';
+			document.getElementById(event.target.getAttribute("value")).style.display = 'block';
 		});
 	});
 }
@@ -16,5 +25,5 @@ function selectTabToDisplay () {
 export function _init() {
 	selectTabToDisplay();
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
-	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
+	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }
