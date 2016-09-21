@@ -331,7 +331,7 @@ def handle_send_password_reset():
 
 @app.route('/signup', methods=['GET'])
 def signup_form(**kwargs):
-    return render_template('signup.html', **template_context(), majors=majors_by_id(), **kwargs)
+    return redirect(url_for('home'))
 
 @app.route('/signup', methods=['POST'])
 def handle_signup():

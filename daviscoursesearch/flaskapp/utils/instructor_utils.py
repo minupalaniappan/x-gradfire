@@ -15,8 +15,8 @@ from .course_utils import get_courses_by_instructor_id
 @redis_lru()
 def courses_taught_by_term(instructor_id):
   courses = get_courses_by_instructor_id(instructor_id)
-  courses = sorted(courses, key=lambda course: (course['term_year'], course['term_month']))
-  courses_by_term = groupby(courses, lambda course: (course['term_year'], course['term_month']))
+  courses = sorted(courses, key=lambda course: (course['subject'], course['number']))
+  courses_by_term = groupby(courses, lambda course: (course['subject'], course['number']))
   courses_by_term = map(lambda course_by_term: (course_by_term[0], list(course_by_term[1])), courses_by_term)
   courses_by_term_dedupe = list()
   for term, courses in courses_by_term:
