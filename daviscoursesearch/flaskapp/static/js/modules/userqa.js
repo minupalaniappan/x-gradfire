@@ -21,7 +21,7 @@ export var UserQA = React.createClass({
 		});
 	},
 	fetchQuestionsWithCallback: function(page, callback) {
-		Questions.unansweredByUser(page, (questions) => {
+		Questions.unansweredByUser(page, this.state.sort, (questions) => {
 			var components = questions.map((question) => <common.Question key={common.createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete}/>);
 			callback(components)
 		})
@@ -38,7 +38,7 @@ export var UserQA = React.createClass({
 			            <h3 className="page-title">{this.props.title}</h3>
 			            <div className = "page-filter-questions">
 				        	<div className = "filter-select-container">
-					        	<select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
+					        	<label>Sort</label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
 					        		<option value = "recent">Recent</option>
 					        		<option value = "votes">Votes</option>
 					        		<option value = "answers">Answers</option>

@@ -278,6 +278,11 @@ export var Question = React.createClass ({
     })
 
   },
+  getDefaultProps: function () {
+    return ({
+      deleteQuestion: () => {}
+    })
+  },
   skipQuestion: function () {
   },
   voteQuestion: function () {

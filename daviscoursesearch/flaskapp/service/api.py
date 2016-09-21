@@ -34,6 +34,7 @@ def subjectCodesFromQuery(query, tokens):
 def subjectSuggestionsFromCodes(subject_codes):
     return [{'type': 'subject', 'name': constants.SUBJECT_NAMES_BY_CODE[code], 'key': code, 'url': url_for('search', q=code)} for code in subject_codes]
 
+SUGGESTION_COUNT = 5
 def autocompleteCourse(query):
     """
     Returns list of autocomplete suggestions
@@ -49,5 +50,6 @@ def autocompleteCourse(query):
     subjectSuggestions = subjectSuggestionsFromCodes(subjectCodes)
     courseSuggestions = courseSuggestionsFromSubjectsAndTokens(subjectCodes, tokens)
 
-    return json.dumps(courseSuggestions + subjectSuggestions)
+    topSuggestions = (courseSuggestions + subjectSuggestions)[:SUGGESTION_COUNT]
+    return json.dumps(topSuggestions)
 
