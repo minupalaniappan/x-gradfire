@@ -5,6 +5,45 @@
 }
 
 /*
+auto complete
+*/
+.autocomplete {
+    width: inherit;
+}
+.autocomplete-item {
+    padding: 10px 0px 10px 0px;
+    border-bottom: 1px solid $super-light-gray;
+    a {
+        font-size: 16px;
+        color: $dark-gray;
+        font-weight: 400;
+        .item-type {
+            border-radius: 3px;
+            color: white;
+            width: auto;
+            display: inline-block;
+            padding: 0px;
+            p {
+                padding: 3px 5px 3px 5px;
+                margin-bottom: 0px;
+                font-weight: 700;
+            }
+            margin-right: 5px;
+        }
+        .subject {
+            @extend .item-type;
+            background-color: $green;
+        }
+
+        .course {
+            @extend .item-type;
+            background-color: $light-blue;
+
+        }
+    }
+}
+
+/*
 qa components
 */
 .user-qa-list {
@@ -124,6 +163,9 @@ input fields, form inputs
 
     div {
         width: 100%;
+        div {
+            width: auto;
+        }
     }
 
     .form-input {
