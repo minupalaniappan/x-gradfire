@@ -18,6 +18,7 @@ import * as question from 'question'
 import * as answer from 'modules/answer'
 import * as stream from 'modules/stream'
 
+
 var initByPage = {
   'index': index._init,
   'profile': profile._init,
