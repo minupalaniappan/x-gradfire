@@ -226,35 +226,35 @@ export var AutocompleteSearch = React.createClass({
     });
   },
   render: function () {
-    var queryInputContainer  = (
-        <div className="input-wi" id="query_input_container">
-          <input className="hidden" type="submit" value=""/>
-          <i className="fa fa-search"></i>
-          <Autocomplete
-            inputProps={{name: "q", id: "query_input_large", className: "form-input input-small autocomplete", placeholder: "Search for a course or professor"}}
-            ref="autocomplete"
-            value={this.state.query}
-            items={this.state.results}
-            getItemValue={(item) => item}
-            onSelect={(value, item) => {
-              this.setState({ value, results: [ item ] })
-            }}
-            onChange={(event, value) => {
-              this.setState({ query: event.target.value })
-              this.setState({ value, loading: true })
-              autoCompleteQuery(value, (items) => {
-                this.setState({ results: JSON.parse(items), loading: false })
-              })
-            }}
-            renderItem={(item, isHighlighted) => (
-              <div
-                key={item.key}
-                id={item.key}
-                className="autocomplete-item"
-              ><a href={item.url}><div className={item.type}><p>{item.type}</p></div> {item.name}</a></div>
-            )}
-          />
-        </div>);
+      var queryInputContainer  = (
+          <div className="input-wi" id="query_input_container">
+            <input className="hidden" type="submit" value=""/>
+            <i className="fa fa-search"></i>
+            <Autocomplete
+              inputProps={{name: "q", id: "query_input_large", className: "form-input input-small autocomplete", placeholder: "Search for a course or professor"}}
+              ref="autocomplete"
+              value={this.state.query}
+              items={this.state.results}
+              getItemValue={(item) => item}
+              onSelect={(value, item) => {
+                this.setState({ value, results: [ item ] })
+              }}
+              onChange={(event, value) => {
+                this.setState({ query: event.target.value })
+                this.setState({ value, loading: true })
+                autoCompleteQuery(value, (items) => {
+                  this.setState({ results: JSON.parse(items), loading: false })
+                })
+              }}
+              renderItem={(item, isHighlighted) => (
+                <div
+                  key={item.key}
+                  id={item.key}
+                  className="autocomplete-item"
+                ><a href={item.url}><div className={item.type}><p>{item.type}</p></div> {item.name}</a></div>
+              )}
+            />
+          </div>);
 
     return (
       <div className = "questionLauncherContainer">

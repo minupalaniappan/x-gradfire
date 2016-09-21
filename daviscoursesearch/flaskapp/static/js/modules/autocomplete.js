@@ -102,17 +102,17 @@ let Autocomplete = React.createClass({
   },
 
   handleKeyDown (event) {
-    console.log('keydown ', event)
     if (this.keyDownHandlers[event.key])
       this.keyDownHandlers[event.key].call(this, event)
     else {
-      this.setState({
-        highlightedIndex: null,
-        isOpen: true
-      })
-    }
+        if ((event.target.value !== '')) {
+          this.setState({
+            highlightedIndex: null,
+            isOpen: true
+          });
+        }
+      }
   },
-
   handleChange (event) {
     console.log('change ' + event.target.value)
     this._performAutoCompleteOnKeyUp = true
@@ -125,6 +125,11 @@ let Autocomplete = React.createClass({
       this._performAutoCompleteOnKeyUp = false
       this.maybeAutoCompleteText()
     }
+    if (event.target.value === '')
+      this.setState({
+        isOpen: false,
+        highlightedIndex: null
+      })
   },
 
   keyDownHandlers: {
@@ -138,10 +143,11 @@ let Autocomplete = React.createClass({
         highlightedIndex === itemsLength - 1
       ) ?  0 : highlightedIndex + 1
       this._performAutoCompleteOnKeyUp = true
-      this.setState({
-        highlightedIndex: index,
-        isOpen: true,
-      })
+      if (event.target.value !== '')
+        this.setState({
+          highlightedIndex: index,
+          isOpen: true,
+        })
     },
 
     ArrowUp (event) {
@@ -154,10 +160,11 @@ let Autocomplete = React.createClass({
         highlightedIndex === null
       ) ? itemsLength - 1 : highlightedIndex - 1
       this._performAutoCompleteOnKeyUp = true
-      this.setState({
-        highlightedIndex: index,
-        isOpen: true,
-      })
+      if (event.target.value !== '')
+        this.setState({
+          highlightedIndex: index,
+          isOpen: true,
+        })
     },
 
     Enter (event) {
@@ -310,7 +317,8 @@ let Autocomplete = React.createClass({
     // flag to cancel out the logic in `handleInputClick`.
     // The event order is:  MouseDown -> Focus -> MouseUp -> Click
     this._ignoreClick = true
-    this.setState({ isOpen: true })
+    if (this.props.value !== '')
+      this.setState({ isOpen: true })
   },
 
   isInputFocused () {
@@ -320,7 +328,7 @@ let Autocomplete = React.createClass({
 
   handleInputClick () {
     // Input will not be focused if it's disabled
-    if (this.isInputFocused() && this.state.isOpen === false)
+    if (this.isInputFocused() && this.state.isOpen === false && this.props.value !== '')
       this.setState({ isOpen: true })
     else if (this.state.highlightedIndex !== null && !this._ignoreClick)
       this.selectItemFromMouse(this.getFilteredItems()[this.state.highlightedIndex])
