@@ -86,52 +86,10 @@ def _subjectNumberPairsForCourses(courses):
  return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
 
 def questionsAskedByUser(user_id):
-    q = """select row_to_json(question_row) as questions FROM (select q.*, coalesce(sum(vote), 0) votes, true is_owner
-            FROM course_questions AS q
-            LEFT JOIN course_votes votes on votes.question_id = q.id
-            WHERE q.user_id = %s
-            GROUP BY q.id) as question_row;
-        """
-    cur = db_conn.cursor()
-    cur.execute(q, (user_id,))
-
-    questions = [convert_timestamps(question[0]) for question in cur.fetchall()]
-    questions = [escape_user_content(question) for question in questions]
-    questions = [add_url_to_question(question) for question in questions]
-    return questions
+    return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
 
 def answersGivenByUser(user_id):
-    query = """
-            select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
-            (%s = ANY(array_agg(voters.id))) user_voted,
-                array_remove(array_agg(CASE WHEN
-                    voters.role != 'student' AND voters.id != a.user_id
-                    THEN voters.name
-                    ELSE null END), null) endorsements,
-                q.question question,
-                q.subject subject,
-                q.number number,
-                coalesce(sum(vote), 0) votes,
-                true is_owner
-            from course_answers a
-            join students on students.id = a.user_id
-            join course_votes votes on votes.answer_id = a.id
-            left join students voters on voters.id = votes.user_id
-            left join course_questions q on q.id = a.question_id
-            where a.user_id = %s
-                AND NOT a.deleted
-            group by a.id, students.id, q.id
-            ORDER BY students.role = 'student', sum(vote)) as ans
-    """
-    cur = db_conn.cursor()
-    cur.execute(query, (user_id, user_id))
-
-    answers = cur.fetchone()[0]
-    for answer in answers:
-        convert_timestamps(answer)
-        answer['url'] = url_for_answer(answer)
-
-    return answers
+    return question_query_for_user_id(user_id, ('EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id AND a.user_id = %s)', user_id))
 
 def add_answer_count(question):
     question['answer_count'] = len(question['answers'])
@@ -176,7 +134,10 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
         ORDER BY {}) question_and_answers
         LIMIT {} OFFSET {};""".format(filter_sql, sortFields, limit, offset)
 
-    return (query, (user_id, user_id, user_id, user_id, user_id, *values))
+
+    cur = db_conn.cursor()
+    cur.execute(query, (user_id, user_id, user_id, user_id, user_id, *values))
+    return transformQuestionRows(cur.fetchall(), user_id)
 
 SORT_FIELDS_BY_TYPE = {
     'recent': 'timestamp DESC',
@@ -188,19 +149,15 @@ def questions_and_answers_for_courses(courses, user_id, sort='recent', limit='AL
     # TODO add title as another dimension here to allow PE courses...
 
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
-    q, values = question_query_for_user_id(user_id, ("(q.subject || ' ' || q.number) = ANY(%s)", subjectNumberPairs), sort=sort, limit=limit, offset=offset)
-    cur = db_conn.cursor()
-    cur.execute(q, values)
+    return question_query_for_user_id(user_id,
+        ("(q.subject || ' ' || q.number) = ANY(%s)", subjectNumberPairs),
+        sort=sort,
+        limit=limit,
+        offset=offset)
 
-    return transformQuestionRows(cur.fetchall(), user_id)
 
 def questions_and_answers_for_subject(subject, user_id, sort='recent', limit='ALL', offset=0):
-    q, values = question_query_for_user_id(user_id, ('q.subject = %s', subject), sort=sort, limit=limit, offset=offset)
-
-    cur = db_conn.cursor()
-    cur.execute(q, values)
-
-    return transformQuestionRows(cur.fetchall(), user_id)
+    return question_query_for_user_id(user_id, ('q.subject = %s', subject), sort=sort, limit=limit, offset=offset)
 
 def transformQuestionRows(questions, userId):
     questions = [convert_timestamps(question[0]) for question in questions]
@@ -242,11 +199,7 @@ def questions_and_answers_for_course(subject, number, user_id):
     return questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id)
 
 def saved_questions_for_user(user_id):
-    query, values = question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
-    print (query, values)
-    cur = db_conn.cursor()
-    cur.execute(query, values)
-    return transformQuestionRows(cur.fetchall(), user_id)
+    return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):

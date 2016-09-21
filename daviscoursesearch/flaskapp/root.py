@@ -655,6 +655,21 @@ def ical_for_student(term_year, term_month):
 def user_unanswered_questions():
     return service.feed.recentQuestionsForUser(session.get('user_id'), page=int(request.args.get('page', 1)), sort=request.args.get('sort', 'recent'))
 
+@app.route('/api/user/questions')
+@auth_required
+def user_questions():
+    return json.dumps(discussion_utils.questionsAskedByUser(session.get('user_id')), cls=utils.SchemaEncoder)
+
+@app.route('/api/user/answers')
+@auth_required
+def user_answers():
+    return json.dumps(discussion_utils.answersGivenByUser(session.get('user_id')), cls=utils.SchemaEncoder)
+
+@app.route('/api/user/advice')
+@auth_required
+def user_advice():
+    return json.dumps([{'id': 1, 'advice': "Don't take this class"}])
+
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
 def transcript_upload():

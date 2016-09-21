@@ -24,7 +24,9 @@ export var API = {
       saveQuestion: '/api/save_question',
       upvote: '/api/qa_upvote',
       autoComplete: '/api/autocomplete',
-      userUnansweredQuestions: '/api/user/unanswered_questions'
+      userUnansweredQuestions: '/api/user/unanswered_questions',
+      userQuestions: '/api/user/questions',
+      userAnswers: '/api/user/answers',
     }
 export function loadSassVariables() {
       if(sassVariables) {
