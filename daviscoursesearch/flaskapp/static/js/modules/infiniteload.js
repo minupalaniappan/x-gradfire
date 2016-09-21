@@ -10,26 +10,6 @@ export var InfiniteList = React.createClass({
             isAtEnd: false
 		})
 	},
-	// buildElements: function (start, end) {
-	// 	var stringOfElements = [];
-	// 	var data = this.props.content;
-	// 	for (var i = start; i < end; i++) {
-	// 		var item = data[i];
-	// 		if (item) {
-	// 			if (this.props.type === 'question') {
-	// 				item.hasSkip = false;
-	// 				item.deleteQuestion = userqa.UserQA.delete;
-	// 				item.deleteAnswerAfterRespond = userqa.UserQA.deleteAnswerAfterRespond;
-	// 				stringOfElements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
-	// 			} else {
-	// 				item.deleteAnswer = userqa.UserQA.delete;
-	// 				stringOfElements.push(<common.SingleAnswer key={common.createReactRootIndex()} answer={item}/>);
-	// 			}
-	// 		}
-	// 	}
-
-	// 	return (stringOfElements);
-	// },
 	handleInfiniteLoad: function () {
         if(this.state.isAtEnd) return;
 		this.props.fetchComponentsWithCallback(this.state.page++, function(elements) {
