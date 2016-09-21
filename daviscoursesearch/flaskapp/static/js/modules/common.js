@@ -220,6 +220,11 @@ export var AutocompleteSearch = React.createClass({
       loading: false
     });
   },
+  detectScroll: function () {
+    window.addEventListener('scroll', function(e) {
+      console.log(e);
+    });
+  },
   render: function () {
     var queryInputContainer  = (
         <div className="input-wi" id="query_input_container">

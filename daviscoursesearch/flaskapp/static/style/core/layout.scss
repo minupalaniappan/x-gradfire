@@ -74,8 +74,10 @@ navbar
 .navbar {
     border-bottom: 1px solid $ultra-light-gray;
     box-shadow: 0px 1px 3px rgba(225,225,225,0.5);
-    position: relative;
+    position: fixed;
     z-index: 99;
+    width: 100%;
+    background-color: white;
 
     .container {
         display: table;
