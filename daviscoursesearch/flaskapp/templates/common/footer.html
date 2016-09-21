@@ -32,7 +32,7 @@
         </p>-->
     </footer>
     <script type="text/javascript">
-      window.ADDED_COURSES = JSON.parse('{{ added_courses['json'] | safe }}');
+      window.ADDED_COURSES = JSON.parse('{{ added_courses | tojson | safe }}');
       window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
     </script>
     <!-- Use non minified for Development -->

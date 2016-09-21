@@ -214,9 +214,9 @@ def added_courses_for_student(user_id):
   sections = course_query(*query.sql_and_values(), omit_sections=True)
   sections = [normalize_section_meetings(section) for section in sections]
   sections_sorted_by_term = sorted(sections, key=lambda section: (section['term_year'], section['term_month']))
-  [stringify_obj_for_json(section) for section in sections_sorted_by_term]
+  sections_sorted_by_term = [stringify_obj_for_json(section) for section in sections_sorted_by_term]
 
-  return {'sections': sections_sorted_by_term, 'json': json.dumps(sections_sorted_by_term).replace("'", "\\'").replace('\\"', '\\\\"')}
+  return sections_sorted_by_term
 
 def add_course_for_student(user_id, subject, number, title, term_year, term_month):
   cur = db_conn.cursor()

@@ -339,6 +339,9 @@ export var Question = React.createClass ({
     }
 
   },
+  saveAnswer: function () {
+
+  },
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {

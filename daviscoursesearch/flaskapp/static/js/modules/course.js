@@ -133,7 +133,7 @@ export var _init = function() {
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 
-  if (window.COURSE['grades'].length) {
+  if (window.COURSE['grades'].length && window.USER_META) {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
     term = term['term_month'] +"," + term['term_year'];
     ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>,
