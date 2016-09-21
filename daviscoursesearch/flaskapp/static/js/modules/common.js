@@ -16,6 +16,17 @@ export function prettyDateAndTime() {
     return [(now.getMonth() + 1), now.getDate(), now.getFullYear()].join('/');
   }
 
+export function prettyTimeStamp(string) {
+  var timeStamp = new Date(string),
+  locale = "en-us",
+  day = timeStamp.getDate(),
+  month = timeStamp.toLocaleString(locale, { month: "long" });
+
+  if ()
+
+  return (month + " " + day);
+}
+
 export var API = {
       addQuestion: '/api/add_question',
       addAnswer: '/api/add_answer',
@@ -399,7 +410,7 @@ export var Question = React.createClass ({
       <div className="question">
         <div className="question-notes">
           <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span>
+          <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
           <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
           <span className="answer-count">{this.state.answercount} Answers</span>
         </div>
