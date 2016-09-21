@@ -138,7 +138,7 @@ def add_answer_count(question):
 
     return question
 
-def question_query_for_user_id(user_id, filter_sql_and_values):
+def question_query_for_user_id(user_id, filter_sql_and_values, limit='ALL', offset=0):
     """
     Parameters
     user_id
@@ -172,15 +172,16 @@ def question_query_for_user_id(user_id, filter_sql_and_values):
         left join students on students.id = q.user_id
         WHERE {} AND NOT q.deleted
         group by q.id, students.id
-        ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers;""".format(filter_sql)
+        ORDER BY votable, votes DESC NULLS LAST, timestamp DESC) question_and_answers
+        LIMIT {} OFFSET {};""".format(filter_sql, limit, offset)
 
     return (query, (user_id, user_id, user_id, user_id, user_id, *values))
 
-def questions_and_answers_for_courses(courses, user_id):
+def questions_and_answers_for_courses(courses, user_id, limit='ALL', offset=0):
     # TODO add title as another dimension here to allow PE courses...
 
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
-    q, values = question_query_for_user_id(user_id, ("(q.subject || ' ' || q.number) = ANY(%s)", subjectNumberPairs))
+    q, values = question_query_for_user_id(user_id, ("(q.subject || ' ' || q.number) = ANY(%s)", subjectNumberPairs), limit=limit, offset=offset)
     cur = db_conn.cursor()
     cur.execute(q, values)
 
@@ -199,7 +200,7 @@ def answers_for_courses(courses, user_id):
     q = """select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
                 array_remove(array_agg(CASE WHEN
-                    voters.role != 'student' AND voters.id != a.user_id
+                    voters.role != 0'student' AND voters.id != a.user_id
                     THEN voters.name
                     ELSE null END), null) endorsements,
                 coalesce(sum(vote), 0) votes,

@@ -42,7 +42,6 @@ def autocompleteCourse(query):
         name: Pretty representation
         key: Key for react component / ID
         url: Link to content
-
     """
     tokens = tokenizer.tokenize(query)
     subjectCodes = subjectCodesFromQuery(query, tokens)

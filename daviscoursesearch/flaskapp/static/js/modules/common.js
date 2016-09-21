@@ -23,7 +23,8 @@ export var API = {
       delAnswer: '/api/del_answer',
       saveQuestion: '/api/save_question',
       upvote: '/api/qa_upvote',
-      autoComplete: '/api/autocomplete'
+      autoComplete: '/api/autocomplete',
+      userUnansweredQuestions: '/api/user/unanswered_questions'
     }
 export function loadSassVariables() {
       if(sassVariables) {
@@ -226,35 +227,34 @@ export var AutocompleteSearch = React.createClass({
     });
   },
   render: function () {
-      var queryInputContainer  = (
-          <div className="input-wi" id="query_input_container">
-            <input className="hidden" type="submit" value=""/>
-            <i className="fa fa-search"></i>
-            <Autocomplete
-              inputProps={{name: "q", id: "query_input_large", className: "form-input input-small autocomplete", placeholder: "Search for a course or professor"}}
-              ref="autocomplete"
-              value={this.state.query}
-              items={this.state.results}
-              getItemValue={(item) => item}
-              onSelect={(value, item) => {
-                this.setState({ value, results: [ item ] })
-              }}
-              onChange={(event, value) => {
-                this.setState({ query: event.target.value })
-                this.setState({ value, loading: true })
-                autoCompleteQuery(value, (items) => {
-                  this.setState({ results: JSON.parse(items), loading: false })
-                })
-              }}
-              renderItem={(item, isHighlighted) => (
-                <div
-                  key={item.key}
-                  id={item.key}
-                  className="autocomplete-item"
-                ><a href={item.url}><div className={item.type}><p>{item.type}</p></div> {item.name}</a></div>
-              )}
-            />
-          </div>);
+    var queryInputContainer  = (
+        <div className="input-wi" id="query_input_container">
+          <input className="hidden" type="submit" value=""/>
+          <i className="fa fa-search"></i>
+          <Autocomplete
+            inputProps={{name: "q", id: "query_input_large", className: "form-input input-small autocomplete", placeholder: "Search for a course or professor"}}
+            ref="autocomplete"
+            value={this.state.query}
+            items={this.state.results}
+            getItemValue={(item) => item.name}
+            onSelect={(value, item) => {
+              this.setState({ value, results: [ item ] })
+            }}
+            onChange={(event, value) => {
+              this.setState({ query: event.target.value })
+              this.setState({ value, loading: true })
+              autoCompleteQuery(value, (items) => {
+                this.setState({ results: JSON.parse(items), loading: false })
+              })
+            }}
+            renderItem={(item, isHighlighted) => (
+              <div
+                key={item.key}
+                id={item.key}
+                className="autocomplete-item"><a href={item.url}><div className={item.type}><p>{item.type}</p></div> {item.name}</a></div>
+            )}
+          />
+        </div>);
 
     return (
       <div className = "questionLauncherContainer">
@@ -374,7 +374,7 @@ export var Question = React.createClass ({
     }
 
     if (this.props.is_owner)
-      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this.props.id)}>Delete</button>);
+      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
     if (this.props.hasSkip)
       skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
     if (this.props.votable && this.props.user_id !== window.USER_META['id'])

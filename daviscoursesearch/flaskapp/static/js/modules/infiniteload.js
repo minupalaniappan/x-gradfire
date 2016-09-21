@@ -4,54 +4,42 @@ import * as userqa from 'userqa'
 export var InfiniteList = React.createClass({
 	getInitialState: function () {
 		return ({
-			elements: this.buildElements(0, 4),
+			elements: [],
 			isInfiniteLoading: false,
-			page: 1
+			page: 1,
+            isAtEnd: false
 		})
 	},
-	buildElements: function (start, end) {
-		var stringOfElements = [];
-		var data = this.props.content;
-		for (var i = start; i < end; i++) {
-			var item = data[i];
-			if (item) {
-				if (this.props.type === 'question') {
-					item.hasSkip = false;
-					item.deleteQuestion = userqa.UserQA.delete;
-					item.deleteAnswerAfterRespond = userqa.UserQA.deleteAnswerAfterRespond;
-					stringOfElements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
-				} else {
-					item.deleteAnswer = userqa.UserQA.delete;
-					stringOfElements.push(<common.SingleAnswer key={common.createReactRootIndex()} answer={item}/>);
-				}
-			}
-		}
+	// buildElements: function (start, end) {
+	// 	var stringOfElements = [];
+	// 	var data = this.props.content;
+	// 	for (var i = start; i < end; i++) {
+	// 		var item = data[i];
+	// 		if (item) {
+	// 			if (this.props.type === 'question') {
+	// 				item.hasSkip = false;
+	// 				item.deleteQuestion = userqa.UserQA.delete;
+	// 				item.deleteAnswerAfterRespond = userqa.UserQA.deleteAnswerAfterRespond;
+	// 				stringOfElements.push(<common.Question key={common.createReactRootIndex()} {...item}/>);
+	// 			} else {
+	// 				item.deleteAnswer = userqa.UserQA.delete;
+	// 				stringOfElements.push(<common.SingleAnswer key={common.createReactRootIndex()} answer={item}/>);
+	// 			}
+	// 		}
+	// 	}
 
-		return (stringOfElements);
-	},
+	// 	return (stringOfElements);
+	// },
 	handleInfiniteLoad: function () {
-		var that = this;
-		if ((this.props.content.length - that.state.page * 4) > 4) {
-	        this.setState({
-	        	page: ++this.state.page,
-	            isInfiniteLoading: true
-	        });
-	        setTimeout(function() {
-	            var elemLength = that.state.elements.length,
-	                newElements = that.buildElements(elemLength, elemLength + 4);
-	            that.setState({
-	                isInfiniteLoading: false,
-	                elements: that.state.elements.concat(newElements)
-	            });
-	        }, 2500);
-        } else {
-        	var itemsLeft = ((that.state.page * 4) - this.props.content.length);
-        	var elemLength = that.state.elements.length,
-	                newElements = that.buildElements(elemLength, elemLength + itemsLeft);
-	        that.setState({
-                elements: that.state.elements.concat(newElements)
+        if(this.state.isAtEnd) return;
+		this.props.fetchComponentsWithCallback(this.state.page++, function(elements) {
+            if(elements.length == 0) {
+                this.state.isAtEnd = true;
+            }
+            this.setState({
+                elements: this.state.elements.concat(elements)
             });
-        }
+        }.bind(this))
 	},
 	elementInfiniteLoad: function() {
         return <div style = {{textAlign: 'center'}}>
@@ -59,7 +47,9 @@ export var InfiniteList = React.createClass({
         </div>;
     },
     render: function() {
-        return <Infinite containerHeight={250}
+        return <Infinite
+                         ref="infinite"
+                         containerHeight={250}
         				 elementHeight = {100}
                          infiniteLoadBeginEdgeOffset={200}
                          onInfiniteLoad={this.handleInfiniteLoad}

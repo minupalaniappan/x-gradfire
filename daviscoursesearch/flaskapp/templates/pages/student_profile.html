@@ -37,5 +37,6 @@
   window.MAJOR_PROGRESS = JSON.parse('{{ major_progress_json | safe }}');
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
   window.CATEGORY_MINIMUMS = JSON.parse('{{ ge_category_minimums | tojson | safe }}');
+  window.COMPLETED_COURSES = JSON.parse('{{ completed_courses | tojson | safe }}');
 </script>
 {% include 'common/footer.html' %}
