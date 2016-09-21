@@ -489,6 +489,7 @@ def question_thread(subject=None, number=None, question_id=None):
         user_id = context.get('user_meta').get('id')
     except AttributeError:
         user_id = None
+    context['related_questions'] = service.question.related_questions(subject, number, user_id)
     context['question'] = service.question.question_thread_for_question(subject, number, question_id, user_id)
     return render_template('pages/question.html', **context)
 

@@ -12,9 +12,11 @@ export var InfiniteList = React.createClass({
 	},
 	handleInfiniteLoad: function () {
         if(this.state.isAtEnd) return;
+        this.setState({isInfiniteLoading: true})
 		this.props.fetchComponentsWithCallback(this.state.page++, function(elements) {
+            this.setState({isInfiniteLoading: false})
             if(elements.length == 0) {
-                this.state.isAtEnd = true;
+                this.setState({isAtEnd = true});
             }
             this.setState({
                 elements: this.state.elements.concat(elements)
