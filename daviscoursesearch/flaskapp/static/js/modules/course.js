@@ -95,7 +95,7 @@ var QuestionBody = React.createClass({
     });
   },
   renderQuestions: function (questions) {
-    return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={questions} type={'question'}/>);
+    return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={questions} type={'question'} fetchComponentsWithCallback={()=>{}}/>);
   },
   render: function () {
     var elems, responseBox;

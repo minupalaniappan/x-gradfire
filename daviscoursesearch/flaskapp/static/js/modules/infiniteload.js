@@ -16,7 +16,7 @@ export var InfiniteList = React.createClass({
 		this.props.fetchComponentsWithCallback(this.state.page++, function(elements) {
             this.setState({isInfiniteLoading: false})
             if(elements.length == 0) {
-                this.setState({isAtEnd = true});
+                this.setState({isAtEnd: true});
             }
             this.setState({
                 elements: this.state.elements.concat(elements)
