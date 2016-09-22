@@ -1,3 +1,4 @@
+from . import notif_utils as notif
 from .db_utils import conn as db_conn
 from .student_utils import is_user_verified
 import html
@@ -89,7 +90,7 @@ def questionsAskedByUser(user_id):
     return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
 
 def answersGivenByUser(user_id):
-    return question_query_for_user_id(user_id, ('EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id AND a.user_id = %s)', user_id))
+    return question_query_for_user_id(user_id, ('EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id l./= q.id AND a.user_id = %s)', user_id))
 
 def add_answer_count(question):
     question['answer_count'] = len(question['answers'])
@@ -199,7 +200,11 @@ def questions_and_answers_for_course(subject, number, user_id):
     return questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id)
 
 def saved_questions_for_user(user_id):
-    return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
+    cur = db_conn.cursor()
+    cur.execute("SELECT question_id FROM users_saved_questions WHERE user_id = %s", (user_id,))
+    question_ids = [row[0] for row in cur.fetchall()]
+
+    return question_query_for_user_id(user_id, ('q.id = ANY(%s)', question_ids))
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):
@@ -229,7 +234,9 @@ def store_question(subject, number, term_year, term_month, question, user_id):
 
     return question
 
-
+def userIdOfAsker(questionId):
+    # TODO
+    pass
 def store_answer(question_id, user_id, answer):
     if not is_user_verified(user_id):
         raise UnverifiedUserError()
@@ -242,6 +249,9 @@ def store_answer(question_id, user_id, answer):
         raise LimitOneError()
 
     a_id = cur.fetchone()
+
+    questionAskerId = userIdOfAsker(question_id)
+    notif.push_notification(questionAskerId, notif.NotificationType.answerSaved)
     cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
         (user_id, a_id, 1))
 

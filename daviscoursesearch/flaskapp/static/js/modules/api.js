@@ -30,11 +30,26 @@ class ApiQuestions {
         fetchWithParams(common.API.userAnswers, {}, callback)
     }
 
+    savedQuestions(callback) {
+        fetchWithParams(common.API.userSavedQuestions, {}, callback)
+    }
+
     forCourse(subject, number, page=1, sort='recent', callback) {
         let url = common.API.courseQuestions(subject, number)
         fetchWithParams(url, {page: page, sort: sort}, callback)
     }
 }
 
+const DEFAULT_COURSE_SORT = 'term'
+class ApiCourses {
+    userSavedCourses(sort=DEFAULT_COURSE_SORT, callback) {
+        fetchWithParams(common.API.userSavedCourses, {sort: sort}, callback)
+    }
+
+    userCompletedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
+        fetchWithParams(common.API.userCompletedCourses, {sort: sort}, callback)
+    }
+}
 
 export let Questions = new ApiQuestions();
+export let Courses = new ApiCourses();

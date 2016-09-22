@@ -655,6 +655,11 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
+@app.route('/api/user/saved_questions')
+@auth_required
+def user_saved_questions():
+    return json.dumps(discussion_utils.saved_questions_for_user(session.get('user_id')), cls=utils.SchemaEncoder)
+
 @app.route('/api/user/unanswered_questions')
 @auth_required
 def user_unanswered_questions():

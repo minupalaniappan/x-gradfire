@@ -47,9 +47,12 @@ export var API = {
       upvote: '/api/qa_upvote',
       autoComplete: '/api/autocomplete',
       userUnansweredQuestions: '/api/user/unanswered_questions',
+      userSavedQuestions: '/api/user/saved_questions',
+      userSavedCourses: '/api/user/saved_courses',
+      userCompletedCourses: '/api/user/completed_courses',
       userQuestions: '/api/user/questions',
       userAnswers: '/api/user/answers',
-      courseQuestions: (subject, number) => `http://127.0.0.1:5000/api/courses/${subject}/${number}/questions`
+      courseQuestions: (subject, number) => `/api/courses/${subject}/${number}/questions`
     }
 export function loadSassVariables() {
       if(sassVariables) {
