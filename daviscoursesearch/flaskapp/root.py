@@ -555,6 +555,10 @@ def apiAutocomplete():
 
     return service.api.autocompleteCourse(query)
 
+@app.route('/api/courses/<subject>/<number>/questions')
+def apiCourseQuestions(subject, number):
+    return service.api.questionsForCourse(subject, number, session.get('user_id'), page=int(request.args.get('page', 1)))
+
 @app.route('/api/del_question', methods=['POST'])
 @auth_required
 def apiDelQuestion():
@@ -654,7 +658,7 @@ def ical_for_student(term_year, term_month):
 @app.route('/api/user/unanswered_questions')
 @auth_required
 def user_unanswered_questions():
-    return service.feed.recentQuestionsForUser(session.get('user_id'), page=int(request.args.get('page', 1)), sort=request.args.get('sort', 'recent'))
+    return service.api.recentQuestionsForUser(session.get('user_id'), page=int(request.args.get('page', 1)), sort=request.args.get('sort', 'recent'))
 
 @app.route('/api/user/questions')
 @auth_required
@@ -691,7 +695,7 @@ def transcript_upload():
 @auth_required
 def stream():
     context = template_context()
-    return render_template('pages/stream.html', questions=service.feed.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
+    return render_template('pages/stream.html', questions=service.api.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
 
 
 @app.route("/profile")

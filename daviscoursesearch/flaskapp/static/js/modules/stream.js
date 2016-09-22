@@ -1,7 +1,6 @@
 import * as common from 'common'
-import * as update from 'update'
-import * as userqa from 'userqa'
+import { Questions } from 'api'
 
 export function _init() {
-  ReactDOM.render(<userqa.UserQA content={window.QUESTIONS} title={'Answer questions'} />, document.getElementById("stream"));
+  ReactDOM.render(<common.PaginatedQuestions questionApiFunc={Questions.unansweredByUser} title={'Answer questions'} />, document.getElementById("stream"));
 }

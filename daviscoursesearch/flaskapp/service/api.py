@@ -1,4 +1,4 @@
-from ..utils import discussion_utils, search_utils
+from ..utils import discussion_utils, search_utils, student_utils, utils
 from ...common import tokenizer, constants
 from flask import url_for
 from itertools import product
@@ -53,3 +53,19 @@ def autocompleteCourse(query):
     topSuggestions = (courseSuggestions + subjectSuggestions)[:SUGGESTION_COUNT]
     return json.dumps(topSuggestions)
 
+QUESTIONS_PER_PAGE = 10
+def questionsForCourse(subject, number, user_id, page=1):
+    return json.dumps(discussion_utils.questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id,
+        limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE), cls=utils.SchemaEncoder)
+
+def recentQuestionsForUser(user_id, sort='recent', page=1):
+    """
+    page start at 1
+    """
+    # Should this include tentative courses too?
+    completed_courses = student_utils.completed_courses_and_urls(user_id, transfer_courses=False)
+
+    questions = discussion_utils.questions_and_answers_for_courses(completed_courses, user_id,
+        sort=sort, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE)
+    unansweredQuestions = [question for question in questions if not question['userAnswered']]
+    return json.dumps(unansweredQuestions, cls=utils.SchemaEncoder)

@@ -1,9 +1,15 @@
 import * as common from 'common'
-import * as update from 'update'
 import * as infiniteload from 'infiniteload'
 import { Questions } from 'api'
 
-export var UserQA = React.createClass({
+export var PaginatedQuestions = React.createClass({
+	propTypes: {
+		questionApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+											  // (1) page number (int)
+											  // (2) sort type (one of 'recent', 'votes', 'answers')
+											  // (3) callback accepting the API response as an array of questions
+											  // See fetchQuestionsWithCallback for the calling code
+	},
 	getInitialState: function () {
 		return ({
 			filter: 'all',
@@ -21,7 +27,7 @@ export var UserQA = React.createClass({
 		});
 	},
 	fetchQuestionsWithCallback: function(page, callback) {
-		Questions.unansweredByUser(page, this.state.sort, (questions) => {
+		this.props.questionApiFunc(page, this.state.sort, (questions) => {
 			var components = questions.map((question) => <common.Question key={common.createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete}/>);
 			callback(components)
 		})

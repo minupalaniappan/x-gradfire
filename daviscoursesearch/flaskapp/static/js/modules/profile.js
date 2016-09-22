@@ -1,8 +1,9 @@
 import * as common from 'common'
 import * as update from 'update'
-import * as userqa from 'userqa'
 import * as mycourses from 'mycourses'
 import { Questions } from 'api'
+
+Questions.askedByUser((questions) => console.log(questions))
 
 function selectTabToDisplay () {
 	var tabs = Array.from(document.getElementsByClassName('tabs-children'));

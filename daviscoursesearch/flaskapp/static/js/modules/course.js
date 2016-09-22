@@ -1,7 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as graph from 'graph'
-import * as infiniteload from 'infiniteload'
+import { Questions } from 'api'
 
 var sectionModalParameters = {};
    var errors = {
@@ -94,19 +94,14 @@ var QuestionBody = React.createClass({
       });
     });
   },
-  renderQuestions: function (questions) {
-    return (<infiniteload.InfiniteList key={common.createReactRootIndex()} content={questions} type={'question'} fetchComponentsWithCallback={()=>{}}/>);
-  },
   render: function () {
-    var elems, responseBox;
+    var responseBox;
     responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion}/>)
-    if (Array.isArray(this.state.questiondata))
-      elems = (this.renderQuestions(this.state.questiondata));
     return (
       <div>
         { responseBox }
         <div className="questions-list">
-          { elems }
+          <common.PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} content={window.QUESTIONS} title={'Answer questions'} />
         </div>
       </div>
     )
