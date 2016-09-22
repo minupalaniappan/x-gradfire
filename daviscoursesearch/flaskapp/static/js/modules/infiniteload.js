@@ -1,5 +1,4 @@
 import * as common from 'common'
-import * as userqa from 'userqa'
 
 export var InfiniteList = React.createClass({
 	getInitialState: function () {

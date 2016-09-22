@@ -1,13 +1,14 @@
 import * as common from 'common';
 import "../../../../../node_modules/whatwg-fetch/fetch";
 
-const callbackOnPromiseSuccess = function(promise, callback) {
-    promise.then(
-        (resp) => resp.text().then(
-            (text) => callback(JSON.parse(text))
+const fetchWithParams = function(baseUrl, params, callback) {
+    fetch(baseUrl + '?' + $.param(params), {credentials: 'same-origin'})
+        .then(
+            (resp) => resp.text().then(
+                (text) => callback(JSON.parse(text))
+            )
         )
-    );
-};
+}
 
 class ApiQuestions {
     unansweredByUser(page=1, sort='recent', callback) {
@@ -15,18 +16,23 @@ class ApiQuestions {
             page: page,
             sort: sort
         }
-        var promise = fetch(common.API.userUnansweredQuestions + '?' + $.param(params), {credentials: 'same-origin'})
-        callbackOnPromiseSuccess(promise, callback)
+        fetchWithParams(common.API.userUnansweredQuestions, params, callback)
     }
 
     askedByUser(callback) {
-        var promise = fetch(common.API.userQuestions, {credentials: 'same-origin'})
-        callbackOnPromiseSuccess(promise, callback)
+        /*
+
+        */
+        fetchWithParams(common.API.userQuestions, {}, callback)
     }
 
     answeredByUser(callback) {
-        var promise = fetch(common.API.userAnswers, {credentials: 'same-origin'})
-        callbackOnPromiseSuccess(promise, callback)
+        fetchWithParams(common.API.userAnswers, {}, callback)
+    }
+
+    forCourse(subject, number, page=1, sort='recent', callback) {
+        let url = common.API.courseQuestions(subject, number)
+        fetchWithParams(url, {page: page, sort: sort}, callback)
     }
 }
 
