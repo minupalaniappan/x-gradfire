@@ -24,9 +24,16 @@ export function prettyTimeStamp(string) {
   month = timeStamp.toLocaleString(locale, { month: "long" }),
   diffTime = new Date((timeStamp.getTime() - current.getTime()));
 
-  console.log(diffTime.getHours(), diffTime.getMinutes(), diffTime.getSeconds());
+  console.log((current.getTime() - timeStamp.getTime()));
+  if ((current.getTime() - timeStamp.getTime()) > 86400000)
+    return (month + " " + day);
+  else if (diffTime.getHours() > 1 && diffTime.getHours() < 24)
+    return (diffTime.getHours() + " hours ago");
+  else if (diffTime.getMinutes() && diffTime.getHours() < 1)
+    return (diffTime.getMinutes() + " minutes ago");
+  else
+    return (diffTime.getSeconds() + " seconds ago");
 
-  return (month + " " + day);
 }
 
 export var API = {
