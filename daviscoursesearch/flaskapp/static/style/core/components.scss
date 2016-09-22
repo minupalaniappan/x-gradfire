@@ -742,11 +742,11 @@ questions & answers
 
 .answer {
     .answer-user {
-        margin-bottom: 8px;
+        margin-bottom: 5px;
     }
 
     .user-info {
-        font-size: 16px;
+        font-size: 14px;
         margin-bottom: 3px;
 
         .name {
@@ -768,7 +768,7 @@ questions & answers
         color: $light-gray;
         font-size: 12px;
 
-        span {
+        span, div {
             display: inline-block;
         }
 
@@ -783,15 +783,21 @@ questions & answers
     }
 
     .answer-post {
+        margin-bottom: 2px;
+        .name {
+            margin-right: 5px;
+            color: black;
+            font-size: 14px;
+        }
         color: $gray;
     }
 } // end .answer
 
 .question-answers {
     background: #f5f5f5;
-    border-top: 1px solid $super-light-gray;
-    margin-top: 20px;
-    padding: 30px;
+    padding: 5px 5px 5px 10px;
+    margin-top: 5px;
+    border-radius: 3px;
 
     .answer {
         border-bottom: 1px solid $super-light-gray;

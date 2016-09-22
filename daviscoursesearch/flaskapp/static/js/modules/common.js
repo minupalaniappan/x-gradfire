@@ -24,7 +24,6 @@ export function prettyTimeStamp(string) {
   month = timeStamp.toLocaleString(locale, { month: "long" }),
   diffTime = new Date((timeStamp.getTime() - current.getTime()));
 
-  console.log((current.getTime() - timeStamp.getTime()));
   if ((current.getTime() - timeStamp.getTime()) > 86400000)
     return (month + " " + day);
   else if (diffTime.getHours() > 1 && diffTime.getHours() < 24)
@@ -442,27 +441,24 @@ export var Answer = React.createClass({
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
-      deleteAnswer = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button>);
+      deleteAnswer = (<div><span className="dot"></span><button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
     if (!(this.props.is_owner)) {
-      saveAnswer = (<button className="btn btn-link btn-save" type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button>);
-      voteAnswer = (<button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button>)
+      saveAnswer = (<div><span className="dot"></span><button className="btn btn-link btn-save" type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button></div>);
+      voteAnswer = (<div><span className="dot"></span><button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button></div>);
     }
     return (
         <li className="answer">
             <div className="answer-user">
                 <div className="user-info">
-                    <span className="name">{this.props.answerer}</span>&nbsp;-&nbsp;<span className="major">{ this.props.major }</span>
+                    <p className="answer-post"><span className="name">{this.props.answerer}</span>{this.props.answer}</p>
                 </div>
                 <div className="user-notes">
-                    <a href = {this.props.url}><span className="time">{this.props.timestamp}</span></a><span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
-                    { this.props.endorsements }
+                    <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a>
+                    <span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
+                    { voteAnswer }
+                    { saveAnswer }
+                    { deleteAnswer }
                 </div>
-            </div>
-            <div className="answer-post"><p>{this.props.answer}</p></div>
-            <div className="question-actions">
-              { voteAnswer }
-              { saveAnswer }
-              { deleteAnswer }
             </div>
         </li>
     )
