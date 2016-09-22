@@ -655,6 +655,18 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
+@app.route('/api/user/courses/saved')
+@auth_required
+def user_saved_courses():
+    saved_courses = added_courses_for_student(session.get('user_id'))
+    return json.dumps(saved_courses, cls=utils.SchemaEncoder)
+
+@app.route('/api/user/courses/completed')
+@auth_required
+def user_completed_courses():
+    completed_courses = completed_courses_and_urls(session.get('user_id'))
+    return json.dumps(completed_courses, cls=utils.SchemaEncoder)
+
 @app.route('/api/user/saved_questions')
 @auth_required
 def user_saved_questions():

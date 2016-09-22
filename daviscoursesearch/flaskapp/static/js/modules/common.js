@@ -20,6 +20,7 @@ export function prettyDateAndTime() {
   }
 
 export function prettyTimeStamp(string) {
+  // time string must comply with ISO 8601
   var timeStamp = new Date(string),
   current = new Date(),
   locale = "en-us",
@@ -31,7 +32,7 @@ export function prettyTimeStamp(string) {
     return (month + " " + day);
   else if (diffTime.getHours() > 1 && diffTime.getHours() < 24)
     return (diffTime.getHours() + " hours ago");
-  else if (diffTime.getMinutes() && diffTime.getHours() < 1)
+  else if (diffTime.getMinutes() && diffTime.getHours() < 1) // can getHours() = 1 and getMinutes() = 0
     return (diffTime.getMinutes() + " minutes ago");
   else
     return (diffTime.getSeconds() + " seconds ago");
@@ -48,8 +49,8 @@ export var API = {
       autoComplete: '/api/autocomplete',
       userUnansweredQuestions: '/api/user/unanswered_questions',
       userSavedQuestions: '/api/user/saved_questions',
-      userSavedCourses: '/api/user/saved_courses',
-      userCompletedCourses: '/api/user/completed_courses',
+      userSavedCourses: '/api/user/courses/saved',
+      userCompletedCourses: '/api/user/courses/completed',
       userQuestions: '/api/user/questions',
       userAnswers: '/api/user/answers',
       courseQuestions: (subject, number) => `/api/courses/${subject}/${number}/questions`
