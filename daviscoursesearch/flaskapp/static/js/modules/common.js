@@ -18,11 +18,13 @@ export function prettyDateAndTime() {
 
 export function prettyTimeStamp(string) {
   var timeStamp = new Date(string),
+  current = new Date(),
   locale = "en-us",
   day = timeStamp.getDate(),
-  month = timeStamp.toLocaleString(locale, { month: "long" });
+  month = timeStamp.toLocaleString(locale, { month: "long" }),
+  diffTime = new Date((timeStamp.getTime() - current.getTime()));
 
-  if ()
+  console.log(diffTime.getHours(), diffTime.getMinutes(), diffTime.getSeconds());
 
   return (month + " " + day);
 }
