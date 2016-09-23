@@ -4,11 +4,13 @@
 
 {% include 'common/header.html' %}
 
-<section class="teacher_block page-header">
-	<h3 class="page-title">{{ instructor['name'] }}</h3>
-	<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
-</section>
-<section class = "term-list"></section>
+<div class = "instructor_container">
+	<section class="teacher_block page-header">
+		<h3 class="page-title">{{ instructor['name'] }}</h3>
+		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
+	</section>
+	<section class = "term-list"></section>
+</div>
 <script type="text/javascript">
 	window.taught = JSON.parse('{{ courses_by_term | tojson | safe }}');
 </script>

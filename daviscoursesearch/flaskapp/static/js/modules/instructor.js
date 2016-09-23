@@ -11,11 +11,7 @@ var CourseTaught = React.createClass({
 					</a>
 					<div className = "terms">
 					{this.props.course[1].map(function(section) {
-						var avg_grade = section['avg_grade_letter']
-						if (!avg_grade)
-							avg_grade = 'Not available'
-
-						return (<p key={common.createReactRootIndex()}>{section['term_month'] + "," + section['term_year'] + ": " + avg_grade}</p>);
+						return (<p key={common.createReactRootIndex()}>{section['term_month'] + "," + section['term_year'] }</p>);
 			        })}
 			        </div>
 				</li>
