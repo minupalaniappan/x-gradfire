@@ -89,8 +89,12 @@ def _subjectNumberPairsForCourses(courses):
 def questionsAskedByUser(user_id):
     return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
 
+def sortAnswersByIsOwner(question):
+    question['answers'] = sorted(question['answers'], key=lambda answer: answer['is_owner'])
+    return question
 def answersGivenByUser(user_id):
-    return question_query_for_user_id(user_id, ('EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id l./= q.id AND a.user_id = %s)', user_id))
+    questionsAnswered = question_query_for_user_id(user_id, ('EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id AND a.user_id = %s AND NOT a.deleted)', user_id))
+    return list(map(sortAnswersByIsOwner, questionsAnswered))
 
 def add_answer_count(question):
     question['answer_count'] = len(question['answers'])
@@ -135,7 +139,7 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
         ORDER BY {}) question_and_answers
         LIMIT {} OFFSET {};""".format(filter_sql, sortFields, limit, offset)
 
-
+    print(query)
     cur = db_conn.cursor()
     cur.execute(query, (user_id, user_id, user_id, user_id, user_id, *values))
     return transformQuestionRows(cur.fetchall(), user_id)
