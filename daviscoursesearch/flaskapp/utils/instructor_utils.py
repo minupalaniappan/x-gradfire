@@ -21,8 +21,14 @@ def add_is_current_term(courses):
                is_current=(course['term_year'], course['term_month']) == const.CURRENT_TERM)
           for course in courses]
 
+def add_pretty_term(courses):
+  return [dict(course,
+               pretty_term_month=const.PRETTY_SESSION_BY_MONTH[course['term_month']])
+          for course in courses]
+
 def addSugarToCourseList(courses):
   courses = add_is_current_term(courses)
+  courses = add_pretty_term(courses)
   return sort_by_term(courses)
 
 @redis_lru()
