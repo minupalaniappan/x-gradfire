@@ -2,10 +2,18 @@
     #main > #instructor_content {
         max-width: 600px;
     }
-    
+
     .course {
         border-bottom: 0px;
         padding-bottom: 0px;
+
+        .terms {
+            max-width: 500px;
+            p {
+                display: inline-block;
+                margin-right: 10px;
+            }
+        }
 
         .course-title {
             color: $primary;
