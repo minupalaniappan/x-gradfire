@@ -136,13 +136,13 @@ def template_context(user_meta=None, term_year=None, term_month=None):
         }
 
 @app.route("/")
-def home():
+def home(signup_errors=None):
     context = template_context()
     if context['user_meta']:
         return redirect(url_for('stream'))
 
     context['majors'] = majors_by_id()
-    return render_template('pages/index.html', **context)
+    return render_template('pages/index.html', signup_errors=signup_errors, **context)
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
@@ -341,8 +341,7 @@ def handle_signup():
         user_id = add_user(form_stripped.get('email', ''), form_stripped.get('password', ''),
             form_stripped.get('name', ''), form_stripped.get('userRole'), major_ids)
     except SignupError as e:
-        print (str(e))
-        return signup_form(errors=[str(e)])
+        return home(signup_errors=[str(e)])
     if form_stripped.get('userRole') == 'student':
         resp = make_response(redirect(url_for('transcript_upload')))
     else:
