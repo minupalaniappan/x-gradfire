@@ -3,7 +3,6 @@ import * as update from 'update'
 import * as mycourses from 'mycourses'
 import { Questions } from 'api'
 
-Questions.askedByUser((questions) => console.log(questions))
 
 function selectTabToDisplay () {
 	var tabs = Array.from(document.getElementsByClassName('tabs-children'));
@@ -32,21 +31,15 @@ export var YourAnswers = React.createClass({
 			data: null
 		});
 	},
-	fetchAnswers: function(callback) {
-		Questions.answeredByUser((answers) => {
-			var components = answers.map((answer) => <common.Question key={common.createReactRootIndex()} {...answer}/>);
-			callback(components)
-		});
-	},
 	renderAnswers: function () {
-		var answers = this.fetchAnswers((elems)=> {
+		Questions.answeredByUser((answers) => {
+			var components = answers.map((answer) => <common.Answer key={common.createReactRootIndex()} {...answer}/>);
 			this.setState({
-				data: elems
+				data: components
 			});
 		});
 	},
 	componentDidMount: function () {
-		console.log("hit");
 		this.renderAnswers();
 	},
 	render: function () {
@@ -64,16 +57,11 @@ export var YourQuestions = React.createClass({
 			data: null
 		});
 	},
-	fetchQuestions: function(callback) {
+	renderQuestions: function () {
 		Questions.askedByUser((questions) => {
 			var components = questions.map((question) => <common.Question key={common.createReactRootIndex()} {...question}/>);
-			callback(components)
-		});
-	},
-	renderQuestions: function () {
-		var questions = this.fetchQuestions((elems)=> {
 			this.setState({
-				data: elems
+				data: components
 			});
 		});
 	},
