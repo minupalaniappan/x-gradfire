@@ -77,10 +77,37 @@ export var YourQuestions = React.createClass({
 	}
 });
 
+export var YourSavedQuestions = React.createClass({
+	getInitialState: function() {
+		return ({
+			data: null
+		});
+	},
+	renderSavedQuestions: function () {
+		Questions.savedQuestions((savedquestions) => {
+			var components = answers.map((savedquestion) => <common.Question key={common.createReactRootIndex()} {...savedquestions}/>);
+			this.setState({
+				data: components
+			});
+		});
+	},
+	componentDidMount: function () {
+		this.renderSavedQuestions();
+	},
+	render: function () {
+		return (
+			<div>
+				{this.state.data}
+			</div>
+		);
+	}
+});
+
 export function _init() {
 	selectTabToDisplay();
-	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
-	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 	ReactDOM.render(<YourAnswers />, document.getElementById('your_answers'));
 	ReactDOM.render(<YourQuestions />, document.getElementById('your_questions'));
+	ReactDOM.render(<YourQuestions />, document.getElementById('questions_you_follow'));
+	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
+	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }
