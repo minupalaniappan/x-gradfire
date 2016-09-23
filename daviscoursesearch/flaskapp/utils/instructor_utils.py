@@ -19,7 +19,7 @@ def sort_by_term(courses):
 def courses_taught_by_term(instructor_id):
   courses = get_courses_by_instructor_id(instructor_id)
   courses = sorted(courses, key=lambda course: (course['subject'], course['number']))
-  courses_by_term = groupby(courses, lambda course: (course['subject'], course['number']))
+  courses_by_term = groupby(courses, lambda course: (course['subject'], course['number'], course['title']))
   courses_by_term = map(lambda course_by_term: (course_by_term[0], sort_by_term(course_by_term[1])), courses_by_term)
 
   return sorted(courses_by_term, key=lambda course_by_term: course_by_term[0])

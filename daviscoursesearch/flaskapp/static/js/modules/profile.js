@@ -33,7 +33,8 @@ export var YourAnswers = React.createClass({
 	},
 	renderAnswers: function () {
 		Questions.answeredByUser((answers) => {
-			var components = answers.map((answer) => <common.Answer key={common.createReactRootIndex()} {...answer}/>);
+			console.log(answers);
+			var components = answers.map((answer) => <common.Question key={common.createReactRootIndex()} {...answer}/>);
 			this.setState({
 				data: components
 			});
