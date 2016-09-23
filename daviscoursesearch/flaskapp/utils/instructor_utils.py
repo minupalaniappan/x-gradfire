@@ -1,6 +1,7 @@
 from .db_utils import conn as db_conn
 from .utils import unique_everseen, redis_lru, timeit
 from itertools import groupby
+from ...common import constants as const
 
 def instructor_name_for_id(id):
   cur = db_conn.cursor()
@@ -15,14 +16,23 @@ from .course_utils import get_courses_by_instructor_id
 def sort_by_term(courses):
   return sorted(courses, key=lambda course: (course['term_year'], course['term_month']), reverse=True)
 
+def add_is_current_term(courses):
+  return [dict(course,
+               is_current=(course['term_year'], course['term_month']) == const.CURRENT_TERM)
+          for course in courses]
+
+def addSugarToCourseList(courses):
+  courses = add_is_current_term(courses)
+  return sort_by_term(courses)
+
 @redis_lru()
 def courses_taught_by_term(instructor_id):
   courses = get_courses_by_instructor_id(instructor_id)
-  courses = sorted(courses, key=lambda course: (course['subject'], course['number']))
-  courses_by_term = groupby(courses, lambda course: (course['subject'], course['number'], course['title']))
-  courses_by_term = map(lambda course_by_term: (course_by_term[0], sort_by_term(course_by_term[1])), courses_by_term)
+  courses = sorted(courses, key=lambda course: (course['subject'], course['number'], course['title']))
+  course_offerings_by_name = groupby(courses, lambda course: (course['subject'], course['number'], course['title']))
+  course_offerings_by_name = map(lambda course_by_name: (course_by_name[0], addSugarToCourseList(course_by_name[1])), course_offerings_by_name)
 
-  return sorted(courses_by_term, key=lambda course_by_term: course_by_term[0])
+  return sorted(course_offerings_by_name, key=lambda course_by_name: course_by_name[0])
 
 def most_taught_subject(instructor_id):
   cur = db_conn.cursor()
