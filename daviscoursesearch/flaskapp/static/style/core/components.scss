@@ -666,6 +666,7 @@ questions & answers
     list-style: none;
     margin-bottom: 25px;
     padding-bottom: 25px;
+    max-width: 600px;
 
     .question-notes {
         color: $light-gray;
@@ -784,6 +785,7 @@ questions & answers
 
     .answer-post {
         margin-bottom: 2px;
+        line-height: 1.5em;
         .name {
             margin-right: 5px;
             color: black;

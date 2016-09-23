@@ -630,7 +630,7 @@ export var PaginatedQuestions = React.createClass({
                   <h3 className="page-title">{this.props.title}</h3>
                   <div className = "page-filter-questions">
                   <div className = "filter-select-container">
-                    <label>Sort</label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
+                    <label>Sort: </label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
                       <option value = "recent">Recent</option>
                       <option value = "votes">Votes</option>
                       <option value = "answers">Answers</option>
