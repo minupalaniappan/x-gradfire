@@ -235,9 +235,9 @@ export var SaveCourse = React.createClass({
   render: function () {
     var currentMode;
     if (!this.state.mode)
-      currentMode = (<i className="fa fa-check fa-3x" onClick={this.addCourse}></i>);
+      currentMode = (<button className = "save-course" onClick={this.addCourse}><i className="fa fa-plus" aria-hidden="true"></i>Save</button>);
     else
-      currentMode = (<i className="fa fa-times fa-3x" onClick={this.deleteCourse}></i>);
+      currentMode = (<button className = "delete-course" onClick={this.deleteCourse}><i className="fa fa-minus" aria-hidden="true"></i>Delete</button>);
     return (<div>{currentMode}</div>);
   }
 });

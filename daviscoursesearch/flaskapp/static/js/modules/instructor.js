@@ -11,7 +11,7 @@ var CourseTaught = React.createClass({
 					</a>
 					<div className = "terms">
 					{this.props.course[1].map(function(section) {
-						return (<p key={common.createReactRootIndex()}>{section['term_month'] + "," + section['term_year'] }</p>);
+						return (<p key={common.createReactRootIndex()}>{section['term_month'] + "," + section['term_year']}</p>);
 			        })}
 			        </div>
 				</li>

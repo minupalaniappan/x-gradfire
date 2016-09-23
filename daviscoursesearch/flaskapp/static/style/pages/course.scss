@@ -228,3 +228,26 @@
         }
     }
 }
+
+.save-course, .delete-course {
+    border: none;
+    border-radius: 3px;
+    color: white;
+    font-weight: 700;
+    padding: 10px 15px;
+}
+
+.save-course {
+    background-color: $green;
+    .fa-plus {
+        padding-right: 10px;
+    }
+}
+
+.delete-course {
+    background-color: $red;
+    .fa-minus {
+        padding-right: 10px;
+    }
+}
+
