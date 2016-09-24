@@ -6,36 +6,101 @@
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
 	<style type="text/css">
 		body {
-			max-width: 1000px;
+			max-width: 800px;
 			margin: 0 auto;
 			font-family: Lato;
 		}
-		h1 {
-			color: #333;
+		p {
+			margin: 0px;
+		}
+		.logo_part_1, .logo_part_2 {
+			font-family: Montserrat;
+			font-size: 30px;
+		}
+
+		.logo_part_1 {
+			font-weight: 400;
+			color: black;
+		}
+
+		.logo_part_2 {
 			font-weight: 700;
-			font-size: 18px;
+			color: #5AA3E8;
+		}
+		.part {
+			padding: 20px 0px;
+			border-bottom: 1px solid #F2F2F2;
+		}
+		.banner {
 			text-align: center;
 		}
-		h4 {
-			line-height: 1.5em;
-			font-size: 14px;
-			color: #C7C7C7;
+		.flag {
+			padding: 10px 0px;
+		}
+		.header_section {
+			font-size: 28px;
+			color: #424242;
+			text-align: center;
+			font-weight: 700;
+			padding-bottom: 10px;
+		}
+		.subheader {
+			font-size: 20px;
+			color: #B0B0B0;
+			text-align: center;
+			font-weight: 400;
+		}
+		iframe {
+			border-radius: 3px;
+			margin: 15px 0px;
 		}
 	</style>
 </head>
 <body>
+	<div class = "part banner">
+		<p class = "logo_part_1">dis<span class = "logo_part_2">course</span></p>
+		<p class = "subheader">Maximize your degree by taking the classes you love</p>
+	</div>
+	<div class = "part demo">
+		<div class = "flag">
+			<p class = "header_section">Watch it in action</p>
+			<p class = "subheader">Let's take you around the service</p>
+		</div>
+		<iframe width="800" height="450" src="https://www.youtube.com/embed/ouWmc3jHkyk" frameborder="0" allowfullscreen></iframe>
+	</div>
+	<div class = "part try_it_out">
+		<div class = "flag">
+			<p class = "header_section">Try it out</p>
+			<p class = "subheader">We're live, so check it out</p>
+		</div>
+		<a href="https://www.ucdiscourse.com/login">Login</a>
+		<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="achaden+demo@ucdavis.edu" />
+	</div>
+	<div class = "part stats">
+		<div class = "flag">
+			<p class = "header_section">The numbers</p>
+			<p class = "subheader">We launched December of 2015 at the University of California, Davis</p>
+		</div>
+	</div>
+	<div class = "part origins">
+		<div class = "flag">
+			<p class = "header_section">How it all started</p>
+			<p class = "subheader">We just wanted to take classes we would like</p>
+		</div>
+	</div>
+	<div class = "part future">
+		<div class = "flag">
+			<p class = "header_section">Our vision</p>
+			<p class = "subheader">Connect the academic world and empower student curiosity</p>
+		</div>
+	</div>
 
-<video></video>
-<p>We launched in February as an online advising tool to help students discover classes and understand their graduation path. We provide a search engine for the UC Davis course catalog that leads students to find information about classes.</p>
-<p>Demo account: <a href="https://www.ucdiscourse.com/login">Login</a></p>
-<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="achaden+demo@ucdavis.edu" />
-<h1>Stats Feb 2016 - Sept 23 2016</h1>
-<ul>
-	<li>215,000 page views</li>
-	<li>19,350 unique users</li>
-	<li>Visits from UCOP, CSU Office of the Chancellor</li>
-</ul>
-<video></video>
-<p>Our new release, estimated launch Oct 2016, focuses on a student peer-advising community  transcript data and community</p>
+	<h1>Stats Feb 2016 - Sept 23 2016</h1>
+	<ul>
+		<li>215,000 page views</li>
+		<li>19,350 unique users</li>
+		<li>Visits from UCOP, CSU Office of the Chancellor</li>
+	</ul>
+	<p>Our new release, estimated launch Oct 2016, focuses on a student peer-advising community  transcript data and community</p>
 </body>
 </html>

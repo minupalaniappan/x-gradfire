@@ -2,6 +2,8 @@ import * as common from 'common'
 
 var CourseTaught = React.createClass({
 	render: function () {
+		var frequency = this.props.course[1].length;
+		var currentlyTeaching = false;
 		return (
 			<div>
 
@@ -11,7 +13,14 @@ var CourseTaught = React.createClass({
 					</a>
 					<div className = "terms">
 					{this.props.course[1].map(function(section) {
-						return (<p key={common.createReactRootIndex()}>{section['term_month'] + "," + section['term_year']}</p>);
+						if (section['is_current'])
+							currentlyTeaching = true;
+						var timeline;
+						if (section['is_current'])
+							timeline = 'Currently teaching, ' + "along with " + frequency + " times in the past";
+						else
+							timeline = 'Taught ' + frequency + " times in the past";
+						return ();
 			        })}
 			        </div>
 				</li>
