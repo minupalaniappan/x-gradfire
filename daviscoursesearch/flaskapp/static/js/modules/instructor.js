@@ -2,26 +2,26 @@ import * as common from 'common'
 
 var CourseTaught = React.createClass({
 	render: function () {
-		var frequency = this.props.course[1].length;
-		var currentlyTeaching = false;
+		var frequency = this.props.course[1].length, term_history, currentlyTeaching = false;
+		this.props.course[1].forEach((section) => {
+			if (section['is_current'])
+				currentlyTeaching = true;
+				return;
+		});
+
+		if (currentlyTeaching)
+			term_history = (<p><span className = "current_instructor">{'Currently teaching, '}</span>{ "along with " + frequency + " times in the past" }</p>);
+		else
+			term_history = (<p>{ 'Taught ' + frequency + " times in the past" }</p>);
+
 		return (
 			<div>
-
 				<li className="course">
 					<a className="course-title" href="">
 						<span>{ this.props.course[0][0] + this.props.course[0][1] }</span>: { this.props.course[0][2] }
 					</a>
 					<div className = "terms">
-					{this.props.course[1].map(function(section) {
-						if (section['is_current'])
-							currentlyTeaching = true;
-						var timeline;
-						if (section['is_current'])
-							timeline = 'Currently teaching, ' + "along with " + frequency + " times in the past";
-						else
-							timeline = 'Taught ' + frequency + " times in the past";
-						return ();
-			        })}
+						{ term_history }
 			        </div>
 				</li>
 			</div>
