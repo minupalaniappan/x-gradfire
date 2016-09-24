@@ -4,6 +4,7 @@
 	<title>Citris Fall 2016</title>
 	<link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400i,700" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Sanchez" rel="stylesheet">
 	<style type="text/css">
 		body {
 			max-width: 800px;
@@ -83,6 +84,30 @@
 			width: 150px;
     		margin: 0 auto;
 		}
+		.meta {
+			color: #B0B0B0;
+			font-size: 14px;
+			margin: 10px 0px;
+		}
+		.metrics {
+			width: 380px;
+    		margin: 0 auto;
+		}
+		.metric_head {
+			font-family: Sanchez;
+			font-size: 35px;
+			color: #333;
+		}
+		.metric_sub_head {
+			font-family: Sanchez;
+			font-size: 25px;
+			color: #B0B0B0;
+		}
+		.smaller {
+			font-size: 18px;
+			color: #37DEAF;
+			padding: 15px 0px;
+		}
 	</style>
 </head>
 <body>
@@ -106,7 +131,9 @@
 			<a href="https://www.ucdiscourse.com/login" target="_blank"><button class = "login">Login</button></a>
 			<p class = "subheader">Copy paste these values when you login</p>
 			<div>
+			<p class = "meta">Username</p>
 			<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="achaden+demo@ucdavis.edu" />
+			<p class = "meta">Password</p>
 			<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="citrisfoundry" />
 			</div>
 		</div>
@@ -115,6 +142,14 @@
 		<div class = "flag">
 			<p class = "header_section">The numbers</p>
 			<p class = "subheader">We launched December of 2015 at the University of California, Davis</p>
+		</div>
+		<div class = "metrics">
+			<p class = "metric_head">217<span class = "metric_sub_head">k page views</span></p>
+			<p class = "metric_head">19.4<span class = "metric_sub_head">k unique views</span></p>
+			<p class = "metric_head">1.5<span class = "metric_sub_head">k registered students</span></p>
+			<p class = "metric_head">6<span class = "metric_sub_head">page visits per session</span></p>
+			<p class = "metric_head">5<span class = "metric_sub_head">minutes spent on every visit</span></p>
+			<p class = "metric_sub_head smaller">Visits from UCOP, CSU Office of the Chancellor</p>
 		</div>
 	</div>
 	<div class = "part origins">
@@ -129,13 +164,5 @@
 			<p class = "subheader">Connect the academic world and empower student curiosity</p>
 		</div>
 	</div>
-
-	<h1>Stats Feb 2016 - Sept 23 2016</h1>
-	<ul>
-		<li>215,000 page views</li>
-		<li>19,350 unique users</li>
-		<li>Visits from UCOP, CSU Office of the Chancellor</li>
-	</ul>
-	<p>Our new release, estimated launch Oct 2016, focuses on a student peer-advising community  transcript data and community</p>
 </body>
 </html>
