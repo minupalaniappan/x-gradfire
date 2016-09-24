@@ -36,6 +36,7 @@
 		}
 		.flag {
 			padding: 10px 0px;
+			text-align: center;
 		}
 		.header_section {
 			font-size: 28px;
@@ -53,6 +54,34 @@
 		iframe {
 			border-radius: 3px;
 			margin: 15px 0px;
+		}
+		input {
+			width: 350px;
+			padding: 10px 15px;
+			border-radius: 3px;
+			border: 1px solid #DBDBDB;
+			color: #949494;
+			font-size: 15px;
+			display: block;
+			margin: 10px auto 10px auto;
+		}
+		.login {
+			border-radius: 3px;
+			background-color: #478AF5;
+			font-weight: 400;
+			color: white;
+			width: 150px;
+			padding: 10px 0px;
+			font-size: 1.5em;
+			border: none;
+			display: block;
+			margin: 10px auto 10px auto;
+		}
+		a {
+			text-decoration: none;
+			display: block;
+			width: 150px;
+    		margin: 0 auto;
 		}
 	</style>
 </head>
@@ -73,8 +102,14 @@
 			<p class = "header_section">Try it out</p>
 			<p class = "subheader">We're live, so check it out</p>
 		</div>
-		<a href="https://www.ucdiscourse.com/login">Login</a>
-		<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="achaden+demo@ucdavis.edu" />
+		<div class = "flag">
+			<a href="https://www.ucdiscourse.com/login" target="_blank"><button class = "login">Login</button></a>
+			<p class = "subheader">Copy paste these values when you login</p>
+			<div>
+			<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="achaden+demo@ucdavis.edu" />
+			<input type="text" onclick="this.setSelectionRange(0, this.value.length)" onchange="javascript:function(e){ e.preventDefault() }" value="citrisfoundry" />
+			</div>
+		</div>
 	</div>
 	<div class = "part stats">
 		<div class = "flag">
