@@ -819,3 +819,13 @@ def expand_course_number_range(subject, range_str):
       len(number_split[1]) + 1, number_split[1]))
 
   return [row[0] for row in cur.fetchall()]
+
+def coursesStartingWithNumber(subject, numberPrefix):
+  cur = db_conn.cursor()
+  cur.execute("""SELECT DISTINCT number, trim(leading '0' from number) = %s, position(%s in number) FROM courses
+    WHERE subject = %s
+      AND (trim(leading '0' from number) LIKE %s
+      OR trim(leading '0' from number) = %s)
+    ORDER BY trim(leading '0' from number) = %s, position(%s in number), number""",
+    (numberPrefix, numberPrefix, subject, numberPrefix + '%', numberPrefix, numberPrefix, numberPrefix))
+  return [(subject, row[0]) for row in cur.fetchall()]
