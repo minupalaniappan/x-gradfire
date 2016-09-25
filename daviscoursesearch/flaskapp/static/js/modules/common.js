@@ -280,7 +280,8 @@ export var AutocompleteSearch = React.createClass({
               <div
                 key={item.key}
                 id={item.key}
-                className="autocomplete-item"><a href={item.url}><div className={item.type}><p>{item.type}</p></div> {item.name}</a></div>
+                className="autocomplete-item"><a href={item.url}><div className={item.type}><p>{item.type}</p></div>
+                <span dangerouslySetInnerHTML={{__html: item.name}}></span></a></div>
             )}
           />
         </div>);

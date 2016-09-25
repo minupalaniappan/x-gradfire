@@ -40,7 +40,7 @@ def _course_query_for_search(search_query, tokens, instructors):
   subject_candidates = []
 
   if not any(token.type == 'subject_code' for token in tokens):
-      subject_candidates, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords)
+      subject_candidates, _, subject_matched_keywords = subject_candidates_for_keywords(unmatched_keywords)
       unmatched_keywords = [re.sub(r'[^A-Za-z0-9]', '', kw) for kw in unmatched_keywords if kw not in subject_matched_keywords]
       unmatched_keywords = [kw for kw in unmatched_keywords if kw]
       if subject_candidates:
@@ -132,7 +132,7 @@ def subject_candidates_for_keywords(keywords, prefix_match=False):
   subject_candidate_sets = list()
   candidate_tsquery = ' | '.join(keywords)
 
-  query = """SELECT * FROM (SELECT (keywords ~* (%s) OR code ~* %s) prefix_match, code, ts_rank(tsv, query, 2) rnk, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
+  query = """SELECT * FROM (SELECT (keywords ~* (%s) OR code ~* %s) prefix_match, code, ts_rank(tsv, query, 2) rnk, ts_headline('english', name, query) name_headline, ts_headline('english', keywords, query, 'StartSel = <, StopSel = >') matches
       FROM subjects, to_tsquery('english', %s) query
       ORDER BY rnk DESC, (keywords ~* %s), (code ~* %s)) AS tmp WHERE rnk > 1e-10 OR prefix_match"""
 
@@ -140,8 +140,7 @@ def subject_candidates_for_keywords(keywords, prefix_match=False):
     fields = ('\\m' + keywords[idx], '^' + keywords[idx], candidate_tsquery, '^' + keywords[idx], '^' + keywords[idx])
     cur.execute(query, fields) # 1e-10 hack is due to issue where ts_rank returns nonzero for 0 matches
     subject_rankings = cur.fetchall()
-
-    subject_candidates = [(code, re.findall('<(.+?)>', matches)) for prefix_match, code, rank, matches in subject_rankings if prefix_match or rank > 0]
+    subject_candidates = [(code, nameHeadline, re.findall('<(.+?)>', matches)) for prefix_match, code, rank, nameHeadline, matches in subject_rankings if prefix_match or rank > 0]
     if subject_candidates:
       subject_candidate_sets.append(subject_candidates)
 
@@ -149,9 +148,9 @@ def subject_candidates_for_keywords(keywords, prefix_match=False):
   if subject_candidate_sets:
     # Assumption: Best set of subject candidates will be that with the fewest matches
     best_candidate_set = min(subject_candidate_sets, key=lambda candidates: len(candidates))
-    codes, matches = list(zip(*best_candidate_set))
+    codes, headlines, matches = list(zip(*best_candidate_set))
     matches = list(chain(*matches))
-    return codes, matches
+    return codes, headlines, matches
   else:
     return [], []
 
