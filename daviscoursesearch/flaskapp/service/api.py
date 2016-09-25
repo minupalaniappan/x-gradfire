@@ -1,7 +1,7 @@
-from ..utils import discussion_utils, search_utils, student_utils, utils
+from ..utils import discussion_utils, search_utils, student_utils, utils, course_utils
 from ...common import tokenizer, constants
 from flask import url_for
-from itertools import product
+from itertools import product, chain
 import json
 
 SUCCESS = json.dumps({"success": 1})
@@ -20,8 +20,11 @@ instructor
 ge area
 """
 def courseSuggestionsFromSubjectsAndTokens(subjectCodes, tokens):
-    courseNumbers = [token.normalized_value for token in tokens if token.type == 'course_number']
-    courses = [' '.join([subject, number.lstrip('0')]) for subject, number in product(subjectCodes, courseNumbers)]
+    courseNumbers = [token.normalized_value.lstrip('0') for token in tokens if token.type == 'course_number']
+    courseCombs = product(subjectCodes, courseNumbers)
+    courseCombs = map(lambda course: course_utils.coursesStartingWithNumber(course[0], course[1]), courseCombs)
+    courseCombs = chain.from_iterable(courseCombs)
+    courses = [' '.join([subject, number.lstrip('0')]) for subject, number in courseCombs]
     return [{'type': 'course', 'name': course, 'key': course.replace(' ', '_'), 'url': url_for('search', q=course)} for course in courses]
 
 def subjectCodesFromQuery(query, tokens):
