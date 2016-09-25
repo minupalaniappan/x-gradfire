@@ -6,7 +6,6 @@ export var RelatedQuestionSlug = React.createClass({
     this.props.questions.forEach((question) => {
       questions.push(<common.RelatedQuestion {...question} key={common.createReactRootIndex()}/>);
     });
-    console.log(questions);
     return (<div>{questions}</div>);
   }
 });

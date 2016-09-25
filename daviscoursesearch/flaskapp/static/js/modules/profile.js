@@ -86,7 +86,7 @@ export var YourSavedQuestions = React.createClass({
 	},
 	renderSavedQuestions: function () {
 		Questions.savedQuestions((savedquestions) => {
-			var components = answers.map((savedquestion) => <common.Question key={common.createReactRootIndex()} {...savedquestions}/>);
+			var components = savedquestions.map((savedquestion) => <common.Question key={common.createReactRootIndex()} {...savedquestions}/>);
 			this.setState({
 				data: components
 			});
@@ -108,7 +108,7 @@ export function _init() {
 	selectTabToDisplay();
 	ReactDOM.render(<YourAnswers />, document.getElementById('your_answers'));
 	ReactDOM.render(<YourQuestions />, document.getElementById('your_questions'));
-	ReactDOM.render(<YourQuestions />, document.getElementById('questions_you_follow'));
+	ReactDOM.render(<YourSavedQuestions />, document.getElementById('questions_you_follow'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }
