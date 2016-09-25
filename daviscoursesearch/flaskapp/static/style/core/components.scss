@@ -47,7 +47,11 @@ auto complete
 qa components
 */
 .user-qa-list {
-    width: 50%;
+    width: 60%;
+    .inner-content-slug {
+        padding-right: 30px;
+        border-right: 1px solid $super-light-gray;
+    }
 }
 
 /*
@@ -668,7 +672,7 @@ questions & answers
     list-style: none;
     margin-bottom: 25px;
     padding-bottom: 25px;
-    max-width: 600px;
+    max-width: 700px;
 
     .question-notes {
         color: $light-gray;

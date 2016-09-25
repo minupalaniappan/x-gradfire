@@ -1,7 +1,7 @@
 //Lay the foundation for viewports/dimensions here.
 
 body {
-    background: white;
+    background: #fafafa;
     color: $default;
     font-family: 'Lato','Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 14px;
@@ -10,9 +10,14 @@ body {
 }
 
 .container {
+    padding-top: 35px;
+
     margin: 0 auto;
     max-width: $layout-width;
     padding: 0px 35px;
+    background-color: white;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
 }
 
 img {
@@ -21,7 +26,7 @@ img {
 }
 
 #main {
-    padding: 70px 0px;
+    padding: 55px 0px 70px 0px
 }
 
 html {
@@ -151,7 +156,7 @@ navbar
         }
 
         li {
-            padding: 20px 20px 19px 20px;
+            padding: 20px 0px 19px 20px;
         }
         li > a {
             color: $light-gray;
@@ -298,6 +303,8 @@ footer {
 
 .main-content {
     padding-left: 15px;
+    padding-top: 60px;
+
 }
 
 /*
@@ -305,12 +312,15 @@ page with 2 columns
 */
 .main-inner {
     display: table;
-    height: 100%;
+    height: 100vh;
     width: 100%;
+    padding-top: 60px;
+
+
 
     .main-inner-col {
         display: table-cell;
-        height: 100%;
+        height: 100vh;
         position: relative;
         vertical-align: top;
 
