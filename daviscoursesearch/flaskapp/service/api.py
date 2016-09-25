@@ -19,23 +19,33 @@ subject name
 instructor
 ge area
 """
-def courseSuggestionsFromSubjectsAndTokens(subjectCodes, tokens):
+def courseSuggestionsFromSubjectsAndTokens(subjects, tokens):
     courseNumbers = [token.normalized_value.lstrip('0') for token in tokens if token.type == 'course_number']
-    courseCombs = product(subjectCodes, courseNumbers)
+    courseCombs = product([s['code'] for s in subjects], courseNumbers)
     courseCombs = map(lambda course: course_utils.coursesStartingWithNumber(course[0], course[1]), courseCombs)
     courseCombs = chain.from_iterable(courseCombs)
     courses = [' '.join([subject, number.lstrip('0')]) for subject, number in courseCombs]
     return [{'type': 'course', 'name': course, 'key': course.replace(' ', '_'), 'url': url_for('search', q=course)} for course in courses]
 
-def subjectCodesFromQuery(query, tokens):
+def subjectsFromQuery(query, tokens):
     subject_codes_from_tokens = [token.normalized_value for token in tokens if token.type == 'subject_code']
-    subject_codes_from_kw, _ = search_utils.subject_candidates_for_keywords(query.split())
-    subject_codes_from_kw = list(subject_codes_from_kw)
+    subjects_from_tokens = map(lambda code: {'code': code, 'name': constants.SUBJECT_NAMES_BY_CODE[code]}, subject_codes_from_tokens)
 
-    return list(set(subject_codes_from_tokens + subject_codes_from_kw))
+    subject_codes_from_kw, names_headlined, _ = search_utils.subject_candidates_for_keywords(query.split())
+    subjects_from_kw = map(lambda subject: {'code': subject[0], 'name': subject[1]},
+        zip(subject_codes_from_kw, names_headlined))
 
-def subjectSuggestionsFromCodes(subject_codes):
-    return [{'type': 'subject', 'name': constants.SUBJECT_NAMES_BY_CODE[code], 'key': code, 'url': url_for('search', q=code)} for code in subject_codes]
+    subjects = chain(subjects_from_tokens, subjects_from_kw)
+    uniqueSubjects = {subject['code']:subject for subject in subjects}.values()
+
+    return list(uniqueSubjects)
+
+def suggestionsForSubjects(subjects):
+    return [{'type': 'subject',
+             'name': subject['name'],
+             'key': subject['code'],
+             'url': url_for('search', q=subject['code'])}
+            for subject in subjects]
 
 SUGGESTION_COUNT = 5
 def autocompleteCourse(query):
@@ -48,10 +58,10 @@ def autocompleteCourse(query):
         url: Link to content
     """
     tokens = tokenizer.tokenize(query)
-    subjectCodes = subjectCodesFromQuery(query, tokens)
+    subjects = subjectsFromQuery(query, tokens)
 
-    subjectSuggestions = subjectSuggestionsFromCodes(subjectCodes)
-    courseSuggestions = courseSuggestionsFromSubjectsAndTokens(subjectCodes, tokens)
+    subjectSuggestions = suggestionsForSubjects(subjects)
+    courseSuggestions = courseSuggestionsFromSubjectsAndTokens(subjects, tokens)
 
     topSuggestions = (courseSuggestions + subjectSuggestions)[:SUGGESTION_COUNT]
     return json.dumps(topSuggestions)
