@@ -13,7 +13,7 @@ var Course = React.createClass({
 		if (this.props.type === 'follow')
 			statistic = (<p>{this.props.answer_count} <span>total answers</span></p>);
 		else
-			statistic = (<p><span>Answer </span>{this.props.unanswered_question_count}<span> question(s)</span></p>);
+			statistic = (<p><span></span>{this.props.unanswered_question_count}<span> unanswered</span></p>);
 		return (
 			<div className = "course-my">
 				<p className = "course-title">{this.props.subject}{this.props.number}: <span>{this.props.title}</span></p>

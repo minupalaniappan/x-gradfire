@@ -270,6 +270,8 @@ buttons
     &.btn-delete {
         background: $red;
         color: #ffffff;
+        padding: 0px;
+        padding-bottom: 1px;
     }
 
     &.btn-link {
@@ -471,12 +473,12 @@ course listing
 */
 
 .dot {
-    background: $super-light-gray;
+    background: $light-gray;
     border-radius: 50px;
     display: inline-block;
-    height: 6px;
+    height: 4px;
     vertical-align: middle;
-    width: 6px;
+    width: 4px;
 }
 
 .term {
@@ -674,6 +676,7 @@ questions & answers
 
         span {
             display: inline-block;
+            vertical-align: middle;
         }
 
         .course-taken {
@@ -682,7 +685,7 @@ questions & answers
         }
 
         .dot {
-            margin: 0px 3px 0px 6px;
+            margin: 0px 6px 0px 6px;
         }
     }
 
@@ -771,6 +774,7 @@ questions & answers
 
         span, div {
             display: inline-block;
+            vertical-align: middle;
         }
 
         .course-taken {
@@ -779,7 +783,7 @@ questions & answers
         }
 
         .dot {
-            margin: 0px 3px 0px 6px;
+            margin: 0px 6px 0px 6px;
         }
     }
 
