@@ -623,11 +623,9 @@ questions & answers
 }
 
 .question-reply {
-    background: #fafafa;
-    border: 1px solid $super-light-gray;
     border-radius: 3px;
     margin-top: 25px;
-    padding: 15px;
+    padding-top: 10px;
     position: relative;
     top: -1px;
     z-index: 1;
@@ -672,7 +670,14 @@ questions & answers
     list-style: none;
     margin-bottom: 25px;
     padding-bottom: 25px;
-    max-width: 700px;
+    display: block;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    border: 1px solid rgba(0,0,0,.09);
+    padding: 15px;
+    border-radius: 3px;
+    max-width: 670px;
+
 
     .question-notes {
         color: $light-gray;
@@ -721,7 +726,7 @@ questions & answers
     }
 
     &:last-child {
-        border-bottom: 0px;
+        //border-bottom: 0px;
         margin-bottom: 0px;
     }
 
