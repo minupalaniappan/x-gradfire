@@ -631,6 +631,7 @@ export var PaginatedQuestions = React.createClass({
     return (
       <div>
         <section className="main-content user-qa-list main-inner-col">
+            <div className = "inner-content-slug">
               <section className="page-header page-header-table">
                   <h3 className="page-title">{this.props.title}</h3>
                   <div className = "page-filter-questions">
@@ -646,6 +647,7 @@ export var PaginatedQuestions = React.createClass({
               <div className="listings">
                 { questions }
               </div>
+            </div>
           </section>
       </div>
     )
