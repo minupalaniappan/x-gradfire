@@ -645,3 +645,9 @@ sidebar {
         }
     }
 }
+
+@media (max-width: 950px) {
+    .main-inner .main-inner-col {
+        height: auto;
+    }
+}

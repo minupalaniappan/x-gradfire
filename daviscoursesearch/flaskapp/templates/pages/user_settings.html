@@ -6,6 +6,24 @@
 {% include 'common/header.html' %}
 
 <section class="main-inner clearfix">
+    <div class="settings-right main-inner-col">
+        <section class="page-header">
+            <div class="page-title">
+                <h3>Update Transcript</h3>
+                <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
+            </div>
+        </section>
+        <form action="/transcript_upload" method="POST">
+            <div class="form-group">
+                <textarea class="form-input" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
+                    {{- 'Paste transcript here' -}}
+                </textarea>
+                </div>
+                <div class="form-group">
+                    <input class="btn btn-primary" type="submit" value="UPDATE"/>
+                </div>
+          </form>
+    </div>
     <div class="settings-left main-inner-col">
         <section class="page-header">
             <div class="page-title">
@@ -32,24 +50,6 @@
                 <input class="btn btn-primary" type="submit" value="UPDATE">
             </div>
         </form>
-    </div>
-    <div class="settings-right main-inner-col">
-        <section class="page-header">
-            <div class="page-title">
-                <h3>Update Transcript</h3>
-                <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
-            </div>
-        </section>
-        <form action="/transcript_upload" method="POST">
-            <div class="form-group">
-                <textarea class="form-input" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
-                    {{- 'Paste transcript here' -}}
-                </textarea>
-                </div>
-                <div class="form-group">
-                    <input class="btn btn-primary" type="submit" value="UPDATE"/>
-                </div>
-          </form>
     </div>
 </section>
 {% include 'common/footer.html' %}

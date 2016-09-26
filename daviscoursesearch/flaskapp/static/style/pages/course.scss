@@ -229,6 +229,15 @@
     }
 }
 
+@media (max-width: 950px) {
+    .main-inner {
+        display: table;
+        height: 100%;
+        width: 100%;
+        padding-top: 30px;
+    }
+}
+
 .save-course, .delete-course {
     border: none;
     border-radius: 3px;
