@@ -232,3 +232,22 @@
         display: none;
     }
 }
+
+@media (max-width: 950px) {
+    .main-nav div .btn-small {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 10px 0px;
+    }
+
+    .main-nav div li {
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .course-block {
+        border-right: none;
+        max-width: none;
+    }
+}
