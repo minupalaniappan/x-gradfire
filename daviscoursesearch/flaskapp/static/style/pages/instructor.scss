@@ -1,11 +1,10 @@
 #page_instructor {
     .instructor_container {
         max-width: 600px;
-        margin: 0px;
+        margin: 0 auto;
+        padding: 30px 0px;
     }
     .course {
-        border-bottom: 0px;
-        padding-bottom: 0px;
 
         .current_instructor {
             font-weight: 700;
