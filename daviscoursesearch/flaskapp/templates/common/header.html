@@ -34,7 +34,7 @@
     {% if page != "index" and page != "login" %}
       <header class="navbar">
         <div class="container">
-            <a class="logo" href="{% if 'user_id' in session %} /stream {% else %} / {% endif %}">
+            <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
                 <img src="{{ url_for('static', filename = 'imgs/courscript.jpg') }}">
             </a>
             <div class="search-form">

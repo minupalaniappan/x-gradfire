@@ -139,7 +139,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
 def home(signup_errors=None):
     context = template_context()
     if context['user_meta']:
-        return redirect(url_for('stream'))
+        return redirect(url_for('profile'))
 
     context['majors'] = majors_by_id()
     return render_template('pages/index.html', signup_errors=signup_errors, **context)
@@ -706,13 +706,6 @@ def transcript_upload():
             return render_template('transcript_upload.html', errors=[error], **template_context())
             # TODO log me + transcript text
         return redirect(url_for('profile', ))
-
-@app.route("/stream")
-@auth_required
-def stream():
-    context = template_context()
-    return render_template('pages/stream.html', questions=service.api.recentQuestionsForUser(session['user_id']), **context, **service.profile.context(context))
-
 
 @app.route("/profile")
 @auth_required
