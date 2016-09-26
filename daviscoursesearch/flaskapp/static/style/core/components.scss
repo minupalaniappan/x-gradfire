@@ -106,7 +106,6 @@ input fields, form inputs
 
 .form-input {
     background: #ffffff;
-    border: 1px solid $super-light-gray;
     border-radius: 3px;
     box-shadow: none;
     color: $default;
@@ -118,6 +117,8 @@ input fields, form inputs
     position: relative;
     -webkit-user-select: auto;
     width: 100%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.09);
 
     &.input-small {
         font-size: 12px;
