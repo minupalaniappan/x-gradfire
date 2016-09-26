@@ -1,7 +1,50 @@
+.main-nav {
+    section {
+        display: block;
+    }
+    padding: 20px 0px;
+    border-bottom: 1px solid $super-light-gray;
+    display: table;
+    width: 100%;
+    div {
+        display: table-cell;
+        .btn-small {
+            font-size: 15px;
+            background-color: $green;
+        }
+        li {
+            list-style: none;
+            display: inline-block;
+            margin-right: 20px;
+            font-size: 19px;
+            color: $light-gray;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+        a {
+            float: right;
+            margin-left: 10px;
+            font-size: 15px;
+        }
+        .selected {
+            color: $navy-gray;
+        }
+    }
+}
+
 .course-block {
-    padding: 0px 0px 25px 0px;
+    padding: 20px 0px 25px 0px;
     max-width: 700px;
     display: none;
+
+    .main-content {
+        padding-top: 0px;
+    }
+
+    .main-inner-col:last-child {
+        padding-left: 0px;
+        padding-right: 0px;
+    }
 }
 
 #page_profile {

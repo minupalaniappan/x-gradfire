@@ -55,9 +55,6 @@
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
-                    <li>
-                      <a href="/stream">Stream</a>
-                    </li>
                     <li class="dropdown">
                       <a href="/profile">{{user_meta['name']}}</a>
                       {% if has_unread_notifications %}

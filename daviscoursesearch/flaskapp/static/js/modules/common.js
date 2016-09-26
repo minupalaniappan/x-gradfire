@@ -633,7 +633,6 @@ export var PaginatedQuestions = React.createClass({
         <section className="main-content user-qa-list main-inner-col">
             <div className = "inner-content-slug">
               <section className="page-header page-header-table">
-                  <h3 className="page-title">{this.props.title}</h3>
                   <div className = "page-filter-questions">
                   <div className = "filter-select-container">
                     <label>Sort: </label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>

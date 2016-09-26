@@ -4,35 +4,20 @@
 {% include 'common/header.html' %}
 
 <section class = "main-inner ">
-  <section class="profile-top main-inner-col">
-      <div>
-          <section class="page-header">
-              <h3 class="page-title">{{ user_meta['name'] }}</h3>
-              {# if not progress_up_to_date #}
-              <div class="transcript-info">
-                  <a class="btn btn-light-blue btn-small" href="/settings">UPDATE TRANSCRIPT</a>
-              </div>
-              {# endif #}
-          </section>
-          <div class="profile-info">
-              <ul>
-                  <li>{{ user_meta['email'] }}</li>
-                  <li><strong>{{ completed_courses | length }}</strong> courses taken</li>
-              </ul>
-          </div>
-          <div class="profile-tabs">
-              <ul>
-                  <li class = "tabs-children selected" value = "your_answers">Your Answers</li>
-                  <li class = "tabs-children" value = "your_questions">Your Questions</li>
-                  <li class = "tabs-children" value = "questions_you_follow">Questions you follow</li>
-                  <li class = "tabs-children" value = "thoughts">Thoughts</li>
-                  <li class = "tabs-children" value = "saved_courses">Saved courses</li>
-                  <li class = "tabs-children" value = "completed_courses">Completed courses</li>
-              </ul>
-          </div>
-      </div>
+  <section class = "main-nav">
+    <div class = "main-nav-tabs">
+      <li class = "tabs-children selected" value = "your_stream">Help a student</li>
+      <li class = "tabs-children" value = "your_latest">Get the latest</li>
+      <li class = "tabs-children" value = "your_answers">By me</li>
+      <li class = "tabs-children" value = "saved_courses">Saved courses</li>
+      <li class = "tabs-children" value = "completed_courses">{{ completed_courses | length }} completed courses</li>
+
+      <a class="btn btn-light-blue btn-small" href="/settings">Update transcript</a>
+    </div>
+    <div class = "main-nav-btns"></div>
   </section>
-  <section class = "main-inner-col">
+  <section>
+      <div class = "course-block" id = "your_stream"></div>
       <div class = "course-block" id = "your_answers"></div>
       <div class = "course-block" id = "your_questions"></div>
       <div class = "course-block" id = "questions_you_follow"></div>

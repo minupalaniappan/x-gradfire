@@ -15,7 +15,6 @@ import * as transcript_upload from 'transcript_upload'
 import * as user_settings from 'user_settings'
 import * as question from 'question'
 import * as answer from 'modules/answer'
-import * as stream from 'modules/stream'
 
 
 var initByPage = {
@@ -30,7 +29,6 @@ var initByPage = {
   'user_settings': user_settings._init,
   'question': question._init,
   'answer': answer._init,
-  'stream': stream._init
 };
 
 var start = function() {

@@ -106,6 +106,7 @@ export var YourSavedQuestions = React.createClass({
 
 export function _init() {
 	selectTabToDisplay();
+	ReactDOM.render(<common.PaginatedQuestions questionApiFunc={Questions.unansweredByUser} title={'Answer questions'} />, document.getElementById("your_stream"));
 	ReactDOM.render(<YourAnswers />, document.getElementById('your_answers'));
 	ReactDOM.render(<YourQuestions />, document.getElementById('your_questions'));
 	ReactDOM.render(<YourSavedQuestions />, document.getElementById('questions_you_follow'));
