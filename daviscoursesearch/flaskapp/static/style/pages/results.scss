@@ -3,7 +3,7 @@
         padding-top: 5px;
     }
     .results-change-container {
-        padding-top: 30px;
+        padding-top: 50px;
         border-bottom: 1px solid $super-light-gray;
         display: table;
         width: 100%;
@@ -26,7 +26,17 @@
             background-color: $super-light-gray;
             border-radius: 3px;
         }
+        @media (max-width: 950px) {
+            .results {
+                display: none;
+            }
+            .filterNav {
+                padding: 8px 5px;
+                margin-left: 0px;
+            }
+        }
     }
+
     .results {
         text-align: right;
     }
@@ -78,16 +88,25 @@
             }
         }
     } // end .course
-}
-
-@media (max-width: 500px) {
-    #page_results {
-        .results-title {
-            .course-keys {
-                margin-top: 5px;
-                position: relative;
-                top: 0;
+    @media (max-width: 950px) {
+        .results-change-container {
+            padding-top: 30px;
+        }
+        .ask-question {
+            display: block;
+            width: 100%;
+            margin: 8px 0px;
+            .course-top-review {
+                width: 100%;
             }
         }
+        .course .course-avg-grade {
+            font-size: 12px;
+            display: block;
+            position: static;
+        }
+    }
+    .results-change-container {
+
     }
 }

@@ -39,7 +39,7 @@
 			{% for course in courses %}
 				<li class="course">
 					<a class="course-title" href="{{ course['url'] }}"><span>{{ course['subject'] ~ ' ' ~ course['number'].lstrip('0') }}</span>:&nbsp;{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}</a>
-					<a href = "{{ course['url'] }}?ask=1"><button class="course-top-review"><h6>Ask a question</h6></button></a>
+					<a class = "ask-question" href = "{{ course['url'] }}?ask=1"><button class="course-top-review"><h6>Ask a question</h6></button></a>
 					<div class="course-avg-grade">Avg. Grade: <span>{% if course['avg_grade_letter'] %}{{ course['avg_grade_letter'] }}{% else %}N/A{% endif %}</span></div>
 					<div class="course-info">
 						<i class="fa fa-check fa-1x"></i>
