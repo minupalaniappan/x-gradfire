@@ -4,6 +4,26 @@
     outline: none;
 }
 
+/* tab sort */
+.tabs-sort {
+    padding: 0px 0px 20px 0px;
+    li {
+        display: inline-block;
+        margin-left: 15px;
+        padding: 0px 0px 5px 0px;
+        font-weight: 400;
+        font-size: 13px;
+        color: $light-gray;
+        cursor: pointer;
+    }
+    .selected {
+        color: $dark-gray;
+        font-weight: 700;
+        border-bottom: 2px solid $dark-gray;
+    }
+}
+
+
 /*
 auto complete
 */

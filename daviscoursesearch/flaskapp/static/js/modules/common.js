@@ -614,7 +614,7 @@ export var PaginatedQuestions = React.createClass({
   },
   changeSort: function (event) {
     this.setState({
-      sort: event.target.value
+      sort: event.target.getAttribute("value")
     });
   },
   fetchQuestionsWithCallback: function(page, callback) {
@@ -635,11 +635,11 @@ export var PaginatedQuestions = React.createClass({
               <section className="page-header page-header-table">
                   <div className = "page-filter-questions">
                   <div className = "filter-select-container">
-                    <label>Sort: </label><select onChange={this.changeSort} className = "filter-select" value={this.state.sort}>
-                      <option value = "recent">Recent</option>
-                      <option value = "votes">Votes</option>
-                      <option value = "answers">Answers</option>
-                    </select>
+                    <div className = "tabs-sort">
+                      <li value = "recent" id = "recent" className={(this.state.sort === 'recent' ? 'selected' : null)} onClick={this.changeSort}>recent</li>
+                      <li value = "votes" id = "votes" className={(this.state.sort === 'votes' ? 'selected' : null)} onClick={this.changeSort}>votes</li>
+                      <li value = "answers" id = "answers" className={(this.state.sort === 'answers' ? 'selected' : null)} onClick={this.changeSort}>answers</li>
+                    </div>
                   </div>
                 </div>
               </section>
