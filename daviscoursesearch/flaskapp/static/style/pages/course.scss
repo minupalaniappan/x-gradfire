@@ -253,9 +253,9 @@
 
 @media (max-width: 950px) {
     .main-inner {
-        display: table;
+        display: block;
         height: 100%;
-        width: 100%;
+        width: auto;
         padding-top: 30px;
     }
     .course-right {

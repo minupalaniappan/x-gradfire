@@ -4,6 +4,28 @@
     outline: none;
 }
 
+.ask_question_blank, .ask_response_blank {
+    background-color: $ultra-light-gray;
+    border: 1px solid $super-light-gray;
+    border-radius: 3px;
+    padding: 20px 30px;
+    margin: 5px 0px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    text-align: center;
+    .circle-radius {
+        width: 80px;
+        height: 80px;
+        border: 2px solid $light-gray;
+        border-radius: 40px;
+        margin: 0 auto;
+    }
+    .fa-inbox {
+        color: $light-gray;
+        line-height: 75px;
+    }
+}
+
 /* tab sort */
 .tabs-sort {
     padding: 0px 0px 20px 0px;

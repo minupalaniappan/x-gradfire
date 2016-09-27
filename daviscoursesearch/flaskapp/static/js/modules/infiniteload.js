@@ -8,6 +8,14 @@ export var InfiniteList = React.createClass({
             isAtEnd: false,
 		})
 	},
+    hasQuestions: function () {
+        this.props.fetchComponentsWithCallback(1, function(elements) {
+            return (false);
+            if (elements.length === 0)
+                return (false)
+            return (true)
+        }.bind(this));
+    },
     setInitialPage: function () {
         this.props.fetchComponentsWithCallback(this.state.page, function(elements) {
             if(elements.length == 0) {
@@ -54,14 +62,27 @@ export var InfiniteList = React.createClass({
         this.setInitialPage();
     },
     render: function() {
-        var load_text = '';
+        var load_text = '', no_question_container;
         if (this.state.isAtEnd)
             load_text = 'No more questions';
         else
             load_text = 'Load more questions';
 
+        if (this.hasQuestions)
+            no_question_container = (
+                <div className='ask_question_blank'>
+                    <div className = 'circle-radius'>
+                        <i className="fa fa-inbox fa-3x" aria-hidden="true"></i>
+                    </div>
+                    <br></br>
+                    <h4>No questions asked for this class</h4>
+                </div>
+            );
+
+
         return (
             <div>
+                { no_question_container }
                 <Infinite
                              ref="infinite"
                              containerHeight={250}
