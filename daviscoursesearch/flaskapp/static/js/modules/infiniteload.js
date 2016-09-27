@@ -70,13 +70,7 @@ export var InfiniteList = React.createClass({
 
         if (this.hasQuestions)
             no_question_container = (
-                <div className='ask_question_blank'>
-                    <div className = 'circle-radius'>
-                        <i className="fa fa-inbox fa-3x" aria-hidden="true"></i>
-                    </div>
-                    <br></br>
-                    <h4>No questions asked for this class</h4>
-                </div>
+                <common.Dummy type = {'course'} />
             );
 
 

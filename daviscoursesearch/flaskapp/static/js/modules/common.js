@@ -533,7 +533,15 @@ export var SingleAnswer = React.createClass({
 
 export var SingleQuestion = React.createClass({
   render: function () {
-    return (<Question {...this.props}/>);
+    var dummyAnswer;
+    if (!this.props.answerCount)
+      dummyAnswer = (<Dummy type = {'singleAnswer'} />)
+    return (
+      <div>
+        <Question {...this.props}/>
+        { dummyAnswer }
+      </div>
+    );
   }
 });
 
@@ -652,5 +660,28 @@ export var PaginatedQuestions = React.createClass({
     )
   }
 });
+
+export var Dummy = React.createClass({
+  render: function () {
+    var icn, dummy_text;
+    if (this.props.type === 'course') {
+      icn = (<i className="fa fa-inbox fa-3x" aria-hidden="true"></i>);
+      dummy_text = 'No questions asked for this class'
+    } else {
+      icn = (<i className="fa fa-magic fa-3x" aria-hidden="true"></i>)
+      dummy_text = 'Add an answer!'
+    }
+
+    return (
+      <div className='ask_question_blank'>
+          <div className = 'circle-radius'>
+            { icn }
+          </div>
+          <br></br>
+          <h4>{ dummy_text }</h4>
+      </div>
+    )
+  }
+})
 
 loadSassVariables();
