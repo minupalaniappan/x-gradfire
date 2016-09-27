@@ -4,40 +4,75 @@ export var InfiniteList = React.createClass({
 	getInitialState: function () {
 		return ({
 			elements: [],
-			isInfiniteLoading: false,
 			page: 1,
-            isAtEnd: false
+            isAtEnd: false,
 		})
 	},
+    setInitialPage: function () {
+        this.props.fetchComponentsWithCallback(this.state.page, function(elements) {
+            if(elements.length == 0) {
+                this.setState({
+                    isAtEnd: true,
+                });
+            } else {
+                this.setState({
+                    elements: this.state.elements.concat(elements),
+                });
+                var pageNext = this.state.page + 1;
+                this.props.fetchComponentsWithCallback(pageNext, function(elements) {
+                    if (elements.length == 0)
+                        this.setState({
+                            isAtEnd: true
+                        })
+                }.bind(this));
+            }
+        }.bind(this));
+    },
 	handleInfiniteLoad: function () {
         if(this.state.isAtEnd) return;
-        this.setState({isInfiniteLoading: true})
 		this.props.fetchComponentsWithCallback(this.state.page++, function(elements) {
-            this.setState({isInfiniteLoading: false})
-            if(elements.length == 0) {
-                this.setState({isAtEnd: true});
+            if (elements.length == 0) {
+                this.setState({
+                    isAtEnd: true,
+                });
             }
-            this.setState({
-                elements: this.state.elements.concat(elements)
-            });
+            else {
+                this.setState({
+                    elements: this.state.elements.concat(elements),
+                });
+                var pageNext = this.state.page + 1;
+                this.props.fetchComponentsWithCallback(pageNext, function(elements) {
+                    if (elements.length == 0)
+                        this.setState({
+                            isAtEnd: true
+                        })
+                }.bind(this));
+            }
         }.bind(this))
 	},
-	elementInfiniteLoad: function() {
-        return <div style = {{textAlign: 'center'}}>
-            <img src = {'/static/imgs/load.gif'} width = "30" height = "30"/>
-        </div>;
+    componentWillMount: function () {
+        this.setInitialPage();
     },
     render: function() {
-        return <Infinite
-                         ref="infinite"
-                         containerHeight={250}
-        				 elementHeight = {100}
-                         infiniteLoadBeginEdgeOffset={200}
-                         onInfiniteLoad={this.handleInfiniteLoad}
-                         loadingSpinnerDelegate={this.elementInfiniteLoad()}
-                         isInfiniteLoading={this.state.isInfiniteLoading}
-                         useWindowAsScrollContainer>
-            {this.state.elements}
-        </Infinite>;
+        var load_text = '';
+        if (this.state.isAtEnd)
+            load_text = 'No more questions';
+        else
+            load_text = 'Load more questions';
+
+        return (
+            <div>
+                <Infinite
+                             ref="infinite"
+                             containerHeight={250}
+            				 elementHeight = {100}
+                             useWindowAsScrollContainer>
+                            {this.state.elements}
+                </Infinite>
+                <div className = "loadContainer">
+                    <button onClick={this.handleInfiniteLoad} className="btn btn-green">{load_text}</button>
+                </div>
+            </div>
+        );
     }
 });
