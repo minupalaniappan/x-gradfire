@@ -70,7 +70,7 @@ export var InfiniteList = React.createClass({
                             {this.state.elements}
                 </Infinite>
                 <div className = "loadContainer">
-                    <button onClick={this.handleInfiniteLoad} className="btn btn-green">{load_text}</button>
+                    <button onClick={this.handleInfiniteLoad} className={(this.state.isAtEnd) ? 'btn btn-green disabled' : "btn btn-green"}>{load_text}</button>
                 </div>
             </div>
         );
