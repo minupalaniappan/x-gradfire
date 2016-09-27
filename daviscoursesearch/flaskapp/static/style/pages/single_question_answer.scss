@@ -3,6 +3,9 @@
     .container {
         width: 100%;
     }
+    #question_content {
+        padding-top: 60px;
+    }
     .main-inner-question-col {
         display: table-cell;
     }
@@ -31,5 +34,13 @@
         font-size: 24px;
         font-weight: 700;
         margin: 0 0 5px 0;
+    }
+
+    #related-slug {
+        .question {
+            border: none;
+            box-shadow: none;
+            border-radius: 3px;
+        }
     }
 }
