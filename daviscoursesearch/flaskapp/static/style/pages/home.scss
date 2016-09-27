@@ -1,7 +1,10 @@
 #page_index {
     .home-wrapper {
-        background: $ultra-light-gray;
-        padding: 50px 0px;
+        background-color: $ultra-light-gray;
+        padding: 50px 0px 0px 0px;
+    }
+    .container {
+        background-color: $ultra-light-gray;
     }
 
     .home-nav {
@@ -23,7 +26,7 @@
     .home-center {
         margin: 0 auto;
         max-width: 1000px;
-        padding: 100px 0px;
+        padding: 100px 0px 60px 0px;
         text-align: center;
         h1 {
             color: $dark-gray;
@@ -87,16 +90,17 @@
     } // end .home-signup-form
 
     .home-search {
-        padding: 50px 0px;
+        padding: 10px 0px;
 
         .container {
             margin: 0 auto;
             max-width: 665px;
+            text-align: center;
         }
 
         h3 {
             font-weight: 400;
-            margin-bottom: 10px;
+            margin: 15px 0px;
         }
 
         .form-input {
@@ -104,8 +108,10 @@
         }
 
         .btn.btn-primary {
-            border-radius: 0px 3px 3px 0px;
-            padding: 17px 30px;
+            border-radius: 2px;
+            padding: 16px 30px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            border: 1px solid #256AB3;
         }
     } // end .home-search
 }
