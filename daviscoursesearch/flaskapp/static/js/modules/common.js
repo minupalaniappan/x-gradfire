@@ -629,7 +629,7 @@ export var PaginatedQuestions = React.createClass({
   render: function () {
     var questions = this.renderQuestions();
     return (
-      <div>
+      <div className = "table-100">
         <section className="main-content user-qa-list main-inner-col">
             <div className = "inner-content-slug">
               <section className="page-header page-header-table">

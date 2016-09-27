@@ -1,4 +1,12 @@
 #page_course {
+    .main-inner-col {
+        height: auto;
+        width: 100%;
+        .table-100 {
+            display: table;
+            width: 100%;
+        }
+    }
     .course-left {
         border-right: 1px solid #e1e1e1;
         padding-right: 30px;
@@ -116,6 +124,9 @@
         }
 
         .questions-list {
+            .main-content {
+                padding-top: 0px;
+            }
             margin-top: 30px;
             .loadContainer {
                 width: 100%;
