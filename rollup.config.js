@@ -3,6 +3,7 @@ import babel from 'rollup-plugin-babel';
 import multiEntry from 'rollup-plugin-multi-entry';
 import includePaths from 'rollup-plugin-includepaths';
 
+
 var route = "daviscoursesearch/flaskapp/static/js/";
 
 var includePathOptions = {

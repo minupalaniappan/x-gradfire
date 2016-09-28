@@ -10,9 +10,10 @@
   "dependencies": {
     "babel-preset-react": "^6.5.0",
     "chart.js": "^1.1.1",
-    "react": "^15.3.0",
+    "draft-js": "^0.9.1",
+    "react": "^15.3.2",
     "react-chartjs": "^0.8.0",
-    "react-dom": "^15.3.0",
+    "react-dom": "^15.3.2",
     "whatwg-fetch": "^1.0.0"
   },
   "devDependencies": {
