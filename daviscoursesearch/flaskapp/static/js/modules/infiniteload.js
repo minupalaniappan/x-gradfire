@@ -10,7 +10,6 @@ export var InfiniteList = React.createClass({
 	},
     hasQuestions: function () {
         this.props.fetchComponentsWithCallback(1, function(elements) {
-            return (false);
             if (elements.length === 0)
                 return (false)
             return (true)
@@ -68,7 +67,7 @@ export var InfiniteList = React.createClass({
         else
             load_text = 'Load more questions';
 
-        if (this.hasQuestions)
+        if (!this.hasQuestions)
             no_question_container = (
                 <common.Dummy type = {'course'} />
             );
