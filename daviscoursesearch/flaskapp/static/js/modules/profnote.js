@@ -1,4 +1,4 @@
-import * as common from 'common'
+/*import * as common from 'common'
 
 export var profNote = React.createClass({
 	getInitialState: function () {
@@ -12,5 +12,5 @@ export var profNote = React.createClass({
 	render: function () {
 		return (<Editor editorState={this.state.editorState} onChange={this.onChange} />);
 	}
-});
+});*/
 

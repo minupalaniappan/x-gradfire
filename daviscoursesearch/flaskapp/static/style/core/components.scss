@@ -804,6 +804,7 @@ questions & answers
 .answer {
     .answer-user {
         margin-bottom: 5px;
+        padding: 5px 0px;
     }
 
     .user-info {
@@ -861,6 +862,8 @@ questions & answers
     padding: 5px 5px 5px 10px;
     margin-top: 5px;
     border-radius: 3px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.09);
 
     .answer {
         border-bottom: 1px solid $super-light-gray;
