@@ -28,7 +28,8 @@ function selectTabToDisplay () {
 export var YourAnswers = React.createClass({
 	getInitialState: function() {
 		return ({
-			data: null
+			data: null,
+			saved_questions_data: null
 		});
 	},
 	renderAnswers: function () {
@@ -36,7 +37,7 @@ export var YourAnswers = React.createClass({
 			console.log(answers);
 			var components = answers.map((answer) => <common.Question key={common.createReactRootIndex()} {...answer}/>);
 			this.setState({
-				data: components
+				data: components,
 			});
 		});
 	},
@@ -55,14 +56,14 @@ export var YourAnswers = React.createClass({
 export var YourQuestions = React.createClass({
 	getInitialState: function() {
 		return ({
-			data: null
+			my_questions_data: null
 		});
 	},
 	renderQuestions: function () {
 		Questions.askedByUser((questions) => {
 			var components = questions.map((question) => <common.Question key={common.createReactRootIndex()} {...question}/>);
 			this.setState({
-				data: components
+				my_questions_data: components
 			});
 		});
 	},
@@ -72,7 +73,7 @@ export var YourQuestions = React.createClass({
 	render: function () {
 		return (
 			<div>
-				{this.state.data}
+				{this.state.my_questions_data}
 			</div>
 		);
 	}
@@ -104,12 +105,21 @@ export var YourSavedQuestions = React.createClass({
 	}
 });
 
+export var MyQuestions = React.createClass({
+	render: function () {
+		return (
+			<div>
+				<YourQuestions />
+				<YourSavedQuestions />
+			</div>
+		)
+	}
+})
+
 export function _init() {
 	selectTabToDisplay();
-	ReactDOM.render(<common.PaginatedQuestions questionApiFunc={Questions.unansweredByUser} title={'Answer questions'} />, document.getElementById("your_stream"));
-	ReactDOM.render(<YourAnswers />, document.getElementById('your_answers'));
-	ReactDOM.render(<YourQuestions />, document.getElementById('your_questions'));
-	ReactDOM.render(<YourSavedQuestions />, document.getElementById('questions_you_follow'));
-	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
+	ReactDOM.render(<common.PaginatedQuestions questionApiFunc={Questions.unansweredByUser} title={'Answer questions'} />, document.getElementById("questions_you_can_answer"));
+	ReactDOM.render(<YourAnswers />, document.getElementById('read_the_latest'));
+	ReactDOM.render(<MyQuestions />, document.getElementById('questions_you_should_read'));
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }
