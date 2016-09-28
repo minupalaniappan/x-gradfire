@@ -236,9 +236,9 @@ export var SaveCourse = React.createClass({
   render: function () {
     var currentMode;
     if (!this.state.mode)
-      currentMode = (<button className = "save-course" onClick={this.addCourse}><i className="fa fa-plus" aria-hidden="true"></i>Save</button>);
+      currentMode = (<button className = "save-course" onClick={this.addCourse}><i className="fa fa-plus" aria-hidden="true"></i>Follow</button>);
     else
-      currentMode = (<button className = "delete-course" onClick={this.deleteCourse}><i className="fa fa-minus" aria-hidden="true"></i>Delete</button>);
+      currentMode = (<button className = "delete-course" onClick={this.deleteCourse}><i className="fa fa-minus" aria-hidden="true"></i>Unfollow</button>);
     return (<div>{currentMode}</div>);
   }
 });
@@ -301,7 +301,6 @@ export var Question = React.createClass ({
       votes: this.props.votes,
       userAnswered: this.props.userAnswered,
       userVoted: this.props.user_voted,
-      isSkipped: false,
       responseBoxIsShown: false,
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
@@ -313,8 +312,6 @@ export var Question = React.createClass ({
     return ({
       deleteQuestion: () => {}
     })
-  },
-  skipQuestion: function () {
   },
   voteQuestion: function () {
     if (!this.state.userVoted) {
@@ -338,7 +335,6 @@ export var Question = React.createClass ({
     this.setState({
       isSaved: true
     }, (id) => {
-      console.log(this.props.id);
       saveQuestion(this.props.id);
     })
   },
@@ -393,10 +389,9 @@ export var Question = React.createClass ({
   render: function () {
     var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
-    var skipText = update.mapElementTextToState('isSkipped', this.state.isSkipped);
     var saveText = update.mapElementTextToState('isSaved', this.state.isSaved);
 
-    var deleteQuestion, saveQuestion, responseBox, skipQuestion, voteQuestion, replyQuestion, answers, questionAnswers;
+    var deleteQuestion, saveQuestion, responseBox, voteQuestion, replyQuestion, answers, questionAnswers;
 
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
@@ -407,15 +402,13 @@ export var Question = React.createClass ({
     if (!window.USER_META) {
       replyQuestion = (<a href = {'/'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
       saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
-    } else {
+    }
+    if (!this.props.is_owner) {
       replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
     }
-
     if (this.props.is_owner)
-      deleteQuestion = (<button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
-    if (this.props.hasSkip)
-      skipQuestion = (<button className="btn btn-link btn-skip" type="button" onClick={this.skipQuestion}>{ skipText }</button>);
+      deleteQuestion = (<button className="btn btn-link btn-delete" style = {{padding: 0 + 'px'}} type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
     if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])
       voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
     if (this.state.responseBoxIsShown) {
@@ -437,7 +430,6 @@ export var Question = React.createClass ({
           { replyQuestion }
           { voteQuestion }
           { saveQuestion }
-          { skipQuestion }
           { deleteQuestion }
         </div>
         { responseBox }
@@ -547,17 +539,7 @@ export var SingleQuestion = React.createClass({
 });
 
 export var RelatedQuestion = React.createClass({
-  getInitialState: function () {
-    return ({
-      followed: this.props.isFollowed
-    })
-  },
   render: function () {
-    var savedState = update.mapElementTextToState('isSaved', this.state.followed);
-    if (!window.USER_META)
-      saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ 'Save' }</button></a>);
-    else
-      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={Question.saveCurrentQuestion}>{ savedState }</button>);
     return (
       <div className="question">
         <a href = {this.props.url}><div>{this.props.question}</div></a>
