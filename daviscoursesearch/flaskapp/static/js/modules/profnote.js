@@ -1,8 +1,5 @@
 import * as common from 'common'
 
-'use strict';
-const {Editor, EditorState} = Draft;
-
 export var profNote = React.createClass({
 	getInitialState: function () {
 		return ({

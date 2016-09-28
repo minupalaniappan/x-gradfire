@@ -6,6 +6,7 @@ import "../../../../../node_modules/whatwg-fetch/fetch";
 import * as infiniteload from 'infiniteload'
 import { Questions } from 'api'
 
+
 var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
