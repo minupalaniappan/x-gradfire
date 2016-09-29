@@ -174,10 +174,9 @@ input fields, form inputs
 } // end .form-group
 
 .form-input {
-    background: #ffffff;
+    background-color: white;
     border-radius: 3px;
     box-shadow: none;
-    color: $default;
     display: block;
     font-weight: 400;
     height: auto;
@@ -188,12 +187,34 @@ input fields, form inputs
     width: 100%;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.09);
-
     &.input-small {
         font-size: 12px;
         padding: 8px 15px;
     }
 } // end .form-input
+
+.form-input-header {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    border: 1px solid #232931;
+    transition: background-color 0.5s ease;
+    background-color: $nav-black-bg;
+    .fa-search {
+        color: white;
+    }
+}
+
+.form-input-header::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+  color: white;
+}
+.form-input-header:focus {
+    background-color: white;
+}
+.form-input-header:focus::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: $dark-gray;
+    .input-wi i{
+        color: $dark-gray;
+    }
+}
 
 // selecting major dropdown
 #major_row {

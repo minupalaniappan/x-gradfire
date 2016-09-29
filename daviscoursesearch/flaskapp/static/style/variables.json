@@ -19,5 +19,7 @@
     "narrow-width": "375px",
     "medium-width": "768px",
     "large-width": "850px",
-    "layout-width": "1200px"
+    "layout-width": "1200px",
+    "nav-black": "#39424e",
+    "nav-black-bg": "#2e363f"
 }

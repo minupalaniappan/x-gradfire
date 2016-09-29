@@ -82,11 +82,12 @@ navbar
     position: fixed;
     z-index: 99;
     width: 100%;
-    background-color: white;
+    background-color: $nav-black;
 
     .container {
         display: table;
         width: 100%;
+        background-color: $nav-black;
     }
 
     .container > div {
@@ -159,8 +160,11 @@ navbar
             padding: 20px 0px 19px 20px;
         }
         li > a {
-            color: $light-gray;
-            display: block;
+            color: white;
+            display: inline-block;
+            margin-left: 18px;
+            font-weight: 400;
+            color: white;
         }
         .notif-indicator {
             background: $primary;
