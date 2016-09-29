@@ -8,8 +8,19 @@
     width: 100%;
     text-align: center;
     .btn-green {
-        font-size: 15px;
         padding: 8px 12px;
+        p, img {
+            vertical-align: middle;
+            display: inline-block;
+        }
+        img {
+            margin-right: 5px;
+        }
+        p {
+            font-size: 15px;
+            margin: 0px;
+            margin-bottom: 2px;
+        }
     }
     .disabled {
         opacity: 0.7;
@@ -298,7 +309,7 @@ buttons
     }
 
     &.btn-green {
-        background: $green;
+        background: $highgreen;
         color: #ffffff;
     }
 
@@ -956,7 +967,7 @@ modal
         }
 
         &.btn-green {
-            background: darken($green, 5%);
+            background: $highgreen;
             color: #ffffff;
         }
 

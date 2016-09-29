@@ -2,7 +2,7 @@
     section {
         display: block;
     }
-    padding: 20px 0px;
+    padding-bottom: 15px;
     border-bottom: 1px solid $super-light-gray;
     display: table;
     width: 100%;
@@ -16,7 +16,7 @@
             list-style: none;
             display: inline-block;
             margin-right: 20px;
-            font-size: 19px;
+            font-size: 15px;
             color: $light-gray;
             cursor: pointer;
             vertical-align: middle;
