@@ -248,12 +248,7 @@ export var AutocompleteSearch = React.createClass({
     return ({
       query: '',
       results: [],
-      loading: false
-    });
-  },
-  detectScroll: function () {
-    window.addEventListener('scroll', function(e) {
-      console.log(e);
+      loading: false,
     });
   },
   render: function () {
@@ -265,6 +260,7 @@ export var AutocompleteSearch = React.createClass({
             inputProps={{name: "q", id: "query_input_large", className: "form-input form-input-header input-small autocomplete", placeholder: "Search for a course or professor"}}
             ref="autocomplete"
             value={this.state.query}
+            resize={this.state.resize}
             items={this.state.results}
             getItemValue={(item) => item.name}
             onSelect={(value, item) => {
@@ -511,7 +507,6 @@ export var SingleAnswer = React.createClass({
   },
   render: function () {
     var answer = this.buildAnswer();
-    console.log(this.props.question);
     return (
       <div className="question answer">
         <div className="question-notes"><span className="course-code">{this.props.question.subject} {this.props.question.number}</span><span className="dot"></span>{this.props.question.answer_count} answer</div>
