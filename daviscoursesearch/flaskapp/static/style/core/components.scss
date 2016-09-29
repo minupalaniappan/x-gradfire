@@ -455,13 +455,14 @@ tip
     position: relative;
 
     .dropdown-select-text {
-        background: $ultra-light-gray;
-        border: 1px solid $super-light-gray;
+        border: 1px solid #59D95D;
         border-radius: 3px;
-        color: $light-gray;
+        color: #59D95D;
         font-size: 12px;
-        padding: 15px 30px 15px 20px;
         position: relative;
+        margin-right: 10px;
+        margin-top: 10px;
+        font-weight: 700;
 
         .dropdown-select-arrow {
             font-size: 10px;

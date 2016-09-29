@@ -3,9 +3,7 @@
         display: block;
     }
     padding-bottom: 15px;
-    border-bottom: 1px solid $super-light-gray;
     display: table;
-    width: 100%;
     div {
         display: table-cell;
         .btn-small {
@@ -17,6 +15,7 @@
             display: inline-block;
             margin-right: 20px;
             font-size: 15px;
+            line-height: 30px;
             color: $light-gray;
             cursor: pointer;
             vertical-align: middle;
