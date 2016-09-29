@@ -38,7 +38,7 @@ let Autocomplete = React.createClass({
         borderBottomLeftRadius: '3px',
         borderBottomRightRadius: '3px',
         //border: '1px solid #F2F2F2',
-        top: '57px',
+        //top: '57px',
         zIndex: '999',
         border: '1px solid #E6E6E6',
         //boxShadow: '0 1px 4px rgba(0, 0, 0, 0.6)',
