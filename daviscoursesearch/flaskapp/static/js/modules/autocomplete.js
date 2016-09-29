@@ -34,14 +34,20 @@ let Autocomplete = React.createClass({
       },
       shouldItemRender () { return true },
       menuStyle: {
-        borderRadius: '3px',
-        boxShadow: '0 2px 12px rgba(0, 0, 0, 0.1)',
-        background: 'rgba(255, 255, 255, 0.9)',
+        borderRadius: '0px',
+        borderBottomLeftRadius: '3px',
+        borderBottomRightRadius: '3px',
+        //border: '1px solid #F2F2F2',
+        top: '55px',
+        zIndex: '999',
+        borderTop: 'none',
+        boxShadow: '0 1px 4px rgba(0, 0, 0, 0.6)',
+        background: 'rgba(255, 255, 255, 1)',
         padding: '10px 10px',
         fontSize: '90%',
         position: 'fixed',
         overflow: 'auto',
-        maxHeight: '50%', // TODO: don't cheat, let it flow to the bottom
+        maxHeight: '100%', // TODO: don't cheat, let it flow to the bottom
       },
       autoHighlight: true,
       onMenuVisibilityChange () {},
@@ -250,8 +256,8 @@ let Autocomplete = React.createClass({
     var marginRight = parseInt(computedStyle.marginRight, 10) || 0;
     this.setState({
       menuTop: rect.bottom + marginBottom,
-      menuLeft: rect.left + marginLeft,
-      menuWidth: rect.width + marginLeft + marginRight
+      menuLeft: rect.left + marginLeft + 1,
+      menuWidth: rect.width + marginLeft + marginRight - 2
     })
   },
 

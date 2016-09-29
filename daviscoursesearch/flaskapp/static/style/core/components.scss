@@ -208,6 +208,7 @@ input fields, form inputs
 }
 .form-input-header:focus {
     background-color: white;
+    box-shadow: none;
 }
 .form-input-header:focus::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: $dark-gray;
