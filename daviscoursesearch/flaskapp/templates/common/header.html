@@ -57,12 +57,20 @@
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
                     <li class="dropdown">
-                      <a href="/profile">{{user_meta['name']}}</a>
+                      <div>
+                        <i class="fa fa-rocket fa-2x" aria-hidden="true"></i>
+                        <a href="/profile">{{user_meta['name']}}</a>
+                      </div>
                       {% if has_unread_notifications %}
                       <span class="notif-indicator"></span>
                       {% endif %}
-                      <a href="/settings">Settings</a>
-                      <a href="/logout" id="logout_header">Log Out</a>
+                      <div>
+                        <i class="fa fa-lock fa-2x" aria-hidden="true"></i>
+                        <a href="/settings">Settings</a>
+                      </div>
+                      <div>
+                        <a href="/logout" id="logout_header">Log Out</a>
+                      </div>
                     </li>
                   </ul>
               {% else %}

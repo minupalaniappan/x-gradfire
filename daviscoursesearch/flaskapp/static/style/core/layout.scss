@@ -88,7 +88,7 @@ navbar
         display: table;
         width: 100%;
         background-color: $nav-black;
-        padding: 15px 0px;
+        padding: 5px 0px;
     }
 
     .container > div {
@@ -145,7 +145,7 @@ navbar
         display: table-cell;
         font-size: 12px;
         letter-spacing: 0.25px;
-        width: 350px;
+        width: 450px;
 
         > ul {
             padding: 0px;
@@ -160,13 +160,25 @@ navbar
         li {
             padding: 20px 20px 19px 20px;
         }
-        li > a {
-            color: white;
+        li > div {
             display: inline-block;
-            margin-left: 18px;
-            font-weight: 400;
-            font-size: 14px;
-            color: white;
+            vertical-align: middle;
+            padding: 0px 5px 0px 30px;
+
+            i, a {
+                display: inline-block;
+                vertical-align: middle;
+                color: white;
+            }
+            a {
+                color: white;
+                font-weight: 700;
+                font-size: 15px;
+                margin-left: 5px;
+            }
+        }
+        li > div:hover {
+            p, a {color: $highgreen;}
         }
         .notif-indicator {
             background: $primary;
