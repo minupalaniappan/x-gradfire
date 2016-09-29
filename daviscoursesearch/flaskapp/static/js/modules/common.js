@@ -573,7 +573,7 @@ export var Response = React.createClass({
     return (
       <div className="question-reply">
           <form>
-            <textarea className="form-input" ref="formInputText" placeholder="Enter your response" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
+            <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
             <div className="reply-actions">
               <div className = "wc-container" style={wcClass}><h6 className="wc-style">{ wc }</h6></div>
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
