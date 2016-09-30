@@ -51,6 +51,7 @@ export var API = {
       userUnansweredQuestions: '/api/user/unanswered_questions',
       userSavedQuestions: '/api/user/saved_questions',
       userSavedCourses: '/api/user/courses/saved',
+      userSavedAdvice: '/api/user/advice/saved',
       userCompletedCourses: '/api/user/courses/completed',
       userQuestions: '/api/user/questions',
       userAnswers: '/api/user/answers',
@@ -101,7 +102,8 @@ export var indefiniteArticleByLetter = {
       'F': 'an',
       'P': 'a',
       'N': 'a'
-    }
+}
+
 export function getUrlParameters() {
       var vars = {}, hash;
       var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
@@ -111,7 +113,8 @@ export function getUrlParameters() {
           vars[hash[0]] = decodeURIComponent(hash[1]).replace('+', ' ');
       }
       return vars;
-    }
+}
+
 export function addCourse(callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
