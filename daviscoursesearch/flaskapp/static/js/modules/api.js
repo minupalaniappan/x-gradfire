@@ -42,14 +42,20 @@ class ApiQuestions {
 
 const DEFAULT_COURSE_SORT = 'term'
 class ApiCourses {
-    userSavedCourses(sort=DEFAULT_COURSE_SORT, callback) {
+    savedCourses(sort=DEFAULT_COURSE_SORT, callback) {
         fetchWithParams(common.API.userSavedCourses, {sort: sort}, callback)
     }
 
-    userCompletedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
+    completedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
         fetchWithParams(common.API.userCompletedCourses, {sort: sort}, callback)
     }
 }
 
+const DEFAULT_ADVICE_SORT = 'time'
+class ApiAdvice {
+    userSavedAdvice(sort='time', callback) {
+        fetchWithParams(common.API.userSavedAdvice, {sort: sort}, callback)
+    }
+}
 export let Questions = new ApiQuestions();
 export let Courses = new ApiCourses();
