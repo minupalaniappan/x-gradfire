@@ -168,17 +168,17 @@ navbar
             i, a {
                 display: inline-block;
                 vertical-align: middle;
-                color: white;
+                color: $header-gray;
+                transition: color 0.25s;
             }
             a {
-                color: white;
                 font-weight: 700;
                 font-size: 15px;
                 margin-left: 5px;
             }
         }
         li > div:hover {
-            p, a {color: $highgreen;}
+            i, p, a {color: white;}
         }
         .notif-indicator {
             background: $primary;

@@ -109,6 +109,9 @@ auto complete
 
         }
     }
+    a:hover, span:hover {
+        text-decoration: none;
+    }
 }
 
 /*
@@ -771,7 +774,6 @@ questions & answers
     padding: 15px;
     border-radius: 3px;
     max-width: 670px;
-
 
     .question-notes {
         color: $light-gray;
