@@ -201,6 +201,7 @@ input fields, form inputs
     border: 1px solid #232931;
     transition: background-color 0.5s ease;
     background-color: $nav-black-bg;
+    font-weight: 700;
     .fa-search {
         color: white;
     }
@@ -212,6 +213,7 @@ input fields, form inputs
 .form-input-header:focus {
     background-color: white;
     box-shadow: none;
+    font-weight: 400;
 }
 .form-input-header:focus::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: $dark-gray;
