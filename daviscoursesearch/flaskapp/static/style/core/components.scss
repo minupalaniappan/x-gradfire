@@ -728,8 +728,8 @@ questions & answers
     z-index: 1;
 
     textarea {
-        height: 225px;
-        resize: none;
+        height: 100px;
+        resize: vertical;
     }
 
     textarea {
@@ -807,7 +807,11 @@ questions & answers
         padding-bottom: 5px;
         .btn-reply {
             margin-right: 5px;
-            padding: 10px 15px;
+            padding: 6px 12px;
+            background-color: #56B68B;
+            font-weight: 400;
+            box-shadow: 0 1px 4px #cecece;
+            border: 1px solid #518a70;
         }
 
         .btn-link {
@@ -981,18 +985,13 @@ modal
 
 @media (min-width: 767px) {
     .btn {
-        &:hover {
-            background: darken($primary-dark, 5%);
-            color: #ffffff;
-        }
-
         &.btn-primary:hover {
             background: darken($primary, 5%);
             color: #ffffff;
         }
 
-        &.btn-green {
-            background: $highgreen;
+        &.btn-reply:hover {
+            background: darken($green, 5%);
             color: #ffffff;
         }
 

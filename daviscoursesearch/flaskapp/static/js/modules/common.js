@@ -400,7 +400,7 @@ export var Question = React.createClass ({
       saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
     }
     if (!this.props.is_owner) {
-      replyQuestion = (<button className="btn btn-primary btn-reply" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+      replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
     }
     if (this.props.is_owner)
