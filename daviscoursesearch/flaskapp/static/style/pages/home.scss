@@ -1,6 +1,7 @@
 #page_index {
     .home-wrapper {
-        background-color: $ultra-light-gray;
+        background: url('../imgs/bg.svg') no-repeat;
+        background-size: 200%;
         padding: 50px 0px 0px 0px;
     }
     .container {
@@ -29,11 +30,11 @@
         padding: 100px 0px 60px 0px;
         text-align: center;
         h1 {
-            color: $dark-gray;
+            color: white;
             padding-bottom: 10px;
         }
         h3 {
-            color: $light-gray;
+            color: $super-light-gray;
             font-weight: 400;
             padding-bottom: 40px;
         }
@@ -41,7 +42,9 @@
 
     .home-signup-form {
         text-align: center;
+        background-color: white;
         border: 1px solid $super-light-gray;
+        box-shadow: 0 1px 4px rgba(0,0,0,.6);
         padding: 20px;
         border-radius: 3px;
         max-width: 500px;

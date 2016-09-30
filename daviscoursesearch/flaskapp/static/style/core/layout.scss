@@ -160,7 +160,7 @@ navbar
         li {
             padding: 20px 20px 19px 20px;
         }
-        li > div {
+        .logged-out-container, li > div {
             display: inline-block;
             vertical-align: middle;
             padding: 0px 5px 0px 30px;
@@ -177,8 +177,8 @@ navbar
                 margin-left: 5px;
             }
         }
-        li > div:hover {
-            i, p, a {color: white;}
+        .logged-out-container > li:hover, li > div:hover {
+            i, p, a {color: white; text-decoration: none;}
         }
         .notif-indicator {
             background: $primary;
@@ -189,12 +189,6 @@ navbar
             border-radius: 50%;
             width: 10px;
             height: 10px;
-        }
-
-        .logged-out-container {
-            li {
-                float: right;
-            }
         }
     } // end .nav-right
 
