@@ -6,7 +6,7 @@
 {% include 'common/header.html' %}
 
 <section class="main-inner clearfix">
-    <div class="settings-right main-inner-col">
+    <div class="">
         <section class="page-header">
             <div class="page-title">
                 <h3>Update Transcript</h3>
@@ -24,27 +24,22 @@
                 </div>
           </form>
     </div>
-    <div class="settings-left main-inner-col">
+    <div class="">
         <section class="page-header">
             <div class="page-title">
-                <h3>Your Settings</h3>
+                <h3>About you</h3>
             </div>
         </section>
         <form action="" method="POST" id="main_form">
             {% include 'common/errors.html' %}
             <div class="form-group">
-                <label for="name">Name: </label>
                 <input class="form-input" type="text" name="name" value="{{ user_meta['name'] }}" />
             </div>
             <div class="form-group">
-                <label for="password">Change Password:</label>
                 <input class="form-input" type="password" name="current_password" placeholder="Current password"/>
             </div>
             <div class="form-group">
                 <input class="form-input" type="password" name="new_password" placeholder="New password"/>
-            </div>
-            <div class="form-group">
-                {{ forms.majors_select(majors, user_majors=user_meta['majors']) }}
             </div>
             <div class="form-group">
                 <input class="btn btn-primary" type="submit" value="UPDATE">
