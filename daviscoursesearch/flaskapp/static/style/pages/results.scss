@@ -18,6 +18,7 @@
             a:hover {
                 background-color: $super-light-gray;
                 border-radius: 3px;
+                text-decoration: none;
             }
         }
         .filterNav {
@@ -59,13 +60,16 @@
         .course-title {
             padding-right: 10px;
         }
+        .course-title:hover {
+            text-decoration: none;
+        }
         .course-title, .fa, .course-top-review {
             vertical-align: middle;
         }
 
         .course-top-review {
             padding: 3px 5px 3px 5px;
-            background-color: $primary;
+            background-color: $green;
             border-radius: 3px;
             color: white;
             border: none;

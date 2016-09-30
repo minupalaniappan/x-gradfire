@@ -331,6 +331,8 @@ buttons
         background-color: $primary;
         color: #ffffff;
         padding: 10px 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        border: 1px solid #256AB3;
     }
 
     &.btn-green {
@@ -748,7 +750,7 @@ questions & answers
 
 
     .reply-actions {
-        margin-top: 15px;
+        margin-top: 22px;
         text-align: right;
         float: right;
         padding-bottom: 10px;
@@ -851,6 +853,9 @@ questions & answers
     .question-reply {
         border-radius: 0px 3px 3px 3px;
         margin-top: 0px;
+        .btn {
+            padding: 6px 12px;
+        }
     }
 } // end .question
 

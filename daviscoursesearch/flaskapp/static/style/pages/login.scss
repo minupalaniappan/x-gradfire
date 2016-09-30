@@ -1,13 +1,13 @@
 #page_login {
-    background-color: #E3F8FF;
-    color: #E6F9FF;
+
+    background-color: $nav-black;
     padding: 150px 0px;
 
     .container {
         max-width: 400px;
         padding: 25px 30px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-        border: 1px solid #147A9C;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 1);
+        border: 1px solid #222635;
         border-radius: 3px;
     }
 
