@@ -112,8 +112,12 @@ navbar
         display: table-cell;
         /* padding: 15px 0px; */
         vertical-align: middle;
-        width: 115px;
         padding-top: 4px;
+        width: 70px;
+        margin-top: 50px;
+        /* margin-top: 20px; */
+        position: relative;
+        top: 8px;
 
         &:after {
             display: none;
