@@ -422,13 +422,13 @@ export var Question = React.createClass ({
           <span className="answer-count">{this.state.answercount} Answers</span>
         </div>
         <div className="question-title"><span>{this.props.question}</span></div>
-        <div className="question-actions">
+        { responseBox }
+        <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 999, paddingBottom: 10 + "px"} : {}}>
           { replyQuestion }
           { voteQuestion }
           { saveQuestion }
           { deleteQuestion }
         </div>
-        { responseBox }
         { questionAnswers }
       </div>
     )
@@ -570,7 +570,7 @@ export var Response = React.createClass({
           <form>
             <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
             <div className="reply-actions">
-              <div className = "wc-container" style={wcClass}><h6 className="wc-style">{ wc }</h6></div>
+              <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
             </div>
           </form>

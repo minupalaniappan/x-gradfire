@@ -750,14 +750,14 @@ questions & answers
     .reply-actions {
         margin-top: 15px;
         text-align: right;
+        float: right;
         .wc-container {
-            padding: 10px 15px 10px 15px;
-            border-radius: 3px;
-            float: left;
+            vertical-align: middle;
+            padding-right: 10px;
             display: inline-block;
         }
         .wc-style {
-            color: white;
+            color: $navy-gray;
         }
     }
 }
