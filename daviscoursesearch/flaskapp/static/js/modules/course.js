@@ -41,17 +41,15 @@ var QuestionPrompt = React.createClass({
     if (this.state.isShown)
       questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     if (!window.USER_META)
-      askAQuestion = (<div className = "ask-question-wrapper"><span>Ask anything about this course.</span><a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a></div>);
+      askAQuestion = (<a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>);
     else
-      askAQuestion = (<div className = "ask-question-wrapper"><span>Ask anything about this course.</span><button className="btn btn-primary" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button></div>);
+      askAQuestion = (<button className="btn" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
     return (
       <div>
         <section className="page-header">
             <h3 className="page-title">Questions</h3>
-        </section>
-        <div className="ask-question-wrapper">
             { askAQuestion }
-        </div>
+        </section>
         <div className="ask-question">
           { questionResponseBox }
         </div>

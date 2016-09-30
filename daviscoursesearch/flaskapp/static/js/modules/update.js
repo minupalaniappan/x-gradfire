@@ -81,8 +81,8 @@ export function mapElementTextToState (type, state, state2) {
         break;
       case 'prompt':
         if (state)
-          return 'Close';
-        return 'Ask';
+          return 'Cancel';
+        return 'Ask a question';
       case 'advice':
       	if (state)
       		return 'Close'
