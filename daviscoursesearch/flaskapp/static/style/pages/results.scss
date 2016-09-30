@@ -1,9 +1,11 @@
 #page_results {
     #main {
-        padding-top: 5px;
+    }
+    .main-inner {
+        padding-top: 0px;
     }
     .results-change-container {
-        padding-top: 50px;
+        padding-top: 20px;
         border-bottom: 1px solid $super-light-gray;
         display: table;
         width: 100%;
@@ -16,6 +18,7 @@
             a:hover {
                 background-color: $super-light-gray;
                 border-radius: 3px;
+                text-decoration: none;
             }
         }
         .filterNav {
@@ -54,8 +57,12 @@
         padding-top: 20px;
     }
     .course {
+    	max-width: 600px;
         .course-title {
             padding-right: 10px;
+        }
+        .course-title:hover {
+            text-decoration: none;
         }
         .course-title, .fa, .course-top-review {
             vertical-align: middle;
@@ -63,7 +70,7 @@
 
         .course-top-review {
             padding: 3px 5px 3px 5px;
-            background-color: $primary;
+            background-color: $green;
             border-radius: 3px;
             color: white;
             border: none;

@@ -5,11 +5,11 @@
 {% import 'common/forms.html' as forms %}
 
 <section class="home-wrapper">
-    <div class="container">
+    <div class="container" style = "background-color: transparent">
         <header class="home-nav">
             <div class="logo">
                 <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                    <img src="{{ url_for('static', filename = 'imgs/courscript.jpg') }}">
+                    <!--<img src="{{ url_for('static', filename = 'imgs/gradfire.png') }}">-->
                 </a>
             </div>
             <div class="home-nav-right">

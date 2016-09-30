@@ -81,8 +81,8 @@ export function mapElementTextToState (type, state, state2) {
         break;
       case 'prompt':
         if (state)
-          return 'Close';
-        return 'Ask';
+          return 'Cancel';
+        return 'Ask a question';
       case 'advice':
       	if (state)
       		return 'Close'
@@ -102,13 +102,13 @@ export function mapElementTextToState (type, state, state2) {
 
 export function determineWordCountClass (wordcount) {
 	if (wordcount > 350)
-		return ({ backgroundColor: '#56B68B' });
+		return ({ color: '#56B68B' });
 	else if (wordcount > 150)
-		return ({ backgroundColor: '#4593ED' });
+		return ({ color: '#4593ED' });
 	else if (wordcount > 0)
-		return ({ backgroundColor: '#ED4577' });
+		return ({ color: '#ED4577' });
 	else
-		return ({ backgroundColor: '#595959' });
+		return ({ color: '#595959' });
 }
 
 export function fetchTerm (key, terms) {

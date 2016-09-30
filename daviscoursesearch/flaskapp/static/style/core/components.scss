@@ -109,6 +109,9 @@ auto complete
 
         }
     }
+    a:hover, span:hover {
+        text-decoration: none;
+    }
 }
 
 /*
@@ -198,6 +201,7 @@ input fields, form inputs
     border: 1px solid #232931;
     transition: background-color 0.5s ease;
     background-color: $nav-black-bg;
+    font-weight: 700;
     .fa-search {
         color: white;
     }
@@ -209,6 +213,7 @@ input fields, form inputs
 .form-input-header:focus {
     background-color: white;
     box-shadow: none;
+    font-weight: 400;
 }
 .form-input-header:focus::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: $dark-gray;
@@ -328,6 +333,8 @@ buttons
         background-color: $primary;
         color: #ffffff;
         padding: 10px 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        border: 1px solid #256AB3;
     }
 
     &.btn-green {
@@ -477,14 +484,14 @@ tip
     position: relative;
 
     .dropdown-select-text {
-        border: 1px solid #59D95D;
+        border: 1px solid $green;
         border-radius: 3px;
-        color: #59D95D;
+        color: $green;
         font-size: 12px;
         position: relative;
         margin-right: 10px;
         margin-top: 10px;
-        font-weight: 700;
+        font-weight: 400;
 
         .dropdown-select-arrow {
             font-size: 10px;
@@ -725,8 +732,8 @@ questions & answers
     z-index: 1;
 
     textarea {
-        height: 225px;
-        resize: none;
+        height: 100px;
+        resize: vertical;
     }
 
     textarea {
@@ -745,16 +752,17 @@ questions & answers
 
 
     .reply-actions {
-        margin-top: 15px;
+        margin-top: 22px;
         text-align: right;
+        float: right;
+        padding-bottom: 10px;
         .wc-container {
-            padding: 10px 15px 10px 15px;
-            border-radius: 3px;
-            float: left;
+            vertical-align: middle;
+            padding-right: 10px;
             display: inline-block;
         }
         .wc-style {
-            color: white;
+            color: $navy-gray;
         }
     }
 }
@@ -771,7 +779,6 @@ questions & answers
     padding: 15px;
     border-radius: 3px;
     max-width: 670px;
-
 
     .question-notes {
         color: $light-gray;
@@ -805,7 +812,11 @@ questions & answers
         padding-bottom: 5px;
         .btn-reply {
             margin-right: 5px;
-            padding: 10px 15px;
+            padding: 6px 12px;
+            background-color: #56B68B;
+            font-weight: 400;
+            box-shadow: 0 1px 4px #cecece;
+            border: 1px solid #518a70;
         }
 
         .btn-link {
@@ -844,6 +855,9 @@ questions & answers
     .question-reply {
         border-radius: 0px 3px 3px 3px;
         margin-top: 0px;
+        .btn {
+            padding: 6px 12px;
+        }
     }
 } // end .question
 
@@ -979,18 +993,13 @@ modal
 
 @media (min-width: 767px) {
     .btn {
-        &:hover {
-            background: darken($primary-dark, 5%);
-            color: #ffffff;
-        }
-
         &.btn-primary:hover {
             background: darken($primary, 5%);
             color: #ffffff;
         }
 
-        &.btn-green {
-            background: $highgreen;
+        &.btn-reply:hover {
+            background: darken($green, 5%);
             color: #ffffff;
         }
 

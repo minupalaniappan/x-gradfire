@@ -1,6 +1,7 @@
 #page_index {
     .home-wrapper {
-        background-color: $ultra-light-gray;
+        background: url('../imgs/bg.svg') no-repeat;
+        background-size: cover;
         padding: 50px 0px 0px 0px;
     }
     .container {
@@ -26,27 +27,31 @@
     .home-center {
         margin: 0 auto;
         max-width: 1000px;
-        padding: 100px 0px 60px 0px;
         text-align: center;
+        padding: 60px 0px 0px 0px;
         h1 {
-            color: $dark-gray;
+            color: white;
             padding-bottom: 10px;
         }
         h3 {
-            color: $light-gray;
+            color: $super-light-gray;
             font-weight: 400;
-            padding-bottom: 40px;
         }
     }
 
     .home-signup-form {
         text-align: center;
-        border: 1px solid $super-light-gray;
+        background-color: white;
+        border: 1px solid #EDEDED;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
         padding: 20px;
         border-radius: 3px;
         max-width: 500px;
         margin: 0 auto;
-        color: $gray;
+        color: #666666;
+        position: relative;
+        z-index: 999;
+        top: 100px;
 
         .signup-tip {
             color: $light-gray;
@@ -90,7 +95,7 @@
     } // end .home-signup-form
 
     .home-search {
-        padding: 10px 0px;
+        padding: 120px 0px 20px 0px;
 
         .container {
             margin: 0 auto;
@@ -119,7 +124,6 @@
 @media (max-width: 789px) {
     #page_index {
         .home-center {
-            padding: 75px 0px 25px 0px;
         }
 
         .home-center > div {

@@ -1,4 +1,10 @@
 //Lay the foundation for viewports/dimensions here.
+#page_reset_password, #page_user_settings {
+    .search-form {
+        display: none;
+    }
+}
+
 
 body {
     background: #fafafa;
@@ -26,7 +32,7 @@ img {
 }
 
 #main {
-    padding: 80px 0px 70px 0px
+    padding: 0px 0px 70px 0px
 }
 
 html {
@@ -79,7 +85,7 @@ navbar
 .navbar {
     border-bottom: 1px solid $ultra-light-gray;
     box-shadow: 0px 1px 3px rgba(225,225,225,0.5);
-    position: fixed;
+    position: block;
     z-index: 99;
     width: 100%;
     background-color: $nav-black;
@@ -160,7 +166,7 @@ navbar
         li {
             padding: 20px 20px 19px 20px;
         }
-        li > div {
+        .logged-out-container, li > div {
             display: inline-block;
             vertical-align: middle;
             padding: 0px 5px 0px 30px;
@@ -168,17 +174,30 @@ navbar
             i, a {
                 display: inline-block;
                 vertical-align: middle;
-                color: white;
+                color: $header-gray;
+                transition: color 0.25s;
             }
             a {
-                color: white;
                 font-weight: 700;
                 font-size: 15px;
                 margin-left: 5px;
             }
         }
-        li > div:hover {
-            p, a {color: $highgreen;}
+
+        .logged-out-container {
+            li:nth-child(2) {
+                background-color: $green;
+                padding: 10px 20px;
+                border-radius: 3px;
+                a {
+                    margin-left: 0px;
+                    color: $super-light-gray;
+                }
+            }
+        }
+
+        .logged-out-container > li:hover, li > div:hover {
+            i, p, a {color: white; text-decoration: none;}
         }
         .notif-indicator {
             background: $primary;
@@ -189,12 +208,6 @@ navbar
             border-radius: 50%;
             width: 10px;
             height: 10px;
-        }
-
-        .logged-out-container {
-            li {
-                float: right;
-            }
         }
     } // end .nav-right
 

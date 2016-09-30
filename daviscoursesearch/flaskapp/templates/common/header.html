@@ -35,8 +35,7 @@
     {% if page != "index" and page != "login" %}
       <header class="navbar">
         <div class="container">
-            <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-            </a>
+            <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}"></a>
             <div class="search-form">
               <form id="searchform" action="/search">
                 {% if '1' in request.args.getlist('satisfy_major') %}

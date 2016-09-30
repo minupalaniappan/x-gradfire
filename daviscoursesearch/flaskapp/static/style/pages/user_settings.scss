@@ -1,9 +1,12 @@
 #page_user_settings {
-    .settings-left,
-    .settings-right {
-        width: 50%;
+    .main-inner {
+        max-width: 700px;
+        margin: 0 auto;
     }
-
+    .page-title {
+        text-align: center;
+        padding: 10px 0px;
+    }
     .dropdown-select {
         .dropdown-select-text {
             background: $ultra-light-gray;
@@ -12,7 +15,7 @@
     }
 
     #transcript_upload {
-        height: 200px;
+        height: 50px;
         max-height: 500px;
         resize: vertical;
     }
