@@ -304,13 +304,14 @@ export var Question = React.createClass ({
       responseBoxIsShown: false,
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
-      isSaved: this.props.is_saved
+      isSaved: this.props.is_saved,
     })
 
   },
   getDefaultProps: function () {
     return ({
-      deleteQuestion: () => {}
+      deleteQuestion: () => {},
+      hideSave: false
     })
   },
   voteQuestion: function () {
@@ -405,8 +406,11 @@ export var Question = React.createClass ({
     }
     if (!this.props.is_owner) {
       replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
+    }
+    if (!this.props.hideSave && !this.props.is_owner) {
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
     }
+
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" style = {{padding: 0 + 'px'}} type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
     if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])
@@ -609,12 +613,14 @@ export var PaginatedQuestions = React.createClass({
   },
   fetchQuestionsWithCallback: function(page, callback) {
     this.props.questionApiFunc(page, this.state.sort, (questions) => {
-      var components = questions.map((question) => <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete}/>);
+      var components = questions.map((question) =>
+          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave}/>
+      );
       callback(components)
     })
   },
   renderQuestions: function () {
-    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'question'}/>);
+    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'question'} hideSave = {this.props.hideSave}/>);
   },
   render: function () {
     var questions = this.renderQuestions();
