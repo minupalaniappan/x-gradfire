@@ -397,6 +397,8 @@ export var Question = React.createClass ({
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var saveText = update.mapElementTextToState('isSaved', this.state.isSaved);
 
+    var saveGraphic = (this.state.isSaved) ? (<i className="fa fa-bookmark fa-2x" aria-hidden="true"></i>) : (<i className="fa fa-bookmark-o fa-2x" aria-hidden="true"></i>)
+
     var deleteQuestion, saveQuestion, responseBox, voteQuestion, replyQuestion, answers, questionAnswers;
 
     if(this.state.answerdata.length > 0) {
@@ -413,7 +415,8 @@ export var Question = React.createClass ({
       replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     }
     if (!this.props.hideSave && !this.props.is_owner) {
-      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveText }</button>);
+      if (this)
+      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
     }
 
     if (this.props.is_owner)
@@ -435,13 +438,13 @@ export var Question = React.createClass ({
             <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
+            { saveQuestion }
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           { responseBox }
           <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 10, paddingBottom: 10 + "px"} : {}}>
             { replyQuestion }
             { voteQuestion }
-            { saveQuestion }
             { deleteQuestion }
           </div>
           { questionAnswers }

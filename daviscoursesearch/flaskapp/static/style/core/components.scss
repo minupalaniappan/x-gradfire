@@ -4,6 +4,14 @@
     outline: none;
 }
 
+.fa-bookmark {
+    color: $green;
+}
+
+.fa-bookmark-o {
+    color: $light-gray;
+}
+
 .table-100 {
     display: table;
     width: 100%;
@@ -837,6 +845,7 @@ questions & answers
     }
 
     .btn-save {
+        float: right;
         &.saved {
             color: $secondary;
         }
