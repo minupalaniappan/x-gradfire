@@ -244,5 +244,5 @@ UPDATE subjects SET name ='VM Population Health & Reprod' WHERE code = 'PHR';
 UPDATE subjects SET name ='VM Preventive Veterinary Med' WHERE code = 'MPM';
 UPDATE subjects SET name ='VM Surgical & Radiological Sci' WHERE code = 'VSR';
 UPDATE subjects SET name ='Wildlife, Fish & Conserv Biol' WHERE code = 'WFC';
-UPDATE subjects SET name ="Women''s Studies" WHERE code = 'WMS';
+UPDATE subjects SET name = 'Women''s Studies' WHERE code = 'WMS';
 UPDATE subjects SET name ='Workload' WHERE code = 'WLD'
