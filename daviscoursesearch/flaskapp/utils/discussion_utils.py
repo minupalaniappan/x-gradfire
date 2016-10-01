@@ -86,8 +86,16 @@ def questions_from_completed_courses(courses, user_id):
 def _subjectNumberPairsForCourses(courses):
  return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
 
+def fetchQuestionsWithAnswers(questions):
+    questionsWithAnswers = []
+    for question in questions:
+        if (len(question['answers'])):
+            questionsWithAnswers.append(question)
+    return (questionsWithAnswers)
+
+
 def questionsAskedByUser(user_id):
-    return question_query_for_user_id(user_id, ('q.user_id = %s', user_id))
+    return (fetchQuestionsWithAnswers(question_query_for_user_id(user_id, ('q.user_id = %s', user_id))))
 
 def sortAnswersByIsOwner(question):
     question['answers'] = sorted(question['answers'], key=lambda answer: answer['is_owner'])
@@ -207,7 +215,7 @@ def saved_questions_for_user(user_id):
     cur.execute("SELECT question_id FROM users_saved_questions WHERE user_id = %s", (user_id,))
     question_ids = [row[0] for row in cur.fetchall()]
 
-    return question_query_for_user_id(user_id, ('q.id = ANY(%s)', question_ids))
+    return (fetchQuestionsWithAnswers(question_query_for_user_id(user_id, ('q.id = ANY(%s)', question_ids))))
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):

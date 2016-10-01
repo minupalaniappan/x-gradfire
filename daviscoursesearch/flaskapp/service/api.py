@@ -80,7 +80,7 @@ def recentQuestionsForUser(user_id, sort='recent', page=1):
 
     questions = discussion_utils.questions_and_answers_for_courses(completed_courses, user_id,
         sort=sort, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE)
-    unansweredQuestions = [question for question in questions if not question['userAnswered']]
+    unansweredQuestions = [question for question in questions if not question['userAnswered'] and not question['is_owner']]
     return json.dumps(unansweredQuestions, cls=utils.SchemaEncoder)
 
 questionSortsByType = {
