@@ -21,6 +21,7 @@ export var InfiniteList = React.createClass({
     },
     setInitialPage: function () {
         this.props.fetchComponentsWithCallback(this.state.page, function(elements) {
+            console.log(elements);
             if(elements.length == 0) {
                 this.setState({
                     isAtEnd: true,
@@ -33,6 +34,7 @@ export var InfiniteList = React.createClass({
                 });
                 var pageNext = this.state.page + 1;
                 this.props.fetchComponentsWithCallback(pageNext, function(elements) {
+                    console.log(elements);
                     if (elements.length == 0)
                         this.setState({
                             isAtEnd: true,

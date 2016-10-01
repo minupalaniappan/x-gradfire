@@ -79,11 +79,6 @@ var QuestionBody = React.createClass({
       questiondata: this.props.questions
     })
   },
-  deleteQuestion: function (id) {
-    this.setState({
-      questiondata: update.deleteItem(this.state.questiondata, id)
-    }, common.delQuestion(id));
-  },
   sendQuestion: function (response) {
     common.addQuestion(response, (payload) => {
       var jsnpayload = JSON.parse(payload);
@@ -95,7 +90,7 @@ var QuestionBody = React.createClass({
   },
   render: function () {
     var responseBox;
-    responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion}/>)
+    responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion} deleteQuestion = {this.deleteQuestion}/>)
     return (
       <div>
         { responseBox }

@@ -310,7 +310,11 @@ export var Question = React.createClass ({
   },
   getDefaultProps: function () {
     return ({
-      deleteQuestion: () => {},
+      deleteQuestion: (question) => {
+        question.setState({
+          isDeleted: true
+        }, delQuestion(question.props.id));
+      },
       hideSave: false
     })
   },
@@ -388,6 +392,7 @@ export var Question = React.createClass ({
     return (answersList);
   },
   render: function () {
+    var question;
     var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var saveText = update.mapElementTextToState('isSaved', this.state.isSaved);
@@ -421,25 +426,29 @@ export var Question = React.createClass ({
       else
         responseBox = (<Response sendResponse={this.submitAnswer} />);
     }
-    return (
-      <div className="question">
-        <div className="question-notes">
-          <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-          <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
-          <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
-          <span className="answer-count">{this.state.answercount} Answers</span>
+
+    if (!this.state.isDeleted)
+      question = (
+        <div className="question">
+          <div className="question-notes">
+            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
+            <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
+            <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
+            <span className="answer-count">{this.state.answercount} Answers</span>
+          </div>
+          <div className="question-title"><span>{this.props.question}</span></div>
+          { responseBox }
+          <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 999, paddingBottom: 10 + "px"} : {}}>
+            { replyQuestion }
+            { voteQuestion }
+            { saveQuestion }
+            { deleteQuestion }
+          </div>
+          { questionAnswers }
         </div>
-        <div className="question-title"><span>{this.props.question}</span></div>
-        { responseBox }
-        <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 999, paddingBottom: 10 + "px"} : {}}>
-          { replyQuestion }
-          { voteQuestion }
-          { saveQuestion }
-          { deleteQuestion }
-        </div>
-        { questionAnswers }
-      </div>
-    )
+      );
+
+    return (<div className="question-wrapper">{ question }</div>);
   }
 });
 
