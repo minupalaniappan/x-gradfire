@@ -438,7 +438,7 @@ export var Question = React.createClass ({
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           { responseBox }
-          <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 999, paddingBottom: 10 + "px"} : {}}>
+          <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 10, paddingBottom: 10 + "px"} : {}}>
             { replyQuestion }
             { voteQuestion }
             { saveQuestion }

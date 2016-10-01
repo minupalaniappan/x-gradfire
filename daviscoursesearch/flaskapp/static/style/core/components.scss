@@ -12,6 +12,7 @@
 .loadContainer {
     width: 100%;
     text-align: center;
+    margin: 10px 0px;
     .btn-green {
         padding: 8px 12px;
         p, img {
@@ -734,7 +735,7 @@ questions & answers
     padding-top: 10px;
     position: relative;
     top: -1px;
-    z-index: 1;
+    z-index: 15;
 
     textarea {
         height: 100px;
@@ -757,10 +758,11 @@ questions & answers
 
 
     .reply-actions {
-        margin-top: 22px;
+        margin-top: 17px;
         text-align: right;
         float: right;
         padding-bottom: 10px;
+        z-index: 15;
         .wc-container {
             vertical-align: middle;
             padding-right: 10px;
@@ -819,6 +821,7 @@ questions & answers
     .question-actions {
         position: relative;
         padding-bottom: 5px;
+        z-index: 10;
         .btn-reply {
             margin-right: 5px;
             padding: 6px 12px;
