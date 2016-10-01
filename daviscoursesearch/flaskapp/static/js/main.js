@@ -1,7 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as graph from 'graph'
-//import * as profnote from 'profnote'
+import * as profnote from 'profnote'
 import * as infiniteload from 'infiniteload'
 import * as constants from 'constants'
 import * as index from 'index'
