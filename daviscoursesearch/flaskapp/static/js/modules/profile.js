@@ -29,13 +29,13 @@ export function _init() {
 	selectTabToDisplay();
 	const unansweredByUser = <common.PaginatedQuestions
 		questionApiFunc={Questions.unansweredByUser}
-		title={'Answer questions'} hideSave={true}/>
+		title={'Answer questions'} hideSave={true} showBadges={true}/>
 	const followedCourses = <common.PaginatedQuestions
 		questionApiFunc={Courses.savedCoursesWithQuestions}
-		title={'Followed courses'} hideSave={true}/>
+		title={'Followed courses'} hideSave={true} showBadges={true}/>
 	const answersForMe = <common.PaginatedQuestions
 		questionApiFunc={Questions.relevantAnswers}
-		title={'Answers for me'} hideSave={true}/>
+		title={'Answers for me'} hideSave={false} showBadges={true}/>
 
 	ReactDOM.render(unansweredByUser, document.getElementById("questions_you_can_answer"));
 	ReactDOM.render(followedCourses, document.getElementById('followed_courses'));

@@ -94,10 +94,9 @@ auto complete
 }
 .autocomplete-item {
     padding: 10px 0px 10px 0px;
-    border-bottom: 1px solid $super-light-gray;
     a {
         font-size: 16px;
-        color: $dark-gray;
+        color: $light-gray;
         font-weight: 400;
         .item-type {
             border-radius: 3px;
@@ -121,6 +120,12 @@ auto complete
             @extend .item-type;
             background-color: $light-blue;
 
+        }
+        span {
+            margin-left: 10px;
+        }
+        b {
+            color: $dark-gray;
         }
     }
     a:hover, span:hover {
@@ -394,6 +399,13 @@ buttons
         &.btn-delete {
             color: $red;
         }
+    }
+
+    &.btn-owner {
+        float: right;
+        padding: 5px 7px;
+        color: white;
+        background-color: #86C5FC;
     }
 
     &.btn-inverted {

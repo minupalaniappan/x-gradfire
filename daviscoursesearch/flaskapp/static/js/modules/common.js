@@ -392,12 +392,13 @@ export var Question = React.createClass ({
     return (answersList);
   },
   render: function () {
-    var question;
+    var question, owner;
     var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var saveText = update.mapElementTextToState('isSaved', this.state.isSaved);
 
     var saveGraphic = (this.state.isSaved) ? (<i className="fa fa-bookmark fa-2x" aria-hidden="true"></i>) : (<i className="fa fa-bookmark-o fa-2x" aria-hidden="true"></i>)
+
 
     var deleteQuestion, saveQuestion, responseBox, voteQuestion, replyQuestion, answers, questionAnswers;
 
@@ -415,9 +416,10 @@ export var Question = React.createClass ({
       replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     }
     if (!this.props.hideSave && !this.props.is_owner) {
-      if (this)
       saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
     }
+    if (this.props.is_owner && this.props.showBadges)
+      owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" style = {{padding: 0 + 'px'}} type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
@@ -439,6 +441,7 @@ export var Question = React.createClass ({
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
             { saveQuestion }
+            { owner }
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           { responseBox }
@@ -626,7 +629,7 @@ export var PaginatedQuestions = React.createClass({
   fetchQuestionsWithCallback: function(page, callback) {
     this.props.questionApiFunc(page, this.state.sort, (questions) => {
       var components = questions.map((question) =>
-          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave}/>
+          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave} showBadges = {this.props.showBadges}/>
       );
       callback(components)
     })

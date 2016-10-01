@@ -125,15 +125,15 @@ export var GradeChart = React.createClass({
 
 	    for (var i = 0; i < grades['letters'].length; i++) {
 		    if(i == indexOfAverageGrade) {
-		      backgroundColorArray.push("#FFBFCA");
-		      hoverBackgroundColorArray.push("#FA98A9");
-		      borderColorArray.push("#FF5471");
-		      borderColorHoverArray.push("#FF3657");
+		      backgroundColorArray.push("#d6e7f6");
+		      hoverBackgroundColorArray.push("#d6e7f6");
+		      borderColorArray.push("#aed0ed");
+		      borderColorHoverArray.push("#aed0ed");
 		    } else {
-		      backgroundColorArray.push("#c6f6eb");
-		      hoverBackgroundColorArray.push("#84ecd4");
-		      borderColorArray.push("#65F7D6");
-		      borderColorHoverArray.push("#50DEBD");
+		      backgroundColorArray.push("#cce5cc");
+		      hoverBackgroundColorArray.push("#cce5cc");
+		      borderColorArray.push("#a3b7a3");
+		      borderColorHoverArray.push("#cce5cc");
 		    }
 		}
 
