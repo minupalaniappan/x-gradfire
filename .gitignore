@@ -16,6 +16,5 @@ src
 sudo
 pyvenv.cfg
 pip-selfcheck.json
-lib*
 bin
 include

@@ -1,4 +1,6 @@
-/*import * as common from 'common'
+import * as common from 'common'
+
+import '../../../../../node_modules/draft-js/dist/Draft'
 
 export var profNote = React.createClass({
 	getInitialState: function () {
@@ -12,5 +14,5 @@ export var profNote = React.createClass({
 	render: function () {
 		return (<Editor editorState={this.state.editorState} onChange={this.onChange} />);
 	}
-});*/
+});
 

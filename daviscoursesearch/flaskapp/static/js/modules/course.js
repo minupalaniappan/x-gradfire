@@ -1,5 +1,5 @@
 import * as common from 'common'
-//import * as profnote from 'profnote'
+import * as profnote from 'profnote'
 import * as update from 'update'
 import * as graph from 'graph'
 import { Questions } from 'api'

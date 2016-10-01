@@ -712,7 +712,7 @@ def user_answers():
 @app.route('/api/user/advice')
 @auth_required
 def user_advice():
-    return json.dumps([{'id': 1, 'advice': "Don't take this class"}])
+    return json.dumps([{'id': 1, 'advice': " Don't take this class"}])
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
