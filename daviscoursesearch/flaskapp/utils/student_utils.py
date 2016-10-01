@@ -15,7 +15,7 @@ import sendgrid
 from ...common import config, constants as const
 from ...common.logging import exception_logger
 from davislib import Term
-from ..models.models import CourseQuery
+from ..models.models import CourseQuery, completed_courses_join_tuple
 from .utils import window, previous_term, stringify_obj_for_json
 from .auth_utils import salt_and_checksum_text, session_token_checksum, random_base64_string
 from .db_utils import conn as db_conn
