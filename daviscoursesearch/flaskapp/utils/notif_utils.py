@@ -1,3 +1,5 @@
+import json
+from .db_utils import conn as db_conn
 from enum import Enum
 
 class NotificationType(Enum):
