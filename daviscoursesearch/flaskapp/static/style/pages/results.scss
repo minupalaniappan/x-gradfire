@@ -3,6 +3,8 @@
     }
     .main-inner {
         padding-top: 0px;
+        max-width: 600px;
+        margin: 0 auto;
     }
     .results-change-container {
         padding-top: 20px;
@@ -42,6 +44,7 @@
 
     .results {
         text-align: right;
+        p { color: $light-gray }
     }
     .results-title {
         border-bottom: 1px solid $super-light-gray;
@@ -60,6 +63,9 @@
     	max-width: 600px;
         .course-title {
             padding-right: 10px;
+            span:hover {
+                text-decoration: none;
+            }
         }
         .course-title:hover {
             text-decoration: none;
