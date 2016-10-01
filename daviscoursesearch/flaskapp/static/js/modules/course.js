@@ -47,7 +47,6 @@ var QuestionPrompt = React.createClass({
     return (
       <div>
         <section className="page-header">
-            <h3 className="page-title">Questions</h3>
             { askAQuestion }
         </section>
         <div className="ask-question">
@@ -66,9 +65,7 @@ var AdviceBody = React.createClass({
   },
   render: function () {
     return (
-      <section className="page-header">
-        <h3 className="page-title">Advice</h3>
-      </section>
+      <div></div>
     );
   }
 })

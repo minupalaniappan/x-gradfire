@@ -68,15 +68,15 @@
         border-top: 1px solid $super-light-gray;
         margin: 30px 0px 15px 0px;
         padding-top: 25px;
+        text-align: center;
 
         .page-title {
             display: inline-block;
         }
 
         .btn {
-            display: inline-block;
+            width: 100%;
             vertical-align: middle;
-            float: right;
             background-color: $ultra-light-gray;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
             border: 1px solid rgba(0, 0, 0, 0.09);
