@@ -26,6 +26,6 @@ def push_notification(user_id, notif_type, data):
     cur = db_conn.cursor()
     if set(data.keys()) != DATA_FIELDS_BY_TYPE[notif_type]:
         raise ArgumentError("Invalid data fields for notification type {}; expected {}".format(data.keys(), DATA_FIELDS_BY_TYPE[notif_type]))
-    cur.execute("INSERT INTO notifications (user_id, type, data) VALUES (%s, %s, %s)", (user_id, notif_type, json.dumps(data)))
+    cur.execute("INSERT INTO notifications (user_id, type, data) VALUES (%s, %s, %s)", (user_id, notif_type.value, json.dumps(data)))
 
 
