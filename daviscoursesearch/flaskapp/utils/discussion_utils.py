@@ -259,14 +259,14 @@ def store_answer(question_id, user_id, answer):
     except psycopg2.IntegrityError:
         raise LimitOneError()
 
-    a_id = cur.fetchone()
+    a_id = cur.fetchone()[0]
 
     questionAskerId = userIdOfAsker(question_id)
-    notif.push_notification(questionAskerId, notif.NotificationType.answerSaved)
+    notif.push_notification(questionAskerId, notif.NotificationType.answerSaved, {'question_id': question_id, 'answer_id': a_id})
     cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
         (user_id, a_id, 1))
 
-    return a_id[0]
+    return a_id
 
 def add_vote(user_id, item_id, item_type):
     cur = db_conn.cursor()
