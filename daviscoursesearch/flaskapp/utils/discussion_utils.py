@@ -139,7 +139,6 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
         ORDER BY {}) question_and_answers
         LIMIT {} OFFSET {};""".format(filter_sql, sortFields, limit, offset)
 
-    print(query)
     cur = db_conn.cursor()
     cur.execute(query, (user_id, user_id, user_id, user_id, user_id, *values))
     return transformQuestionRows(cur.fetchall(), user_id)

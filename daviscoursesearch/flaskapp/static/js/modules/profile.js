@@ -1,7 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as mycourses from 'mycourses'
-import { Questions } from 'api'
+import { Questions, Courses } from 'api'
 
 
 function selectTabToDisplay () {
@@ -118,8 +118,18 @@ export var MyQuestions = React.createClass({
 
 export function _init() {
 	selectTabToDisplay();
-	ReactDOM.render(<common.PaginatedQuestions questionApiFunc={Questions.unansweredByUser} title={'Answer questions'} />, document.getElementById("questions_you_can_answer"));
-	ReactDOM.render(<YourAnswers />, document.getElementById('read_the_latest'));
-	ReactDOM.render(<MyQuestions />, document.getElementById('questions_you_should_read'));
+	const unansweredByUser = <common.PaginatedQuestions
+		questionApiFunc={Questions.unansweredByUser}
+		title={'Answer questions'} />
+	const followedCourses = <common.PaginatedQuestions
+		questionApiFunc={Courses.savedCoursesWithQuestions}
+		title={'Followed courses'} />
+	const answersForMe = <common.PaginatedQuestions
+		questionApiFunc={Questions.relevantAnswers}
+		title={'Answers for me'} />
+
+	ReactDOM.render(unansweredByUser, document.getElementById("questions_you_can_answer"));
+	ReactDOM.render(followedCourses, document.getElementById('followed_courses'));
+	ReactDOM.render(answersForMe, document.getElementById('answers_for_me'));
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }

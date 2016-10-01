@@ -48,6 +48,7 @@ export var API = {
       saveQuestion: '/api/save_question',
       upvote: '/api/qa_upvote',
       autoComplete: '/api/autocomplete',
+      userRelevantAnswers: '/api/user/relevant_answers',
       userUnansweredQuestions: '/api/user/unanswered_questions',
       userSavedQuestions: '/api/user/saved_questions',
       userSavedCourses: '/api/user/courses/saved',

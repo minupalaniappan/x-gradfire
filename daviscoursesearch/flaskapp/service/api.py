@@ -1,6 +1,6 @@
 from ..utils import discussion_utils, search_utils, student_utils, utils, course_utils
 from ...common import tokenizer, constants
-from flask import url_for
+from flask import url_for, session
 from itertools import product, chain
 import json
 
@@ -82,3 +82,24 @@ def recentQuestionsForUser(user_id, sort='recent', page=1):
         sort=sort, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE)
     unansweredQuestions = [question for question in questions if not question['userAnswered']]
     return json.dumps(unansweredQuestions, cls=utils.SchemaEncoder)
+
+questionSortsByType = {
+    'recent': lambda q: q['timestamp'],
+    'votes': lambda q: q['votes'],
+    'answers': lambda q: len(q['answers'])
+}
+
+DEFAULT_QUESTION_SORT = 'recent'
+def relevantAnswersForUser(user_id, sort='recent', page=1):
+    questionsAskedByUser = discussion_utils.questionsAskedByUser(session.get('user_id'))
+    savedQuestions = discussion_utils.saved_questions_for_user(session.get('user_id'))
+
+    for q in questionsAskedByUser:
+        q['source'] = 'asked'
+    for q in savedQuestions:
+        q['source'] = 'saved'
+
+    allQuestions = sorted(questionsAskedByUser + savedQuestions,
+        key=questionSortsByType.get(sort, questionSortsByType[DEFAULT_QUESTION_SORT]))
+
+    return json.dumps(allQuestions, cls=utils.SchemaEncoder)

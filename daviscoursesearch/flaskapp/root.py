@@ -654,10 +654,28 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
+@app.route('/api/user/relevant_answers')
+@auth_required
+def user_relevant_answers():
+    return service.api.relevantAnswersForUser(session.get('user_id'),
+        page=int(request.args.get('page', 1)),
+        sort=request.args.get('sort', 'recent'))
+
 @app.route('/api/user/courses/saved')
 @auth_required
 def user_saved_courses():
+    page = int(request.args.get('page', 1))
+    if page > 1:
+        return json.dumps([])
     saved_courses = added_courses_for_student(session.get('user_id'))
+    with_questions = bool(request.args.get('with_questions', False))
+    if with_questions:
+        questions = discussion_utils.questions_and_answers_for_courses(saved_courses, session.get('user_id'))
+        for course in saved_courses:
+            course['questions'] = next(filter(
+                lambda q: q['subject'] == course['subject'] and q['number'] == course['number'],
+                questions))
+
     return json.dumps(saved_courses, cls=utils.SchemaEncoder)
 
 @app.route('/api/user/courses/completed')
@@ -669,22 +687,27 @@ def user_completed_courses():
 @app.route('/api/user/saved_questions')
 @auth_required
 def user_saved_questions():
-    return json.dumps(discussion_utils.saved_questions_for_user(session.get('user_id')), cls=utils.SchemaEncoder)
+    return json.dumps(discussion_utils.saved_questions_for_user(session.get('user_id')),
+        cls=utils.SchemaEncoder)
 
 @app.route('/api/user/unanswered_questions')
 @auth_required
 def user_unanswered_questions():
-    return service.api.recentQuestionsForUser(session.get('user_id'), page=int(request.args.get('page', 1)), sort=request.args.get('sort', 'recent'))
+    return service.api.recentQuestionsForUser(session.get('user_id'),
+        page=int(request.args.get('page', 1)),
+        sort=request.args.get('sort', 'recent'))
 
 @app.route('/api/user/questions')
 @auth_required
 def user_questions():
-    return json.dumps(discussion_utils.questionsAskedByUser(session.get('user_id')), cls=utils.SchemaEncoder)
+    return json.dumps(discussion_utils.questionsAskedByUser(session.get('user_id')),
+        cls=utils.SchemaEncoder)
 
 @app.route('/api/user/answers')
 @auth_required
 def user_answers():
-    return json.dumps(discussion_utils.answersGivenByUser(session.get('user_id')), cls=utils.SchemaEncoder)
+    return json.dumps(discussion_utils.answersGivenByUser(session.get('user_id')),
+        cls=utils.SchemaEncoder)
 
 @app.route('/api/user/advice')
 @auth_required

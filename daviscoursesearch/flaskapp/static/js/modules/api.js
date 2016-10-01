@@ -38,12 +38,32 @@ class ApiQuestions {
         let url = common.API.courseQuestions(subject, number)
         fetchWithParams(url, {page: page, sort: sort}, callback)
     }
+
+    relevantAnswers(page=1, sort='recent', callback) {
+        var params = {
+            page: page,
+            sort: sort
+        }
+        fetchWithParams(common.API.userRelevantAnswers, params, callback)
+    }
 }
 
 const DEFAULT_COURSE_SORT = 'term'
+const _zipQuestions = function(callback, courses) {
+    const questionsUnzipped = courses.map((course) => course['questions'])
+    const questionsZipped = [].concat(...questionsUnzipped)
+    callback(questionsZipped)
+}
+
 class ApiCourses {
     savedCourses(sort=DEFAULT_COURSE_SORT, callback) {
-        fetchWithParams(common.API.userSavedCourses, {sort: sort}, callback)
+        fetchWithParams(common.API.userSavedCourses, {sort: sort}, callback);
+    }
+
+
+    savedCoursesWithQuestions(page=1, sort=DEFAULT_COURSE_SORT, callback) {
+        fetchWithParams(common.API.userSavedCourses, {with_questions: 1, page: page, sort: sort},
+            _zipQuestions.bind(null, callback));
     }
 
     completedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
