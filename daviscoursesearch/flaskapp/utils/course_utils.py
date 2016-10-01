@@ -702,8 +702,6 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
       question['votable'] = True
       question['votes'] = 10 - idx
 
-  add_enrollment_to_course(course)
-
   latest_term_offered = latest_term_course_offered(subject, number, title)
   if (term_year, term_month) != latest_term_offered:
     latest_course = {

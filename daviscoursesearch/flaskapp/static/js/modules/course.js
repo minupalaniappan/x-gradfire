@@ -118,7 +118,7 @@ export var _init = function() {
   document.getElementsByClassName("course-advice")[0]);
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
-  //ReactDOM.render(<profnote.profNote />, document.getElementById('course-prof-note'));
+  ReactDOM.render(<profnote.profNote />, document.getElementById('course-prof-note'));
 
   if (window.COURSE['grades'].length && window.USER_META) {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];

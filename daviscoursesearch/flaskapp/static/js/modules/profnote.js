@@ -1,7 +1,9 @@
 import * as common from 'common'
 
-import '../../../../../node_modules/draft-js/dist/Draft'
+import {Draft} from '../lib/Draft'
 
+
+const {Editor,EditorState} = Draft
 export var profNote = React.createClass({
 	getInitialState: function () {
 		return ({

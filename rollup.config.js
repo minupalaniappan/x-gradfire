@@ -20,6 +20,7 @@ export default {
     babelrc: false,
     presets: ['react', 'es2015-rollup', "stage-0"],
     exclude: 'node_modules/**',
+
   }, "transform-object-rest-spread"), includePaths(includePathOptions)],
   dest: route + 'compiled.js'
 };
