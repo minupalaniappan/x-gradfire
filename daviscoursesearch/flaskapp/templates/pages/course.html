@@ -98,7 +98,7 @@
         <div class="related-courses">
             <ul class="related-course-list">
                 {% for related in course['related'] %}
-                    <li><a href="{{ related['url'] }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
+                    <li><a href="{{ related['url'] }}" class="{{ 'related-completed-course' if related['user_completed_course'] else '' }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
                 {% endfor %}
             </ul>
         </div>

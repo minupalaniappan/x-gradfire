@@ -1,7 +1,7 @@
 from collections import OrderedDict
 from .db_utils import conn as db_conn
 from . import utils
-from ..models.models import CourseQuery, FilterConditions
+from ..models.models import CourseQuery, FilterConditions, completed_courses_join_tuple
 from ...common import constants as const
 from ...common import config
 from ...common import logging
@@ -581,7 +581,7 @@ def add_enrollment_to_course(course):
     course['historical_enrollment'] = {}
     course['live_enrollment'] = reduce_enrollment_samples_to_day(course['live_enrollment'])
 
-def similar_classes_by_subject_and_number(term_year, term_month, subject, number):
+def similar_classes_by_subject_and_number(term_year, term_month, subject, number, user_id=None):
   """
   Looks up classes offered in the same term as the provided class
   that share a subject and are lower/upper divs in the same class.
@@ -600,12 +600,22 @@ def similar_classes_by_subject_and_number(term_year, term_month, subject, number
   else:
     query = query.merge(FilterConditions.upper_division(1))
   add_enrollment_aggregates(query)
+
+  if user_id:
+    query.fields += (cur.mogrify("""(EXISTS (SELECT 1 FROM students_completed_courses scc
+      JOIN courses courses_scc ON courses_scc.id = scc.course_id
+      WHERE scc.student_id = %s
+      AND courses_scc.subject = courses.subject
+      AND courses_scc.number = courses.number)) user_completed_course""", (user_id,)).decode('utf-8'),)
+
+  # Primary sort: has completed
+  # Secondary sort: enrollment
   return sorted(course_query(*query.sql_and_values(), omit_sections=True, sort=True),
-    key=lambda course: course['total_max_enrollment'],
+    key=lambda course: (not course.get('user_completed_course', False), course['total_max_enrollment']),
     reverse=True)
 
 @utils.redis_lru()
-def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False):
+def get_course_detail(term_year, term_month, subject, number, title=None, mock_questions=False, user_id=None):
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
     ('courses.subject = %s', subject),
@@ -637,7 +647,11 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   for grade in course['grades']:
     grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])
-  course['related'] = similar_classes_by_subject_and_number(course['term_year'], course['term_month'], course['subject'], course['number'])
+  course['related'] = similar_classes_by_subject_and_number(course['term_year'],
+    course['term_month'],
+    course['subject'],
+    course['number'],
+    user_id=user_id)
   if mock_questions:
     course['questions'] = [
       {'asker': 'Discourse',

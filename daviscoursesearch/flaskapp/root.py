@@ -445,7 +445,13 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
 
     context = template_context(term_year=term_year, term_month=term_month)
     context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
-    course_detail = get_course_detail(term_year, term_month, subject.upper(), number.upper(), title=title, mock_questions=request.args.get('mock_q', False))
+    course_detail = get_course_detail(term_year,
+        term_month,
+        subject.upper(),
+        number.upper(),
+        title=title,
+        mock_questions=request.args.get('mock_q', False),
+        user_id=session.get('user_id'))
     if not course_detail.get('questions'):
         course_detail['questions'] = questions_and_answers_for_course(course_detail['subject'], course_detail['number'], session.get('user_id'))
 

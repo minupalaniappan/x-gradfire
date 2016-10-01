@@ -775,9 +775,7 @@ def credited_courses_for_user(user_id): # TODO find occurances and change to exp
   return cur.fetchall()
 
 def completed_courses_and_urls(user_id, transfer_courses=True):
-  query = CourseQuery(joins=(('JOIN', """students_completed_courses scc ON
-  scc.course_id = courses.id
-  AND scc.student_id = %s""", (user_id, )),))
+  query = CourseQuery(joins=completed_courses_join_tuple(user_id, 'JOIN'))
   add_enrollment_aggregates(query)
   sections = course_query(*query.sql_and_values(), omit_sections=True)
   return sections

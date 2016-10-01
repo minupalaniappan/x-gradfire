@@ -181,6 +181,17 @@ class CourseQuery(object):
 
     return (query, values)
 
+def completed_courses_join_tuple(user_id, join_type):
+  """
+  Tuple for CourseQuery 'joins' field that will.
+  Parameters:
+    user_id (int): User id
+    join_type (str): JOIN/INNER JOIN/LEFT JOIN/WEIRD POSTGRES JOIN
+  """
+  return ((join_type, """students_completed_courses scc ON
+    scc.course_id = courses.id
+    AND scc.student_id = %s""", (user_id, )),)
+
 class FilterConditions(object):
     @classmethod
     def ge_areas(cls, ge_areas):
