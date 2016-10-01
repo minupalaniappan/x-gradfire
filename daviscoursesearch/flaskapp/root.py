@@ -583,6 +583,11 @@ def apiDelAnswer():
 def apiSaveQuestion():
     return service.api.saveQuestion(session.get('user_id'), request.form['question_id'])
 
+@app.route('/api/unsave_question', methods=['POST'])
+@auth_required
+def apiUnsaveQuestion():
+    return service.api.unsaveQuestion(session.get('user_id'), request.form['question_id'])
+
 @app.route('/api/add_question', methods=['POST'])
 @auth_required
 def add_question():

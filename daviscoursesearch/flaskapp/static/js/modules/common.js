@@ -46,6 +46,7 @@ export var API = {
       delQuestion: '/api/del_question',
       delAnswer: '/api/del_answer',
       saveQuestion: '/api/save_question',
+      unsaveQuestion: '/api/unsave_question',
       upvote: '/api/qa_upvote',
       autoComplete: '/api/autocomplete',
       userRelevantAnswers: '/api/user/relevant_answers',
@@ -170,6 +171,14 @@ export function saveQuestion(question_id) {
       form_data.append('user_id', window.USER_META['id']);
       postFormData(API.saveQuestion, form_data);
     }
+
+export function unsaveQuestion(question_id) {
+      var form_data = new FormData();
+      form_data.append('question_id', question_id);
+      form_data.append('user_id', window.USER_META['id']);
+      postFormData(API.unsaveQuestion, form_data);
+}
+
 export function addAnswer(answer, question_id, callback) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
@@ -337,11 +346,13 @@ export var Question = React.createClass ({
     }, delAnswer(id));
   },
   saveCurrentQuestion: function (id) {
-    this.setState({
-      isSaved: true
-    }, (id) => {
+    if(this.state.isSaved) {
+      unsaveQuestion(this.props.id)
+      this.setState({isSaved: false})
+    } else {
       saveQuestion(this.props.id);
-    })
+      this.setState({isSaved: true})
+    }
   },
   voteAnswer: function (id) {
     var currentdata = this.state.answerdata;

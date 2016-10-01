@@ -284,6 +284,11 @@ def saveQuestion(user_id, question_id):
     cur.execute("INSERT INTO users_saved_questions (user_id, question_id) VALUES (%s, %s)",
         (user_id, question_id))
 
+def unsaveQuestion(user_id, question_id):
+    cur = db_conn.cursor()
+    cur.execute("DELETE FROM users_saved_questions WHERE user_id = %s AND question_id = %s",
+        (user_id, question_id))
+
 def deleteQuestion(user_id, question_id):
     cur = db_conn.cursor()
     try:

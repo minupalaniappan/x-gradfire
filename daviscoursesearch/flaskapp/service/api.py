@@ -6,8 +6,12 @@ import json
 
 SUCCESS = json.dumps({"success": 1})
 def saveQuestion(user_id, question_id):
-  discussion_utils.saveQuestion(user_id, question_id)
-  return SUCCESS
+    discussion_utils.saveQuestion(user_id, question_id)
+    return SUCCESS
+
+def unsaveQuestion(user_id, question_id):
+    discussion_utils.unsaveQuestion(user_id, question_id)
+    return SUCCESS
 
 """
 subject code
