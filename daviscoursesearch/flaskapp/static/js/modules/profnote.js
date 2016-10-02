@@ -55,13 +55,12 @@ export var profNote = React.createClass({
 		        {label: 'Blockquote', value: 'blockquote'},
 		        {label: 'UL', value: 'unordered-list-item'},
 		        {label: 'OL', value: 'ordered-list-item'},
-		        {label: 'Code Block', value: 'code-block'},
 			]
 		})
 	},
 	getInitialState: function () {
 		return ({
-			editorState: EditorState.createEmpty()
+			editorState: EditorState.createEmpty(),
 		});
 	},
 	_onStyleClick(tooltip, isExclusive) {
@@ -85,18 +84,29 @@ export var profNote = React.createClass({
 	focus:function () {
 	},
 	render: function () {
+		var editorState = this.state.editorState;
 		let className = 'RichEditor-editor';
-		var currentStyle = this.state.editorState.getCurrentInlineStyle();
-		var contentState = this.state.editorState.getCurrentContent();
-		var blockType = this.state.editorState
+
+		var currentStyle = editorState.getCurrentInlineStyle();
+		var contentState = editorState.getCurrentContent();
+		var blockType = editorState
         .getCurrentContent()
-        .getBlockForKey(this.state.editorState.getSelection().getStartKey())
+        .getBlockForKey(editorState.getSelection().getStartKey())
         .getType()
-		if (!contentState.hasText()) {
-	        if (contentState.getBlockMap().first().getType() !== 'unstyled') {
-	          className += ' RichEditor-hidePlaceholder';
-	        }
-	    }
+
+        if (editorState.getCurrentInlineStyle().size || RichUtils.getCurrentBlockType(editorState) !== 'unstyled') {
+        	console.log("hit");
+        	className += ' RichEditor-hidePlaceholder';
+        }
+
+
+      	var contentState = editorState.getCurrentContent();
+      	if (!contentState.hasText()) {
+        	if (contentState.getBlockMap().first().getType() !== 'unstyled') {
+          		className += ' RichEditor-hidePlaceholder';
+        	}
+      	}
+      	console.log
 		return (
 			<div>
 				<div className = "tool-set">
@@ -119,7 +129,7 @@ export var profNote = React.createClass({
 		                </button>
 		            )}
 				</div>
-				<div onClick={this.focus}>
+				<div className={className} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
 							handleKeyCommand={this.handleKeyCommand}
 							onChange={this.onChange}
