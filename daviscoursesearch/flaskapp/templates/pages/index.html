@@ -7,9 +7,10 @@
 <section class="home-wrapper">
     <div class="container" style = "background-color: transparent">
         <header class="home-nav">
-            <div class="logo">
-                <a class="logo" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                    <img src="{{ url_for('static', filename = 'imgs/logo.svg') }}">
+            <div class="logo-container">
+                <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+                    <img class="logo" src="{{ url_for('static', filename = 'imgs/logo.svg') }}">
+                    <img class = "textLogo" src="{{ url_for('static', filename = 'imgs/banner.svg') }}">
                 </a>
             </div>
             <div class="home-nav-right">

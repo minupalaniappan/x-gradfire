@@ -4,6 +4,13 @@
     outline: none;
 }
 
+#course-prof-note {
+    min-height: 250px;
+    border: 1px solid $super-light-gray;
+    border-radius: 3px;
+    margin: 5px 0px 10px 0px;
+} //profnote
+
 .fa-bookmark {
     color: $green;
 }

@@ -9,11 +9,23 @@
     }
 
     .home-nav {
-        .logo {
+        .logo-container {
             display: inline-block;
-            width: 80px;
-            position: relative;
-            top: -5px;
+            a {
+                .textLogo {
+                    display: inline-block;
+                    position: relative;
+                    bottom: 38px;
+                    margin-left: 5px;
+                    width: 130px;
+                }
+                .logo {
+                    display: inline-block;
+                    width: 80px;
+                    position: relative;
+                    top: -5px;
+                }
+            }
         }
 
         .home-nav-right {
