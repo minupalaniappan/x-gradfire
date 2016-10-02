@@ -24,6 +24,8 @@
             padding: 5px 12px;
             border-radius: 3px;
             margin-right: 5px;
+            transition: color 0.25s;
+
         }
         &.b, &.strong {
             font-weight: 700;
@@ -44,6 +46,9 @@
         &.u {
             color: $navy-gray;
             text-decoration: underline;
+        }
+        &.active {
+            color: #57CBF2;
         }
     }
 } //profnote

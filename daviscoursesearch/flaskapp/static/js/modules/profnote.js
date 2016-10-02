@@ -35,7 +35,19 @@ export var profNote = React.createClass({
 	onChange: function (editorState) {
 		this.setState({editorState});
 	},
+	focus:function () {
+		this.refs.editor.focus();
+	},
 	render: function () {
+		var currentStyle = this.state.editorState.getCurrentInlineStyle();
+		var contentState = this.state.editorState.getCurrentContent();
+
+		if (!contentState.hasText()) {
+			console.log("hi");
+	        if (contentState.getBlockMap().first().getType() !== 'unstyled') {
+	          className += ' RichEditor-hidePlaceholder';
+	        }
+	    }
 		return (
 			<div>
 				<div className = "tool-set">
@@ -43,17 +55,20 @@ export var profNote = React.createClass({
 		              <button
 		              	key = {style.label}
 		              	onClick= {this._onStyleClick.bind(this, style.value, null)}
-		                className = {"editor-button " + style.label}
+		                className = {(currentStyle.has(style.value)) ? "editor-button " + style.label + " active" : "editor-button " + style.label}
 		                >
 		                {style.label}
 		                </button>
 		            )}
 				</div>
-				<Editor editorState={this.state.editorState}
-						handleKeyCommand={this.handleKeyCommand}
-						onChange={this.onChange}
-						placeholder={'Pinned professor notes for this class'}
-						spellCheck = {true}/>
+				<div onClick={this.focus}>
+					<Editor editorState={this.state.editorState}
+							handleKeyCommand={this.handleKeyCommand}
+							onChange={this.onChange}
+							placeholder={'Pinned professor notes for this class'}
+							spellCheck = {true}
+							ref = {'editor'}/>
+				</div>
 			</div>
 		);
 	}
