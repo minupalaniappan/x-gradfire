@@ -82,6 +82,7 @@ export var profNote = React.createClass({
 	focus:function () {
 	},
 	render: function () {
+		let className = 'RichEditor-editor';
 		var currentStyle = this.state.editorState.getCurrentInlineStyle();
 		var contentState = this.state.editorState.getCurrentContent();
 		var blockType = this.state.editorState

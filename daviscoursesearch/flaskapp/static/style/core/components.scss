@@ -20,12 +20,11 @@
         background-color: transparent;
         border: none;
         &.editor-button {
-            color: $navy-gray;
-            padding: 5px 12px;
-            border-radius: 3px;
-            margin-right: 5px;
+            color: $gray;
+            padding: 5px 4px;
+            margin-right: 10px;
             transition: color 0.25s;
-
+            font-size: 12px;
         }
         &.b, &.strong {
             font-weight: 700;
@@ -48,7 +47,7 @@
             text-decoration: underline;
         }
         &.active {
-            color: #57CBF2;
+            color: #63C1E0;
         }
     }
 } //profnote
