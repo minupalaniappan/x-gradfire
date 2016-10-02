@@ -5,6 +5,7 @@
   <meta charset="utf-8" />
   <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400i,700" rel="stylesheet">
   <script src="https://use.fontawesome.com/c5850589aa.js"></script>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/draft.css') ~ '?' ~ cache_buster -}}">
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/all.css') ~ '?' ~ cache_buster -}}">
   {% for style in header_styles %}
     <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='style/{}'.format(style)) ~ '?' ~ cache_buster-}}">
