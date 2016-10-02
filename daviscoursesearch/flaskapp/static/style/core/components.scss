@@ -17,10 +17,10 @@
         margin-bottom: 10px;
     }
     button {
+        background-color: transparent;
+        border: none;
         &.editor-button {
-            color: $light-gray;
-            background-color: $ultra-light-gray;
-            border: 1px solid $super-light-gray;
+            color: $navy-gray;
             padding: 5px 12px;
             border-radius: 3px;
             margin-right: 5px;

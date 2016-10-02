@@ -2,17 +2,57 @@ import * as common from 'common'
 
 import {Draft} from '../lib/Draft'
 
+export const colorStyleMap = {
+    headerOne: {
+      fontWeight: '700',
+      fontSize: '30px',
+      color: '#333',
+    },
+    headerTwo: {
+      fontWeight: '700',
+      fontSize: '23px',
+      color: '#787878',
+    },
+    headerThree: {
+      fontWeight: '400',
+      fontSize: '19px',
+      color: '#B5B5B5',
+    },
+    headerFour: {
+      fontWeight: '400',
+      fontSize: '15px',
+      color: '#2E2E2E',
+    },
+    block: {
+      color: 'rgba(0, 0, 255, 1.0)',
+    },
+    unorderedList: {
+    	listStyleType: 'circle',
+    },
+    orderedList: {
+    	listStyleType: 'decimal',
+    },
+};
 
 const {Editor,EditorState, RichUtils, inlineTags} = Draft
 export var profNote = React.createClass({
 	getDefaultProps: function () {
 		return ({
-			tools: [
-				{label: 'b', value: 'BOLD'},
-				{label: 'code', value: 'CODE'},
-				{label: 'del', value: 'STRIKETHROUGH'},
-				{label: 'i', value: 'ITALIC'},
-				{label: 'u', value: 'UNDERLINE'}
+			inlineTools: [
+				{label: 'Bold', value: 'BOLD'},
+				{label: 'Code', value: 'CODE'},
+				{label: 'Strike', value: 'STRIKETHROUGH'},
+				{label: 'Italic', value: 'ITALIC'},
+				{label: 'Underline', value: 'UNDERLINE'},
+			],
+			exclusiveTools: [
+				{label: 'H1', value: 'headerOne'},
+		        {label: 'H2', value: 'headerTwo'},
+		        {label: 'H3', value: 'headerThree'},
+		        {label: 'H4', value: 'headerFour'},
+		        {label: 'Block', value: 'block'},
+		        {label: 'Unordered list', value: 'unorderedList'},
+		        {label: 'Ordered list', value: 'orderedList'}
 			]
 		})
 	},
@@ -21,8 +61,12 @@ export var profNote = React.createClass({
 			editorState: EditorState.createEmpty()
 		});
 	},
-	_onStyleClick(tooltip) {
-	    this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
+	_onStyleClick(tooltip, isExclusive) {
+		if (isExclusive) {
+          this.onChange(RichUtils.toggleBlockType(this.state.editorState, tooltip));
+		}
+		else
+	    	this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
 	},
 	handleKeyCommand(command) {
 		const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
@@ -36,26 +80,37 @@ export var profNote = React.createClass({
 		this.setState({editorState});
 	},
 	focus:function () {
-		this.refs.editor.focus();
 	},
 	render: function () {
 		var currentStyle = this.state.editorState.getCurrentInlineStyle();
 		var contentState = this.state.editorState.getCurrentContent();
-
+		var blockType = this.state.editorState
+        .getCurrentContent()
+        .getBlockForKey(this.state.editorState.getSelection().getStartKey())
+        .getType()
 		if (!contentState.hasText()) {
-			console.log("hi");
 	        if (contentState.getBlockMap().first().getType() !== 'unstyled') {
 	          className += ' RichEditor-hidePlaceholder';
 	        }
 	    }
+
 		return (
 			<div>
 				<div className = "tool-set">
-					{this.props.tools.map((style) =>
+					{this.props.inlineTools.map((style) =>
 		              <button
 		              	key = {style.label}
 		              	onClick= {this._onStyleClick.bind(this, style.value, null)}
 		                className = {(currentStyle.has(style.value)) ? "editor-button " + style.label + " active" : "editor-button " + style.label}
+		                >
+		                {style.label}
+		                </button>
+		            )}
+		            {this.props.exclusiveTools.map((style) =>
+		              <button
+		              	key = {style.label}
+		              	onClick= {this._onStyleClick.bind(this, style.value, true, null)}
+		                className = {(style.value === blockType) ? "editor-button " + style.label + " active" : "editor-button " + style.label}
 		                >
 		                {style.label}
 		                </button>
@@ -67,6 +122,7 @@ export var profNote = React.createClass({
 							onChange={this.onChange}
 							placeholder={'Pinned professor notes for this class'}
 							spellCheck = {true}
+							customStyleMap={colorStyleMap}
 							ref = {'editor'}/>
 				</div>
 			</div>
