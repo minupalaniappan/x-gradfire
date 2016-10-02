@@ -9,6 +9,25 @@
     border: 1px solid $super-light-gray;
     border-radius: 3px;
     margin: 5px 0px 10px 0px;
+    padding: 15px;
+    .tool-set {
+        padding-bottom: 8px;
+        border-bottom: 1px solid $super-light-gray;
+        margin-bottom: 10px;
+    }
+    button {
+        &.editor-button {
+            color: $light-gray;
+            background-color: $ultra-light-gray;
+            border: 1px solid $super-light-gray;
+            padding: 5px 12px;
+            border-radius: 3px;
+        }
+        &.bold {
+            font-weight: 700;
+            color: black;
+        }
+    }
 } //profnote
 
 .fa-bookmark {
