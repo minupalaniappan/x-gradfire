@@ -3,15 +3,26 @@ import * as common from 'common'
 import {Draft} from '../lib/Draft'
 
 
-const {Editor,EditorState, RichUtils} = Draft
+const {Editor,EditorState, RichUtils, inlineTags} = Draft
 export var profNote = React.createClass({
+	getDefaultProps: function () {
+		return ({
+			tools: [
+				{label: 'b', value: 'BOLD'},
+				{label: 'code', value: 'CODE'},
+				{label: 'del', value: 'STRIKETHROUGH'},
+				{label: 'i', value: 'ITALIC'},
+				{label: 'u', value: 'UNDERLINE'}
+			]
+		})
+	},
 	getInitialState: function () {
 		return ({
 			editorState: EditorState.createEmpty()
 		});
 	},
-	_onBoldClick() {
-	    this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, 'BOLD'));
+	_onStyleClick(tooltip) {
+	    this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
 	},
 	handleKeyCommand(command) {
 		const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
@@ -28,7 +39,15 @@ export var profNote = React.createClass({
 		return (
 			<div>
 				<div className = "tool-set">
-					<button onClick={this._onBoldClick.bind(this, null)} className = "editor-button bold">B</button>
+					{this.props.tools.map((style) =>
+		              <button
+		              	key = {style.label}
+		              	onClick= {this._onStyleClick.bind(this, style.value, null)}
+		                className = {"editor-button " + style.label}
+		                >
+		                {style.label}
+		                </button>
+		            )}
 				</div>
 				<Editor editorState={this.state.editorState}
 						handleKeyCommand={this.handleKeyCommand}
