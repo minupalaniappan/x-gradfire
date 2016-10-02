@@ -46,13 +46,16 @@ export var profNote = React.createClass({
 				{label: 'Underline', value: 'UNDERLINE'},
 			],
 			exclusiveTools: [
-				{label: 'H1', value: 'headerOne'},
-		        {label: 'H2', value: 'headerTwo'},
-		        {label: 'H3', value: 'headerThree'},
-		        {label: 'H4', value: 'headerFour'},
-		        {label: 'Block', value: 'block'},
-		        {label: 'Unordered list', value: 'unorderedList'},
-		        {label: 'Ordered list', value: 'orderedList'}
+				{label: 'H1', value: 'header-one'},
+		        {label: 'H2', value: 'header-two'},
+		        {label: 'H3', value: 'header-three'},
+		        {label: 'H4', value: 'header-four'},
+		        {label: 'H5', value: 'header-five'},
+		        {label: 'H6', value: 'header-six'},
+		        {label: 'Blockquote', value: 'blockquote'},
+		        {label: 'UL', value: 'unordered-list-item'},
+		        {label: 'OL', value: 'ordered-list-item'},
+		        {label: 'Code Block', value: 'code-block'},
 			]
 		})
 	},
@@ -94,7 +97,6 @@ export var profNote = React.createClass({
 	          className += ' RichEditor-hidePlaceholder';
 	        }
 	    }
-
 		return (
 			<div>
 				<div className = "tool-set">
@@ -130,4 +132,3 @@ export var profNote = React.createClass({
 		);
 	}
 });
-
