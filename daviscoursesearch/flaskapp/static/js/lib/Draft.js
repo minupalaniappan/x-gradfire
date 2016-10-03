@@ -7470,15 +7470,15 @@ export let Draft =
 	      case 'h1':
 	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
 	      case 'h2':
-	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-two');
 	      case 'h3':
-	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-three');
 	      case 'h4':
-	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-four');
 	      case 'h5':
-	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-five');
 	      case 'h6':
-	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-six');
 	      case 'UL':
 	      		return RichTextEditorUtil.toggleBlockType(editorState, 'unordered-list-item');
 	      case 'OL':
