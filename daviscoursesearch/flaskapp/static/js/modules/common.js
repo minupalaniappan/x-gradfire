@@ -646,7 +646,7 @@ export var PaginatedQuestions = React.createClass({
     })
   },
   renderQuestions: function () {
-    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'question'} hideSave = {this.props.hideSave}/>);
+    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'questions'} hideSave = {this.props.hideSave}/>);
   },
   render: function () {
     var questions = this.renderQuestions();
@@ -695,6 +695,72 @@ export var Dummy = React.createClass({
           <h4>{ dummy_text }</h4>
       </div>
     )
+  }
+});
+
+export var PaginatedAdvice = React.createClass({
+  propTypes: {
+    adviceApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+                        // (1) page number (int)
+                        // (2) sort type (one of 'recent', 'votes', 'answers')
+                        // (3) callback accepting the API response as an array of questions
+                        // See fetchQuestionsWithCallback for the calling code
+  },
+  delete: function () {
+    console.log("Plug in delete API");
+  },
+  fetchAdviceWithCallback: function(page, callback) {
+    this.props.adviceApiFunc(page, (advice) => {
+      var components = advice.map((perAdvice) =>
+          <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
+      );
+      callback(components)
+    })
+  },
+  renderAdvice: function () {
+    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchAdviceWithCallback} type={'advice'}/>);
+  },
+  render: function () {
+    var advice = this.renderAdvice();
+    return (
+      <div className = "table-100">
+        <section className="main-content user-qa-list main-inner-col">
+            <div className = "inner-content-slug">
+              <section className="page-header page-header-table"></section>
+              <div className="listings">
+                { advice }
+              </div>
+            </div>
+          </section>
+      </div>
+    )
+  }
+});
+
+export var Advice = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      advice: null,
+      subject: null,
+      number: null,
+      title: null,
+      deleteAdvice: (advice) => {
+        advice.setState({
+          isDeleted: true
+        }/*delQuestion(question.props.id)*/);
+      }
+    })
+  },
+  render: function () {
+    return (
+      <div className="question">
+          <div className="question-notes">
+            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
+            <span className="course-code">{this.props.title}</span>
+          </div>
+          <p>{this.props.advice}</p>
+      </div>
+    );
   }
 })
 

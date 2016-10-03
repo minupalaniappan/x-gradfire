@@ -9,7 +9,7 @@ export var InfiniteList = React.createClass({
             isInfiniteLoading: false
 		})
 	},
-    hasQuestions: function () {
+    hasData: function () {
         this.props.fetchComponentsWithCallback(1, function(elements) {
             this.setState({
                 isInfiniteLoading: false
@@ -77,12 +77,13 @@ export var InfiniteList = React.createClass({
     },
     render: function() {
         var load_text = '', no_question_container, load;
+        console.log(this.state.isAtEnd);
         if (this.state.isAtEnd)
-            load_text = 'No more questions';
+            load_text = 'No more ' + this.props.type
         else
-            load_text = 'Load more questions';
+            load_text = 'Load more ' + this.props.type;
 
-        if (!this.hasQuestions)
+        if (!this.hasData)
             no_question_container = (
                 <common.Dummy type = {'course'} />
             );
