@@ -73,12 +73,45 @@ export var profNote = React.createClass({
 	    	this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
 	},
 	handleKeyCommand(command) {
-		const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
-		if (newState) {
-	      this.onChange(newState);
-	      return 'handled';
-	    }
-    	return 'not-handled';
+		console.log(command);
+		switch (command) {
+			case 'h1':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-one'));
+				break;
+			case 'h2':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-two'));
+				break;
+			case 'h3':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-three'));
+				break;
+			case 'h4':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-four'));
+				break;
+			case 'h5':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-five'));
+				break;
+			case 'h6':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-six'));
+				break;
+			case 'UL':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'unordered-list-item'));
+				break;
+			case 'OL':
+				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'ordered-list-item'));
+				break;
+			case 'save':
+				console.log('save');
+				break;
+			default:
+				console.log(command);
+				const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
+				if (newState) {
+			      this.onChange(newState);
+			      return 'handled';
+			    }
+		    	return 'not-handled';
+				break;
+		}
 	},
 	myKeyBindingFn: function (e) {
 	  switch (e.keyCode) {
@@ -92,9 +125,12 @@ export var profNote = React.createClass({
 	  		return ('h3');
 	  		break;
 	  	case 52:
-	  		return ('h5');
+	  		return ('h4');
 	  		break;
 	  	case 53:
+	  		return ('h5');
+	  		break;
+	  	case 54:
 	  		return ('h6');
 	  		break;
 	  	case 85:
