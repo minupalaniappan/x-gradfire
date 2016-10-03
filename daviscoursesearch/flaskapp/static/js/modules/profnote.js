@@ -34,6 +34,19 @@ export const colorStyleMap = {
     },
 };
 
+export const keyCodes = {
+	49: 'h1',
+	50: 'h2',
+	51: 'h1',
+	52: 'h2',
+	53: 'h1',
+	54: 'h2',
+	85: 'h1',
+	79: 'h2',
+	83: 'save'
+}
+
+
 const {Editor,EditorState, RichUtils, inlineTags, getDefaultKeyBinding, KeyBindingUtil} = Draft
 const {hasCommandModifier} = KeyBindingUtil;
 
@@ -112,38 +125,11 @@ export var profNote = React.createClass({
 		}
 	},
 	myKeyBindingFn: function (e) {
-	  e.preventDefault();
-	  switch (e.keyCode) {
-	  	case (49 && hasCommandModifier(e)):
-	  		return ('h1');
-	  		break;
-	  	case (50 && hasCommandModifier(e)):
-	  		return ('h2');
-	  		break;
-	  	case (51 && hasCommandModifier(e)):
-	  		return ('h3');
-	  		break;
-	  	case (52 && hasCommandModifier(e)):
-	  		return ('h4');
-	  		break;
-	  	case (53 && hasCommandModifier(e)):
-	  		return ('h5');
-	  		break;
-	  	case (54 && hasCommandModifier(e)):
-	  		return ('h6');
-	  		break;
-	  	case (85 && hasCommandModifier(e)):
-	  		return ('UL');
-	  		break;
-	  	case (79 && hasCommandModifier(e)):
-	  		return ('OL');
-	  		break;
-	  	case (83 && hasCommandModifier(e)):
-	  		return ('save');
-	  		break;
-	  	default:
-	  		return (getDefaultKeyBinding(e));
-	  		break;
+	  if (hasCommandModifier(e)) {
+	  		if (keyCodes[e.keyCode])
+	  			return (keyCodes[e.keyCode]);
+	  		else
+	  			return (getDefaultKeyBinding(e));
 	  }
 	},
 	onChange: function (editorState) {
