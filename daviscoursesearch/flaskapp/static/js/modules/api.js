@@ -94,7 +94,7 @@ class ApiCourses {
 
 const DEFAULT_ADVICE_SORT = 'time'
 class ApiAdvice {
-    addAdvice(advice, subject, number, title, callback) {
+    addAdvice(advice=null, subject=window.COURSE['subject'], number=window.COURSE['number'], title=window.COURSE['title'], callback) {
         let data = {
             advice: advice,
             subject: subject,
@@ -116,7 +116,8 @@ class ApiAdvice {
         fetchWithParams(Endpoints.adviceForSavedCourses, {sort: sort}, callback)
     }
 
-    forCourse(subject, number, sort='time', callback) {
+    forCourse(sort='time', subject, number, callback) {
+        console.log(callback);
         fetchWithParams(Endpoints.adviceForCourse(subject, number), {sort: sort}, callback)
     }
 }

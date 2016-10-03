@@ -63,9 +63,15 @@ var AdviceBody = React.createClass({
       advicedata: this.props.advice
     });
   },
+  renderAdvice: function () {
+    return (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} title={'Student advice'}/>);
+  },
   render: function () {
+    var advice = this.renderAdvice();
     return (
-      <div></div>
+      <div>
+        { advice }
+      </div>
     );
   }
 })
@@ -114,7 +120,7 @@ export var _init = function() {
   var instructor = instructors[0];
   ReactDOM.render(<QuestionBody questions={ window.COURSE['questions'] } key={common.createReactRootIndex()} />,
   document.getElementsByClassName("course-questions")[0]);
-  ReactDOM.render(<AdviceBody advice={''} key={common.createReactRootIndex()} />,
+  ReactDOM.render(<AdviceBody key={common.createReactRootIndex()} />,
   document.getElementsByClassName("course-advice")[0]);
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));

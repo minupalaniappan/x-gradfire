@@ -33,9 +33,6 @@ export function _init() {
 	const unansweredByUser = <common.PaginatedQuestions
 		questionApiFunc={Questions.unansweredByUser}
 		title={'Answer questions'} hideSave={true} showBadges={true}/>
-	/*const followedCourses = <common.PaginatedQuestions
-		questionApiFunc={Courses.savedCoursesWithQuestions}
-		title={'Followed courses'} hideSave={true} showBadges={true}/>*/
 	const answersForMe = <common.PaginatedQuestions
 		questionApiFunc={Questions.relevantAnswers}
 		title={'Answers for me'} hideSave={false} showBadges={true}/>

@@ -710,6 +710,7 @@ export var PaginatedAdvice = React.createClass({
     console.log("Plug in delete API");
   },
   fetchAdviceWithCallback: function(page, callback) {
+    console.log(callback);
     this.props.adviceApiFunc(page, (advice) => {
       var components = advice.map((perAdvice) =>
           <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
