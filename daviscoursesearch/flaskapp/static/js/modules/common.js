@@ -438,9 +438,9 @@ export var Question = React.createClass ({
       voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
     if (this.state.responseBoxIsShown) {
       if (this.props.deleteAnswerAfterRespond)
-        responseBox = (<Response sendResponse={this.props.deleteAnswerAfterRespond.bind(null, this.props.id, this)} />);
+        responseBox = (<Response type = {'question'} sendResponse={this.props.deleteAnswerAfterRespond.bind(null, this.props.id, this)} />);
       else
-        responseBox = (<Response sendResponse={this.submitAnswer} />);
+        responseBox = (<Response type = {'question'} sendResponse={this.submitAnswer} />);
     }
 
     if (!this.state.isDeleted)
@@ -579,6 +579,13 @@ export var RelatedQuestion = React.createClass({
 
 
 export var Response = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      sendResponse: function () {
+        console.log('Advice sent!');
+      }
+    });
+  },
   getInitialState: function () {
     return ({
       response: '',
@@ -600,13 +607,20 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
-      <div className="question-reply">
+      <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
             <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
-            <div className="reply-actions">
+            {
+              (this.props.type === 'question') ?
+              (<div className="reply-actions">
               <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
-            </div>
+              </div>)
+              :
+              (<div className="advice-reply-actions">
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
+              </div>)
+            }
           </form>
       </div>
     )
@@ -763,6 +777,40 @@ export var Advice = React.createClass({
       </div>
     );
   }
-})
+});
+
+export var ResponseAdvice = React.createClass({
+  getInitialState: function () {
+    return ({
+      response: '',
+      wordcount: 500
+    })
+  },
+  setResponse: function (e) {
+    this.setState({
+      wordcount: 500 - e.target.value.replace(/ /g,"").length
+    });
+    if (e.target.value) {
+      this.setState({
+        response: e.target.value,
+      });
+    }
+  },
+  render: function () {
+    var wc = this.state.wordcount;
+    var wcClass = update.determineWordCountClass(this.state.wordcount);
+    return (
+      <div className="question-reply">
+          <form>
+            <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
+            <div className="reply-actions">
+              <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
+              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
+            </div>
+          </form>
+      </div>
+    )
+  }
+});
 
 loadSassVariables();

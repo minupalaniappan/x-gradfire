@@ -39,7 +39,7 @@ var QuestionPrompt = React.createClass({
   render: function () {
     var questionResponseBox, askAQuestion;
     if (this.state.isShown)
-      questionResponseBox = (<common.Response key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
+      questionResponseBox = (<common.Response type={'question'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     if (!window.USER_META)
       askAQuestion = (<a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>);
     else
@@ -60,7 +60,7 @@ var QuestionPrompt = React.createClass({
 var AdviceBody = React.createClass({
   getInitialState: function () {
     return ({
-      advicedata: this.props.advice
+      advicedata: this.props.advice,
     });
   },
   renderAdvice: function () {
@@ -68,8 +68,10 @@ var AdviceBody = React.createClass({
   },
   render: function () {
     var advice = this.renderAdvice();
+    var responseBox = (<common.Response type={'advice'}/>);
     return (
       <div>
+        {responseBox}
         { advice }
       </div>
     );
