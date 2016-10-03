@@ -4,6 +4,11 @@
     outline: none;
 }
 
+.profNoteToStudent {
+    padding: 15px;
+    background-color: $ultra-light-gray;
+}
+
 #course-prof-note {
     min-height: 250px;
     border: 1px solid $super-light-gray;

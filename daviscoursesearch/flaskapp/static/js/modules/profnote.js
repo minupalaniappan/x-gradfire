@@ -136,7 +136,6 @@ export var profNote = React.createClass({
         	className += ' RichEditor-hidePlaceholder';
         }
 
-
       	var contentState = editorState.getCurrentContent();
 
       	if (!contentState.hasText()) {
@@ -188,3 +187,18 @@ export var profNote = React.createClass({
 		);
 	}
 });
+
+export var profNoteToStudent = React.createClass({
+	getInitialState: function () {
+		return ({
+
+		});
+	},
+	render: function () {
+		return (
+			<div className = "profNoteToStudent">
+				<p>Fetch markdown for API here</p>
+			</div>
+		)
+	}
+})
