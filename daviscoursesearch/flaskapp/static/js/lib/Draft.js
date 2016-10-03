@@ -7467,6 +7467,24 @@ export let Draft =
 	        return RichTextEditorUtil.toggleInlineStyle(editorState, 'UNDERLINE');
 	      case 'code':
 	        return RichTextEditorUtil.toggleCode(editorState);
+	      case 'h1':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'h2':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'h3':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'h4':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'h5':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'h6':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'header-one');
+	      case 'UL':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'unordered-list-item');
+	      case 'OL':
+	      		return RichTextEditorUtil.toggleBlockType(editorState, 'ordered-list-item');
+	      case 'save':
+	      		return ({});
 	      case 'backspace':
 	      case 'backspace-word':
 	      case 'backspace-to-start-of-line':

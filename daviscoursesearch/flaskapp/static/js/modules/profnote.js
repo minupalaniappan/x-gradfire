@@ -37,12 +37,12 @@ export const colorStyleMap = {
 export const keyCodes = {
 	49: 'h1',
 	50: 'h2',
-	51: 'h1',
-	52: 'h2',
-	53: 'h1',
-	54: 'h2',
-	85: 'h1',
-	79: 'h2',
+	51: 'h3',
+	52: 'h4',
+	53: 'h5',
+	54: 'h6',
+	85: 'ol',
+	79: 'ul',
 	83: 'save'
 }
 
@@ -86,51 +86,21 @@ export var profNote = React.createClass({
 	    	this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
 	},
 	handleKeyCommand(command) {
-		switch (command) {
-			case 'h1':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-one'));
-				break;
-			case 'h2':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-two'));
-				break;
-			case 'h3':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-three'));
-				break;
-			case 'h4':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-four'));
-				break;
-			case 'h5':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-five'));
-				break;
-			case 'h6':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-six'));
-				break;
-			case 'UL':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'unordered-list-item'));
-				break;
-			case 'OL':
-				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'ordered-list-item'));
-				break;
-			case 'save':
-				console.log('save');
-				break;
-			default:
-				const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
-				if (newState) {
-			      this.onChange(newState);
-			      return 'handled';
-			    }
-		    	return 'not-handled';
-				break;
-		}
+		const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
+		if (newState) {
+	      this.onChange(newState);
+	      return 'handled';
+	    }
+    	return 'not-handled';
 	},
 	myKeyBindingFn: function (e) {
 	  if (hasCommandModifier(e)) {
 	  		if (keyCodes[e.keyCode])
 	  			return (keyCodes[e.keyCode]);
-	  		else
-	  			return (getDefaultKeyBinding(e));
+	  		return (getDefaultKeyBinding(e));
 	  }
+	  return (getDefaultKeyBinding(e));
+
 	},
 	onChange: function (editorState) {
 		this.setState({editorState});
@@ -140,7 +110,6 @@ export var profNote = React.createClass({
 	render: function () {
 		var editorState = this.state.editorState;
 		let className = 'RichEditor-editor';
-
 		var currentStyle = editorState.getCurrentInlineStyle();
 		var contentState = editorState.getCurrentContent();
 		var blockType = editorState
@@ -149,18 +118,18 @@ export var profNote = React.createClass({
         .getType()
 
         if (editorState.getCurrentInlineStyle().size || RichUtils.getCurrentBlockType(editorState) !== 'unstyled') {
-        	console.log("hit");
         	className += ' RichEditor-hidePlaceholder';
         }
 
 
       	var contentState = editorState.getCurrentContent();
+
+      	//contentState.getPlainText()
       	if (!contentState.hasText()) {
         	if (contentState.getBlockMap().first().getType() !== 'unstyled') {
           		className += ' RichEditor-hidePlaceholder';
         	}
       	}
-      	console.log
 		return (
 			<div>
 				<div className = "tool-set">
