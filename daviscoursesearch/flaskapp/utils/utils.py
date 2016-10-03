@@ -11,6 +11,9 @@ import re
 import time
 import pickle
 
+def _subjectNumberPairsForCourses(courses):
+ return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
+
 class SchemaEncoder(json.JSONEncoder):
     """Encoder for converting Model objects into JSON."""
 

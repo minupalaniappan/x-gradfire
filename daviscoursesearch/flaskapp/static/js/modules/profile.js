@@ -1,7 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as mycourses from 'mycourses'
-import { Questions, Courses } from 'api'
+import { Questions, Courses, Advice} from 'api'
 
 
 function selectTabToDisplay () {

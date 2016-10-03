@@ -1,6 +1,7 @@
 from . import notif_utils as notif
 from .db_utils import conn as db_conn
 from .student_utils import is_user_verified
+from .utils import _subjectNumberPairsForCourses
 import html
 import json
 import psycopg2
@@ -82,9 +83,6 @@ def questions_from_completed_courses(courses, user_id):
         questions += questions_and_answers_for_course(course['subject'], course['number'], user_id)
 
     return questions
-
-def _subjectNumberPairsForCourses(courses):
- return ['{0} {1}'.format(course['subject'], course['number']) for course in courses]
 
 def fetchQuestionsWithAnswers(questions):
     questionsWithAnswers = []

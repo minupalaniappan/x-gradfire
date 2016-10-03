@@ -1,0 +1,65 @@
+from .db_utils import conn
+from .discussion_utils import escape_user_content
+from . import utils
+def addAdvice(user_id, subject, number, title, advice):
+    cur = conn.cursor()
+    cur.execute("""INSERT INTO course_advice (user_id, subject, number, title, advice)
+        VALUES (%s, %s, %s, %s, %s)
+        RETURNING id""", (user_id, subject, number, title, advice))
+    return cur.fetchone()[0]
+
+def deleteAdvice(user_id, advice_id):
+    cur = conn.cursor()
+    cur.execute("DELETE FROM course_advice WHERE user_id = %s AND advice_id = %s",
+        (user_id, advice_id))
+
+def saveAdvice(user_id, advice_id):
+    cur = conn.cursor()
+    cur.execute("INSERT INTO users_saved_advice (user_id, advice_id)", (user_id, advice_id))
+
+def adviceForCourse(user_id, subject, number, title, sort='recent', limit='ALL', offset=0):
+    return _adviceQueryForUserId(user_id,
+        ('subject = %s AND number = %s AND title = %s', subject, number, title),
+        sort='recent',
+        limit=limit,
+        offset=offset)
+
+def advice_for_courses(user_id, courses, sort='recent', limit='ALL', offset=0):
+    # TODO add title as another dimension here to allow PE courses...
+
+    subjectNumberPairs = utils._subjectNumberPairsForCourses(courses)
+    print(subjectNumberPairs)
+    return _adviceQueryForUserId(user_id,
+        ("(a.subject || ' ' || a.number) = ANY(%s)", subjectNumberPairs),
+        sort=sort,
+        limit=limit,
+        offset=offset)
+
+def advice_given_by_user(user_id, sort='recent', limit='ALL', offset=0):
+    return _adviceQueryForUserId(user_id,
+        ('user_id = %s', user_id),
+        sort=sort,
+        limit=limit,
+        offset=offset)
+
+def _urlForAdvice(advice):
+    pass
+
+def _adviceQueryForUserId(user_id, whereConditions='true', sort='recent', limit='ALL', offset=0):
+    try:
+        filterSql = whereConditions[0]
+        values = whereConditions[1:]
+    except ValueError:
+        filter_sql = whereConditions
+        values = []
+
+    query = """
+        SELECT row_to_json(a) advice FROM course_advice a
+        WHERE {}
+        LIMIT {}
+        OFFSET {}
+        """.format(filterSql, limit, offset)
+    print(query, values)
+    cur = conn.cursor()
+    cur.execute(query, values)
+    return [row[0] for row in cur.fetchall()]

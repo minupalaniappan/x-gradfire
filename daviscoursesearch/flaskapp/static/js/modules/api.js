@@ -1,11 +1,32 @@
 import * as common from 'common';
 import "../../../../../node_modules/whatwg-fetch/fetch";
 
+const Endpoints = {
+    addAdvice: '/api/add_advice',
+    adviceForCourse: (subject, number) => `/api/course/${subject}/${number}/advice`,
+    adviceForSavedCourses: '/api/user/courses/saved/advice',
+    adviceGivenByUser: '/api/user/advice'
+}
+
 const fetchWithParams = function(baseUrl, params, callback) {
     fetch(baseUrl + '?' + $.param(params), {credentials: 'same-origin'})
         .then(
             (resp) => resp.text().then(
                 (text) => callback(JSON.parse(text))
+            )
+        )
+}
+
+const postWithData = function(baseUrl, data, callback) {
+    let formData = new FormData();
+    for(key in data) {
+        formData.append(key, data[key])
+    }
+
+    fetch(baseUrl, {method: 'POST', body: formData, credentials: 'same-origin'})
+        .then(
+            (resp) => resp.json().then(
+                (json) => callback(json)
             )
         )
 }
@@ -73,9 +94,32 @@ class ApiCourses {
 
 const DEFAULT_ADVICE_SORT = 'time'
 class ApiAdvice {
-    userSavedAdvice(sort='time', callback) {
+    addAdvice(advice, subject, number, title, callback) {
+        let data = {
+            advice: advice,
+            subject: subject,
+            number: number,
+            title: title
+        }
+        postWithData(Endpoints.addAdvice, data, callback)
+    }
+
+    saved(sort='time', callback) {
         fetchWithParams(common.API.userSavedAdvice, {sort: sort}, callback)
+    }
+
+    givenByUser(sort='time', callback) {
+        fetchWithParams(Endpoints.adviceGivenByUser, {sort: sort}, callback)
+    }
+
+    forSavedCourses(sort='time', callback) {
+        fetchWithParams(Endpoints.adviceForSavedCourses, {sort: sort}, callback)
+    }
+
+    forCourse(subject, number, sort='time', callback) {
+        fetchWithParams(Endpoints.adviceForCourse(subject, number), {sort: sort}, callback)
     }
 }
 export let Questions = new ApiQuestions();
 export let Courses = new ApiCourses();
+export let Advice = new ApiAdvice();
