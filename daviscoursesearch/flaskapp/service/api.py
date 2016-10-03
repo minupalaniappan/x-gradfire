@@ -1,4 +1,5 @@
-from ..utils import discussion_utils, search_utils, student_utils, utils, course_utils
+from ..utils import discussion_utils, search_utils, student_utils, course_utils
+from .. import utils
 from ...common import tokenizer, constants
 from flask import url_for, session
 from itertools import product, chain
@@ -13,6 +14,30 @@ def unsaveQuestion(user_id, question_id):
     discussion_utils.unsaveQuestion(user_id, question_id)
     return SUCCESS
 
+def addAdvice(user_id, subject, number, title, advice):
+    utils.advice.addAdvice(user_id, subject, number, title, advice)
+    return SUCCESS
+
+ADVICE_PER_PAGE=10
+def advice_saved_by_user(user_id):
+    pass
+
+def adviceForCourse(user_id, subject, number, page=1):
+    advice = utils.advice.advice_for_courses(user_id, [{'subject': subject, 'number': number}],
+        limit=QUESTIONS_PER_PAGE, offset=(page - 1) * ADVICE_PER_PAGE)
+
+    return json.dumps(advice,
+        cls=utils.SchemaEncoder)
+
+def adviceGivenByUser(user_id, page=1):
+    advice = utils.advice.advice_given_by_user(user_id, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * ADVICE_PER_PAGE)
+    return json.dumps(advice, cls=utils.SchemaEncoder)
+
+def adviceForSavedCourses(user_id, page=1):
+    saved_courses = student_utils.added_courses_for_student(user_id)
+    advice = utils.advice.advice_for_courses(user_id, saved_courses,
+        limit=QUESTIONS_PER_PAGE, offset=(page - 1) * ADVICE_PER_PAGE)
+    return json.dumps(advice, cls=utils.SchemaEncoder)
 """
 subject code
 subjects
@@ -73,7 +98,7 @@ def autocompleteCourse(query):
 QUESTIONS_PER_PAGE = 10
 def questionsForCourse(subject, number, user_id, page=1):
     return json.dumps(discussion_utils.questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id,
-        limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE), cls=utils.SchemaEncoder)
+        limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE), cls=utils.utils.SchemaEncoder)
 
 def recentQuestionsForUser(user_id, sort='recent', page=1):
     """
@@ -85,7 +110,7 @@ def recentQuestionsForUser(user_id, sort='recent', page=1):
     questions = discussion_utils.questions_and_answers_for_courses(completed_courses, user_id,
         sort=sort, limit=QUESTIONS_PER_PAGE, offset=(page - 1) * QUESTIONS_PER_PAGE)
     unansweredQuestions = [question for question in questions if not question['userAnswered'] and not question['is_owner']]
-    return json.dumps(unansweredQuestions, cls=utils.SchemaEncoder)
+    return json.dumps(unansweredQuestions, cls=utils.utils.SchemaEncoder)
 
 questionSortsByType = {
     'recent': lambda q: q['timestamp'],
@@ -108,4 +133,4 @@ def relevantAnswersForUser(user_id, sort='recent', page=1):
     allQuestions = sorted(questionsAskedByUser + savedQuestions,
         key=questionSortsByType.get(sort, questionSortsByType[DEFAULT_QUESTION_SORT]))
 
-    return json.dumps(allQuestions, cls=utils.SchemaEncoder)
+    return json.dumps(allQuestions, cls=utils.utils.SchemaEncoder)

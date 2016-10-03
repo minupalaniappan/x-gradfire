@@ -560,11 +560,14 @@ def apiAutocomplete():
 
     return service.api.autocompleteCourse(query)
 
-@app.route('/api/courses/<subject>/<number>/questions')
+@app.route('/api/course/<subject>/<number>/questions')
 def apiCourseQuestions(subject, number):
     return service.api.questionsForCourse(subject, number, session.get('user_id'), page=int(request.args.get('page', 1)))
 
-@app.route('/api/del_question', methods=['POST'])
+@app.route('/api/course/<subject>/<number>/advice')
+def api_course_advice(subject, number):
+    return service.api.adviceForCourse(session.get('user_id'), subject, number, page=int(request.args.get('page', 1)))
+
 @auth_required
 def apiDelQuestion():
     user_meta = user_meta_by_id(session.get('user_id'))
@@ -628,6 +631,17 @@ def add_course():
 
     return '1'
 
+@app.route('/api/add_advice', methods=['POST'])
+@auth_required
+def addAdvice():
+    user_id = session['user_id']
+
+    return service.api.addAdvice(session['user_id'],
+            request.form['subject'],
+            request.form['number'],
+            request.form['title'],
+            request.form['advice'])
+
 @app.route('/api/qa_upvote', methods=['POST'])
 @auth_required
 def qa_vote():
@@ -689,6 +703,11 @@ def user_saved_courses():
 
     return json.dumps(saved_courses, cls=utils.SchemaEncoder)
 
+@app.route('/api/user/courses/saved/advice')
+@auth_required
+def user_saved_courses_advice():
+    return service.api.adviceForSavedCourses(session.get('user_id'))
+
 @app.route('/api/user/courses/completed')
 @auth_required
 def user_completed_courses():
@@ -723,7 +742,12 @@ def user_answers():
 @app.route('/api/user/advice')
 @auth_required
 def user_advice():
-    return json.dumps([{'id': 1, 'advice': " Don't take this class"}])
+    return service.api.adviceGivenByUser(session['user_id'])
+
+@app.route('/api/user/saved_advice')
+@auth_required
+def user_saved_advice():
+    return service.api.advice_saved_by_user(session['user_id'])
 
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
