@@ -57,7 +57,7 @@ export var API = {
       userCompletedCourses: '/api/user/courses/completed',
       userQuestions: '/api/user/questions',
       userAnswers: '/api/user/answers',
-      courseQuestions: (subject, number) => `/api/courses/${subject}/${number}/questions`
+      courseQuestions: (subject, number) => `/api/course/${subject}/${number}/questions`
     }
 export function loadSassVariables() {
       if(sassVariables) {
