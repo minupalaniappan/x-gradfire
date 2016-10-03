@@ -73,7 +73,6 @@ export var profNote = React.createClass({
 	    	this.onChange(RichUtils.toggleInlineStyle(this.state.editorState, tooltip));
 	},
 	handleKeyCommand(command) {
-		console.log(command);
 		switch (command) {
 			case 'h1':
 				this.onChange(RichUtils.toggleBlockType(this.state.editorState, 'header-one'));
@@ -103,7 +102,6 @@ export var profNote = React.createClass({
 				console.log('save');
 				break;
 			default:
-				console.log(command);
 				const newState = RichUtils.handleKeyCommand(this.state.editorState, command);
 				if (newState) {
 			      this.onChange(newState);
@@ -114,36 +112,37 @@ export var profNote = React.createClass({
 		}
 	},
 	myKeyBindingFn: function (e) {
+	  e.preventDefault();
 	  switch (e.keyCode) {
-	  	case 49:
+	  	case (49 && hasCommandModifier(e)):
 	  		return ('h1');
 	  		break;
-	  	case 50:
+	  	case (50 && hasCommandModifier(e)):
 	  		return ('h2');
 	  		break;
-	  	case 51:
+	  	case (51 && hasCommandModifier(e)):
 	  		return ('h3');
 	  		break;
-	  	case 52:
+	  	case (52 && hasCommandModifier(e)):
 	  		return ('h4');
 	  		break;
-	  	case 53:
+	  	case (53 && hasCommandModifier(e)):
 	  		return ('h5');
 	  		break;
-	  	case 54:
+	  	case (54 && hasCommandModifier(e)):
 	  		return ('h6');
 	  		break;
-	  	case 85:
+	  	case (85 && hasCommandModifier(e)):
 	  		return ('UL');
 	  		break;
-	  	case 79:
+	  	case (79 && hasCommandModifier(e)):
 	  		return ('OL');
 	  		break;
-	  	case 83:
+	  	case (83 && hasCommandModifier(e)):
 	  		return ('save');
 	  		break;
 	  	default:
-	  		getDefaultKeyBinding(e);
+	  		return (getDefaultKeyBinding(e));
 	  		break;
 	  }
 	},
