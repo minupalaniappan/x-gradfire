@@ -19,6 +19,25 @@
     button {
         background-color: transparent;
         border: none;
+        &.readOnly, &.readOnlyActive {
+            float: relative;
+            left: 25px;
+        }
+        &.readOnly {
+            padding: 4px 6px;
+            color: white;
+            background-color: $green;
+            border-radius: 3px;
+            border: 2px solid $green;
+        }
+        &.readOnlyActive{
+            padding: 4px 6px;
+            color: $green;
+            background-color: white;
+            border: 2px solid $green;
+            transition: background-color 0.25s;
+            border-radius: 3px;
+        }
         &.editor-button {
             color: $gray;
             padding: 5px 4px;
@@ -48,6 +67,12 @@
         }
         &.active {
             color: #63C1E0;
+        }
+        &.inactive {
+            color: $light-gray;
+            font-size: 12px;
+            padding: 5px 4px;
+            margin-right: 10px;
         }
     }
 } //profnote

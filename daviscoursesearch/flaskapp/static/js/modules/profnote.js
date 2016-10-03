@@ -76,6 +76,7 @@ export var profNote = React.createClass({
 	getInitialState: function () {
 		return ({
 			editorState: EditorState.createEmpty(),
+			readOnly: false
 		});
 	},
 	_onStyleClick(tooltip, isExclusive) {
@@ -93,10 +94,24 @@ export var profNote = React.createClass({
 	    }
     	return 'not-handled';
 	},
+	_swapReadOnly: function () {
+		this.setState({
+			readOnly: !this.state.readOnly
+		});
+	},
 	myKeyBindingFn: function (e) {
 	  if (hasCommandModifier(e)) {
-	  		if (keyCodes[e.keyCode])
-	  			return (keyCodes[e.keyCode]);
+	  		if (keyCodes[e.keyCode]) {
+	  			if (keyCodes[e.keyCode] === 'save') {
+	  				//var plainText = editorState.getCurrentContent().getPlainText();
+	  				e.preventDefault();
+	  				this.setState({
+	  					readOnly: !this.state.readOnly
+	  				})
+	  			}
+	  			else
+	  				return (keyCodes[e.keyCode]);
+	  		}
 	  		return (getDefaultKeyBinding(e));
 	  }
 	  return (getDefaultKeyBinding(e));
@@ -124,7 +139,6 @@ export var profNote = React.createClass({
 
       	var contentState = editorState.getCurrentContent();
 
-      	//contentState.getPlainText()
       	if (!contentState.hasText()) {
         	if (contentState.getBlockMap().first().getType() !== 'unstyled') {
           		className += ' RichEditor-hidePlaceholder';
@@ -133,11 +147,12 @@ export var profNote = React.createClass({
 		return (
 			<div>
 				<div className = "tool-set">
+
 					{this.props.inlineTools.map((style) =>
 		              <button
 		              	key = {style.label}
-		              	onClick= {this._onStyleClick.bind(this, style.value, null)}
-		                className = {(currentStyle.has(style.value)) ? "editor-button " + style.label + " active" : "editor-button " + style.label}
+		              	onClick= {(!this.state.readOnly) ? this._onStyleClick.bind(this, style.value, null) : null}
+		                className = {(currentStyle.has(style.value)) ? "editor-button " + style.label + " active" : (this.state.readOnly) ? "inactive" : "editor-button " + style.label}
 		                >
 		                {style.label}
 		                </button>
@@ -145,12 +160,18 @@ export var profNote = React.createClass({
 		            {this.props.exclusiveTools.map((style) =>
 		              <button
 		              	key = {style.label}
-		              	onClick= {this._onStyleClick.bind(this, style.value, true, null)}
-		                className = {(style.value === blockType) ? "editor-button " + style.label + " active" : "editor-button " + style.label}
+		              	onClick= {(!this.state.readOnly) ? this._onStyleClick.bind(this, style.value, true, null) : null}
+		                className = {(style.value === blockType) ? "editor-button " + style.label + " active" : (this.state.readOnly) ? "inactive" : "editor-button " + style.label}
 		                >
 		                {style.label}
 		                </button>
 		            )}
+		            <button
+		              	onClick= {this._swapReadOnly.bind(this, null)}
+		                className = {(this.state.readOnly) ? "readOnlyActive":"readOnly"}
+		                >
+	                {(this.state.readOnly) ? "Edit":"Save"}
+	                </button>
 				</div>
 				<div className={className} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
@@ -160,6 +181,7 @@ export var profNote = React.createClass({
 							placeholder={'Pinned professor notes for this class'}
 							spellCheck = {true}
 							customStyleMap={colorStyleMap}
+							readOnly={this.state.readOnly}
 							ref = {'editor'}/>
 				</div>
 			</div>

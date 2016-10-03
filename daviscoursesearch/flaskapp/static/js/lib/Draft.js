@@ -7483,8 +7483,6 @@ export let Draft =
 	      		return RichTextEditorUtil.toggleBlockType(editorState, 'unordered-list-item');
 	      case 'OL':
 	      		return RichTextEditorUtil.toggleBlockType(editorState, 'ordered-list-item');
-	      case 'save':
-	      		return ({});
 	      case 'backspace':
 	      case 'backspace-word':
 	      case 'backspace-to-start-of-line':
