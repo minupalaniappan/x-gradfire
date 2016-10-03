@@ -34,7 +34,9 @@ export const colorStyleMap = {
     },
 };
 
-const {Editor,EditorState, RichUtils, inlineTags} = Draft
+const {Editor,EditorState, RichUtils, inlineTags, getDefaultKeyBinding, KeyBindingUtil} = Draft
+const {hasCommandModifier} = KeyBindingUtil;
+
 export var profNote = React.createClass({
 	getDefaultProps: function () {
 		return ({
@@ -77,6 +79,37 @@ export var profNote = React.createClass({
 	      return 'handled';
 	    }
     	return 'not-handled';
+	},
+	myKeyBindingFn: function (e) {
+	  switch (e.keyCode) {
+	  	case 49:
+	  		return ('h1');
+	  		break;
+	  	case 50:
+	  		return ('h2');
+	  		break;
+	  	case 51:
+	  		return ('h3');
+	  		break;
+	  	case 52:
+	  		return ('h5');
+	  		break;
+	  	case 53:
+	  		return ('h6');
+	  		break;
+	  	case 85:
+	  		return ('UL');
+	  		break;
+	  	case 79:
+	  		return ('OL');
+	  		break;
+	  	case 83:
+	  		return ('save');
+	  		break;
+	  	default:
+	  		getDefaultKeyBinding(e);
+	  		break;
+	  }
 	},
 	onChange: function (editorState) {
 		this.setState({editorState});
@@ -132,6 +165,7 @@ export var profNote = React.createClass({
 				<div className={className} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
 							handleKeyCommand={this.handleKeyCommand}
+							keyBindingFn={this.myKeyBindingFn}
 							onChange={this.onChange}
 							placeholder={'Pinned professor notes for this class'}
 							spellCheck = {true}
