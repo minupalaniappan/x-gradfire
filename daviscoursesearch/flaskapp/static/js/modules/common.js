@@ -618,14 +618,12 @@ export var Response = React.createClass({
           <form>
             {(this.props.type === 'question') ?
               (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" placeholder = "Type something" onInput={this.setResponse.bind(null, this)} maxLength="500" autoFocus={this.props.autoFocus}></div>):
-              /*(<textarea className={(this.props.type === 'question') ? "form-input" : "advice-form-input"} ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>)*/
               (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} placeholder = "Type something"></div>)
             }
             {
               (this.props.type === 'question') ?
               (<div className="reply-actions">
               <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
               </div>)
               :
               (null)

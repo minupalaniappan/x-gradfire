@@ -14,6 +14,13 @@
     cursor: text;
 }
 
+[contenteditable=true] {
+    padding: 8px 13px;
+    background-color: $super-light-gray;
+}
+
+
+
 .profNoteToStudent {
     padding: 15px;
     background-color: $ultra-light-gray;
@@ -872,6 +879,11 @@ questions & answers
     position: relative;
     top: -1px;
     z-index: 15;
+
+    [contenteditable=true] {
+        background-color: transparent;
+        padding: 0px;
+    }
 
     textarea {
         height: 100px;

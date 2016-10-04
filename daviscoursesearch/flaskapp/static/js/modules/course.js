@@ -19,13 +19,11 @@ var QuestionPrompt = React.createClass({
     else
       focusFlagForQuestion = false;
     return ({
-      isShown: focusFlagForQuestion,
       prompt: update.mapElementTextToState('prompt', focusFlagForQuestion)
     })
   },
   toggleResponseBox: function () {
     this.setState({
-      isShown: !this.state.isShown,
       prompt: update.mapElementTextToState('prompt', !this.state.isShown)
     });
   },
@@ -37,21 +35,10 @@ var QuestionPrompt = React.createClass({
     });
   },
   render: function () {
-    var questionResponseBox, askAQuestion;
-    if (this.state.isShown)
-      questionResponseBox = (<common.Response type={'question'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
-    if (!window.USER_META)
-      askAQuestion = (<a href = {'/'}><button className="btn btn-primary" type="button">{this.state.prompt}</button></a>);
-    else
-      askAQuestion = (<button className="btn" type="button" onClick = {this.toggleResponseBox}>{this.state.prompt}</button>);
+    var questionResponseBox = (<common.Response type={'question'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     return (
       <div>
-        <section className="page-header">
-            { askAQuestion }
-        </section>
-        <div className="ask-question">
-          { questionResponseBox }
-        </div>
+        { questionResponseBox }
       </div>
     )
   }
