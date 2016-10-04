@@ -35,7 +35,7 @@ var QuestionPrompt = React.createClass({
     });
   },
   render: function () {
-    var questionResponseBox = (<common.Response type={'question'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
+    var questionResponseBox = (<common.Response type={'advice'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     return (
       <div>
         { questionResponseBox }

@@ -15,8 +15,9 @@
 }
 
 [contenteditable=true] {
-    padding: 8px 13px;
+    padding: 10px 15px;
     background-color: $super-light-gray;
+    border-radius: 3px;
 }
 
 
@@ -850,6 +851,7 @@ questions & answers
 }
 
 .advice-reply {
+    margin: 10px 0px;
     form {
         display: table;
         width: 100%;
@@ -861,14 +863,11 @@ questions & answers
     .advice-form-input {
         width: 100%;
         padding: 10px;
-        border-radius: 2px;
-        border: 1px solid $light-gray;
         color: $gray;
         min-height: 60px;
         overflow-y: auto;
         word-wrap:break-word;
         resize: none;
-
     }
 }
 
