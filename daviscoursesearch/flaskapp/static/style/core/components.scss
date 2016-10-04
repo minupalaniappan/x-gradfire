@@ -603,9 +603,9 @@ tip
     position: relative;
 
     .dropdown-select-text {
-        border: 1px solid $green;
+        border: 1px solid $logo;
         border-radius: 3px;
-        color: $green;
+        color: $logo;
         font-size: 12px;
         position: relative;
         margin-right: 10px;
@@ -962,10 +962,10 @@ questions & answers
         .btn-reply {
             margin-right: 5px;
             padding: 6px 12px;
-            background-color: #56B68B;
+            background-color: $primary;
             font-weight: 400;
             box-shadow: 0 1px 4px #cecece;
-            border: 1px solid #518a70;
+            border: 1px solid $primary;
         }
 
         .btn-link {
@@ -1149,7 +1149,7 @@ modal
         }
 
         &.btn-reply:hover {
-            background: darken($green, 5%);
+            background: darken($primary, 5%);
             color: #ffffff;
         }
 
