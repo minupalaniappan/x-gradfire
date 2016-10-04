@@ -251,6 +251,11 @@ input fields, form inputs
             width: auto;
         }
 
+        .advice-form-input {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
         .form-input {
             float: left;
             vertical-align: middle;
@@ -827,6 +832,16 @@ questions & answers
     padding: 0;
 }
 
+.advice-reply {
+    .advice-form-input {
+        vertical-align: middle;
+    }
+    .advice-reply-actions {
+        display: inline-block;
+        vertical-align: middle;
+    }
+}
+
 .question-reply {
     border-radius: 3px;
     margin-top: 25px;
@@ -853,7 +868,6 @@ questions & answers
         box-shadow: 0 0 5px rgba(81, 203, 238, 1);
         border: 1px solid rgba(81, 203, 238, 1);
     }
-
 
     .reply-actions {
         margin-top: 17px;

@@ -609,7 +609,7 @@ export var Response = React.createClass({
     return (
       <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
-            <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
+            <textarea className={this.props.type === 'question' ? "form-input" : "advice-form-input"} ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
             {
               (this.props.type === 'question') ?
               (<div className="reply-actions">
@@ -618,7 +618,7 @@ export var Response = React.createClass({
               </div>)
               :
               (<div className="advice-reply-actions">
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
+              <button className="btn btn-primary advice-btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
               </div>)
             }
           </form>
