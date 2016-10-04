@@ -15,6 +15,21 @@ p {
     margin-top: 0;
 }
 
+.logo_font, .logobolded_font {
+    font-family: Quicksand;
+    color: #FF112E;
+    font-size: 30px;
+}
+
+.logo_font {
+    font-weight: 400;
+    letter-spacing: -1.8px;
+}
+.logobolded_font {
+    font-weight: 700;
+    letter-spacing: -2.9px;
+}
+
 a {
     cursor: pointer;
     color: $primary;

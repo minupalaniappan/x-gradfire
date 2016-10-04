@@ -19,14 +19,8 @@ body {
 }
 
 .container {
-    padding-top: 35px;
-
     margin: 0 auto;
     max-width: $layout-width;
-    padding: 0px 35px;
-    background-color: #fafafa;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
 }
 
 img {
@@ -35,7 +29,7 @@ img {
 }
 
 #main {
-    padding: 0px 0px 70px 0px
+    padding: 60px 0px 70px 0px
 }
 
 html {
@@ -86,18 +80,19 @@ Logo
 navbar
 */
 .navbar {
-    border-bottom: 1px solid $ultra-light-gray;
-    box-shadow: 0px 1px 3px rgba(225,225,225,0.5);
-    position: block;
+    border-bottom: 1px solid $super-light-gray;
+    box-shadow: 0px 4px 2px -2px rgba(22,22,22,0.08);
+    position: fixed;
     z-index: 99;
     width: 100%;
-    background-color: $nav-black;
+    background-color: white;
+
 
     .container {
         display: table;
         width: 100%;
-        background-color: $nav-black;
-        padding: 5px 0px;
+        background-color: white;
+        padding: 0px;
     }
 
     .container > div {
@@ -111,33 +106,30 @@ navbar
         }
     }
 
-    .logo {
+    .logocontainer {
         display: table-cell;
-        /* padding: 15px 0px; */
         vertical-align: middle;
-        padding-top: 4px;
-        width: 60px;
-        margin-top: 50px;
-        /* margin-top: 20px; */
-        position: relative;
-        top: 8px;
-
+        width: 130px;
+        p {
+            margin: 0px;
+        }
         &:after {
             display: none;
         }
     }
+    .logocontainer:hover {
+        text-decoration: none;
+    }
 
     .search-form {
         display: table-cell;
-        padding: 0px 15px 0px 15px;
-
         .hidden {
             display: none;
         }
 
         button {
             background: $primary;
-            color: white;
+            color: $super-light-gray;
             padding: 3px 5px 3px 5px;
             border-radius: 3px;
             border: none;
@@ -181,7 +173,7 @@ navbar
             i, a {
                 display: inline-block;
                 vertical-align: middle;
-                color: $header-gray;
+                color: $light-gray;
                 transition: color 0.25s;
             }
             a {
@@ -204,9 +196,9 @@ navbar
         }
 
         .logged-out-container > li:hover, li > div:hover {
-            i, p, a {color: white; text-decoration: none;}
-            .fa-rocket { color: #86C5FC }
-            .fa-lock { color: #E8C3FD }
+            i, p, a {color: $navy-gray; text-decoration: none;}
+            .fa-rocket { color: $navy-gray; }
+            .fa-lock { color: $navy-gray; }
         }
         .notif-indicator {
             background: $primary;

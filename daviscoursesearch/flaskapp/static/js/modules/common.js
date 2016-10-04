@@ -596,7 +596,7 @@ export var Response = React.createClass({
     })
   },
   enterToSubmit: function (e) {
-    if (e.keyCode === 13) {
+    if (e.keyCode === 13 && /\S/.test(this.state.response)) {
       this.props.sendResponse(this.state.response);
       return;
     }

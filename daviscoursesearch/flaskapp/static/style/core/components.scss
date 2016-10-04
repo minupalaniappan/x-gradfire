@@ -320,23 +320,12 @@ input fields, form inputs
 } // end .form-input
 
 .form-input-header {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-    border: 1px solid #232931;
-    transition: background-color 0.5s ease;
-    background-color: $nav-black-bg;
-    font-weight: 700;
-    .fa-search {
-        color: white;
-    }
-}
-
-.form-input-header::-webkit-input-placeholder { /* Chrome/Opera/Safari */
-  color: white;
-}
-.form-input-header:focus {
+    border: 1px solid $super-light-gray;
     background-color: white;
-    box-shadow: none;
     font-weight: 400;
+    .fa-search {
+        color: $gray;
+    }
 }
 .form-input-header:focus::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: $dark-gray;
