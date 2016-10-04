@@ -77,7 +77,6 @@ export var InfiniteList = React.createClass({
     },
     render: function() {
         var load_text = '', no_question_container, load;
-        console.log(this.state.isAtEnd);
         if (this.state.isAtEnd)
             load_text = 'No more ' + this.props.type
         else

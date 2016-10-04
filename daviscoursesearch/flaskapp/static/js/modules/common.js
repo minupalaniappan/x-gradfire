@@ -12,7 +12,6 @@ var sassVariables;
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
 
 export function adjustHeight(el){
-    console.log(el.target);
     el.target.style.height = (el.scrollHeight > el.clientHeight) ? (el.scrollHeight)+"px" : "60px";
 }
 
@@ -587,7 +586,6 @@ export var Response = React.createClass({
   getDefaultProps: function () {
     return ({
       sendResponse: function () {
-        console.log('Advice sent!');
       }
     });
   },
@@ -598,6 +596,10 @@ export var Response = React.createClass({
     })
   },
   enterToSubmit: function (e) {
+    if (e.keyCode === 13) {
+      this.props.sendResponse(this.state.response);
+      return;
+    }
   },
   setResponse: function (e) {
     this.setState({
@@ -616,10 +618,7 @@ export var Response = React.createClass({
     return (
       <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
-            {(this.props.type === 'question') ?
-              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" placeholder = "Type something" onInput={this.setResponse.bind(null, this)} maxLength="500" autoFocus={this.props.autoFocus}></div>):
-              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} placeholder = "Type something"></div>)
-            }
+            <div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question_ask') ? "Ask a question" : "What did you think about this class?"} maxLength="500" autoFocus={this.props.autoFocus}></div>
             {
               (this.props.type === 'question') ?
               (<div className="reply-actions">
@@ -728,10 +727,8 @@ export var PaginatedAdvice = React.createClass({
                         // See fetchQuestionsWithCallback for the calling code
   },
   delete: function () {
-    console.log("Plug in delete API");
   },
   fetchAdviceWithCallback: function(page, callback) {
-    console.log(callback);
     this.props.adviceApiFunc(page, (advice) => {
       var components = advice.map((perAdvice) =>
           <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
@@ -786,38 +783,5 @@ export var Advice = React.createClass({
   }
 });
 
-export var ResponseAdvice = React.createClass({
-  getInitialState: function () {
-    return ({
-      response: '',
-      wordcount: 500
-    })
-  },
-  setResponse: function (e) {
-    this.setState({
-      wordcount: 500 - e.target.value.replace(/ /g,"").length
-    });
-    if (e.target.value) {
-      this.setState({
-        response: e.target.value,
-      });
-    }
-  },
-  render: function () {
-    var wc = this.state.wordcount;
-    var wcClass = update.determineWordCountClass(this.state.wordcount);
-    return (
-      <div className="question-reply">
-          <form>
-            <textarea className="form-input" ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
-            <div className="reply-actions">
-              <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
-              <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
-            </div>
-          </form>
-      </div>
-    )
-  }
-});
 
 loadSassVariables();
