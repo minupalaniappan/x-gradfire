@@ -22,5 +22,6 @@
     "layout-width": "1200px",
     "nav-black": "#39424e",
     "nav-black-bg": "#2e363f",
-    "header-gray": "#C2C7D0"
+    "header-gray": "#C2C7D0",
+    "logo": "#FF522D"
 }
