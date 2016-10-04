@@ -601,12 +601,12 @@ export var Response = React.createClass({
   },
   setResponse: function (e) {
     this.setState({
-      wordcount: 500 - e.target.value.replace(/ /g,"").length
+      wordcount: 500 - e.refs.formInputText.innerText.replace(/ /g,"").length
     });
 
-    if (e.target.value) {
+    if (e.refs.formInputText.innerText) {
       this.setState({
-        response: e.target.value,
+        response: e.refs.formInputText.innerText,
       });
     }
   },
@@ -617,7 +617,7 @@ export var Response = React.createClass({
       <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
             {(this.props.type === 'question') ?
-              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" placeholder = "Type something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></div>):
+              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" placeholder = "Type something" onInput={this.setResponse.bind(null, this)} maxLength="500" autoFocus={this.props.autoFocus}></div>):
               /*(<textarea className={(this.props.type === 'question') ? "form-input" : "advice-form-input"} ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>)*/
               (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} placeholder = "Type something"></div>)
             }
