@@ -9,7 +9,6 @@
   display: block; /* For Firefox */
   color: $light-gray;
 }
-
 [contenteditable=true]:hover {
     cursor: text;
 }
@@ -131,9 +130,10 @@
             margin: 0px;
             margin-bottom: 2px;
         }
-    }
-    .disabled {
-        opacity: 0.7;
+        &.disabled {
+            opacity: 0.7;
+            background: $light-gray;
+        }
     }
 }
 
