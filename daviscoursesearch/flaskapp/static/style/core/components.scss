@@ -833,12 +833,19 @@ questions & answers
 }
 
 .advice-reply {
-    .advice-form-input {
+    form {
+        display: table;
+        width: 100%;
+    }
+    .advice-form-input, .advice-reply-actions {
         vertical-align: middle;
+        display: table-cell;
+    }
+    .advice-form-input {
+        width: 100%;
     }
     .advice-reply-actions {
-        display: inline-block;
-        vertical-align: middle;
+        width: 10%;
     }
 }
 

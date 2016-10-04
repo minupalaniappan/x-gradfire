@@ -1,13 +1,18 @@
 #page_course {
+    .user-qa-list {
+        padding: 0px;
+    }
+    .main-inner {
+        .page-title {
+            padding: 10px 0px;
+        }
+    }
     .main-inner-col {
         height: auto;
         width: 100%;
         .table-100 {
             display: table;
             width: 100%;
-            background-color: $ultra-light-gray;
-            padding: 10px 5px 20px;
-            border-radius: 3px;
         }
     }
     .course-left {
