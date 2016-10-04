@@ -11,6 +11,11 @@ var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
 
+export function adjustHeight(el){
+    console.log(el.target);
+    el.target.style.height = (el.scrollHeight > el.clientHeight) ? (el.scrollHeight)+"px" : "60px";
+}
+
 export function createReactRootIndex () {
     return Math.ceil(Math.random()  * GLOBAL_MOUNT_POINT_MAX);
   }
@@ -593,7 +598,6 @@ export var Response = React.createClass({
     })
   },
   enterToSubmit: function (e) {
-    console.log(e.keyCode);
   },
   setResponse: function (e) {
     this.setState({
@@ -612,7 +616,11 @@ export var Response = React.createClass({
     return (
       <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
-            <textarea className={(this.props.type === 'question') ? "form-input" : "advice-form-input"} ref="formInputText" placeholder="Add something" onChange={this.setResponse} onKeyDown={(this.props.type === 'question') ? null : this.enterToSubmit} maxLength="500" autoFocus={this.props.autoFocus}></textarea>
+            {(this.props.type === 'question') ?
+              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" placeholder = "Type something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></div>):
+              /*(<textarea className={(this.props.type === 'question') ? "form-input" : "advice-form-input"} ref="formInputText" placeholder="Add something" onChange={this.setResponse} maxLength="500" autoFocus={this.props.autoFocus}></textarea>)*/
+              (<div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} placeholder = "Type something"></div>)
+            }
             {
               (this.props.type === 'question') ?
               (<div className="reply-actions">
@@ -620,9 +628,7 @@ export var Response = React.createClass({
               <button className="btn btn-primary btn-submit-reply" type="button" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
               </div>)
               :
-              (<div className="advice-reply-actions">
-              <button className="btn btn-primary advice-btn-submit-reply" type="submit" onClick = {this.props.sendResponse.bind(null, this.state.response)}>Submit</button>
-              </div>)
+              (null)
             }
           </form>
       </div>

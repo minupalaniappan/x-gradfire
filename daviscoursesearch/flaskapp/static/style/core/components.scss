@@ -4,6 +4,16 @@
     outline: none;
 }
 
+[contenteditable=true]:empty:before {
+  content: attr(placeholder);
+  display: block; /* For Firefox */
+  color: $light-gray;
+}
+
+[contenteditable=true]:hover {
+    cursor: text;
+}
+
 .profNoteToStudent {
     padding: 15px;
     background-color: $ultra-light-gray;
@@ -843,9 +853,15 @@ questions & answers
     }
     .advice-form-input {
         width: 100%;
-    }
-    .advice-reply-actions {
-        width: 10%;
+        padding: 10px;
+        border-radius: 2px;
+        border: 1px solid $light-gray;
+        color: $gray;
+        min-height: 60px;
+        overflow-y: auto;
+        word-wrap:break-word;
+        resize: none;
+
     }
 }
 
