@@ -27,19 +27,18 @@ function selectTabToDisplay () {
 
 export function _init() {
 	selectTabToDisplay();
-	/*const studentThoughts = <common.PaginatedAdvice
+
+	const studentThoughts = <common.PaginatedAdvice
 		adviceApiFunc={Advice.forSavedCourses}
-		title={'Student advice'}/>*/
-	/*const unansweredByUser = <common.PaginatedQuestions
-		questionApiFunc={Questions.unansweredByUser}
-		title={'Answer questions'} hideSave={true} showBadges={true}/>*/
+		title={'Student advice'}/>
 	const answersForMe = <common.PaginatedQuestions
 		questionApiFunc={Questions.relevantAnswers}
 		title={'Answers for me'} hideSave={false} showBadges={true}/>
+	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
+	console.log(contentContainer);
+	ReactDOM.render(contentContainer, document.getElementById('content'));
 
-	//ReactDOM.render(studentThoughts, document.getElementById("followed_courses"));
-	//ReactDOM.render(unansweredByUser, document.getElementById("questions_you_can_answer"));
-	//ReactDOM.render(followedCourses, document.getElementById('followed_courses'));
-	ReactDOM.render(answersForMe, document.getElementById('answers_for_me'));
+
+
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('completed_courses'));
 }

@@ -21,6 +21,9 @@ body {
 .container {
     margin: 0 auto;
     max-width: $layout-width;
+    .search-form {
+        width: 245px;
+    }
 }
 
 img {
@@ -100,6 +103,7 @@ navbar
 
     #user_actions {
         text-align: right;
+        width: 20%;
         .dropdown {
             text-align: left;
         }
@@ -108,9 +112,15 @@ navbar
     .logocontainer {
         display: table-cell;
         vertical-align: middle;
-        width: 130px;
         position: relative;
         top: -2px;
+        width: 60%;
+        text-align: center;
+        position: relative;
+        left: -5px;
+        a:hover {
+            text-decoration: none;
+        }
         p {
             margin: 0px;
         }
@@ -124,6 +134,7 @@ navbar
 
     .search-form {
         display: table-cell;
+        width: 20%;
         .hidden {
             display: none;
         }
@@ -151,8 +162,6 @@ navbar
         display: table-cell;
         font-size: 12px;
         letter-spacing: 0.25px;
-        width: 450px;
-
         > ul {
             padding: 0px;
         }
@@ -160,6 +169,21 @@ navbar
         .dropdown {
             li {
                 padding: 0px;
+            }
+            a   {
+                font-weight: 700;
+                color: $dark-gray;
+                font-size: 15px;
+            }
+            .dropdown-menu {
+                a {
+                    color: $gray;
+                    font-weight: 400;
+                    font-size: 13px;
+                }
+                a:hover {
+                    color: $logo;
+                }
             }
         }
 
@@ -346,14 +370,12 @@ page with 2 columns
 */
 .main-inner {
     display: table;
-    height: 100vh;
     width: 100%;
     padding: 40px 0px;
 
 
     .main-inner-col {
         display: table-cell;
-        height: 100vh;
         position: relative;
         vertical-align: top;
 
@@ -445,9 +467,9 @@ sidebar {
         }
 
         .dropdown-menu {
-            background: $default;
-            border-radius: 3px;
-            box-shadow: 0px 2px 2px rgba(0,0,0,0.2);
+            background: white;
+            border: 1px solid $super-light-gray;
+            border-radius: 2px;
             display: block;
             float: left;
             left: 50%;
@@ -463,9 +485,6 @@ sidebar {
             visibility: hidden;
 
             &:before {
-                border-bottom: 7px solid $default;
-                border-left: 8px solid transparent;
-                border-right: 8px solid transparent;
                 content: ' ';
                 height: 0;
                 left: 50%;

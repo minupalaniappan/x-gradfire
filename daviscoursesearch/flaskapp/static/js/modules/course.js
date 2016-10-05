@@ -96,6 +96,9 @@ var QuestionBody = React.createClass({
     return (
       <div>
         { responseBox }
+          <div className="questions-list">
+            <common.PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} content={window.QUESTIONS} title={'Answer questions'} />
+          </div>
       </div>
     )
   }

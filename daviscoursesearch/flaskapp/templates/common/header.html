@@ -37,9 +37,6 @@
     {% if page != "index" and page != "login" %}
       <header class="navbar">
         <div class="container">
-            <a class="logocontainer" href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-              <p class="logobolded_font">grad<span class="logo_font">fire</span></p>
-            </a>
             <div class="search-form">
               <form id="searchform" action="/search">
                 {% if '1' in request.args.getlist('satisfy_major') %}
@@ -51,6 +48,11 @@
                 <div id="autocompleteSearch"></div>
               </form>
             </div>
+            <div class="logocontainer">
+              <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+                <p class="logobolded_font">grad<span class="logo_font">fire</span></p>
+              </a>
+            </div>
             <a class="mobile-link nh">
                 <span class="mobile-hamburger"></span>
             </a>
@@ -59,20 +61,18 @@
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
                     <li class="dropdown">
-                      <div>
-                        <i class="fa fa-rocket fa-2x" aria-hidden="true"></i>
-                        <a href="/profile">{{user_meta['name']}}</a>
-                      </div>
                       {% if has_unread_notifications %}
-                      <span class="notif-indicator"></span>
+                        <span class="notif-indicator"></span>
                       {% endif %}
-                      <div>
-                        <i class="fa fa-lock fa-2x" aria-hidden="true"></i>
-                        <a href="/settings">Settings</a>
-                      </div>
-                      <div>
-                        <a href="/logout" id="logout_header">Log Out</a>
-                      </div>
+                      <a href="/profile">{{user_meta['name']}}</a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="/settings">Settings</a>
+                        </li>
+                        <li>
+                          <a href="/logout" id="logout_header">Log Out</a>
+                        </li>
+                      </ul>
                     </li>
                   </ul>
               {% else %}
