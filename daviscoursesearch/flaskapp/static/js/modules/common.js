@@ -618,7 +618,7 @@ export var Response = React.createClass({
     return (
       <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
           <form>
-            <div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} maxLength="500" autoFocus={this.props.autoFocus}></div>
+            <div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question privately to professors who teach this course..." : "What did you think about this class?"} maxLength="500" autoFocus={this.props.autoFocus}></div>
             {
               (this.props.type === 'question') ?
               (<div className="reply-actions">

@@ -4,6 +4,14 @@
     outline: none;
 }
 
+.DraftEditor-editorContainer {
+    [contenteditable=true] {
+        background-color: transparent;
+        padding: 0px;
+        border-radius: 3px;
+    }
+}
+
 [contenteditable=true]:empty:before {
   content: attr(placeholder);
   display: block; /* For Firefox */

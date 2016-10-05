@@ -4,19 +4,15 @@
     <title>Group 23</title>
     <desc>Created with Sketch.</desc>
     <defs>
-        <radialGradient cx="128.909862%" cy="53.941077%" fx="128.909862%" fy="53.941077%" r="120.641093%" id="radialGradient-1">
-            <stop stop-color="#E8C3FD" stop-opacity="0.977524909" offset="0%"></stop>
-            <stop stop-color="#86C5FC" offset="100%"></stop>
-        </radialGradient>
-        <path d="M117.534358,103.186188 C125.344708,92.4583285 129.95281,79.2469891 129.95281,64.9587861 C129.95281,29.0635779 100.869771,-0.0352376515 64.9940237,-0.0352376515 C29.1182768,-0.0352376515 0.0352376515,29.0635779 0.0352376515,64.9587861 C0.0352376515,100.853994 29.1182768,129.95281 64.9940237,129.95281 C79.5018794,129.95281 92.8989054,125.194203 103.711014,117.151876 L109.627426,119.321624 C118.448822,122.556729 122.979599,118.034124 119.742301,109.206749 L117.534358,103.186188 Z" id="path-2"></path>
-        <filter x="-50%" y="-50%" width="200%" height="200%" filterUnits="objectBoundingBox" id="filter-3">
+        <path d="M117.534358,103.186188 C125.344708,92.4583285 129.95281,79.2469891 129.95281,64.9587861 C129.95281,29.0635779 100.869771,-0.0352376515 64.9940237,-0.0352376515 C29.1182768,-0.0352376515 0.0352376515,29.0635779 0.0352376515,64.9587861 C0.0352376515,100.853994 29.1182768,129.95281 64.9940237,129.95281 C79.5018794,129.95281 92.8989054,125.194203 103.711014,117.151876 L109.627426,119.321624 C118.448822,122.556729 122.979599,118.034124 119.742301,109.206749 L117.534358,103.186188 Z" id="path-1"></path>
+        <filter x="-50%" y="-50%" width="200%" height="200%" filterUnits="objectBoundingBox" id="filter-2">
             <feMorphology radius="5.5" operator="dilate" in="SourceAlpha" result="shadowSpreadOuter1"></feMorphology>
             <feOffset dx="30" dy="-1" in="shadowSpreadOuter1" result="shadowOffsetOuter1"></feOffset>
             <feGaussianBlur stdDeviation="14" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
             <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"></feComposite>
             <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.112007473 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
         </filter>
-        <filter x="-50%" y="-50%" width="200%" height="200%" filterUnits="objectBoundingBox" id="filter-4">
+        <filter x="-50%" y="-50%" width="200%" height="200%" filterUnits="objectBoundingBox" id="filter-3">
             <feGaussianBlur stdDeviation="5" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
             <feOffset dx="0" dy="2" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
             <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
@@ -28,10 +24,10 @@
             <g id="Group-18" opacity="0.92811334">
                 <g id="Group-22">
                     <g id="chatbubble-left" transform="translate(64.994024, 64.958786) scale(-1, -1) rotate(-90.000000) translate(-64.994024, -64.958786) ">
-                        <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
-                        <use fill="url(#radialGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
-                        <use fill="black" fill-opacity="1" filter="url(#filter-4)" xlink:href="#path-2"></use>
-                        <use stroke="#FFFFFF" stroke-width="11" xlink:href="#path-2"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                        <use fill="#FF522D" fill-rule="evenodd" xlink:href="#path-1"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-1"></use>
+                        <use stroke="#FFFFFF" stroke-width="11" xlink:href="#path-1"></use>
                     </g>
                 </g>
             </g>
