@@ -5,7 +5,12 @@ def addAdvice(user_id, subject, number, title, advice):
     cur = conn.cursor()
     cur.execute("""INSERT INTO course_advice (user_id, subject, number, title, advice)
         VALUES (%s, %s, %s, %s, %s)
-        RETURNING id""", (user_id, subject, number, title, advice))
+        RETURNING (
+        select row_to_json(t) from
+            (select course_advice.*,
+                1 votes,
+                true user_voted,
+                true is_owner) as t)""", (user_id, subject, number, title, advice))
     return cur.fetchone()[0]
 
 def deleteAdvice(user_id, advice_id):

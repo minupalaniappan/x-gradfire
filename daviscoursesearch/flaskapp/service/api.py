@@ -15,8 +15,8 @@ def unsaveQuestion(user_id, question_id):
     return SUCCESS
 
 def addAdvice(user_id, subject, number, title, advice):
-    utils.advice.addAdvice(user_id, subject, number, title, advice)
-    return SUCCESS
+    advice = utils.advice.addAdvice(user_id, subject, number, title, advice)
+    return json.dumps(advice, cls=utils.SchemaEncoder)
 
 ADVICE_PER_PAGE=10
 def advice_saved_by_user(user_id):
