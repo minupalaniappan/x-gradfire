@@ -1,16 +1,23 @@
 #profile_content {
     .main-inner {
         margin: 0 auto;
+        padding: 0px;
     }
 }
 
 .main-nav {
-    display: table;
     width: 100%;
+    padding: 70px 0px 15px;
     section {
         display: block;
     }
+    .main-nav-tabs {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
     display: table;
+    background-color: $nav-bottom;
+    border-bottom: 1px solid $super-light-gray;
     div {
         .btn-small {
             font-size: 15px;
