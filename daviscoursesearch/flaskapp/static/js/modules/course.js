@@ -52,11 +52,12 @@ var AdviceBody = React.createClass({
   },
   addAdvice: function (text) {
     Advice.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
-      var jsnpayload = JSON.parse(payload);
-      var adviceList = update.addItem(this.state.advicedata, jsnpayload);
-      this.setState({
+      console.log(payload);
+      //var jsnpayload = JSON.parse(payload);
+      //var adviceList = update.addItem(this.state.advicedata, jsnpayload);
+      /*this.setState({
         advicedata: adviceList
-      });
+      });*/
     });
   },
   renderAdvice: function () {
@@ -64,7 +65,7 @@ var AdviceBody = React.createClass({
   },
   render: function () {
     var advice = this.renderAdvice();
-    var responseBox = (<common.Response type={'advice'} enterToSubmit={this.addAdvice}/>);
+    var responseBox = (<common.Response type={'advice'} sendResponse={this.addAdvice}/>);
     return (
       <div>
         {responseBox}
