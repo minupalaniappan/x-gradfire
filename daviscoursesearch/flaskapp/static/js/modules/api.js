@@ -94,7 +94,7 @@ class ApiCourses {
 
 const DEFAULT_ADVICE_SORT = 'time'
 class ApiAdvice {
-    addAdvice(advice=null, subject=window.COURSE['subject'], number=window.COURSE['number'], title=window.COURSE['title'], callback) {
+    addAdvice(advice, subject, number, title, callback) {
         let data = {
             advice: advice,
             subject: subject,

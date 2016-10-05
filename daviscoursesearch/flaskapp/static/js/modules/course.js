@@ -50,12 +50,21 @@ var AdviceBody = React.createClass({
       advicedata: this.props.advice,
     });
   },
+  addAdvice: function (text) {
+    Advice.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
+      var jsnpayload = JSON.parse(payload);
+      var adviceList = update.addItem(this.state.advicedata, jsnpayload);
+      this.setState({
+        advicedata: adviceList
+      });
+    });
+  },
   renderAdvice: function () {
     return (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} title={'Student advice'}/>);
   },
   render: function () {
     var advice = this.renderAdvice();
-    var responseBox = (<common.Response type={'advice'}/>);
+    var responseBox = (<common.Response type={'advice'} enterToSubmit={this.addAdvice}/>);
     return (
       <div>
         {responseBox}
