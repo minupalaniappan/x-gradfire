@@ -1,12 +1,15 @@
-#previous_courses {
-	max-width: 400px;
+#previous_courses, #saved_courses {
+	min-width: 400px;
 	padding: 20px 15px 5px 15px;
 	border: 1px solid $super-light-gray;
 	background-color: white;
+	display: inline-block;
+	vertical-align: top;
+	margin-right: 10px;
 	.profile-header {
 		color: $logo;
-		font-size: 25px;
-		font-weight: 700;
+		font-size: 20px;
+		font-weight: 400;
 		text-align: center;
 	}
 	.course-cell-body {

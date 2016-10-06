@@ -20,7 +20,7 @@ function selectTabToDisplay () {
 				elem.className = 'tabs-children';
 			});
 			event.target.className = 'tabs-children selected';
-			document.getElementById(event.target.dataset.name).style.display = 'block';
+			document.getElementById(event.target.dataset.name).style.display = 'table';
 		});
 	});
 }
@@ -38,4 +38,6 @@ export function _init() {
 
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
+	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
+
 }

@@ -26,10 +26,14 @@ export var SavedList = React.createClass({
 			saved.push(<Course {...entry} key={common.createReactRootIndex()} type={'follow'}/>);
 		});
 		return (
-		<div>
-			<h3 className="page-title">Following</h3><p className = "units">{units} units</p>
-			{saved}
-		</div>
+			<div>
+				<p className = "profile-header">Following</p>
+				<div>
+					<div className = "course-cell-body">
+						{saved}
+					</div>
+				</div>
+			</div>
 		);
 	}
 });
