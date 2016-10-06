@@ -214,13 +214,13 @@ auto complete
         }
         .subject {
             @extend .item-type;
-            background-color: $green;
+            background-color: transparent;
+            border: 1px solid $logo;
+            color: $logo;
+            border-radius: 2px;
         }
-
         .course {
-            @extend .item-type;
-            background-color: $light-blue;
-
+            @extend .subject;
         }
         span {
             margin-left: 10px;
@@ -729,56 +729,35 @@ course listing
 
 .course {
     color: #666666;
-    margin-bottom: 10px;
     position: relative;
     border-bottom: 1px solid #EDEDED;
     list-style: none;
-    margin-bottom: 10px;
-    padding-bottom: 25px;
     display: block;
     background: #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.09);
-    padding: 15px;
-
+    border: 1px solid $ultra-light-gray;
     &:last-child {
     }
 
     .course-professor {
         color: $light-gray;
-        font-size: 12px;
-        margin-bottom: 5px;
     }
 
     .course-title {
         color: $default;
         font-size: 18px;
         margin-bottom: 5px;
+    }
 
-        span {
-            font-weight: 700;
-        }
-
-        &:hover {
-            color: $primary;
-        }
+    .course-title:hover, span:hover {
+        color: $logo;
+        text-decoration: none;
     }
 
     .course-action {
-        position: absolute;
-        right: 0px;
-        text-align: right;
-        top: 20px;
-
         .questions-count {
             color: $light-gray;
             display: block;
-            font-size: 10px;
             font-style: italic;
-        }
-
-        .btn {
-            text-align: center;
         }
     }
 
@@ -796,28 +775,10 @@ course listing
         color: $light-gray;
         margin: 0px;
     }
-
-    .course-avg-grade {
-        font-size: 12px;
-        right: 30px;
-        position: absolute;
-        top: 15px;
-
-        span {
-            font-weight: 700;
-        }
-    }
-
     // unit count, seats count
     .course-info {
         color: $light-gray;
-        font-size: 12px;
-        margin-bottom: 15px;
-
-        span {
-            vertical-align: middle;
-        }
-
+        text-align: right;
         .dot {
             background: $light-gray;
             border-radius: 50px;
