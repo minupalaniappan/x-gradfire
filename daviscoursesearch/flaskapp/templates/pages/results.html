@@ -26,9 +26,6 @@
 				<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "filterNav {{ 'highlighted' if request.args.get('grades')|int() == 1 }}">Has grade data</a>
 				<a rel="nofollow" href="{{ url_toggle_filter('pslz_no_cc') }}" class = "filterNav {{ 'highlighted' if request.args.get('pslz_no_cc')|int() == 1 }}">Hide completed</a>
 			</div>
-			<div class = "results">
-				<p>{{ instructors | length +  courses | length}} results</p>
-			</div>
 		</div>
 		<ul class = "column-10">
 			{% for id, name, teaching_relevant_term, url in instructors %}

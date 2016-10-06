@@ -335,28 +335,6 @@ input fields, form inputs
     }
 }
 
-// selecting major dropdown
-#major_row {
-    #add_major {
-        color: $light-gray;
-        cursor: pointer;
-        display: block;
-        font-size: 12px;
-        margin-top: 5px;
-        text-align: right;
-        text-decoration: none;
-    }
-
-    .remove-major {
-        color: lighten($light-gray, 15%);
-        cursor: pointer;
-        margin-top: -7px;
-        position: absolute;
-        right: -20px;
-        top: 50%;
-        width: 15px;
-    }
-}
 
 // input with icon
 .input-wi {
@@ -386,25 +364,6 @@ input fields, form inputs
         }
     }
 } // end .input-wi
-
-.qinputcontainer {
-    display: table;
-    input {
-        display: table-cell;
-    }
-    input:nth-child(3) {
-        width: 75%
-    }
-    input:nth-child(4) {
-        width: 18%;
-        margin-left: 5px;
-    }
-}
-
-#query_input_container {
-    padding-right: 20px;
-}
-
 .autocomplete-item {
     display: block
 }
@@ -553,48 +512,6 @@ tip
 }
 
 .changeContainer {
-    margin-right: 10px;
-    #sortSelect, #term_select {
-        padding: 8px 10px;
-        padding-left: 0px;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        border: none;
-        background-color: transparent;
-    }
-}
-
-.fa-sort-desc {
-    padding-bottom: 10px;
-    vertical-align: middle;
-}
-
-.role-select-container {
-    .role-select {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        border: 1px solid $super-light-gray;
-        background-color: white;
-        padding: 15px 20px;
-        width: 100%;
-    }
-    i {
-        position: relative;
-        top: -33px;
-        left: 180px;
-    }
-}
-
-.filter-select-container {
-    display: inline-block;
-    margin-left: 5px;
-    .filter-select {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        border: 1px solid $super-light-gray;
-        background-color: white;
-        padding: 7px 8px;
-    }
 }
 
 .dropdown-select {
@@ -873,14 +790,12 @@ questions & answers
 }
 
 .question {
-    border-bottom: 1px solid $super-light-gray;
     list-style: none;
     margin-bottom: 10px;
     padding-bottom: 25px;
     display: block;
     background: #fff;
-    box-shadow: 0 1px 4px rgba(0,0,0,.04);
-    border: 1px solid rgba(0,0,0,.09);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     padding: 15px;
 
     .question-notes {
