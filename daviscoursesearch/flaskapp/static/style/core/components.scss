@@ -167,8 +167,6 @@
 
 /* tab sort */
 .tabs-sort {
-    max-width: 150px;
-    margin: 0 auto;
     li {
         display: inline-block;
         padding: 0px 0px 5px 0px;
@@ -178,7 +176,7 @@
         cursor: pointer;
         text-align: center;
         width: 50%;
-        border-bottom: 2px solid $gray;
+        border-bottom: 2px solid $super-light-gray;
     }
     .selected {
         color: $logo;

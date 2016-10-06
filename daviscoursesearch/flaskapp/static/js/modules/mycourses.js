@@ -11,7 +11,8 @@ var Course = React.createClass({
 	render: function () {
 		return (
 			<div className = "course-cell">
-				<p>{this.props.subject}{this.props.number}: <span>{this.props.title}</span></p>
+				<p>{this.props.subject}{this.props.number}</p>
+				<span>{this.props.title}</span>
 			</div>
 		);
 	}

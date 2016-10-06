@@ -1,5 +1,5 @@
 #previous_courses, #saved_courses {
-	min-width: 400px;
+	min-width: 300px;
 	padding: 20px 15px 5px 15px;
 	border: 1px solid $super-light-gray;
 	background-color: white;
@@ -13,12 +13,13 @@
 		text-align: center;
 	}
 	.course-cell-body {
-		max-width: 300px;
-		margin: 0 auto;
+		max-width: 250px;
 		padding: 10px 0px;
 		.course-cell {
 			margin: 10px 0px;
-			p { color: $light-gray; font-size: 16px; }
+			p, span { margin: 0px; }
+			p { color: $dark-gray; font-size: 16px; font-weight: 700; }
+			span { color: $light-gray; font-size: 13px; font-weight: 400;  }
 		}
 	}
 }
