@@ -678,7 +678,6 @@ export var PaginatedQuestions = React.createClass({
                     <div className = "tabs-sort">
                       <li value = "recent" id = "recent" className={(this.state.sort === 'recent' ? 'selected' : null)} onClick={this.changeSort}>recent</li>
                       <li value = "votes" id = "votes" className={(this.state.sort === 'votes' ? 'selected' : null)} onClick={this.changeSort}>votes</li>
-                      <li value = "answers" id = "answers" className={(this.state.sort === 'answers' ? 'selected' : null)} onClick={this.changeSort}>answers</li>
                     </div>
                   </div>
                 </div>

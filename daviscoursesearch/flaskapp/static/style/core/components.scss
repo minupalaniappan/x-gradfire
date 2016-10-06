@@ -167,21 +167,23 @@
 
 /* tab sort */
 .tabs-sort {
-    float: right;
-    display: inline-block;
+    max-width: 150px;
+    margin: 0 auto;
     li {
         display: inline-block;
-        margin-left: 15px;
         padding: 0px 0px 5px 0px;
         font-weight: 400;
         font-size: 13px;
         color: $light-gray;
         cursor: pointer;
+        text-align: center;
+        width: 50%;
+        border-bottom: 2px solid $gray;
     }
     .selected {
-        color: $dark-gray;
+        color: $logo;
         font-weight: 700;
-        border-bottom: 2px solid $dark-gray;
+        border-bottom: 2px solid $logo;
     }
 }
 

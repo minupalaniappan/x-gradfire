@@ -10,8 +10,8 @@ var Course = React.createClass({
   	},
 	render: function () {
 		return (
-			<div className = "course-my">
-				<p className = "course-title">{this.props.subject}{this.props.number}: <span>{this.props.title}</span></p>
+			<div className = "course-cell">
+				<p>{this.props.subject}{this.props.number}: <span>{this.props.title}</span></p>
 			</div>
 		);
 	}
@@ -56,12 +56,16 @@ export var CompletedList = React.createClass({
 			completed = completed.reverse();
 		return (
 			<div>
-				<li className = "unit_count">{units} units</li>
-				<div className = "tabs-sort">
-                  <li value = "latest" id = "latest" className={(this.state.type === 'latest' ? 'selected' : null)} onClick={this.changeOrder}>latest</li>
-                  <li value = "earliest" id = "earliest" className={(this.state.type === 'earliest' ? 'selected' : null)} onClick={this.changeOrder}>earliest</li>
-                </div>
-				{completed}
+				<p className = "profile-header">{units} completed units</p>
+				<div>
+					<div className = "tabs-sort">
+	                  <li value = "latest" id = "latest" className={(this.state.type === 'latest' ? 'selected' : null)} onClick={this.changeOrder}>latest</li>
+	                  <li value = "earliest" id = "earliest" className={(this.state.type === 'earliest' ? 'selected' : null)} onClick={this.changeOrder}>earliest</li>
+	                </div>
+					<div className = "course-cell-body">
+						{completed}
+					</div>
+				</div>
 			</div>
 		);
 	}
