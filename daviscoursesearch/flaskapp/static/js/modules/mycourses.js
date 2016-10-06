@@ -10,9 +10,12 @@ var Course = React.createClass({
   	},
 	render: function () {
 		return (
-			<div className = "course-cell">
-				<p>{this.props.subject}{this.props.number}</p>
-				<span>{this.props.title}</span>
+			<div className = "course-cell column-3">
+				<p className = "column-2">{this.props.order}.</p>
+				<div className = "column-10">
+					<p>{this.props.subject}{this.props.number}</p>
+					<span>{this.props.title}</span>
+				</div>
 			</div>
 		);
 	}
@@ -29,8 +32,7 @@ export var SavedList = React.createClass({
 		return (
 			<div>
 				<div>
-
-					{(saved.length) ? (<div className = "course-cell-body">
+					{(saved.length) ? (<div>
 						saved
 					</div>) : (<p className = "disabled">Not following any courses</p>)}
 				</div>
@@ -52,10 +54,11 @@ export var CompletedList = React.createClass({
 	},
 	render: function () {
 		var completed = [];
-		var units = 0;
+		var units = 0, index = 1;
 		window.completed_courses.forEach((entry) => {
 			units += entry['units_low'];
-			completed.push(<Course {...entry} key={common.createReactRootIndex()} type={'completed'}/>);
+			completed.push(<Course {...entry} key={common.createReactRootIndex()} type={'completed'} order = {index}/>);
+			index++;
 		});
 		if (this.state.type === 'latest')
 			completed = completed.reverse();
@@ -67,7 +70,7 @@ export var CompletedList = React.createClass({
 	                  <li value = "earliest" id = "earliest" className={(this.state.type === 'earliest' ? 'selected' : null)} onClick={this.changeOrder}>earliest</li>
 	                </div>
 
-					<div className = "course-cell-body">
+					<div className = "course-cell-body wrapper">
 						{completed}
 					</div>
 				</div>

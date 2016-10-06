@@ -20,7 +20,7 @@ function selectTabToDisplay () {
 				elem.className = 'tabs-children';
 			});
 			event.target.className = 'tabs-children selected';
-			document.getElementById(event.target.dataset.name).style.display = 'table';
+			document.getElementById(event.target.dataset.name).style.display = 'block';
 		});
 	});
 }
