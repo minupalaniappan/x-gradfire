@@ -8,7 +8,6 @@
     [contenteditable=true] {
         background-color: transparent;
         padding: 0px;
-        border-radius: 3px;
     }
 }
 
@@ -24,23 +23,21 @@
 [contenteditable=true] {
     padding: 10px 15px;
     background-color: $super-light-gray;
-    border-radius: 3px;
 }
 
 
 
 .profNoteToStudent {
     padding: 15px;
-    background-color: $ultra-light-gray;
 }
 
 #course-prof-note {
     min-height: 250px;
     border: 1px solid $super-light-gray;
-    border-radius: 3px;
     margin: 5px 0px 10px 0px;
     padding: 15px;
     color: $dark-gray;
+    background-color: white;
     .tool-set {
         padding-bottom: 8px;
         border-bottom: 1px solid $super-light-gray;
@@ -57,7 +54,6 @@
             padding: 4px 6px;
             color: white;
             background-color: $green;
-            border-radius: 3px;
             border: 2px solid $green;
         }
         &.readOnlyActive{
@@ -66,7 +62,6 @@
             background-color: white;
             border: 2px solid $green;
             transition: background-color 0.25s;
-            border-radius: 3px;
         }
         &.editor-button {
             color: $gray;
@@ -151,7 +146,6 @@
 .ask_question_blank, .ask_response_blank {
     background-color: $ultra-light-gray;
     border: 1px solid $super-light-gray;
-    border-radius: 3px;
     padding: 20px 30px;
     margin: 5px 0px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
@@ -205,7 +199,6 @@ auto complete
         color: $light-gray;
         font-weight: 400;
         .item-type {
-            border-radius: 3px;
             color: white;
             width: auto;
             display: inline-block;
@@ -308,7 +301,6 @@ input fields, form inputs
 
 .form-input {
     background-color: white;
-    border-radius: 3px;
     box-shadow: none;
     display: block;
     font-weight: 400;
@@ -424,7 +416,6 @@ buttons
     border: none;
     color: white;
     background-color: $green;
-    border-radius: 3px;
     width: 100%;
 }
 
@@ -436,13 +427,13 @@ buttons
 .btn {
     background: $primary-dark;
     border: 0px;
-    border-radius: 3px;
     color: #ffffff;
     display: inline-block;
     font-size: 12px;
     outline: none;
     transition: background 0.25s, color 0.25s;
     vertical-align: middle;
+    border-radius: 2px;
 
     &:after {
         display: none;
@@ -486,7 +477,7 @@ buttons
     }
 
     &.btn-delete {
-        background: $red;
+        background: $logo;
         color: #ffffff;
         padding: 0px;
         padding-bottom: 1px;
@@ -497,7 +488,7 @@ buttons
         color: $gray;
 
         &.btn-delete {
-            color: $red;
+            color: $logo;
         }
     }
 
@@ -582,7 +573,6 @@ tip
         -moz-appearance: none;
         border: 1px solid $super-light-gray;
         background-color: white;
-        border-radius: 3px;
         padding: 15px 20px;
         width: 100%;
     }
@@ -602,7 +592,6 @@ tip
         border: 1px solid $super-light-gray;
         background-color: white;
         padding: 7px 8px;
-        border-radius: 3px;
     }
 }
 
@@ -611,7 +600,6 @@ tip
 
     .dropdown-select-text {
         border: 1px solid $logo;
-        border-radius: 3px;
         color: $logo;
         font-size: 12px;
         position: relative;
@@ -750,7 +738,6 @@ course listing
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.09);
     padding: 15px;
-    border-radius: 3px;
 
     &:last-child {
     }
@@ -871,7 +858,6 @@ questions & answers
 }
 
 .question-reply {
-    border-radius: 3px;
     margin-top: 25px;
     padding-top: 10px;
     position: relative;
@@ -933,7 +919,6 @@ questions & answers
     box-shadow: 0 1px 4px rgba(0,0,0,.04);
     border: 1px solid rgba(0,0,0,.09);
     padding: 15px;
-    border-radius: 3px;
 
     .question-notes {
         color: $light-gray;
@@ -969,10 +954,10 @@ questions & answers
         .btn-reply {
             margin-right: 5px;
             padding: 6px 12px;
-            background-color: $primary;
+            background-color: transparent;
             font-weight: 400;
-            box-shadow: 0 1px 4px #cecece;
-            border: 1px solid $primary;
+            border: 1px solid $logo;
+            color: $logo;
         }
 
         .btn-link {
@@ -1002,7 +987,6 @@ questions & answers
         background: #fafafa;
         border: 1px solid $super-light-gray;
         border-bottom-color: #fafafa;
-        border-radius: 3px 3px 0px 0px;
         color: $light-gray;
         padding-bottom: 12px;
         position: relative;
@@ -1010,7 +994,6 @@ questions & answers
     }
 
     .question-reply {
-        border-radius: 0px 3px 3px 3px;
         margin-top: 0px;
         .btn {
             padding: 6px 12px;
@@ -1078,7 +1061,6 @@ questions & answers
     background: #f5f5f5;
     padding: 5px 5px 5px 10px;
     margin-top: 5px;
-    border-radius: 3px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.09);
 
@@ -1139,7 +1121,6 @@ modal
 
     .modal-content {
         border: 0px;
-        border-radius: 3px;
         box-shadow: 0px 2px 5px rgba(0,0,0,0.25);
     }
 
@@ -1148,69 +1129,6 @@ modal
     }
 } // end .modal
 
-@media (min-width: 767px) {
-    .btn {
-        &.btn-primary:hover {
-            background: darken($primary, 5%);
-            color: #ffffff;
-        }
-
-        &.btn-reply:hover {
-            background: darken($primary, 5%);
-            color: #ffffff;
-        }
-
-        &.btn-gray:hover {
-            background: darken($super-light-gray, 5%);
-            color: $gray;
-        }
-
-        &.btn-secondary:hover {
-            background: darken($secondary, 5%);
-        }
-
-        &.btn-light-blue:hover {
-            background: darken($light-blue, 5%);
-            color: #ffffff;
-        }
-
-        &.btn-delete:hover {
-            background: darken($red, 5%);
-            color: #ffffff;
-        }
-
-        &.btn-link:hover {
-            background: none !important;
-            color: $gray;
-
-            &.btn-delete {
-                color: $red;
-            }
-        }
-
-        &.btn-inverted {
-            &:hover {
-                background: rgba(140,151,164,1);
-                color: #ffffff;
-            }
-
-            &.btn-white:hover {
-                background: rgba(255,255,255,1);
-                color: $default;
-            }
-
-            &.btn-gray:hover {
-                background: rgba(225,225,225,1);
-                color: $default;
-            }
-
-            &.btn-delete:hover {
-                background: rgba(208,2,27,1);
-                color: #ffffff;
-            }
-        } // end .btn-inverted
-    } // end .btn
-}
 
 @media (max-width: 600px) {
     .page-header {

@@ -85,7 +85,6 @@
             background-color: $ultra-light-gray;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
             border: 1px solid rgba(0, 0, 0, 0.09);
-            border-radius: 3px;
             padding: 10px 15px;
             color: $navy-gray;
             font-size: 18px;
@@ -145,7 +144,6 @@
     .course-questions {
         .ask-question-wrapper {
             background: $ultra-light-gray;
-            border-radius: 3px;
             color: $gray;
             padding: 15px;
             text-align: center;
@@ -285,21 +283,23 @@
 
 .save-course, .delete-course {
     border: none;
-    border-radius: 3px;
     color: white;
     font-weight: 700;
     padding: 10px 15px;
+    border-radius: 2px;
 }
 
 .save-course {
-    background-color: $green;
+    background-color: $logo;
     .fa-plus {
         padding-right: 10px;
     }
 }
 
 .delete-course {
-    background-color: $red;
+    background-color: white;
+    border: 2px solid $logo;
+    color: $logo;
     .fa-minus {
         padding-right: 10px;
     }

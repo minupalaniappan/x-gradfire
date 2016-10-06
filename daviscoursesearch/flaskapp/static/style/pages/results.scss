@@ -18,7 +18,6 @@
             }
             a:hover {
                 background-color: $super-light-gray;
-                border-radius: 3px;
                 text-decoration: none;
             }
         }
@@ -28,7 +27,6 @@
         }
         .highlighted {
             background-color: $super-light-gray;
-            border-radius: 3px;
         }
         @media (max-width: 950px) {
             .results {
@@ -76,7 +74,6 @@
         .course-top-review {
             padding: 3px 5px 3px 5px;
             background-color: $green;
-            border-radius: 3px;
             color: white;
             border: none;
         }

@@ -92,11 +92,10 @@
         <section class = "main-nav">
           <div class = "main-nav-tabs">
             {% if user_meta['role'] == 'student' %}
-              <li class = "tabs-children selected" data-name = "popular">Popular in your major</li>
-              <li class = "tabs-children" data-name = "discover">Fresh discoveries</li>
+              <li class = "tabs-children selected" data-name = "popular">Based on you</li>
+              <li class = "tabs-children" data-name = "discover">Fresh discovery</li>
               <li class = "tabs-children" data-name = "content">My content</li>
-              <li class = "tabs-children" data-name = "completed_courses">History</li>
-              <a class="btn btn-light-blue btn-small" href="/settings">Update transcript</a>
+              <li class = "tabs-children" data-name = "courses">Courses</li>
             {% else %}
             {% endif %}
           </div>

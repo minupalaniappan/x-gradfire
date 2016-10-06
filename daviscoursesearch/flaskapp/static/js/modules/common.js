@@ -425,16 +425,16 @@ export var Question = React.createClass ({
 
     if (!window.USER_META) {
       replyQuestion = (<a href = {'/'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
-      saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
+      //saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
     }
     if (!this.props.is_owner) {
       replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     }
     if (!this.props.hideSave && !this.props.is_owner) {
-      saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
+      //saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
     }
     if (this.props.is_owner && this.props.showBadges)
-      owner = (<span className="btn btn-owner" type="button">By me</span>)
+      //owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
       deleteQuestion = (<button className="btn btn-link btn-delete" style = {{padding: 0 + 'px'}} type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
@@ -455,8 +455,6 @@ export var Question = React.createClass ({
             <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
-            { saveQuestion }
-            { owner }
           </div>
           <div className="question-title"><span>{this.props.question}</span></div>
           { responseBox }
