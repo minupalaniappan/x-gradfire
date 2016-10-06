@@ -3,8 +3,8 @@
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
 
-<section class="main-inner clearfix">
-    <div class="course-left main-inner-col">
+<section class="wrapper">
+    <div class="column-8">
         <div class="course-main">
             <div class = "course-header-container">
                 <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
@@ -22,7 +22,7 @@
         <div class="course-questions">
         </div>
     </div>
-    <div class="course-right main-inner-col">
+    <div class="column-4">
         <section class="page-header">
             <h3 class="page-title">Course Description</h3>
         </section>
