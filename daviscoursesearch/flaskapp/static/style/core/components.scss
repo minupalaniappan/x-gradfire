@@ -102,6 +102,21 @@
     }
 } //profnote
 
+.select-logo {
+    border: 0px;
+    width: 100%;
+    background-color: transparent;
+    border: 2px solid #FF4262;
+    color: #FF4262;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+    background-color: white;
+}
+
 .fa-bookmark {
     color: $green;
 }

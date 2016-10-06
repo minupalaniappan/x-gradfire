@@ -28,13 +28,13 @@
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}
     <div class = "changeContainer">
-        <select id = "term_select">
+        <p class ="form-headers">TERM</p>
+        <select id = "term_select" class = "select-logo">
             {% for term in terms %}
                 {% set session = pretty_sessions[term[1]] %}
                 <option {{ 'class=currentTerm' if term == currentTerm }} class = "specficTermWrapper">{{ pretty_sessions[term[1]] }}</option>
             {% endfor %}
         </select>
-        <i class="fa fa-sort-desc"></i>
     </div>
 {% endmacro %}
 
