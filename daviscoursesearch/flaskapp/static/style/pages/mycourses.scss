@@ -1,3 +1,18 @@
+.course-container {
+	display: inline-block;
+	.course-header-profile {
+		font-weight: 700;
+		color: $logo;
+		font-size: 17px;
+	}
+	.disabled {
+		color: $light-gray;
+		font-weight: 400;
+		font-size: 15px;
+		text-align: center;
+	}
+}
+
 #previous_courses, #saved_courses {
 	min-width: 300px;
 	padding: 20px 15px 5px 15px;
@@ -6,17 +21,13 @@
 	display: inline-block;
 	vertical-align: top;
 	margin-right: 10px;
-	.profile-header {
-		color: $logo;
-		font-size: 20px;
-		font-weight: 400;
-		text-align: center;
-	}
 	.course-cell-body {
 		max-width: 250px;
 		padding: 10px 0px;
 		.course-cell {
 			margin: 10px 0px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid $ultra-light-gray;
 			p, span { margin: 0px; }
 			p { color: $dark-gray; font-size: 16px; font-weight: 700; }
 			span { color: $light-gray; font-size: 13px; font-weight: 400;  }

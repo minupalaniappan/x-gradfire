@@ -28,11 +28,11 @@ export var SavedList = React.createClass({
 		});
 		return (
 			<div>
-				<p className = "profile-header">Following</p>
 				<div>
-					<div className = "course-cell-body">
-						{saved}
-					</div>
+
+					{(saved.length) ? (<div className = "course-cell-body">
+						saved
+					</div>) : (<p className = "disabled">Not following any courses</p>)}
 				</div>
 			</div>
 		);
@@ -61,12 +61,12 @@ export var CompletedList = React.createClass({
 			completed = completed.reverse();
 		return (
 			<div>
-				<p className = "profile-header">{units} completed units</p>
 				<div>
 					<div className = "tabs-sort">
 	                  <li value = "latest" id = "latest" className={(this.state.type === 'latest' ? 'selected' : null)} onClick={this.changeOrder}>latest</li>
 	                  <li value = "earliest" id = "earliest" className={(this.state.type === 'earliest' ? 'selected' : null)} onClick={this.changeOrder}>earliest</li>
 	                </div>
+
 					<div className = "course-cell-body">
 						{completed}
 					</div>
