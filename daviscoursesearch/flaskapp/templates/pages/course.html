@@ -4,27 +4,11 @@
 {% include 'common/header.html' %}
 
 <section class="wrapper">
-    <div class="column-8">
-        <div class="course-main">
-            <div class = "course-header-container">
-                <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
-                <p class="course-title">{{ course['title'] }}</p>
-            </div>
-            <div id = "course-add-delete-container"></div>
-        </div>
-        <h3 class="page-title">Professor Notes</h3>
-        <div id = "course-prof-note">
-        </div>
-        <h3 class="page-title">Advice & Experience</h3>
-        <div class="course-advice">
-        </div>
-        <h3 class="page-title">Questions</h3>
-        <div class="course-questions">
-        </div>
-    </div>
     <div class="column-4">
         <section class="page-header">
-            <h3 class="page-title">Course Description</h3>
+            <h1 class="course-number">{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
+            <p class="course-title">{{ course['title'] }}</p>
+            <div id = "course-add-delete-container"></div>
         </section>
         <div class="course-info">
             <p class="course-description">{{ course['description'] }}</p>
@@ -105,6 +89,17 @@
                     <li><a href="{{ related['url'] }}" class="{{ 'related-completed-course' if related['user_completed_course'] else '' }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
                 {% endfor %}
             </ul>
+        </div>
+    </div>
+    <div class="column-8">
+        <h3 class="page-title">Professor Notes</h3>
+        <div id = "course-prof-note">
+        </div>
+        <h3 class="page-title">Advice & Experience</h3>
+        <div class="course-advice">
+        </div>
+        <h3 class="page-title">Questions</h3>
+        <div class="course-questions">
         </div>
     </div>
 </section>
