@@ -1,17 +1,5 @@
 .course-container {
 	display: block;
-	.course-header-profile {
-		font-weight: 700;
-		color: $logo;
-		font-size: 17px;
-		padding: 20px 0px;
-	}
-	.disabled {
-		color: $light-gray;
-		font-weight: 400;
-		font-size: 15px;
-		text-align: center;
-	}
 }
 
 #previous_courses, #saved_courses {
