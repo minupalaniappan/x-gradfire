@@ -35,14 +35,17 @@ export function _init() {
 		hideSave={false} showBadges={true}/>
 	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
 	const notification_stream = (<common.PaginatedNotifications notificationApiFunc={User.notifications}/>);
-
-
-
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'))
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
 	ReactDOM.render(<mycourses.Top50 />, document.getElementById('top-50'));
-	//ReactDOM.render(<mycourses.MajorGenre />, document.getElementById('major_genre'));
-	//ReactDOM.render(<mycourses.GradeGenre />, document.getElementById('grade_genre'));
+	ReactDOM.render(<mycourses.GenericBlock
+		column_size = {12}
+		columns = {4}
+		header = {'Diving deep'}
+		id = {'deep'}
+		course_count = {15}
+	/>, document.getElementById('dive_deep'));
+
 }

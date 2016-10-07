@@ -104,10 +104,37 @@ export var Top50 = React.createClass({
 	}
 });
 
-/*export var MajorGenre = React.createClass({
-
-});
-
-export var GradeGenre = React.createClass({
-
-});*/
+export var GenericBlock = React.createClass({
+	getDefaultProps: function () {
+		return ({
+			column_size: 12,
+			course_count: 1,
+			columns: 1,
+			header: null,
+			id: null,
+			data: null
+		});
+	},
+	render: function () {
+		var dummy_data = Array(this.props.course_count).fill({subject: 'ECS', number: '30', title: 'Introduction to programming'});
+		var props = this.props;
+		return (
+			<div id = {this.props.id}>
+				<p className = "course-header-profile">{this.props.header}</p>
+				<div className={"column-" + this.props.column_size + " question"}>
+					{dummy_data.map(function(row, i) {
+			          return (
+			            <li key={i} className = {"course-cell column-" + props.column_size/props.columns}>
+			            	<p className = "column-2">{i+1}.</p>
+							<div className = "column-10">
+								<p>{row.subject}{row.number}</p>
+								<span>{row.title}</span>
+							</div>
+			            </li>
+			          );
+			        })}
+				</div>
+			</div>
+		);
+	}
+})
