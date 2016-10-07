@@ -69,7 +69,6 @@ export var CompletedList = React.createClass({
 	                  <li value = "latest" id = "latest" className={(this.state.type === 'latest' ? 'selected' : null)} onClick={this.changeOrder}>latest</li>
 	                  <li value = "earliest" id = "earliest" className={(this.state.type === 'earliest' ? 'selected' : null)} onClick={this.changeOrder}>earliest</li>
 	                </div>
-
 					<div className = "course-cell-body wrapper">
 						{completed}
 					</div>

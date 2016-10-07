@@ -34,9 +34,12 @@ export function _init() {
 		questionApiFunc={Questions.relevantAnswers}
 		hideSave={false} showBadges={true}/>
 	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
+	const notification_stream = <common.NotificationsSlug />;
+
 
 
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
+	ReactDOM.render(notification_stream, document.getElementById('notification_stream'))
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
 

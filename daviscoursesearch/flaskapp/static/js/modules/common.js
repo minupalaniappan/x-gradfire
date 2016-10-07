@@ -780,5 +780,46 @@ export var Advice = React.createClass({
   }
 });
 
+export var NotificationsSlug = React.createClass({
+  render: function () {
+    var notification_list = [
+      {notification: 'You got 10 views on your review for ECS 40', timestamp: 'Oct. 16 2016', isRead: false},
+      {notification: 'Someone answered your question in ECS 20', timestamp: 'Oct. 16 2016', isRead: false},
+      {notification: 'Your review in ECS 20 got upvoted', timestamp: 'Oct. 16 2016', isRead: false}
+    ]
+    return (
+      <div className = "notification-wrapper">
+        <p className="course-header-profile">Notifications</p>
+        <div className = "column-12 question">
+          {notification_list.map(function(obj, index){
+            return (<Notification {...obj} key = {index} />);
+          })}
+        </div>
+      </div>
+    )
+  }
+})
+
+export var Notification = React.createClass({
+  getInitialState: function () {
+    return ({
+      isRead: this.props.isRead
+    })
+  },
+  setIsRead: function () {
+    this.setState({
+      isRead: true
+    })
+  },
+  render: function () {
+    return (
+      <div className = {(this.state.isRead) ? "column-12" : "column-12 notification_unread"} onClick={this.setIsRead}>
+        <p className="notification-detail">{this.props.notification}</p>
+        <p className="notification-timestamp">{this.props.timestamp}</p>
+      </div>
+      );
+  }
+})
+
 
 loadSassVariables();
