@@ -85,42 +85,6 @@ html {
   box-sizing: inherit;
 }
 
-// helper classes
-.hidden {
-    display: none;
-}
-
-.clearfix:after {
-    clear: both;
-    content: " ";
-    display: block;
-    font-size: 0;
-    height: 0;
-    visibility: hidden;
-}
-.clearfix { display: inline-block; }
-* html .clearfix { height: 1%; }
-.clearfix { display: block; }
-
-/*
-Logo
-*/
-.thin-black, .bold-blue {
-    font-size: 25px;
-}
-
-.thin-black {
-    font-family: Lato;
-    font-weight: 400;
-    color: black;
-}
-
-.bold-blue {
-    font-family: Lato;
-    font-weight: 700;
-    color: $primary;
-}
-
 /*
 navbar
 */
@@ -278,44 +242,7 @@ navbar
             height: 10px;
         }
     } // end .nav-right
-
-    .mobile-link {
-        display: none;
-        height: 25px;
-        padding-top: 4px;
-        width: 25px;
-        color: white;
-        margin-right: 10px;
-        .mobile-hamburger {
-            border-top: 2px solid $default;
-            display: inline-block;
-            height: auto;
-            position: relative;
-            @include transition(all 0.25s);
-            width: 100%;
-
-            &:before,
-            &:after {
-                border-top: 2px solid $default;
-                content: ' ';
-                height: 0;
-                left: 0;
-                position: absolute;
-                right: 0;
-                @include transition(all 0.25s);
-            }
-
-            &:before {
-                top: -8px;
-            }
-
-            &:after {
-                bottom: -6px;
-            }
-        }
-    } // .end mobile-link
-} // end .navbar
-
+}
 .nav-open {
     .mobile-link {
         .mobile-hamburger {
@@ -340,157 +267,12 @@ navbar
     } // end .mobile-link
 } // end &.nav-open
 
-/*
-footer
-*/
-footer {
-    border-top: 1px solid $super-light-gray;
-    font-size: 12px;
-    padding: 15px 0px;
-    text-align: center;
-
-    a {
-        color: $light-gray;
-        margin: 0px 15px;
-        text-decoration: none;
-    }
-    .registerFooter {
-        position: fixed;
-        background-color: #fafafa;
-        border: 1px solid $super-light-gray;
-        padding: 5px 15px 20px 15px;
-        bottom: 150px;
-        color: $gray;
-        right: calc(50% - 600px);
-        border-radius: 3px;
-        .registerFooter-header {
-            h5, i {
-                line-height: 38px;
-            }
-            h5 {
-                display: inline-block;
-            }
-            i {
-                float: left;
-            }
-        }
-        input {
-            margin: 5px 0px 5px 0px;
-        }
-        .transcript-shortcut {
-            display: table;
-            width: 100%;
-            input, button {
-                display: table-cell;
-            }
-            input {
-                width: 78%;
-                margin-right: 5px;
-            }
-            button {
-                width: 20%;
-            }
-        }
-        .name-container {
-            input:first-child, input:nth-child(2) {
-                display: inline-block;
-                width: auto;
-                margin: 10px 0px 5px 0px;
-            }
-        }
-    }
-}
-
 .main-content {
     padding-left: 15px;
     padding-top: 60px;
 
 }
 
-/*
-page with 2 columns
-*/
-.main-inner {
-    display: table;
-    width: 100%;
-    padding: 40px 0px;
-
-
-    .main-inner-col {
-        display: table-cell;
-        position: relative;
-        vertical-align: top;
-
-        &:first-child {
-            padding-right: 20px;
-        }
-
-        &:last-child {
-            padding-left: 20px;
-        }
-    }
-}
-
-/*
-sidebar
-*/
-sidebar {
-    padding-right: 15px;
-    width: 250px;
-
-    ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .nav {
-        margin-bottom: 30px;
-
-        label {
-            border-bottom: 1px solid $super-light-gray;
-            display: block;
-            font-weight: 700;
-            line-height: 20px;
-            margin-bottom: 10px;
-            padding-bottom: 5px;
-
-            i {
-                display: none;
-                float: right;
-            }
-        }
-
-        a {
-            color: $default;
-
-            &:after {
-                display: none;
-            }
-        }
-
-        li,
-        .specficTermWrapper,
-        .currentTerm {
-            padding: 8px;
-
-            input[type="checkbox"] {
-                margin-right: 4px;
-                position: relative;
-                top: -1px;
-            }
-        }
-
-        li.active {
-            background: $super-light-gray;
-        }
-
-        .currentTerm {
-            background: $super-light-gray;
-            border-radius: 3px;
-        }
-    } // end .nav
-} // end sidebar
 
 @media (min-width: 851px) {
     .navbar {
@@ -651,63 +433,9 @@ sidebar {
             display: table-cell;
         }
     } // end .navbar
-
-    .nav-open {
-        .navbar {
-            .logo, .search-form {
-                visibility: hidden;
-            }
-
-            .navigation {
-                opacity: 1;
-                transform: translateY(0px);
-                transition-delay: 0s;
-                visibility: visible;
-
-                li {
-                    transform: translateX(0px);
-                }
-            }
-        }
-    } // end .nav-open
 }
 
 @media (max-width: 768px) {
-    .navbar {
-        padding: 10px 0px;
-    }
-    .container {
-        padding: 0px 20px;
-    }
-
-    #main {
-        padding: 50px 0px;
-    }
-
-    .main-inner {
-    } // end .main-inner
-
-    .nav-open {
-        .navbar .navigation {
-            padding: 0px 20px;
-        }
-    }
-
-    sidebar {
-        .nav {
-            max-height: 26px;
-            overflow: hidden;
-            transition: max-height 0.25s;
-
-            &.open {
-                max-height: 100%;
-            }
-
-            label i {
-                display: inline-block;
-            }
-        } // end .nav
-    }
 }
 
 @media (max-width: 500px) {
