@@ -452,7 +452,7 @@ export var Question = React.createClass ({
         <div className="question">
           <div className="question-notes">
             <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a><span className="dot"></span>
+            <span className="time">{prettyTimeStamp(this.props.timestamp)}</span><span className="dot"></span>
             <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
             <span className="answer-count">{this.state.answercount} Answers</span>
           </div>
@@ -487,7 +487,7 @@ export var Answer = React.createClass({
                     <p className="answer-post"><span className="name">{this.props.answerer}</span>{this.props.answer}</p>
                 </div>
                 <div className="user-notes">
-                    <a href = {this.props.url}><span className="time">{prettyTimeStamp(this.props.timestamp)}</span></a>
+                    <span className="time">{prettyTimeStamp(this.props.timestamp)}</span>
                     <span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
                     { voteAnswer }
                     { saveAnswer }
