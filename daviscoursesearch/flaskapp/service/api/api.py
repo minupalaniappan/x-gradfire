@@ -1,6 +1,6 @@
-from ..utils import discussion_utils, search_utils, student_utils, course_utils
-from .. import utils
-from ...common import tokenizer, constants
+from ...utils import discussion_utils, search_utils, student_utils, course_utils
+from ... import utils
+from ....common import tokenizer, constants
 from flask import url_for, session
 from itertools import product, chain
 import json

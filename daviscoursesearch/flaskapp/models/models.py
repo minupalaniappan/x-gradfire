@@ -204,6 +204,10 @@ class FilterConditions(object):
       return CourseQuery(where_conditions=[('ARRAY[{}]::text[] && courses.ge_areas'.format(array_elements), ge_area_seq)])
 
     @classmethod
+    def term_at_least(cls, term):
+      return CourseQuery(where_conditions=[('term_year >= %s AND term_month >= %s', *term)])
+
+    @classmethod
     def term_year(cls, year):
       return CourseQuery(where_conditions=[('courses.term_year = %s', year)])
 
@@ -236,6 +240,11 @@ class FilterConditions(object):
     @classmethod
     def has_grade_data(cls, *args):
       return CourseQuery(where_conditions=[('EXISTS (SELECT 1 FROM courses_grades cg WHERE cg.subject = courses.subject AND cg.number = courses.number AND cg.title = courses.title)',)])
+
+    @classmethod
+    def no_prerequisites(cls, *args):
+      return CourseQuery(where_conditions=[("""prerequisites = ''
+        OR lower(prerequisites) = 'none'""")])
 
     SORT_FIELDS = ['size', 'avg_grade', 'number', 'seats_avail']
     @classmethod

@@ -679,6 +679,12 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
+@app.route('/api/user/discover_courses')
+@auth_required
+def user_discover_courses():
+    return json.dumps(service.api.user.discover_courses(session['user_id']),
+        cls=utils.SchemaEncoder)
+
 @app.route('/api/user/relevant_answers')
 @auth_required
 def user_relevant_answers():
