@@ -58,9 +58,8 @@ export var GradeDistributionBody = React.createClass({
 		var chart = this.buildChart();
 
 		return (
-			<div>
-				<div className="form-group">
-	                <label>PROFESSOR</label>
+			<div className = "question">
+				<div className="form-group column-6">
 	                <div className="dropdown-wrapper">
 	                    <div className="dropdown-select">
 	                        <div className="dropdown-select-text dropdown-small">
@@ -75,8 +74,7 @@ export var GradeDistributionBody = React.createClass({
 	                    </div>
 	                </div>
 	            </div>
-	            <div className="form-group">
-	                <label>TERMS</label>
+	            <div className="form-group column-6">
 	                <div className="dropdown-wrapper">
 		                <div className="dropdown-select">
 		                    <div className="dropdown-select-text dropdown-small">

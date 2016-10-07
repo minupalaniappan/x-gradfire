@@ -39,3 +39,10 @@
     }
 }
 
+.related-course-list > li {
+    margin: 5px 0px;
+    font-size: 15px;
+    .related-completed-course {
+        color: $light-gray;
+    }
+}

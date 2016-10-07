@@ -685,23 +685,6 @@ sidebar {
     }
 
     .main-inner {
-        display: block;
-
-        .main-inner-col {
-            display: block;
-            margin-bottom: 25px;
-            width: 100% !important;
-
-            &:first-child,
-            &:last-child {
-                padding-left: 0px;
-                padding-right: 0px;
-            }
-
-            &:last-child {
-                margin-bottom: 0px;
-            }
-        } // end .main-inner-col
     } // end .main-inner
 
     .nav-open {
@@ -728,18 +711,7 @@ sidebar {
 }
 
 @media (max-width: 500px) {
-    .navbar {
-        padding: 10px 0px;
-    }
-    footer {
-        a {
-            margin: 0px 10px;
-        }
-    }
 }
 
 @media (max-width: 950px) {
-    .main-inner .main-inner-col {
-        height: auto;
-    }
 }
