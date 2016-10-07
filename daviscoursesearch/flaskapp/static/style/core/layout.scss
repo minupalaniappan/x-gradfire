@@ -39,6 +39,9 @@ img {
     }
 }
 
+li {
+    list-style: none;
+}
 
 //Lay the foundation for viewports/dimensions here.
 #page_reset_password, #page_user_settings {
@@ -66,7 +69,7 @@ body {
     .search-form {
         width: 245px;
     }
-    padding: 50px 0px;
+    padding: 70px 0px;
 }
 
 img {
