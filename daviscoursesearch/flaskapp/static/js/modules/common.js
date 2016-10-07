@@ -780,30 +780,43 @@ export var Advice = React.createClass({
   }
 });
 
-export var NotificationsSlug = React.createClass({
+export var PaginatedNotifications = React.createClass({
+  propTypes: {
+    notificationApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+                        // (1) page number (int)
+                        // (2) sort type (one of 'recent', 'votes', 'answers')
+                        // (3) callback accepting the API response as an array of questions
+                        // See fetchQuestionsWithCallback for the calling code
+  },
+  fetchNotificationWithCallback: function(page, callback) {
+    this.props.notificationApiFunc((notifications) => {
+      console.log(notifications);
+      var components = notifications.map((notification) =>
+          <Notification key={createReactRootIndex()} {...notification} />
+      );
+      callback(components)
+    }, page);
+  },
+  renderNotifications: function () {
+    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchNotificationWithCallback} type={'notifications'}/>);
+  },
   render: function () {
-    var notification_list = [
-      {notification: 'You got 10 views on your review for ECS 40', timestamp: 'Oct. 16 2016', isRead: false},
-      {notification: 'Someone answered your question in ECS 20', timestamp: 'Oct. 16 2016', isRead: false},
-      {notification: 'Your review in ECS 20 got upvoted', timestamp: 'Oct. 16 2016', isRead: false}
-    ]
+    var notification_list = this.renderNotifications();
     return (
       <div className = "notification-wrapper">
         <p className="course-header-profile">Notifications</p>
         <div className = "column-12 question">
-          {notification_list.map(function(obj, index){
-            return (<Notification {...obj} key = {index} />);
-          })}
+          { notification_list }
         </div>
       </div>
     )
   }
-})
+});
 
 export var Notification = React.createClass({
   getInitialState: function () {
     return ({
-      isRead: this.props.isRead
+      isRead: false
     })
   },
   setIsRead: function () {

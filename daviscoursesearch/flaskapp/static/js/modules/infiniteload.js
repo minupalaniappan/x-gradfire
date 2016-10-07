@@ -95,7 +95,7 @@ export var InfiniteList = React.createClass({
             );
         else
             load = (<div className = "loadContainer">
-                <button className={"btn btn-green"}><img src = {'/static/imgs/loading.gif'} width = "20" height = "20"/><p>Loading...</p></button>
+                <button className={"btn btn-green"}><p>Loading...</p></button>
             </div>);
 
 

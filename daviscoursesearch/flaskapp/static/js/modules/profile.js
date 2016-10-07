@@ -34,7 +34,7 @@ export function _init() {
 		questionApiFunc={Questions.relevantAnswers}
 		hideSave={false} showBadges={true}/>
 	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
-	const notification_stream = <common.NotificationsSlug />;
+	const notification_stream = (<common.PaginatedNotifications notificationApiFunc={User.notifications}/>);
 
 
 
@@ -42,8 +42,7 @@ export function _init() {
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'))
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
-
 	ReactDOM.render(<mycourses.Top50 />, document.getElementById('top-50'));
-	ReactDOM.render(<mycourses.MajorGenre />, document.getElementById('major_genre'));
-	ReactDOM.render(<mycourses.GradeGenre />, document.getElementById('grade_genre'));
+	//ReactDOM.render(<mycourses.MajorGenre />, document.getElementById('major_genre'));
+	//ReactDOM.render(<mycourses.GradeGenre />, document.getElementById('grade_genre'));
 }
