@@ -1,11 +1,25 @@
 // buttons, fields, questions, etc.
 
+.btn {
+    p, span {color: $logo}
+    color: $logo;
+    border: 1px solid $logo;
+    border-radius: 2px;
+    background-color: white;
+}
+
 .form-input {
     border: none;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     padding: 10px;
     color: $light-gray;
     margin: 5px 0px;
+    transition: border-color  0.25s;
+    resize: none;
+}
+
+.form-input:focus {
+    border: 1px solid $logo;
 }
 
 * {
@@ -160,51 +174,8 @@
     width: 100%;
     text-align: center;
     margin: 10px 0px;
-    .btn-green {
-        padding: 8px 12px;
-        p, img {
-            vertical-align: middle;
-            display: inline-block;
-        }
-        img {
-            margin-right: 5px;
-        }
-        p {
-            font-size: 15px;
-            margin: 0px;
-            margin-bottom: 2px;
-        }
-        &.disabled {
-            color: $light-gray;
-            font-weight: 700;
-            font-size: 14px;
-            background: transparent;
-
-        }
-    }
 }
 
-.ask_question_blank, .ask_response_blank {
-    background-color: $ultra-light-gray;
-    border: 1px solid $super-light-gray;
-    padding: 20px 30px;
-    margin: 5px 0px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.09);
-    text-align: center;
-    max-width: 670px;
-    .circle-radius {
-        width: 80px;
-        height: 80px;
-        border: 2px solid $light-gray;
-        border-radius: 40px;
-        margin: 0 auto;
-    }
-    .fa-inbox, .fa-magic {
-        color: $light-gray;
-        line-height: 75px;
-    }
-}
 
 /* tab sort */
 
@@ -316,121 +287,6 @@ qa components
     display: block
 }
 
-/*
-buttons
-*/
-
-.register-btn {
-    height: 30px;
-    border: none;
-    color: white;
-    background-color: $green;
-    width: 100%;
-}
-
-.register-btn-go {
-    margin-top: 5px;
-    background-color: $primary;
-}
-
-.btn {
-    background: $primary-dark;
-    border: 0px;
-    color: #ffffff;
-    display: inline-block;
-    font-size: 12px;
-    outline: none;
-    transition: background 0.25s, color 0.25s;
-    vertical-align: middle;
-    border-radius: 2px;
-
-    &:after {
-        display: none;
-    }
-
-    &.btn-primary {
-        background-color: $primary;
-        color: #ffffff;
-        padding: 10px 20px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-        border: 1px solid #256AB3;
-    }
-
-    &.btn-green {
-        background: $highgreen;
-        color: #ffffff;
-    }
-
-    &.btn-white {
-        background: #ffffff;
-        color: $default;
-    }
-
-    &.btn-gray {
-        background: $super-light-gray;
-        color: $light-gray;
-    }
-
-    &.btn-secondary {
-        background: $secondary;
-    }
-
-    &.btn-icon {
-        font-size: 16px;
-        line-height: 14px;
-    }
-
-    &.btn-light-blue {
-        background: $light-blue;
-        color: #ffffff;
-    }
-
-    &.btn-delete {
-        background: $logo;
-        color: #ffffff;
-        padding: 0px;
-        padding-bottom: 1px;
-    }
-
-    &.btn-link {
-        background: none !important;
-        color: $gray;
-
-        &.btn-delete {
-            color: $logo;
-        }
-    }
-
-    &.btn-owner {
-        float: right;
-        padding: 5px 7px;
-        color: white;
-        background-color: #86C5FC;
-    }
-
-    &.btn-inverted {
-        background: rgba(140,151,164,0);
-        border: 1px solid #8c97a4;
-        color: #8c97a4;
-
-        &.btn-white {
-            background: rgba(255,255,255,0);
-            border: 1px solid #ffffff;
-            color: #ffffff;
-        }
-
-        &.btn-gray {
-            background: rgba(225,225,225,0);
-            border: 1px solid $super-light-gray;
-            color: $light-gray;
-        }
-    } // end .btn-inverted
-
-    &.btn-small {
-        font-size: 10px;
-        padding: 8px 15px;
-    }
-} // end .btn
 
 /*
 tip
@@ -701,7 +557,6 @@ questions & answers
 
     textarea {
         height: 100px;
-        resize: vertical;
     }
 
     textarea {
