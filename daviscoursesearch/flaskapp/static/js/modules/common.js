@@ -669,20 +669,20 @@ export var PaginatedQuestions = React.createClass({
   render: function () {
     var questions = this.renderQuestions();
     return (
-      <div className = "table-100">
-        <section className="main-content user-qa-list main-inner-col">
-            <div className = "inner-content-slug">
-              <section className="page-header page-header-table">
+      <div>
+        <section>
+            <div>
+              <section>
                   <div className = "page-filter-questions">
-                  <div className = "filter-select-container">
-                    <div className = "tabs-sort">
-                      <li value = "recent" id = "recent" className={(this.state.sort === 'recent' ? 'selected' : null)} onClick={this.changeSort}>recent</li>
-                      <li value = "votes" id = "votes" className={(this.state.sort === 'votes' ? 'selected' : null)} onClick={this.changeSort}>votes</li>
+                    <div className = "filter-select-container">
+                      <div className = "tabs-sort">
+                        <li value = "recent" id = "recent" className={(this.state.sort === 'recent' ? 'selected' : null)} onClick={this.changeSort}>recent</li>
+                        <li value = "votes" id = "votes" className={(this.state.sort === 'votes' ? 'selected' : null)} onClick={this.changeSort}>votes</li>
+                      </div>
                     </div>
                   </div>
-                </div>
               </section>
-              <div className="listings">
+              <div>
                 { questions }
               </div>
             </div>
@@ -739,11 +739,11 @@ export var PaginatedAdvice = React.createClass({
   render: function () {
     var advice = this.renderAdvice();
     return (
-      <div className = "table-100">
-        <section className="main-content user-qa-list main-inner-col">
-            <div className = "inner-content-slug">
-              <section className="page-header page-header-table"></section>
-              <div className="listings">
+      <div>
+        <section>
+            <div>
+              <section></section>
+              <div>
                 { advice }
               </div>
             </div>
