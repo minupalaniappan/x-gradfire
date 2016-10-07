@@ -194,6 +194,12 @@
 }
 
 /* tab sort */
+#content_stream {
+    .tabs-sort {
+        margin: inherit;
+        margin-left: auto;
+    }
+}
 .tabs-sort {
     max-width: 250px;
     margin: 0 auto;

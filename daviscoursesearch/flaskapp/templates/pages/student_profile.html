@@ -3,27 +3,24 @@
 {% set header_scripts = ['lib/chart.min.js','lib/jquery-2.2.0.min.js', 'lib/underscore.js'] %}
 {% include 'common/header.html' %}
 
-<section class = "main-inner">
-  <section class = "carousel">
-      <div class = "course-block" id = "popular">
-        <div id = ""></div>
+<section class = "carousel column-12">
+    <div class = "course-block column-12" id = "popular">
+    </div>
+    <div class = "course-block column-12" id = "discover"></div>
+    <div class = "course-block column-12" id = "content">
+      <div id = "content_stream" class = "column-7"></div>
+      <div id = "notification_stream" class = "column-5"></div>
+    </div>
+    <div class = "course-block column-12" id = "courses">
+      <div class = "course-container">
+        <p class = "course-header-profile">Completed courses</p>
+        <div id = "previous_courses" class = "question"></div>
       </div>
-      <div class = "course-block" id = "discover"></div>
-      <div class = "course-block" id = "content">
-        <div id = "content_stream"></div>
-        <div id = "notification_stream"></div>
+      <div class = "course-container column-12">
+        <p class = "course-header-profile">Following</p>
+        <div id = "saved_courses" class = "question"></div>
       </div>
-      <div class = "course-block" id = "courses">
-        <div class = "course-container">
-          <p class = "course-header-profile">Completed courses</p>
-          <div id = "previous_courses" class = "question"></div>
-        </div>
-        <div class = "course-container">
-          <p class = "course-header-profile">Following</p>
-          <div id = "saved_courses" class = "question"></div>
-        </div>
-      </div>
-  </section>
+    </div>
 </section>
 
 
