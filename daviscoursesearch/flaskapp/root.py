@@ -686,6 +686,13 @@ def user_relevant_answers():
         page=int(request.args.get('page', 1)),
         sort=request.args.get('sort', 'recent'))
 
+@app.route('/api/user/notifications')
+@auth_required
+def user_notifications():
+    page = int(request.args.get('page', 1))
+    notifications = service.notifications.notifications_for_user(session['user_id'], page=page)
+    return json.dumps(notifications, cls=utils.SchemaEncoder)
+
 @app.route('/api/user/courses/saved')
 @auth_required
 def user_saved_courses():

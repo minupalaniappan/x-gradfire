@@ -5,7 +5,8 @@ const Endpoints = {
     addAdvice: '/api/add_advice',
     adviceForCourse: (subject, number) => `/api/course/${subject}/${number}/advice`,
     adviceForSavedCourses: '/api/user/courses/saved/advice',
-    adviceGivenByUser: '/api/user/advice'
+    adviceGivenByUser: '/api/user/advice',
+    notificationsForUser: '/api/user/notifications'
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
@@ -121,6 +122,13 @@ class ApiAdvice {
         fetchWithParams(Endpoints.adviceForCourse(subject, number), {sort: sort}, callback)
     }
 }
+
+class ApiUser {
+    notifications(callback, page=1) {
+        fetchWithParams(Endpoints.notificationsForUser, {page: page}, callback)
+    }
+}
 export let Questions = new ApiQuestions();
 export let Courses = new ApiCourses();
 export let Advice = new ApiAdvice();
+export let User = new ApiUser();
