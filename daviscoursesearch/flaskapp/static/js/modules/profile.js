@@ -43,4 +43,7 @@ export function _init() {
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
 
+	ReactDOM.render(<mycourses.Top50 />, document.getElementById('top-50'));
+	ReactDOM.render(<mycourses.MajorGenre />, document.getElementById('major_genre'));
+	ReactDOM.render(<mycourses.GradeGenre />, document.getElementById('grade_genre'));
 }

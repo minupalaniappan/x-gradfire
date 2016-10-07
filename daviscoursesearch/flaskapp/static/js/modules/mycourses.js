@@ -77,3 +77,37 @@ export var CompletedList = React.createClass({
 		);
 	}
 });
+
+export var Top50 = React.createClass({
+
+	render: function () {
+		var dummy_data = Array(30).fill({subject: 'ECS', number: '30', title: 'Introduction to programming'});
+		return (
+			<div className = "top-50">
+				<p className = "course-header-profile">Trending 50</p>
+				<p className = "caption">The 50 hottest classes in your major right now</p>
+				<div className = "column-12 question">
+					{dummy_data.map(function(obj, index) {
+			            return (
+			            	<li className = "course-cell column-12">
+								<p className = "column-2">{index+1}.</p>
+								<div className = "column-10">
+									<p>{obj.subject}{obj.number}</p>
+									<span>{obj.title}</span>
+								</div>
+							</li>
+			            );
+			        })}
+				</div>
+			</div>
+		);
+	}
+});
+
+/*export var MajorGenre = React.createClass({
+
+});
+
+export var GradeGenre = React.createClass({
+
+});*/
