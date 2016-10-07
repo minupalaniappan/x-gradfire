@@ -121,6 +121,8 @@ export var GenericBlock = React.createClass({
 		return (
 			<div id = {this.props.id}>
 				<p className = "course-header-profile">{this.props.header}</p>
+				<p className = "caption">{this.props.caption}</p>
+
 				<div className={"column-" + this.props.column_size + " question"}>
 					{dummy_data.map(function(row, i) {
 			          return (

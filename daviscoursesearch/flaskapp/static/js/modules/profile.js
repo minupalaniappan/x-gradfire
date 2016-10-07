@@ -39,13 +39,21 @@ export function _init() {
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'))
 	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
 	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
-	ReactDOM.render(<mycourses.Top50 />, document.getElementById('top-50'));
+	ReactDOM.render(<mycourses.GenericBlock
+		column_size = {12}
+		columns = {1}
+		header = {'Popular 50'}
+		id = {'popular'}
+		course_count = {50}
+		caption = {'The 50 best classes to take, ranked for you.'}
+	/>, document.getElementById('top-50'));
 	ReactDOM.render(<mycourses.GenericBlock
 		column_size = {12}
 		columns = {4}
 		header = {'Diving deep'}
 		id = {'deep'}
 		course_count = {15}
+		caption = {'Fascinating classes that focus on the mind, exotic culture and rich history.'}
 	/>, document.getElementById('dive_deep'));
 
 }
