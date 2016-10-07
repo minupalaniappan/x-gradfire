@@ -48,8 +48,14 @@ li {
     .search-form {
         display: none;
     }
-    .logo {
-        width: 20px;
+    .logocontainer {
+        display: table-cell;
+        vertical-align: middle;
+        position: relative;
+         top: 0px;
+         width: auto;
+         text-align: left;
+         position: default;
     }
 }
 

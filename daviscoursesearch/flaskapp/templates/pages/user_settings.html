@@ -5,42 +5,34 @@
 
 {% include 'common/header.html' %}
 
-<section class="main-inner clearfix">
-    <section class="page-header">
-        <div class="page-title">
-            <h3>Update Transcript</h3>
-            <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
-        </div>
-    </section>
-    <form action="/transcript_upload" method="POST">
-        <div class="form-group">
-            <textarea class="form-input" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
-                {{- 'Paste transcript here' -}}
-            </textarea>
+<section>
+     <h3>Update Transcript</h3>
+     <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
+        <form action="/transcript_upload" method="POST">
+            <div class="form-group">
+                <textarea class="form-input" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
+                    {{- 'Paste transcript here' -}}
+                </textarea>
             </div>
             <div class="form-group">
                 <input class="btn btn-primary" type="submit" value="UPDATE"/>
             </div>
-      </form>
-    <section class="page-header">
-        <div class="page-title">
-            <h3>About you</h3>
-        </div>
-    </section>
-    <form action="" method="POST" id="main_form">
-        {% include 'common/errors.html' %}
-        <div class="form-group">
-            <input class="form-input" type="text" name="name" value="{{ user_meta['name'] }}" />
-        </div>
-        <div class="form-group">
-            <input class="form-input" type="password" name="current_password" placeholder="Current password"/>
-        </div>
-        <div class="form-group">
-            <input class="form-input" type="password" name="new_password" placeholder="New password"/>
-        </div>
-        <div class="form-group">
-            <input class="btn btn-primary" type="submit" value="UPDATE">
-        </div>
-    </form>
+        </form>
+        <form action="" method="POST" id="main_form">
+            {% include 'common/errors.html' %}
+            <div class="form-group">
+                <input class="form-input" type="text" name="name" value="{{ user_meta['name'] }}" />
+            </div>
+            <div class="form-group">
+                <input class="form-input" type="password" name="current_password" placeholder="Current password"/>
+            </div>
+            <div class="form-group">
+                <input class="form-input" type="password" name="new_password" placeholder="New password"/>
+            </div>
+            <div class="form-group">
+                <input class="btn btn-primary" type="submit" value="UPDATE">
+            </div>
+        </form>
 </section>
+
 {% include 'common/footer.html' %}
