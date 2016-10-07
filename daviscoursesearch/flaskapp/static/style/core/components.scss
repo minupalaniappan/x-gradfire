@@ -6,6 +6,10 @@
     border: 1px solid $logo;
     border-radius: 2px;
     background-color: white;
+    &.btn-delete {
+        border: none;
+        padding: 0px;
+    }
 }
 
 .form-input {
