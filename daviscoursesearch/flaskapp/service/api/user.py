@@ -2,6 +2,8 @@ from ...utils.course_utils import course_query
 from ...utils import student_utils as student
 from ...models.models import CourseQuery, FilterConditions
 from ....common import constants
+import random
+
 COURSES_PER_PAGE = 20
 def _major_courses_for_user(user_id):
     user_meta = student.user_meta_by_id(user_id)
@@ -29,6 +31,18 @@ def _no_prereq_courses():
 
     return course_query(*query.sql_and_values())
 
+def _reservoir_sample(courses, n):
+    sample = []
+    # TY Knuth
+    for idx, course in enumerate(courses):
+        if idx < n:
+            sample.append(course)
+        elif idx >= n and random.random() < n/float(idx+1):
+            replace = random.randint(0,len(sample) - 1)
+            sample[replace] = course
+
+    return sample
+
 def discover_courses(user_id, page=1):
     """
     Returns samples of courses:
@@ -48,11 +62,13 @@ def discover_courses(user_id, page=1):
 
 
     """
-    major_courses = _major_courses_for_user(user_id)
 
-    ge_courses = _ge_courses()
+    major_courses = _reservoir_sample(_major_courses_for_user(user_id), 5)
 
-    no_prereq_courses = _no_prereq_courses()
+    ge_courses = _reservoir_sample(_ge_courses(), 10)
+
+    no_prereq_courses = _reservoir_sample(_no_prereq_courses(), 5)
 
     discoveries = major_courses + ge_courses + no_prereq_courses
+
     return discoveries
