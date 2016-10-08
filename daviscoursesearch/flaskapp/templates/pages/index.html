@@ -4,37 +4,41 @@
 {% include 'common/header.html' with context %}
 {% import 'common/forms.html' as forms %}
 
-<section>
-    <div>
-        <form action="/signup" method="POST" id="signup">
-            {% include 'common/errors.html' %}
-            <div class="form-group">
-                <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
-            </div>
-            <div>
-                {{ forms.role_select() }}
-            </div>
-            <div class="form-group">
-                <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
-            </div>
-            <div class="form-group">
-                <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
-            </div>
-            <input type="hidden" name="userRole" value="student" id="userRole" />
-            <div class="form_row">
-              <button type="submit">Continue</button>
-            </div>
-        </form>
-        <form id="searchform" action="/search">
-            <div>
-                <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" placeholder="e.g CMN 10 or Bobby Johnson">
-                <span>
-                    <input type="submit" value="SEARCH">
-                </span>
-            </div>
-        </form>
+<div class = "index">
+    <div class = "wrapper">
+        <div class = "column-12">
+             <div class = "column-9"><p class="logobolded_font">grad<span class="logo_font">fire</span></p></div>
+             <div class = "column-3"><button class = "btn loading">Sign in</button></div>
+        </div>
     </div>
-</section>
+    <!--<form action="/signup" method="POST" id="signup">
+        {% include 'common/errors.html' %}
+        <div class="form-group">
+            <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
+        </div>
+        <div>
+            {{ forms.role_select() }}
+        </div>
+        <div class="form-group">
+            <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
+        </div>
+        <div class="form-group">
+            <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
+        </div>
+        <input type="hidden" name="userRole" value="student" id="userRole" />
+        <div class="form_row">
+          <button type="submit">Continue</button>
+        </div>
+    </form>
+    <form id="searchform" action="/search">
+        <div>
+            <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" placeholder="e.g CMN 10 or Bobby Johnson">
+            <span>
+                <input type="submit" value="SEARCH">
+            </span>
+        </div>
+    </form>-->
+</div>
 <script type="application/ld+json">
 {
   "@context": "http://schema.org",
