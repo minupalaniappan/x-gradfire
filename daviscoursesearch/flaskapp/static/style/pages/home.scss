@@ -4,5 +4,15 @@
 	.wrapper {
 		max-width: 900px;
 		margin: 0 auto;
+		.logo-position {
+			position: relative;
+			top: 12px;
+		}
+		.banner-text {
+			font-weight: 700;
+			color: $logo;
+			text-align: center;
+			font-size: 40px;
+		}
 	}
 }

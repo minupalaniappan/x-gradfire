@@ -125,18 +125,41 @@ export var GenericBlock = React.createClass({
 
 				<div className={"column-" + this.props.column_size + " question"}>
 					{dummy_data.map(function(row, i) {
-			          return (
-			            <li key={i} className = {"course-cell column-" + props.column_size/props.columns}>
-			            	<p className = "column-2">{i+1}.</p>
-							<div className = "column-10">
-								<p>{row.subject}{row.number}</p>
-								<span>{row.title}</span>
-							</div>
-			            </li>
-			          );
+					  switch (props.card_type) {
+					  	case 'ListItem1':
+					  		return (
+					            <li key={i} className = {"course-cell column-" + props.column_size/props.columns}>
+					            	<p className = "column-2">{i+1}.</p>
+									<div className = "column-10">
+										<p>{row.subject}{row.number}</p>
+										<span>{row.title}</span>
+									</div>
+					            </li>
+					        );
+					  	case 'ListItem2':
+					  	case 'ListItem3':
+					  	case 'ListItemFull':
+					  	default:
+					  		return(<p>Default</p>);
+					  		break;
+					  }
 			        })}
 				</div>
 			</div>
 		);
 	}
-})
+});
+
+export var ListItem1 = React.createClass({
+	render: function () {
+		return (
+			<li key={i} className = {"course-cell column-" + props.column_size/props.columns}>
+            	<p className = "column-2">{i+1}.</p>
+				<div className = "column-10">
+					<p>{row.subject}{row.number}</p>
+					<span>{row.title}</span>
+				</div>
+			</li>
+		)
+	}
+});
