@@ -4,24 +4,22 @@
 {% include 'common/header.html' with context %}
 {% import 'common/forms.html' as forms %}
 
-<section class="home-wrapper">
-    <div class="container" style = "background-color: transparent">
-        <header class="home-nav">
+<section>
+    <div>
+        <header>
             <div class="logo-container">
                 <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                    <img class="logo" src="{{ url_for('static', filename = 'imgs/logo.svg') }}">
-                    <img class = "textLogo" src="{{ url_for('static', filename = 'imgs/banner.svg') }}">
                 </a>
             </div>
             <div class="home-nav-right">
                 <a class="btn btn-primary nm" href="/login">LOG IN</a>
             </div>
         </header>
-        <div class="home-center clearfix">
+        <div>
             <h1>Take classes you actually want to take</h1>
             <h3>Get better grades by taking the courses you love</h3>
-            <div class="home-signup-form">
-                <div class="inner">
+            <div>
+                <div>
                     <form action="/signup" method="POST" id="signup">
                         {% include 'common/errors.html' %}
                         <div class="form-group">
@@ -38,7 +36,7 @@
                         </div>
                         <input type="hidden" name="userRole" value="student" id="userRole" />
                         <div class="form_row">
-                          <button class="btn btn-primary" type="submit">Continue</button>
+                          <button type="submit">Continue</button>
                         </div>
                     </form>
                 </div>
@@ -46,18 +44,16 @@
         </div>
     </div>
 </section>
-<section class="home-search">
-    <div class="container">
+<section>
         <h3>Try it out, search for a class or professor.</h3>
         <form id="searchform" action="/search">
-            <div class="searchterm form-group inline">
-                <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" class="form-input" placeholder="e.g CMN 10 or Bobby Johnson">
-                <span class="form-group-btn">
-                    <input class="btn btn-primary" type="submit" value="SEARCH">
+            <div>
+                <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" placeholder="e.g CMN 10 or Bobby Johnson">
+                <span>
+                    <input type="submit" value="SEARCH">
                 </span>
             </div>
         </form>
-    </div>
 </section>
 <script type="application/ld+json">
 {
