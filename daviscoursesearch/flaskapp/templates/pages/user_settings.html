@@ -6,19 +6,19 @@
 {% include 'common/header.html' %}
 
 <section class = "column-12" style = "max-width: 500px; float: none; margin: 0 auto">
-     <h3>Update Transcript</h3>
-     <a target="_blank" class="visit_oasis" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Click to visit OASIS</a>
-        <form action="/transcript_upload" method="POST">
-            <div class="form-group column-12">
-                <textarea class="form-input column-10" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
+        <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true"><p class = "course-header-profile" style = "text-decoration: underline">Update Transcript</p></a>
+        <form action="/transcript_upload" method="POST" style = "text-align: center">
+            <div class="form-group">
+                <textarea class="form-input column-12" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
                     {{- 'Paste transcript here' -}}
                 </textarea>
-                <div class = "column-2">
-                    <input class="btn btn-primary" type="submit" value="UPDATE"/>
+                <div>
+                    <input class="btn form-login-register column-12" type="submit" value="UPDATE"/>
                 </div>
             </div>
         </form>
-        <form action="" method="POST" id="main_form" class = "column-12">
+        <p class = "course-header-profile">Edit profile</p>
+        <form action="" method="POST" id="main_form" style = "text-align: center">
             {% include 'common/errors.html' %}
             <div class="form-group">
                 <input class="form-input column-12" type="text" name="name" value="{{ user_meta['name'] }}" />
@@ -30,7 +30,7 @@
                 <input class="form-input column-12" type="password" name="new_password" placeholder="New password"/>
             </div>
             <div class="form-group">
-                <input class="btn btn-primary" type="submit" value="UPDATE">
+                <input class="btn form-login-register" type="submit" value="UPDATE">
             </div>
         </form>
 </section>

@@ -10,6 +10,19 @@
         border: none;
         padding: 0px;
     }
+    &.form-login-register {
+        padding: 5px 10px;
+        font-weight: 700;
+        font-size: 14px;
+    }
+    &.loading {
+        border: 2px solid $logo;
+        border-radius: 3px;
+        background-color: white;
+        font-weight: 700;
+        padding: 10px 15px;
+        margin: 5px 0px;
+    }
 }
 
 .form-input {
