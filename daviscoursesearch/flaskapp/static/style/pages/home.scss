@@ -33,16 +33,16 @@
 		}
 	}
 	form {
-		max-width: 500px;
+		max-width: 400px;
 		margin: 0 auto;
 		text-align: center;
-		padding: 25px 15px;
+		padding: 10px 15px;
 		background-color: $ultra-light-gray;
 		border: 1px solid $super-light-gray;
 		select {
 			border: 0px;
 		    width: 100%;
-		    color: $green;
+		    color: $logo;
 		    font-weight: 700;
 		    -webkit-appearance: none;
 		    -moz-appearance: none;
@@ -60,5 +60,9 @@
 		background-color: $nav-bottom;
 		border-top: 1px solid $super-light-gray;
 		padding: 20px 0px;
+	}
+	.features {
+		@extend .register;
+		background-color: white;
 	}
 }

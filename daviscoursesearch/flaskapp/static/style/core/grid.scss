@@ -1,3 +1,34 @@
-@mixin col($col, $max-cols: 12) {
-  width: (100%/$max-cols)*$col;
+*,
+*:after,
+*:before {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    }
+
+.wrapper {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.wrapper:after,
+.row:after {
+      content: "";
+      display: table;
+      clear: both;
+      }
+
+[class*='column-'] {
+    float: left;
+    padding: 0.5em;
+    width: 100%;
+    min-height: 1px;
+    }
+
+@for $i from 1 through 12 {
+    .column-#{$i} {
+        width: 100% / 12 * $i;
+    }
 }

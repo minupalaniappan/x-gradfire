@@ -1,10 +1,21 @@
 //All your font work
-h1 { font-size: 36px; }
-h2 { font-size: 30px; }
-h3 { font-size: 24px; }
-h4 { font-size: 18px; }
-h5 { font-size: 14px; }
-h6 { font-size: 12px; }
+@mixin font-size($sizeValue: 1.6) {
+  @if $sizeValue < 19 {
+    line-height: 1.5em;
+  }
+  @else {
+    line-height: 1em;
+  }
+
+  font-size: ($sizeValue) + px;
+}
+
+h1 { @include font-size(36); font-weight: 700; color: $logo; }
+h2 { @include font-size(22); font-weight: 700; color: $dark-gray; }
+h3 { @include font-size(18); font-weight: 400; color: $light-gray; }
+h4 { @include font-size(15); font-weight: 300; color: $gray; }
+h5 { @include font-size(13); font-weight: 300; color: $dark-gray; }
+h6 { @include font-size(12); font-weight: 100; color: $dark-gray; }
 
 h1,h2,h3,h4,h5,h6 {
     margin: 0;
