@@ -17,27 +17,6 @@
                     <p class = "banner-sub-text">Find new courses personalized for you</p>
                 </div>
             </div>
-            <!--<div>
-                <form action="/signup" method="POST" id="signup" class = "column-5">
-                    {% include 'common/errors.html' %}
-                    <div>
-                        <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
-                    </div>
-                    <div>
-                        {{ forms.role_select() }}
-                    </div>
-                    <div>
-                        <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
-                    </div>
-                    <div>
-                        <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
-                    </div>
-                    <input type="hidden" name="userRole" value="student" id="userRole" />
-                    <div>
-                        <button type="submit">Continue</button>
-                    </div>
-                </form>
-            </div>-->
         </div>
         <!--<form id="searchform" action="/search">
             <div>
@@ -46,18 +25,37 @@
                     <input type="submit" value="SEARCH">
                 </span>
             </div>
-        </form>-->
+        </form>
+        <div class = "column-6">
+            <form action="/signup" method="POST" id="signup" class = "column-9">
+                {% include 'common/errors.html' %}
+                <div>
+                    <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
+                </div>
+                <div>
+                    {{ forms.role_select() }}
+                </div>
+                <div>
+                    <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
+                </div>
+                <div>
+                    <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
+                </div>
+                <input type="hidden" name="userRole" value="student" id="userRole" />
+                <div>
+                    <button type="submit">Continue</button>
+                </div>
+            </form>
+        </div>
+        -->
         <div class = "register column-12">
             <div class = "wrapper">
-                <div class = "column-6"></div>
-                <div class = "column-6">
-                    <form action="/signup" method="POST" id="signup" class = "column-9">
+                <div class = "column-12">
+                    <p class = "register-sub-text">Join thousands of students today</p>
+                    <form action="/signup" method="POST" id="signup">
                         {% include 'common/errors.html' %}
                         <div>
                             <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
-                        </div>
-                        <div>
-                            {{ forms.role_select() }}
                         </div>
                         <div>
                             <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
@@ -67,7 +65,10 @@
                         </div>
                         <input type="hidden" name="userRole" value="student" id="userRole" />
                         <div>
-                            <button type="submit">Continue</button>
+                            {{ forms.role_select() }}
+                        </div>
+                        <div>
+                            <button type="submit" class = "btn loading">Continue</button>
                         </div>
                     </form>
                 </div>
