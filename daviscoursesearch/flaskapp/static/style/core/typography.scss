@@ -1,5 +1,5 @@
 //All your font work
-@mixin font-size($sizeValue: 1.6) {
+@mixin font-size($sizeValue: 1) {
   @if $sizeValue < 19 {
     line-height: 1.5em;
   }

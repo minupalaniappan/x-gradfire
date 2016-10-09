@@ -4,37 +4,19 @@
 //Bootstrap styles
 @import 'bootstrap/_mixins.scss';
 @import 'bootstrap/_variables.scss';
-@import 'bootstrap/_popovers.scss';
-@import 'bootstrap/_modals.scss';
 
-//Admin styles
-@import 'admin/prereq_manager.scss';
-@import 'admin/major_input.scss';
-@import 'admin/major_reqs.scss';
-@import 'core/reset.scss';
 
 
 //Common styles
-@import 'core/colors.scss';
 @import 'core/typography.scss';
 @import 'core/grid.scss';
 @import 'core/layout.scss';
 @import 'core/components.scss';
-@import 'common/form.scss';
 
 
 // Pages
 @import 'pages/home.scss';
-@import 'pages/results.scss';
 @import 'pages/course.scss';
 @import 'pages/instructor.scss';
 @import 'pages/profile.scss';
-@import 'pages/login.scss';
-@import 'pages/signup.scss';
-@import 'pages/user_settings.scss';
-@import 'pages/transcript_upload.scss';
-@import 'pages/schedule.scss';
-@import 'pages/major.scss';
-@import 'pages/single_question_answer.scss';
-@import 'pages/about.scss';
 @import 'pages/mycourses.scss';
