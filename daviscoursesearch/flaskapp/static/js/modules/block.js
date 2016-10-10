@@ -1,6 +1,7 @@
 import * as common from 'common'
 import * as update from 'update'
 import * as infiniteload from 'infiniteload'
+import * as cards from 'cards'
 
 
 export var GenericBlock = React.createClass({
@@ -33,15 +34,22 @@ export var GenericBlock = React.createClass({
 		}
 	},
 	render: function () {
-		if (this.state.functionType)
-			this.setState({
-				data: this.state.data.reverse()
-			})
-		var component;
+		var data;
+		if (!this.props.data)
+			data = Array(30).fill({subject: 'ECS', number: '030', title: 'Functional Programming'});
+		else
+			data = this.props.data;
 		if (this.props.fetchComponentsWithCallback)
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
+		else {
+			component = (<cards.Template
+							column_size={4}
+							columns={1}
+							data={data}
+				/>);
+		}
 		return (
-			<div>
+			<div className="column-12">
 				<div id = {this.props.id}>
 					<p className = "course-header-profile">{this.props.header}</p>
 					<p className = "caption">{this.props.caption}</p>

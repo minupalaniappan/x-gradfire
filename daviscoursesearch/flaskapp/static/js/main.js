@@ -1,5 +1,4 @@
 import * as common from 'common'
-import * as update from 'update'
 import * as graph from 'graph'
 import * as profnote from 'profnote'
 import * as infiniteload from 'infiniteload'
@@ -12,11 +11,9 @@ import * as instructor from 'instructor'
 import * as login from 'login'
 import * as signup from 'modules/signup'
 import * as block from 'modules/block'
-import * as transcript_upload from 'transcript_upload'
 import * as user_settings from 'user_settings'
-import * as question from 'question'
-import * as answer from 'modules/answer'
-
+import * as update from 'modules/update'
+import * as cards from 'modules/cards'
 
 var initByPage = {
   'index': index._init,
@@ -26,10 +23,7 @@ var initByPage = {
   'instructor': instructor._init,
   'login': login._init,
   'signup': signup._init,
-  'transcript_upload': transcript_upload._init,
   'user_settings': user_settings._init,
-  'question': question._init,
-  'answer': answer._init,
 };
 
 var start = function() {

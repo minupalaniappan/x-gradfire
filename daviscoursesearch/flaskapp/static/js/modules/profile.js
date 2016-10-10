@@ -52,7 +52,6 @@ export function _init() {
 		columns = {4}
 		header = {'Following'}
 		id = {'following'}
-		object_count = {window.ADDED_COURSES.length}
 		caption = {'Classes you are interested in'}
 		data = {window.ADDED_COURSES}
 		type = {'courses'}
@@ -64,7 +63,6 @@ export function _init() {
 		columns = {1}
 		header = {'Popular 50'}
 		id = {'popular'}
-		object_count = {50}
 		caption = {'The 50 best classes to take, ranked for you.'}
 		type = {'courses'}
 	/>, document.getElementById('top-50'));
