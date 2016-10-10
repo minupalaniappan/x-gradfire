@@ -15,22 +15,32 @@ def _major_courses_for_user(user_id):
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
 
-    return course_query(*query.sql_and_values())
+    courses = course_query(*query.sql_and_values())
+    for course in courses:
+        course['relevancy'] = 'major'
 
+    return courses
 def _ge_courses():
     query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) > 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
 
-    return course_query(*query.sql_and_values())
+    courses = course_query(*query.sql_and_values())
+    for course in courses:
+        course['relevancy'] = 'ge'
+
+    return courses
 
 def _no_prereq_courses():
     query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) = 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
 
-    return course_query(*query.sql_and_values())
+    courses = course_query(*query.sql_and_values())
+    for course in courses:
+        course['relevancy'] = 'no_prereq'
 
+    return courses
 def _reservoir_sample(courses, n):
     sample = []
     # TY Knuth
