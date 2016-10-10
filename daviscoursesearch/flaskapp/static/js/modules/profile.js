@@ -59,7 +59,7 @@ export function _init() {
 
 		/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<GenericBlock
-		column_size = {12}
+		column_size = {6}
 		columns = {1}
 		header = {'Popular 50'}
 		id = {'popular'}
@@ -67,11 +67,10 @@ export function _init() {
 		type = {'courses'}
 	/>, document.getElementById('top-50'));
 	ReactDOM.render(<GenericBlock
-		column_size = {12}
+		column_size = {6}
 		columns = {4}
 		header = {'Diving deep'}
 		id = {'deep'}
-		object_count = {15}
 		caption = {'Fascinating classes that focus on the mind, exotic culture and rich history.'}
 		type = {'courses'}
 	/>, document.getElementById('dive_deep'));
