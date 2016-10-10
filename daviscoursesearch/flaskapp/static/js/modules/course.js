@@ -45,26 +45,12 @@ var QuestionPrompt = React.createClass({
 });
 
 var AdviceBody = React.createClass({
-  getInitialState: function () {
-    return ({
-      advicedata: this.props.advice,
-    });
-  },
   addAdvice: function (text) {
     Advice.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
-      console.log(payload);
-      //var jsnpayload = JSON.parse(payload);
-      //var adviceList = update.addItem(this.state.advicedata, jsnpayload);
-      /*this.setState({
-        advicedata: adviceList
-      });*/
     });
   },
-  renderAdvice: function () {
-    return (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} title={'Student advice'}/>);
-  },
   render: function () {
-    var advice = this.renderAdvice();
+    var advice = (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} title={'Student advice'}/>);
     var responseBox = (<common.Response type={'advice'} sendResponse={this.addAdvice}/>);
     return (
       <div>
@@ -76,23 +62,12 @@ var AdviceBody = React.createClass({
 })
 
 var QuestionBody = React.createClass({
-  getInitialState: function () {
-    return ({
-      questiondata: this.props.questions
-    })
-  },
   sendQuestion: function (response) {
     common.addQuestion(response, (payload) => {
-      var jsnpayload = JSON.parse(payload);
-      var questionList = update.addItem(this.state.questiondata, jsnpayload);
-      this.setState({
-        questiondata: questionList
-      });
     });
   },
   render: function () {
-    var responseBox;
-    responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion} deleteQuestion = {this.deleteQuestion}/>)
+    var responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion} deleteQuestion = {this.deleteQuestion}/>)
     return (
       <div>
         { responseBox }
@@ -103,16 +78,6 @@ var QuestionBody = React.createClass({
     )
   }
  });
-
-var RegisterToViewGrades = React.createClass({
-  render: function() {
-    return (
-      <div>
-
-      </div>
-    );
-  }
-})
 
 export var _init = function() {
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);

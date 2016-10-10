@@ -5,6 +5,7 @@ import Autocomplete from 'autocomplete'
 import "../../../../../node_modules/whatwg-fetch/fetch";
 import * as infiniteload from 'infiniteload'
 import { Questions } from 'api'
+import { GenericBlock } from 'block'
 
 
 var sassVariables;
@@ -657,9 +658,17 @@ export var PaginatedQuestions = React.createClass({
   },
   fetchQuestionsWithCallback: function(page, callback) {
     this.props.questionApiFunc(page, this.state.sort, (questions) => {
-      var components = questions.map((question) =>
-          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave} showBadges = {this.props.showBadges}/>
-      );
+      var components = (<GenericBlock
+        column_size = {12}
+        columns = {1}
+        header = {'Questions'}
+        id = {'questions'}
+        object_count = {questions.length}
+        caption = {'Questions about this class'}
+        data = {questions}
+        type = {'questions'}
+        key={createReactRootIndex()}
+      />);
       callback(components)
     })
   },
@@ -727,9 +736,17 @@ export var PaginatedAdvice = React.createClass({
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(page, (advice) => {
-      var components = advice.map((perAdvice) =>
-          <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
-      );
+      var components = (<GenericBlock
+        column_size = {12}
+        columns = {1}
+        header = {'Advice'}
+        id = {'advice'}
+        object_count = {advice.length}
+        caption = {'Advice for this course'}
+        data = {advice}
+        type = {'advices'}
+        key={createReactRootIndex()}
+      />);
       callback(components)
     })
   },
@@ -790,10 +807,17 @@ export var PaginatedNotifications = React.createClass({
   },
   fetchNotificationWithCallback: function(page, callback) {
     this.props.notificationApiFunc((notifications) => {
-      console.log(notifications);
-      var components = notifications.map((notification) =>
-          <Notification key={createReactRootIndex()} {...notification} />
-      );
+      var components = (<GenericBlock
+        column_size = {12}
+        columns = {1}
+        header = {'Notifications'}
+        id = {'notifications'}
+        object_count = {notifications.length}
+        caption = {'Updates about your content'}
+        data = {notifications}
+        type = {'notifications'}
+        key={createReactRootIndex()}
+      />);
       callback(components)
     }, page);
   },
@@ -832,7 +856,22 @@ export var Notification = React.createClass({
       </div>
       );
   }
-})
+});
+
+export var CourseBlock = React.createClass({
+  render: function () {
+    var courses = [];
+    return (
+        <li key={this.props.index} className = {"course-cell column-" + this.props.column_size/this.props.columns}>
+              <p className = "column-2">{this.props.index+1}.</p>
+              <div className = "column-10">
+                <p>{this.props.subject}{this.props.number}</p>
+                <span>{this.props.title}</span>
+              </div>
+        </li>
+    );
+  }
+});
 
 
 loadSassVariables();

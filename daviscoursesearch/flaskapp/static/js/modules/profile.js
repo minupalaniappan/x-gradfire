@@ -1,6 +1,6 @@
 import * as common from 'common'
 import * as update from 'update'
-import * as mycourses from 'mycourses'
+import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
 
 
@@ -36,24 +36,44 @@ export function _init() {
 	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
 	const notification_stream = (<common.PaginatedNotifications notificationApiFunc={User.notifications}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
-	ReactDOM.render(notification_stream, document.getElementById('notification_stream'))
-	ReactDOM.render(<mycourses.CompletedList />, document.getElementById('previous_courses'));
-	ReactDOM.render(<mycourses.SavedList />, document.getElementById('saved_courses'));
-	ReactDOM.render(<mycourses.GenericBlock
+	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
+	ReactDOM.render(<GenericBlock
+		column_size = {12}
+		columns = {4}
+		header = {'Completed'}
+		id = {'completed'}
+		object_count = {window.completed_courses.length}
+		caption = {'Classes you have already taken'}
+		data = {window.completed_courses}
+		type = {'courses'}
+		/>, document.getElementById('previous_courses'));
+	ReactDOM.render(<GenericBlock
+		column_size = {12}
+		columns = {4}
+		header = {'Following'}
+		id = {'following'}
+		object_count = {window.ADDED_COURSES.length}
+		caption = {'Classes you are interested in'}
+		data = {window.ADDED_COURSES}
+		type = {'courses'}
+		/>, document.getElementById('saved_courses'));
+	ReactDOM.render(<GenericBlock
 		column_size = {12}
 		columns = {1}
 		header = {'Popular 50'}
 		id = {'popular'}
-		course_count = {50}
+		object_count = {50}
 		caption = {'The 50 best classes to take, ranked for you.'}
+		type = {'courses'}
 	/>, document.getElementById('top-50'));
-	ReactDOM.render(<mycourses.GenericBlock
+	ReactDOM.render(<GenericBlock
 		column_size = {12}
 		columns = {4}
 		header = {'Diving deep'}
 		id = {'deep'}
-		course_count = {15}
+		object_count = {15}
 		caption = {'Fascinating classes that focus on the mind, exotic culture and rich history.'}
+		type = {'courses'}
 	/>, document.getElementById('dive_deep'));
 
 }

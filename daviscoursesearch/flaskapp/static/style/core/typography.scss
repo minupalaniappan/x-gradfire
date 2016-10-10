@@ -53,32 +53,7 @@ p {
     letter-spacing: -2.9px;
 }
 
-a {
-    cursor: pointer;
-    color: $primary;
-    display: inline-block;
-    position: relative;
-    text-decoration: none;
-    transition: color 0.25s;
-}
 
-a:hover {
-    text-decoration: underline;
-}
-
-a > span:hover {
-    text-decoration: underline;
-}
-
-.btn:hover {
-    text-decoration: none;
-}
-
-.dropdown {
-    a:hover {
-        text-decoration: none;
-    }
-}
 
 @media (min-width: 767px) {
     // only show hover state for desktop
