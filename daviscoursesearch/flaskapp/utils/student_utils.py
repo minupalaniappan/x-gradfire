@@ -123,6 +123,7 @@ def add_user(email, password, name, role, major_ids=None):
     raise InvalidEmailError('Email must end with @ucdavis.edu')
 
   verify_password(password)
+  role = 'student'
 
   if not name:
     raise InvalidNameError('Name field is required')
