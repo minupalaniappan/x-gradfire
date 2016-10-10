@@ -56,6 +56,8 @@ export function _init() {
 		caption = {'Classes you are interested in'}
 		data = {window.ADDED_COURSES}
 		type = {'courses'}
+		fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
+
 		/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<GenericBlock
 		column_size = {12}

@@ -62,9 +62,20 @@ var AdviceBody = React.createClass({
 })
 
 var QuestionBody = React.createClass({
-  sendQuestion: function (response) {
-    common.addQuestion(response, (payload) => {
+  getInitialState: function () {
+    return ({
+      localQuestions: []
     });
+  },
+  sendQuestion: function (response) {
+    var addedQuestion;
+    common.addQuestion(response, (payload) => {
+
+      addedQuestion = (<common.Question {...JSON.parse(payload)}/>);
+    });
+    this.setState({
+      localQuestions: this.state.localQuestions.push(addedQuestion)
+    })
   },
   render: function () {
     var responseBox = (<QuestionPrompt key={common.createReactRootIndex()} writeQuestion = {this.sendQuestion} deleteQuestion = {this.deleteQuestion}/>)
@@ -72,6 +83,7 @@ var QuestionBody = React.createClass({
       <div>
         { responseBox }
           <div className="questions-list">
+            { this.state.localQuestions }
             <common.PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} content={window.QUESTIONS} title={'Answer questions'} />
           </div>
       </div>

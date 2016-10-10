@@ -658,22 +658,24 @@ export var PaginatedQuestions = React.createClass({
   },
   fetchQuestionsWithCallback: function(page, callback) {
     this.props.questionApiFunc(page, this.state.sort, (questions) => {
-      var components = (<GenericBlock
-        column_size = {12}
-        columns = {1}
-        header = {'Questions'}
-        id = {'questions'}
-        object_count = {questions.length}
-        caption = {'Questions about this class'}
-        data = {questions}
-        type = {'questions'}
-        key={createReactRootIndex()}
-      />);
+      var components = questions.map((question) =>
+          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave} showBadges = {this.props.showBadges}/>
+      );
       callback(components)
     })
   },
   renderQuestions: function () {
-    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchQuestionsWithCallback} type={'questions'} hideSave = {this.props.hideSave}/>);
+    var components = (<GenericBlock
+        column_size = {12}
+        columns = {1}
+        header = {'Questions'}
+        id = {'questions'}
+        fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
+        caption = {'Questions about this class'}
+        type = {'questions'}
+        key={createReactRootIndex()}
+    />);
+    return (components);
   },
   render: function () {
     var questions = this.renderQuestions();
@@ -736,22 +738,24 @@ export var PaginatedAdvice = React.createClass({
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(page, (advice) => {
-      var components = (<GenericBlock
-        column_size = {12}
-        columns = {1}
-        header = {'Advice'}
-        id = {'advice'}
-        object_count = {advice.length}
-        caption = {'Advice for this course'}
-        data = {advice}
-        type = {'advices'}
-        key={createReactRootIndex()}
-      />);
+      var components = advice.map((perAdvice) =>
+          <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
+      );
       callback(components)
     })
   },
   renderAdvice: function () {
-    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchAdviceWithCallback} type={'advice'}/>);
+    var components = (<GenericBlock
+        column_size = {12}
+        columns = {1}
+        header = {'Advice'}
+        id = {'advice'}
+        fetchComponentsWithCallback={this.fetchAdviceWithCallback}
+        caption = {'Advice for this course'}
+        type = {'advices'}
+        key={createReactRootIndex()}
+      />);
+    return (components);
   },
   render: function () {
     var advice = this.renderAdvice();
@@ -807,22 +811,25 @@ export var PaginatedNotifications = React.createClass({
   },
   fetchNotificationWithCallback: function(page, callback) {
     this.props.notificationApiFunc((notifications) => {
-      var components = (<GenericBlock
-        column_size = {12}
-        columns = {1}
-        header = {'Notifications'}
-        id = {'notifications'}
-        object_count = {notifications.length}
-        caption = {'Updates about your content'}
-        data = {notifications}
-        type = {'notifications'}
-        key={createReactRootIndex()}
-      />);
+      var components = notifications.map((notification) =>
+          <Notification key={createReactRootIndex()} {...notification} />
+      );
       callback(components)
     }, page);
   },
   renderNotifications: function () {
-    return (<infiniteload.InfiniteList ref="infiniteList" key={createReactRootIndex()} fetchComponentsWithCallback={this.fetchNotificationWithCallback} type={'notifications'}/>);
+    var Notifications = (<GenericBlock
+          column_size = {12}
+          columns = {1}
+          header = {'Notifications'}
+          id = {'notifications'}
+          caption = {'Updates about your content'}
+          fetchComponentsWithCallback={this.fetchNotificationWithCallback}
+          type = {'notifications'}
+          key={createReactRootIndex()}
+    />);
+
+    return (Notifications);
   },
   render: function () {
     var notification_list = this.renderNotifications();
