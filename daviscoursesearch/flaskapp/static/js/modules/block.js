@@ -34,11 +34,12 @@ export var GenericBlock = React.createClass({
 		}
 	},
 	render: function () {
-		var data;
+		var dataToRender;
 		if (!this.props.data.length)
-			data = Array(30).fill({subject: 'ECS', number: '030', title: 'Functional Programming'});
+			dataToRender = Array(30).fill({subject: 'ECS', number: '030', title: 'Functional Programming'});
 		else
-			data = this.props.data;
+			dataToRender = this.props.data;
+
 		if (this.props.fetchComponentsWithCallback !== null)
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
 		else {
@@ -47,11 +48,12 @@ export var GenericBlock = React.createClass({
 					key = {common.createReactRootIndex()}
 					column_size={this.props.column_size}
 					columns={this.props.columns}
-					data={data}
+					data={dataToRender}
 				/>);
 		}
+		console.log(component);
 		return (
-			<div className="column-12">
+			<div className={"column-" + this.props.column_size}>
 				<div id = {this.props.id}>
 					<p className = "course-header-profile">{this.props.header}</p>
 					<p className = "caption">{this.props.caption}</p>
