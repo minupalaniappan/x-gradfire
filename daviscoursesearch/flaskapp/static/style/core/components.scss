@@ -172,4 +172,16 @@ input {
 	.small { display: inline-block; margin-right: 15px; vertical-align: middle }
 }
 
+.auto-search-custom {
+	    border-radius: 0px 0px 3px 3px;
+	    border: 1px solid $ultra-light-gray;
+	    background-color: white;
+	    border-right: none;
+	    border-left: none;
+	    padding: 5px;
+	    position: absolute;
+	    left: 0px;
+	    right: 0px;
+	    top: 60px;
+}
 

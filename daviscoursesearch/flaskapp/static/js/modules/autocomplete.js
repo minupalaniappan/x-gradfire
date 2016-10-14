@@ -27,7 +27,7 @@ let Autocomplete = React.createClass({
       onChange () {},
       onSelect (value, item) {},
       renderMenu (items, value, style) {
-        return <div style={{...style, ...this.menuStyle}} children={items}/>
+        return (<div children={items} className = "auto-search-custom"/>);
       },
       shouldItemRender () { return true },
       menuStyle: {
