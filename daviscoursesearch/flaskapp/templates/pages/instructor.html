@@ -4,9 +4,9 @@
 
 {% include 'common/header.html' %}
 
-<div class = "instructor_container">
-	<section class="teacher_block page-header">
-		<h3 class="page-title">{{ instructor['name'] }}</h3>
+<div>
+	<section>
+		<h3>{{ instructor['name'] }}</h3>
 		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
 	</section>
 	<section class = "term-list"></section>

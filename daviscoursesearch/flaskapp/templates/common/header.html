@@ -1,4 +1,5 @@
 <!doctype html>
+<html>
 <head>
   <title>{{ title ~ ' - ' if title -}} discourse</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
@@ -33,11 +34,11 @@
   }
   </script>
 </head>
-<body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
+<body data-page="{{ page }}" id="page_{{ page if page else 'default' }}" class = "column-12">
     {% if page != "index" and page != "login" %}
-      <header class="navbar">
-        <div class="container">
-            <div class="search-form">
+      <header class = "column-12 padding-none">
+        <div class = "wrapper-12">
+            <div id = "search-box" class = "column-3">
               <form id="searchform" action="/search">
                 {% if '1' in request.args.getlist('satisfy_major') %}
                   <input type="hidden" name="satisfy_major" value="1" />
@@ -48,59 +49,58 @@
                 <div id="autocompleteSearch"></div>
               </form>
             </div>
-            <div class="logocontainer">
+            <div class = "column-6">
               <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                <p class="logobolded_font">grad<span class="logo_font">fire</span></p>
+                <p class="logo">gradfire</p>
               </a>
             </div>
-            <a class="mobile-link nh">
-                <span class="mobile-hamburger"></span>
-            </a>
-            <div class="navigation nav-right" id="user_actions">
+            <div id="user_actions" class = "column-3">
               {% if 'user_id' in session %}
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
-                    <li class="dropdown">
-                      {% if has_unread_notifications %}
-                        <span class="notif-indicator"></span>
-                      {% endif %}
-                      <a href="/profile">{{user_meta['name']}}</a>
-                      <ul class="dropdown-menu">
-                        <li>
-                          <a href="/settings">Settings</a>
-                        </li>
-                        <li>
-                          <a href="/logout" id="logout_header">Log Out</a>
-                        </li>
-                      </ul>
-                    </li>
+                     <li>
+                        <a href="/settings"><h3>Settings</h3></a>
+                      </li>
+                      <li>
+                        <a href="/logout"><h3>Log Out</h3></a>
+                      </li>
                   </ul>
               {% else %}
-                  <ul class = "logged-out-container">
+                  <ul>
                     <li>
-                      <a href="/login">Login</a>
+                      <a href="/login"><h4>Login</h4></a>
                     </li>
                     <li>
-                      <a href="/">Join</a>
+                      <a href="/"><h4>Join</h4></a>
                     </li>
                   </ul>
               {% endif %}
             </div>
         </div>
+        {% if page == "profile" %}
+          <section class="column-12 padding-2 bg-blue center">
+            <div class="column-12 wrapper-5 center">
+              {% if user_meta['role'] == 'student' %}
+                <p class = "tab column-4 tabs selected" data-name = "discover">FRESH DISCOVERY</p>
+                <p class = "tab column-4 tabs" data-name = "content">PROFILE</p>
+                <p class = "tab column-4 tabs" data-name = "courses">MY COURSES</p>
+              {% else %}
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
       </header>
-      {% if page == "profile" %}
-        <section class = "main-nav">
-          <div class = "main-nav-tabs">
-            {% if user_meta['role'] == 'student' %}
-              <li class = "tabs-children selected" data-name = "discover">Fresh discovery</li>
-              <li class = "tabs-children" data-name = "content">My content</li>
-              <li class = "tabs-children" data-name = "courses">Courses</li>
-            {% else %}
-            {% endif %}
-          </div>
-          <div class = "main-nav-btns"></div>
-        </section>
-      {% endif %}
-      <section id="main">
-        <div class="container" id="{{ page }}_content">
+      <section>
+        <script type="text/javascript">
+          $( "#autocompleteSearch" ).click(function(event) {
+            event.stopPropagation();
+            console.log("open");
+            $( "#search-box" ).removeClass("column-3").addClass("column-12");
+          });
+          $(window).click(function() {
+            console.log("close");
+            $( "#search-box" ).removeClass("column-12").addClass("column-3");
+          });
+        </script>
+        <div id="{{ page }}_content">
     {% endif %}

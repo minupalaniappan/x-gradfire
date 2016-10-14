@@ -89,13 +89,13 @@ export var InfiniteList = React.createClass({
 
         if (!this.state.isInfiniteLoading)
             load = (
-                <div className = "loadContainer">
-                    <button onClick={(this.state.isAtEnd) ? null : this.handleInfiniteLoad} className={(this.state.isAtEnd) ? 'btn loading' : "btn loading"} style={(this.state.isAtEnd) ? {cursor: 'default'} : {cursor: 'pointer'}}><p>{load_text}</p></button>
+                <div className="center padding-1 column-12">
+                    <button className="load" onClick={(this.state.isAtEnd) ? null : this.handleInfiniteLoad} style={(this.state.isAtEnd) ? {cursor: 'default'} : {cursor: 'pointer'}}><p>{load_text}</p></button>
                 </div>
             );
         else
-            load = (<div className = "loadContainer">
-                <button className={"btn loading"}><p>Loading...</p></button>
+            load = (<div className="center padding-1 column-12">
+                <button className="load"><p>Loading...</p></button>
             </div>);
 
 

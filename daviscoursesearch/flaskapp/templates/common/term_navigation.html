@@ -27,9 +27,9 @@
 {% endmacro %}
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}
-    <div class = "changeContainer">
-        <p class ="form-headers">TERM</p>
-        <select id = "term_select" class = "select-logo">
+    <div class="padding-1 column-12">
+        <h3 class = "padding-1">TERM</h3>
+        <select id = "term_select" class = "dropdown column-12">
             {% for term in terms %}
                 {% set session = pretty_sessions[term[1]] %}
                 <option {{ 'class=currentTerm' if term == currentTerm }} class = "specficTermWrapper">{{ pretty_sessions[term[1]] }}</option>

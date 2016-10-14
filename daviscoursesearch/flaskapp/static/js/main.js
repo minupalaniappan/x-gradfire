@@ -3,12 +3,10 @@ import * as graph from 'graph'
 import * as profnote from 'profnote'
 import * as infiniteload from 'infiniteload'
 import * as constants from 'constants'
-import * as index from 'index'
 import * as profile  from 'profile'
 import * as results from 'results'
 import * as course from 'course'
 import * as instructor from 'instructor'
-import * as login from 'login'
 import * as signup from 'modules/signup'
 import * as block from 'modules/block'
 import * as user_settings from 'user_settings'
@@ -16,12 +14,10 @@ import * as update from 'modules/update'
 import * as cards from 'modules/cards'
 
 var initByPage = {
-  'index': index._init,
   'profile': profile._init,
   'results': results._init,
   'course': course._init,
   'instructor': instructor._init,
-  'login': login._init,
   'signup': signup._init,
   'user_settings': user_settings._init,
 };
@@ -37,8 +33,4 @@ else {
   window.onload = start;
 }
 
-document.getElementsByClassName('mobile-link')[0].addEventListener("click", function(event){
-    event.preventDefault()
-    document.body.classList.toggle('nav-open');
-});
 ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));

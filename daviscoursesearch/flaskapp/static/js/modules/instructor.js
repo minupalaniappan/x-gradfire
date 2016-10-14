@@ -10,17 +10,17 @@ var CourseTaught = React.createClass({
 		});
 
 		if (currentlyTeaching)
-			term_history = (<p><span className = "current_instructor">{'Currently teaching, '}</span>{ "along with " + frequency + " times in the past" }</p>);
+			term_history = (<p><span>{'Currently teaching, '}</span>{ "along with " + frequency + " times in the past" }</p>);
 		else
 			term_history = (<p>{ 'Taught ' + frequency + " times in the past" }</p>);
 
 		return (
 			<div>
-				<li className="course">
-					<a className="course-title" href="">
+				<li>
+					<a href="">
 						<span>{ this.props.course[0][0] + this.props.course[0][1] }</span>: { this.props.course[0][2] }
 					</a>
-					<div className = "terms">
+					<div>
 						{ term_history }
 			        </div>
 				</li>

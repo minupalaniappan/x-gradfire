@@ -254,9 +254,9 @@ export var SaveCourse = React.createClass({
   render: function () {
     var currentMode;
     if (!this.state.mode)
-      currentMode = (<button className = "save-course" onClick={this.addCourse}><i className="fa fa-plus" aria-hidden="true"></i>Follow</button>);
+      currentMode = (<button className = "load" onClick={this.addCourse}>Follow</button>);
     else
-      currentMode = (<button className = "delete-course" onClick={this.deleteCourse}><i className="fa fa-minus" aria-hidden="true"></i>Unfollow</button>);
+      currentMode = (<button className = "load" onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
     return (<div>{currentMode}</div>);
   }
 });
@@ -271,11 +271,10 @@ export var AutocompleteSearch = React.createClass({
   },
   render: function () {
     var queryInputContainer  = (
-        <div className="input-wi" id="query_input_container">
+        <div className="foundation-form column-12" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
-          <i className="fa fa-search"></i>
           <Autocomplete
-            inputProps={{name: "q", id: "query_input_large", className: "form-input form-input-header input-small autocomplete", placeholder: "Search for a course or professor"}}
+            inputProps={{name: "q", id: "query_input_large", className: "", placeholder: "Search for a course or professor"}}
             ref="autocomplete"
             value={this.state.query}
             resize={this.state.resize}
@@ -295,14 +294,15 @@ export var AutocompleteSearch = React.createClass({
               <div
                 key={item.key}
                 id={item.key}
-                className="autocomplete-item"><a href={item.url}><div className={item.type}><p>{item.type}</p></div>
-                <span dangerouslySetInnerHTML={{__html: item.name}}></span></a></div>
+                className="autocomplete-item padding-1 column-12"><a href={item.url}><div className={item.type + " column-2"}><p>{item.type}</p></div>
+                <div className="column-10"><span dangerouslySetInnerHTML={{__html: item.name}}></span></div></a></div>
             )}
           />
+          <i className="fa fa-search column-1 right"></i>
         </div>);
 
     return (
-      <div className = "questionLauncherContainer">
+      <div>
         {queryInputContainer}
       </div>);
   }
@@ -315,7 +315,7 @@ export var Question = React.createClass ({
       votes: this.props.votes,
       userAnswered: this.props.userAnswered,
       userVoted: this.props.user_voted,
-      responseBoxIsShown: false,
+      responseBoxIsShown: true,
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
       isSaved: this.props.is_saved,
@@ -368,13 +368,6 @@ export var Question = React.createClass ({
       }, upvote(id, 'answer'));
     }
   },
-  toggleResponseBox: function () {
-    if (!this.state.userAnswered) {
-      this.setState({
-        responseBoxIsShown: !this.state.responseBoxIsShown,
-      });
-    }
-  },
   submitAnswer: function (answer) {
     if (answer) {
       addAnswer(answer, this.props.id, (payload) => {
@@ -409,7 +402,6 @@ export var Question = React.createClass ({
   },
   render: function () {
     var question, owner;
-    var replyText = update.mapElementTextToState('reply', this.state.userAnswered, this.state.responseBoxIsShown);
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
     var saveText = update.mapElementTextToState('isSaved', this.state.isSaved);
 
@@ -421,15 +413,12 @@ export var Question = React.createClass ({
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
         answers = this.buildAnswerSlug(this.state.answerdata);
-        questionAnswers = (<div className="question-answers">{ answers }</div>)
+        questionAnswers = (<div>{ answers }</div>)
     }
 
     if (!window.USER_META) {
-      replyQuestion = (<a href = {'/'}><button className="btn btn-primary btn-reply" type="button">{ replyText }</button></a>);
+      replyQuestion = (<a href = {'/'}><button type="button">{ replyText }</button></a>);
       //saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
-    }
-    if (!this.props.is_owner) {
-      replyQuestion = (<button className="btn btn-reply btn-green" type="button" onClick={this.toggleResponseBox}>{ replyText }</button>);
     }
     if (!this.props.hideSave && !this.props.is_owner) {
       //saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
@@ -438,37 +427,28 @@ export var Question = React.createClass ({
       //owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
-      deleteQuestion = (<button className="btn btn-link btn-delete" style = {{padding: 0 + 'px'}} type="button" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
+      deleteQuestion = (<button type="button" className="delete" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
     if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])
-      voteQuestion = (<button className="btn btn-link btn-vote" type="button" onClick={this.voteQuestion}>{ voteText }</button>);
-    if (this.state.responseBoxIsShown) {
-      if (this.props.deleteAnswerAfterRespond)
-        responseBox = (<Response type = {'question'} sendResponse={this.props.deleteAnswerAfterRespond.bind(null, this.props.id, this)} />);
-      else
-        responseBox = (<Response type = {'question'} sendResponse={this.submitAnswer} />);
-    }
+      voteQuestion = (<button type="button" onClick={this.voteQuestion}>{ voteText }</button>);
 
     if (!this.state.isDeleted)
       question = (
-        <div className="question">
-          <div className="question-notes">
-            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <span className="time">{prettyTimeStamp(this.props.timestamp)}</span><span className="dot"></span>
-            <span className="vote-count">{this.state.votes} Votes</span><span className="dot"></span>
-            <span className="answer-count">{this.state.answercount} Answers</span>
+        <div className="column-12 question-col">
+          <div className="column-12  qaheader">
+            <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
+            <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
+            <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
+            <p className="small">{this.state.answercount} Answers</p>
           </div>
-          <div className="question-title"><span>{this.props.question}</span></div>
-          { responseBox }
-          <div className="question-actions" style = {(this.state.responseBoxIsShown) ? {top: 15 + 'px', zIndex: 10, paddingBottom: 10 + "px"} : {}}>
-            { replyQuestion }
-            { voteQuestion }
-            { deleteQuestion }
-          </div>
+          <div className="column-12 "><p className="large">{this.props.question}</p></div>
+          <Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer} />
+          { voteQuestion }
+          { deleteQuestion }
           { questionAnswers }
         </div>
       );
 
-    return (<div className="question-wrapper">{ question }</div>);
+    return (<div>{ question }</div>);
   }
 });
 
@@ -476,110 +456,27 @@ export var Answer = React.createClass({
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
-      deleteAnswer = (<div><span className="dot"></span><button className="btn btn-link btn-delete" type="button" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
+      deleteAnswer = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
     if (!(this.props.is_owner)) {
-      saveAnswer = (<div><span className="dot"></span><button className="btn btn-link btn-save" type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button></div>);
-      voteAnswer = (<div><span className="dot"></span><button className="btn btn-gray btn-vote" type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button></div>);
+      saveAnswer = (<div><span className="dot"></span><button type="button" onClick={this.props.saveAnswer.bind(null, this.props.id)}>Save</button></div>);
+      voteAnswer = (<div><span className="dot"></span><button type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button></div>);
     }
     return (
-        <li className="answer">
-            <div className="answer-user">
-                <div className="user-info">
-                    <p className="answer-post"><span className="name">{this.props.answerer}</span>{this.props.answer}</p>
-                </div>
-                <div className="user-notes">
-                    <span className="time">{prettyTimeStamp(this.props.timestamp)}</span>
-                    <span className="dot"></span><span className="vote-count">{this.props.votes} Votes</span>
-                    { voteAnswer }
-                    { saveAnswer }
-                    { deleteAnswer }
-                </div>
+        <li className="column-12 answer">
+            <div>
+                <p className = "regular">{this.props.answer}</p>
+            </div>
+            <div className="qaheader">
+                <p className="small">{prettyTimeStamp(this.props.timestamp)}</p>
+                <span className="dot"></span><p className="small">{this.props.votes} Votes</p>
+                { voteAnswer }
+                { saveAnswer }
+                { deleteAnswer }
             </div>
         </li>
     )
   }
 });
-
-export var SingleAnswer = React.createClass({
-  getInitialState: function () {
-    var answer = this.fetchAnswer();
-    return ({
-      isDeleted: answer.deleted,
-      votes: answer.votes,
-      userVoted: answer.user_voted,
-      endorsements: answer.endorsements
-    });
-  },
-  fetchAnswer: function () {
-    var answer = update.fetchAnswerById(this.props.question.answers, this.props.answerId);
-    return (answer);
-  },
-  voteAnswer: function (id) {
-    if (!this.state.userVoted) {
-      this.setState({
-        votes: ++this.props.answer.votes,
-        userVoted: true
-      });
-
-    if (window.USER_META['role'] !== 'student')
-      this.setState({
-        endorsements: this.state.endorsements.concat(window.USER['name'])
-      });
-      upvote(id, 'answer');
-    }
-  },
-  saveAnswer: function (id) {
-
-  },
-  deleteAnswer: function (id) {
-
-  },
-  buildAnswer: function () {
-    var answer = this.fetchAnswer();
-    answer.saveAnswer = this.saveAnswer;
-    answer.voteAnswer = this.voteAnswer;
-    answer.deleteAnswer = this.deleteAnswer;
-    answer.major = 'Design';
-    return (<Answer {...answer}/>);
-  },
-  render: function () {
-    var answer = this.buildAnswer();
-    return (
-      <div className="question answer">
-        <div className="question-notes"><span className="course-code">{this.props.question.subject} {this.props.question.number}</span><span className="dot"></span>{this.props.question.answer_count} answer</div>
-        <div className="question-title"><span>{ this.props.question.question }</span></div>
-        <div className="question-answers">
-          { answer }
-        </div>
-      </div>
-    )
-  }
-});
-
-export var SingleQuestion = React.createClass({
-  render: function () {
-    var dummyAnswer;
-    if (!this.props.answerCount)
-      dummyAnswer = (<Dummy type = {'singleAnswer'} />)
-    return (
-      <div>
-        <Question {...this.props}/>
-        { dummyAnswer }
-      </div>
-    );
-  }
-});
-
-export var RelatedQuestion = React.createClass({
-  render: function () {
-    return (
-      <div className="question">
-        <a href = {this.props.url}><div>{this.props.question}</div></a>
-      </div>
-    );
-  }
-});
-
 
 export var Response = React.createClass({
   getDefaultProps: function () {
@@ -615,19 +512,9 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
-      <div className={(this.props.type === 'question') ? "question-reply" : "advice-reply"}>
-          <form>
-            <div className = "advice-form-input" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} maxLength="500" autoFocus={this.props.autoFocus}></div>
-            {
-              (this.props.type === 'question') ?
-              (<div className="reply-actions">
-              <div className = "wc-container"><h6 className="wc-style" style={wcClass}>{ wc }</h6></div>
-              </div>)
-              :
-              (null)
-            }
-          </form>
-      </div>
+      <form>
+        <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
+      </form>
     )
   }
 });
@@ -666,13 +553,12 @@ export var PaginatedQuestions = React.createClass({
   },
   renderQuestions: function () {
     var components = (<GenericBlock
-        column_size = {12}
+        column_size = {this.props.column_size}
         columns = {1}
-        header = {'Questions'}
         id = {'questions'}
         fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
-        caption = {'Questions about this class'}
         type = {'questions'}
+        hasFunctions = {true}
         key={createReactRootIndex()}
     />);
     return (components);
@@ -680,47 +566,8 @@ export var PaginatedQuestions = React.createClass({
   render: function () {
     var questions = this.renderQuestions();
     return (
-      <div>
-        <section>
-            <div>
-              <section>
-                  <div className = "page-filter-questions">
-                    <div className = "filter-select-container">
-                      <div className = "tabs-sort">
-                        <li value = "recent" id = "recent" className={(this.state.sort === 'recent' ? 'selected' : null)} onClick={this.changeSort}>recent</li>
-                        <li value = "votes" id = "votes" className={(this.state.sort === 'votes' ? 'selected' : null)} onClick={this.changeSort}>votes</li>
-                      </div>
-                    </div>
-                  </div>
-              </section>
-              <div>
-                { questions }
-              </div>
-            </div>
-          </section>
-      </div>
-    )
-  }
-});
-
-export var Dummy = React.createClass({
-  render: function () {
-    var icn, dummy_text;
-    if (this.props.type === 'course') {
-      icn = (<i className="fa fa-inbox fa-3x" aria-hidden="true"></i>);
-      dummy_text = 'No questions asked for this class'
-    } else {
-      icn = (<i className="fa fa-magic fa-3x" aria-hidden="true"></i>)
-      dummy_text = 'Add an answer!'
-    }
-
-    return (
-      <div className='ask_question_blank'>
-          <div className = 'circle-radius'>
-            { icn }
-          </div>
-          <br></br>
-          <h4>{ dummy_text }</h4>
+      <div className="column-12">
+          { questions }
       </div>
     )
   }
@@ -738,20 +585,18 @@ export var PaginatedAdvice = React.createClass({
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(page, (advice) => {
-      var components = advice.map((perAdvice) =>
-          <Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>
-      );
+      var components = advice.map((perAdvice) => {
+        return (<Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>);
+      });
       callback(components)
     })
   },
   renderAdvice: function () {
     var components = (<GenericBlock
-        column_size = {12}
+        column_size = {this.props.column_size}
         columns = {1}
-        header = {'Advice'}
         id = {'advice'}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
-        caption = {'Advice for this course'}
         type = {'advices'}
         key={createReactRootIndex()}
       />);
@@ -761,14 +606,7 @@ export var PaginatedAdvice = React.createClass({
     var advice = this.renderAdvice();
     return (
       <div>
-        <section>
-            <div>
-              <section></section>
-              <div>
-                { advice }
-              </div>
-            </div>
-          </section>
+        { advice }
       </div>
     )
   }
@@ -790,12 +628,12 @@ export var Advice = React.createClass({
   },
   render: function () {
     return (
-      <div className="question">
-          <div className="question-notes">
-            <span className="course-code">{this.props.subject} {this.props.number}</span><span className="dot"></span>
-            <span className="course-code">{this.props.title}</span>
+      <div className="column-12 question-col">
+          <div className="column-12 qaheader">
+            <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
+            <p className="small">{this.props.title}</p>
           </div>
-          <p>{this.props.advice}</p>
+          <div className="column-12"><p className="large">{this.props.advice}</p></div>
       </div>
     );
   }
@@ -819,7 +657,7 @@ export var PaginatedNotifications = React.createClass({
   },
   renderNotifications: function () {
     var Notifications = (<GenericBlock
-          column_size = {12}
+          column_size = {this.props.column_size}
           columns = {1}
           header = {'Notifications'}
           id = {'notifications'}
@@ -834,11 +672,8 @@ export var PaginatedNotifications = React.createClass({
   render: function () {
     var notification_list = this.renderNotifications();
     return (
-      <div className = "notification-wrapper">
-        <p className="course-header-profile">Notifications</p>
-        <div className = "column-12 question">
-          { notification_list }
-        </div>
+      <div>
+        { notification_list }
       </div>
     )
   }
@@ -857,26 +692,11 @@ export var Notification = React.createClass({
   },
   render: function () {
     return (
-      <div className = {(this.state.isRead) ? "column-12" : "column-12 notification_unread"} onClick={this.setIsRead}>
-        <p className="notification-detail">{this.props.notification}</p>
-        <p className="notification-timestamp">{this.props.timestamp}</p>
+      <div className = {(this.state.isRead) ? "column-12 card-col" : "column-12 card-col notification_unread"} onClick={this.setIsRead}>
+        <h4>{this.props.notification}</h4>
+        <h5>{this.props.timestamp}</h5>
       </div>
       );
-  }
-});
-
-export var CourseBlock = React.createClass({
-  render: function () {
-    var courses = [];
-    return (
-        <li key={this.props.index} className = {"course-cell column-" + this.props.column_size/this.props.columns}>
-              <p className = "column-2">{this.props.index+1}.</p>
-              <div className = "column-10">
-                <p>{this.props.subject}{this.props.number}</p>
-                <span>{this.props.title}</span>
-              </div>
-        </li>
-    );
   }
 });
 

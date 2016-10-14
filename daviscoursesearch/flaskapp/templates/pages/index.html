@@ -5,36 +5,40 @@
 {% import 'common/forms.html' as forms %}
 
 <div class = "index">
-    <div>
-        <div class = "wrapper">
-            <div class = "column-12">
-                 <div class = "column-9"><p class="logobolded_font logo-position">grad<span class="logo_font">fire</span></p></div>
-                 <a href = "/login"><div class = "column-3 aligned-right"><button class = "btn loading">Sign in</button></div></a>
+    <div class = "column-12 padding-3">
+        <div class = "column-12 wrapper-8">
+            <div>
+                 <div class = "column-9">
+                    <p class="logo">gradfire</p>
+                 </div>
+                 <a href = "/login"><div class = "column-3 right"><button class = "load">Sign in</button></div></a>
             </div>
-            <div class = "column-12">
-                <div class = "column-12">
-                    <p class = "banner-text">Discover new classes</p>
-                    <p class = "banner-sub-text">Find new courses personalized for you</p>
+            <div class = "column-12 wrapper-6">
+                <div class = "column-12 center">
+                    <h1>Discover new classes</h1>
+                    <p class = "large padding-1">Find new courses personalized for you</p>
                 </div>
             </div>
         </div>
-        <div class = "column-12 features">
-            <div class = "wrapper">
-                <div class = "column-5">
-                    <div class = "column-12 padding-3">
-                        <h1 class = "">It's simple.</h1>
+        <div class = "column-12">
+            <div class = "column-12 bg-blue padding-8">
+                <div class = "column-12 wrapper-10">
+                    <div class = "column-12 padding-3 center">
+                        <h1>It's simple.</h1>
                     </div>
-                    <div class = "column-12 padding-1">
-                        <h2 class = "padding-1">Hard numbers</h2>
-                        <h3>Want to know what grades teachers are handing out? We've got grade data for every course.</h3>
-                    </div>
-                    <div class = "column-12 padding-1">
-                        <h2 class = "padding-1">Hard numbers</h2>
-                        <h3>Want to know what grades teachers are handing out? We've got grade data for every course.</h3>
-                    </div>
-                    <div class = "column-12 padding-1">
-                        <h2 class = "padding-1">Hard numbers</h2>
-                        <h3>Want to know what grades teachers are handing out? We've got grade data for every course.</h3>
+                    <div class = "column-12">
+                        <div class = "column-5 foundation-form">
+                            <h2 class = "padding-1">Hard numbers</h2>
+                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
+                        </div>
+                        <div class = "column-5 foundation-form">
+                            <h2 class = "padding-1">Hard numbers</h2>
+                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
+                        </div>
+                        <div class = "column-5 foundation-form">
+                            <h2 class = "padding-1">Hard numbers</h2>
+                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -48,27 +52,27 @@
             </div>
         </form>-->
 
-        <div class = "register column-12">
-            <div class = "wrapper">
+        <div class = "column-12 bg-gray padding-7">
+            <div class = "wrapper-4">
                 <div class = "column-12">
-                    <p class = "register-sub-text">Join thousands of students today</p>
-                    <form action="/signup" method="POST" id="signup">
+                    <p class = "large center padding-1">Join thousands of students today</p>
+                    <form action="/signup" method="POST" id="signup" class = "column-12 foundation-form">
                         {% include 'common/errors.html' %}
-                        <div>
-                            <input class="form-input" type="text" name="name" placeholder = "Your Name"/>
+                        <div class = "column-12">
+                            <input class="foundation-form column-12" type="text" name="name" placeholder = "Your Name"/>
                         </div>
-                        <div>
-                            <input class="form-input" type="text" name="email" placeholder = "Email (example@school.edu)" />
+                        <div class = "column-12">
+                            <input class="foundation-form column-12" type="text" name="email" placeholder = "Email (example@school.edu)" />
                         </div>
-                        <div>
-                            <input class="form-input" type="password" name="password" placeholder = "Password (at least 8 characters"/>
+                        <div class = "column-12">
+                            <input class="foundation-form column-12" type="password" name="password" placeholder = "Password (at least 8 characters"/>
                         </div>
                         <input type="hidden" name="userRole" value="student" id="userRole" />
-                        <div>
+                        <div class = "column-12">
                             {{ forms.role_select() }}
                         </div>
-                        <div>
-                            <button type="submit" class = "btn loading">Continue</button>
+                        <div class = "column-12">
+                            <button type="submit" class = "load column-12 padding-1">Continue</button>
                         </div>
                     </form>
                 </div>

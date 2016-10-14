@@ -58,38 +58,26 @@ export var GradeDistributionBody = React.createClass({
 		var chart = this.buildChart();
 
 		return (
-			<div className = "question">
-				<div className="form-group column-6">
-	                <div className="dropdown-wrapper">
-	                    <div className="dropdown-select">
-	                        <div className="dropdown-select-text dropdown-small">
-	                            <span className="dropdown-select-value">
-	                                {this.state.instructor}
-	                            </span>
-	                            <i className="dropdown-select-arrow fa fa-chevron-down"></i>
-	                        </div>
-	                        <select id = "select_teacher_per_term_data" onChange={this.changeInstructor} value = {this.state.instructor}>
-	                        	{ instructors }
-	                        </select>
-	                    </div>
-	                </div>
+			<div className="column-12">
+				<div className="column-6">
+                    <select id = "select_teacher_per_term_data"
+                    		onChange={this.changeInstructor}
+                    		value = {this.state.instructor}
+                    		className="column-12 dropdown">
+                    	{ instructors }
+                    </select>
 	            </div>
-	            <div className="form-group column-6">
-	                <div className="dropdown-wrapper">
-		                <div className="dropdown-select">
-		                    <div className="dropdown-select-text dropdown-small">
-		                        <span className="dropdown-select-value">
-		                            {this.state.term}
-		                        </span>
-		                        <i className="dropdown-select-arrow fa fa-chevron-down"></i>
-		                    </div>
-		                    <select id = "select_teacher_per_term_data" onChange={this.changeTerm} value = {this.state.term}>
-		                    	{ terms }
-		                    </select>
-		                </div>
-		            </div>
+	            <div className="column-6">
+                    <select id = "select_teacher_per_term_data"
+                    		onChange={this.changeTerm}
+                    		value = {this.state.term}
+                    		className="column-12 dropdown">
+                    	{ terms }
+                    </select>
 	            </div>
-	            { chart }
+	            <div className="column-12">
+	            	{ chart }
+	            </div>
             </div>
 		)
 	}

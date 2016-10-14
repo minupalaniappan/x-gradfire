@@ -15,23 +15,21 @@ export var GenericBlock = React.createClass({
 			data: [],
 			hasFunctions: false,
 			type: null,
-			fetchComponentsWithCallback: null
+			fetchComponentsWithCallback: null,
+			filter: function () {
+				return (null);
+			}
 		});
 	},
 	getInitialState: function () {
 		return ({
-			functionType: (this.props.hasFunctions) ? latest : null
+			functionType: (this.props.hasFunctions) ? 'latest' : null
 		})
 	},
-	functions: {
-		sort: function () {
-			this.setState({
-				functionType: event.target.getAttribute("value")
-			});
-		},
-		filter: function () {
-			return (null);
-		}
+	sort: function () {
+		this.setState({
+			functionType: ''
+		});
 	},
 	render: function () {
 		var dataToRender;
@@ -51,22 +49,26 @@ export var GenericBlock = React.createClass({
 					data={dataToRender}
 				/>);
 		}
-		console.log(component);
+		console.log(this.state.functionType);
 		return (
 			<div className={"column-" + this.props.column_size}>
 				<div id = {this.props.id}>
-					<p className = "course-header-profile">{this.props.header}</p>
-					<p className = "caption">{this.props.caption}</p>
+					{(this.props.header) ? <div className="padding-1">
+						<h2>{this.props.header}</h2>
+						<p className="large">{this.props.caption}</p>
+					</div> : ''}
 					{(this.props.hasFunctions) ?
-						<div className = "tabs-sort">
-		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest' ? 'selected' : null)} onClick={this.props.functions.sort}>latest</li>
-		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest' ? 'selected' : null)} onClick={this.props.functions.sort}>earliest</li>
+						<div className = "column-12 wrapper-2 center">
+		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'selected column-6' : 'column-6'} onClick={this.sort}>latest</li>
+		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'selected column-6' : 'column-6'} onClick={this.sort}>earliest</li>
 		                </div>
 		                :
 		                null
 					}
 				</div>
-				{ component }
+				<div>
+					{ component }
+				</div>
 			</div>
 		);
 	}

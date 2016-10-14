@@ -1,430 +1,121 @@
-// buttons, fields, questions, etc.
-
-.btn {
-    p, span {color: $logo}
-    color: $logo;
-    border: 1px solid $logo;
-    border-radius: 2px;
-    background-color: white;
-    &.btn-delete {
-        border: none;
-        padding: 0px;
-    }
-    &.form-login-register {
-        padding: 5px 10px;
-        font-weight: 700;
-        font-size: 14px;
-        margin: 10px 0px 15px 0px;
-    }
-    &.loading {
-        border: 2px solid $logo;
-        border-radius: 3px;
-        background-color: white;
-        font-weight: 700;
-        padding: 10px 15px;
-        margin: 5px 0px;
-    }
+@mixin transition($args...) {
+  -webkit-transition: $args;
+  -moz-transition: $args;
+  -ms-transition: $args;
+  -o-transition: $args;
+  transition: $args;
 }
 
-.form-input {
-    border: none;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    padding: 10px;
-    color: $light-gray;
-    margin: 5px 0px;
-    transition: border-color  0.25s;
-    resize: none;
+@mixin opacity($opacity) {
+  opacity: $opacity;
+  $opacity-ie: $opacity * 100;
+  filter: alpha(opacity=$opacity-ie); //IE8
 }
 
-* {
-    outline: none;
+input {
+	font-size: 13px;
 }
 
-.DraftEditor-editorContainer {
-    [contenteditable=true] {
-        background-color: transparent;
-        padding: 0px;
-    }
+%card {
+	background-color: white;
+	border: none;
+	box-shadow: $cards;
+	margin: 5px 0px;
 }
 
-[contenteditable=true]:empty:before {
-  content: attr(placeholder);
-  display: block; /* For Firefox */
-  color: $light-gray;
-}
-[contenteditable=true]:hover {
-    cursor: text;
-}
-
-[contenteditable=true] {
-    padding: 10px 15px;
-    background-color: $super-light-gray;
+%dropdown {
+	background-color: white;
+	border: 2px solid $logo;
+	padding: 10px 5px;
+	-webkit-appearance: none;
+	@include dropDown(13px);
 }
 
-.course-header-profile {
-    font-weight: 700;
-    color: $logo;
-    font-size: 17px;
-    padding: 10px 0px;
-}
-.disabled {
-    color: $light-gray;
-    font-weight: 400;
-    font-size: 15px;
-    text-align: center;
+%load {
+	@extend p.small;
+	background-color: $logo;
+	color: white;
+	border: none;
+	border-radius: 2px;
+	padding: 10px 15px;
 }
 
-.caption {
-    color: $gray;
-    font-size: 13px;
-    padding-bottom: 5px;
+%form {
+	@extend %card;
+	color: $light-gray;
+	padding: 5px;
+	input, textarea {
+		border: none;
+	}
+	:focus {
+		outline: none;
+	}
+}
+
+@mixin btn ($color) {
+	border: none;
+	background-color: transparent;
+	color: $color;
+}
+
+.delete {
+	@include btn($logo);
 }
 
 
-.profNoteToStudent {
-    padding: 15px;
+@mixin question {
+	@extend %card;
+	padding: 10px 5px;
+	@content
 }
 
-#course-prof-note {
-    min-height: 250px;
-    border: 1px solid $super-light-gray;
-    margin: 5px 0px 10px 0px;
-    padding: 15px;
-    color: $dark-gray;
-    background-color: white;
-    .tool-set {
-        padding-bottom: 8px;
-        border-bottom: 1px solid $super-light-gray;
-        margin-bottom: 10px;
-    }
-    button {
-        background-color: transparent;
-        border: none;
-        &.readOnly, &.readOnlyActive {
-            float: relative;
-            left: 25px;
-        }
-        &.readOnly {
-            padding: 4px 6px;
-            color: white;
-            background-color: $green;
-            border: 2px solid $green;
-        }
-        &.readOnlyActive{
-            padding: 4px 6px;
-            color: $green;
-            background-color: white;
-            border: 2px solid $green;
-            transition: background-color 0.25s;
-        }
-        &.editor-button {
-            color: $gray;
-            padding: 5px 4px;
-            margin-right: 10px;
-            transition: color 0.25s;
-            font-size: 12px;
-        }
-        &.b, &.strong {
-            font-weight: 700;
-            color: black;
-        }
-        &.code {
-            color: $navy-gray;
-            font-family: monospace;
-        }
-        &.del {
-            color: $navy-gray;
-            text-decoration: line-through;
-        }
-        &.i {
-            color: $navy-gray;
-            font-style: italic;
-        }
-        &.u {
-            color: $navy-gray;
-            text-decoration: underline;
-        }
-        &.active {
-            color: #63C1E0;
-        }
-        &.inactive {
-            color: $light-gray;
-            font-size: 12px;
-            padding: 5px 4px;
-            margin-right: 10px;
-        }
-    }
-} //profnote
-
-.select-logo {
-    border: 0px;
-    width: 100%;
-    background-color: transparent;
-    border: 2px solid #FF4262;
-    color: #FF4262;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 2px;
-    background-color: white;
+@mixin answer {
+	@extend %card;
+	padding: 5px 2.5px;
+	@content
 }
 
-.fa-bookmark {
-    color: $green;
+[contentEditable=true]:empty:not(:focus):before{
+    content:attr(placeholder);
+    @extend p.regular;
+}
+[contentEditable=true]:hover {
+	cursor: pointer;
+}
+[contentEditable=true]:focus {
+	outline: none;
 }
 
-.fa-bookmark-o {
-    color: $light-gray;
+@mixin foundationform {
+	@extend %form;
+	@content
 }
 
-.table-100 {
-    display: table;
-    width: 100%;
+@mixin cardform {
+	@extend %form;
+	@content
 }
 
-.loadContainer {
-    width: 100%;
-    text-align: center;
-    margin: 10px 0px;
+.foundation-form {
+	@include foundationform {
+		font-size: 15px;
+	}
 }
 
-
-/* tab sort */
-
-.tabs-sort {
-    max-width: 250px;
-    margin: 0 auto;
-    padding-bottom: 10px;
-    li {
-        display: inline-block;
-        padding: 0px 0px 5px 0px;
-        font-weight: 400;
-        font-size: 13px;
-        color: $light-gray;
-        cursor: pointer;
-        text-align: center;
-        width: 50%;
-        border-bottom: 2px solid $super-light-gray;
-    }
-    .selected {
-        color: $logo;
-        font-weight: 700;
-        border-bottom: 2px solid $logo;
-    }
+.card-col {
+	@extend %card;
+}
+.question-col {
+	@include question {
+	}
 }
 
-
-/*
-auto complete
-*/
-.autocomplete {
-    width: inherit;
+.answer {
+	@include answer;
 }
-.autocomplete-item {
-    padding: 10px 0px 10px 0px;
-    a {
-        font-size: 16px;
-        color: $light-gray;
-        font-weight: 400;
-        .item-type {
-            color: white;
-            width: auto;
-            display: inline-block;
-            padding: 0px;
-            p {
-                padding: 3px 5px 3px 5px;
-                margin-bottom: 0px;
-                font-weight: 700;
-            }
-            margin-right: 5px;
-        }
-        .subject {
-            @extend .item-type;
-            background-color: transparent;
-            border: 1px solid $logo;
-            color: $logo;
-            border-radius: 2px;
-        }
-        .course {
-            @extend .subject;
-        }
-        span {
-            margin-left: 10px;
-        }
-        b {
-            color: $dark-gray;
-        }
-    }
-    a:hover, span:hover {
-        text-decoration: none;
-    }
-}
-
-/*
-qa components
-*/
-.user-qa-list {
-    width: 60%;
-}
-
-// input with icon
-.input-wi {
-    position: relative;
-
-    i {
-        color: $light-gray;
-        left: 15px;
-        margin-top: -8px;
-        position: absolute;
-        top: 50%;
-        z-index: 2;
-    }
-
-    div {
-        width: 100%;
-        div {
-            width: auto;
-        }
-    }
-
-    .form-input {
-        padding-left: 40px;
-
-        &.input-small {
-            padding-left: 35px;
-        }
-    }
-} // end .input-wi
-.autocomplete-item {
-    display: block
-}
-
-
-/*
-tip
-*/
-.tip {
-    background: $secondary;
-    border-radius: 5px;
-    color: #ffffff;
-    font-size: 12px;
-    font-style: italic;
-    margin-bottom: 30px;
-    padding: 10px 15px;
-    position: relative;
-    text-align: center;
-
-    p {
-        margin: 0;
-    }
-
-    .close-tip {
-        cursor: pointer;
-        font-style: normal;
-        position: absolute;
-        right: 15px;
-        top: 12px;
-    }
-}
-
-.changeContainer {
-}
-
-.dropdown-select {
-    position: relative;
-
-    .dropdown-select-text {
-        border: 1px solid $logo;
-        color: $logo;
-        font-size: 12px;
-        position: relative;
-        margin-right: 10px;
-        margin-top: 10px;
-        font-weight: 400;
-
-        .dropdown-select-arrow {
-            font-size: 10px;
-            position: absolute;
-            right: 20px;
-            top: 17px;
-        }
-
-        &.dropdown-small {
-            padding: 7px 30px 7px 10px;
-
-            .dropdown-select-arrow {
-                right: 10px;
-                top: 9px;
-            }
-        }
-    }
-
-    select {
-
-        bottom: 0;
-        height: 100%;
-        left: 0;
-        opacity: 0;
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 100%;
-    }
-} // end .dropdown-select
-
-/*
-page header
-*/
-.page-header {
-    color: $gray;
-    position: relative;
-    padding-bottom: 10px;
-    .transcript-info {
-        margin-top: 10px;
-    }
-    .page-title {
-        color: $default;
-        margin: 0 0 5px 0;
-        line-height: 25px;
-    }
-    .page-unanswered {
-        display: block;
-        line-height: 25px;
-    }
-
-    p {
-        margin-top: 0px;
-    }
-
-    .page-header-right {
-        float: right;
-        text-align: right;
-
-        .btn {
-            text-align: center;
-        }
-    }
-}
-
-.page-header-table {
-    display: table;
-    width: 100%;
-    .page-title, .page-filter-questions {
-        display: table-cell;
-    }
-    .page-filter-questions {
-        text-align: right;
-    }
-}
-
-/*
-course listing
-*/
 
 .dot {
-    background: $light-gray;
+	background: $light-gray;
     border-radius: 50px;
     display: inline-block;
     height: 4px;
@@ -432,358 +123,49 @@ course listing
     width: 4px;
 }
 
-.term {
-    border-bottom: 1px solid $super-light-gray;
-    margin-bottom: 35px;
-    padding-bottom: 35px;
-
-    &:last-child {
-        margin-bottom: 0px;
-    }
-
-    .term-title {
-        font-weight: 400;
-        margin-bottom: 25px;
-
-        span {
-            color: $light-gray;
-            font-size: 12px;
-        }
-    }
-
-    &:last-child  {
-        border-bottom: 0px;
-    }
-} // end .term
-
-.courses-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.carousel {
+	display: none;
 }
 
-.course {
-    color: #666666;
-    position: relative;
-    border-bottom: 1px solid #EDEDED;
-    list-style: none;
-    display: block;
-    background: #fff;
-    border: 1px solid $ultra-light-gray;
-    &:last-child {
-    }
-
-    .course-professor {
-        color: $light-gray;
-    }
-
-    .course-title {
-        color: $default;
-        font-size: 18px;
-        margin-bottom: 5px;
-    }
-
-    .course-title:hover, span:hover {
-        color: $logo;
-        text-decoration: none;
-    }
-
-    .course-action {
-        .questions-count {
-            color: $light-gray;
-            display: block;
-            font-style: italic;
-        }
-    }
-
-    .course-category {
-        margin-bottom: 0px;
-    }
-
-    .course-prereqs {
-        color: $light-gray;
-        font-style: italic;
-        margin-bottom: 10px;
-    }
-
-    .course-description {
-        color: $light-gray;
-        margin: 0px;
-    }
-    // unit count, seats count
-    .course-info {
-        color: $light-gray;
-        text-align: right;
-        .dot {
-            background: $light-gray;
-            border-radius: 50px;
-            display: inline-block;
-            height: 4px;
-            margin: 0 2px;
-            width: 4px;
-        }
-    }
-} // end .course
-
-/*
-questions & answers
-*/
-.questions-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.qaheader {
+	* { display: inline-block; margin-right: 5px; }
 }
 
-.advice-reply {
-    margin: 10px 0px;
-    form {
-        display: table;
-        width: 100%;
-    }
-    .advice-form-input, .advice-reply-actions {
-        vertical-align: middle;
-        display: table-cell;
-    }
-    .advice-form-input {
-        width: 100%;
-        padding: 10px;
-        color: $gray;
-        min-height: 60px;
-        overflow-y: auto;
-        word-wrap:break-word;
-        resize: none;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-        background-color: white;
-    }
+.dropdown {
+	@extend %dropdown;
 }
 
-.question-reply {
-    margin-top: 25px;
-    padding-top: 10px;
-    position: relative;
-    top: -1px;
-    z-index: 15;
-
-    [contenteditable=true] {
-        background-color: transparent;
-        padding: 0px;
-    }
-
-    textarea {
-        height: 100px;
-    }
-
-    textarea {
-        -webkit-transition: all 0.30s ease-in-out;
-        -moz-transition: all 0.30s ease-in-out;
-        -ms-transition: all 0.30s ease-in-out;
-        -o-transition: all 0.30s ease-in-out;
-        outline: none;
-        border: 1px solid #DDDDDD;
-    }
-
-    textarea:focus {
-        box-shadow: 0 0 5px rgba(81, 203, 238, 1);
-        border: 1px solid rgba(81, 203, 238, 1);
-    }
-
-    .reply-actions {
-        margin-top: 17px;
-        text-align: right;
-        float: right;
-        padding-bottom: 10px;
-        z-index: 15;
-        .wc-container {
-            vertical-align: middle;
-            padding-right: 10px;
-            display: inline-block;
-        }
-        .wc-style {
-            color: $navy-gray;
-        }
-    }
+.result {
+	.qaheader { text-align: right }
 }
 
-.question-wrapper {
-    margin: 5px 0px;
+.load {
+	@extend %load;
 }
 
-.question {
-    list-style: none;
-    margin-bottom: 10px;
-    padding-bottom: 25px;
-    display: block;
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    padding: 15px;
-
-    .question-notes {
-        color: $light-gray;
-        font-size: 12px;
-
-        span {
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .course-taken {
-            float: right;
-            font-style: italic;
-        }
-
-        .dot {
-            margin: 0px 6px 0px 6px;
-        }
-    }
-
-    .question-title {
-        span {
-            display: block;
-            font-size: 16px;
-            margin: 4px 0px 8px 0px;
-        }
-    }
-
-    .question-actions {
-        position: relative;
-        padding-bottom: 5px;
-        z-index: 10;
-        .btn-reply {
-            margin-right: 5px;
-            padding: 6px 12px;
-            background-color: transparent;
-            font-weight: 400;
-            border: 1px solid $logo;
-            color: $logo;
-        }
-
-        .btn-link {
-            padding: 10px;
-        }
-    }
-
-    .btn-save {
-        float: right;
-        &.saved {
-            color: $secondary;
-        }
-    }
-
-    &:last-child {
-        //border-bottom: 0px;
-        margin-bottom: 0px;
-    }
-
-    // user is replying to question
-    .question-actions .btn.open {
-        vertical-align: top;
-    }
-
-    .btn-reply.open,
-    .btn-reply.open:hover {
-        background: #fafafa;
-        border: 1px solid $super-light-gray;
-        border-bottom-color: #fafafa;
-        color: $light-gray;
-        padding-bottom: 12px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .question-reply {
-        margin-top: 0px;
-        .btn {
-            padding: 6px 12px;
-        }
-    }
-} // end .question
-
-.answer {
-    .answer-user {
-        margin-bottom: 5px;
-        padding: 5px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09);
-    }
-
-    .user-info {
-        font-size: 14px;
-        margin-bottom: 3px;
-
-        .name {
-            font-weight: 700;
-        }
-
-        .major {
-            font-style: italic;
-        }
-
-        .time {
-            color: $light-gray;
-            display: block;
-            font-style: italic;
-        }
-    }
-
-    .user-notes {
-        color: $light-gray;
-        font-size: 12px;
-
-        span, div {
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .course-taken {
-            float: right;
-            font-style: italic;
-        }
-
-        .dot {
-            margin: 0px 6px 0px 6px;
-        }
-    }
-
-    .answer-post {
-        margin-bottom: 2px;
-        line-height: 1.5em;
-        .name {
-            margin-right: 5px;
-            color: black;
-            font-size: 14px;
-        }
-        color: $gray;
-    }
-} // end .answer
-
-.notification-wrapper {
-    .column-12 {
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-        margin-bottom: 10px;
-        border-radius: 1px;
-    }
-    .column-12:hover {
-        cursor: pointer;
-    }
-    .notification_unread {
-        background: lighten($logo, 33%);
-    }
-
-    .notification-detail {
-        @extend .caption;
-    }
-    .notification-timestamp {
-        font-size: 12px;
-        color: $primary;
-    }
+.form-backdrop {
+	border-radius: 2px;
+	background-color: $ultra-light-gray;
 }
 
-.course-cell {
-    border-bottom: 1px solid $ultra-light-gray;
-    p, span { margin: 0px; }
-    p { color: $dark-gray; font-size: 16px; font-weight: 700; }
-    span { color: $logo; font-size: 13px; font-weight: 400;  }
+.tabs {
+	float: none;
+	display: inline-block;
+}
+
+.tabs:hover {
+	cursor: pointer;
+}
+
+.autocomplete-item {
+	color: $logo;
+	a {
+		text-decoration: none;
+		color: inherit;
+	}
+	b {
+		font-weight: 700;
+	}
 }
 
 
-@media (max-width: 600px) {
-}

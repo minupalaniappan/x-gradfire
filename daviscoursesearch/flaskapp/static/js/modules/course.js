@@ -37,7 +37,7 @@ var QuestionPrompt = React.createClass({
   render: function () {
     var questionResponseBox = (<common.Response type={'question_ask'} key={common.createReactRootIndex()} sendResponse={this.addQuestion} autoFocus={common.getUrlParameters()['ask']}/>);
     return (
-      <div>
+      <div className = "column-12 card-col">
         { questionResponseBox }
       </div>
     )
@@ -50,11 +50,13 @@ var AdviceBody = React.createClass({
     });
   },
   render: function () {
-    var advice = (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} title={'Student advice'}/>);
+    var advice = (<common.PaginatedAdvice adviceApiFunc={Advice.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])}/>);
     var responseBox = (<common.Response type={'advice'} sendResponse={this.addAdvice}/>);
     return (
       <div>
-        {responseBox}
+        <div className="column-12 card-col">
+          {responseBox}
+        </div>
         { advice }
       </div>
     );
@@ -82,9 +84,9 @@ var QuestionBody = React.createClass({
     return (
       <div>
         { responseBox }
-          <div className="questions-list">
+          <div>
             { this.state.localQuestions }
-            <common.PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} content={window.QUESTIONS} title={'Answer questions'} />
+            <common.PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, window.COURSE['subject'], window.COURSE['number'])} content={window.QUESTIONS}/>
           </div>
       </div>
     )

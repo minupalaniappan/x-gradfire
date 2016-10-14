@@ -1,36 +1,3 @@
-    <!--<footer class="stickyFooter">
-      <div class ="registerFooter" style = "display: none">
-        <div class = "registerFooter-header">
-          <i class="fa fa-times-circle"></i>
-          <h5>Make an account today!</h5>
-        </div>
-        <div class = "name-container">
-          <input type="text" placeholder="First name" class="form-input input-small">
-          <input type="text" placeholder="Last name" class="form-input input-small">
-        </div>
-        <input type="text" placeholder="Email address (.edu)" class="form-input input-small">
-        <input type="text" placeholder="Enter a password" class="form-input input-small">
-        <div class = "transcript-shortcut">
-          <input type="text" placeholder="Paste your transcript" class="form-input input-small">
-          <button class = "register-btn">Oasis</button>
-        </div>
-        <button class = "register-btn register-btn-go">Submit</button>
-      </div>
-      <div class="container">
-          <a href="/about">About</a>
-          <a href="mailto:team@ucdiscourse.com">Help</a>
-          {% if is_admin %}
-            <a class = "nav_bar" href="/admin" class="link-brand" id="admin_link">Admin</a>
-          {% endif %}
-          {% if user_meta %}
-            <a class="mobile_footer_link" href="/settings">Settings</a>
-            <a class="mobile_footer_link" href="/logout">Sign out</a>
-          {% endif %}
-          <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
-        <p>
-          Discourse is a student-run website and is not affiliated with the University of California.
-        </p>
-    </footer>-->
     <script type="text/javascript">
       window.ADDED_COURSES = JSON.parse('{{ added_courses | tojson | safe }}');
       window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
@@ -56,7 +23,6 @@
 <script>
   {% if user_meta %}
     window.USER_META = {{ user_meta | tojson }};
-    window.SAVED_QUESTIONS = {{ saved_questions | tojson }};
     window.intercomSettings = {
       app_id: "fiyo7fml",
       user_id: {{ user_meta['id'] }},
@@ -73,4 +39,20 @@
 </script>
 <script>(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',intercomSettings);}else{var d=document;var i=function(){i.c(arguments)};i.q=[];i.c=function(args){i.q.push(args)};w.Intercom=i;function l(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/fiyo7fml';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);}if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})()</script>
 </body>
+<footer class="column-12 foundation-form">
+    <div class = "column-12 wrapper-6 center">
+        <a href="/about">About</a>
+        <a href="mailto:team@ucdiscourse.com">Help</a>
+        {% if is_admin %}
+          <a href="/admin" id="admin_link">Admin</a>
+        {% endif %}
+        {% if user_meta %}
+          <a href="/settings">Settings</a>
+          <a href="/logout">Sign out</a>
+        {% endif %}
+        <a id="sitemap" href="/sitemap" style = "display: none">Sitemap</a>
+      <p class = "small column-12 wrapper-6 center padding-2">
+        Discourse is a student-run website and is not affiliated with the University of California.
+      </p>
+  </footer>
 </html>

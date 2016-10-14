@@ -23,9 +23,6 @@ let Autocomplete = React.createClass({
     return {
       value: '',
       wrapperProps: {},
-      wrapperStyle: {
-        display: 'inline-block'
-      },
       inputProps: {},
       onChange () {},
       onSelect (value, item) {},
@@ -349,7 +346,7 @@ let Autocomplete = React.createClass({
     }
 
     return (
-      <div style={{...this.props.wrapperStyle}} {...this.props.wrapperProps}>
+      <div style={{...this.props.wrapperStyle}} {...this.props.wrapperProps} className="column-11">
         <input
           {...this.props.inputProps}
           role="combobox"
@@ -363,6 +360,8 @@ let Autocomplete = React.createClass({
           onKeyUp={(event) => this.handleKeyUp(event)}
           onClick={this.handleInputClick}
           value={this.props.value}
+          className="column-12"
+          id="autocomplete-container"
         />
         {('open' in this.props ? this.props.open : this.state.isOpen) && this.renderMenu()}
         {this.props.debug && (

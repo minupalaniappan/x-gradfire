@@ -25,10 +25,25 @@
     padding: 0.5em;
     width: 100%;
     min-height: 1px;
+    &[class*='wrapper-'] {
+        float: none;
     }
+}
 
 @for $i from 1 through 12 {
     .column-#{$i} {
         width: 100% / 12 * $i;
+    }
+}
+
+@mixin alignment($type) {
+    @if $type == #{'foundation'} {
+        text-align: center;
+    }
+    @if $type == #{'card'} {
+        text-align: left;
+    }
+    @else {
+        text-align: left;
     }
 }

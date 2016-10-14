@@ -2,13 +2,13 @@
 {% set page = 'transcript_upload' %}
 {% set header_scripts = ['lib/jquery-2.2.0.min.js'] %}
 {% include 'common/header.html' %}
-<div class = "upload">
-    <div class = "upload_header">
+<div>
+    <div>
       <p>About you</p>
       <p>We want to match you with the courses you'll enjoy and do well in, so lets get to know you.</p>
     </div>
-    <div class = "upload_instructions">
-      <p class = "header_upload_instructions">Upload your transcript</p>
+    <div>
+      <p>Upload your transcript</p>
       <div>
         <h3>1. <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis</a></h3>
       </div>
@@ -26,7 +26,7 @@
       <textarea id = "transcript_upload" name="transcript" onclick="this.focus();this.select();">
         {{- 'Paste transcript here' -}}
       </textarea>
-      <input type="submit" class = "btn btn-green" value = "Finish"/>
+      <input type="submit" value = "Finish"/>
     </form>
   </div>
 </div>

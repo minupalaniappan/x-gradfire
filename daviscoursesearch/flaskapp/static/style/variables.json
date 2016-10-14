@@ -1,14 +1,14 @@
 {
     "default": "#333333",
-    "ultra-light-gray": "#FCFCFC",
-    "super-light-gray": "#EDEDED",
+    "ultra-light-gray": "#F5F5F5",
+    "super-light-gray": "#AAADAD",
     "green": "#56B68B",
     "highgreen": "#53d45e",
     "light-gray": "#999999",
     "navy-gray": "#4D5865",
     "navy-blue": "#586B80",
-    "gray": "#666666",
-    "dark-gray": "#303030",
+    "gray": "#999",
+    "dark-gray": "#484848",
     "super-light-blue": "#AADCFF",
     "light-blue": "#B9C7D7",
     "primary": "#4A90E2",
@@ -24,5 +24,32 @@
     "nav-black-bg": "#2e363f",
     "header-gray": "#C2C7D0",
     "logo": "#FF4262",
-    "nav-bottom": "#F8F9FD"
+    "nav-bottom": "#F8F9FD",
+    "max-light-gray": "#FAFAFA",
+
+    "base-font": "'Lato','Helvetica Neue', Helvetica, Arial, sans-serif",
+    "logo-font": "Quicksand",
+
+    "base-line-space": "0.25px",
+    "logo-regular-space": "-4.0999999px",
+    "logo-bold-space": "-2.6px",
+
+
+    "condense": "0.5em",
+    "default": "1em",
+    "medium": "1.5em",
+    "large": "2em",
+
+    "fine": "100",
+    "light": "300",
+    "regular": "400",
+    "regular-italic": "400i",
+    "bold": "700",
+
+
+    "max-width": "1200px",
+
+    "foundation-border": "1px solid",
+    "cards": "0 1px 4px rgba(0, 0, 0, 0.1)"
+
 }

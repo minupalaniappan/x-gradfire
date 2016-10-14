@@ -1,68 +1,80 @@
-//All your font work
-@mixin font-size($sizeValue: 1) {
-  @if $sizeValue < 19 {
-    line-height: 1.5em;
-  }
-  @else {
-    line-height: 1em;
-  }
-
-  font-size: ($sizeValue) + px;
+* {
+    text-decoration: none;
 }
 
-h1 { @include font-size(36); font-weight: 700; color: $logo; }
-h2 { @include font-size(22); font-weight: 700; color: $dark-gray; }
-h3 { @include font-size(18); font-weight: 400; color: $light-gray; }
-h4 { @include font-size(15); font-weight: 300; color: $gray; }
-h5 { @include font-size(13); font-weight: 300; color: $dark-gray; }
-h6 { @include font-size(12); font-weight: 100; color: $dark-gray; }
+a {
+    color: $primary;
+    &:hover {
+        text-decoration: none;
+    }
+}
 
-h1,h2,h3,h4,h5,h6 {
-    margin: 0;
+%base {
+    font-family: $base-font;
+}
+
+%logo {
+    font-family: $logo-font;
+}
+
+@mixin logo($size) {
+    @extend %logo;
+    color: $logo;
+    font-size: 25px;
+    font-weight: $bold;
+    letter-spacing: $logo-bold-space;
+}
+
+@mixin dropDown($size) {
+    font-weight: $bold;
+    color: $logo;
+    font-size: $size;
+}
+
+.logo {
+    @include logo(25px);
+}
+
+
+@for $p from 1 through 6 {
+    h#{$p} {
+        font-weight: bold;
+        font-size: #{$p * (16/$p)}px;
+        color: $dark-gray;
+    }
+    h2 {
+        color: $logo;
+    }
 }
 
 p {
-    line-height: 20px;
-    margin-top: 0;
-}
-
-.logo_font, .logobolded_font {
-    font-family: Quicksand;
-    color: $logo;
-    font-size: 27px;
-}
-
-.logo_font {
-    font-weight: 700;
-    letter-spacing: -1.8px;
-}
-
-.form-headers {
-    font-family: Lato;
-    font-size: 13px;
-    color: $dark-gray;
-    font-weight: 700;
-}
-
-.logo-on {
-    color: $logo;
-}
-
-.logobolded_font {
-    font-weight: 700;
-    letter-spacing: -2.9px;
-}
-
-
-
-@media (min-width: 767px) {
-    // only show hover state for desktop
-    a:hover:not(.nm) {
-        color: $primary;
-
-        &:after {
-            opacity: 0.8;
-            transform: translateY(2px);
-        }
+    font-weight: 400;
+    &.large {
+        color: $navy-gray;
+        font-size: 19px;
+    }
+    &.regular {
+        color: $gray;
+        font-size: 16px;
+        line-height: 1.5em;
+    }
+    &.small {
+        color: $super-light-gray;
+        font-size: 13px;
+    }
+    &.tab {
+        color: $navy-gray;
+        font-size: 14px;
+    }
+    &.micro {
+        font-weight: 300;
     }
 }
+
+.selected {
+    font-weight: 400;
+    color: $logo;
+    border-bottom: 2px solid $logo;
+}
+
+

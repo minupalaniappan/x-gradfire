@@ -5,8 +5,8 @@ import { Questions, Courses, Advice, User } from 'api'
 
 
 function selectTabToDisplay () {
-	var tabs = Array.from(document.getElementsByClassName('tabs-children'));
-	var blocks = Array.from(document.getElementsByClassName('course-block'));
+	var tabs = Array.from(document.getElementsByClassName('tabs'));
+	var blocks = Array.from(document.getElementsByClassName('carousel'));
 
 	//set the initial view
 	blocks[0].style.display = 'block';
@@ -17,9 +17,9 @@ function selectTabToDisplay () {
 				block.style.display = 'none';
 			});
 			tabs.forEach((elem) => {
-				elem.className = 'tabs-children';
+				elem.className = 'tab column-4 tabs';
 			});
-			event.target.className = 'tabs-children selected';
+			event.target.className = 'tab column-4 tabs selected';
 			document.getElementById(event.target.dataset.name).style.display = 'block';
 		});
 	});
@@ -29,12 +29,13 @@ export function _init() {
 	selectTabToDisplay();
 
 	const studentThoughts = <common.PaginatedAdvice
-		adviceApiFunc={Advice.givenByUser}/>
+		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
+		column_size = {12}
 		questionApiFunc={Questions.relevantAnswers}
-		hideSave={false} showBadges={true}/>
-	const contentContainer = (<div>{answersForMe}{studentThoughts}</div>);
-	const notification_stream = (<common.PaginatedNotifications notificationApiFunc={User.notifications}/>);
+		/>
+	const contentContainer = (<div className="column-8">{answersForMe}{studentThoughts}</div>);
+	const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
 	ReactDOM.render(<GenericBlock
@@ -59,15 +60,15 @@ export function _init() {
 
 		/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<GenericBlock
-		column_size = {6}
+		column_size = {3}
 		columns = {1}
 		header = {'Popular 50'}
 		id = {'popular'}
-		caption = {'The 50 best classes to take, ranked for you.'}
+		caption = {'The 50 best classes to take'}
 		type = {'courses'}
 	/>, document.getElementById('top-50'));
 	ReactDOM.render(<GenericBlock
-		column_size = {6}
+		column_size = {9}
 		columns = {4}
 		header = {'Diving deep'}
 		id = {'deep'}

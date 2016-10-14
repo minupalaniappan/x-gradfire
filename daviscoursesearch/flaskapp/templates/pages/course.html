@@ -3,78 +3,94 @@
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
 
-<section class="wrapper">
+<section class = "wrapper-12 padding-10">
     <div class="column-4">
-        <section class = "column-12">
-            <div class = "column-7">
-                <h1>{{ course['subject'] ~ ' ' ~ course['number'] }}</h1>
-                <p>{{ course['title'] }}</p>
+        <section>
+            <div class = "column-9">
+                <h2>{{ course['subject'] ~ ' ' ~ course['number'] }}</h2>
+                <p class = "large">{{ course['title'] }}</p>
             </div>
-            <div class = "column-5">
+            <div class = "column-3 right">
                 <div id = "course-add-delete-container"></div>
             </div>
         </section>
-        <div class="course-info column-12">
-            <div class = "column-12 question">
-                <p>{{ course['description'] }}</p>
-                <p><strong>Terms Offered</strong>: <span class="current-term">Fall 2016</span>, <span>Winter 2017</span></p>
-                <p><strong>Units</strong>: {{ course['units_frmt'] }}</p>
-                <p><strong>Seats Available</strong>: <span class="seats-available">{{ course['total_available_seats'] }}</span>/{{ course['total_max_enrollment'] }}</p>
-                <p>
-                    <strong>Fulfillments</strong>:<br>
-                    {% for ge in course['ge_areas'] %}
-                        <span>{{ ge }}</span>
-                    {% endfor %}
-                </p>
-                <p>
-                <strong>Prerequisites</strong>:<br>
-                {% if course['prerequisites'] %}
-                    {{ course['prerequisites'] }}
-                {% else %}
-                    none
-                {% endif %}
-                </p>
-                <p>
-                    <strong>Instructors This Quarter</strong>:<br>
-                    {% if course['instructors'] | length == 0 %}
-                        TBA
+        <div class="column-12">
+            <div class = "column-12 card-col">
+                <div class = "column-12">
+                    <p class = "large padding-1">About</p>
+                    <p class = "regular">{{ course['description'] }}</p>
+                </div>
+                <div class = "column-12">
+                    <p class = "large padding-1">Prerequisites</p>
+                    {% if course['prerequisites'] %}
+                        <p class = "regular">{{ course['prerequisites'] }}</p>
                     {% else %}
-                        {% for instructor in course['instructors'] %}
-                            <a href="{{ instructor['url'] }}">{{ instructor['name'] }}</a><br>
-                        {% endfor %}
+                        none
                     {% endif %}
-                </p>
+                </div>
+                <div>
+                    <div class = "column-6">
+                        <p class = "large">Seats Available</p><p class = "regular">{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] }}</p>
+                    </div>
+                    <div class = "column-6">
+                        <p class = "large">Units</p><p class = "regular">{{ course['units_frmt'] }}</p>
+                    </div>
+                </div>
+                <div>
+                    <div class = "column-6">
+                        <p class = "large padding-1">Terms Offered</p><p class = "regular">Fall 2016, Winter 2017</p>
+                    </div>
+                    <div class = "column-6">
+                        <p class = "large padding-1">Fulfillments</p>
+                    {% for ge in course['ge_areas'] %}
+                        <p class = "regular">{{ ge }}</p>
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class = "column-12 card-col">
+
+                <p class = "large padding-1">Instructors This Quarter</p>
+                {% if course['instructors'] | length == 0 %}
+                    TBA
+                {% else %}
+                    {% for instructor in course['instructors'] %}
+                        <a href="{{ instructor['url'] }}">{{ instructor['name'] }}</a>
+                    {% endfor %}
+                {% endif %}
             </div>
         </div>
         <div class = "column-12">
             <div>
-                <div id="distribution">
+                <div id="distribution" class="column-12 card-col">
                 {% if course['grades'] and show_grade_distrib %}
-                        <div class="form-group">
+                        <div>
                             <label>PROFESSOR</label>
-                            <div class="dropdown-wrapper">
-                                <div class="dropdown-select">
-                                    <div class="dropdown-select-text dropdown-small">
-                                        <span class="dropdown-select-value">
+                            <div>
+                                <div>
+                                    <div>
+                                        <span>
                                             Professor Name
                                         </span>
-                                        <i class="dropdown-select-arrow fa fa-chevron-down"></i>
                                     </div>
-                                    <select id = "select_teacher_per_term_data" name="historical_data_seperate"></select>
+                                    <select id = "select_teacher_per_term_data"
+                                            name="historical_data_seperate"
+                                            ></select>
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group">
+                        <div>
                             <label>TERM</label>
-                            <div class="dropdown-wrapper">
-                                <div class="dropdown-select">
-                                    <div class="dropdown-select-text dropdown-small">
-                                        <span class="dropdown-select-value">
+                            <div>
+                                <div>
+                                    <div>
+                                        <span>
                                             Term Name
                                         </span>
-                                        <i class="dropdown-select-arrow fa fa-chevron-down"></i>
                                     </div>
-                                    <select id="per_term_data" name="fetch_per_term_data"></select>
+                                    <select id="per_term_data"
+                                            name="fetch_per_term_data"
+                                            ></select>
                                 </div>
                             </div>
                         </div>
@@ -86,15 +102,15 @@
                 {% endif %}
             </div>
         </div>
-        <div class = "column-12">
+        <div class = "column-12 card-col">
             <div class = "column-12">
-                <section class="page-header">
-                    <h3 class="course-header-profile">Related Courses</h3>
+                <section>
+                    <h3 class="padding-1">Related Courses</h3>
                 </section>
-                <div class="related-courses">
-                    <ul class="related-course-list">
+                <div>
+                    <ul>
                         {% for related in course['related'] %}
-                            <li><a href="{{ related['url'] }}" class="{{ 'related-completed-course' if related['user_completed_course'] else '' }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
+                            <li class="padding-1"><a href="{{ related['url'] }}" class="{{ 'completed' if related['user_completed_course'] else '' }}">{{ related['subject'] ~ related['number'] ~ ': ' ~ related['title'] }}</a></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -102,13 +118,11 @@
         </div>
     </div>
     <div class="column-8">
-        <h3 class="course-header-profile">Professor Notes</h3>
-        <div id = "course-prof-note">
+        <h2 class = "column-12">Professor Notes</h2>
+        <div id = "course-prof-note" class = "column-12">
         </div>
-        <h3 class="course-header-profile">Advice & Experience</h3>
-        <div class="course-advice">
+        <div class="course-advice column-12">
         </div>
-        <h3 class="course-header-profile">Questions</h3>
         <div class="course-questions">
         </div>
     </div>
