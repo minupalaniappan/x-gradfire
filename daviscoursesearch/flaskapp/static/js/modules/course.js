@@ -103,7 +103,7 @@ export var _init = function() {
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 
-  if (window.USER_META['role'] !== 'student')
+  if (window.USER_META['role'] === 'student')
     ReactDOM.render(<profnote.profNote />, document.getElementById('course-prof-note'));
   else
     ReactDOM.render(<profnote.profNoteToStudent />, document.getElementById('course-prof-note'));

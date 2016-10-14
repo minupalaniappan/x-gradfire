@@ -144,35 +144,35 @@ export var profNote = React.createClass({
         	}
       	}
 		return (
-			<div>
+			<div className = "column-12 card-col">
 				<div className = "tool-set">
 
 					{this.props.inlineTools.map((style) =>
-		              <button
+		              <p
 		              	key = {style.label}
 		              	onClick= {(!this.state.readOnly) ? this._onStyleClick.bind(this, style.value, null) : null}
-		                className = {(currentStyle.has(style.value)) ? "editor-button " + style.label + " active" : (this.state.readOnly) ? "inactive" : "editor-button " + style.label}
+		                className = {(currentStyle.has(style.value)) ? "small" + " selected" : (this.state.readOnly) ? "small" : "small"}
 		                >
 		                {style.label}
-		                </button>
+		                </p>
 		            )}
 		            {this.props.exclusiveTools.map((style) =>
-		              <button
+		              <p
 		              	key = {style.label}
 		              	onClick= {(!this.state.readOnly) ? this._onStyleClick.bind(this, style.value, true, null) : null}
-		                className = {(style.value === blockType) ? "editor-button " + style.label + " active" : (this.state.readOnly) ? "inactive" : "editor-button " + style.label}
+		                className = {(style.value === blockType) ? "small " + " selected" : (this.state.readOnly) ? "small" : "small"}
 		                >
 		                {style.label}
-		                </button>
+		                </p>
 		            )}
-		            <button
+		            <p
 		              	onClick= {this._swapReadOnly.bind(this, null)}
-		                className = {(this.state.readOnly) ? "readOnlyActive":"readOnly"}
+		                className = {(this.state.readOnly) ? "small":"small"}
 		                >
 	                {(this.state.readOnly) ? "Edit":"Save"}
-	                </button>
+	                </p>
 				</div>
-				<div className={className} onClick={this.focus}>
+				<div className={className + " form-backdrop column-12 margin-1"} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
 							handleKeyCommand={this.handleKeyCommand}
 							keyBindingFn={this.myKeyBindingFn}
