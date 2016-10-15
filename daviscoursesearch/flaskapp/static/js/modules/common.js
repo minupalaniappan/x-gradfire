@@ -414,7 +414,7 @@ export var Question = React.createClass ({
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
         answers = this.buildAnswerSlug(this.state.answerdata);
-        questionAnswers = (<div>{ answers }</div>)
+        questionAnswers = (<div className="column-12">{ answers }</div>)
     }
 
     if (!window.USER_META) {
@@ -513,7 +513,7 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
-      <form>
+      <form className="column-12">
         <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
       </form>
     )
