@@ -80,7 +80,7 @@ input {
     @extend p.regular;
 }
 [contentEditable=true]:hover {
-	cursor: pointer;
+	cursor:text;
 }
 [contentEditable=true]:focus {
 	outline: none;
@@ -100,6 +100,10 @@ input {
 	@include foundationform {
 		font-size: 15px;
 	}
+}
+.foundation-form:focus {
+	outline: none;
+	border: 1px solid $logo;
 }
 
 .card-col {

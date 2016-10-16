@@ -64,10 +64,13 @@ p {
     }
     &.tab {
         color: $navy-gray;
-        font-size: 14px;
+        font-size: 13px;
     }
     &.micro {
         font-weight: 300;
+    }
+    &.heavy {
+        font-weight: 700;
     }
 }
 

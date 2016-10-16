@@ -443,7 +443,12 @@ export var Question = React.createClass ({
             <p className="small">{this.state.answercount} Answers</p>
           </div>
           <div className="column-12 "><p className="large">{this.props.question}</p></div>
-          <Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer} />
+          {(this.state.userAnswered || this.props.is_owner) ?
+          (<div className = "column-12 center"><p className = "tab heavy">YOU {(this.props.is_owner) ? 'OWN' : 'ANSWERED'} THIS QUESTION!</p></div>)
+          :
+          (<Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
+
+          }
           { voteQuestion }
           { deleteQuestion }
           { questionAnswers }
@@ -490,12 +495,15 @@ export var Response = React.createClass({
   getInitialState: function () {
     return ({
       response: '',
-      wordcount: 500
+      wordcount: 500,
     })
   },
   enterToSubmit: function (e) {
     if (e.keyCode === 13 && /\S/.test(this.state.response)) {
       this.props.sendResponse(this.state.response);
+      this.setState({
+        userHasAnswered: true
+      });
       return;
     }
   },
@@ -515,7 +523,7 @@ export var Response = React.createClass({
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
       <form className="column-12">
-        <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
+          <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
       </form>
     )
   }
@@ -703,43 +711,44 @@ export var Notification = React.createClass({
 });
 
 export var Stream = React.createClass({
-  getDefaultProps: function () {
-    return ({
-      addAdvice: function (text) {
-          AdviceController.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
-            addedAdvice = (<common.Advice {...JSON.parse(payload)}/>);
-          });
-          this.setState({
-            localData: this.state.localData.push(addedQuestion)
-          });
-      },
-      sendQuestion: function (response) {
-        var addedQuestion;
-        addQuestion(response, (payload) => {
-          addedQuestion = (<common.Question {...JSON.parse(payload)}/>);
-        });
-        this.setState({
-          localData: this.state.localData.push(addedQuestion)
-        })
-      },
-      course: null,
-      number: null
-
-    });
-  },
   getInitialState: function () {
     return ({
       localData: []
+    });
+  },
+  addAdvice: function (text) {
+      AdviceController.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
+        addedAdvice = (<common.Advice {...JSON.parse(payload)}/>);
+      });
+      this.setState({
+        localData: this.state.localData.push(addedAdvice)
+      });
+  },
+  sendQuestion: function (response) {
+    console.log(response);
+    var addedQuestion;
+    addQuestion(response, (payload) => {
+      addedQuestion = (<Question {...JSON.parse(payload)}/>);
+    });
+    this.setState({
+      localData: this.state.localData.push(addedQuestion)
+    })
+  },
+  getDefaultProps: function () {
+    return ({
+      course: null,
+      number: null
+
     });
   },
   render: function () {
     var paginatedList, responseBox;
     if (this.props.type === 'question') {
       paginatedList = (<PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/>);
-      responseBox = (<Response type={'question_ask'} key={createReactRootIndex()} sendResponse={this.props.addQuestion} autoFocus={getUrlParameters()['ask']}/>);
+      responseBox = (<Response type={'question_ask'} key={createReactRootIndex()} sendResponse={this.sendQuestion} autoFocus={getUrlParameters()['ask']}/>);
     } else {
       paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>);
-      responseBox = (<Response type={'advice'} sendResponse={this.props.addAdvice}/>);
+      responseBox = (<Response type={'advice'} sendResponse={this.addAdvice}/>);
     }
 
     return (

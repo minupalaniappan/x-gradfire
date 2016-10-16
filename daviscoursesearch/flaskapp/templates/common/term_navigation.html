@@ -28,7 +28,7 @@
 
 {% macro listTerms(terms, currentTerm, urlFormat) %}
     <div class="padding-1 column-12">
-        <h3 class = "padding-1">TERM</h3>
+        <p class = "tab heavy padding-1">TERM</p>
         <select id = "term_select" class = "dropdown column-12">
             {% for term in terms %}
                 {% set session = pretty_sessions[term[1]] %}
