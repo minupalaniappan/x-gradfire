@@ -718,7 +718,7 @@ export var Stream = React.createClass({
   },
   addAdvice: function (text) {
     var addedAdvice;
-      AdviceController.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
+      AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
         addedAdvice = (<Advice {...JSON.parse(payload)}/>);
       });
       this.setState({
@@ -738,8 +738,8 @@ export var Stream = React.createClass({
   getDefaultProps: function () {
     return ({
       course: null,
-      number: null
-
+      number: null,
+      title: null
     });
   },
   render: function () {

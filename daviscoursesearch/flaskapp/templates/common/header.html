@@ -35,6 +35,7 @@
   </script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}" class = "column-12">
+    <section class = "sticky-footer">
     {% if page != "index" and page != "login" %}
       <header class = "column-12 padding-none">
         <div class = "wrapper-12">
@@ -90,7 +91,6 @@
           </section>
         {% endif %}
       </header>
-      <section>
         <script type="text/javascript">
           $( "#autocompleteSearch" ).click(function(event) {
             event.stopPropagation();

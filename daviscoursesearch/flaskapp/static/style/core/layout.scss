@@ -1,5 +1,9 @@
 html, body {
-    height: 100%;
+  height: 100%;
+}
+
+.sticky-footer {
+    flex: 1;
 }
 
 body {
@@ -7,7 +11,6 @@ body {
         padding: 0px;
     }
     min-height: 100%;
-    margin-bottom: -50px;
 }
 
 .left {
@@ -59,12 +62,20 @@ body {
     list-style: none;
 }
 
+
+.Site-content {
+  flex: 1;
+}
+
 body {
     background-color: $max-light-gray;
     font-family: $base-font;
     font-size: 14px;
     font-weight: $regular;
     letter-spacing: $base-line-space;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
 }
 
 html {
@@ -76,6 +87,8 @@ html {
 }
 
 header {
+    background-color: white;
+    z-index: 999;
     position: fixed;
     white-space: nowrap;
     background-color: white;
@@ -102,7 +115,9 @@ header {
 }
 
 footer {
-    height: 50px;
+    padding: 30px 0px;
+    background-color: $nav-bottom;
+    border-top: 1px solid $ultra-light-gray;
     a {
         margin: 0px 20px;
     }
