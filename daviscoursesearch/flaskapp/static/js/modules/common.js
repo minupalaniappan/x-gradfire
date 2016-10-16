@@ -5,6 +5,7 @@ import Autocomplete from 'autocomplete'
 import "../../../../../node_modules/whatwg-fetch/fetch";
 import * as infiniteload from 'infiniteload'
 import { Questions } from 'api'
+import { Advice as AdviceController } from 'api'
 import { GenericBlock } from 'block'
 
 
@@ -699,6 +700,59 @@ export var Notification = React.createClass({
       </div>
       );
   }
+});
+
+export var Stream = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      addAdvice: function (text) {
+          AdviceController.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
+            addedAdvice = (<common.Advice {...JSON.parse(payload)}/>);
+          });
+          this.setState({
+            localData: this.state.localData.push(addedQuestion)
+          });
+      },
+      sendQuestion: function (response) {
+        var addedQuestion;
+        addQuestion(response, (payload) => {
+          addedQuestion = (<common.Question {...JSON.parse(payload)}/>);
+        });
+        this.setState({
+          localData: this.state.localData.push(addedQuestion)
+        })
+      },
+      course: null,
+      number: null
+
+    });
+  },
+  getInitialState: function () {
+    return ({
+      localData: []
+    });
+  },
+  render: function () {
+    var paginatedList, responseBox;
+    if (this.props.type === 'question') {
+      paginatedList = (<PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/>);
+      responseBox = (<Response type={'question_ask'} key={createReactRootIndex()} sendResponse={this.props.addQuestion} autoFocus={getUrlParameters()['ask']}/>);
+    } else {
+      paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>);
+      responseBox = (<Response type={'advice'} sendResponse={this.props.addAdvice}/>);
+    }
+
+    return (
+      <div>
+          { responseBox }
+          <div>
+            { this.state.localData }
+            { paginatedList }
+          </div>
+      </div>
+    );
+  }
+
 });
 
 

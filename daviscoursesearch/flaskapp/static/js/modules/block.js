@@ -3,7 +3,6 @@ import * as update from 'update'
 import * as infiniteload from 'infiniteload'
 import * as cards from 'cards'
 
-
 export var GenericBlock = React.createClass({
 	getDefaultProps: function () {
 		return ({
@@ -49,7 +48,6 @@ export var GenericBlock = React.createClass({
 					data={dataToRender}
 				/>);
 		}
-		console.log(this.state.functionType);
 		return (
 			<div className={"column-" + this.props.column_size}>
 				<div id = {this.props.id}>
