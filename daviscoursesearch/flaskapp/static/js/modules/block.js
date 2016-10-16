@@ -26,8 +26,9 @@ export var GenericBlock = React.createClass({
 		})
 	},
 	sort: function () {
+
 		this.setState({
-			functionType: ''
+			functionType: (this.state.functionType === 'latest') ? 'earliest' : 'latest'
 		});
 	},
 	render: function () {
@@ -57,8 +58,8 @@ export var GenericBlock = React.createClass({
 					</div> : ''}
 					{(this.props.hasFunctions) ?
 						<div className = "column-12 wrapper-2 center">
-		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'selected column-6' : 'column-6'} onClick={this.sort}>latest</li>
-		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'selected column-6' : 'column-6'} onClick={this.sort}>earliest</li>
+		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
+		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
 		                </div>
 		                :
 		                null

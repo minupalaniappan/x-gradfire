@@ -717,8 +717,9 @@ export var Stream = React.createClass({
     });
   },
   addAdvice: function (text) {
+    var addedAdvice;
       AdviceController.addAdvice(text, window.COURSE['subject'], window.COURSE['number'], window.COURSE['title'], (payload) => {
-        addedAdvice = (<common.Advice {...JSON.parse(payload)}/>);
+        addedAdvice = (<Advice {...JSON.parse(payload)}/>);
       });
       this.setState({
         localData: this.state.localData.push(addedAdvice)

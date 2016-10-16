@@ -90,7 +90,9 @@ export var InfiniteList = React.createClass({
         if (!this.state.isInfiniteLoading)
             load = (
                 <div className="center padding-1 column-12">
-                    <button className="load" onClick={(this.state.isAtEnd) ? null : this.handleInfiniteLoad} style={(this.state.isAtEnd) ? {cursor: 'default'} : {cursor: 'pointer'}}><p>{load_text}</p></button>
+                    {(!this.state.isAtEnd) ? (<button className="load" onClick={(this.state.isAtEnd) ? null : this.handleInfiniteLoad} style={(this.state.isAtEnd) ? {cursor: 'default'} : {cursor: 'pointer'}}><p>{load_text}</p></button>) :
+                     (<div className = "column-12"><p className="tab heavy">No more content</p></div>)
+                    }
                 </div>
             );
         else
