@@ -554,6 +554,7 @@ def instructor(instructor_id=None):
         lowest_term=const.LOWEST_TERM,
         **template_context())
 
+@app.route('/api/user/')
 @app.route('/api/autocomplete')
 def apiAutocomplete():
     query = request.args.get('q')
@@ -679,10 +680,15 @@ def ical_for_student(term_year, term_month):
     resp.headers['Content-Disposition'] = "attachment; filename={}".format(filename)
     return resp
 
-@app.route('/api/user/discover_courses')
+@app.route('/api/user/discover/courses/<list_type>')
 @auth_required
-def user_discover_courses():
-    return json.dumps(service.api.user.discover_courses(session['user_id']),
+def user_discover_courses(list_type):
+    page = int(request.args.get('page', 1))
+    courses = service.api.user.discover_courses(
+        session['user_id'],
+        list_type,
+        page=page)
+    return json.dumps(courses,
         cls=utils.SchemaEncoder)
 
 @app.route('/api/user/relevant_answers')

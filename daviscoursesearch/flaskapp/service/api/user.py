@@ -20,7 +20,9 @@ def _major_courses_for_user(user_id):
         course['relevancy'] = 'major'
 
     return courses
-def _ge_courses():
+
+
+def _ge_courses(*args):
     query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) > 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
@@ -31,11 +33,10 @@ def _ge_courses():
 
     return courses
 
-def _no_prereq_courses():
-    query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) = 0',)])
+def _no_prereq_courses(*args):
+    query = CourseQuery(where_conditions=[('coalesce(array_length(ge_areas, 1), 0) = 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
-
     courses = course_query(*query.sql_and_values())
     for course in courses:
         course['relevancy'] = 'no_prereq'
@@ -53,7 +54,13 @@ def _reservoir_sample(courses, n):
 
     return sample
 
-def discover_courses(user_id, page=1):
+DISCOVER_FUNC_BY_TYPE = {
+    'major': _major_courses_for_user,
+    'ge': _ge_courses,
+    'random': _no_prereq_courses
+}
+
+def discover_courses(user_id, discover_type, page=1):
     """
     Returns samples of courses:
         - relevant to user's major(s)
@@ -72,13 +79,11 @@ def discover_courses(user_id, page=1):
 
 
     """
+    discover_func = DISCOVER_FUNC_BY_TYPE[discover_type]
 
-    major_courses = _reservoir_sample(_major_courses_for_user(user_id), 5)
+    discoveries = discover_func(user_id)
 
-    ge_courses = _reservoir_sample(_ge_courses(), 10)
+    start_idx = ((page-1) * COURSES_PER_PAGE)
+    end_idx = page*COURSES_PER_PAGE
 
-    no_prereq_courses = _reservoir_sample(_no_prereq_courses(), 5)
-
-    discoveries = major_courses + ge_courses + no_prereq_courses
-
-    return discoveries
+    return discoveries[start_idx:end_idx]

@@ -6,7 +6,8 @@ const Endpoints = {
     adviceForCourse: (subject, number) => `/api/course/${subject}/${number}/advice`,
     adviceForSavedCourses: '/api/user/courses/saved/advice',
     adviceGivenByUser: '/api/user/advice',
-    notificationsForUser: '/api/user/notifications'
+    notificationsForUser: '/api/user/notifications',
+    discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
@@ -91,6 +92,8 @@ class ApiCourses {
     completedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
         fetchWithParams(common.API.userCompletedCourses, {sort: sort}, callback)
     }
+
+
 }
 
 const DEFAULT_ADVICE_SORT = 'time'
@@ -123,9 +126,14 @@ class ApiAdvice {
     }
 }
 
+DISCOVERY_TYPES = ['major', 'ge', 'random']
 class ApiUser {
     notifications(callback, page=1) {
         fetchWithParams(Endpoints.notificationsForUser, {page: page}, callback)
+    }
+
+    discoveriesForType(discoveryType, callback, page=1) {
+        fetchWithParams(Endpoints.discoverCourses(discoveryType), {page: page}, callback)
     }
 }
 export let Questions = new ApiQuestions();
