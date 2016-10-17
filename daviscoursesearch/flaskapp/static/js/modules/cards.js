@@ -9,16 +9,15 @@ export var Template = React.createClass({
   render: function () {
     var columns = this.props.columns;
     var columns_size = this.props.column_size;
-    var card = this.props.object
-    var card = this.props.data.map((element, index) => {
-      switch (this.props.object.columns) {
+    var element;
+    switch (columns) {
         case 1:
-          return (<NumberList
-                    key={index}
-                    index={index}
-                    subject={element.subject}
-                    number = {element.number}
-                    title = {element.title}
+          element = (<NumberList
+                    key={common.createReactRootIndex()}
+                    index={common.createReactRootIndex()}
+                    subject={this.props.subject}
+                    number = {this.props.number}
+                    title = {this.props.title}
                     columns = {columns}
                     column_size = {columns_size}
                   />);
@@ -36,19 +35,14 @@ export var Template = React.createClass({
         default:
           break;
       }
-    });
     return (
-        <div className = {"column-6 card-col"}>
-          {card.map((element, index) => {
-              return (
-                <li key = {index} className = {"column-" + 12/(columns)}>
-                  { element }
-                </li>
-              )
-          })}
+        <div className = {"column-" + 12/(columns)}>
+            <li key = {common.createReactRootIndex()}>
+              { element }
+            </li>
         </div>
     );
-  }
+    }
 });
 
 export var NumberList = React.createClass({
@@ -56,10 +50,10 @@ export var NumberList = React.createClass({
     var count = this.props.column_size/this.props.columns;
     return (
       <div className="column-12 list_caption padding-sides-none">
-        <div className="column-12 padding-sides-none">
+        <div className="padding-sides-none">
           <a href = "" className = "inline">{this.props.subject}{this.props.number}<p className="small inline margin-side-1">{this.props.title}</p></a>
         </div>
-        <div className="column-12 qaheader padding-sides-none padding-vert-none">
+        <div className="qaheader padding-sides-none padding-vert-none">
           <p className="small">4 units</p>
           <span className="dot"></span>
           <p className="small">

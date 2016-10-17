@@ -132,8 +132,7 @@ class ApiUser {
         fetchWithParams(Endpoints.notificationsForUser, {page: page}, callback)
     }
 
-    discoveriesForType(discoveryType, callback, page=1) {
-        console.log(discoveryType);
+    discoveriesForType(discoveryType, page=1, callback) {
         fetchWithParams(Endpoints.discoverCourses(discoveryType), {page: page}, callback)
     }
 }

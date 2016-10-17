@@ -98,7 +98,6 @@ export var InfiniteList = React.createClass({
 
         return (
             <div>
-                { no_question_container }
                 <Infinite
                              ref="infinite"
                              containerHeight={250}
