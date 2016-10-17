@@ -79,12 +79,14 @@
             </div>
         </div>
         {% if page == "profile" %}
-          <section class="column-12 padding-2 bg-blue center">
-            <div class="column-12 wrapper-5 center">
+          <section class="column-12 padding-2 bg-blue">
+            <div class="column-10">
               {% if user_meta['role'] == 'student' %}
-                <p class = "tab column-4 tabs selected" data-name = "discover">FRESH DISCOVERY</p>
-                <p class = "tab column-4 tabs" data-name = "content">PROFILE</p>
-                <p class = "tab column-4 tabs" data-name = "courses">MY COURSES</p>
+                <p class = "tab column-2 tabs center selected" data-name = "major">MAJOR RADAR</p>
+                <p class = "tab column-2 tabs center" data-name = "popular">HOT 50</p>
+                <p class = "tab column-2 tabs center" data-name = "breadth">FRESH FINDS</p>
+                <p class = "tab column-2 tabs center" data-name = "content">ME</p>
+                <p class = "tab column-2 tabs center" data-name = "activity">ACTIVITY</p>
               {% else %}
               {% endif %}
             </div>

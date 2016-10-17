@@ -6,6 +6,10 @@ html, body {
     flex: 1;
 }
 
+.inline {
+    display: inline-block;
+}
+
 body {
     &.column-12 {
         padding: 0px;
@@ -133,6 +137,17 @@ footer {
     border-top: 1px solid $ultra-light-gray;
     background-color: $ultra-light-gray;
 }
+
+.padding-sides-none {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.padding-vert-none {
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
 
 
 

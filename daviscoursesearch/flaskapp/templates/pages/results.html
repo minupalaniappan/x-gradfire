@@ -33,27 +33,12 @@
 				<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }}">{{ name }}</a>
 			</li>
 			{% endfor %}
-			{% for course in courses %}
-				<li class="column-12 card-col result">
-					<a class="column-6" href="{{ course['url'] }}"><p class="large">{% if course['title_headline'] %}{{ course['title_headline']|safe }}{% else %}{{ course['title'] }}{% endif %}{{' (' ~ course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ')'}}</p></a>
-					<div class="column-6 qaheader">
-						<p class="regular">{{ course['units_frmt'] }} units</p>
-						<span class="dot"></span>
-						<p class="regular">
-							{% if (course['total_available_seats'] != None) and (course['total_available_seats'] > 0) %}
-								<span>{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] if course['total_max_enrollment'] }} open seats</span>
-							{% elif course['total_max_enrollment'] != None %}
-								Full ({{ course['total_waitlist_length'] }} waitlisted)
-							{% endif %}
-						</p>
-						<span class="dot"></span>
-						<p class="regular">{{ course['answer_count'] }} answers</p>
-						<span class="dot"></span>
-						<p class="regular">Avg. Grade: {% if course['avg_grade_letter'] %}<span>{{ course['avg_grade_letter'] }}</span>{% else %}N/A{% endif %}</p>
-					</div>
-				</li>
-			{% endfor %}
+			<div class = "column-12" id = "results_list">
+			</div>
 		</ul>
 	</section>
 </section>
+<script type="text/javascript">
+    window.RESULTS = JSON.parse('{{ courses | tojson }}');
+</script>
 {% include 'common/footer.html' %}

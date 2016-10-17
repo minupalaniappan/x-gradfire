@@ -17,9 +17,9 @@ function selectTabToDisplay () {
 				block.style.display = 'none';
 			});
 			tabs.forEach((elem) => {
-				elem.className = 'tab column-4 tabs';
+				elem.className = 'tab column-2 tabs center';
 			});
-			event.target.className = 'tab column-4 tabs selected';
+			event.target.className = 'tab column-2 tabs center selected';
 			document.getElementById(event.target.dataset.name).style.display = 'block';
 		});
 	});
@@ -40,7 +40,7 @@ export function _init() {
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
 	ReactDOM.render(<GenericBlock
 		column_size = {12}
-		columns = {4}
+		columns = {1}
 		header = {'Completed'}
 		id = {'completed'}
 		object_count = {window.completed_courses.length}
@@ -50,30 +50,37 @@ export function _init() {
 		/>, document.getElementById('previous_courses'));
 	ReactDOM.render(<GenericBlock
 		column_size = {12}
-		columns = {4}
+		columns = {1}
 		header = {'Following'}
 		id = {'following'}
 		caption = {'Classes you are interested in'}
 		data = {window.ADDED_COURSES}
 		type = {'courses'}
 		fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
-
 		/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<GenericBlock
-		column_size = {3}
+		column_size = {12}
+		columns = {1}
+		header = {'Rare finds'}
+		id = {'breadth'}
+		caption = {'Classes you might find interesting'}
+		type = {'courses'}
+	/>, document.getElementById('breadth'));
+	ReactDOM.render(<GenericBlock
+		column_size = {12}
+		columns = {1}
+		header = {'Core classes'}
+		id = {'major'}
+		caption = {'You need these to finish your degree'}
+		type = {'courses'}
+	/>, document.getElementById('major'));
+	ReactDOM.render(<GenericBlock
+		column_size = {12}
 		columns = {1}
 		header = {'Popular 50'}
 		id = {'popular'}
 		caption = {'The 50 best classes to take'}
 		type = {'courses'}
-	/>, document.getElementById('top-50'));
-	ReactDOM.render(<GenericBlock
-		column_size = {9}
-		columns = {4}
-		header = {'Diving deep'}
-		id = {'deep'}
-		caption = {'Fascinating classes that focus on the mind, exotic culture and rich history.'}
-		type = {'courses'}
-	/>, document.getElementById('dive_deep'));
+	/>, document.getElementById('popular'));
 
 }

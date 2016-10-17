@@ -12,7 +12,7 @@ export var Template = React.createClass({
     var card = this.props.data.map((element, index) => {
       switch (columns) {
         case 1:
-          return (<Course1List
+          return (<NumberList
                     key={index}
                     index={index}
                     subject={element.subject}
@@ -27,15 +27,6 @@ export var Template = React.createClass({
         case 3:
           break;
         case 4:
-          return (<Course4List
-                    key={index}
-                    index={index}
-                    subject={element.subject}
-                    number = {element.number}
-                    title = {element.title}
-                    columns = {columns}
-                    column_size = {columns_size}
-                  />);
           break;
         case 5:
           break;
@@ -46,10 +37,10 @@ export var Template = React.createClass({
       }
     });
     return (
-        <div className = {"card-col column-12"}>
+        <div className = {"column-6 card-col"}>
           {card.map((element, index) => {
               return (
-                <li className = {"column-" + 12/(columns)}>
+                <li key = {index} className = {"column-" + 12/(columns)}>
                   { element }
                 </li>
               )
@@ -59,33 +50,26 @@ export var Template = React.createClass({
   }
 });
 
-export var Course1List = React.createClass({
+export var NumberList = React.createClass({
   render: function () {
     var count = this.props.column_size/this.props.columns;
     return (
-      <div key={this.props.index} className = "column-12">
-            <h4 className = "column-2">{this.props.index+1}.</h4>
-            <div className = "column-10">
-              <h6>{this.props.subject}{this.props.number}</h6>
-              <p className="regular">{this.props.title}</p>
-            </div>
+      <div className="column-12 list_caption padding-sides-none">
+        <div className="column-12 padding-sides-none">
+          <a href = "" className = "inline">{this.props.subject}{this.props.number}<p className="small inline margin-side-1">{this.props.title}</p></a>
+        </div>
+        <div className="column-12 qaheader padding-sides-none padding-vert-none">
+          <p className="small">4 units</p>
+          <span className="dot"></span>
+          <p className="small">
+            10 students waitlisted
+          </p>
+          <span className="dot"></span>
+          <p className="small">4 answers</p>
+          <span className="dot"></span>
+          <p className="small">Avg. Grade: B</p>
+        </div>
       </div>
     );
   }
-})
-
-export var Course4List = React.createClass({
-  render: function () {
-    console.log(this.props.column_size/this.props.columns);
-    var count = this.props.column_size/this.props.columns;
-    return (
-      <div key={this.props.index} className = "column-12">
-            <h4 className = "column-2">{this.props.index+1}.</h4>
-            <div className = "column-10">
-              <h6>{this.props.subject}{this.props.number}</h6>
-              <p className="regular">{this.props.title}</p>
-            </div>
-      </div>
-    );
-  }
-})
+});

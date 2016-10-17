@@ -295,7 +295,7 @@ export var AutocompleteSearch = React.createClass({
               <div
                 key={item.key}
                 id={item.key}
-                className="autocomplete-item padding-1 column-12"
+                className="autocomplete-item padding-1 column-12 wrapper-12"
                 ><a href={item.url}>
                 <div className="column-10"><span dangerouslySetInnerHTML={{__html: item.name}}></span></div><div className={item.type + " column-2 right"}><p className = "tab">{item.type.toUpperCase()}</p></div></a></div>
             )}
