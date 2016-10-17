@@ -32,23 +32,8 @@ export var GenericBlock = React.createClass({
 		});
 	},
 	render: function () {
-		var dataToRender;
-		if (!this.props.data.length)
-			dataToRender = Array(30).fill({subject: 'ECS', number: '030', title: 'Functional Programming'});
-		else
-			dataToRender = this.props.data;
-
 		if (this.props.fetchComponentsWithCallback !== null)
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
-		else {
-			component = (
-				<cards.Template
-					key = {common.createReactRootIndex()}
-					column_size={this.props.column_size}
-					columns={this.props.columns}
-					data={dataToRender}
-				/>);
-		}
 		return (
 			<div className={"column-" + this.props.column_size}>
 				<div id = {this.props.id}>

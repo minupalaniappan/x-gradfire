@@ -82,11 +82,6 @@ export var InfiniteList = React.createClass({
         else
             load_text = 'Load more ' + this.props.type;
 
-        if (!this.hasData)
-            no_question_container = (
-                <common.Dummy type = {'course'} />
-            );
-
         if (!this.state.isInfiniteLoading)
             load = (
                 <div className="center padding-1 column-12">

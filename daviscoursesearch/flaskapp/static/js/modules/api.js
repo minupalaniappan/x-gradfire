@@ -133,6 +133,7 @@ class ApiUser {
     }
 
     discoveriesForType(discoveryType, callback, page=1) {
+        console.log(discoveryType);
         fetchWithParams(Endpoints.discoverCourses(discoveryType), {page: page}, callback)
     }
 }

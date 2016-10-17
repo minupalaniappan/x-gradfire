@@ -4,9 +4,10 @@ import * as update from 'update'
 import Autocomplete from 'autocomplete'
 import "../../../../../node_modules/whatwg-fetch/fetch";
 import * as infiniteload from 'infiniteload'
-import { Questions } from 'api'
+import { Questions, User } from 'api'
 import { Advice as AdviceController } from 'api'
 import { GenericBlock } from 'block'
+import * as cards from 'cards'
 
 
 var sassVariables;
@@ -622,6 +623,44 @@ export var PaginatedAdvice = React.createClass({
   }
 });
 
+export var PaginatedCourse = React.createClass({
+  propTypes: {
+    courseApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+                        // (1) page number (int)
+                        // (2) sort type (one of 'recent', 'votes', 'answers')
+                        // (3) callback accepting the API response as an array of questions
+                        // See fetchQuestionsWithCallback for the calling code
+  },
+  fetchCourseWithCallback: function(page, callback) {
+    this.props.courseApiFunc(page, (course) => {
+      var components = course.map((perCourse) => {
+        return (<cards.Template key={createReactRootIndex()} {...perCourse} columns = {1} column_size = {this.props.column_size}/>);
+      });
+      callback(components)
+    })
+  },
+  renderCourse: function () {
+    var components = (<GenericBlock
+        column_size = {this.props.column_size}
+        columns = {1}
+        id = {'course'}
+        hasFunctions={false}
+        fetchComponentsWithCallback={this.fetchCourseWithCallback}
+        type = {'courses'}
+        key={createReactRootIndex()}
+      />);
+    return (components);
+  },
+  render: function () {
+    var courses = this.renderCourse();
+    return (
+      <div>
+        { courses }
+      </div>
+    )
+  }
+});
+
 export var Advice = React.createClass({
   getDefaultProps: function () {
     return ({
@@ -710,7 +749,7 @@ export var Notification = React.createClass({
   }
 });
 
-export var Stream = React.createClass({
+export var QAStream = React.createClass({
   getInitialState: function () {
     return ({
       localData: []
@@ -726,7 +765,6 @@ export var Stream = React.createClass({
       });
   },
   sendQuestion: function (response) {
-    console.log(response);
     var addedQuestion;
     addQuestion(response, (payload) => {
       addedQuestion = (<Question {...JSON.parse(payload)}/>);
@@ -764,6 +802,23 @@ export var Stream = React.createClass({
   }
 
 });
+
+export var CourseStream = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      type: null,
+      data: null,
+      column_size: null
+    });
+  },
+  render: function () {
+    return (
+      <PaginatedCourse column_size = {this.props.column_size}
+                       courseApiFunc={User.discoveriesForType.bind(null, this.props.type)}
+                       />
+    );
+  }
+})
 
 
 loadSassVariables();

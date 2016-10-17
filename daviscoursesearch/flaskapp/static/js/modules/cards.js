@@ -9,8 +9,9 @@ export var Template = React.createClass({
   render: function () {
     var columns = this.props.columns;
     var columns_size = this.props.column_size;
+    var card = this.props.object
     var card = this.props.data.map((element, index) => {
-      switch (columns) {
+      switch (this.props.object.columns) {
         case 1:
           return (<NumberList
                     key={index}

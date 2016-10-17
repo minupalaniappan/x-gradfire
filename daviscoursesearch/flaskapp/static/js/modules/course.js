@@ -14,13 +14,13 @@ var sectionModalParameters = {};
 export var _init = function() {
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
-  ReactDOM.render(<common.Stream type = {'question'}
+  ReactDOM.render(<common.QAStream type = {'question'}
                                  key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
   document.getElementsByClassName("course-questions")[0]);
-  ReactDOM.render(<common.Stream type = {'advice'} key={common.createReactRootIndex()}
+  ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
