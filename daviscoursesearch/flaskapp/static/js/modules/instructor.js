@@ -10,18 +10,20 @@ var CourseTaught = React.createClass({
 		});
 
 		if (currentlyTeaching)
-			term_history = (<p><span>{'Currently teaching, '}</span>{ "along with " + frequency + " times in the past" }</p>);
+			term_history = (<p className="small"><p className="tab heavy">{'Currently teaching'}</p></p>);
 		else
-			term_history = (<p>{ 'Taught ' + frequency + " times in the past" }</p>);
+			term_history = (<p className="small">{ 'Taught ' + frequency + " times in the past" }</p>);
 
 		return (
-			<div>
-				<li>
-					<a href="">
-						<span>{ this.props.course[0][0] + this.props.course[0][1] }</span>: { this.props.course[0][2] }
-					</a>
-					<div>
-						{ term_history }
+			<div className = "column-3 margin-1">
+				<li className="column-12 card-col padding-1 center">
+					<div className = "column-12">
+						<a href="">
+							<span>{ this.props.course[0][0] + this.props.course[0][1] }</span>: { this.props.course[0][2] }
+						</a>
+						<div className = "column-12 padding-1">
+							{ term_history }
+				        </div>
 			        </div>
 				</li>
 			</div>

@@ -4,10 +4,10 @@
 
 {% include 'common/header.html' %}
 
-<div>
+<div class = "wrapper-12 padding-10">
 	<section>
 		<h3>{{ instructor['name'] }}</h3>
-		<p>Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
+		<p class = "padding-1 regular">Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
 	</section>
 	<section class = "term-list"></section>
 </div>
