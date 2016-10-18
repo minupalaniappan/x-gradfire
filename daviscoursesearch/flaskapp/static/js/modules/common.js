@@ -764,7 +764,7 @@ export var QAStream = React.createClass({
   addAdvice: function (text) {
     var addedAdvice;
       AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
-        addedAdvice = (<Advice {...JSON.parse(payload)}/>);
+        addedAdvice = (<Advice {...payload}/>);
       });
       this.setState({
         localData: this.state.localData.push(addedAdvice)
