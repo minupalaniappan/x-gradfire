@@ -59,17 +59,23 @@ export function _init() {
 		fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
 		/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<common.CourseStream
+		caption = {'The rare gems that no one knows about'}
+		header = {'Fresh finds'}
 		column_size = {12}
 		id = {'breadth'}
 		type = {'ge'}
 	/>, document.getElementById('breadth'));
 	ReactDOM.render(<common.CourseStream
+		caption = {'Find new classes that are core to your degree'}
+		header = {'Major discovery'}
 		column_size = {12}
 		id = {'major'}
 		type = {'major'}
 	/>, document.getElementById('major'));
 	ReactDOM.render(<common.CourseStream
 		column_size = {12}
+		caption = {'The most popular classes students in your major take'}
+		header = {'Degree Top 50'}
 		id = {'popular'}
 		type = {'random'}
 	/>, document.getElementById('popular'));

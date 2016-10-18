@@ -653,6 +653,8 @@ export var PaginatedCourse = React.createClass({
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
+        header = {this.props.header}
+        caption = {this.props.caption}
         key={createReactRootIndex()}
       />);
     return (components);
@@ -814,14 +816,20 @@ export var CourseStream = React.createClass({
     return ({
       type: null,
       data: null,
-      column_size: null
+      column_size: null,
+      header: null,
+      caption: null
     });
   },
   render: function () {
+    if (this.props.header)
+      headerText = (<div className="column-12"><h2>{this.props.header}</h2><p className="large">{this.props.caption}</p></div>);
     return (
-      <div className="card-col column-12"><PaginatedCourse column_size = {this.props.column_size}
-                       courseApiFunc={User.discoveriesForType.bind(null, this.props.type)}
-                       /></div>
+      <div>
+            <div className="card-col column-12"><PaginatedCourse header = {this.props.header} caption = {this.props.caption} column_size = {this.props.column_size}
+             courseApiFunc={User.discoveriesForType.bind(null, this.props.type)}
+             /></div>
+      </div>
     );
   }
 })
