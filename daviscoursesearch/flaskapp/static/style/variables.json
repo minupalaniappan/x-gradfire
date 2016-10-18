@@ -26,12 +26,14 @@
     "logo": "#FF4262",
     "nav-bottom": "#F8F9FD",
     "max-light-gray": "#FAFAFA",
-    "base-font": "'Lato','Helvetica Neue', Helvetica, Arial, sans-serif",
+    "base-font": "'Work Sans', sans-serif",
     "logo-font": "Quicksand",
 
-    "base-line-space": "0.25px",
+    "base-line-space": "-0.5px",
     "logo-regular-space": "-4.0999999px",
     "logo-bold-space": "-2.6px",
+
+
 
 
     "condense": "0.5em",
