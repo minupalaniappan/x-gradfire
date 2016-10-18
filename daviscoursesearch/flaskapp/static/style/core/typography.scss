@@ -38,17 +38,26 @@ a {
 
 @for $p from 1 through 6 {
     h#{$p} {
+    	font-family: $base-font;
+	    letter-spacing: $base-line-space;
+	    word-spacing: $base-line-space;
         font-weight: bold;
         font-size: #{3*(20/$p)}px;
         color: $dark-gray;
     }
     h2 {
+    	font-family: $base-font;
+	    letter-spacing: $base-line-space;
+	    word-spacing: $base-line-space;
         color: $logo;
     }
 }
 
 p {
-    font-weight: 400;
+	font-family: $base-font;
+    letter-spacing: $base-line-space;
+    word-spacing: $base-line-space;
+    font-weight: $regular;
     &.large {
         color: $default;
         font-size: 17.5px;
