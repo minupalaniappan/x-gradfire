@@ -38,7 +38,7 @@ export var GenericBlock = React.createClass({
 		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
 		              </div>);
 		if (this.props.header)
-			headerText = (<div><h2>{this.props.header}</h2><p className="large">{this.props.caption}</p></div>);
+			headerText = (<div><h2>{this.props.header}</h2><p className="large padding-1">{this.props.caption}</p></div>);
 
 		if (this.props.fetchComponentsWithCallback !== null)
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);

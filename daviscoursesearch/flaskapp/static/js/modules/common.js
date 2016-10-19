@@ -445,7 +445,7 @@ export var Question = React.createClass ({
           </div>
           <div className="column-12 "><p className="large">{this.props.question}</p></div>
           {(this.state.userAnswered || this.props.is_owner) ?
-          (<div className = "column-12 center"><p className = "tab heavy">YOU {(this.props.is_owner) ? 'OWN' : 'ANSWERED'} THIS QUESTION!</p></div>)
+          (<div className = "column-12 center"><p className = "tab heavy">{(this.props.is_owner) ? 'Authored by you' : 'Answered by you'}</p></div>)
           :
           (<Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
 

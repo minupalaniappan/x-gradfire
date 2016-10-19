@@ -25,14 +25,14 @@ a {
     letter-spacing: $logo-bold-space;
 }
 
+.logo {
+    @include logo(25px);
+}
+
 @mixin dropDown($size) {
     font-weight: $bold-font;
     color: $logo;
     font-size: $size;
-}
-
-.logo {
-    @include logo(25px);
 }
 
 
@@ -41,8 +41,9 @@ a {
 		font-weight: $black-font;
 	}
 	h4, h5, h6 {
-		font-weight: $bold-font;
+		font-weight: $large-font;
 	}
+
     h#{$p} {
     	font-family: $base-font;
 	    letter-spacing: $base-line-space;
@@ -60,14 +61,14 @@ a {
 }
 
 
-p, a {
+p, a, li {
 	font-family: $base-font;
     letter-spacing: $base-line-space;
     word-spacing: $base-line-space;
     &.large {
-        color: $default;
+        color: $dark-gray;
         font-size: 17.5px;
-        font-weight: $large-font;
+        font-weight: $regular-font;
     }
     &.regular {
         color: $gray;
@@ -79,25 +80,19 @@ p, a {
         color: $super-light-gray;
         font-size: 13px;
         line-height: 1.5em;
-        font-weight: $light-font;
+        font-weight: $regular-font;
     }
     &.tab {
         color: $navy-gray;
         font-size: 13px;
         font-weight: $large-font;
     }
-    &.micro {
-        font-weight: 300;
-        font-weight: $light-font;
-    }
     &.heavy {
-        font-weight: 700;
+        font-weight: $bold-font;
     }
-}
-
-.selected {
-    font-weight: 700;
-    color: $logo;
+    &.selected {
+	    font-weight: $bold-font;
+	}
 }
 
 
