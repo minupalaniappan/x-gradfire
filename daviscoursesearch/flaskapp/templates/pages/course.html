@@ -18,32 +18,32 @@
             <div class = "column-12 card-col">
                 <div class = "column-12">
                     <p class = "tab heavy padding-1">About</p>
-                    <p class = "regular">{{ course['description'] }}</p>
+                    <p class = "small">{{ course['description'] }}</p>
                 </div>
                 <div class = "column-12">
                     <p class = "tab heavy padding-1">Prerequisites</p>
                     {% if course['prerequisites'] %}
-                        <p class = "regular">{{ course['prerequisites'] }}</p>
+                        <p class = "small">{{ course['prerequisites'] }}</p>
                     {% else %}
                         none
                     {% endif %}
                 </div>
                 <div>
                     <div class = "column-6">
-                        <p class = "tab heavy">Seats Available</p><p class = "regular">{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] }}</p>
+                        <p class = "tab heavy">Seats Available</p><p class = "small">{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] }}</p>
                     </div>
                     <div class = "column-6">
-                        <p class = "tab heavy">Units</p><p class = "regular">{{ course['units_frmt'] }}</p>
+                        <p class = "tab heavy">Units</p><p class = "small">{{ course['units_frmt'] }}</p>
                     </div>
                 </div>
                 <div>
                     <div class = "column-6">
-                        <p class = "tab heavy padding-1">Terms Offered</p><p class = "regular">Fall 2016, Winter 2017</p>
+                        <p class = "tab heavy padding-1">Terms Offered</p><p class = "small">Fall 2016, Winter 2017</p>
                     </div>
                     <div class = "column-6">
                         <p class = "tab heavy padding-1">Fulfillments</p>
                     {% for ge in course['ge_areas'] %}
-                        <p class = "regular">{{ ge }}</p>
+                        <p class = "small">{{ ge }}</p>
                     {% endfor %}
                     </div>
                 </div>
