@@ -1,5 +1,6 @@
 import * as common from 'common'
 
+
 export var InfiniteList = React.createClass({
     getInitialState: function() {
         console.log(this.buildElements(1));

@@ -2,6 +2,7 @@ import * as common from 'common'
 import * as update from 'update'
 import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
+import * as cards from 'cards'
 
 
 function selectTabToDisplay () {
@@ -28,6 +29,28 @@ function selectTabToDisplay () {
 export function _init() {
 	selectTabToDisplay();
 
+	var completed_courses = window.completed_courses.map((result, index) => {
+		return (
+			<cards.Template key={common.createReactRootIndex()}
+							data = {result}
+                            columns = {1}
+                            column_size = {12}
+                            className = "column-12"
+                            {...result}/>
+		)
+	});
+
+	var saved_courses = window.ADDED_COURSES.map((result, index) => {
+		return (
+			<cards.Template key={common.createReactRootIndex()}
+							data = {result}
+                            columns = {1}
+                            column_size = {12}
+                            className = "column-12"
+                            {...result}/>
+		)
+	});
+
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
@@ -43,9 +66,9 @@ export function _init() {
 		columns = {1}
 		header = {'Completed'}
 		id = {'completed'}
-		object_count = {window.completed_courses.length}
+		object_count = {completed_courses.length}
 		caption = {'Classes you have already taken'}
-		data = {window.completed_courses}
+		data = {completed_courses}
 		type = {'courses'}
 		/>, document.getElementById('previous_courses'));
 	ReactDOM.render(<GenericBlock
@@ -54,7 +77,7 @@ export function _init() {
 		header = {'Following'}
 		id = {'following'}
 		caption = {'Classes you are interested in'}
-		data = {window.ADDED_COURSES}
+		data = {saved_courses}
 		type = {'courses'}
 		fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
 		/>, document.getElementById('saved_courses'));
