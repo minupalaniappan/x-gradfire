@@ -7,3 +7,4 @@ from . import admin
 from . import api
 from . import course
 from . import notifications
+from . import user

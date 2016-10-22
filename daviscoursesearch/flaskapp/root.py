@@ -554,7 +554,25 @@ def instructor(instructor_id=None):
         lowest_term=const.LOWEST_TERM,
         **template_context())
 
-@app.route('/api/user/')
+@app.route('/api/user/<int:user_id>', methods=['POST'])
+@auth_required
+def userUpdate(user_id):
+    """
+    Updates field for specific user. Only accessible if authenticated for user_id
+
+    supported fields:
+
+
+    """
+    if session.get('user_id') != user_id: # Security!
+        return abort(403)
+
+    try:
+        return service.api.user.update(user_id, dict(request.form))
+    except ValueError as e:
+        # Invalid field provided in request.form. Bad request!
+        return abort(400)
+
 @app.route('/api/autocomplete')
 def apiAutocomplete():
     query = request.args.get('q')

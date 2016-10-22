@@ -250,35 +250,51 @@ def get_all_users():
   # TODO use  single query...
   return [user_meta_by_id(uid) for uid in student_ids]
 
+def _add_majors_to_user_meta(user):
+  """
+  Adds 'majors' field to user_meta dict
+
+  Parameters:
+    user_meta: user_meta dict with fields
+              'major_ids', 'major_names', 'major_variants'
+
+  Returns: None (user_meta edited in place)
+  """
+  user['majors'] = [{'id': user['major_ids'][idx],
+             'name': user['major_names'][idx],
+             'variant': user['major_variants'][idx]}
+    for idx in range(len(user['major_ids']))]
+
+  del user['major_ids']
+  del user['major_names']
+  del user['major_variants']
+
 def user_meta_by_id(user_id):
-  cur = db_conn.cursor()
-  cur.execute("""SELECT students.name, role, email, is_admin, verified, signup_time, array_agg(majors.id), array_agg(majors.name), array_agg(majors.variant) FROM students
+  cur = db_conn.cursor(cursor_factory=psycopg2.extras.NamedTupleCursor)
+  cur.execute("""SELECT
+    students.id,
+    students.name,
+    role,
+    email,
+    is_admin,
+    verified,
+    transcript_needs_update,
+    signup_time,
+    array_agg(majors.id) FILTER (WHERE majors.id IS NOT NULL) major_ids,
+    array_agg(majors.name) FILTER (WHERE majors.name IS NOT NULL) major_names,
+    array_agg(majors.variant) FILTER (WHERE majors.variant IS NOT NULL) major_variants
+    FROM students
     LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
     WHERE students.id = %s
-    GROUP BY students.name, role, students.email, students.is_admin, students.verified, students.signup_time""", (user_id,))
+    GROUP BY students.id""", (user_id,))
 
-  row = cur.fetchone()
-  try:
-    name, role, email, is_admin, verified, signup_time, major_ids, major_names, major_variants = row
-    major_ids = [mid for mid in major_ids if mid]
-    major_names = [name for name in major_names if name]
-    major_variants = [variant for variant in major_variants if variant]
-  except TypeError:
-    return None
+  row = cur.fetchone()._asdict()
+  _add_majors_to_user_meta(row)
 
-  majors = [{'id': major_ids[idx], 'name': major_names[idx], 'variant': major_variants[idx]}
-    for idx in range(len(major_ids))]
+  row['signup_time'] = row['signup_time'].strftime('%s')
+  row['intercom_hash'] = hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
 
-  return { 'id': user_id,
-           'name': name,
-           'role': role,
-           'email': email,
-           'is_admin': is_admin,
-           'verified': verified,
-           'majors': majors,
-           'signup_time': signup_time.strftime('%s'),
-           'intercom_hash': hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
-          }
+  return row
 
 def user_is_admin(user_id):
   cur = db_conn.cursor()

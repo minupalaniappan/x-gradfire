@@ -1,8 +1,48 @@
+from ...utils.db_utils import conn
 from ...utils.course_utils import course_query
 from ...utils import student_utils as student
+from ...utils import SchemaEncoder
 from ...models.models import CourseQuery, FilterConditions
 from ....common import constants
+from itertools import chain
 import random
+import json
+
+VALID_UPDATE_FIELDS = ['transcript_needs_update']
+def update(user_id, fields):
+    """
+    Updates fields in 'students' table for provided user
+
+    Parameters:
+        user_id: int, user id.
+        fields: MultiDict of user fields to update.
+                Keys must exist in VALID_UPDATE_FIELDS (security precaution)
+    Raises:
+        ValueError if any key in fields parameter does not exist
+        in VALID_UPDATE_FIELDS
+    """
+
+    # Ensure provided fields are valid
+    bad_key = next((key for key in fields.keys() if key not in VALID_UPDATE_FIELDS),
+        None)
+    if bad_key:
+        raise ValueError('Invalid field {}'.format(bad_key))
+
+    cur = conn.cursor()
+
+    field_keys, values = zip(*fields.items())
+    values = tuple(map(lambda values: values[0], values))
+    # fields is a MultiDict where values are lists
+    # here we expect fields to have 1 associated value
+    # so the 0th element is used.
+
+    all_fields = values + (user_id,)
+    field_expressions = ','.join(['{} = %s'.format(key) for key in field_keys])
+
+    cur.execute("UPDATE students SET {} WHERE id = %s".format(field_expressions),
+        all_fields)
+
+    return json.dumps(student.user_meta_by_id(user_id), cls=SchemaEncoder)
 
 COURSES_PER_PAGE = 20
 def _major_courses_for_user(user_id):
