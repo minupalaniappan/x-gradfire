@@ -3,43 +3,46 @@ import * as common from 'common'
 export var Template = React.createClass({
   getDefaultProps: function () {
     return ({
-      data: []
+      preloadedElement: null
     });
   },
   render: function () {
     var columns = this.props.columns;
     var columns_size = this.props.column_size;
     var element;
-    switch (columns) {
-        case 1:
-          element = (<NumberList
-                    key={common.createReactRootIndex()}
-                    index={common.createReactRootIndex()}
-                    subject={this.props.subject}
-                    number = {this.props.number}
-                    title = {this.props.title}
-                    columns = {columns}
-                    column_size = {columns_size}
-                  />);
-          break;
-        case 2:
-          break;
-        case 3:
-          break;
-        case 4:
-          break;
-        case 5:
-          break;
-        case 6:
-          break;
-        default:
-          break;
-      }
+    if (this.props.preloadedElement)
+      element = this.props.preloadedElement
+    else
+      switch (columns) {
+          case 1:
+            element = (<NumberList
+                      key={common.createReactRootIndex()}
+                      index={common.createReactRootIndex()}
+                      subject={this.props.subject}
+                      number = {this.props.number}
+                      title = {this.props.title}
+                      columns = {columns}
+                      column_size = {columns_size}
+                    />);
+            break;
+          case 2:
+            break;
+          case 3:
+            break;
+          case 4:
+            break;
+          case 5:
+            break;
+          case 6:
+            break;
+          default:
+            break;
+        }
     return (
-        <div className = {"column-" + 12/(columns)}>
-            <li key = {common.createReactRootIndex()}>
+        <div className = {"column-" + 12/(columns) + " padding-none"}>
+            {(!this.props.preloadedElement) ? (<li key = {common.createReactRootIndex()}>
               { element }
-            </li>
+            </li>) : (<div key = {common.createReactRootIndex()} className={"column-12 padding-none"}>{ element }</div>)}
         </div>
     );
     }

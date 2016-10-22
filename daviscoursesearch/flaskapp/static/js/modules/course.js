@@ -17,14 +17,16 @@ export var _init = function() {
   ReactDOM.render(<common.QAStream type = {'question'}
                                  key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
+                                 column_size = {12}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
   document.getElementsByClassName("course-questions")[0]);
-  ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
+  /*ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
+                                 column_size = {12}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
-  document.getElementsByClassName("course-advice")[0]);
+  document.getElementsByClassName("course-advice")[0]);*/
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 

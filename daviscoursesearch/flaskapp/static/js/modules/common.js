@@ -447,7 +447,7 @@ export var Question = React.createClass ({
 
     if (!this.state.isDeleted)
       question = (
-        <div className="column-12 question-col">
+        <div className="column-12 question-col padding-none">
           <div className="column-12 "><p className="large">{this.props.question}</p></div>
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
@@ -467,7 +467,7 @@ export var Question = React.createClass ({
         </div>
       );
 
-    return (<div>{ question }</div>);
+    return (<div className="column-12 padding-none">{ question }</div>);
   }
 });
 
@@ -567,20 +567,33 @@ export var PaginatedQuestions = React.createClass({
   },
   fetchQuestionsWithCallback: function(page, callback) {
     this.props.questionApiFunc(page, this.state.sort, (questions) => {
-      var components = questions.map((question) =>
-          <Question key={createReactRootIndex()} {...question} hasSkip={false} deleteQuestion={this.delete} hideSave = {this.props.hideSave} showBadges = {this.props.showBadges}/>
+      var components = questions.map((question) => {
+        return(
+          <cards.Template key={createReactRootIndex()}
+                          preloadedElement = {<Question className = {"column-12 padding-none"}
+                                                        key={createReactRootIndex()} {...question}
+                                                        hasSkip={false}
+                                                        deleteQuestion={this.delete}
+                                                        hideSave = {this.props.hideSave}
+                                                        showBadges = {this.props.showBadges}
+                          />}
+                          columns = {1}
+                          column_size = {12}
+                          className = "column-12 padding-none"/>
+        )
+      }
       );
       callback(components)
     })
   },
   renderQuestions: function () {
     var components = (<GenericBlock
-        column_size = {this.props.column_size}
+        column_size = {12}
         columns = {1}
         id = {'questions'}
-        fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
+        hasFunctions={false}
+        fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
-        hasFunctions = {true}
         key={createReactRootIndex()}
     />);
     return (components);
@@ -588,7 +601,7 @@ export var PaginatedQuestions = React.createClass({
   render: function () {
     var questions = this.renderQuestions();
     return (
-      <div className="column-12">
+      <div className="column-12 padding-none">
           { questions }
       </div>
     )
@@ -608,7 +621,7 @@ export var PaginatedAdvice = React.createClass({
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(page, (advice) => {
       var components = advice.map((perAdvice) => {
-        return (<Advice key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>);
+        return (<Advice className = {"column-12"} key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>);
       });
       callback(components)
     })
@@ -808,14 +821,13 @@ export var QAStream = React.createClass({
       paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>);
       responseBox = (<Response type={'advice'} sendResponse={this.addAdvice}/>);
     }
-
     return (
-      <div>
+      <div className="column-12 padding-none">
           { responseBox }
-          <div>
-            { this.state.localData }
-            { paginatedList }
-          </div>
+          { this.state.localData }
+          {(this.props.type === 'question') ? <div className="column-12 paddingNoneHorizontal"><PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/></div> :
+           <PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>
+          }
       </div>
     );
   }
