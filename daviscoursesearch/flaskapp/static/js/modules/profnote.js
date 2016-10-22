@@ -78,9 +78,14 @@ export var profNote = React.createClass({
 		})
 	},
 	getInitialState: function () {
-        let contentState = Draft.convertFromRaw(this.props.note)
-        let editorState = EditorState.createWithContent(contentState)
-
+        var editorState;
+        if(this.props.note) {
+            let contentState = Draft.convertFromRaw(this.props.note)
+            editorState = EditorState.createWithContent(contentState)
+        }
+        else {
+            editorState = EditorState.createEmpty()
+        }
 		return ({
 			editorState: editorState,
 			readOnly: false
