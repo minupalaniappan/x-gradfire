@@ -34,9 +34,32 @@ body {
 }
 
 @for $i from 1 through 10 {
+    .padding-full-#{$i} {
+        padding: #{10 * $i}px #{10 * $i}px;
+    }
+}
+
+
+@for $i from 1 through 10 {
     .padding-#{$i} {
         padding: #{10 * $i}px 0px;
     }
+}
+
+@for $i from 1 through 10 {
+    .padding-side-#{$i} {
+        padding: 0px #{10 * $i}px;
+    }
+}
+
+.paddingNoneHorizontal {
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+.paddingNoneVertical {
+    padding-top: 0px;
+    padding-bottom: 0px;
 }
 
 @for $i from 1 through 10 {

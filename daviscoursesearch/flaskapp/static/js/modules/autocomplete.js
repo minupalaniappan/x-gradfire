@@ -282,7 +282,7 @@ let Autocomplete = React.createClass({
       var element = this.props.renderItem(
         item,
         this.state.highlightedIndex === index,
-        {cursor: 'default'}
+        index
       )
       return React.cloneElement(element, {
         onMouseDown: () => this.setIgnoreBlur(true), // Ignore blur to prevent menu from de-rendering before we can process click

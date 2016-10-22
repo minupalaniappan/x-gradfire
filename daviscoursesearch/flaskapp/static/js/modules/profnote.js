@@ -144,8 +144,8 @@ export var profNote = React.createClass({
         	}
       	}
 		return (
-			<div className = "column-12 card-col">
-				<div className = "tool-set">
+			<div className = "column-12 card-col padding-side-2">
+				<div className = "tool-set padding-1 border">
 
 					{this.props.inlineTools.map((style) =>
 		              <p
@@ -172,7 +172,7 @@ export var profNote = React.createClass({
 	                {(this.state.readOnly) ? "Edit":"Save"}
 	                </p>
 				</div>
-				<div className={className + " form-backdrop column-12 margin-1"} onClick={this.focus}>
+				<div className={className + " form-backdrop margin-1"} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
 							handleKeyCommand={this.handleKeyCommand}
 							keyBindingFn={this.myKeyBindingFn}

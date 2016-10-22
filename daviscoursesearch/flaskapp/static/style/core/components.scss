@@ -82,9 +82,20 @@ input {
 	@content
 }
 
+.RichEditor-editor {
+	min-height: 200px;
+}
+
+[contentEditable=true] {
+	content:attr(placeholder);
+    @extend p;
+    color: $dark-gray;
+}
+
 [contentEditable=true]:empty:not(:focus):before{
     content:attr(placeholder);
-    @extend p.regular;
+    @extend p;
+    color: $gray;
 }
 [contentEditable=true]:hover {
 	cursor:text;
@@ -126,7 +137,7 @@ input {
 }
 
 .dot {
-	background: $light-gray;
+	background: $gray;
     border-radius: 50px;
     display: inline-block;
     height: 4px;
@@ -156,7 +167,6 @@ input {
 
 .form-backdrop {
 	border-radius: 2px;
-	background-color: $ultra-light-gray;
 }
 
 .tabs {
@@ -175,7 +185,7 @@ input {
 		color: inherit;
 	}
 	b {
-		font-weight: 700;
+		font-weight: 500;
 	}
 }
 
@@ -185,11 +195,8 @@ input {
 
 .auto-search-custom {
 	    border-radius: 0px 0px 3px 3px;
-	    border: 1px solid $ultra-light-gray;
-	    background-color: white;
 	    border-right: none;
 	    border-left: none;
-	    padding: 5px;
 	    position: absolute;
 	    left: 0px;
 	    right: 0px;
@@ -200,3 +207,12 @@ input {
 	cursor: pointer;
 }
 
+.border {
+	border-bottom: 1px solid $ultra-light-gray;
+}
+
+.toggleTabs {
+	li:first-child {
+		border-right: 1px solid $ultra-light-gray;
+	}
+}

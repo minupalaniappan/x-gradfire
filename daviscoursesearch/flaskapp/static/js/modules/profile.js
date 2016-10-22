@@ -17,9 +17,9 @@ function selectTabToDisplay () {
 				block.style.display = 'none';
 			});
 			tabs.forEach((elem) => {
-				elem.className = 'tab column-2 tabs center';
+				elem.className = 'tab column-2 tabs left';
 			});
-			event.target.className = 'tab column-2 tabs center selected';
+			event.target.className = 'tab column-2 tabs left selected';
 			document.getElementById(event.target.dataset.name).style.display = 'block';
 		});
 	});

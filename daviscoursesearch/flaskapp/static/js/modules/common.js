@@ -292,8 +292,10 @@ export var AutocompleteSearch = React.createClass({
                 this.setState({ results: JSON.parse(items), loading: false })
               })
             }}
-            renderItem={(item, isHighlighted) => (
-              <div className="column-12" style={{display: "block"}}>
+            renderItem={(item, isHighlighted, index) => (
+              <div className="column-12" style={{display: "block", backgroundColor: (!index || !(index%2)) ? "#FAFAFA" : "white",
+                                                 borderTop: (!index || !(index%2)) ? "1px solid #EBEBEB" : "none",
+                                                 borderBottom: (!index || !(index%2)) ? "1px solid #EBEBEB" : "none"}}>
                 <div
                   key={item.key}
                   id={item.key}
@@ -303,9 +305,7 @@ export var AutocompleteSearch = React.createClass({
                     <a href={item.url}>
                       <div>
                         <span dangerouslySetInnerHTML={{__html: item.name}}></span>
-                      </div>
-                      <div className={item.type}>
-                        <p className = "tab">{item.type.toUpperCase()}</p>
+                        <span> - {item.type}</span>
                       </div>
                     </a>
                   </div>
@@ -448,13 +448,13 @@ export var Question = React.createClass ({
     if (!this.state.isDeleted)
       question = (
         <div className="column-12 question-col">
-          <div className="column-12  qaheader">
+          <div className="column-12 "><p className="large">{this.props.question}</p></div>
+          <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
             <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
             <p className="small">{this.state.answercount} Answers</p>
           </div>
-          <div className="column-12 "><p className="large">{this.props.question}</p></div>
           {(this.state.userAnswered || this.props.is_owner) ?
           (<div className = "column-12 center"><p className = "tab heavy">{(this.props.is_owner) ? 'Authored by you' : 'Answered by you'}</p></div>)
           :
@@ -534,7 +534,7 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
-      <form className="column-12">
+      <form className="column-12 card-col">
           <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
       </form>
     )

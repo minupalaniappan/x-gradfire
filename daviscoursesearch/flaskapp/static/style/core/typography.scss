@@ -49,7 +49,7 @@ a {
 	    letter-spacing: $base-line-space;
 	    word-spacing: $base-line-space;
         font-weight: bold;
-        font-size: #{3*(20/$p)}px;
+        font-size: #{3*(15/$p)}px;
         color: $dark-gray;
     }
     h2 {
@@ -68,6 +68,7 @@ p, a, li {
     &.large {
         color: $dark-gray;
         font-size: 17.5px;
+        line-height: 1.2em;
         font-weight: $regular-font;
     }
     &.regular {
@@ -77,7 +78,7 @@ p, a, li {
         font-weight: $regular-font;
     }
     &.small {
-        color: $super-light-gray;
+        color: $gray;
         font-size: 13px;
         line-height: 1.8em;
         font-weight: $regular-font;
@@ -92,6 +93,7 @@ p, a, li {
     }
     &.selected {
 	    font-weight: $bold-font;
+        color: $logo;
 	}
 }
 

@@ -33,10 +33,10 @@ export var GenericBlock = React.createClass({
 	render: function () {
 		var toggles, headerText;
 		if (this.props.hasFunctions)
-			toggles = (<div className = "column-12 wrapper-2 center">
+			toggles = (<div className="column-12 wrapper-4 center"><div className = "column-12 card-col center toggleTabs">
 		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
 		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
-		              </div>);
+		              </div></div>);
 		if (this.props.header)
 			headerText = (<div><h2>{this.props.header}</h2><p className="large padding-1">{this.props.caption}</p></div>);
 

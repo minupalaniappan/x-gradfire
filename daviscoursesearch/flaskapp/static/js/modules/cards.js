@@ -51,7 +51,7 @@ export var NumberList = React.createClass({
     return (
       <div className="column-12 list_caption padding-sides-none">
         <div className="padding-sides-none">
-          <a href = "" className = "inline">{this.props.subject}{this.props.number}<p className="regular inline margin-side-1">{this.props.title}</p></a>
+          <a href = "" className = "inline">{this.props.subject}{this.props.number}<span className="inline margin-side-1">{this.props.title}</span></a>
         </div>
         <div className="qaheader padding-sides-none padding-vert-none">
           <p className="small">4 units</p>
