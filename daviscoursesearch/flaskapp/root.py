@@ -587,6 +587,24 @@ def apiCourseQuestions(subject, number):
 def api_course_advice(subject, number):
     return service.api.adviceForCourse(session.get('user_id'), subject, number, page=int(request.args.get('page', 1)))
 
+@app.route('/api/course/<subject>/<number>/note', methods=['GET'])
+def api_course_note(subject, number):
+    return service.api.course.get_note_for_course(subject, number)
+
+@app.route('/api/course/<subject>/<number>/note', methods=['POST'])
+@auth_required
+def api_course_note_update(subject, number):
+    print(request.form)
+    note_json = request.form['note_json']
+    note_plain = request.form['note_plain']
+
+    return service.api.course.update_note_for_course(
+        session.get('user_id'),
+        subject,
+        number,
+        note_json,
+        note_plain)
+
 @auth_required
 def apiDelQuestion():
     user_meta = user_meta_by_id(session.get('user_id'))

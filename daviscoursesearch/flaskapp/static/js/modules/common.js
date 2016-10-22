@@ -656,10 +656,10 @@ export var PaginatedCourse = React.createClass({
                         // See fetchQuestionsWithCallback for the calling code
   },
   fetchCourseWithCallback: function(page, callback) {
-    this.props.courseApiFunc(page, (course) => {
-      var components = course.map((perCourse) => {
+    this.props.courseApiFunc(page, (courses) => {
+      var components = courses.map((course) => {
         return (<cards.Template key={createReactRootIndex()}
-                                {...perCourse}
+                                {...course}
                                 columns = {1}
                                 column_size = {this.props.column_size}
                                 className = "column-12"/>);

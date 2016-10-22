@@ -2,7 +2,7 @@ import * as common from 'common'
 import * as profnote from 'profnote'
 import * as update from 'update'
 import * as graph from 'graph'
-import { Questions, Advice } from 'api'
+import { Questions, Advice, Courses } from 'api'
 
 var sectionModalParameters = {};
    var errors = {
@@ -10,6 +10,7 @@ var sectionModalParameters = {};
       unverified: 'You need to <a target="_blank" href="/profile">verify your account</a> before posting.',
       dupe: 'You already asked this question.'
     };
+
 
 export var _init = function() {
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
@@ -30,10 +31,13 @@ export var _init = function() {
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 
-  if (window.USER_META['role'] === 'student')
-    ReactDOM.render(<profnote.profNote />, document.getElementById('course-prof-note'));
-  else
-    ReactDOM.render(<profnote.profNoteToStudent />, document.getElementById('course-prof-note'));
+  Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
+    if (window.USER_META['role'] === 'student')
+        ReactDOM.render(<profnote.profNote note={note} />, document.getElementById('course-prof-note'));
+      else
+        ReactDOM.render(<profnote.profNoteToStudent note={note} />, document.getElementById('course-prof-note'));
+  })
+
 
   if (window.COURSE['grades'].length && window.USER_META) {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];

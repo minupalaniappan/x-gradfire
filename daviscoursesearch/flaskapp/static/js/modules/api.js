@@ -7,7 +7,8 @@ const Endpoints = {
     adviceForSavedCourses: '/api/user/courses/saved/advice',
     adviceGivenByUser: '/api/user/advice',
     notificationsForUser: '/api/user/notifications',
-    discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`
+    discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`,
+    instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
@@ -93,7 +94,16 @@ class ApiCourses {
         fetchWithParams(common.API.userCompletedCourses, {sort: sort}, callback)
     }
 
+    instructorNote(subject, number, callback) {
+        fetchWithParams(Endpoints.instructorNote(subject, number), {}, callback)
+    }
 
+    reviseInstructorNote(subject, number, note_json, note_plain, callback) {
+        postWithData(Endpoints.instructorNote(subject, number),
+            {note_json: note_json,
+             note_plain: note_plain},
+            callback)
+    }
 }
 
 const DEFAULT_ADVICE_SORT = 'time'

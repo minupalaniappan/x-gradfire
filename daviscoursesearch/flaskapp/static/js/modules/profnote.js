@@ -1,4 +1,5 @@
 import * as common from 'common'
+import {Courses} from 'api'
 
 import {Draft} from '../lib/Draft'
 
@@ -51,6 +52,9 @@ const {Editor,EditorState, RichUtils, inlineTags, getDefaultKeyBinding, KeyBindi
 const {hasCommandModifier} = KeyBindingUtil;
 
 export var profNote = React.createClass({
+    propTypes: function() {
+        note: React.PropTypes.object.isRequired
+    },
 	getDefaultProps: function () {
 		return ({
 			inlineTools: [
@@ -74,8 +78,11 @@ export var profNote = React.createClass({
 		})
 	},
 	getInitialState: function () {
+        let contentState = Draft.convertFromRaw(this.props.note)
+        let editorState = EditorState.createWithContent(contentState)
+
 		return ({
-			editorState: EditorState.createEmpty(),
+			editorState: editorState,
 			readOnly: false
 		});
 	},
@@ -95,6 +102,18 @@ export var profNote = React.createClass({
     	return 'not-handled';
 	},
 	_swapReadOnly: function () {
+        if(!this.state.readOnly) {
+            let contentState = this.state.editorState.getCurrentContent()
+            let note_plain = contentState.getPlainText()
+            let note_js_raw = Draft.convertToRaw(this.state.editorState.getCurrentContent())
+            let note_json = JSON.stringify(note_js_raw)
+
+            Courses.reviseInstructorNote(window.COURSE['subject'], window.COURSE['number'],
+                note_json,
+                note_plain,
+                alert.bind(null, 'Saved'))
+        }
+
 		this.setState({
 			readOnly: !this.state.readOnly
 		});
@@ -103,7 +122,7 @@ export var profNote = React.createClass({
 	  if (hasCommandModifier(e)) {
 	  		if (keyCodes[e.keyCode]) {
 	  			if (keyCodes[e.keyCode] === 'save') {
-	  				//var plainText = editorState.getCurrentContent().getPlainText();
+	  				var plainText = editorState.getCurrentContent().getPlainText();
 	  				e.preventDefault();
 	  				this.setState({
 	  					readOnly: !this.state.readOnly

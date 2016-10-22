@@ -44,6 +44,7 @@ export var GenericBlock = React.createClass({
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
 		else
 			component = this.props.data;
+
 		return (
 			<div className={"column-" + this.props.column_size}>
 				<div id = {this.props.id} className={(!this.props.header) ? "column-12" : "column-12 card-col"}>
