@@ -448,8 +448,8 @@ export var Question = React.createClass ({
 
     if (!this.state.isDeleted)
       question = (
-        <div className="column-12 question-col border">
-          <div className="column-12 qaheader">
+        <div className="column-12 question-col border padding-full-2 marginNone">
+          <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
             <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
@@ -568,7 +568,7 @@ export var PaginatedQuestions = React.createClass({
     });
   },
   fetchQuestionsWithCallback: function(page, callback) {
-    this.props.questionApiFunc(page, this.state.sort, (questions) => {
+    this.props.questionApiFunc(this.props.subject, this.props.number, page, this.state.sort, (questions) => {
       var components = questions.map((question) => {
         return(
           <cards.Template key={createReactRootIndex()}
@@ -621,9 +621,18 @@ export var PaginatedAdvice = React.createClass({
   delete: function () {
   },
   fetchAdviceWithCallback: function(page, callback) {
-    this.props.adviceApiFunc(page, (advice) => {
+    this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
       var components = advice.map((perAdvice) => {
-        return (<Advice className = {"column-12"} key={createReactRootIndex()} {...perAdvice} deleteAdvice={this.delete}/>);
+        console.log(perAdvice);
+        return (<cards.Template key={createReactRootIndex()}
+                          preloadedElement = {<Advice className = {"column-12 padding-none"}
+                                              key={createReactRootIndex()} {...perAdvice}
+                                              deleteAdvice={this.delete}
+                          />}
+                          columns = {1}
+                          column_size = {12}
+                          className = "column-12 padding-none"/>);
+
       });
       callback(components)
     })
@@ -815,10 +824,10 @@ export var QAStream = React.createClass({
   render: function () {
     var paginatedList, responseBox;
     if (this.props.type === 'question') {
-      paginatedList = (<PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/>);
+      paginatedList = (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>);
       responseBox = (<Response type={'question_ask'} key={createReactRootIndex()} sendResponse={this.sendQuestion} autoFocus={getUrlParameters()['ask']}/>);
     } else {
-      paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>);
+      paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>);
       responseBox = (<Response type={'advice'} sendResponse={this.addAdvice}/>);
     }
     return (
@@ -827,8 +836,8 @@ export var QAStream = React.createClass({
           { this.state.localData }
           <div className="column-12 paddingNoneHorizontal border-top">
             {(this.props.type === 'question') ?
-              (<PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/>):
-              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>)
+              (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
+              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>)
             }
           </div>
       </div>

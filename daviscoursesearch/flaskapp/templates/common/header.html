@@ -85,9 +85,24 @@
                 <p class = "tab column-2 tabs left selected" data-name = "major">MAJOR RADAR</p>
                 <p class = "tab column-2 tabs left" data-name = "popular">HOT 50</p>
                 <p class = "tab column-2 tabs left" data-name = "breadth">FRESH FINDS</p>
-                <p class = "tab column-2 tabs left activity-tab" data-name = "activity">ACTIVITY</p>
+                <p class = "tab column-2 tabs left" data-name = "activity">ACTIVITY</p>
                 <p class = "tab column-2 tabs left me-tab" data-name = "me">ME</p>
-              {% else %}
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
+        {% if page == "course" %}
+          <section class="column-12 padding-2 bg-blue center">
+            <div class="column-12 wrapper-12 left">
+              {% if user_meta['role'] == 'student' %}
+                <p class = "tab column-1 tabs left selected" data-name = "course-advice">Reviews</p>
+                <p class = "tab column-1 tabs left" data-name = "course-questions">Questions</p>
+                <p class = "tab column-1 tabs left" data-name = "course-prof-note">Notes</p>
+              {% endif %}
+              {% if user_meta['role'] != 'student' %}
+                <p class = "tab column-1 tabs left selected" data-name = "course-prof-note">Notes</p>
+                <p class = "tab column-1 tabs left" data-name = "course-advice">Reviews</p>
+                <p class = "tab column-1 tabs left" data-name = "course-questions">Questions</p>
               {% endif %}
             </div>
           </section>
@@ -96,11 +111,9 @@
         <script type="text/javascript">
           $( "#autocompleteSearch" ).click(function(event) {
             event.stopPropagation();
-            console.log("open");
             $( "#search-box" ).removeClass("column-3").addClass("column-12");
           });
           $(window).click(function() {
-            console.log("close");
             $( "#search-box" ).removeClass("column-12").addClass("column-3");
           });
         </script>

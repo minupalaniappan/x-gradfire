@@ -4,6 +4,28 @@ import * as update from 'update'
 import * as graph from 'graph'
 import { Questions, Advice, Courses } from 'api'
 
+
+function selectTabToDisplay () {
+  var tabs = Array.from(document.getElementsByClassName('tabs'));
+  var blocks = Array.from(document.getElementsByClassName('carousel'));
+  var initialSelectedBlock = Array.from(document.getElementsByClassName('tab column-1 tabs left selected'));
+  //set the initial view
+  document.getElementById(initialSelectedBlock[0].getAttribute('data-name')).style.display = 'block';
+
+  tabs.forEach((elem) => {
+    elem.addEventListener("click", (event) => {
+      blocks.forEach((block) => {
+        block.style.display = 'none';
+      });
+      tabs.forEach((elem) => {
+        elem.className = 'tab column-1 tabs left';
+      });
+      event.target.className = 'tab column-1 tabs left selected';
+      document.getElementById(event.target.dataset.name).style.display = 'block';
+    });
+  });
+}
+
 var sectionModalParameters = {};
    var errors = {
       limit_1: 'You already answered this question.',
@@ -13,6 +35,7 @@ var sectionModalParameters = {};
 
 
 export var _init = function() {
+  selectTabToDisplay();
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
   ReactDOM.render(<common.QAStream type = {'question'}
@@ -21,13 +44,13 @@ export var _init = function() {
                                  column_size = {12}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
-  document.getElementsByClassName("course-questions")[0]);
-  /*ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
+  document.getElementById("course-questions"));
+  ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
                                  column_size = {12}
                                  number = {window.COURSE['number']}
                                  title = {window.COURSE['title']}/>,
-  document.getElementsByClassName("course-advice")[0]);*/
+  document.getElementById("course-advice"));
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 

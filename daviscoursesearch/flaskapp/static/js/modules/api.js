@@ -130,8 +130,7 @@ class ApiAdvice {
         fetchWithParams(Endpoints.adviceForSavedCourses, {sort: sort}, callback)
     }
 
-    forCourse(sort='time', subject, number, callback) {
-        console.log(callback);
+    forCourse(subject, number, sort='time', page=1, callback) {
         fetchWithParams(Endpoints.adviceForCourse(subject, number), {sort: sort}, callback)
     }
 }
