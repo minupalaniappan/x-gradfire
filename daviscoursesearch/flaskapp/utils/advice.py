@@ -1,17 +1,23 @@
 from .db_utils import conn
 from .discussion_utils import escape_user_content
 from . import utils
+from psycopg2 import IntegrityError
+
 def addAdvice(user_id, subject, number, title, advice):
     cur = conn.cursor()
-    cur.execute("""INSERT INTO course_advice (user_id, subject, number, title, advice)
-        VALUES (%s, %s, %s, %s, %s)
-        RETURNING (
-        select row_to_json(t) from
-            (select course_advice.*,
-                1 votes,
-                true user_voted,
-                true is_owner) as t)""", (user_id, subject, number, title, advice))
-    return cur.fetchone()[0]
+    try:
+        cur.execute("""INSERT INTO course_advice (user_id, subject, number, title, advice)
+            VALUES (%s, %s, %s, %s, %s)
+            RETURNING (
+            select row_to_json(t) from
+                (select course_advice.*,
+                    1 votes,
+                    true user_voted,
+                    true is_owner) as t)""", (user_id, subject, number, title, advice))
+        return cur.fetchone()[0]
+    except IntegrityError:
+        return {'type': 'api_error', 'message': 'You already contributed this advice'}
+
 
 def deleteAdvice(user_id, advice_id):
     cur = conn.cursor()
