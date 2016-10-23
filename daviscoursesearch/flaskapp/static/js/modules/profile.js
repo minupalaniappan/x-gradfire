@@ -40,7 +40,7 @@ export function _init() {
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
 
 	ReactDOM.render(<common.CourseStream
-		courseApiFunc = {Courses.savedCourses.bind(null, 'term')}
+		functionAPI = {Courses.savedCourses}
 		caption = {'Classes you follow'}
 		header = {'Favorites'}
 		column_size = {12}
@@ -48,7 +48,7 @@ export function _init() {
 		type = {'following'}
 	/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<common.CourseStream
-		courseApiFunc = {Courses.completedCourses.bind(null, 'all', 'term')}
+		functionAPI = {Courses.completedCourses}
 		caption = {'Classes you have finished'}
 		header = {'History'}
 		column_size = {12}

@@ -80,8 +80,8 @@ const _zipQuestions = function(callback, courses) {
 }
 
 class ApiCourses {
-    savedCourses(sort=DEFAULT_COURSE_SORT, callback) {
-        fetchWithParams(common.API.userSavedCourses, {sort: sort}, callback);
+    savedCourses(callback) {
+        fetchWithParams(common.API.userSavedCourses, {sort: DEFAULT_COURSE_SORT}, callback);
     }
 
 
@@ -90,8 +90,8 @@ class ApiCourses {
             _zipQuestions.bind(null, callback));
     }
 
-    completedCourses(term='all', sort=DEFAULT_COURSE_SORT, callback) {
-        fetchWithParams(common.API.userCompletedCourses, {sort: sort}, callback)
+    completedCourses(callback) {
+        fetchWithParams(common.API.userCompletedCourses, {sort: DEFAULT_COURSE_SORT}, callback)
     }
 
     instructorNote(subject, number, callback) {

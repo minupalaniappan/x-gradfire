@@ -10,6 +10,7 @@ import { GenericBlock } from 'block'
 import * as cards from 'cards'
 
 
+
 var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
@@ -657,7 +658,6 @@ export var PaginatedCourse = React.createClass({
   },
   fetchCourseWithCallback: function(page, callback) {
     this.props.courseApiFunc(page, (courses) => {
-      console.log(courses);
       var components = courses.map((course) => {
         return (<cards.Template key={createReactRootIndex()}
                                 {...course}
@@ -839,28 +839,67 @@ export var QAStream = React.createClass({
 export var CourseStream = React.createClass({
   getDefaultProps: function () {
     return ({
-      courseApiFunc: function () {
-
-      },
       type: null,
-      data: null,
+      functionAPI: null,
       column_size: null,
       header: null,
       caption: null,
     });
   },
+  getInitialState: function () {
+    return ({
+      object: null
+    })
+  },
+  componentDidMount: function () {
+    var that = this;
+    if (!this.props.functionAPI) {
+      var content = (<PaginatedCourse
+                  header = {this.props.header}
+                  caption = {this.props.caption}
+                  column_size = {this.props.column_size}
+                  courseApiFunc={this.props.courseApiFunc}
+             />);
+      that.setState({
+        object: content
+      })
+    }
+    else {
+        this.props.functionAPI((elements) => {
+            var convertedObjects = elements.map((element, index) => {
+              return (
+                <cards.Template key={createReactRootIndex()}
+                    {...element}
+                    columns = {1}
+                    column_size = {this.props.column_size}
+                    className = "column-12"
+                />
+              )
+            });
+            var newObject = (<div className="column-12 card-col">
+                              <div>
+                                <h2>{this.props.header}</h2>
+                                <p className="large padding-1">{this.props.caption}</p>
+                              </div>
+                              {convertedObjects}
+                            </div>);
+            that.setState({
+              object: newObject
+            })
+        });
+      }
+  },
   render: function () {
-    if (this.props.header)
-      headerText = (<div className="column-12"><h2>{this.props.header}</h2><p className="large">{this.props.caption}</p></div>);
-    return (
-      <div>
-            <div className="column-12"><PaginatedCourse header = {this.props.header} caption = {this.props.caption} column_size = {this.props.column_size}
-             courseApiFunc={this.props.courseApiFunc}
-             /></div>
-      </div>
-    );
-  }
-})
+      return (
+        <div>
+              <div className="column-12">
+                { this.state.object }
+              </div>
+        </div>
+      );
+    }
+});
+
 
 
 loadSassVariables();

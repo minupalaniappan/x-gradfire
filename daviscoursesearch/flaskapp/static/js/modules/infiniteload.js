@@ -3,7 +3,6 @@ import * as common from 'common'
 
 export var InfiniteList = React.createClass({
     getInitialState: function() {
-        console.log(this.buildElements(1));
         return {
             elements: null,
             isInfiniteLoading: false,
@@ -25,7 +24,6 @@ export var InfiniteList = React.createClass({
     },
 
     handleInfiniteLoad: function() {
-        console.log(this.state.page);
         var that = this, localpage;
         if (!this.state.isAtEnd && this.buildElements(this.state.page+1)) {
             this.setState({

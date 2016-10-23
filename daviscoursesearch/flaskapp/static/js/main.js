@@ -1,7 +1,6 @@
 import * as common from 'common'
 import * as graph from 'graph'
 import * as profnote from 'profnote'
-import * as staticList from 'staticList'
 import * as infiniteload from 'infiniteload'
 import * as constants from 'constants'
 import * as profile  from 'profile'
