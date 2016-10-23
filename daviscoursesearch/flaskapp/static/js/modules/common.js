@@ -448,7 +448,7 @@ export var Question = React.createClass ({
 
     if (!this.state.isDeleted)
       question = (
-        <div className="column-12 question-col border padding-full-2 marginNone">
+        <div className="column-12 question-col border-top padding-2 marginNone">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
@@ -721,7 +721,7 @@ export var Advice = React.createClass({
   },
   render: function () {
     return (
-      <div className="column-12 question-col border padding-full-2 marginNone">
+      <div className="column-12 question-col border-top padding-2 marginNone">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p>
@@ -840,7 +840,7 @@ export var QAStream = React.createClass({
     return (
       <div className="column-12 padding-none">
           <Response type={'advice_ask'} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
-          <div className="column-12 paddingNoneHorizontal border-top">
+          <div className="column-12 paddingNoneHorizontal">
             {this.state.localData}
             {(this.props.type === 'question') ?
               (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):

@@ -14,7 +14,7 @@ export var _init = function() {
                             {...result}/>
 		)
 	});
-	var resultsWrapper = (<div className="column-12 card-col">{results}</div>)
+	var resultsWrapper = (<div className="column-12 card-col"><div><h2>Search results</h2><p className="large padding-1">Here's what we could find</p></div>{results}</div>)
 	ReactDOM.render(resultsWrapper, document.getElementById('results_list'));
 	var sortSelect = document.getElementById('sortSelect');
 	sortSelect.addEventListener('change', function(e) {
