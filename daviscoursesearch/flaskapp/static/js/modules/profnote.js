@@ -189,12 +189,6 @@ export var profNote = React.createClass({
 		                {style.label}
 		                </p>
 		            )}
-		            <p
-		              	onClick= {this._swapReadOnly.bind(this, null)}
-		                className = {(this.state.readOnly) ? "small":"small"}
-		                >
-	                {(this.state.readOnly) ? "Edit":"Save"}
-	                </p>
 				</div>
 				<div className={className + " form-backdrop margin-1"} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
@@ -205,8 +199,18 @@ export var profNote = React.createClass({
 							spellCheck = {true}
 							customStyleMap={colorStyleMap}
 							readOnly={this.state.readOnly}
-							ref = {'editor'}/>
+							ref = {'editor'}
+							/>
+					<div className="column-12 right padding-2">
+						<button
+			              	onClick= {this._swapReadOnly.bind(this, null)}
+			                className = {(this.state.readOnly) ? "load small column-2 wrapper-2":"load small column-2 wrapper-2"}
+			                >
+		                {(this.state.readOnly) ? "Edit":"Save"}
+		                </button>
+	                </div>
 				</div>
+
 			</div>
 		);
 	}
