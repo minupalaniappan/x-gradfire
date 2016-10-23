@@ -448,16 +448,17 @@ export var Question = React.createClass ({
 
     if (!this.state.isDeleted)
       question = (
-        <div className="column-12 question-col padding-none">
-          <div className="column-12 "><p className="large">{this.props.question}</p></div>
-          <div className="column-12 qaheader paddingNoneVertical">
+        <div className="column-12 question-col border">
+          <div className="column-12 qaheader">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
             <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
-            <p className="small">{this.state.answercount} Answers</p>
+            <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
+            <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
           </div>
+          <div className="column-12 paddingNoneVertical"><p className="large">{this.props.question}</p></div>
           {(this.state.userAnswered || this.props.is_owner) ?
-          (<div className = "column-12 center"><p className = "tab heavy">{(this.props.is_owner) ? 'Authored by you' : 'Answered by you'}</p></div>)
+          (null)
           :
           (<Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
 
@@ -602,7 +603,7 @@ export var PaginatedQuestions = React.createClass({
   render: function () {
     var questions = this.renderQuestions();
     return (
-      <div className="column-12 padding-none">
+      <div className="padding-none">
           { questions }
       </div>
     )

@@ -44,13 +44,13 @@ export var GenericBlock = React.createClass({
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
 
 		return (
-			<div className={"column-" + this.props.column_size}>
-				<div id = {this.props.id} className={(!this.props.header) ? "column-12" : "column-12 card-col"}>
+			<div className={"column-" + this.props.column_size + " paddingNoneHorizontal"}>
+				<div id = {this.props.id} className={(!this.props.header) ? "column-12 paddingNoneHorizontal" : "column-12 paddingNoneHorizontal card-col"}>
 					{(this.props.header) ? <div>
 						{headerText}
 						{toggles}
 					</div> : null}
-					<div className="column-12">
+					<div>
 						{ component }
 					</div>
 				</div>

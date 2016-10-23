@@ -14,16 +14,8 @@ export var _init = function() {
                             {...result}/>
 		)
 	});
-
-	ReactDOM.render(<GenericBlock
-		column_size = {12}
-		columns = {1}
-		header = {'Top results'}
-		id = {'results'}
-		caption = {'Here is what we could find for you'}
-		type = {'courses'}
-		data={results}
-	/>, document.getElementById('results_list'));
+	var resultsWrapper = (<div className="column-12 card-col">{results}</div>)
+	ReactDOM.render(resultsWrapper, document.getElementById('results_list'));
 	var sortSelect = document.getElementById('sortSelect');
 	sortSelect.addEventListener('change', function(e) {
 	  var attr = sortSelect.value;

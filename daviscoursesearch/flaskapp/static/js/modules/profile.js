@@ -34,7 +34,7 @@ export function _init() {
 		column_size = {12}
 		questionApiFunc={Questions.relevantAnswers}
 		/>
-	const contentContainer = (<div className="column-8">{answersForMe}{studentThoughts}</div>);
+	const contentContainer = (<div className="column-8">{answersForMe}</div>);
 	const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
