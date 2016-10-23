@@ -741,6 +741,18 @@ def user_notifications():
     notifications = service.notifications.notifications_for_user(session['user_id'], page=page)
     return json.dumps(notifications, cls=utils.SchemaEncoder)
 
+@app.route('/api/instructor/<int:instructor_id>/courses')
+def instructor_taught_courses(instructor_id):
+    return json.dumps(service.api.instructor.courses_taught(instructor_id),
+        cls=utils.SchemaEncoder)
+
+@app.route('/api/instructor/disambiguate')
+def instructor_disambiguate():
+    """
+    When an instructor signs up with their UCD email, we need to map
+    their user ID to an instructor ID.
+    """
+    pass
 @app.route('/api/user/courses/saved')
 @auth_required
 def user_saved_courses():
