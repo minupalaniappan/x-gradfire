@@ -35,12 +35,12 @@ const postWithData = function(baseUrl, data, callback) {
 }
 
 class ApiQuestions {
-    unansweredByUser(page=1, sort='recent', callback) {
-        var params = {
+    unansweredByUser(page=1, sort='recent', params={}, callback) {
+        var args = {
             page: page,
             sort: sort
         }
-        fetchWithParams(common.API.userUnansweredQuestions, params, callback)
+        fetchWithParams(common.API.userUnansweredQuestions, args, callback)
     }
 
     askedByUser(callback) {
@@ -58,17 +58,17 @@ class ApiQuestions {
         fetchWithParams(common.API.userSavedQuestions, {}, callback)
     }
 
-    forCourse(subject, number, page=1, sort='recent', callback) {
-        let url = common.API.courseQuestions(subject, number)
+    forCourse(page=1, sort='recent', params={}, callback) {
+        let url = common.API.courseQuestions(params['subject'], params['number'])
         fetchWithParams(url, {page: page, sort: sort}, callback)
     }
 
-    relevantAnswers(page=1, sort='recent', callback) {
-        var params = {
+    relevantAnswers(page=1, sort='recent', params={}, callback) {
+        var args = {
             page: page,
             sort: sort
         }
-        fetchWithParams(common.API.userRelevantAnswers, params, callback)
+        fetchWithParams(common.API.userRelevantAnswers, args, callback)
     }
 }
 

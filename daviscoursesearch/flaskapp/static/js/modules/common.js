@@ -568,7 +568,11 @@ export var PaginatedQuestions = React.createClass({
     });
   },
   fetchQuestionsWithCallback: function(page, callback) {
-    this.props.questionApiFunc(this.props.subject, this.props.number, page, this.state.sort, (questions) => {
+    var params = {
+      subject: this.props.subject,
+      number: this.props.number,
+    }
+    this.props.questionApiFunc(page, this.state.sort, params, (questions) => {
       var components = questions.map((question) => {
         return(
           <cards.Template key={createReactRootIndex()}
