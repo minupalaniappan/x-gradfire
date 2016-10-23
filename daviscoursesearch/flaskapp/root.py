@@ -648,8 +648,7 @@ def add_question():
 def add_answer():
     user_meta = user_meta_by_id(session.get('user_id'))
     try:
-        answer_id = store_answer(request.form['question_id'], user_meta['id'], request.form['answer'])
-        return json.dumps({'answer_id': answer_id})
+        return json.dumps(store_answer(request.form['question_id'], user_meta['id'], request.form['answer']))
     except LimitOneError:
         return json.dumps({'error': 'limit_1'})
     except UnverifiedUserError:

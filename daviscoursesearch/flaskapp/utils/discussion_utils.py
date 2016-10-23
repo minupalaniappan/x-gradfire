@@ -234,8 +234,7 @@ def store_question(subject, number, term_year, term_month, question, user_id):
             """, (user_id, html.escape(question.strip()), subject, number, term_year, term_month))
 
     except psycopg2.IntegrityError as e:
-        print(e)
-        raise DuplicateSubmissionError()
+        return {'type': 'api_error', 'message': 'You already asked this question'}
 
     question = cur.fetchone()[0]
     cur.execute("INSERT INTO course_votes (user_id, question_id, vote) VALUES (%s, %s, %s)",
@@ -252,19 +251,29 @@ def store_answer(question_id, user_id, answer):
 
     cur = db_conn.cursor()
     try:
-        cur.execute("INSERT INTO course_answers (user_id, question_id, answer) VALUES (%s, %s, %s) RETURNING id",
+        cur.execute("""INSERT INTO course_answers (user_id, question_id, answer)
+            VALUES (%s, %s, %s)
+            RETURNING (select row_to_json(t) from (
+                select
+                course_answers.*,
+                true user_voted,
+                1 votes,
+                true is_owner) as t)""",
             (user_id, question_id, html.escape(answer.strip())))
     except psycopg2.IntegrityError:
-        raise LimitOneError()
+        return {'type': 'api_error', 'message': 'You already answered this question'}
 
-    a_id = cur.fetchone()[0]
+    answer = cur.fetchone()[0]
 
     questionAskerId = userIdOfAsker(question_id)
-    notif.push_notification(questionAskerId, notif.NotificationType.answerSaved, {'question_id': question_id, 'answer_id': a_id})
-    cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
-        (user_id, a_id, 1))
+    notif.push_notification(questionAskerId,
+        notif.NotificationType.answerSaved,
+        {'question_id': question_id, 'answer_id': answer['id']})
 
-    return a_id
+    cur.execute("INSERT INTO course_votes (user_id, answer_id, vote) VALUES (%s, %s, %s)",
+        (user_id, answer['id'], 1))
+
+    return answer
 
 def add_vote(user_id, item_id, item_type):
     cur = db_conn.cursor()
