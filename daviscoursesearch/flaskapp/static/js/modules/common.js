@@ -623,7 +623,6 @@ export var PaginatedAdvice = React.createClass({
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
       var components = advice.map((perAdvice) => {
-        console.log(perAdvice);
         return (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...perAdvice}
@@ -718,8 +717,8 @@ export var Advice = React.createClass({
   },
   render: function () {
     return (
-      <div className="column-12 question-col">
-          <div className="column-12 qaheader">
+      <div className="column-12 question-col border padding-full-2 marginNone">
+          <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p>
           </div>
@@ -799,19 +798,31 @@ export var QAStream = React.createClass({
   addAdvice: function (text) {
     var addedAdvice;
       AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
-        addedAdvice = (<Advice {...payload}/>);
+        addedAdvice = (<cards.Template key={createReactRootIndex()}
+                          preloadedElement = {<Advice className = {"column-12 padding-none"}
+                                              key={createReactRootIndex()} {...payload}
+                          />}
+                          columns = {1}
+                          column_size = {12}
+                          className = "column-12 padding-none"/>);
       });
       this.setState({
-        localData: this.state.localData.push(addedAdvice)
+        localData: this.state.localData.concat(addedAdvice)
       });
   },
   sendQuestion: function (response) {
     var addedQuestion;
     addQuestion(response, (payload) => {
-      addedQuestion = (<Question {...JSON.parse(payload)}/>);
+      addedQuestion = (<cards.Template key={createReactRootIndex()}
+                          preloadedElement = {<Question className = {"column-12 padding-none"}
+                                              key={createReactRootIndex()} {...payload}
+                          />}
+                          columns = {1}
+                          column_size = {12}
+                          className = "column-12 padding-none"/>)
     });
     this.setState({
-      localData: this.state.localData.push(addedQuestion)
+      localData: this.state.localData.concat(addedQuestion)
     })
   },
   getDefaultProps: function () {
@@ -822,19 +833,11 @@ export var QAStream = React.createClass({
     });
   },
   render: function () {
-    var paginatedList, responseBox;
-    if (this.props.type === 'question') {
-      paginatedList = (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>);
-      responseBox = (<Response type={'question_ask'} key={createReactRootIndex()} sendResponse={this.sendQuestion} autoFocus={getUrlParameters()['ask']}/>);
-    } else {
-      paginatedList = (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>);
-      responseBox = (<Response type={'advice'} sendResponse={this.addAdvice}/>);
-    }
     return (
       <div className="column-12 padding-none">
-          { responseBox }
-          { this.state.localData }
+          <Response type={'advice_ask'} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
           <div className="column-12 paddingNoneHorizontal border-top">
+            {this.state.localData}
             {(this.props.type === 'question') ?
               (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
               (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>)
