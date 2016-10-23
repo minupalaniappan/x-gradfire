@@ -6,11 +6,11 @@
 <section class = "wrapper-12 padding-10">
     <div class="column-4">
         <section>
-            <div class = "column-9">
-                <h2>{{ course['subject'] ~ ' ' ~ course['number'] }}</h2>
-                <p class = "large">{{ course['title'] }}</p>
+            <div class = "column-12">
+                <h2 class = "inline">{{ course['subject'] ~ ' ' ~ course['number'] }}</h2>
+                <p class = "large inline">{{ course['title'] }}</p>
             </div>
-            <div class = "column-3 right">
+            <div class = "column-12">
                 <div id = "course-add-delete-container"></div>
             </div>
         </section>
@@ -119,11 +119,11 @@
     </div>
     <div class="column-8">
         <h2 class = "column-12">Professor Notes</h2>
-        <div id = "course-prof-note" class = "column-12">
+        <div id = "course-prof-note">
         </div>
         <div class="course-advice column-12 paddingNoneHorizontal">
         </div>
-        <div class="course-questions column-12 paddingNoneHorizontal">
+        <div class="course-questions column-12 paddingNoneHorizontal card-col">
         </div>
     </div>
 </section>

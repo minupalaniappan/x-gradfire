@@ -28,29 +28,6 @@ function selectTabToDisplay () {
 
 export function _init() {
 	selectTabToDisplay();
-
-	var completed_courses = window.completed_courses.map((result, index) => {
-		return (
-			<cards.Template key={common.createReactRootIndex()}
-							data = {result}
-                            columns = {1}
-                            column_size = {12}
-                            className = "column-12"
-                            {...result}/>
-		)
-	});
-
-	var saved_courses = window.ADDED_COURSES.map((result, index) => {
-		return (
-			<cards.Template key={common.createReactRootIndex()}
-							data = {result}
-                            columns = {1}
-                            column_size = {12}
-                            className = "column-12"
-                            {...result}/>
-		)
-	});
-
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
@@ -61,46 +38,38 @@ export function _init() {
 	const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
-	ReactDOM.render(<GenericBlock
-		column_size = {12}
-		columns = {1}
-		header = {'Completed'}
-		id = {'completed'}
-		object_count = {completed_courses.length}
-		caption = {'Classes you have already taken'}
-		data = {completed_courses}
-		type = {'courses'}
-		/>, document.getElementById('previous_courses'));
-	ReactDOM.render(<GenericBlock
-		column_size = {12}
-		columns = {1}
-		header = {'Following'}
-		id = {'following'}
-		caption = {'Classes you are interested in'}
-		data = {saved_courses}
-		type = {'courses'}
-		fetchComponentsWithCallback = {this.fetchQuestionsWithCallback}
-		/>, document.getElementById('saved_courses'));
+
 	ReactDOM.render(<common.CourseStream
-		caption = {'The rare gems that no one knows about'}
-		header = {'Fresh finds'}
+		courseApiFunc = {Courses.savedCourses.bind(null, 'term')}
+		caption = {'Classes you follow'}
+		header = {'Favorites'}
 		column_size = {12}
-		id = {'breadth'}
-		type = {'ge'}
-	/>, document.getElementById('breadth'));
+		id = {'following'}
+		type = {'following'}
+	/>, document.getElementById('saved_courses'));
+	ReactDOM.render(<common.CourseStream
+		courseApiFunc = {Courses.completedCourses.bind(null, 'all', 'term')}
+		caption = {'Classes you have finished'}
+		header = {'History'}
+		column_size = {12}
+		id = {'completed'}
+		type = {'completed'}
+		/>, document.getElementById('previous_courses'));
 	ReactDOM.render(<common.CourseStream
 		caption = {'Find new classes that are core to your degree'}
 		header = {'Major discovery'}
 		column_size = {12}
 		id = {'major'}
 		type = {'major'}
+		courseApiFunc = {User.discoveriesForType.bind(null, 'major')}
 	/>, document.getElementById('major'));
 	ReactDOM.render(<common.CourseStream
 		column_size = {12}
 		caption = {'The most popular classes students in your major take'}
-		header = {'Degree Top 50'}
+		header = {'Random'}
 		id = {'popular'}
 		type = {'random'}
+		courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
 	/>, document.getElementById('popular'));
 
 }

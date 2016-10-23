@@ -4,7 +4,7 @@ import * as update from 'update'
 import Autocomplete from 'autocomplete'
 import "../../../../../node_modules/whatwg-fetch/fetch";
 import * as infiniteload from 'infiniteload'
-import { Questions, User } from 'api'
+import { Questions, User, Courses } from 'api'
 import { Advice as AdviceController } from 'api'
 import { GenericBlock } from 'block'
 import * as cards from 'cards'
@@ -534,7 +534,7 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     return (
-      <form className="column-12 card-col">
+      <form className="column-12">
           <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
       </form>
     )
@@ -657,6 +657,7 @@ export var PaginatedCourse = React.createClass({
   },
   fetchCourseWithCallback: function(page, callback) {
     this.props.courseApiFunc(page, (courses) => {
+      console.log(courses);
       var components = courses.map((course) => {
         return (<cards.Template key={createReactRootIndex()}
                                 {...course}
@@ -823,9 +824,12 @@ export var QAStream = React.createClass({
       <div className="column-12 padding-none">
           { responseBox }
           { this.state.localData }
-          {(this.props.type === 'question') ? <div className="column-12 paddingNoneHorizontal"><PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/></div> :
-           <PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>
-          }
+          <div className="column-12 paddingNoneHorizontal border-top">
+            {(this.props.type === 'question') ?
+              (<PaginatedQuestions questionApiFunc={Questions.forCourse.bind(null, this.props.subject, this.props.number)}/>):
+              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(null, this.props.subject, this.props.number)}/>)
+            }
+          </div>
       </div>
     );
   }
@@ -835,11 +839,14 @@ export var QAStream = React.createClass({
 export var CourseStream = React.createClass({
   getDefaultProps: function () {
     return ({
+      courseApiFunc: function () {
+
+      },
       type: null,
       data: null,
       column_size: null,
       header: null,
-      caption: null
+      caption: null,
     });
   },
   render: function () {
@@ -848,7 +855,7 @@ export var CourseStream = React.createClass({
     return (
       <div>
             <div className="column-12"><PaginatedCourse header = {this.props.header} caption = {this.props.caption} column_size = {this.props.column_size}
-             courseApiFunc={User.discoveriesForType.bind(null, this.props.type)}
+             courseApiFunc={this.props.courseApiFunc}
              /></div>
       </div>
     );

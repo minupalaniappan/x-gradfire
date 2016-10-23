@@ -38,7 +38,8 @@ input {
 	color: white;
 	border: none;
 	border-radius: 2px;
-	padding: 10px 15px;
+	padding: 5px 10px;
+	width: 100%
 }
 
 %form {
@@ -73,6 +74,7 @@ input {
 @mixin question {
 	@extend %card;
 	padding: 10px 5px;
+	box-shadow: none;
 	@content
 }
 
@@ -130,6 +132,7 @@ input {
 .question-col {
 	@include question {
 	}
+	box-shadow: none;
 }
 
 .answer {
@@ -209,6 +212,10 @@ input {
 
 .border {
 	border-bottom: 1px solid $ultra-light-gray;
+}
+
+.border-top {
+	border-top: 1px solid $ultra-light-gray;
 }
 
 .toggleTabs {
