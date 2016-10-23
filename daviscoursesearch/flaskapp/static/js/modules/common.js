@@ -448,7 +448,7 @@ export var Question = React.createClass ({
 
     if (!this.state.isDeleted)
       question = (
-        <div className="column-12 question-col border-top padding-2 marginNone">
+        <div className="column-12 question-col border padding-2 marginNone">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
@@ -458,10 +458,9 @@ export var Question = React.createClass ({
           </div>
           <div className="column-12 paddingNoneVertical"><p className="large">{this.props.question}</p></div>
           {(this.state.userAnswered || this.props.is_owner) ?
-          (null)
+          (<Response isAnchor={false} className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
           :
-          (<Response className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
-
+          (null)
           }
           { voteQuestion }
           { deleteQuestion }
@@ -535,10 +534,13 @@ export var Response = React.createClass({
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
+    var responseBar;
+    if ((this.props.isAnchor))
+      responseBar = (<form className="column-12 border"><div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
+    else
+      responseBar = (<form className="column-12"><div className = "form-backdrop column-12 paddingNoneHorizontal" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
     return (
-      <form className="column-12">
-          <div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div>
-      </form>
+      <div>{responseBar}</div>
     )
   }
 });
@@ -721,7 +723,7 @@ export var Advice = React.createClass({
   },
   render: function () {
     return (
-      <div className="column-12 question-col border-top padding-2 marginNone">
+      <div className="column-12 question-col border padding-2 marginNone">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p>
@@ -839,7 +841,7 @@ export var QAStream = React.createClass({
   render: function () {
     return (
       <div className="column-12 padding-none">
-          <Response type={'advice_ask'} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
+          <Response isAnchor = {true} type={'advice_ask'} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
           <div className="column-12 paddingNoneHorizontal">
             {this.state.localData}
             {(this.props.type === 'question') ?
