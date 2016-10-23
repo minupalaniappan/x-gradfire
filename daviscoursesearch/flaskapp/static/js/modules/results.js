@@ -22,3 +22,4 @@ export var _init = function() {
 	  common.refreshWithNewParam('sort', attr);
 	});
 };
+
