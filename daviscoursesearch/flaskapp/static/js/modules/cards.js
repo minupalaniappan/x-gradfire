@@ -61,20 +61,20 @@ export var NumberList = React.createClass({
   render: function () {
     var count = this.props.column_size/this.props.columns;
     return (
-      <div className="column-12 list_caption padding-sides-none">
+      <div className="column-12 list_caption padding-1 padding-sides-none">
         <div className="padding-sides-none">
-          <a href = {this.props.url} className = "inline">{this.props.subject}{this.props.number}<span className="inline margin-side-1">{this.props.title}</span></a>
+          <a href = {this.props.url} className = "inline large">{this.props.subject}{this.props.number}<span className="inline margin-side-1">{this.props.title}</span></a>
         </div>
         <div className="qaheader padding-sides-none padding-vert-none">
-          <p className="small">{this.props.units_frmt} units</p>
+          <p className="regular">{this.props.units_frmt} units</p>
           <span className="dot"></span>
-          <p className="small">
+          <p className="regular">
             {this.props.waitlist_length} students waitlisted
           </p>
           <span className="dot"></span>
-          <p className="small">{this.props.answer_count} answers</p>
+          <p className="regular">{this.props.answer_count} answers</p>
           <span className="dot"></span>
-          <p className="small">Avg. Grade: {this.props.avg_grade_letter}</p>
+          <p className="regular">Avg. Grade: {this.props.avg_grade_letter}</p>
         </div>
       </div>
     );

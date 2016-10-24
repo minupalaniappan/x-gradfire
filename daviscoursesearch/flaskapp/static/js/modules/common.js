@@ -94,9 +94,7 @@ export function formatDate(date) {
     return cts.getFullYear() + '-' + month + '-' + day +
               ' ' + cts.getHours() + ':' + cts.getMinutes();
   }
-export function refreshWithNewParam(key, value) {
-      var params = getUrlParameters();
-      params[key] = value;
+export function refreshWithNewParam(params) {
       var current_url = [location.protocol, '//', location.host, location.pathname].join('');
       var params_plus_preserved = $.param(params).replace(new RegExp('%2B', 'g'), '+');
       window.location = current_url + '?' + params_plus_preserved;
@@ -259,7 +257,7 @@ export var SaveCourse = React.createClass({
     if (!this.state.mode)
       currentMode = (<button className = "load" onClick={this.addCourse}>Follow</button>);
     else
-      currentMode = (<button className = "load" onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
+      currentMode = (<button className = "loadAlternate" onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
     return (<div>{currentMode}</div>);
   }
 });
@@ -538,7 +536,7 @@ export var Response = React.createClass({
     if ((this.props.isAnchor))
       responseBar = (<form className="column-12 border"><div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
     else
-      responseBar = (<form className="column-12"><div className = "form-backdrop column-12 paddingNoneHorizontal" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
+      responseBar = (<form className="column-12"><div className = "form-backdrop column-12 bg-card" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
     return (
       <div>{responseBar}</div>
     )
@@ -919,6 +917,37 @@ export var CourseStream = React.createClass({
     }
 });
 
-
+export var Toggles = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      toggles: []
+    })
+  },
+  toggleFilter: function (event) {
+    var isChecked = event.target.value, params = getUrlParameters();
+    if (params[isChecked]) {
+      delete params[isChecked];
+    }
+    else {
+      params[isChecked] = "1"
+    }
+    refreshWithNewParam(params);
+    this.forceUpdate()
+  },
+  determineCheck: function (value) {
+    return(parseInt(getUrlParameters()[value]) === 1);
+  },
+  render: function () {
+    var toggles = this.props.toggles;
+    var components = Object.keys(toggles).map((toggle, index) => {
+      return (<div className = "column-12" key = {createReactRootIndex()}><input className={"column-1"} type="checkbox" value={toggles[toggle]} defaultChecked = {this.determineCheck(toggles[toggle])} onChange={this.toggleFilter}/><p className={"small column-11 paddingNoneVertical"}>{toggle}</p></div>);
+    });
+    return (
+      <div>
+        { components }
+      </div>
+    )
+  }
+});
 
 loadSassVariables();

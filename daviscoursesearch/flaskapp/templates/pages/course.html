@@ -21,14 +21,12 @@
                         <p class = "tab heavy padding-1">About</p>
                         <p class = "small">{{ course['description'] }}</p>
                     </div>
+                    {% if course['prerequisites'] %}
                     <div class = "column-12">
                         <p class = "tab heavy padding-1">Prerequisites</p>
-                        {% if course['prerequisites'] %}
-                            <p class = "small">{{ course['prerequisites'] }}</p>
-                        {% else %}
-                            none
-                        {% endif %}
+                        <p class = "small">{{ course['prerequisites'] }}</p>
                     </div>
+                    {% endif %}
                     <div>
                         <div class = "column-6">
                             <p class = "tab heavy">Seats Available</p><p class = "small">{{ course['total_available_seats'] }}/{{ course['total_max_enrollment'] }}</p>
@@ -56,7 +54,7 @@
                         TBA
                     {% else %}
                         {% for instructor in course['instructors'] %}
-                            <a href="{{ instructor['url'] }}">{{ instructor['name'] }}</a>
+                            <a href="{{ instructor['url'] }}" class = "column-12 paddingNoneHorizontal">{{ instructor['name'] }}</a>
                         {% endfor %}
                     {% endif %}
                 </div>

@@ -11,7 +11,7 @@
 
 <section>
 	<section class="wrapper-12 padding-10">
-		<div class="column-2">
+		<div class="column-3">
 			<div>
 				{% set sort_options = [('Forum', 'size'), ('Grades', 'avg_grade'), ('Seats', 'seats_avail'), ('Code', 'number')] %}
 				<div class="padding-1 column-12">
@@ -22,12 +22,17 @@
 					    {% endfor %}
 					</select>
 				</div>
-				{{ term_nav.listTerms(active_terms, (term_year, term_month), url_modify_keys(_raw=True, term_year='{year}', term_month='{month}')) }}
-				<a rel="nofollow" href="{{ url_toggle_filter('grades') }}" class = "filterNav {{ 'highlighted' if request.args.get('grades')|int() == 1 }}">Has grade data</a>
-				<a rel="nofollow" href="{{ url_toggle_filter('pslz_no_cc') }}" class = "filterNav {{ 'highlighted' if request.args.get('pslz_no_cc')|int() == 1 }}">Hide completed</a>
+				<div class="padding-1 column-12">
+					<p class = "tab heavy padding-1">FILTER</p>
+					<div id = "component"></div>
+				</div>
+				<div class="padding-1 column-12">
+					<p class = "tab heavy padding-1">AREAS</p>
+					<div id = "areas"></div>
+				</div>
 			</div>
 		</div>
-		<ul class = "column-10">
+		<ul class = "column-9">
 			{% for id, name, teaching_relevant_term, url in instructors %}
 			<li>
 				<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }}">{{ name }}</a>
@@ -40,5 +45,6 @@
 </section>
 <script type="text/javascript">
     window.RESULTS = JSON.parse('{{ courses | tojson }}');
+    window.AREAS = JSON.parse('{{ ge_codes_by_area | tojson }}');
 </script>
 {% include 'common/footer.html' %}
