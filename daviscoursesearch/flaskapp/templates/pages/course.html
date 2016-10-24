@@ -7,18 +7,18 @@
     <div class = "padding-3">
         <div class="column-4">
             <section>
-                <div class = "column-12">
-                    <h2 class = "inline">{{ course['subject'] ~ ' ' ~ course['number'] }}</h2>
-                    <p class = "large inline">{{ course['title'] }}</p>
-                </div>
-                <div class = "column-12">
+                <div class = "column-12 paddingNoneVertical paddingNoneHorizontal">
                     <div id = "course-add-delete-container"></div>
                 </div>
             </section>
-            <div class="column-12">
+            <div>
                 <div class = "column-12 card-col">
                     <div class = "column-12">
-                        <p class = "tab heavy padding-1">About</p>
+                        <p class = "tab heavy padding-1">Title</p>
+                        <p class = "small">{{ course['title'] }}</p>
+                    </div>
+                    <div class = "column-12">
+                        <p class = "tab heavy padding-1">Bio</p>
                         <p class = "small">{{ course['description'] }}</p>
                     </div>
                     {% if course['prerequisites'] %}

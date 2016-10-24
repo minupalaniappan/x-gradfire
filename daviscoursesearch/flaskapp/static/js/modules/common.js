@@ -839,7 +839,7 @@ export var QAStream = React.createClass({
   render: function () {
     return (
       <div className="column-12 padding-none">
-          <Response isAnchor = {true} type={'advice_ask'} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
+          <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'} isAnchor = {true} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
           <div className="column-12 paddingNoneHorizontal">
             {this.state.localData}
             {(this.props.type === 'question') ?

@@ -95,6 +95,7 @@
           <section class="column-12 padding-2 bg-blue center">
             <div class="column-12 wrapper-12 left">
               {% if user_meta['role'] == 'student' %}
+                <p class = "tab column-1 heavy">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
                 <p class = "tab column-1 tabs left selected" data-name = "course-advice">Reviews</p>
                 <p class = "tab column-1 tabs left" data-name = "course-questions">Questions</p>
                 <p class = "tab column-1 tabs left" data-name = "course-prof-note">Notes</p>
