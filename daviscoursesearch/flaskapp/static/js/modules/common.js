@@ -421,7 +421,7 @@ export var Question = React.createClass ({
     var saveGraphic = (this.state.isSaved) ? (<i className="fa fa-bookmark fa-2x" aria-hidden="true"></i>) : (<i className="fa fa-bookmark-o fa-2x" aria-hidden="true"></i>)
 
 
-    var deleteQuestion, saveQuestion, responseBox, voteQuestion, replyQuestion, answers, questionAnswers;
+    var delQuestionButton, saveQuestion, responseBox, voteQuestion, replyQuestion, answers, questionAnswers;
 
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
@@ -436,32 +436,38 @@ export var Question = React.createClass ({
     if (!this.props.hideSave && !this.props.is_owner) {
       //saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
     }
-    if (this.props.is_owner && this.props.showBadges)
+    //if (this.props.is_owner && this.props.showBadges)
       //owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
-      deleteQuestion = (<button type="button" className="delete" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button>);
-    if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])
-      voteQuestion = (<button type="button" onClick={this.voteQuestion}>{ voteText }</button>);
+      delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button></div>);
+    //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
+    voteQuestion = (<div onClick={this.voteQuestion}><i className={(this.state.userVoted) ? "fa fa-heart fa-lg voted" : "fa fa-heart fa-lg unvoted"}></i></div>);
 
     if (!this.state.isDeleted)
       question = (
         <div className="column-12 question-col border padding-2 marginNone">
-          <div className="column-12 qaheader paddingNoneVertical">
-            <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
-            <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
-            <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
-            <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
-            <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
+          <div className = "column-12 paddingNoneHorizontal paddingNoneVertical">
+            <div className = "column-10 paddingNoneHorizontal paddingNoneVertical">
+              <div className="column-12 qaheader paddingNoneVertical">
+                <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
+                <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
+                <p className="small">{this.state.votes} Votes</p><span className="dot"></span>
+                <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
+                <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
+                { delQuestionButton }
+              </div>
+              <div className="column-12 paddingNoneVertical"><p className="large">{this.props.question}</p></div>
+            </div>
+            <div className = "column-2 right padding-full-2">
+              { voteQuestion }
+            </div>
           </div>
-          <div className="column-12 paddingNoneVertical"><p className="large">{this.props.question}</p></div>
           {(this.state.userAnswered || this.props.is_owner) ?
           (<Response isAnchor={false} className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
           :
           (null)
           }
-          { voteQuestion }
-          { deleteQuestion }
           { questionAnswers }
         </div>
       );
