@@ -272,7 +272,7 @@ export var AutocompleteSearch = React.createClass({
   },
   render: function () {
     var queryInputContainer  = (
-        <div className="foundation-form column-12" id="query_input_container">
+        <div className="foundation-form padding-1" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
           <Autocomplete
             inputProps={{name: "q", id: "query_input_large", className: "", placeholder: "Search for a course or professor"}}
@@ -292,9 +292,9 @@ export var AutocompleteSearch = React.createClass({
               })
             }}
             renderItem={(item, isHighlighted, index) => (
-              <div className="column-12" style={{display: "block", backgroundColor: (!index || !(index%2)) ? "#FAFAFA" : "white",
+              <div style={{display: "block", backgroundColor: (!index || !(index%2)) ? "#FAFAFA" : "white",
                                                  borderTop: (!index || !(index%2)) ? "1px solid #EBEBEB" : "none",
-                                                 borderBottom: (!index || !(index%2)) ? "1px solid #EBEBEB" : "none"}}>
+                                                 borderBottom: (!index || !(index%2)) ? "1px solid #EBEBEB" : "none"}} className="padding-1">
                 <div
                   key={item.key}
                   id={item.key}
@@ -311,7 +311,7 @@ export var AutocompleteSearch = React.createClass({
               </div>
             )}
           />
-          <i className="fa fa-search column-1 right"></i>
+          <i className="fa fa-search right width-1" style = {{position: "relative", top: 2, right: 10}}></i>
         </div>);
 
     return (
@@ -448,7 +448,7 @@ export var Question = React.createClass ({
       question = (
         <div className="column-12 question-col border padding-2 marginNone">
           <div className = "column-12 paddingNoneHorizontal paddingNoneVertical">
-            <div className = "column-10 paddingNoneHorizontal paddingNoneVertical">
+            <div className = "inline width-8 middle paddingNoneHorizontal paddingNoneVertical">
               <div className="column-12 qaheader paddingNoneVertical">
                 <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
                 <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
@@ -457,9 +457,9 @@ export var Question = React.createClass ({
                 <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
                 { delQuestionButton }
               </div>
-              <div className="column-12 paddingNoneVertical"><p className="large">{this.props.question}</p></div>
+              <div className="column-12 paddingNoneVertical middle"><p className="large">{this.props.question}</p></div>
             </div>
-            <div className = "column-2 right padding-full-2">
+            <div className = "inline width-2 right padding-full-2 middle">
               { voteQuestion }
             </div>
           </div>
@@ -704,7 +704,7 @@ export var PaginatedCourse = React.createClass({
   render: function () {
     var courses = this.renderCourse();
     return (
-      <div className = "column-12">
+      <div>
         { courses }
       </div>
     )
@@ -900,7 +900,7 @@ export var CourseStream = React.createClass({
               )
             });
             var newObject = (<div className="column-12 card-col">
-                              <div>
+                              <div className="column-12 paddingNoneVertical">
                                 <h2>{this.props.header}</h2>
                                 <p className="large padding-1">{this.props.caption}</p>
                               </div>
@@ -915,7 +915,7 @@ export var CourseStream = React.createClass({
   render: function () {
       return (
         <div>
-              <div className="column-12">
+              <div>
                 { this.state.object }
               </div>
         </div>
@@ -946,7 +946,7 @@ export var Toggles = React.createClass({
   render: function () {
     var toggles = this.props.toggles;
     var components = Object.keys(toggles).map((toggle, index) => {
-      return (<div className = "column-12" key = {createReactRootIndex()}><input className={"column-1"} type="checkbox" value={toggles[toggle]} defaultChecked = {this.determineCheck(toggles[toggle])} onChange={this.toggleFilter}/><p className={"small column-11 paddingNoneVertical"}>{toggle}</p></div>);
+      return (<div className = "column-12" key = {createReactRootIndex()}><input className={"column-1"} type="checkbox" value={toggles[toggle]} defaultChecked = {this.determineCheck(toggles[toggle])} onChange={this.toggleFilter}/><p className={"small paddingNoneVertical"}>{toggle}</p></div>);
     });
     return (
       <div>

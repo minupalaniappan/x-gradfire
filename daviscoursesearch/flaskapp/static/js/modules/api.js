@@ -90,6 +90,7 @@ class ApiCourses {
             _zipQuestions.bind(null, callback));
     }
 
+
     completedCourses(callback) {
         fetchWithParams(common.API.userCompletedCourses, {sort: DEFAULT_COURSE_SORT}, callback)
     }
@@ -134,6 +135,7 @@ class ApiAdvice {
         fetchWithParams(Endpoints.adviceForCourse(subject, number), {sort: sort}, callback)
     }
 }
+
 
 DISCOVERY_TYPES = ['major', 'ge', 'random']
 class ApiUser {

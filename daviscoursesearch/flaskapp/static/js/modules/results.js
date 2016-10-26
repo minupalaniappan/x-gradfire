@@ -17,7 +17,7 @@ export var _init = function() {
                             {...result}/>
 		)
 	});
-	var resultsWrapper = (<div className="column-12 card-col"><div><h2>Search results</h2></div>{results}</div>);
+	var resultsWrapper = (<div className="column-12 card-col"><div className="column-12"><h2>Search results</h2></div>{results}</div>);
 	var geToggles = (<common.Toggles toggles={window.AREAS}/>);
 	var componentToggles = (<common.Toggles toggles={courseToggles}/>);
 	ReactDOM.render(geToggles, document.getElementById('areas'));

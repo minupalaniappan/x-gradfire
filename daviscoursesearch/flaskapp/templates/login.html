@@ -3,7 +3,7 @@
 {% set header_scripts = ['chart.min.js','jquery-2.2.0.min.js'] %}
 {% include 'common/header.html' %}
 
-<div class="column-12 wrapper-8 padding-10">
+<div class="column-12 wrapper-4 padding-10">
     {% if request.args['verified'] == 1 %}
         <section id="confirmation">Verified</section>
     {% endif %}
@@ -29,8 +29,8 @@
         </form>
         <div class="column-12">
             <div class = "column-6 wrapper-6">
-                <a href="/" class = "column-6 left"><i class="fa fa-long-arrow-left"></i>Back home</a>
-                <a href="/send_password_reset" class = "column-6 right" id="forgot_password">Forgot your password?</a>
+                <div class = "width-5 left inline" style = "width: 40%"><a href="/"><i class="fa fa-long-arrow-left"></i>Back home</a></div>
+                <div class = "width-5 right inline" style = "width: 58%"><a href="/send_password_reset" id="forgot_password">Forgot your password?</a></div>
             </div>
         </div>
     </div>

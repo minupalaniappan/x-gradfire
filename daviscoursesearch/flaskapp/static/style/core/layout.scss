@@ -6,6 +6,10 @@ html, body {
     flex: 1;
 }
 
+.block {
+    display: block;
+}
+
 .inline {
     display: inline-block;
 }
@@ -27,6 +31,10 @@ body {
 
 .center {
     text-align: center;
+}
+
+.middle {
+    vertical-align: middle;
 }
 
 .padding-none {

@@ -32,7 +32,13 @@
 
 @for $i from 1 through 12 {
     .column-#{$i} {
-        width: 100% / 12 * $i;
+        max-width: #{1200 / 12 * $i}px;
+    }
+}
+
+@for $i from 1 through 10 {
+    .width-#{$i} {
+        width: 10% * $i;
     }
 }
 

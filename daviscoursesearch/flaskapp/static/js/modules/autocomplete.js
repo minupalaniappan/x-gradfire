@@ -346,7 +346,7 @@ let Autocomplete = React.createClass({
     }
 
     return (
-      <div style={{...this.props.wrapperStyle}} {...this.props.wrapperProps} className="column-11">
+      <div style={{...this.props.wrapperStyle}} {...this.props.wrapperProps} className={"inline width-9 padding-side-1"}>
         <input
           {...this.props.inputProps}
           role="combobox"
