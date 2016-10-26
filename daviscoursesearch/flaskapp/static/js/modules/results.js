@@ -3,10 +3,18 @@ import { GenericBlock } from 'block'
 import * as cards from 'cards'
 
 export var _init = function() {
-	var courseToggles = {
-		Grades: 'grades',
-		Completed: 'pslz_no_cc',
-	}
+	var binaryToggles = {Grades: 'grades', Completed: 'pslz_no_cc'};
+	var sortToggles = {Forum: 'size', Grades: 'avg_grade', Seats: 'seats_avail', Code: 'number'}
+	var courseToggles = [
+		{title: 'SORT', toggles: sortToggles, type: 'dropdown'},
+		{title: 'TOGGLES', toggles: binaryToggles, type: 'radio'},
+		{title: 'AREAS', toggles: window.AREAS, type: 'radio'},
+	]
+
+	var searchTools = (<common.ToggleBody key = {common.createReactRootIndex()}
+						toggles={courseToggles}
+						/>);
+	
 	var results = window.RESULTS.map((result, index) => {
 		return (
 			<cards.Template key={common.createReactRootIndex()}
@@ -18,10 +26,7 @@ export var _init = function() {
 		)
 	});
 	var resultsWrapper = (<div className="column-12 card-col"><div className="column-12"><h2>Search results</h2></div>{results}</div>);
-	var geToggles = (<common.Toggles toggles={window.AREAS}/>);
-	var componentToggles = (<common.Toggles toggles={courseToggles}/>);
-	ReactDOM.render(geToggles, document.getElementById('areas'));
-	ReactDOM.render(componentToggles, document.getElementById('component'));
+	ReactDOM.render(searchTools, document.getElementById('searchTools'));
 	ReactDOM.render(resultsWrapper, document.getElementById('results_list'));
 };
 

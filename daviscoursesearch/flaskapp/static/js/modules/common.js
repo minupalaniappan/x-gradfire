@@ -923,34 +923,98 @@ export var CourseStream = React.createClass({
     }
 });
 
-export var Toggles = React.createClass({
+export var ToggleBody = React.createClass({
+  getInitialState: function () {
+    return ({
+      localParams: getUrlParameters()
+    })
+  }, 
   getDefaultProps: function () {
     return ({
-      toggles: []
+      toggles: [], 
+      liveParams: getUrlParameters()
     })
+  }, 
+  determineCheck: function (value) {
+    console.log(value);
+    console.log(this.props.liveParams);
+    if (value && (parseInt(this.state.localParams[value]) === 1))
+      return(true);
+    return (false);
   },
+  executeFilters: function () {
+    var params = this.state.localParams; 
+    refreshWithNewParam(params);
+    this.forceUpdate()
+  }, 
   toggleFilter: function (event) {
-    var isChecked = event.target.value, params = getUrlParameters();
+    var isChecked = event.props.toggle, params = this.state.localParams;
     if (params[isChecked]) {
       delete params[isChecked];
     }
     else {
       params[isChecked] = "1"
     }
-    refreshWithNewParam(params);
-    this.forceUpdate()
-  },
-  determineCheck: function (value) {
-    return(parseInt(getUrlParameters()[value]) === 1);
+    this.setState({
+      localParams: params
+    });
   },
   render: function () {
-    var toggles = this.props.toggles;
-    var components = Object.keys(toggles).map((toggle, index) => {
-      return (<div className = "column-12" key = {createReactRootIndex()}><input className={"column-1"} type="checkbox" value={toggles[toggle]} defaultChecked = {this.determineCheck(toggles[toggle])} onChange={this.toggleFilter}/><p className={"small paddingNoneVertical"}>{toggle}</p></div>);
+    var that = this;
+    var components = this.props.toggles.map((section, index) => {
+      return (
+        <div key = {createReactRootIndex()}>
+          <p className="tab heavy padding-1">{section['title']}</p>
+          <div className="padding-1 paddingNoneHorizontal">
+            {
+            (section['type'] === 'radio') ? 
+                (Object.keys(section['toggles']).map((key, innerIndex) => {
+                  return (
+                    <Toggle toggle={section['toggles'][key]}
+                            isChecked={that.determineCheck(section['toggles'][key])}
+                            toggleFilter={that.toggleFilter}
+                            prettyToggle={key}
+                            key = {createReactRootIndex()}
+                            type = {section['type']} />
+                  );
+                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10"> 
+                          {Object.keys(section['toggles']).map((innerKey, innerIndex)=> {
+                            return (<option key = {createReactRootIndex()} value={section['toggles'][innerKey]}>{innerKey}</option>);
+                          })};
+                      </select>)
+            }
+          </div>
+        </div>
+      );
     });
+    return (<div key = {createReactRootIndex()}>
+              <button className = "load margin-1" onClick={this.executeFilters}>Apply</button>
+              {components}
+            </div>
+           )
+  }
+})
+
+export var Toggle = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      toggle: null, 
+      isChecked: false, 
+      toggleFilter: () => {}, 
+      prettyToggle: null
+    })
+  },
+  render: function () {
+
+    var component = (<div className = "paddingNoneHorizontal" key = {createReactRootIndex()}>
+                            <input className={"column-1"} 
+                               type="checkbox" value={this.props.toggle} 
+                               defaultChecked = {this.props.isChecked} 
+                               onChange={this.props.toggleFilter.bind(null, this)}/>
+                            <p className={"small paddingNoneVertical"}>{this.props.prettyToggle}</p></div>);
     return (
       <div>
-        { components }
+        { component }
       </div>
     )
   }

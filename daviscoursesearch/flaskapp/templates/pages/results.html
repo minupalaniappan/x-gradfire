@@ -13,22 +13,7 @@
 	<section class="wrapper-12 padding-10">
 		<div class="column-3">
 			<div>
-				{% set sort_options = [('Forum', 'size'), ('Grades', 'avg_grade'), ('Seats', 'seats_avail'), ('Code', 'number')] %}
-				<div class="padding-1 column-12">
-					<p class = "tab heavy padding-1">SORT</p>
-					<select id = "sortSelect" class = "dropdown column-12">
-						{% for display, value in sort_options %}
-							<option value="{{ value }}" {{ 'selected' if request.args.get('sort') == value }}>{{ display }}</option>
-					    {% endfor %}
-					</select>
-				</div>
-				<div class="padding-1 column-12">
-					<p class = "tab heavy padding-1">FILTER</p>
-					<div id = "component"></div>
-				</div>
-				<div class="padding-1 column-12">
-					<p class = "tab heavy padding-1">AREAS</p>
-					<div id = "areas"></div>
+				<div id = "searchTools">
 				</div>
 			</div>
 		</div>
