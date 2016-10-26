@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-from setuptools import setup
+from setuptools import setup, find_packages
 
 install_requires=['psycopg2', 'eventlet', 'flask']
 
@@ -10,6 +10,6 @@ setup(name='daviscoursesearch',
       author='Andy Haden',
       author_email='achaden@ucdavis.edu',
       install_requires=install_requires,
-      packages=['daviscoursesearch', 'daviscoursesearch.common'],
+      packages=find_packages(),
       zip_safe=False
      )
