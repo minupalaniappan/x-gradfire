@@ -6,7 +6,7 @@
 {% include 'common/header.html' %}
 
 <section class = "wrapper-6 padding-10">
-        <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true"><h2 class="padding-2 column-12">Update Transcript</h2></a>
+        <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true"><h3 class="padding-1 column-12 left">Update Transcript</h3></a>
         <form action="/transcript_upload" method="POST" class="column-12 padding-2">
             <div>
                 <textarea class="column-12 foundation-form" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
@@ -15,7 +15,7 @@
                 <input class="column-12 load padding-1 margin-1" type="submit" value="UPDATE"/>
             </div>
         </form>
-        <h2 class="column-12 padding-2">Edit profile</h2>
+        <h3 class="column-12 padding-1 left">Edit profile</h3>
         <form action="" method="POST" id="main_form" class = "column-12 padding-2">
             {% include 'common/errors.html' %}
             <div>

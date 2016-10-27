@@ -26,7 +26,7 @@ input {
 
 %dropdown {
 	background-color: white;
-	border: 2px solid $logo;
+	border: 2px solid $logo-alt;
 	padding: 10px 5px;
 	-webkit-appearance: none;
 	@include dropDown(13px);
@@ -34,7 +34,7 @@ input {
 
 %load {
 	@extend p.small;
-	background-color: $logo;
+	background-color: $logo-alt;
 	color: white;
 	border: none;
 	border-radius: 2px;
@@ -201,6 +201,7 @@ input {
 	}
 	b {
 		font-weight: 500;
+		color: $logo-alt;
 	}
 }
 
