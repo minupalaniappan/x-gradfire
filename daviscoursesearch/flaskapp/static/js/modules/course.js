@@ -4,19 +4,24 @@ import * as update from 'update'
 import * as graph from 'graph'
 import { Questions, Advice, Courses } from 'api'
 
+function initBlock () {
+  var blocks = Array.from(document.getElementsByClassName('carousel'));
+  blocks[0].style.display = 'block';
+}
+
+function hideBlocks () {
+  var blocks = Array.from(document.getElementsByClassName('carousel'));
+  blocks.forEach((block) => {
+    block.style.display = 'none';
+  });
+}
 
 function selectTabToDisplay () {
   var tabs = Array.from(document.getElementsByClassName('tabs'));
-  var blocks = Array.from(document.getElementsByClassName('carousel'));
-  var initialSelectedBlock = Array.from(document.getElementsByClassName('tab margin-side-right-4 tabs left selected'));
-  //set the initial view
-  document.getElementById(initialSelectedBlock[0].getAttribute('data-name')).style.display = 'block';
-
+ 
   tabs.forEach((elem) => {
     elem.addEventListener("click", (event) => {
-      blocks.forEach((block) => {
-        block.style.display = 'none';
-      });
+      hideBlocks();
       tabs.forEach((elem) => {
         elem.className = 'tab margin-side-right-4 tabs left';
       });
@@ -35,7 +40,9 @@ var sectionModalParameters = {};
 
 
 export var _init = function() {
+  hideBlocks();
   selectTabToDisplay();
+  initBlock();
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
   ReactDOM.render(<common.QAStream type = {'question'}
