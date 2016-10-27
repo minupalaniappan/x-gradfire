@@ -516,7 +516,7 @@ export var Response = React.createClass({
     })
   },
   enterToSubmit: function (e) {
-    if (e.keyCode === 13 && /\S/.test(this.state.response)) {
+    if (/\S/.test(this.state.response)) {
       this.props.sendResponse(this.state.response);
       this.setState({
         userHasAnswered: true
@@ -540,9 +540,17 @@ export var Response = React.createClass({
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var responseBar;
     if ((this.props.isAnchor))
-      responseBar = (<form className="column-12 border"><div className = "form-backdrop column-12" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
+      responseBar = (<form className="column-12 border">
+                      <div className = "form-backdrop column-12 width-9 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
+                      </div>
+                      <button onClick={this.enterToSubmit} className={"inline middle load segmented"}>Submit</button>
+                      </form>);
     else
-      responseBar = (<form className="column-12"><div className = "form-backdrop column-12 bg-card" contentEditable="true" onKeyDown={this.enterToSubmit} ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}></div></form>);
+      responseBar = (<form className="column-12">
+                      <div className = "form-backdrop column-12 bg-card width-9 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
+                      </div>
+                      <button onClick={this.enterToSubmit} className={"inline middle load segmented"}>Submit</button>
+                    </form>);
     return (
       <div>{responseBar}</div>
     )
@@ -926,24 +934,58 @@ export var CourseStream = React.createClass({
 export var ToggleBody = React.createClass({
   getInitialState: function () {
     return ({
-      localParams: getUrlParameters()
+      localParams: getUrlParameters(),
+      sortParam: this.accessSortToggle(this.props.liveParams, 'add'),
     })
   }, 
   getDefaultProps: function () {
     return ({
       toggles: [], 
-      liveParams: getUrlParameters()
+      liveParams: getUrlParameters(),
     })
+  },
+  swapToggle: function (event) {
+    this.setState({
+      sortParam: event.target.value
+    });
+  },
+  accessSortToggle: function (paramList, func) {
+    var that = this, objToReturn = paramList;
+    var tempParamList = paramList; 
+    var togglesToCheck = this.sortToggles(); 
+    Object.keys(paramList).forEach((element) => {
+      Object.keys(togglesToCheck).forEach((elementToCompare) => {
+        if (togglesToCheck[elementToCompare] in paramList) {
+          if (func === 'delete') {
+              if (element !== that.state.sortParam)
+                delete tempParamList[togglesToCheck[elementToCompare]]
+              objToReturn = tempParamList;
+          } else {
+            objToReturn = element;
+          }
+        }
+      });
+    }); 
+    return (objToReturn);
   }, 
+  sortToggles: function () {
+    var togglesToReturn;
+    this.props.toggles.forEach((toggle)=> {
+      if (toggle['type'] === 'dropdown') {
+        togglesToReturn = toggle['toggles'];
+      }
+    });
+    return (togglesToReturn);
+  },   
   determineCheck: function (value) {
-    console.log(value);
-    console.log(this.props.liveParams);
     if (value && (parseInt(this.state.localParams[value]) === 1))
       return(true);
     return (false);
   },
   executeFilters: function () {
-    var params = this.state.localParams; 
+    var params = this.accessSortToggle(this.state.localParams, 'delete');
+    params[this.state.sortParam] = 1; 
+    console.log(params);
     refreshWithNewParam(params);
     this.forceUpdate()
   }, 
@@ -977,7 +1019,7 @@ export var ToggleBody = React.createClass({
                             key = {createReactRootIndex()}
                             type = {section['type']} />
                   );
-                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10"> 
+                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10" onChange={this.swapToggle} value={this.state.sortParam}> 
                           {Object.keys(section['toggles']).map((innerKey, innerIndex)=> {
                             return (<option key = {createReactRootIndex()} value={section['toggles'][innerKey]}>{innerKey}</option>);
                           })};
@@ -1011,7 +1053,7 @@ export var Toggle = React.createClass({
                                type="checkbox" value={this.props.toggle} 
                                defaultChecked = {this.props.isChecked} 
                                onChange={this.props.toggleFilter.bind(null, this)}/>
-                            <p className={"small paddingNoneVertical"}>{this.props.prettyToggle}</p></div>);
+                            <p className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</p></div>);
     return (
       <div>
         { component }

@@ -166,6 +166,10 @@ input {
 
 .load {
 	@extend %load;
+	&.segmented {
+		width: auto; 
+		margin-left: 5px; 
+	}
 }
 
 .loadAlternate {

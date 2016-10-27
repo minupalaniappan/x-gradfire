@@ -87,16 +87,6 @@ body {
     }
 }
 
-@for $i from 1 through 12 {
-    .wrapper-#{$i} {
-        max-width: #{100 * $i}px;
-        &*[class^='column-']{
-            float: none;
-        }
-        margin: 0 auto;
-    }
-}
-
 * {
     list-style: none;
 }
