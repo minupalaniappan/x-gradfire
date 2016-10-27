@@ -4,23 +4,36 @@ import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
 import * as cards from 'cards'
 
+function initBlock () {
+	var blocks = Array.from(document.getElementsByClassName('carousel'));
+	blocks[0].style.display = 'block';
+}
+
+function hideBlocks () {
+	var blocks = Array.from(document.getElementsByClassName('carousel'));
+	blocks.forEach((block) => {
+		block.style.display = 'none';
+	});
+}
+
+function clearHighlight (event) {
+	var tabs = Array.from(document.getElementsByClassName('tabs'));
+	tabs.forEach((elem) => {
+		elem.className = 'tab column-2 tabs left';
+	});
+	if (event)
+		event.target.className = 'tab column-2 tabs left selected';
+}
 
 function selectTabToDisplay () {
 	var tabs = Array.from(document.getElementsByClassName('tabs'));
-	var blocks = Array.from(document.getElementsByClassName('carousel'));
-
-	//set the initial view
-	blocks[0].style.display = 'block';
 
 	tabs.forEach((elem) => {
 		elem.addEventListener("click", (event) => {
-			blocks.forEach((block) => {
-				block.style.display = 'none';
-			});
-			tabs.forEach((elem) => {
-				elem.className = 'tab column-2 tabs left';
-			});
-			event.target.className = 'tab column-2 tabs left selected';
+			hideBlocks();
+			clearHighlight(event);
+			var e = document.getElementById("profileTabChange");
+			document.getElementById("profileTabChange").value = event.target.dataset.name;
 			document.getElementById(event.target.dataset.name).style.display = 'block';
 		});
 	});
@@ -29,18 +42,20 @@ function selectTabToDisplay () {
 function selectTabToDisplayMobile () {
 	var e = document.getElementById("profileTabChange");
 	e.addEventListener("change", (event) => {
-		var blocks = Array.from(document.getElementsByClassName('carousel'));
-		blocks.forEach((block) => {
-			block.style.display = 'none';
-		});
+		hideBlocks();
+		clearHighlight();
 		var tabSelected = e.options[e.selectedIndex].value;
+		var highlightedTab = $('p[data-name='+ e.options[e.selectedIndex].value +']').get();
+		highlightedTab[0].className = 'tab column-2 tabs left selected';
 		document.getElementById(tabSelected).style.display = 'block';
 	});
 }
 
 export function _init() {
+	hideBlocks();
 	selectTabToDisplayMobile();
 	selectTabToDisplay();
+	initBlock();
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
