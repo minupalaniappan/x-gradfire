@@ -8,7 +8,7 @@ import { Questions, Advice, Courses } from 'api'
 function selectTabToDisplay () {
   var tabs = Array.from(document.getElementsByClassName('tabs'));
   var blocks = Array.from(document.getElementsByClassName('carousel'));
-  var initialSelectedBlock = Array.from(document.getElementsByClassName('tab column-1 tabs left selected'));
+  var initialSelectedBlock = Array.from(document.getElementsByClassName('tab margin-side-right-4 tabs left selected'));
   //set the initial view
   document.getElementById(initialSelectedBlock[0].getAttribute('data-name')).style.display = 'block';
 
@@ -18,9 +18,9 @@ function selectTabToDisplay () {
         block.style.display = 'none';
       });
       tabs.forEach((elem) => {
-        elem.className = 'tab column-1 tabs left';
+        elem.className = 'tab margin-side-right-4 tabs left';
       });
-      event.target.className = 'tab column-1 tabs left selected';
+      event.target.className = 'tab margin-side-right-4 tabs left selected';
       document.getElementById(event.target.dataset.name).style.display = 'block';
     });
   });

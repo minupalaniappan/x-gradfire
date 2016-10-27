@@ -26,7 +26,20 @@ function selectTabToDisplay () {
 	});
 }
 
+function selectTabToDisplayMobile () {
+	var e = document.getElementById("profileTabChange");
+	e.addEventListener("change", (event) => {
+		var blocks = Array.from(document.getElementsByClassName('carousel'));
+		blocks.forEach((block) => {
+			block.style.display = 'none';
+		});
+		var tabSelected = e.options[e.selectedIndex].value;
+		document.getElementById(tabSelected).style.display = 'block';
+	});
+}
+
 export function _init() {
+	selectTabToDisplayMobile();
 	selectTabToDisplay();
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>

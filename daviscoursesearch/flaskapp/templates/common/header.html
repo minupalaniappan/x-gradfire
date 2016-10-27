@@ -82,11 +82,22 @@
           <section class="padding-1 bg-blue center block">
             <div class = "wrapper-12 column-12 left">
               {% if user_meta['role'] == 'student' %}
-                <p class = "tab column-2 tabs left selected" data-name = "major">MAJOR RADAR</p>
-                <p class = "tab column-2 tabs left" data-name = "popular">HOT 50</p>
-                <p class = "tab column-2 tabs left" data-name = "breadth">FRESH FINDS</p>
-                <p class = "tab column-2 tabs left" data-name = "activity">ACTIVITY</p>
-                <p class = "tab column-2 tabs left me-tab" data-name = "me">ME</p>
+                <div class = "mobileFalse">
+                  <p class = "tab column-2 tabs left selected" data-name = "major">MAJOR RADAR</p>
+                  <p class = "tab column-2 tabs left" data-name = "popular">HOT 50</p>
+                  <p class = "tab column-2 tabs left" data-name = "breadth">FRESH FINDS</p>
+                  <p class = "tab column-2 tabs left" data-name = "activity">ACTIVITY</p>
+                  <p class = "tab column-2 tabs left me-tab" data-name = "me">ME</p>
+                </div>
+                <div class = "mobileTrue">
+                  <select id = "profileTabChange"> 
+                    <option value="major" selected="selected">Major Radar</option> 
+                    <option value="popular">HOT 50</option> 
+                    <option value="breadth">FRESH FINDS</option> 
+                    <option value="activity">ACTIVITY</option> 
+                    <option value="me">ME</option> 
+                  </select> 
+                </div>
               {% endif %}
             </div>
           </section>
@@ -95,10 +106,12 @@
           <section class="padding-1 bg-blue center">
             <div class="wrapper-12 column-12 left">
               {% if user_meta['role'] == 'student' %}
-                <p class = "tab column-1 heavy" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
-                <p class = "tab column-1 tabs left selected" data-name = "course-advice">Reviews</p>
-                <p class = "tab column-1 tabs left" data-name = "course-questions">Questions</p>
-                <p class = "tab column-1 tabs left" data-name = "course-prof-note">Notes</p>
+                <div>
+                  <p class = "tab heavy" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
+                  <p class = "tab margin-side-right-4 tabs left selected" data-name = "course-advice">Reviews</p>
+                  <p class = "tab margin-side-right-4 tabs left" data-name = "course-questions">Questions</p>
+                  <p class = "tab margin-side-right-4 tabs left" data-name = "course-prof-note">Notes</p>
+                </div>
               {% endif %}
               {% if user_meta['role'] != 'student' %}
                 <p class = "tab column-1 tabs left selected" data-name = "course-prof-note">Notes</p>

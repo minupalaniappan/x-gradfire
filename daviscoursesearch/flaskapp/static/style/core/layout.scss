@@ -2,6 +2,10 @@ html, body {
   height: 100%;
 }
 
+.mobileTrue {
+    display: none;
+}
+
 .sticky-footer {
     flex: 1;
 }
@@ -84,6 +88,10 @@ body {
     .margin-side-#{$i} {
         margin-right: #{5 * $i}px;
         margin-left: #{5 * $i}px;
+    }
+    .margin-side-right-#{$i} {
+        margin-right: #{5 * $i}px;
+        margin-left: #{0}px;
     }
 }
 
@@ -171,4 +179,13 @@ footer {
 
 .lh-none {
     line-height: 1em;
+}
+
+@media (max-width: 900px) {
+    .mobileTrue {
+        display: block;
+    }
+    .mobileFalse {
+        display: none;
+    }
 }
