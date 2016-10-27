@@ -1001,13 +1001,17 @@ export var ToggleBody = React.createClass({
       localParams: params
     });
   },
+  toggleMobileOptions: function () {
+
+  }, 
   render: function () {
     var that = this;
     var components = this.props.toggles.map((section, index) => {
       return (
         <div key = {createReactRootIndex()}>
           <p className="tab heavy padding-1">{section['title']}</p>
-          <div className="padding-1 paddingNoneHorizontal">
+          {(Object.keys(section['toggles']).length > 5) ? (<button className={"mobileTrue"}>Show areas</button>) : (null)}
+          <div className={(Object.keys(section['toggles']).length > 5) ? "padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal mobileFalse"}>
             {
             (section['type'] === 'radio') ? 
                 (Object.keys(section['toggles']).map((key, innerIndex) => {
