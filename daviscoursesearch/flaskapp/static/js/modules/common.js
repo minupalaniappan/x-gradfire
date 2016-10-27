@@ -1010,8 +1010,20 @@ export var ToggleBody = React.createClass({
       return (
         <div key = {createReactRootIndex()}>
           <p className="tab heavy padding-1">{section['title']}</p>
-          {(Object.keys(section['toggles']).length > 5) ? (<button className={"mobileTrue"}>Show areas</button>) : (null)}
-          <div className={(Object.keys(section['toggles']).length > 5) ? "padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal mobileFalse"}>
+          {(Object.keys(section['toggles']).length > 5) ? (<button className={"mobileTrue load"} onClick={
+            ()=>{  
+              var toggle = document.getElementsByClassName('showhide');
+              toggle = toggle[0];
+              console.log(toggle.style.display);
+              if (!toggle.style.display){
+                toggle.style.display='block';
+              }
+              else {
+                toggle.style.display='';
+              }
+            }
+          }>Show areas</button>) : (null)}
+          <div className={(Object.keys(section['toggles']).length > 5) ? "showhide padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal"}>
             {
             (section['type'] === 'radio') ? 
                 (Object.keys(section['toggles']).map((key, innerIndex) => {
