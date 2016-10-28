@@ -6,7 +6,7 @@ import { Questions, Advice, Courses } from 'api'
 
 function initBlock () {
   var blocks = Array.from(document.getElementsByClassName('carousel'));
-  blocks[0].style.display = 'block';
+  blocks[1].style.display = 'block';
 }
 
 function hideBlocks () {
@@ -23,9 +23,9 @@ function selectTabToDisplay () {
     elem.addEventListener("click", (event) => {
       hideBlocks();
       tabs.forEach((elem) => {
-        elem.className = 'tab margin-side-right-4 tabs left';
+        elem.className = 'tab  margin-side-4 tabs left padding-1';
       });
-      event.target.className = 'tab margin-side-right-4 tabs left selected';
+      event.target.className = 'tab  margin-side-4 tabs left selected padding-1';
       document.getElementById(event.target.dataset.name).style.display = 'block';
     });
   });

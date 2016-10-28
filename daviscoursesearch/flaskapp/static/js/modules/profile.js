@@ -19,10 +19,10 @@ function hideBlocks () {
 function clearHighlight (event) {
 	var tabs = Array.from(document.getElementsByClassName('tabs'));
 	tabs.forEach((elem) => {
-		elem.className = 'tab column-2 tabs left';
+		elem.className = 'tab column-2 tabs left padding-1';
 	});
 	if (event)
-		event.target.className = 'tab column-2 tabs left selected';
+		event.target.className = 'tab column-2 tabs left selected padding-1';
 }
 
 function selectTabToDisplay () {
@@ -46,7 +46,7 @@ function selectTabToDisplayMobile () {
 		clearHighlight();
 		var tabSelected = e.options[e.selectedIndex].value;
 		var highlightedTab = $('p[data-name='+ e.options[e.selectedIndex].value +']').get();
-		highlightedTab[0].className = 'tab column-2 tabs left selected';
+		highlightedTab[0].className = 'tab column-2 tabs left selected padding-1';
 		document.getElementById(tabSelected).style.display = 'block';
 	});
 }
@@ -62,10 +62,10 @@ export function _init() {
 		column_size = {12}
 		questionApiFunc={Questions.relevantAnswers}
 		/>
-	const contentContainer = (<div className="column-8 mobileFalse">{answersForMe}</div>);
-	const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications} className={"mobileTrue"}/>);
+	const contentContainer = (<div className="column-10">{answersForMe}</div>);
+	//const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications} className={"mobileTrue"}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
-	ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
+	//ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
 
 	ReactDOM.render(<common.CourseStream
 		functionAPI = {Courses.savedCourses}

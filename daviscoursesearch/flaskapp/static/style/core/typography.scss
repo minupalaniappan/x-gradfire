@@ -94,7 +94,20 @@ p, a, li {
     &.selected {
 	    font-weight: $bold-font;
         color: $logo;
+        border-bottom: 2px solid;
 	}
+    &.link {
+        color: $primary;
+    }
+    &.link:hover {
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    &.metric {
+        color: $logo-alt; 
+        font-weight: 600; 
+        font-size: 14px; 
+    }
 }
 
 
