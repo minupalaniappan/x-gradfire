@@ -204,9 +204,9 @@ export var profNote = React.createClass({
 					<div className="column-12 right padding-2">
 						<button
 			              	onClick= {this._swapReadOnly.bind(this, null)}
-			                className = {(this.state.readOnly) ? "load small column-2 wrapper-2":"load small column-2 wrapper-2"}
+			                className = {(this.state.readOnly) ? "loadAlternate small column-2 wrapper-2 right":"loadAlternate small column-2 wrapper-2 right"}
 			                >
-		                {(this.state.readOnly) ? "Edit":"Save"}
+		                {(this.state.readOnly) ? "EDIT":"SAVE"}
 		                </button>
 	                </div>
 				</div>

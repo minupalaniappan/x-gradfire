@@ -93,6 +93,10 @@ body {
         margin-right: #{5 * $i}px;
         margin-left: #{0}px;
     }
+    .margin-vert-#{$i} {
+        margin-top: #{5 * $i}px;
+        margin-bottom: #{5 * $i}px;
+    }
 }
 
 * {

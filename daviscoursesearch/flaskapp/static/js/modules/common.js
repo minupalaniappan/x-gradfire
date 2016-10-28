@@ -426,7 +426,7 @@ export var Question = React.createClass ({
     if(this.state.answerdata.length > 0) {
       if (Array.isArray(this.state.answerdata))
         answers = this.buildAnswerSlug(this.state.answerdata);
-        questionAnswers = (<div className="column-12">{ answers }</div>)
+        questionAnswers = (<div className="column-12 paddingNoneVertical">{ answers }</div>)
     }
 
     if (!window.USER_META) {
@@ -447,8 +447,8 @@ export var Question = React.createClass ({
     if (!this.state.isDeleted)
       question = (
         <div className="column-12 question-col border padding-2 marginNone">
-          <div className = "column-12 paddingNoneHorizontal paddingNoneVertical">
-            <div className = "inline width-8 middle paddingNoneHorizontal paddingNoneVertical">
+          <div className = "column-12 border">
+            <div className = "inline width-8 middle">
               <div className="column-12 qaheader paddingNoneVertical">
                 <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
                 <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
@@ -472,7 +472,7 @@ export var Question = React.createClass ({
         </div>
       );
 
-    return (<div className="column-12 padding-none">{ question }</div>);
+    return (<div className="column-12 padding-none margin-vert-2">{ question }</div>);
   }
 });
 
@@ -486,7 +486,7 @@ export var Answer = React.createClass({
       voteAnswer = (<div><span className="dot"></span><button type="button" onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</button></div>);
     }
     return (
-        <li className="column-12 answer">
+        <li className="column-12 paddingNoneVertical">
             <div>
                 <p className = "regular">{this.props.answer}</p>
             </div>
@@ -543,13 +543,13 @@ export var Response = React.createClass({
       responseBar = (<form className="column-12 border">
                       <div className = "form-backdrop column-12 width-9 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
-                      <button onClick={this.enterToSubmit} className={"inline middle load segmented"}>Submit</button>
+                      <button onClick={this.enterToSubmit} className={"inline middle loadAlternate segmented width-1"}>SUBMIT</button>
                       </form>);
     else
       responseBar = (<form className="column-12">
-                      <div className = "form-backdrop column-12 bg-card width-9 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
+                      <div className = "form-backdrop column-12 width-9 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
-                      <button onClick={this.enterToSubmit} className={"inline middle load segmented"}>Submit</button>
+                      <button onClick={this.enterToSubmit} className={"inline middle loadAlternate width-1 segmented"}>SUBMIT</button>
                     </form>);
     return (
       <div>{responseBar}</div>

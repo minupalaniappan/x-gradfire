@@ -18,8 +18,7 @@ input {
 
 %card {
 	background-color: white;
-	border: none;
-	box-shadow: $cards;
+	border: 1px solid $ultra-light-gray;
 	margin: 5px 0px;
 }
 
@@ -175,8 +174,7 @@ input {
 .loadAlternate {
 	@extend %load;
 	background-color: white;
-	color: $logo;
-	border: 2px solid $logo;
+	color: $logo-alt;
 	font-weight: 600;
 }
 
