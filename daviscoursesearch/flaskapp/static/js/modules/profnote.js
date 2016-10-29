@@ -145,6 +145,7 @@ export var profNote = React.createClass({
 		this.setState({editorState});
 	},
 	focus:function () {
+		this.refs.editor.focus();
 	},
 	render: function () {
 		var editorState = this.state.editorState;
@@ -190,7 +191,7 @@ export var profNote = React.createClass({
 		                </p>
 		            )}
 				</div>
-				<div className={className + " form-backdrop margin-1"} onClick={this.focus}>
+				<div className={className + " form-backdrop margin-1 type"} onClick={this.focus}>
 					<Editor editorState={this.state.editorState}
 							handleKeyCommand={this.handleKeyCommand}
 							keyBindingFn={this.myKeyBindingFn}
@@ -201,7 +202,7 @@ export var profNote = React.createClass({
 							readOnly={this.state.readOnly}
 							ref = {'editor'}
 							/>
-					<div className="column-12 right padding-2">
+					<div className="column-12 right padding-2" style = {{textAlign: 'right'}}>
 						<button
 			              	onClick= {this._swapReadOnly.bind(this, null)}
 			                className = {(this.state.readOnly) ? "loadAlternate small column-2 wrapper-2 right":"loadAlternate small column-2 wrapper-2 right"}
