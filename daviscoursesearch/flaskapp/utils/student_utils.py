@@ -794,8 +794,9 @@ def handle_transcript(user_id, transcript_text):
     completed_course['from_transcript'] = True
     try:
       cur.execute("""INSERT INTO students_completed_courses
-        (student_id, course_id, letter_grading, letter_grade, units, ge_areas, from_transcript)
-        VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(letter_grade)s, %(units)s, %(ge_areas)s, %(from_transcript)s)""", completed_course)
+        (student_id, course_id, letter_grading, letter_grade, units, ge_areas, grade, from_transcript)
+        VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(letter_grade)s, %(units)s, %(ge_areas)s, %(grade)s,
+        %(from_transcript)s)""", completed_course)
     except psycopg2.IntegrityError as e:
       # Course completion already stored; move along
       pass
