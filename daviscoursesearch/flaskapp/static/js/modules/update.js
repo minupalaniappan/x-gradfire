@@ -188,4 +188,3 @@ export function findGradeDistributionData (grades, ins, term, year) {
 
 
 
-export function fetchCourses() {}
