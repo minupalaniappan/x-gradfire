@@ -166,8 +166,8 @@ input {
 .load {
 	@extend %load;
 	&.segmented {
-		width: auto; 
-		margin-left: 5px; 
+		width: auto;
+		margin-left: 5px;
 	}
 }
 
@@ -207,14 +207,16 @@ input {
 	.small { display: inline-block; margin-right: 15px; vertical-align: middle }
 }
 
-.auto-search-custom {
+#query_input_container {
+    .auto-search-custom {
 	    border-radius: 0px 0px 3px 3px;
 	    border-right: none;
 	    border-left: none;
 	    position: absolute;
 	    left: 0px;
 	    right: 0px;
-	    top: 57px;
+	    top: 60px;
+    }
 }
 
 .clickHover:hover {

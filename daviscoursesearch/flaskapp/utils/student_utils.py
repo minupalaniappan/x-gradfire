@@ -41,16 +41,16 @@ class DuplicateUserError(SignupError):
 
 def set_user_is_verified(user_id):
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET verified = true WHERE id = %s", (user_id,))
+  cur.execute("UPDATE users SET verified = true WHERE id = %s", (user_id,))
 
 def is_user_verified(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT verified FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT verified FROM users WHERE id = %s", (user_id,))
   return cur.fetchone()[0]
 
 def verification_code_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT verification_code FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT verification_code FROM users WHERE id = %s", (user_id,))
   return cur.fetchone()[0]
 
 def send_verification_email(email, name, user_id, code):
@@ -71,12 +71,12 @@ def resend_verification_email(user_id):
   verification_code = random_base64_string()
 
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET verification_code = %s WHERE id = %s", (verification_code, user_id))
+  cur.execute("UPDATE users SET verification_code = %s WHERE id = %s", (verification_code, user_id))
   send_verification_email(user_meta['email'], user_meta['name'], user_id, verification_code)
 
 def verify_reset_code(user_id, reset_code):
   cur = db_conn.cursor()
-  cur.execute("SELECT password_reset_token FROM students WHERE id = %s AND password_reset_token IS NOT NULL", (user_id,))
+  cur.execute("SELECT password_reset_token FROM users WHERE id = %s AND password_reset_token IS NOT NULL", (user_id,))
 
   return cur.fetchone()[0] == reset_code
 
@@ -86,7 +86,7 @@ def reset_password(user_id, password, password_confirm):
     raise InvalidPasswordError('Passwords do not match.')
   verify_password(password)
   salt, checksum = salt_and_checksum_text(password)
-  cur.execute("UPDATE students SET password_reset_token = null, salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
+  cur.execute("UPDATE users SET password_reset_token = null, salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
 
 def send_reset_email(email):
   user_id = user_id_by_email(email)
@@ -96,7 +96,7 @@ def send_reset_email(email):
 
   reset_code = random_base64_string()
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET password_reset_token = %s WHERE id = %s", (reset_code, user_id))
+  cur.execute("UPDATE users SET password_reset_token = %s WHERE id = %s", (reset_code, user_id))
 
   sg = sendgrid.SendGridClient(config.sendgrid_api_key)
   message = sendgrid.Mail()
@@ -117,7 +117,24 @@ def verify_password(password):
   if len(password) > 128:
     raise InvalidPasswordError('Password length must be less than 128 characters')
 
-def add_user(email, password, name, role, major_ids=None):
+def add_user_google(token_info):
+  cur = db_conn.cursor()
+  cur.execute("""INSERT INTO users
+    (name, email,  google_id_sub, given_name, family_name, locale, verified)
+    VALUES (%(name)s,
+      %(email)s,
+      %(sub)s,
+      %(given_name)s,
+      %(family_name)s,
+      %(locale)s,
+      true)
+    RETURNING id;""", token_info)
+
+  return cur.fetchone()[0]
+
+def add_user_email(email, password, name, role, major_ids=None):
+  # TODO update for new schema
+
   parsed_email = parseaddr(email)
   if not parsed_email[1].endswith('@ucdavis.edu'):
     raise InvalidEmailError('Email must end with @ucdavis.edu')
@@ -150,7 +167,7 @@ def verify_session(user_id, token):
 
 def remove_session_token(user_id, token):
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET session_token_checksums = array_remove(session_token_checksums, %s) WHERE id = %s",
+  cur.execute("UPDATE users SET session_token_checksums = array_remove(session_token_checksums, %s) WHERE id = %s",
     (session_token_checksum(token), user_id))
 
 MAX_SESSION_COUNT = 3
@@ -166,13 +183,13 @@ def update_session_token(user_id):
   else:
     token_checksums = [token_checksum] + existing_checksums
   cur = db_conn.cursor()
-  cur.execute("UPDATE students SET session_token_checksums = %s WHERE id = %s", (token_checksums, user_id))
+  cur.execute("UPDATE users SET session_token_checksums = %s WHERE id = %s", (token_checksums, user_id))
 
   return new_token
 
 def session_token_checksums_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT session_token_checksums FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT session_token_checksums FROM users WHERE id = %s", (user_id,))
   try:
     return cur.fetchone()[0]
   except TypeError:
@@ -180,7 +197,7 @@ def session_token_checksums_for_user(user_id):
 
 def salt_and_checksum_for_user(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT salt, password_checksum FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT salt, password_checksum FROM users WHERE id = %s", (user_id,))
   return cur.fetchone()
 
 def verify_login_with_id(user_id, password):
@@ -231,65 +248,98 @@ def del_course_for_student(user_id, subject, number, title, term_year, term_mont
 def update_user(user_id, name=None, majors=None, current_password=None, new_password=None):
   cur = db_conn.cursor()
   if majors:
-    cur.execute("UPDATE students SET major_ids = %s WHERE id = %s", (majors, user_id))
+    cur.execute("UPDATE students SET major_ids = %s WHERE user_id = %s", (majors, user_id))
 
   if new_password:
     if verify_login_with_id(user_id, current_password):
       salt, checksum = salt_and_checksum_text(new_password)
-      cur.execute("UPDATE students SET salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
+      cur.execute("UPDATE users SET salt = %s, password_checksum = %s WHERE id = %s", (salt, checksum, user_id))
     else:
       raise InvalidPasswordError()
 
   if name:
-    cur.execute("UPDATE students SET name = %s WHERE id = %s", (name, user_id))
+    cur.execute("UPDATE users SET name = %s WHERE id = %s", (name, user_id))
 
 def get_all_users():
   cur = db_conn.cursor()
-  cur.execute("SELECT id FROM students")
+  cur.execute("SELECT id FROM users")
   student_ids = cur.fetchall()
   # TODO use  single query...
   return [user_meta_by_id(uid) for uid in student_ids]
 
-def _add_majors_to_user_meta(user):
+def _add_programs_to_student_meta(student_meta):
   """
   Adds 'majors' field to user_meta dict
 
   Parameters:
-    user_meta: user_meta dict with fields
+    student_meta:  dict with fields
               'major_ids', 'major_names', 'major_variants'
 
-  Returns: None (user_meta edited in place)
+  Returns: None (student_meta edited in place)
   """
-  user['majors'] = [{'id': user['major_ids'][idx],
-             'name': user['major_names'][idx],
-             'variant': user['major_variants'][idx]}
-    for idx in range(len(user['major_ids']))]
+  student_meta['programs'] = [{'id': student_meta['program_ids'][idx],
+             'name': student_meta['program_names'][idx],
+             'variant': student_meta['program_variants'][idx]}
+    for idx in range(len(student_meta['program_ids']))]
 
-  del user['major_ids']
-  del user['major_names']
-  del user['major_variants']
+  del student_meta['program_ids']
+  del student_meta['program_names']
+  del student_meta['program_variants']
+
+def add_student_meta(user_id, program_ids, transcript_needs_update=False):
+  cur = db_conn.cursor()
+  cur.execute("""INSERT INTO students (user_id, transcript_needs_update)
+    VALUES (%s, %s)""", (user_id, transcript_needs_update))
+
+  for pid in program_ids:
+    cur.execute("INSERT INTO students_programs (user_id, program_id) VALUES (%s, %s)",
+      (user_id, pid))
+
+
+def student_meta_by_user_id(user_id):
+  cur = db_conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+  cur.execute("""
+  SELECT
+  transcript_needs_update,
+  coalesce(
+    array_agg(programs.id) FILTER (WHERE programs.id IS NOT NULL),
+    ARRAY[]::int[]) program_ids,
+  coalesce(
+    array_agg(programs.name) FILTER (WHERE programs.name IS NOT NULL),
+    ARRAY[]::text[]) program_names,
+  coalesce(
+    array_agg(programs.variant) FILTER (WHERE programs.variant IS NOT NULL),
+    ARRAY[]::text[]) program_variants
+  FROM students
+  LEFT JOIN students_programs sp ON sp.user_id = students.user_id
+  LEFT JOIN programs ON programs.id = sp.program_id
+  WHERE students.user_id = %s
+  GROUP BY students.user_id""", (user_id,))
+
+  student_meta = cur.fetchone()
+  _add_programs_to_student_meta(student_meta)
+
+  return student_meta
 
 def user_meta_by_id(user_id):
   cur = db_conn.cursor(cursor_factory=psycopg2.extras.NamedTupleCursor)
   cur.execute("""SELECT
-    students.id,
-    students.name,
+    users.id,
+    users.name,
     role,
     email,
     is_admin,
     verified,
-    transcript_needs_update,
-    signup_time,
-    array_agg(majors.id) FILTER (WHERE majors.id IS NOT NULL) major_ids,
-    array_agg(majors.name) FILTER (WHERE majors.name IS NOT NULL) major_names,
-    array_agg(majors.variant) FILTER (WHERE majors.variant IS NOT NULL) major_variants
-    FROM students
-    LEFT JOIN majors ON ARRAY[majors.id] <@ students.major_ids
-    WHERE students.id = %s
-    GROUP BY students.id""", (user_id,))
+    signup_time
+    FROM users
+    WHERE users.id = %s
+    GROUP BY users.id""", (user_id,))
 
   row = cur.fetchone()._asdict()
-  _add_majors_to_user_meta(row)
+
+  if row['role'] == 'student':
+    student_meta = student_meta_by_user_id(user_id)
+    row.update(student_meta)
 
   row['signup_time'] = row['signup_time'].strftime('%s')
   row['intercom_hash'] = hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
@@ -298,7 +348,7 @@ def user_meta_by_id(user_id):
 
 def user_is_admin(user_id):
   cur = db_conn.cursor()
-  cur.execute("SELECT is_admin FROM students WHERE id = %s", (user_id,))
+  cur.execute("SELECT is_admin FROM users WHERE id = %s", (user_id,))
   try:
     return cur.fetchone()[0]
   except TypeError:
@@ -568,7 +618,7 @@ def store_ge_progress(user_id):
 
 def user_id_by_email(email):
   cur = db_conn.cursor()
-  cur.execute('SELECT id FROM students WHERE email = %s', (email,))
+  cur.execute('SELECT id FROM users WHERE email = %s', (email,))
   row = cur.fetchone()
   if row:
     return row[0]

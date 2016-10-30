@@ -1,5 +1,6 @@
 import * as common from 'common';
 import "../../../../../node_modules/whatwg-fetch/fetch";
+import {objectToQueryString} from 'utils';
 
 const Endpoints = {
     addAdvice: '/api/add_advice',
@@ -7,12 +8,14 @@ const Endpoints = {
     adviceForSavedCourses: '/api/user/courses/saved/advice',
     adviceGivenByUser: '/api/user/advice',
     notificationsForUser: '/api/user/notifications',
+    userLogin: '/api/web/login',
     discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`,
-    instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`
+    instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`,
+    programsForUniversity: '/api/programs'
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
-    fetch(baseUrl + '?' + $.param(params), {credentials: 'same-origin'})
+    fetch(baseUrl + '?' + objectToQueryString(params), {credentials: 'same-origin'})
         .then(
             (resp) => resp.text().then(
                 (text) => callback(JSON.parse(text))
@@ -146,8 +149,38 @@ class ApiUser {
     discoveriesForType(discoveryType, page=1, callback) {
         fetchWithParams(Endpoints.discoverCourses(discoveryType), {page: page}, callback)
     }
+
+    login(email, id_token, callback) {
+        const data = {
+            email: email,
+            id_token: id_token
+        };
+        postWithData(Endpoints.userLogin, data, callback);
+    }
 }
-export let Questions = new ApiQuestions();
-export let Courses = new ApiCourses();
-export let Advice = new ApiAdvice();
-export let User = new ApiUser();
+
+class ApiPrograms {
+    constructor() {
+        this.cache = {}
+    }
+    cacheResponse(endpoint, callback, response) {
+        this.cache[endpoint] = response;
+        callback(response);
+    }
+    programsForUniversity(callback) {
+        const endpoint = Endpoints.programsForUniversity
+        if(endpoint in this.cache) {
+            callback(this.cache[endpoint]);
+            return;
+        }
+
+        const cachedCallback = this.cacheResponse.bind(this, endpoint, callback);
+        fetchWithParams(endpoint, {}, cachedCallback);
+    }
+}
+
+export const Questions = new ApiQuestions();
+export const Courses = new ApiCourses();
+export const Advice = new ApiAdvice();
+export const User = new ApiUser();
+export const Programs = new ApiPrograms();

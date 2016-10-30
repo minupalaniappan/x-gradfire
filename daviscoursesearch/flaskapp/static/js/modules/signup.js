@@ -1,18 +1,6 @@
 export var signup = {
     roleListener: function() {
-      $('#IDstudentsTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
 
-      $('#IDteachersTab').click(function(){
-        $('#IDstudentsTab').toggleClass('onSelect offSelect');
-        $('#IDteachersTab').toggleClass('onSelect offSelect');
-        $('.student').toggleClass('dplyes dplno');
-        $('.teacher').toggleClass('dplyes dplno');
-      });
     },
     removeMajor: function(e) {
       e.target.parentNode.remove();

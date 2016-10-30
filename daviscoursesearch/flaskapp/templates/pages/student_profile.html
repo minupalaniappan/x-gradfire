@@ -28,7 +28,6 @@
 
 
 <script type="text/javascript">
-  window.completed_courses = JSON.parse('{{ completed_courses | tojson | safe }}');
   window.USER_META = JSON.parse('{{ user_meta['json'] | safe }}');
 </script>
 {% include 'common/footer.html' %}

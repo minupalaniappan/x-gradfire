@@ -93,16 +93,16 @@ let Autocomplete = React.createClass({
   },
 
   maybeScrollItemIntoView () {
-    if (this.state.isOpen === true && this.state.highlightedIndex !== null) {
-      var itemNode = this.refs[`item-${this.state.highlightedIndex}`]
-      var menuNode = this.refs.menu
-      itemNode.scrollIntoView()
-      // scrollIntoView(
-      //   findDOMNode(itemNode),
-      //   findDOMNode(menuNode),
-      //   { onlyScrollIfNeeded: true }
-      // )
-    }
+    // if (this.state.isOpen === true && this.state.highlightedIndex !== null) {
+    //   var itemNode = this.refs[`item-${this.state.highlightedIndex}`]
+    //   var menuNode = this.refs.menu
+    //   itemNode.scrollIntoView()
+    //   // scrollIntoView(
+    //   //   findDOMNode(itemNode),
+    //   //   findDOMNode(menuNode),
+    //   //   { onlyScrollIfNeeded: true }
+    //   // )
+    // }
   },
 
   handleKeyDown (event) {

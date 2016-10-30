@@ -47,11 +47,17 @@ def update(user_id, fields):
 COURSES_PER_PAGE = 20
 def _major_courses_for_user(user_id):
     user_meta = student.user_meta_by_id(user_id)
-    major_ids = [major['id'] for major in user_meta['majors']]
+    major_ids = [program['id'] for program in user_meta['programs']]
     query = CourseQuery(joins=(('JOIN', """ majors_required_courses mrc
-            ON mrc.major_id = ANY(%s)
+               ON mrc.program_id = ANY(%s)
                AND courses.subject = mrc.subject
-               AND courses.number = mrc.number""", major_ids),))
+               AND courses.number = mrc.number""", major_ids),),
+                        where_conditions=[("""NOT EXISTS (SELECT 1 FROM students_completed_courses scc
+                            JOIN courses c2 ON
+                                c2.id = scc.course_id
+                                AND c2.subject = courses.subject
+                                AND c2.number = courses.number
+                            WHERE scc.student_id = %s)""", user_id)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
 
@@ -60,7 +66,6 @@ def _major_courses_for_user(user_id):
         course['relevancy'] = 'major'
 
     return courses
-
 
 def _ge_courses(*args):
     query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) > 0',)])

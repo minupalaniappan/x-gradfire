@@ -8,3 +8,5 @@ from . import api
 from . import course
 from . import notifications
 from . import user
+from . import auth
+from . import onboard

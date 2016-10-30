@@ -4,12 +4,12 @@ from flask import Flask, abort, render_template, request, redirect, session, url
 from functools import wraps
 from .utils.course_utils import get_course_detail, course_metadata_for_term, subjectsWithPrequisitesForTerm
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
-from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token, ical_from_added_courses
+from .utils.student_utils import reset_password, verify_reset_code, send_reset_email, InvalidPasswordError, update_user, student_major_completion, resend_verification_email, set_user_is_verified, verification_code_for_user, add_user_google, verify_login, user_meta_by_id, handle_transcript, user_id_by_email, user_meta_by_id, user_is_admin, add_course_for_student, del_course_for_student, added_courses_for_student, update_session_token, verify_session, SignupError, get_all_users, InvalidTranscriptError, impacted_areas_for_course, ge_completion_by_area, major_completion_by_major_id, completed_courses_and_urls, user_progress_is_current, remove_session_token, ical_from_added_courses
 from .utils.discussion_utils import questions_and_answers_for_course, store_answer, store_question, add_vote, DuplicateSubmissionError, LimitOneError, UnverifiedUserError, deleteQuestion, deleteAnswer, questions_from_completed_courses
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils.prereq_utils import store_prereq_json
-from .utils import utils, discussion_utils
+from .utils import utils, discussion_utils, student_utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
@@ -573,11 +573,29 @@ def userUpdate(user_id):
         # Invalid field provided in request.form. Bad request!
         return abort(400)
 
+@app.route('/api/web/login', methods=['POST'])
+def google_login():
+    email = request.form['email']
+    id_token = request.form['id_token']
+
+    token_info = service.auth.get_token_info(id_token)
+    if service.auth.is_google_token_valid(token_info):
+        user_id = user_id_by_email(email)
+        resp = make_response(json.dumps({'success': 1}))
+        if not user_id:
+            user_id = student_utils.add_user_google(token_info)
+        return establish_user_session(user_id, resp, remember_me=True)
+
+
 @app.route('/api/autocomplete')
 def apiAutocomplete():
     query = request.args.get('q')
 
     return service.api.autocompleteCourse(query)
+
+@app.route('/api/programs')
+def apiPrograms():
+    return json.dumps(service.api.programs.getPrograms(), cls=utils.SchemaEncoder)
 
 @app.route('/api/course/<subject>/<number>/questions')
 def apiCourseQuestions(subject, number):
@@ -594,7 +612,6 @@ def api_course_note(subject, number):
 @app.route('/api/course/<subject>/<number>/note', methods=['POST'])
 @auth_required
 def api_course_note_update(subject, number):
-    print(request.form)
     note_json = request.form['note_json']
     note_plain = request.form['note_plain']
 
@@ -815,6 +832,30 @@ def user_advice():
 def user_saved_advice():
     return service.api.advice_saved_by_user(session['user_id'])
 
+@app.route('/onboard')
+@auth_required
+def onboard():
+    return render_template('pages/onboard.html', **template_context())
+
+@app.route('/onboard', methods=['POST'])
+@auth_required
+def onboard_process():
+    if request.form.get('transcript'):
+        # Student
+        transcript = request.form['transcript']
+        programs = request.form['programs']
+        try:
+            service.onboard.process_student_onboard(session['user_id'], transcript, programs)
+        except InvalidTranscriptError:
+            return redirect('/onboard?role=student&error=invalid_transcript')
+    elif request.form.get('instructor_id'):
+        # Instructor
+        service.onboard.process_instructor_onboard(session['user_id'], request.form['instructor_id'])
+    elif request.form.get('subjects'):
+        serivce.onboard.process_general_onboard(session['user_id'], request.form['subjects'])
+
+    return redirect('profile')
+
 @app.route('/transcript_upload', methods=['GET', 'POST'])
 @auth_required
 def transcript_upload():
@@ -827,7 +868,7 @@ def transcript_upload():
             handle_transcript(user_id, transcript)
         except InvalidTranscriptError:
             error = 'Error: no courses found in transcript.'
-            return render_template('transcript_upload.html', errors=[error], **template_context())
+            return render_template('pages/transcript_upload.html', errors=[error], **template_context())
             # TODO log me + transcript text
         return redirect(url_for('profile', ))
 
@@ -841,7 +882,7 @@ def profile():
 
     if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
-        return render_template('pages/student_profile.html', **context, **service.profile.context(context))
+        return render_template('pages/student_profile.html', **context)
     else:
         return render_template('pages/teacher_profile.html', **context, **service.uni_profile.context(context))
 

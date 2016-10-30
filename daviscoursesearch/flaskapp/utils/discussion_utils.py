@@ -20,7 +20,7 @@ class UnverifiedUserError(Exception):
 
 def discourseTeamUserId():
     cur = db_conn.cursor()
-    cur.execute("SELECT id FROM students WHERE email = 'team@ucdiscourse.com'")
+    cur.execute("SELECT id FROM users WHERE email = 'team@ucdiscourse.com'")
 
     return cur.fetchone()[0]
 
@@ -122,26 +122,26 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
 
     sortFields = SORT_FIELDS_BY_TYPE[sort]
     query = """select row_to_json(question_and_answers) as questions from
-        (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, students.name asker, students.role as role_desc,
+        (select q.*, coalesce(sum(vote), 0) votes,  (%s = ANY(array_agg(votes.user_id))) user_voted, users.name asker, users.role as role_desc,
         (%s = q.user_id) is_owner,
         (EXISTS (SELECT 1 FROM users_saved_questions saved WHERE saved.user_id = %s AND saved.question_id = q.id)) is_saved,
-        (select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+        (select coalesce(json_agg(ans), '[ ]') from (select a.*, users.name answerer, users.role, users.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
             array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
             coalesce(sum(vote), 0) votes,
             (a.user_id = %s) is_owner
             from course_answers a
-            join students on students.id = a.user_id
+            join users on users.id = a.user_id
             left join course_votes votes on votes.answer_id = a.id
-            left join students voters on voters.id = votes.user_id
+            left join users voters on voters.id = votes.user_id
             where a.question_id = q.id and NOT a.deleted
-            group by a.id, students.id
-            ORDER BY students.role = 'student', sum(vote)) as ans) as answers
+            group by a.id, users.id
+            ORDER BY users.role = 'student', sum(vote)) as ans) as answers
         from course_questions as q
         left join course_votes votes on votes.question_id = q.id
-        left join students on students.id = q.user_id
+        left join users on users.id = q.user_id
         WHERE {} AND NOT q.deleted
-        group by q.id, students.id
+        group by q.id, users.id
         ORDER BY {}) question_and_answers
         LIMIT {} OFFSET {};""".format(filter_sql, sortFields, limit, offset)
 
@@ -179,10 +179,10 @@ def transformQuestionRows(questions, userId):
     return list(questions)
 
 def answers_for_courses(courses, user_id):
-    q = """select coalesce(json_agg(ans), '[ ]') from (select a.*, students.name answerer, students.role, students.role as role_desc,
+    q = """select coalesce(json_agg(ans), '[ ]') from (select a.*, users.name answerer, users.role, users.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
                 array_remove(array_agg(CASE WHEN
-                    voters.role != 0'student' AND voters.id != a.user_id
+                    voters.role = 'instructor' AND voters.id != a.user_id
                     THEN voters.name
                     ELSE null END), null) endorsements,
                 coalesce(sum(vote), 0) votes,
@@ -191,14 +191,14 @@ def answers_for_courses(courses, user_id):
                 q.number number,
                 (a.user_id = %s) is_owner
             from course_answers a
-            join students on students.id = a.user_id
+            join users on users.id = a.user_id
             join course_votes votes on votes.answer_id = a.id
-            left join students voters on voters.id = votes.user_id
+            left join users voters on voters.id = votes.user_id
             left join course_questions q on q.id = a.question_id
             where (q.subject || ' ' || q.number) = ANY(%s)
                 AND NOT a.deleted
-            group by a.id, students.id, q.id
-            ORDER BY students.role = 'student', sum(vote)) as ans"""
+            group by a.id, users.id, q.id
+            ORDER BY users.role = 'student', sum(vote)) as ans"""
     cur = db_conn.cursor()
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
     cur.execute(q, (user_id, user_id, subjectNumberPairs))

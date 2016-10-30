@@ -12,6 +12,8 @@ import * as block from 'modules/block'
 import * as user_settings from 'user_settings'
 import * as update from 'modules/update'
 import * as cards from 'modules/cards'
+import * as onboard from 'modules/onboard'
+import {onSignIn, googleApiInit} from 'modules/init'
 
 var initByPage = {
   'profile': profile._init,
@@ -20,12 +22,14 @@ var initByPage = {
   'instructor': instructor._init,
   'signup': signup._init,
   'user_settings': user_settings._init,
+  'onboard': onboard._init
 };
 
 var start = function() {
     var active_page = document.body.dataset.page;
     initByPage[active_page]();
-  }
+}
+
 if(typeof $ != 'undefined') {
   $(document).ready(start);
 }

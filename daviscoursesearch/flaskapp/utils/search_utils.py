@@ -248,9 +248,10 @@ def add_major_requirements_to_search(course_query, user_id):
   course_query.fields += ('(mrc.is_hard_requirement = false) student_major_option', '(mrc.is_hard_requirement = true) student_major_hard_req', '(sgp.ge_area IS NOT NULL) student_unsatisfied_ge')
 
   course_query.joins += (
-    ('JOIN', """students ON students.id = %s""", user_id),
+    ('JOIN', """students ON students.user_id = %s""", user_id),
+    ('JOIN', """students_programs sp ON sp.user_id = students.user_id"""),
     ('LEFT JOIN', """majors_required_courses mrc ON
-      mrc.major_id =  ANY(students.major_ids) AND
+      mrc.program_id =  sp.program_id AND
       courses.subject = mrc.subject AND
       courses.number = mrc.number""",),
     ('LEFT JOIN', """students_ge_progress sgp ON sgp.student_id = %s

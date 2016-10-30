@@ -1,0 +1,24 @@
+from ..utils import student_utils, user
+from ..utils.db_utils import conn
+
+def process_student_onboard(user_id, transcript, program_ids):
+    student_utils.handle_transcript(user_id, transcript)
+    student_utils.add_student_meta(user_id, program_ids)
+    user.set_role(user_id, 'student')
+    # TODO handle programs.
+    # 1. db update students_programs table
+    # 2. insert programs
+    # 3. update user meta / other occurences to read program ids instead of major
+
+
+def process_instructor_onboard(user_id, instructor_id):
+    user.set_role(user_id, 'instructor')
+    cur = conn.cursor()
+    cur.execute("""INSERT INTO courses_instructors
+        (user_id, instructor_id)
+        VALUES (%s, %s)""", (user_id, instructor_id))
+
+def process_general_onboard(user_id, interested_subjects):
+    # TODO setup interested subjects in DB. Every campus affiliated member is welcome
+    # to sign up under this
+    pass

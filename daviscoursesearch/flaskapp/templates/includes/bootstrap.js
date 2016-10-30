@@ -1,0 +1,47 @@
+// Google settings
+window.__gcfg = {
+  lang: 'en-US',
+  parsetags: 'onload'
+};
+
+function redirectToOnboard() {
+    window.location = '/onboard'
+}
+
+function sendSignIn(email, id_token, callback) {
+  var formData = new FormData();
+  formData.append('email', email);
+  formData.append('id_token', id_token);
+
+  var xhr = new XMLHttpRequest();
+  xhr.addEventListener("load", callback);
+  xhr.open('POST', '/api/web/login');
+  xhr.send(formData);
+}
+
+function onSignIn(googleUser) {
+  var id_token = googleUser.getAuthResponse().id_token;
+  var profile = googleUser.getBasicProfile();
+  sendSignIn(profile.getEmail(), id_token, redirectToOnboard);
+};
+
+// platform.js?onload=googleApiInit
+function googleApiInit() {
+  var params = {
+      client_id: '1075641739653-20ki5bp29jhremd95dl13jhgf6lpimdj.apps.googleusercontent.com',
+      fetch_basic_profile: true,
+      hosted_domain: 'ucdavis.edu',
+      cookiepolicy: 'single_host_origin'
+  };
+  gapi.load('auth2', function() {
+    window.gapi_auth2 = gapi.auth2.init(params)
+    window.gapi_auth2.then(function() {
+
+      gapi.signin2.render('g-signin2', {
+        'scope': 'profile email',
+        'onsuccess': onSignIn,
+        'onfailure': console.log.bind(null, 'fail')
+      });
+    });
+  });
+}

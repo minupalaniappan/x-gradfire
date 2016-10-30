@@ -33,6 +33,11 @@
     }
   }
   </script>
+
+  <script>
+  {% include 'includes/bootstrap.js' %}
+  </script>
+  <script src="https://apis.google.com/js/platform.js?onload=googleApiInit" async defer></script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
     <section class = "sticky-footer">
@@ -63,7 +68,7 @@
                         <a href="/settings"><h3>Settings</h3></a>
                       </li>
                       <li>
-                        <a href="/logout"><h3>Log Out</h3></a>
+                        <a onclick="gapi_auth2.signOut" href="/logout"><h3>Log Out</h3></a>
                       </li>
                   </ul>
               {% else %}
@@ -90,13 +95,13 @@
                   <p class = "tab column-2 tabs left me-tab padding-1" data-name = "me">ME</p>
                 </div>
                 <div class = "mobileTrue">
-                  <select id = "profileTabChange" class = "dropdown width-10"> 
-                    <option value="major" selected="selected">Major Radar</option> 
-                    <option value="popular">HOT 50</option> 
-                    <option value="breadth">FRESH FINDS</option> 
-                    <option value="activity">ACTIVITY</option> 
-                    <option value="me">ME</option> 
-                  </select> 
+                  <select id = "profileTabChange" class = "dropdown width-10">
+                    <option value="major" selected="selected">Major Radar</option>
+                    <option value="popular">HOT 50</option>
+                    <option value="breadth">FRESH FINDS</option>
+                    <option value="activity">ACTIVITY</option>
+                    <option value="me">ME</option>
+                  </select>
                 </div>
               {% endif %}
             </div>
