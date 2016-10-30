@@ -51,11 +51,7 @@ function selectTabToDisplayMobile () {
 	});
 }
 
-export function _init() {
-	hideBlocks();
-	selectTabToDisplayMobile();
-	selectTabToDisplay();
-	initBlock();
+function studentMain () {
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
@@ -99,5 +95,25 @@ export function _init() {
 		type = {'random'}
 		courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
 	/>, document.getElementById('popular'));
+}
 
+function teacherMain () {
+
+}
+
+export function _init() {
+	hideBlocks();
+	selectTabToDisplayMobile();
+	selectTabToDisplay();
+	initBlock();
+	switch(window.USER_META['role']) {
+		case 'student':
+			studentMain(); 
+			break; 
+		case 'instructor':
+			teacherMain(); 
+			break;
+		default:
+			break;
+	}
 }
