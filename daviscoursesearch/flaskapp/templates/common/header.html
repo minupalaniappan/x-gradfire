@@ -99,6 +99,20 @@
                   </select> 
                 </div>
               {% endif %}
+              {% if user_meta['role'] == 'teacher' %}
+                <div class = "mobileFalse">
+                  <p class = "tab column-2 tabs left selected padding-1" data-name = "notes">NOTES</p>
+                  <p class = "tab column-2 tabs left padding-1" data-name = "questions">QUESTIONS FOR YOU</p>
+                  <p class = "tab column-2 tabs left padding-1" data-name = "teacher_me">ME</p>
+                </div>
+                <div class = "mobileTrue">
+                  <select id = "profileTabChange" class = "dropdown width-10"> 
+                    <option value="notes" selected="selected">Notes</option> 
+                    <option value="questions">Questions for you</option> 
+                    <option value="teacher_me">ME</option> 
+                  </select> 
+                </div>
+              {% endif %}
             </div>
           </section>
         {% endif %}
