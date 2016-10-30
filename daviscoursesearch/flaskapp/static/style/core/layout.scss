@@ -229,7 +229,7 @@ footer {
     }
 }
 
-@for $i from 1 through 10 {
+@for $i from 1 through 30 {
     .width-absolute-#{$i} {
         max-width: #{15 * $i}px;
     }
