@@ -146,24 +146,22 @@ export function delCourse(callback) {
       form_data.append('term_month', window.COURSE['term_month']);
       postFormData(endpoint, form_data, callback);
     }
-export function addQuestion(response, callback) {
+export function addQuestion(question, callback) {
       var form_data = new FormData();
-      var question = null;
       form_data.append('subject', window.COURSE['subject']);
       form_data.append('number', window.COURSE['number']);
       form_data.append('term_year', window.COURSE['term_year']);
       form_data.append('term_month', window.COURSE['term_month']);
-      form_data.append('question', response);
+      form_data.append('question', question);
       postFormData(API.addQuestion, form_data, callback);
     }
-export function addQuestionWithParams(response, subject, number, term_year, term_month, callback) {
+export function addQuestionWithParams(question, subject, number, term_year, term_month, callback) {
       var form_data = new FormData();
-      var question = null;
       form_data.append('subject', subject);
       form_data.append('number', number);
       form_data.append('term_year', term_year);
       form_data.append('term_month', term_month);
-      form_data.append('question', response);
+      form_data.append('question', question);
       postFormData(API.addQuestion, form_data, callback);
     }
 export function delQuestion(question_id) {
@@ -456,7 +454,11 @@ export var Question = React.createClass ({
                 <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
                 { delQuestionButton }
               </div>
-              <div className="column-12 paddingNoneVertical middle"><p className="large">{this.props.question}</p></div>
+              <div className="column-12 paddingNoneVertical middle">
+                <p className="large">{this.props.question.split("\n").map((item, index) => {
+                  return (index === 0) ? item : [<br/>, item]
+                })}</p>
+              </div>
             </div>
             <div className = "left middle">
               { voteQuestion }
@@ -934,10 +936,10 @@ export var ToggleBody = React.createClass({
       localParams: getUrlParameters(),
       sortParam: this.accessSortToggle(this.props.liveParams, 'add'),
     })
-  }, 
+  },
   getDefaultProps: function () {
     return ({
-      toggles: [], 
+      toggles: [],
       liveParams: getUrlParameters(),
     })
   },
@@ -948,8 +950,8 @@ export var ToggleBody = React.createClass({
   },
   accessSortToggle: function (paramList, func) {
     var that = this, objToReturn = paramList;
-    var tempParamList = paramList; 
-    var togglesToCheck = this.sortToggles(); 
+    var tempParamList = paramList;
+    var togglesToCheck = this.sortToggles();
     Object.keys(paramList).forEach((element) => {
       Object.keys(togglesToCheck).forEach((elementToCompare) => {
         if (togglesToCheck[elementToCompare] in paramList) {
@@ -962,9 +964,9 @@ export var ToggleBody = React.createClass({
           }
         }
       });
-    }); 
+    });
     return (objToReturn);
-  }, 
+  },
   sortToggles: function () {
     var togglesToReturn;
     this.props.toggles.forEach((toggle)=> {
@@ -973,7 +975,7 @@ export var ToggleBody = React.createClass({
       }
     });
     return (togglesToReturn);
-  },   
+  },
   determineCheck: function (value) {
     if (value && (parseInt(this.state.localParams[value]) === 1))
       return(true);
@@ -981,11 +983,11 @@ export var ToggleBody = React.createClass({
   },
   executeFilters: function () {
     var params = this.accessSortToggle(this.state.localParams, 'delete');
-    params[this.state.sortParam] = 1; 
+    params[this.state.sortParam] = 1;
     console.log(params);
     refreshWithNewParam(params);
     this.forceUpdate()
-  }, 
+  },
   toggleFilter: function (event) {
     var isChecked = event.props.toggle, params = this.state.localParams;
     if (params[isChecked]) {
@@ -1000,7 +1002,7 @@ export var ToggleBody = React.createClass({
   },
   toggleMobileOptions: function () {
 
-  }, 
+  },
   render: function () {
     var that = this;
     var components = this.props.toggles.map((section, index) => {
@@ -1008,7 +1010,7 @@ export var ToggleBody = React.createClass({
         <div key = {createReactRootIndex()}>
           <p className="tab heavy padding-1">{section['title']}</p>
           {(Object.keys(section['toggles']).length > 5) ? (<button className={"mobileTrue load"} onClick={
-            ()=>{  
+            ()=>{
               var toggle = document.getElementsByClassName('showhide');
               toggle = toggle[0];
               console.log(toggle.style.display);
@@ -1022,7 +1024,7 @@ export var ToggleBody = React.createClass({
           }>Show areas</button>) : (null)}
           <div className={(Object.keys(section['toggles']).length > 5) ? "showhide padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal"}>
             {
-            (section['type'] === 'radio') ? 
+            (section['type'] === 'radio') ?
                 (Object.keys(section['toggles']).map((key, innerIndex) => {
                   return (
                     <Toggle toggle={section['toggles'][key]}
@@ -1032,7 +1034,7 @@ export var ToggleBody = React.createClass({
                             key = {createReactRootIndex()}
                             type = {section['type']} />
                   );
-                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10" onChange={this.swapToggle} value={this.state.sortParam}> 
+                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10" onChange={this.swapToggle} value={this.state.sortParam}>
                           {Object.keys(section['toggles']).map((innerKey, innerIndex)=> {
                             return (<option key = {createReactRootIndex()} value={section['toggles'][innerKey]}>{innerKey}</option>);
                           })};
@@ -1053,18 +1055,18 @@ export var ToggleBody = React.createClass({
 export var Toggle = React.createClass({
   getDefaultProps: function () {
     return ({
-      toggle: null, 
-      isChecked: false, 
-      toggleFilter: () => {}, 
+      toggle: null,
+      isChecked: false,
+      toggleFilter: () => {},
       prettyToggle: null
     })
   },
   render: function () {
 
     var component = (<div className = "paddingNoneHorizontal" key = {createReactRootIndex()}>
-                            <input className={"column-1"} 
-                               type="checkbox" value={this.props.toggle} 
-                               defaultChecked = {this.props.isChecked} 
+                            <input className={"column-1"}
+                               type="checkbox" value={this.props.toggle}
+                               defaultChecked = {this.props.isChecked}
                                onChange={this.props.toggleFilter.bind(null, this)}/>
                             <p className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</p></div>);
     return (

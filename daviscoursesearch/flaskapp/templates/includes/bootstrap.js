@@ -4,6 +4,11 @@ window.__gcfg = {
   parsetags: 'onload'
 };
 
+function signOut(element) {
+  gapi.auth2.getAuthInstance().disconnect().then(function() {
+    window.location = '/';
+  });
+}
 function redirectToOnboard() {
     window.location = '/onboard'
 }
@@ -36,12 +41,11 @@ function googleApiInit() {
   gapi.load('auth2', function() {
     window.gapi_auth2 = gapi.auth2.init(params)
     window.gapi_auth2.then(function() {
-
-      gapi.signin2.render('g-signin2', {
-        'scope': 'profile email',
-        'onsuccess': onSignIn,
-        'onfailure': console.log.bind(null, 'fail')
-      });
+        gapi.signin2.render('g-signin2', {
+          'scope': 'profile email',
+          'onsuccess': onSignIn,
+          'onfailure': console.log.bind(null, 'fail')
+        });
     });
   });
 }

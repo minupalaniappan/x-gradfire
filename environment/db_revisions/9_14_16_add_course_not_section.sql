@@ -1,4 +1,4 @@
-ALTER TABLE students_added_courses ADD subject text, number text, title text, term_year int, term_month int;
+ALTER TABLE students_added_courses ADD subject text, ADD number text, ADD title text, ADD term_year int, ADD term_month int;
 UPDATE students_added_courses SET
     subject = (SELECT courses.subject FROM courses WHERE courses.id = students_added_courses.course_id),
     number = (SELECT courses.number FROM courses WHERE courses.id = students_added_courses.course_id),

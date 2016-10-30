@@ -450,10 +450,7 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
         subject.upper(),
         number.upper(),
         title=title,
-        mock_questions=request.args.get('mock_q', False),
         user_id=session.get('user_id'))
-    if not course_detail.get('questions'):
-        course_detail['questions'] = questions_and_answers_for_course(course_detail['subject'], course_detail['number'], session.get('user_id'))
 
     if not course_detail:
         return abort(404)
@@ -835,6 +832,9 @@ def user_saved_advice():
 @app.route('/onboard')
 @auth_required
 def onboard():
+    if service.onboard.is_user_onboarded(session['user_id']):
+        return redirect('profile')
+
     return render_template('pages/onboard.html', **template_context())
 
 @app.route('/onboard', methods=['POST'])
@@ -852,6 +852,7 @@ def onboard_process():
         # Instructor
         service.onboard.process_instructor_onboard(session['user_id'], request.form['instructor_id'])
     elif request.form.get('subjects'):
+        # Campus affiliated (general)
         serivce.onboard.process_general_onboard(session['user_id'], request.form['subjects'])
 
     return redirect('profile')

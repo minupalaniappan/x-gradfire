@@ -1,6 +1,11 @@
 from ..utils import student_utils, user
 from ..utils.db_utils import conn
 
+def is_user_onboarded(user_id):
+    cur = conn.cursor()
+    cur.execute("SELECT role IS NOT NULL FROM users WHERE id = %s", (user_id,))
+    return cur.fetchone()[0]
+
 def process_student_onboard(user_id, transcript, program_ids):
     student_utils.handle_transcript(user_id, transcript)
     student_utils.add_student_meta(user_id, program_ids)

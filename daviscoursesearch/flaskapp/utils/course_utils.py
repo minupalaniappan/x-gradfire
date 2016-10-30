@@ -652,55 +652,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
     course['subject'],
     course['number'],
     user_id=user_id)
-  if mock_questions:
-    course['questions'] = [
-      {'asker': 'Discourse',
-        'question': 'What advice do you have for students who want to take this class?',
-        'votable': False,
-        'votes': None,
-        'timestamp': datetime.now(),
-       'answers': [
-        {
-          'answerer': 'Andy',
-          'role': 'student',
-          'role_desc': 'Junior standing, computer science',
-          'answer': "Toto, I've a feeling we're not in Kansas any more.",
-          'votes': 5,
-          'timestamp': datetime.now(),
-          'endorsements': ['Sean Davis', 'Christopher Nitta']
-        },
-        {
-          'answerer': 'Minu',
-          'role': 'student',
-          'role_desc': 'Junior standing, computer science',
-          'answer': "Don't take this class if you want to live.",
-          'timestamp': datetime.now(),
-          'votes': 3
-        },
-        {
-          'answerer': 'Christopher Nitta',
-          'role': 'instructor',
-          'role_desc': 'Professor, Computer Science',
-          'answer': "Remember to take notes!",
-          'timestamp': datetime.now(),
-          'votes': 2
-        },
-        {
-          'answerer': 'Thao Pham',
-          'role': 'adviser',
-          'role_desc': 'Adviser, Computer Science',
-          'answer': "Students tell me that you don't need to go to class.",
-          'timestamp': datetime.now(),
-          'votes': 1
-        }
-        ]}]
-    question = course['questions'][0]
-    answers = question['answers']
-    question['answers'] = list(chain(*[answers for x in range(2)]))
-    course['questions'] = [question.copy() for x in range(10)]
-    for idx, question in enumerate(course['questions'][1:]):
-      question['votable'] = True
-      question['votes'] = 10 - idx
+
 
   latest_term_offered = latest_term_course_offered(subject, number, title)
   if (term_year, term_month) != latest_term_offered:

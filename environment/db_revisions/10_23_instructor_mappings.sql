@@ -51,7 +51,7 @@ SELECT id,
     password_reset_token,
     signup_time,
     role,
-    session_token_checksums FROM students;
+    session_token_checksums FROM students_dep;
 
 ALTER TABLE students RENAME TO students_dep;
 ALTER TABLE students_new RENAME TO students;
