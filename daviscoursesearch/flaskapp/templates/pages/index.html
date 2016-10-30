@@ -5,78 +5,44 @@
 {% import 'common/forms.html' as forms %}
 
 <div class = "index">
-    <div class = "column-12 padding-3">
-        <div class = "column-12 wrapper-8">
-            <div>
-                 <div class = "column-9">
-                    <p class="logo">gradfire</p>
+    <div class = "bg-white border">
+        <div class = "padding-3 wrapper-10">
+            <div class = "hidden">
+                 <div class = "float-left left">
+                    <a href = "/"><p class="logo">gradfire</p></a>
                  </div>
-                 <div id="g-signin2"></div>
+                 <div class = "float-right right"><div id="g-signin2" class="google-signin"></div></div>
             </div>
-            <div class = "column-12 wrapper-6">
-                <div class = "column-12 center">
-                    <h1>Discover new classes</h1>
-                    <p class = "large padding-1">Find new courses personalized for you</p>
+            <!--<form id="searchform" action="/search">
+                <div>
+                    <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" placeholder="e.g CMN 10 or Bobby Johnson">
+                    <span>
+                        <input type="submit" value="SEARCH">
+                    </span>
                 </div>
-            </div>
+            </form>-->
         </div>
-
-        <div class = "column-12">
-            <div class = "column-12 bg-blue padding-8">
-                <div class = "column-12 wrapper-10">
-                    <div class = "column-12 padding-3 center">
-                        <h1>It's simple.</h1>
-                    </div>
-                    <div class = "column-12">
-                        <div class = "column-5 foundation-form">
-                            <h2 class = "padding-1">Hard numbers</h2>
-                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
-                        </div>
-                        <div class = "column-5 foundation-form">
-                            <h2 class = "padding-1">Hard numbers</h2>
-                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
-                        </div>
-                        <div class = "column-5 foundation-form">
-                            <h2 class = "padding-1">Hard numbers</h2>
-                            <p class = "regular">Want to know what grades teachers are handing out? We've got grade data for every course.</p>
-                        </div>
-                    </div>
+    </div>
+    <div class = "wrapper-10 padding-8">
+        <div class = "hidden">
+            <div class = "float-left left">
+                <h1 class = "max-width-10 index-banner">Take <span class = "span-logo">classes</span> you enjoy and matter to your <span class = "span-logo">career.</span></h1>
+                <div class = "max-width-10 right padding-1">
+                    <p class = "regular" style = "color: #4D5865">Search thousands of classes popular in your major. Get the latest grade data to help you maximize your academic performance.</p>
+                </div>
+                <div class = "max-width-10 right padding-1">
+                    <div id="g-signin2-secondary" class="google-signin"></div>
                 </div>
             </div>
-        </div>
-        <!--<form id="searchform" action="/search">
-            <div>
-                <input tabindex="1" type="text" name="q" value="{{ request.args.get('q', '') }}" id="query_input" placeholder="e.g CMN 10 or Bobby Johnson">
-                <span>
-                    <input type="submit" value="SEARCH">
-                </span>
-            </div>
-        </form>-->
-
-        <div class = "column-12 bg-gray padding-7">
-            <div class = "wrapper-4">
-                <div class = "column-12">
-                    <p class = "large center padding-1">Join thousands of students today</p>
-                    <form action="/signup" method="POST" id="signup" class = "column-12 foundation-form">
-                        {% include 'common/errors.html' %}
-                        <div class = "column-12">
-                            <input class="foundation-form column-12" type="text" name="name" placeholder = "Your Name"/>
-                        </div>
-                        <div class = "column-12">
-                            <input class="foundation-form column-12" type="text" name="email" placeholder = "Email (example@school.edu)" />
-                        </div>
-                        <div class = "column-12">
-                            <input class="foundation-form column-12" type="password" name="password" placeholder = "Password (at least 8 characters"/>
-                        </div>
-                        <input type="hidden" name="userRole" value="student" id="userRole" />
-                        <div class = "column-12">
-                            {{ forms.role_select() }}
-                        </div>
-                        <div class = "column-12">
-                            <button type="submit" class = "load column-12 padding-1">Continue</button>
-                        </div>
-                    </form>
-                </div>
+            <div class = "float-right left padding-full-1">
+                <p class = "heavy tabs span-logo">DISCOVERY</p>
+                <p class = "max-width-10 padding-1 regular">Personalized course reccomendations based on your major and past history</p>
+                <p class = "heavy tabs span-logo">DATA</p>
+                <p class = "max-width-10 padding-1 regular">Grade and Instructor data for every course at your university</p>
+                <p class = "heavy tabs span-logo">DISCUSSION</p>
+                <p class = "max-width-10 padding-1 regular">Ask questions about courses and get detailed reviews about classroom experiences</p>
+                <p class = "heavy tabs span-logo">COLLAB</p>
+                <p class = "max-width-10 padding-1 regular">Collaborative professor notes to get the inside scoop on every class</p>
             </div>
         </div>
     </div>

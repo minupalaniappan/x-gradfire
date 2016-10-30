@@ -116,7 +116,7 @@ export var profNote = React.createClass({
             Courses.reviseInstructorNote(window.COURSE['subject'], window.COURSE['number'],
                 note_json,
                 note_plain,
-                alert.bind(null, 'Saved'))
+                ()=>{console.log("saved")})
         }
 
 		this.setState({
@@ -218,15 +218,21 @@ export var profNote = React.createClass({
 });
 
 export var profNoteToStudent = React.createClass({
-	getInitialState: function () {
+	getDefaultProps: function () {
 		return ({
-
+			subject: null, 
+			number: null
 		});
 	},
+	fetchNote: function () {
+		Courses.instructorNote(this.props.subject, this.props.number, (elem) => {
+			console.log(elem);
+		}); 
+	}, 
 	render: function () {
+		this.fetchNote();
 		return (
 			<div className = "profNoteToStudent">
-				<p>Fetch markdown for API here</p>
 			</div>
 		)
 	}
