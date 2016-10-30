@@ -332,6 +332,8 @@ export var Question = React.createClass ({
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
       isSaved: this.props.is_saved,
+      endorsements: this.props.endorsements, 
+      endorsementsShown: false
     })
 
   },
@@ -351,6 +353,14 @@ export var Question = React.createClass ({
         userVoted: true,
         votes: ++this.state.votes
       });
+
+      if(window.USER_META['role'] !== student) {
+        var newEndorsements = this.props.endorsements; 
+        newEndorsements = newEndorsements.concat(window.USER_META); 
+        this.setState({
+          endorsements: newEndorsements
+        })
+      }
 
       upvote(this.props.id, 'question');
     }
@@ -413,6 +423,12 @@ export var Question = React.createClass ({
 
     return (answersList);
   },
+  toggleEndorsements: function () {
+    var currentState = this.state.endorsementsShown;
+    this.setState({
+      endorsementsShown: !currentState
+    })
+  }, 
   render: function () {
     var question, owner;
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
@@ -444,6 +460,10 @@ export var Question = React.createClass ({
     //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
     voteQuestion = (<div className={"column-12"}><div onClick={this.voteQuestion} className={"inline middle"}><i className={(this.state.userVoted) ? "fa fa-heart fa-1x voted" : "fa fa-heart fa-1x unvoted"}></i></div><p className="metric inline top margin-side-2">{this.state.votes} VOTES</p></div>);
 
+    var endorsements = this.state.endorsements.map((element, index) => {
+      return (<div key = {createReactRootIndex()} className={"inline left margin-side-2"}><p className = {"regular"}>{element['name']}</p></div>)
+    });
+
     if (!this.state.isDeleted)
       question = (
         <div className="column-12 question-col border padding-2 marginNone paddingNoneVertical">
@@ -460,6 +480,10 @@ export var Question = React.createClass ({
             </div>
             <div className = "left middle">
               { voteQuestion }
+            </div>
+            <div className = "left">
+              <div className = {"margin-side-2 padding-1"} onClick={this.toggleEndorsements}><p className={"small small-link"}>{(this.state.endorsementsShown) ? 'Hide endorsements' : 'View endorsements'}</p></div>
+              <div style={(this.state.endorsementsShown) ? {display: 'block'} : {display: 'none'}}>{ endorsements }</div>
             </div>
           </div>
           {(this.state.userAnswered || this.props.is_owner) ?
@@ -593,6 +617,12 @@ export var PaginatedQuestions = React.createClass({
                                                         deleteQuestion={this.delete}
                                                         hideSave = {this.props.hideSave}
                                                         showBadges = {this.props.showBadges}
+                                                        endorsements = {[{name: 'sean davis', url: "/"},
+                                                        {name: 'chris nitta', url: "/"},
+                                                        {name: 'hilary clinton', url: "/"},
+                                                        {name: 'bumble bee', url: "/"},
+                                                        {name: 'sean cory', url: "/"}
+                                                        ]}
                           />}
                           columns = {1}
                           column_size = {12}

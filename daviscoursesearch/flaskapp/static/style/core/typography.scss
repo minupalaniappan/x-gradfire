@@ -108,6 +108,12 @@ p, a, li {
         font-weight: 600; 
         font-size: 14px; 
     }
+    &.small-link {
+        color: $primary
+    }
+    &.small-link:hover {
+        cursor: pointer;
+    }
 }
 
 .type:hover {
