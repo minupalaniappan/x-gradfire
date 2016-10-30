@@ -3,7 +3,11 @@ import { GenericBlock } from 'block'
 import * as cards from 'cards'
 
 export var _init = function() {
-	var binaryToggles = {Grades: 'grades', Completed: 'pslz_no_cc'};
+	var binaryToggles; 
+	if (window.USER_META['role'] === 'student')
+		binaryToggles = {Grades: 'grades', Completed: 'pslz_no_cc'};
+	else 
+		binaryToggles = {Grades: 'grades'};
 	var sortToggles = {Forum: 'size', Grades: 'avg_grade', Seats: 'seats_avail', Code: 'number'}
 	var courseToggles = [
 		{title: 'SORT', toggles: sortToggles, type: 'dropdown'},

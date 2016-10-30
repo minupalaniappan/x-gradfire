@@ -6,7 +6,10 @@ import { Questions, Advice, Courses } from 'api'
 
 function initBlock () {
   var blocks = Array.from(document.getElementsByClassName('carousel'));
-  blocks[1].style.display = 'block';
+  if (window.USER_META['role'] === 'student')
+    blocks[1].style.display = 'block';
+  else
+    blocks[0].style.display = 'block';
 }
 
 function hideBlocks () {
@@ -38,13 +41,33 @@ var sectionModalParameters = {};
       dupe: 'You already asked this question.'
     };
 
+function studentMain () {
+  ReactDOM.render(<common.QAStream type = {'question'}
+                                 key={common.createReactRootIndex()}
+                                 subject = {window.COURSE['subject']}
+                                 column_size = {12}
+                                 number = {window.COURSE['number']}
+                                 title = {window.COURSE['title']}/>,
+  document.getElementById("course-questions"));
+  ReactDOM.render(<common.QAStream type = {'advice'} key={common.createReactRootIndex()}
+                                 subject = {window.COURSE['subject']}
+                                 column_size = {12}
+                                 number = {window.COURSE['number']}
+                                 title = {window.COURSE['title']}/>,
+  document.getElementById("course-advice"));
+  ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
+  document.getElementById('course-add-delete-container'));
+  Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
+      ReactDOM.render(<profnote.profNoteToStudent subject={window.COURSE['subject']} number = {window.COURSE['number']} />, document.getElementById('course-prof-note'));
+  });
 
-export var _init = function() {
-  hideBlocks();
-  selectTabToDisplay();
-  initBlock();
-  var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
-  var instructor = instructors[0];
+  Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
+      ReactDOM.render(<profnote.profNoteToStudent subject={window.COURSE['subject']} number = {window.COURSE['number']} />, document.getElementById('course-prof-note'));
+  });
+
+}
+
+function teacherMain () {
   ReactDOM.render(<common.QAStream type = {'question'}
                                  key={common.createReactRootIndex()}
                                  subject = {window.COURSE['subject']}
@@ -62,12 +85,28 @@ export var _init = function() {
   document.getElementById('course-add-delete-container'));
 
   Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
-    if (window.USER_META['role'] === 'student')
         ReactDOM.render(<profnote.profNote note={note} />, document.getElementById('course-prof-note'));
-      else
-        ReactDOM.render(<profnote.profNoteToStudent note={note} />, document.getElementById('course-prof-note'));
-  })
+  });
 
+}
+
+export var _init = function() {
+  hideBlocks();
+  selectTabToDisplay();
+  initBlock();
+  var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
+  var instructor = instructors[0];
+
+  switch (window.USER_META['role']) {
+    case 'student': 
+      studentMain();
+      break;
+    case 'instructor':
+      teacherMain();
+      break;
+    default: 
+      break;
+  }
 
   if (window.COURSE['grades'].length && window.USER_META) {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];

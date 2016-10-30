@@ -119,22 +119,22 @@
         {% if page == "course" %}
           <section class="padding-1 bg-blue center">
             <div class="wrapper-12 column-12 left">
-              {% if user_meta['role'] == 'student' %}
                 <div>
                   <p class = "tab heavy padding-1" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
                   <div class = "inline paddingNoneVertical paddingNoneHorizontal" style = "vertical-align: middle">
                     <div id = "course-add-delete-container" class = "width-3" style = "min-width: 150px"></div>
                   </div>
-                  <p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-advice">Reviews</p>
-                  <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-questions">Questions</p>
-                  <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-prof-note">Notes</p>
+                  {% if user_meta['role'] == 'student' %}
+                    <p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-advice">Reviews</p>
+                    <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-questions">Questions</p>
+                    <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-prof-note">Notes</p>
+                  {% endif %}
+                  {% if user_meta['role'] == 'instructor' %}
+                    <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-advice">Reviews</p>
+                    <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-questions">Questions</p>
+                    <p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-prof-note">Notes</p>
+                  {% endif %}
                 </div>
-              {% endif %}
-              {% if user_meta['role'] != 'student' %}
-                <p class = "tab column-1 tabs left selected padding-1" data-name = "course-prof-note">Notes</p>
-                <p class = "tab column-1 tabs left padding-1" data-name = "course-advice">Reviews</p>
-                <p class = "tab column-1 tabs left padding-1" data-name = "course-questions">Questions</p>
-              {% endif %}
             </div>
           </section>
         {% endif %}

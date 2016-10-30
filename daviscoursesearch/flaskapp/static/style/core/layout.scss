@@ -176,6 +176,10 @@ footer {
     background-color: $nav-bottom;
 }
 
+.bg-white {
+    background-color: white;
+}
+
 .bg-gray {
     border-top: 1px solid $ultra-light-gray;
     background-color: $ultra-light-gray;
@@ -223,4 +227,23 @@ footer {
             max-width: #{20 * $i}px;
         }
     }
+}
+
+@for $i from 1 through 10 {
+    .width-absolute-#{$i} {
+        max-width: #{15 * $i}px;
+    }
+} 
+
+.hidden {
+    overflow: hidden;
+}
+
+.float-left {
+    width: 45%;
+    float: left;
+}
+.float-right {
+    width: 45%;
+    float: right;
 }
