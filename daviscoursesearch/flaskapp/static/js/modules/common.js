@@ -311,7 +311,7 @@ export var AutocompleteSearch = React.createClass({
               </div>
             )}
           />
-          <i className="fa fa-search right width-1" style = {{position: "relative", top: 2, right: 10}}></i>
+          <i className="fa fa-search right width-1 middle"></i>
         </div>);
 
     return (
