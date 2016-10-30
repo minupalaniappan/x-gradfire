@@ -17,6 +17,10 @@ a {
     font-family: $logo-font;
 }
 
+.span-logo {
+    color: $logo;
+}
+
 @mixin logo($size) {
     @extend %logo;
     color: $logo;
@@ -27,6 +31,13 @@ a {
 
 .logo {
     @include logo(25px);
+}
+
+.index-banner {
+    font-size: 39px; 
+    color: $logo-alt;
+    text-align: right;
+    line-height: 1.3em;
 }
 
 @mixin dropDown($size) {
