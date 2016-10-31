@@ -338,7 +338,7 @@ def user_meta_by_id(user_id):
   user_meta = cur.fetchone()
 
   if user_meta:
-    user_meta = row._asdict()
+    user_meta = user_meta._asdict()
 
     if user_meta['role'] == 'student':
       student_meta = student_meta_by_user_id(user_id)
