@@ -65,8 +65,6 @@ def url_for_section(section):
   if section['subject'] == 'PHE' and section['number'] == '001':
     title = section['title_url_component']
   return url_for('course',
-    term_year=section['term_year'],
-    term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
     subject=section['subject'],
     number=section['number'],
     title=title)
