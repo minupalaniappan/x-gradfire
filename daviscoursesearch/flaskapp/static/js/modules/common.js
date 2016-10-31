@@ -328,7 +328,7 @@ export var AutocompleteSearch = React.createClass({
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({
-      isDeleted: this.props.deleted,
+      isDeleted: false,
       votes: this.props.votes,
       userAnswered: this.props.userAnswered,
       userVoted: this.props.user_voted,
@@ -342,9 +342,10 @@ export var Question = React.createClass ({
   getDefaultProps: function () {
     return ({
       deleteQuestion: (question) => {
+        delQuestion(question.props.id);
         question.setState({
           isDeleted: true
-        }, delQuestion(question.props.id));
+        });
       },
       hideSave: false
     })
@@ -410,13 +411,9 @@ export var Question = React.createClass ({
     }
 
   },
-  saveAnswer: function () {
-
-  },
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {
-      console.log(answers);
       answer.deleteAnswer = this.deleteAnswer;
       answer.saveAnswer = this.saveAnswer;
       answer.voteAnswer = this.voteAnswer;
@@ -453,7 +450,7 @@ export var Question = React.createClass ({
       //owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
-      delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteQuestion.bind(null, this)}>Delete</button></div>);
+      delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteQuestion}>Delete</button></div>);
     //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
     voteQuestion = (<div className={"column-12"}><div onClick={this.voteQuestion} className={"inline middle"}><i className={(this.state.userVoted) ? "fa fa-heart fa-1x voted" : "fa fa-heart fa-1x unvoted"}></i></div><p className="metric inline top margin-side-2">{this.state.votes} VOTES</p></div>);
 
@@ -636,7 +633,6 @@ export var PaginatedQuestions = React.createClass({
                           preloadedElement = {<Question className = {"column-12 padding-none"}
                                                         key={createReactRootIndex()} {...question}
                                                         hasSkip={false}
-                                                        deleteQuestion={this.delete}
                                                         hideSave = {this.props.hideSave}
                                                         showBadges = {this.props.showBadges}
                           />}
@@ -682,8 +678,6 @@ export var PaginatedAdvice = React.createClass({
                         // (2) sort type (one of 'recent', 'votes', 'answers')
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
-  },
-  delete: function () {
   },
   getInitialState: function () {
     return ({
@@ -805,28 +799,42 @@ export var PaginatedCourse = React.createClass({
 });
 
 export var Advice = React.createClass({
+  getInitialState: function () {
+    return ({
+      isDeleted: false
+    });
+  }, 
   getDefaultProps: function () {
     return ({
       advice: null,
       subject: null,
       number: null,
       title: null,
-      deleteAdvice: (advice) => {
-        advice.setState({
+      deleteAdvice: () => {
+        delAdvice(this.props.id);
+        this.setState({
           isDeleted: true
-        }/*delQuestion(question.props.id)*/);
-      }
+        });
+      },
+      hideSave: false
     })
   },
   render: function () {
-    return (
-      <div className="column-12 question-col border margin-1">
+    var deleteAdvice, advice;
+    if (this.props.is_owner)
+      deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAdvice}>Delete</button></div>);
+    if (!this.state.isDeleted) {
+      advice = (<div className="column-12 question-col border margin-1">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
-            <p className="small">{this.props.title}</p>
+            <p className="small">{this.props.title}</p><span className="dot"></span>
+            { deleteAdvice }
           </div>
           <div className="column-12"><p className="large">{lineBreaksFromNewlines(this.props.advice)}</p></div>
-      </div>
+      </div>);
+    }
+    return (
+      <div>{advice}</div>
     );
   }
 });
