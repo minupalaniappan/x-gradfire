@@ -270,3 +270,16 @@ input[type="checkbox"]:checked:before {
 		color: $super-light-gray;
 	}
 }
+
+.warning {
+	background-color: white; 
+	border: 1px solid $ultra-light-gray; 
+	border-radius: 3px;
+	p,a {
+		color: $logo;
+	}
+	span {
+		float: right;
+	}
+}
+

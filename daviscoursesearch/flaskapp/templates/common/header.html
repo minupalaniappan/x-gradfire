@@ -106,13 +106,13 @@
               {% endif %}
               {% if user_meta['role'] == 'instructor' %}
                 <div class = "mobileFalse">
-                  <p class = "tab column-2 tabs left selected padding-1" data-name = "notes">NOTES</p>
+                  <!--<p class = "tab column-2 tabs left selected padding-1" data-name = "notes">NOTES</p>-->
                   <p class = "tab column-2 tabs left padding-1" data-name = "questions">QUESTIONS FOR YOU</p>
                   <p class = "tab column-2 tabs left padding-1" data-name = "teacher_me">ME</p>
                 </div>
                 <div class = "mobileTrue">
                   <select id = "profileTabChange" class = "dropdown width-10"> 
-                    <option value="notes" selected="selected">Notes</option> 
+                    <!--<option value="notes" selected="selected">Notes</option>-->
                     <option value="questions">Questions for you</option> 
                     <option value="teacher_me">ME</option> 
                   </select> 
@@ -132,12 +132,12 @@
                   {% if user_meta['role'] == 'student' %}
                     <p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-advice">Reviews</p>
                     <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-questions">Questions</p>
-                    <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-prof-note">Notes</p>
+                    <!--<p class = "tab margin-side-4 tabs left padding-1" data-name = "course-prof-note">Notes</p>-->
                   {% endif %}
                   {% if user_meta['role'] == 'instructor' %}
                     <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-advice">Reviews</p>
                     <p class = "tab margin-side-4 tabs left padding-1" data-name = "course-questions">Questions</p>
-                    <p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-prof-note">Notes</p>
+                    <!--<p class = "tab margin-side-4 tabs left selected padding-1" data-name = "course-prof-note">Notes</p>-->
                   {% endif %}
                 </div>
             </div>

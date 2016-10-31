@@ -2,6 +2,18 @@ html, body {
   height: 100%;
 }
 
+#page_onboard {
+    #search-box {
+        display: none;
+    }
+    #user_actions {
+        display: none;
+    }
+    header {
+        padding: 20px 0px;
+    }
+}
+
 .mobileTrue {
     display: none;
 }

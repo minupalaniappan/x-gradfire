@@ -261,7 +261,7 @@ export var SaveCourse = React.createClass({
     if (!this.state.mode)
       currentMode = (<button className = "load" onClick={this.addCourse}>Follow</button>);
     else
-      currentMode = (<button className = "loadAlternate" onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
+      currentMode = (<button className = "loadAlternate" style = {{border: '2px solid #769aff'}} onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
     return (<div>{currentMode}</div>);
   }
 });
@@ -336,8 +336,6 @@ export var Question = React.createClass ({
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
       isSaved: this.props.is_saved,
-      endorsements: this.props.endorsements,
-      endorsementsShown: false
     })
 
   },
@@ -418,6 +416,7 @@ export var Question = React.createClass ({
   buildAnswerSlug: function (answers) {
     var answersList = [];
     answers.forEach(answer => {
+      console.log(answers);
       answer.deleteAnswer = this.deleteAnswer;
       answer.saveAnswer = this.saveAnswer;
       answer.voteAnswer = this.voteAnswer;
@@ -426,12 +425,6 @@ export var Question = React.createClass ({
     });
 
     return (answersList);
-  },
-  toggleEndorsements: function () {
-    var currentState = this.state.endorsementsShown;
-    this.setState({
-      endorsementsShown: !currentState
-    })
   },
   render: function () {
     var question, owner;
@@ -464,10 +457,6 @@ export var Question = React.createClass ({
     //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
     voteQuestion = (<div className={"column-12"}><div onClick={this.voteQuestion} className={"inline middle"}><i className={(this.state.userVoted) ? "fa fa-heart fa-1x voted" : "fa fa-heart fa-1x unvoted"}></i></div><p className="metric inline top margin-side-2">{this.state.votes} VOTES</p></div>);
 
-    var endorsements = this.state.endorsements.map((element, index) => {
-      return (<div key = {createReactRootIndex()} className={"inline left margin-side-2"}><p className = {"regular"}>{element['name']}</p></div>)
-    });
-
     if (!this.state.isDeleted)
       question = (
         <div className="column-12 question-col border padding-2 marginNone paddingNoneVertical">
@@ -487,10 +476,6 @@ export var Question = React.createClass ({
             <div className = "left middle">
               { voteQuestion }
             </div>
-            <div className = "left">
-              <div className = {"margin-side-2 padding-1"} onClick={this.toggleEndorsements}><p className={"small small-link"}>{(this.state.endorsementsShown) ? 'Hide endorsements' : 'View endorsements'}</p></div>
-              <div style={(this.state.endorsementsShown) ? {display: 'block'} : {display: 'none'}}>{ endorsements }</div>
-            </div>
           </div>
           {(this.state.userAnswered || this.props.is_owner) ?
           (<Response isAnchor={false} className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
@@ -506,6 +491,18 @@ export var Question = React.createClass ({
 });
 
 export var Answer = React.createClass({
+  getInitialState: function () {
+    return ({
+      endorsements: this.props.endorsements, 
+      endorsementsShown: false
+    })
+  },
+  toggleEndorsements: function () {
+    var currentState = this.state.endorsementsShown;
+    this.setState({
+      endorsementsShown: !currentState
+    });
+  }, 
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
@@ -513,6 +510,11 @@ export var Answer = React.createClass({
     if (!(this.props.is_owner)) {
       voteAnswer = (<div><span className="dot"></span><a className = {"small link"} onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</a></div>);
     }
+
+    var endorsements = this.state.endorsements.map((element, index) => {
+      return (<div key = {createReactRootIndex()} className={"inline left margin-side-2"}><p className = {"regular"}>{element['name']}</p></div>)
+    });
+
     return (
         <li className="column-12 paddingNoneVertical">
             <div>
@@ -523,6 +525,10 @@ export var Answer = React.createClass({
                 <span className="dot"></span><p className="small">{this.props.votes} Votes</p>
                 { voteAnswer }
                 { deleteAnswer }
+            </div>
+            <div className = "left">
+              <div className = {"margin-side-2 padding-1"} onClick={this.toggleEndorsements}><p className={"small small-link"}>{(this.state.endorsementsShown) ? 'Hide endorsements' : 'View endorsements'}</p></div>
+              {(this.state.endorsements.length) ? <div style={(this.state.endorsementsShown) ? {display: 'block'} : {display: 'none'}}>{ endorsements }</div> : null}
             </div>
         </li>
     )
@@ -595,7 +601,8 @@ export var PaginatedQuestions = React.createClass({
   getInitialState: function () {
     return ({
       filter: 'all',
-      sort: 'recent'
+      sort: 'recent', 
+      hasData: true
     });
   },
   changeFilter: function (event) {
@@ -608,6 +615,15 @@ export var PaginatedQuestions = React.createClass({
       sort: event.target.getAttribute("value")
     });
   },
+  determineData: function () {
+    this.props.questionApiFunc(1, this.state.sort, params, (questions) => {
+      if (!questions.length) {
+        this.setState({
+          hasData: false
+        });
+      }
+    });
+  }, 
   fetchQuestionsWithCallback: function(page, callback) {
     var params = {
       subject: this.props.subject,
@@ -623,12 +639,6 @@ export var PaginatedQuestions = React.createClass({
                                                         deleteQuestion={this.delete}
                                                         hideSave = {this.props.hideSave}
                                                         showBadges = {this.props.showBadges}
-                                                        endorsements = {[{name: 'sean davis', url: "/"},
-                                                        {name: 'chris nitta', url: "/"},
-                                                        {name: 'hilary clinton', url: "/"},
-                                                        {name: 'bumble bee', url: "/"},
-                                                        {name: 'sean cory', url: "/"}
-                                                        ]}
                           />}
                           columns = {1}
                           column_size = {12}
@@ -653,8 +663,12 @@ export var PaginatedQuestions = React.createClass({
   },
   render: function () {
     var questions = this.renderQuestions();
+    var emptyText; 
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">ASK A QUESTION</p></div>);
     return (
       <div className="padding-none">
+          { emptyText }
           { questions }
       </div>
     )
@@ -670,6 +684,20 @@ export var PaginatedAdvice = React.createClass({
                         // See fetchQuestionsWithCallback for the calling code
   },
   delete: function () {
+  },
+  getInitialState: function () {
+    return ({
+      hasData: true
+    })
+  }, 
+  determineData: function () {
+    this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', 1, (advice) => {
+      if (!advice.length) {
+        this.setState({
+          hasData: false
+        })
+      }
+    });
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
@@ -699,9 +727,14 @@ export var PaginatedAdvice = React.createClass({
     return (components);
   },
   render: function () {
+    this.determineData();
     var advice = this.renderAdvice();
+    var emptyText;
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">REVIEW THIS COURSE</p></div>);
     return (
       <div>
+        { emptyText }
         { advice }
       </div>
     )
@@ -716,6 +749,20 @@ export var PaginatedCourse = React.createClass({
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
   },
+  getInitialState: function () {
+    return ({
+      hasData: true
+    })
+  },
+  determineData: function () {
+    this.props.courseApiFunc(1, (courses) => {
+      if (!courses.length) {
+        this.setState({
+          hasData: false
+        })
+      }
+    });
+  }, 
   fetchCourseWithCallback: function(page, callback) {
     this.props.courseApiFunc(page, (courses) => {
       var components = courses.map((course) => {
@@ -743,9 +790,14 @@ export var PaginatedCourse = React.createClass({
     return (components);
   },
   render: function () {
+    this.determineData();
     var courses = this.renderCourse();
+    var emptyText;
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">FIND COURSES</p></div>);
     return (
       <div>
+        { emptyText }
         { courses }
       </div>
     )
@@ -768,7 +820,7 @@ export var Advice = React.createClass({
   },
   render: function () {
     return (
-      <div className="column-12 question-col border marginNone">
+      <div className="column-12 question-col border margin-1">
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p>
@@ -930,16 +982,21 @@ export var CourseStream = React.createClass({
     }
     else {
         this.props.functionAPI((elements) => {
-            var convertedObjects = elements.map((element, index) => {
-              return (
-                <cards.Template key={createReactRootIndex()}
-                    {...element}
-                    columns = {1}
-                    column_size = {this.props.column_size}
-                    className = "column-12"
-                />
-              )
-            });
+            var convertedObjects;
+            if (elements.length) {
+              convertedObjects = elements.map((element, index) => {
+                return (
+                  <cards.Template key={createReactRootIndex()}
+                      {...element}
+                      columns = {1}
+                      column_size = {this.props.column_size}
+                      className = "column-12"
+                  />
+                )
+              });
+            } else {
+              convertedObjects = (<div className={"center"}><p className={"heavy gray padding-1"}>GO FOLLOW COURSES</p></div>)
+            }
             var newObject = (<div className="column-12 card-col">
                               <div className="column-12 paddingNoneVertical">
                                 <h2>{this.props.header}</h2>
@@ -1047,7 +1104,6 @@ export var ToggleBody = React.createClass({
             ()=>{
               var toggle = document.getElementsByClassName('showhide');
               toggle = toggle[0];
-              console.log(toggle.style.display);
               if (!toggle.style.display){
                 toggle.style.display='block';
               }
@@ -1106,6 +1162,32 @@ export var Toggle = React.createClass({
     return (
       <div>
         { component }
+      </div>
+    )
+  }
+});
+
+export var Warning = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      message: null,
+      link: null
+    })
+  },
+  getInitialState: function () {
+    return ({
+      closed: false
+    });
+  },
+  removeWarning: function () {
+    this.setState({
+      closed: true
+    });
+  }, 
+  render: function () {
+    return (
+      <div className={"width-10 padding-full-1 carousel wrapper-12 margin-3 warning"} style = {(this.state.closed) ? {display: 'none'} : {display: 'block'}}>
+        <p className={"link"}><a href = {this.props.link}>{this.props.message}</a><span onClick={this.removeWarning}><i className="fa fa-times" aria-hidden="true"></i></span></p>
       </div>
     )
   }

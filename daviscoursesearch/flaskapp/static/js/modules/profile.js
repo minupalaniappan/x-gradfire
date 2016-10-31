@@ -66,10 +66,19 @@ function studentMain () {
 		column_size = {12}
 		questionApiFunc={Questions.relevantAnswers}
 		/>
+
+	const transcript_warning = (<common.Warning 
+									message = {'Your transcript is out of date, please update it!'}
+									link = {'/settings'}
+								/>);
+
 	const contentContainer = (<div className="column-10">{answersForMe}</div>);
 	//const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications} className={"mobileTrue"}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	//ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
+
+	if (window.USER_META['transcript_needs_update'])
+		ReactDOM.render(transcript_warning, document.getElementById('transcript_warning'));
 
 	ReactDOM.render(<common.CourseStream
 		functionAPI = {Courses.savedCourses}

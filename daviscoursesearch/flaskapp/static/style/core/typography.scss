@@ -127,8 +127,16 @@ p, a, li {
     }
 }
 
+.gray {
+    color: $super-light-gray;
+}
+
 .type:hover {
     cursor: text;
+}
+
+.hover:hover {
+    cursor: pointer;
 }
 
 

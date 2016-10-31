@@ -102,23 +102,6 @@
 @media (max-width: 900px) {
     @for $i from 1 through 12 {
         .column-#{$i} {
-            float: none; 
-            display: inline-block;
-            vertical-align: top;
-            max-width: #{600 / 12 * $i}px;
-        }
-        .wrapper-#{$i} {
-            text-align: center;
-           div[class^="column-"] {
-                text-align: left;
-            }
-        }
-    }
-}
-
-@media (max-width: 700px) {
-    @for $i from 1 through 12 {
-        .column-#{$i} {
             max-width: none;
         }
     }

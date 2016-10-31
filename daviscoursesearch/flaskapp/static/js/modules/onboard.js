@@ -3,13 +3,15 @@ import Autocomplete from 'autocomplete';
 
 const InstructorVerification = React.createClass({
     render: function() {
-        return (<div>Help us identify you
-                <ul>
-                    <li>See your teaching history</li>
-                    <li>Contribute to your classes' instructor notes and help students prepare</li>
-                    <li>Read and answer questions about your classes</li>
-                    <li>Endorse student answers</li>
-                </ul>
+        return (<div className="padding-2">
+                <h3 className="padding-1">Help us identify you</h3>
+                  <div className="padding-1">
+                      <p className="regular padding-1">See your teaching history</p>
+                      <p className="regular padding-1">Contribute to your classes' instructor notes and help students prepare</p>
+                      <p className="regular padding-1">Read and answer questions about your classes</p>
+                      <p className="regular padding-1">Endorse student answers</p>
+                  </div>
+                  <div className = "load margin-2 padding-full-1 center"><p className = "regular" style = {{color: 'white'}}>Currently still in development</p></div>
                 </div>
                 // Autocomplete
                 );
@@ -166,29 +168,31 @@ const DegreeTrackSelect = React.createClass({
 const TranscriptUpload = React.createClass({
     render: function() {
         return (<div id="transcript-upload" >
-            <div>
-            What are you studying?
-            <ProgramSelect />
+            <div className="padding-2 center">
+            <h3 className="regular padding-1 left">What are you studying?</h3>
+              <ProgramSelect />
             </div>
             <div>
-              <p>Upload your transcript</p>
-              <div>
-                <h3>1. <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis</a></h3>
+              <h3 className="regular padding-1 left">Provide your university transcript</h3>
+              <div className="padding-1">
+                <p className="regular">1. <a target="_blank" className="link" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis</a></p>
               </div>
-              <div>
-                <h3>2. Login, and copy the whole page.</h3>
+              <div className="padding-1">
+                <p className="regular">2. Login, and copy the whole page.</p>
               </div>
-              <div>
-                <h3>3. Paste your transcript into the input box below.</h3>
+              <div className="padding-1">
+                <p className="regular">3. Paste your transcript into the input box below.</p>
               </div>
             </div>
             <div className = "upload_privacy"></div>
-          <div>
+          <div className="padding-1 center">
               <textarea id = "transcript_upload"
                         name="transcript"
                         defaultValue="Paste transcript here"
+                        className = "width-10 padding-full-1"
+                        style = {{border: 'none', color: '#AAADAD', border: '1px solid #F5F5F5', fontSize: '18px'}}
                         onClick={() => {this.focus();this.select();}} />
-              <input type="submit" value = "Finish"/>
+              <input className = "load margin-2 padding-full-1" type="submit" value = "Finish"/>
           </div>
         </div>);
     }
@@ -198,9 +202,34 @@ const UserRoleChoices = React.createClass({
     propTypes: {
         userRoles: React.PropTypes.arrayOf(React.PropTypes.object)
     },
+    getInitialState: function () {
+      return ({
+        selected: 'student'
+      })
+    },
+    setRole: function (role) {
+      var tempRole = role;
+      this.setState({
+        selected: tempRole
+      });
+
+      switch(role) {
+        case 'student':
+          showTranscriptUpload();
+          break;
+        case 'instructor':
+          showInstructorVerification();
+          break;
+        default: 
+          break;
+      }
+    }, 
+    componentDidMount: function () {
+      this.setRole(this.state.selected);
+    },
     render: function() {
         const choices = userRoles.map((role) => {
-            return <UserRoleChoice key={role.role} {...role} />
+            return <UserRoleChoice onclick = {this.setRole} key={role.role} {...role} selected={this.state.selected === role.role}/>
         });
         return (<div>{choices}</div>);
     }
@@ -214,14 +243,17 @@ const UserRoleChoice = React.createClass({
     },
     render: function() {
         return <div
-             className="user-role-choice"
+             className={"user-role-choice width-absolute-10 inline padding-full-1 width-10 bg-card"
+             }
              data-role={this.props.role}
-             onClick={this.props.onclick}>{this.props.rolePretty}</div>
+             onClick={this.props.onclick.bind(null, this.props.role)}
+             ><p className={(this.props.selected) ? "hover regular selected" : "hover regular"}>{this.props.rolePretty}</p></div>
     }
 });
 
 const transcriptUpload = <TranscriptUpload />
 const showTranscriptUpload = () => {
+    console.log("hi");
     ReactDOM.render(transcriptUpload, document.getElementById('user-role-detail'))
 };
 
@@ -232,12 +264,10 @@ const showInstructorVerification = () => {
 
 const userRoles = [
     {'role': 'student',
-     'rolePretty': 'Student',
-     'onclick': showTranscriptUpload
+     'rolePretty': 'Student'    
     },
     {'role': 'instructor',
-     'rolePretty': 'Instructor',
-     'onclick': showInstructorVerification
+     'rolePretty': 'Instructor'
     }
 ];
 

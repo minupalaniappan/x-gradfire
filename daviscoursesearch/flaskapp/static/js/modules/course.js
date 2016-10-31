@@ -7,8 +7,6 @@ import { Questions, Advice, Courses } from 'api'
 function initBlock () {
   var blocks = Array.from(document.getElementsByClassName('carousel'));
   if (window.USER_META && window.USER_META['role'] === 'student')
-    blocks[1].style.display = 'block';
-  else
     blocks[0].style.display = 'block';
 }
 
@@ -57,13 +55,13 @@ function studentMain () {
   document.getElementById("course-advice"));
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
-  Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
+  /*Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
       ReactDOM.render(<profnote.profNoteToStudent subject={window.COURSE['subject']} number = {window.COURSE['number']} />, document.getElementById('course-prof-note'));
   });
 
   Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
       ReactDOM.render(<profnote.profNoteToStudent subject={window.COURSE['subject']} number = {window.COURSE['number']} />, document.getElementById('course-prof-note'));
-  });
+  });*/ 
 
 }
 
@@ -84,9 +82,9 @@ function teacherMain () {
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
   document.getElementById('course-add-delete-container'));
 
-  Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
+  /*Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
         ReactDOM.render(<profnote.profNote note={note} />, document.getElementById('course-prof-note'));
-  });
+  });*/
 
 }
 
