@@ -3,10 +3,10 @@ import { GenericBlock } from 'block'
 import * as cards from 'cards'
 
 export var _init = function() {
-	var binaryToggles; 
-	if (window.USER_META['role'] === 'student')
+	var binaryToggles;
+	if (window.USER_META && window.USER_META['role'] === 'student')
 		binaryToggles = {Grades: 'grades', Completed: 'pslz_no_cc'};
-	else 
+	else
 		binaryToggles = {Grades: 'grades'};
 	var sortToggles = {Forum: 'size', Grades: 'avg_grade', Seats: 'seats_avail', Code: 'number'}
 	var courseToggles = [
@@ -18,7 +18,7 @@ export var _init = function() {
 	var searchTools = (<common.ToggleBody key = {common.createReactRootIndex()}
 						toggles={courseToggles}
 						/>);
-	
+
 	var results = window.RESULTS.map((result, index) => {
 		return (
 			<cards.Template key={common.createReactRootIndex()}
