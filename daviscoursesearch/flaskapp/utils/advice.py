@@ -56,7 +56,7 @@ def advice_given_by_user(user_id, sort='recent', limit='ALL', offset=0):
 def _urlForAdvice(advice):
     pass
 
-def _adviceQueryForUserId(user_id, whereConditions='true', sort='recent', limit='ALL', offset=0):
+def _adviceQueryForUserId(user_id, whereConditions=('true',), sort='recent', limit='ALL', offset=0):
     try:
         filterSql = whereConditions[0]
         values = whereConditions[1:]
@@ -65,12 +65,16 @@ def _adviceQueryForUserId(user_id, whereConditions='true', sort='recent', limit=
         values = []
 
     query = """
-        SELECT row_to_json(a) advice FROM course_advice a
-        WHERE {}
+        SELECT row_to_json(a) advice FROM
+        (SELECT id, subject, number, title, advice, timestamp
+        FROM
+        course_advice a
+        WHERE
+        NOT deleted AND {}
         LIMIT {}
-        OFFSET {}
+        OFFSET {}) as a
         """.format(filterSql, limit, offset)
-    print(query, values)
+
     cur = conn.cursor()
     cur.execute(query, values)
     return [row[0] for row in cur.fetchall()]
