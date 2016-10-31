@@ -170,7 +170,7 @@ const TranscriptUpload = React.createClass({
       return ({
         transcript: null
       });
-    }
+    },
     handleChange(event) {
       this.setState({transcript: event.target.value});
     },
@@ -279,6 +279,8 @@ const userRoles = [
      'rolePretty': 'Instructor'
     }
 ];
+
+export const MajorSelect = ProgramSelect; 
 
 export function _init() {
     ReactDOM.render(<UserRoleChoices userRoles={userRoles} />, document.getElementById('user-role-choices'));

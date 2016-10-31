@@ -182,3 +182,11 @@ export var GradeChart = React.createClass({
 		)
 	}
 });
+
+export var GraphWarning = React.createClass({
+	render: function () {
+		return (
+			<div><p className={"link"}><a href = {this.props.url}>{this.props.message}</a></p></div>
+		)
+	}
+});

@@ -57,43 +57,7 @@
             <div>
                 <div>
                     <div id="distribution" class="column-12 card-col">
-                    {% if course['grades'] and show_grade_distrib %}
-                            <div>
-                                <label>PROFESSOR</label>
-                                <div>
-                                    <div>
-                                        <div>
-                                            <span>
-                                                Professor Name
-                                            </span>
-                                        </div>
-                                        <select id = "select_teacher_per_term_data"
-                                                name="historical_data_seperate"
-                                                ></select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <label>TERM</label>
-                                <div>
-                                    <div>
-                                        <div>
-                                            <span>
-                                                Term Name
-                                            </span>
-                                        </div>
-                                        <select id="per_term_data"
-                                                name="fetch_per_term_data"
-                                                ></select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id='appendGrades'>
-                            </div>
                     </div>
-                    {% elif not show_grade_distrib %}
-                        <a href="/signup">Sign up to view more grade distributions</a>
-                    {% endif %}
                 </div>
             </div>
             <div>

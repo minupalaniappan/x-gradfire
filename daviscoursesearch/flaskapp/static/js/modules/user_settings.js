@@ -1,3 +1,5 @@
+import {MajorSelect} from 'onboard'
+
 export var user_settings = {
     _init: function() {
       DCS['signup']._init();

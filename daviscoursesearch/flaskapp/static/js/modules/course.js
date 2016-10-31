@@ -107,11 +107,15 @@ export var _init = function() {
     }
   }
 
-  if (window.COURSE['grades'].length && window.USER_META) {
+  if (!window.USER_META) {
+    ReactDOM.render(<graph.GraphWarning url={'/'} message={'Make an account to view grades'}/>, document.getElementById('distribution'));
+  } else if (!window.COURSE['grades'].length) {
+    ReactDOM.render(<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>, document.getElementById('distribution'));
+  } else {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
     term = term['term_month'] +"," + term['term_year'];
-    ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>,
-    document.getElementById('distribution'));
+    ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>);
   }
+
 
 };
