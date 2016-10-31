@@ -403,10 +403,10 @@ def grade_stats_for_course(subject, number, title):
 def meetings_course_query():
   meetings_query = CourseQuery(
     joins=(('JOIN', 'meetings ON meetings.course_id = courses.id'),),
-    group_by=('courses.id',),
     fields=("""array_to_json(array_agg(row(to_char(meetings.start_time, 'FMHH:MI AM'), to_char(meetings.end_time, 'FMHH:MI AM'), meetings.location,
     meetings.type, meetings.monday, meetings.tuesday, meetings.wednesday, meetings.thursday, meetings.friday,
-    meetings.saturday))) meetings""",))
+    meetings.saturday))) meetings""",),
+    group_by=('courses.id',))
 
   return meetings_query
 
@@ -619,19 +619,17 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   detail_query = CourseQuery(where_conditions=[('courses.term_year = %s', term_year),
     ('courses.term_month = %s', term_month),
     ('courses.subject = %s', subject),
-    ('courses.number = %s', number)])
+    ('courses.number = %s', number)],
+    group_by=('courses.id',))
 
   if title:
     detail_query.where_conditions.append(('courses.title_url_component = %s', title))
-
-  detail_query = detail_query.merge(meetings_course_query())
   add_enrollment_aggregates(detail_query)
   detail_query.group_by += ('course_agg.total_max_enrollment', 'course_agg.total_available_seats', 'course_agg.total_waitlist_length')
   try:
     course = course_query(*detail_query.sql_and_values())[0]
   except IndexError:
     return None
-  course['sections'] = [normalize_section_meetings(section) for section in course['sections']]
   try:
     instructors = [(section['instructor'], url_for('instructor', instructor_id=section['instructor_id']))
      for section in course['sections'] if section['instructor_id']]

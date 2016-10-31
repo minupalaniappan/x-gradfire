@@ -18,9 +18,7 @@ export var Template = React.createClass({
             element = (<NumberList
                       key={common.createReactRootIndex()}
                       index={common.createReactRootIndex()}
-                      subject={this.props.subject}
-                      number = {this.props.number}
-                      title = {this.props.title}
+                      {...this.props}
                       {...this.props.data}
                       columns = {columns}
                       column_size = {columns_size}

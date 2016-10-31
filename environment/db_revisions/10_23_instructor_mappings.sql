@@ -54,6 +54,9 @@ SELECT students.id,
 ALTER TABLE students RENAME TO students_dep;
 ALTER TABLE students_new RENAME TO students;
 
+INSERT INTO students (user_id, transcript_needs_update)
+SELECT id, true FROM users WHERE role = 'student';
+
 ALTER TABLE instructors ADD user_id int REFERENCES users;
 
 -- Many-many relationship between courses and instructors

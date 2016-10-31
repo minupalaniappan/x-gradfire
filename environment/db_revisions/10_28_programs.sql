@@ -26,3 +26,10 @@ ALTER TABLE majors_required_courses ADD program_id int REFERENCES programs;
 UPDATE majors_required_courses SET program_id = (SELECT id FROM programs WHERE
     name = (SELECT name FROM majors WHERE majors.id = majors_required_courses.major_id)
     AND variant = (SELECT variant FROM majors WHERE majors.id = majors_required_courses.major_id));
+
+INSERT INTO students_programs (user_id, program_id)
+SELECT students_dep.id, programs.id
+FROM students_dep
+LEFT JOIN majors ON majors.id = ANY(students_dep.major_ids)
+LEFT JOIN programs ON programs.name = majors.name AND programs.variant = majors.variant AND program_type = 1
+WHERE programs.id IS NOT NULL;

@@ -28,8 +28,11 @@
 		</ul>
 	</section>
 </section>
+<script type="text/json" id="results_json">
+{{ courses | tojson }}
+</script>
 <script type="text/javascript">
-    window.RESULTS = JSON.parse('{{ courses | tojson }}');
+    window.RESULTS = JSON.parse(document.getElementById('results_json').innerText);
     window.AREAS = JSON.parse('{{ ge_codes_by_area | tojson }}');
 </script>
 {% include 'common/footer.html' %}

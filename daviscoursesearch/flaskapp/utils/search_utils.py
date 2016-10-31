@@ -152,7 +152,7 @@ def subject_candidates_for_keywords(keywords, prefix_match=False):
     matches = list(chain(*matches))
     return codes, headlines, matches
   else:
-    return [], []
+    return [], [], []
 
 # 30000 derived from select 3 * count(distinct component) from (select regexp_split_to_table(name, ' ') from instructors) as tmp(component);
 # from populate_caches script, est. 3
