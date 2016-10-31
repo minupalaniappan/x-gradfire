@@ -65,8 +65,6 @@ def url_for_section(section):
   if section['subject'] == 'PHE' and section['number'] == '001':
     title = section['title_url_component']
   return url_for('course',
-    term_year=section['term_year'],
-    term_session=const.TERM_SESSION_BY_MONTH[int(section['term_month'])],
     subject=section['subject'],
     number=section['number'],
     title=title)
@@ -390,6 +388,7 @@ def grade_stats_for_course(subject, number, title):
     OrderedDict([
       ('term_year', row[0]),
       ('term_month', row[1]),
+      ('pretty_term_month', const.PRETTY_SESSION_BY_MONTH[row[1]]),
       ('instructor', row[2]),
       ('letters', row[3]),
       ('counts', row[4]),

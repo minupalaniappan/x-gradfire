@@ -15,6 +15,12 @@ var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
 
+function lineBreaksFromNewlines(text) {
+  return text.split("\n").map((item, index) => {
+    return (index === 0) ? item : [<br/>, item]
+  })
+}
+
 export function adjustHeight(el){
     el.target.style.height = (el.scrollHeight > el.clientHeight) ? (el.scrollHeight)+"px" : "60px";
 }
@@ -330,7 +336,7 @@ export var Question = React.createClass ({
       answerdata: this.props.answers,
       answercount: this.props.answers.length,
       isSaved: this.props.is_saved,
-      endorsements: this.props.endorsements, 
+      endorsements: this.props.endorsements,
       endorsementsShown: false
     })
 
@@ -353,8 +359,8 @@ export var Question = React.createClass ({
       });
 
       if(window.USER_META['role'] !== student) {
-        var newEndorsements = this.props.endorsements; 
-        newEndorsements = newEndorsements.concat(window.USER_META); 
+        var newEndorsements = this.props.endorsements;
+        newEndorsements = newEndorsements.concat(window.USER_META);
         this.setState({
           endorsements: newEndorsements
         })
@@ -426,7 +432,7 @@ export var Question = React.createClass ({
     this.setState({
       endorsementsShown: !currentState
     })
-  }, 
+  },
   render: function () {
     var question, owner;
     var voteText = update.mapElementTextToState('userVoted', this.state.userVoted);
@@ -475,9 +481,7 @@ export var Question = React.createClass ({
                 { delQuestionButton }
               </div>
               <div className="column-12 paddingNoneVertical middle">
-                <p className="large">{this.props.question.split("\n").map((item, index) => {
-                  return (index === 0) ? item : [<br/>, item]
-                })}</p>
+                <p className="large">{lineBreaksFromNewlines(this.props.question)}</p>
               </div>
             </div>
             <div className = "left middle">
@@ -512,7 +516,7 @@ export var Answer = React.createClass({
     return (
         <li className="column-12 paddingNoneVertical">
             <div>
-                <p className = "regular">{this.props.answer}</p>
+                <p className = "regular">{lineBreaksFromNewlines(this.props.answer)}</p>
             </div>
             <div className="qaheader">
                 <p className="small">{prettyTimeStamp(this.props.timestamp)}</p>
@@ -769,7 +773,7 @@ export var Advice = React.createClass({
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p>
           </div>
-          <div className="column-12"><p className="large">{this.props.advice}</p></div>
+          <div className="column-12"><p className="large">{lineBreaksFromNewlines(this.props.advice)}</p></div>
       </div>
     );
   }

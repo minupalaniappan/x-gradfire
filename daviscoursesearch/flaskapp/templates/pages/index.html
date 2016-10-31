@@ -63,14 +63,20 @@
         </div>
     </div>
 </div>
+<script type="text/json" id="subjects_and_classes">
+{{ subjects_and_classes | tojson }}
+</script>
+<script type="text/javascript">
+window.SUBJECTS_AND_CLASSES = JSON.parse(document.getElementById('subjects_and_classes').innerText)
+</script>
 <script type="application/ld+json">
 {
   "@context": "http://schema.org",
   "@type": "WebSite",
-  "url": "https://www.ucdiscourse.com/",
+  "url": "https://www.gradfire.com/",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://www.ucdiscourse.com/search?q={search_term_string}",
+    "target": "https://www.gradfire.com/search?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 }

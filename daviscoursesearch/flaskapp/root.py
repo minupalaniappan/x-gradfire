@@ -9,7 +9,7 @@ from .utils.discussion_utils import questions_and_answers_for_course, store_answ
 from .utils.search_utils import courses_and_sections_for_search, instructors_for_query
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils.prereq_utils import store_prereq_json
-from .utils import utils, discussion_utils, student_utils
+from .utils import utils, discussion_utils, student_utils, course_utils
 from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
 from ..common import config
 from ..common import constants as const
@@ -142,7 +142,9 @@ def home(signup_errors=None):
         return redirect(url_for('profile'))
 
     context['majors'] = majors_by_id()
-    return render_template('pages/index.html', signup_errors=signup_errors, **context)
+    return render_template('pages/index.html',
+        subjects_and_classes=service.index.subjects_and_top_classes(),
+        signup_errors=signup_errors, **context)
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
@@ -434,15 +436,12 @@ def search():
         courses_ge_areas=courses_ge_areas,
         **context)
 
-@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>', defaults={'title': None})
-@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>/<title>')
-def course(term_year=None, term_session=None, subject=None, number=None, title=None):
-    term_month=None
-    try:
-        term_month = const.TERM_MONTH_BY_SESSION[term_session]
-    except KeyError:
-        return redirect('/search?q={}+{}'.format(subject, number))
+@app.route('/course/<subject>/<number>')
+def course(subject, number):
+    term_year, term_month = course_utils.latest_term_course_offered(subject, number)
+    return course_response(term_year, term_month, subject, number, None)
 
+def course_response(term_year, term_month, subject, number, title):
     context = template_context(term_year=term_year, term_month=term_month)
     context['current_term'] = const.CURRENT_TERM # Course page hides the section details for old terms (data integrity issues)
     course_detail = get_course_detail(term_year,
@@ -483,6 +482,16 @@ def course(term_year=None, term_session=None, subject=None, number=None, title=N
     except StopIteration:
         # TODO return 404
         pass
+
+@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>', defaults={'title': None})
+@app.route('/course/<int:term_year>/<term_session>/<subject>/<number>/<title>')
+def course_term(term_year=None, term_session=None, subject=None, number=None, title=None):
+    term_month=None
+    try:
+        term_month = const.TERM_MONTH_BY_SESSION[term_session]
+    except KeyError:
+        return redirect('/search?q={}+{}'.format(subject, number))
+    return course_response(term_year, term_month, subject, number, title)
 
 
 @app.route('/course/<subject>/<number>/question/<int:question_id>')
