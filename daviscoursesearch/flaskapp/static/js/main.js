@@ -13,6 +13,7 @@ import * as user_settings from 'user_settings'
 import * as update from 'modules/update'
 import * as cards from 'modules/cards'
 import * as onboard from 'modules/onboard'
+import * as index from 'modules/index'
 import {onSignIn, googleApiInit} from 'modules/init'
 
 var initByPage = {
@@ -22,7 +23,8 @@ var initByPage = {
   'instructor': instructor._init,
   'signup': signup._init,
   'user_settings': user_settings._init,
-  'onboard': onboard._init
+  'onboard': onboard._init, 
+  'index': index._init
 };
 
 var start = function() {

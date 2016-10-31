@@ -20,8 +20,6 @@ export var Template = React.createClass({
                       index={common.createReactRootIndex()}
                       {...this.props}
                       {...this.props.data}
-                      columns = {columns}
-                      column_size = {columns_size}
                     />);
             break;
           case 2:
@@ -29,6 +27,11 @@ export var Template = React.createClass({
           case 3:
             break;
           case 4:
+            element = (<Catalog 
+                        key={common.createReactRootIndex()}
+                        index={common.createReactRootIndex()}
+                        {...this.props}
+                      />)
             break;
           case 5:
             break;
@@ -78,3 +81,30 @@ export var NumberList = React.createClass({
     );
   }
 });
+
+export var Catalog = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      subject_name: null,
+      code: null,
+      array_agg: []
+    })
+  },
+  render: function () {
+    var title = this.props.subject_name;
+    var subject = this.props.code;
+    var courses = this.props.array_agg;
+    var renderedCourses = courses.map((course, index) => {
+      return (
+        <p key = {common.createReactRootIndex()} className="link padding-1"><a href = {"/course/" + subject + "/" + course}>{subject + " " + course}</a></p>
+      )
+    }); 
+    return (
+      <div className = {"left"}>
+        <h3>{title}</h3>
+        <div className = "padding-1">{renderedCourses}</div>
+      </div>
+    )
+  }
+})
+

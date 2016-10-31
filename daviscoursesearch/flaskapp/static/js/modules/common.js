@@ -1201,4 +1201,42 @@ export var Warning = React.createClass({
   }
 });
 
+export var CourseCatalog = React.createClass({
+  getDefaultProps: function () {
+    departments: []
+  },
+  fetchData: function () {
+    var idx = parseInt((Math.random() * this.props.departments.length)); 
+    var tempData = this.props.departments[idx]; 
+    var randomList = (Array(5).fill(1)).map((constant, index) => {
+      return (parseInt((Math.random() * tempData['array_agg'].length)));
+    });
+    var mappedCourses = randomList.map((index, c) => {
+      if (tempData['array_agg'][index])
+        return (tempData['array_agg'][index]);
+    }); 
+    
+    tempData['array_agg'] = mappedCourses;
+
+    return (tempData);
+  },
+  render: function () {
+    var data = this.fetchData;
+    var catalogs = (Array(50).fill(4)).map((constant, index) => {
+      return (
+        <cards.Template key={createReactRootIndex()}
+          columns = {4}
+          column_size = {12}
+          className = "column-12 padding-none"
+          {...data()}/>
+
+      )
+    });
+
+    return (
+      <div>{catalogs}</div>
+    )
+  }
+});
+
 loadSassVariables();
