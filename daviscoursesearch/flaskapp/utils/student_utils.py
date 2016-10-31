@@ -335,19 +335,19 @@ def user_meta_by_id(user_id):
     WHERE users.id = %s
     GROUP BY users.id""", (user_id,))
 
-  row = cur.fetchone()
+  user_meta = cur.fetchone()
 
-  if row:
+  if user_meta:
     user_meta = row._asdict()
 
     if user_meta['role'] == 'student':
       student_meta = student_meta_by_user_id(user_id)
       user_meta.update(student_meta)
 
-    row['signup_time'] = row['signup_time'].strftime('%s')
-    row['intercom_hash'] = hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
+    user_meta['signup_time'] = user_meta['signup_time'].strftime('%s')
+    user_meta['intercom_hash'] = hmac.new(config.intercom_secret_key.encode(), str(user_id).encode(), digestmod=hashlib.sha256).hexdigest()
 
-  return row
+  return user_meta
 
 def user_is_admin(user_id):
   cur = db_conn.cursor()
