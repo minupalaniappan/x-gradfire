@@ -1,7 +1,7 @@
 from ...utils.db_utils import conn
-from ...utils.course_utils import course_query
+from ...utils.course_utils import course_query, add_average_grade_to_course_query
 from ...utils import student_utils as student
-from ...utils import SchemaEncoder
+from ...utils import SchemaEncoder, redis_lru
 from ...models.models import CourseQuery, FilterConditions
 from ....common import constants
 from itertools import chain
@@ -45,6 +45,7 @@ def update(user_id, fields):
     return json.dumps(student.user_meta_by_id(user_id), cls=SchemaEncoder)
 
 COURSES_PER_PAGE = 20
+@redis_lru()
 def _major_courses_for_user(user_id):
     user_meta = student.user_meta_by_id(user_id)
     major_ids = [program['id'] for program in user_meta['programs']]
@@ -60,29 +61,32 @@ def _major_courses_for_user(user_id):
                             WHERE scc.student_id = %s)""", user_id)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
-
+    add_average_grade_to_course_query(query)
     courses = course_query(*query.sql_and_values())
     for course in courses:
         course['relevancy'] = 'major'
 
     return courses
 
+@redis_lru()
 def _ge_courses(*args):
     query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) > 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
-
+    add_average_grade_to_course_query(query)
     courses = course_query(*query.sql_and_values())
     for course in courses:
         course['relevancy'] = 'ge'
 
     return courses
 
+@redis_lru()
 def _no_prereq_courses(*args):
     query = CourseQuery(where_conditions=[('coalesce(array_length(ge_areas, 1), 0) = 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
     courses = course_query(*query.sql_and_values())
+    add_average_grade_to_course_query(query)
     for course in courses:
         course['relevancy'] = 'no_prereq'
 

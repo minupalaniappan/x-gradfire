@@ -6,7 +6,7 @@ import { Questions, Advice, Courses } from 'api'
 
 function initBlock () {
   var blocks = Array.from(document.getElementsByClassName('carousel'));
-  if (window.USER_META['role'] === 'student')
+  if (window.USER_META && window.USER_META['role'] === 'student')
     blocks[1].style.display = 'block';
   else
     blocks[0].style.display = 'block';
@@ -21,7 +21,7 @@ function hideBlocks () {
 
 function selectTabToDisplay () {
   var tabs = Array.from(document.getElementsByClassName('tabs'));
- 
+
   tabs.forEach((elem) => {
     elem.addEventListener("click", (event) => {
       hideBlocks();
@@ -96,16 +96,17 @@ export var _init = function() {
   initBlock();
   var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
   var instructor = instructors[0];
-
-  switch (window.USER_META['role']) {
-    case 'student': 
-      studentMain();
-      break;
-    case 'instructor':
-      teacherMain();
-      break;
-    default: 
-      break;
+  if(window.USER_META) {
+    switch (window.USER_META['role']) {
+      case 'student':
+        studentMain();
+        break;
+      case 'instructor':
+        teacherMain();
+        break;
+      default:
+        break;
+    }
   }
 
   if (window.COURSE['grades'].length && window.USER_META) {

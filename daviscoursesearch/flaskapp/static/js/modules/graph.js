@@ -24,7 +24,10 @@ export var GradeDistributionBody = React.createClass({
 		var options = [];
 
 		terms.forEach(term => {
-			options.push(<option key={common.createReactRootIndex()} value = {term['term_month'] + "," + term['term_year']}>{term['term_month'] + "," + term['term_year']}</option>);
+			options.push(<option key={common.createReactRootIndex()}
+								 value = {term['term_month'] + "," + term['term_year']}>
+								 {term['pretty_term_month'] + " " + term['term_year']}
+						</option>);
 		});
 
 		return (options);

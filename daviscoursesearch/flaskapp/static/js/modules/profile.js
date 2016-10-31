@@ -52,6 +52,14 @@ function selectTabToDisplayMobile () {
 }
 
 function studentMain () {
+	ReactDOM.render(<common.CourseStream
+		caption = {'Find new classes that are core to your degree'}
+		header = {'Major discovery'}
+		column_size = {12}
+		id = {'major'}
+		type = {'major'}
+		courseApiFunc = {User.discoveriesForType.bind(null, 'major')}
+	/>, document.getElementById('major'));
 	const studentThoughts = <common.PaginatedAdvice
 		column_size = {12} adviceApiFunc={Advice.givenByUser}/>
 	const answersForMe = <common.PaginatedQuestions
@@ -80,21 +88,19 @@ function studentMain () {
 		type = {'completed'}
 		/>, document.getElementById('previous_courses'));
 	ReactDOM.render(<common.CourseStream
-		caption = {'Find new classes that are core to your degree'}
-		header = {'Major discovery'}
 		column_size = {12}
-		id = {'major'}
-		type = {'major'}
-		courseApiFunc = {User.discoveriesForType.bind(null, 'major')}
-	/>, document.getElementById('major'));
-	ReactDOM.render(<common.CourseStream
-		column_size = {12}
-		caption = {'The most popular classes students in your major take'}
 		header = {'Random'}
 		id = {'popular'}
 		type = {'random'}
 		courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
 	/>, document.getElementById('popular'));
+	ReactDOM.render(<common.CourseStream
+		column_size = {12}
+		header = {'General Education'}
+		id = {'breadth'}
+		type = {'ge'}
+		courseApiFunc = {User.discoveriesForType.bind(null, 'ge')}
+	/>, document.getElementById('breadth'));
 }
 
 function teacherMain () {
@@ -108,10 +114,10 @@ export function _init() {
 	initBlock();
 	switch(window.USER_META['role']) {
 		case 'student':
-			studentMain(); 
-			break; 
+			studentMain();
+			break;
 		case 'instructor':
-			teacherMain(); 
+			teacherMain();
 			break;
 		default:
 			break;

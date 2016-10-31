@@ -171,7 +171,7 @@ export function fetchCourses (content) {
 export function fetchTerms (grades, ins) {
 	var instructorTerms = _.where(grades, {instructor : ins});
 	var results = _.map(instructorTerms, term => {
-	    return _.pick(term, 'term_month', 'term_year');
+	    return _.pick(term, 'pretty_term_month', 'term_month', 'term_year');
 	});
 
 	return (results);

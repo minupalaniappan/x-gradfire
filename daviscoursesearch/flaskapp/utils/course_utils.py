@@ -390,6 +390,7 @@ def grade_stats_for_course(subject, number, title):
     OrderedDict([
       ('term_year', row[0]),
       ('term_month', row[1]),
+      ('pretty_term_month', const.PRETTY_SESSION_BY_MONTH[row[1]]),
       ('instructor', row[2]),
       ('letters', row[3]),
       ('counts', row[4]),
