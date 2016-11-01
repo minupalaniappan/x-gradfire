@@ -100,8 +100,8 @@ export var Catalog = React.createClass({
       )
     }); 
     return (
-      <div className = {"left"}>
-        <h3>{title}</h3>
+      <div className = {"center margin-vert-3"}>
+        <h3><a href = {"/search?q=" + subject} style={{fontSize: "13px"}}>{title}</a></h3>
         <div className = "padding-1">{renderedCourses}</div>
       </div>
     )
