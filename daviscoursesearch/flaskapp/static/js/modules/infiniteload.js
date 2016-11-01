@@ -19,7 +19,6 @@ export var InfiniteList = React.createClass({
             isInfiniteLoading: true,
             page: page
         });
-        console.trace();
         this.props.fetchComponentsWithCallback(page, function(elements) {
             const that = this;
             var endState = {isInfiniteLoading: false}
@@ -28,7 +27,6 @@ export var InfiniteList = React.createClass({
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
             }
-            console.log(endState);
             this.setState(endState);
         }.bind(this));
     },
