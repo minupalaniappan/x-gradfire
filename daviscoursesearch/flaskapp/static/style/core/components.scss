@@ -215,7 +215,7 @@ input {
 	    position: absolute;
 	    left: 0px;
 	    right: 0px;
-	    top: 55px;
+	    margin-top: 10px;
     }
 }
 
@@ -283,3 +283,8 @@ input[type="checkbox"]:checked:before {
 	}
 }
 
+.fa-search {
+	position: relative;
+    top: 6px;
+    right: 10px;
+}
