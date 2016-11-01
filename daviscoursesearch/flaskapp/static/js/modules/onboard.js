@@ -93,9 +93,9 @@ const Program = React.createClass({
   render: function() {
     return (
       <div>
-        {this.props.long_name}
-        <input type="hidden" name="programs" value={this.props.program_id} />
-        <p onClick={this.props.onRemove}>Remove</p>
+        <p className="regular inline">{this.props.long_name}</p>
+        <input className = "inline" type="hidden" name="programs" value={this.props.program_id} />
+        <p onClick={this.props.onRemove} className="inline"><i className="fa fa-times" aria-hidden="true"></i></p>
       </div>
     );
   }
@@ -168,7 +168,7 @@ const DegreeTrackSelect = React.createClass({
 const TranscriptUpload = React.createClass({
     getInitialState: function () {
       return ({
-        transcript: null
+        transcript: ''
       });
     },
     handleChange(event) {
