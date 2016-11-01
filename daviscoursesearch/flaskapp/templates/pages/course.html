@@ -34,19 +34,22 @@
                         <div class = "column-6">
                             <p class = "tab heavy padding-1">Terms Offered</p><p class = "small">Fall 2016, Winter 2017</p>
                         </div>
+                        {% if course['ge_areas']|length > 0 %}
+
                         <div class = "column-6">
                             <p class = "tab heavy padding-1">Fulfillments</p>
                         {% for ge in course['ge_areas'] %}
                             <p class = "small">{{ ge }}</p>
                         {% endfor %}
                         </div>
+                        {% endif %}
                     </div>
                 </div>
                 <div class = "column-12 card-col">
 
                     <p class = "tab heavy padding-1">Instructors for this quarter</p>
                     {% if course['instructors'] | length == 0 %}
-                        TBA
+                        <p class="regular">TBA</p>
                     {% else %}
                         {% for instructor in course['instructors'] %}
                             <a href="{{ instructor['url'] }}" class = "column-12 paddingNoneHorizontal">{{ instructor['name'] }}</a>

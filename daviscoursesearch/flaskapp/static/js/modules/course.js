@@ -114,7 +114,7 @@ export var _init = function() {
   } else {
     var term = update.fetchTerms(window.COURSE['grades'], instructor)[0];
     term = term['term_month'] +"," + term['term_year'];
-    ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>);
+    ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
   }
 
 
