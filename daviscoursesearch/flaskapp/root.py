@@ -599,6 +599,7 @@ def apiAutocomplete():
 
     return service.api.autocompleteCourse(query)
 
+# @app.route('/api/instructor/autocomplete')
 @app.route('/api/programs')
 def apiPrograms():
     return json.dumps(service.api.programs.getPrograms(), cls=utils.SchemaEncoder)
@@ -728,6 +729,14 @@ def log_error():
     linecol = request.form['linecol']
     log_js_exception(err_message, url, linecol, session.get('user_id'))
     return '1'
+
+@app.route('/api/advice/<advice_id>', methods=['DELETE'])
+@auth_required
+def delete_advice(advice_id):
+    if service.api.advice.advice_is_owned_by_user(session['user_id'], advice_id):
+        service.api.advice.delete_advice(session['user_id'])
+    else:
+        return abort(403)
 
 @app.route('/api/schedule_ics/<int:term_year>/<int:term_month>')
 @auth_required

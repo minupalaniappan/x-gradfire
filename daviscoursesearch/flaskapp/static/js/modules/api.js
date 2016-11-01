@@ -3,6 +3,7 @@ import "../../../../../node_modules/whatwg-fetch/fetch";
 import {objectToQueryString} from 'utils';
 
 const Endpoints = {
+    advice: (advice_id) => `/api/advice/${advice_id}`,
     addAdvice: '/api/add_advice',
     adviceForCourse: (subject, number) => `/api/course/${subject}/${number}/advice`,
     adviceForSavedCourses: '/api/user/courses/saved/advice',
@@ -22,12 +23,16 @@ const fetchWithParams = function(baseUrl, params, callback) {
             )
         )
 }
-
-const postWithData = function(baseUrl, data, callback) {
+function formDataFromObj(data) {
     let formData = new FormData();
     for(key in data) {
         formData.append(key, data[key])
     }
+
+    return formData;
+}
+const postWithData = function(baseUrl, data, callback) {
+    let formData = formDataFromObj(data)
 
     fetch(baseUrl, {method: 'POST', body: formData, credentials: 'same-origin'})
         .then(
@@ -35,6 +40,17 @@ const postWithData = function(baseUrl, data, callback) {
                 (json) => callback(json)
             )
         )
+}
+
+const deleteWithData = function(baseUrl, data, callback) {
+    let formData = formDataFromObj(data)
+
+    fetch(baseUrl, {method: 'DELETE', body: formData, credentials: 'same-origin'})
+        .then(
+            (resp) => resp.json().then(
+                (json) => callback(json)
+            )
+         );
 }
 
 class ApiQuestions {
@@ -112,6 +128,10 @@ class ApiCourses {
 
 const DEFAULT_ADVICE_SORT = 'time'
 class ApiAdvice {
+    deleteAdvice(advice_id, callback) {
+        deleteWithData(Endpoints.advice(advice_id), {}, callback)
+    }
+
     addAdvice(advice, subject, number, title, callback) {
         let data = {
             advice: advice,

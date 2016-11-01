@@ -1,5 +1,5 @@
 from ...utils.db_utils import conn
-from ...utils.course_utils import course_query, add_average_grade_to_course_query
+from ...utils.course_utils import course_query, add_average_grade_to_course_query, add_enrollment_aggregates
 from ...utils import student_utils as student
 from ...utils import SchemaEncoder, redis_lru
 from ...models.models import CourseQuery, FilterConditions
@@ -70,7 +70,7 @@ def _major_courses_for_user(user_id):
 
 @redis_lru()
 def _ge_courses(*args):
-    query = CourseQuery(where_conditions=[('array_length(ge_areas, 1) > 0',)])
+    query = CourseQuery(where_conditions=[('array_length(courses.ge_areas, 1) > 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
     add_average_grade_to_course_query(query)
@@ -82,7 +82,7 @@ def _ge_courses(*args):
 
 @redis_lru()
 def _no_prereq_courses(*args):
-    query = CourseQuery(where_conditions=[('coalesce(array_length(ge_areas, 1), 0) = 0',)])
+    query = CourseQuery(where_conditions=[('coalesce(array_length(courses.ge_areas, 1), 0) = 0',)])
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
     courses = course_query(*query.sql_and_values())
