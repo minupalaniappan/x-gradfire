@@ -61,7 +61,7 @@ function studentMain () {
 
   Courses.instructorNote(window.COURSE['subject'], window.COURSE['number'], function(note) {
       ReactDOM.render(<profnote.profNoteToStudent subject={window.COURSE['subject']} number = {window.COURSE['number']} />, document.getElementById('course-prof-note'));
-  });*/ 
+  });*/
 
 }
 

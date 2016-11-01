@@ -16,16 +16,17 @@ export var InfiniteList = React.createClass({
             isInfiniteLoading: true,
             page: page
         });
+        console.trace();
         this.props.fetchComponentsWithCallback(page, function(elements) {
             const that = this;
             var endState = {isInfiniteLoading: false}
             if(elements.length == 0) {
                 endState['isAtEnd'] = true;
-                this.setState(endState);
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
-                this.setState(endState)
             }
+            console.log(endState);
+            this.setState(endState);
         }.bind(this));
     },
 
