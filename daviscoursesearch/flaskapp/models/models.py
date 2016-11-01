@@ -205,7 +205,7 @@ class FilterConditions(object):
 
     @classmethod
     def term_at_least(cls, term):
-      return CourseQuery(where_conditions=[('term_year >= %s AND term_month >= %s', *term)])
+      return CourseQuery(where_conditions=[('courses.term_year >= %s AND courses.term_month >= %s', *term)])
 
     @classmethod
     def term_year(cls, year):

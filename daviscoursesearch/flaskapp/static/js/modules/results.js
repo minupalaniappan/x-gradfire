@@ -10,9 +10,9 @@ export var _init = function() {
 		binaryToggles = {Grades: 'grades'};
 	var sortToggles = {Forum: 'size', Grades: 'avg_grade', Seats: 'seats_avail', Code: 'number'}
 	var courseToggles = [
-		{title: 'SORT', toggles: sortToggles, type: 'dropdown'},
-		{title: 'TOGGLES', toggles: binaryToggles, type: 'radio'},
-		{title: 'AREAS', toggles: window.AREAS, type: 'radio'},
+		{title: 'SORT', name: 'sort', toggles: sortToggles, type: 'dropdown'},
+		{title: 'TOGGLES', toggles: binaryToggles, type: 'checkbox'},
+		{title: 'AREAS', toggles: window.AREAS, type: 'checkbox'},
 	]
 
 	var searchTools = (<common.ToggleBody key = {common.createReactRootIndex()}

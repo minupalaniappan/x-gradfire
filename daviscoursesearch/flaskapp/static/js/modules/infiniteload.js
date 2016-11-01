@@ -4,7 +4,7 @@ import * as common from 'common'
 export var InfiniteList = React.createClass({
     getInitialState: function() {
         return {
-            elements: null,
+            elements: [],
             isInfiniteLoading: false,
             page: 1,
             isAtEnd: false
@@ -12,33 +12,28 @@ export var InfiniteList = React.createClass({
     },
 
     buildElements: function(page) {
-        var that;
-        if (this) {
-            that = this;
-            this.props.fetchComponentsWithCallback(page, function(elements) {
-                that.setState({
-                    elements: elements
-                })
-            }.bind(this));
-        }
+        this.setState({
+            isInfiniteLoading: true,
+            page: page
+        });
+        console.trace();
+        this.props.fetchComponentsWithCallback(page, function(elements) {
+            const that = this;
+            var endState = {isInfiniteLoading: false}
+            if(elements.length == 0) {
+                endState['isAtEnd'] = true;
+            } else {
+                endState['elements'] = that.state.elements.concat(elements)
+            }
+            console.log(endState);
+            this.setState(endState);
+        }.bind(this));
     },
 
     handleInfiniteLoad: function() {
-        var that = this, localpage;
-        if (!this.state.isAtEnd && this.buildElements(this.state.page+1)) {
-            this.setState({
-                isInfiniteLoading: true,
-                page: ++this.state.page
-            });
-            localpage = this.state.page;
-            setTimeout(function() {
-                var elemLength = that.state.elements.length,
-                    newElements = that.buildElements(localpage);
-                that.setState({
-                    isInfiniteLoading: false,
-                    elements: that.state.elements.concat(newElements)
-                });
-            }, 2500);
+        var that = this;
+        if (!this.state.isAtEnd) {
+            this.buildElements(this.state.page + 1);
         } else {
             this.setState({
                 isInfiniteLoading: false,

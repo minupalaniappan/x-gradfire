@@ -127,7 +127,7 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
         (EXISTS (SELECT 1 FROM users_saved_questions saved WHERE saved.user_id = %s AND saved.question_id = q.id)) is_saved,
         (select coalesce(json_agg(ans), '[ ]') from (select a.*, users.name answerer, users.role, users.role as role_desc,
             (%s = ANY(array_agg(voters.id))) user_voted,
-            array_remove(array_agg(CASE WHEN voters.role != 'student' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
+            array_remove(array_agg(CASE WHEN voters.role = 'instructor' AND voters.id != a.user_id THEN voters.name ELSE null END), null) endorsements,
             coalesce(sum(vote), 0) votes,
             (a.user_id = %s) is_owner
             from course_answers a

@@ -5,7 +5,7 @@ conn = psycopg2.connect("dbname={}".format(config.db_name))
 conn.autocommit = True
 
 import redis
-redis_conn = redis.StrictRedis()
+redis_conn = redis.StrictRedis(host=config.redis_host, password=config.redis_password)
 
 # Debug logging to print queries from all cursors
 # from psycopg2.extras import LoggingConnection

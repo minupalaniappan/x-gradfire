@@ -490,7 +490,7 @@ export var Question = React.createClass ({
 export var Answer = React.createClass({
   getInitialState: function () {
     return ({
-      endorsements: this.props.endorsements, 
+      endorsements: this.props.endorsements,
       endorsementsShown: false
     })
   },
@@ -499,7 +499,7 @@ export var Answer = React.createClass({
     this.setState({
       endorsementsShown: !currentState
     });
-  }, 
+  },
   render: function () {
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
@@ -598,7 +598,7 @@ export var PaginatedQuestions = React.createClass({
   getInitialState: function () {
     return ({
       filter: 'all',
-      sort: 'recent', 
+      sort: 'recent',
       hasData: true
     });
   },
@@ -620,7 +620,7 @@ export var PaginatedQuestions = React.createClass({
         });
       }
     });
-  }, 
+  },
   fetchQuestionsWithCallback: function(page, callback) {
     var params = {
       subject: this.props.subject,
@@ -659,7 +659,7 @@ export var PaginatedQuestions = React.createClass({
   },
   render: function () {
     var questions = this.renderQuestions();
-    var emptyText; 
+    var emptyText;
     if (!this.state.hasData)
       emptyText = (<div className="center"><p className="heavy padding-1 gray">ASK A QUESTION</p></div>);
     return (
@@ -683,7 +683,7 @@ export var PaginatedAdvice = React.createClass({
     return ({
       hasData: true
     })
-  }, 
+  },
   determineData: function () {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', 1, (advice) => {
       if (!advice.length) {
@@ -756,7 +756,7 @@ export var PaginatedCourse = React.createClass({
         })
       }
     });
-  }, 
+  },
   fetchCourseWithCallback: function(page, callback) {
     this.props.courseApiFunc(page, (courses) => {
       var components = courses.map((course) => {
@@ -803,7 +803,7 @@ export var Advice = React.createClass({
     return ({
       isDeleted: false
     });
-  }, 
+  },
   getDefaultProps: function () {
     return ({
       advice: null,
@@ -1191,7 +1191,7 @@ export var Warning = React.createClass({
     this.setState({
       closed: true
     });
-  }, 
+  },
   render: function () {
     return (
       <div className={"width-10 padding-full-1 carousel wrapper-12 margin-3 warning"} style = {(this.state.closed) ? {display: 'none'} : {display: 'block'}}>
@@ -1206,16 +1206,16 @@ export var CourseCatalog = React.createClass({
     departments: []
   },
   fetchData: function () {
-    var idx = parseInt((Math.random() * this.props.departments.length)); 
-    var tempData = this.props.departments[idx]; 
+    var idx = parseInt((Math.random() * this.props.departments.length));
+    var tempData = this.props.departments[idx];
     var randomList = (Array(5).fill(1)).map((constant, index) => {
       return (parseInt((Math.random() * tempData['array_agg'].length)));
     });
     var mappedCourses = randomList.map((index, c) => {
       if (tempData['array_agg'][index])
         return (tempData['array_agg'][index]);
-    }); 
-    
+    });
+
     tempData['array_agg'] = mappedCourses;
 
     return (tempData);

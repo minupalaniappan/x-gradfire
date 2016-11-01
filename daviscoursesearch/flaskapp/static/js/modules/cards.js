@@ -27,7 +27,7 @@ export var Template = React.createClass({
           case 3:
             break;
           case 4:
-            element = (<Catalog 
+            element = (<Catalog
                         key={common.createReactRootIndex()}
                         index={common.createReactRootIndex()}
                         {...this.props}
@@ -61,21 +61,26 @@ export var NumberList = React.createClass({
   },
   render: function () {
     var count = this.props.column_size/this.props.columns;
+    let aggregates = null;
+    if(this.props.answer_count != null) {
+      aggregates = (<div><p className="regular">
+            {this.props.available_seats} available seats
+          </p>
+          <span className="dot"></span>
+          <p className="regular">{this.props.answer_count} answers</p>
+          <span className="dot"></span></div>);
+    }
     return (
       <div className="column-12 list_caption padding-full-1">
         <div className="">
-          <a href = {this.props.url} className = "inline large">{this.props.subject}{this.props.number}<span className="inline margin-side-1">{this.props.title}</span></a>
+          <a href = {this.props.url} className = "inline large">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}<span className="inline margin-side-1">{this.props.title}</span></a>
         </div>
         <div className="qaheader padding-vert-none">
           <p className="regular">{this.props.units_frmt} units</p>
           <span className="dot"></span>
-          <p className="regular">
-            {this.props.waitlist_length} students waitlisted
-          </p>
-          <span className="dot"></span>
-          <p className="regular">{this.props.answer_count} answers</p>
-          <span className="dot"></span>
+          {aggregates}
           <p className="regular">Avg. Grade: {this.props.avg_grade_letter}</p>
+          <p className="column-6">{this.props.description}</p>
         </div>
       </div>
     );
@@ -98,7 +103,7 @@ export var Catalog = React.createClass({
       return (
         <p key = {common.createReactRootIndex()} className="link padding-1"><a href = {"/course/" + subject + "/" + course}>{subject + " " + course}</a></p>
       )
-    }); 
+    });
     return (
       <div className = {"center margin-vert-3"}>
         <h3><a href = {"/search?q=" + subject} style={{fontSize: "13px"}}>{title}</a></h3>
