@@ -39,4 +39,5 @@ else {
   window.onload = start;
 }
 
-ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
+if (document.getElementById('autocompleteSearch'))
+  ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
