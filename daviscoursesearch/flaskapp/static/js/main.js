@@ -23,7 +23,7 @@ var initByPage = {
   'instructor': instructor._init,
   'signup': signup._init,
   'user_settings': user_settings._init,
-  'onboard': onboard._init, 
+  'onboard': onboard._init,
   'index': index._init
 };
 

@@ -27,7 +27,7 @@ export var Template = React.createClass({
           case 3:
             break;
           case 4:
-            element = (<Catalog 
+            element = (<Catalog
                         key={common.createReactRootIndex()}
                         index={common.createReactRootIndex()}
                         {...this.props}
@@ -62,7 +62,6 @@ export var NumberList = React.createClass({
   render: function () {
     var count = this.props.column_size/this.props.columns;
     let aggregates = null;
-    console.log(this.props.answer_count);
     if(this.props.answer_count != null) {
       aggregates = (<div><p className="regular">
             {this.props.available_seats} available seats
@@ -104,7 +103,7 @@ export var Catalog = React.createClass({
       return (
         <p key = {common.createReactRootIndex()} className="link padding-1"><a href = {"/course/" + subject + "/" + course}>{subject + " " + course}</a></p>
       )
-    }); 
+    });
     return (
       <div className = {"center margin-vert-3"}>
         <h3><a href = {"/search?q=" + subject} style={{fontSize: "13px"}}>{title}</a></h3>
