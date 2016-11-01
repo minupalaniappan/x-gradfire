@@ -200,8 +200,8 @@ const TranscriptUpload = React.createClass({
                         value = {this.state.transcript}
                         className = "width-10 padding-full-1"
                         style = {{border: 'none', color: '#AAADAD', border: '1px solid #F5F5F5', fontSize: '18px'}}
-                        onClick={() => {this.focus();this.select();}} />
-              <input className = "load margin-2 padding-full-1" disabled={(this.state.transcript) ? 'disabled' : ''} type="submit" value = {(this.state.transcript) ? 'Finish' : 'Fill in all fields'}/>
+                        onChange={this.handleChange} />
+              <input className = "load margin-2 padding-full-1" disabled={(this.state.transcript === '') ? 'disabled' : ''} type="submit" value = {(this.state.transcript) ? 'Finish' : 'Fill in all fields'}/>
           </div>
         </div>);
     }
