@@ -21,7 +21,7 @@ def addAdvice(user_id, subject, number, title, advice):
 
 def deleteAdvice(user_id, advice_id):
     cur = conn.cursor()
-    cur.execute("DELETE FROM course_advice WHERE user_id = %s AND advice_id = %s",
+    cur.execute("DELETE FROM course_advice WHERE user_id = %s AND id = %s",
         (user_id, advice_id))
 
 def saveAdvice(user_id, advice_id):

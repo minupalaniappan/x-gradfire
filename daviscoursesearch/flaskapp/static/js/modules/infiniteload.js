@@ -12,6 +12,9 @@ export var InfiniteList = React.createClass({
     },
 
     buildElements: function(page) {
+        if(this.state.isInfiniteLoading) {
+            return;
+        }
         this.setState({
             isInfiniteLoading: true,
             page: page

@@ -734,7 +734,8 @@ def log_error():
 @auth_required
 def delete_advice(advice_id):
     if service.api.advice.advice_is_owned_by_user(session['user_id'], advice_id):
-        service.api.advice.delete_advice(session['user_id'])
+        service.api.advice.delete_advice(session['user_id'], advice_id)
+        return service.api.SUCCESS
     else:
         return abort(403)
 
