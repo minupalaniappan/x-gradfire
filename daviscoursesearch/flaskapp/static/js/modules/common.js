@@ -1116,7 +1116,7 @@ export var ToggleBody = React.createClass({
           }>Show areas</button>) : (null)}
           <div className={(Object.keys(section['toggles']).length > 5) ? "showhide padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal"}>
             {
-            (section['type'] === 'radio') ?
+            (section['type'] === 'checkbox') ?
                 (Object.keys(section['toggles']).map((key, innerIndex) => {
                   return (
                     <Toggle toggle={section['toggles'][key]}
