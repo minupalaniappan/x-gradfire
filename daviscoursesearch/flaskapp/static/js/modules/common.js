@@ -357,7 +357,7 @@ export var Question = React.createClass ({
         votes: ++this.state.votes
       });
 
-      if(window.USER_META['role'] !== student) {
+      if(window.USER_META['role'] !== 'student') {
         var newEndorsements = this.props.endorsements;
         newEndorsements = newEndorsements.concat(window.USER_META);
         this.setState({
@@ -651,6 +651,7 @@ export var PaginatedQuestions = React.createClass({
         columns = {1}
         id = {'questions'}
         hasFunctions={false}
+        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
         key={createReactRootIndex()}
@@ -659,12 +660,8 @@ export var PaginatedQuestions = React.createClass({
   },
   render: function () {
     var questions = this.renderQuestions();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">ASK A QUESTION</p></div>);
     return (
       <div className="padding-none">
-          { emptyText }
           { questions }
       </div>
     )
@@ -714,6 +711,7 @@ export var PaginatedAdvice = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'advice'}
+        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advices'}
         key={createReactRootIndex()}
@@ -723,12 +721,8 @@ export var PaginatedAdvice = React.createClass({
   render: function () {
     this.determineData();
     var advice = this.renderAdvice();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">REVIEW THIS COURSE</p></div>);
     return (
       <div>
-        { emptyText }
         { advice }
       </div>
     )
@@ -774,6 +768,7 @@ export var PaginatedCourse = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'course'}
+        hasData = {this.state.hasData}
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
@@ -786,12 +781,8 @@ export var PaginatedCourse = React.createClass({
   render: function () {
     this.determineData();
     var courses = this.renderCourse();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">FIND COURSES</p></div>);
     return (
       <div>
-        { emptyText }
         { courses }
       </div>
     )

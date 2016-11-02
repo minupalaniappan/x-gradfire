@@ -29,6 +29,8 @@ export var InfiniteList = React.createClass({
             }
             this.setState(endState);
         }.bind(this));
+        console.log(this.isMounted());
+        console.log(this.state.isAtEnd);
     },
 
     handleInfiniteLoad: function() {
