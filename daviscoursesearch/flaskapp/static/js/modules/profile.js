@@ -3,7 +3,7 @@ import * as update from 'update'
 import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
 import * as cards from 'cards'
-
+x
 function initBlock () {
 	var blocks = Array.from(document.getElementsByClassName('carousel'));
 	blocks[0].style.display = 'block';
@@ -67,7 +67,7 @@ function studentMain () {
 		questionApiFunc={Questions.relevantAnswers}
 		/>
 
-	const transcript_warning = (<common.Warning 
+	const transcript_warning = (<common.Warning
 									message = {'Your transcript is out of date, please update it!'}
 									link = {'/settings'}
 								/>);

@@ -923,7 +923,7 @@ export var QAStream = React.createClass({
           localData: that.state.localData.concat(addedAdvice)
         });
       });
-      
+
   },
   sendQuestion: function (response) {
     var addedQuestion;
@@ -1083,31 +1083,30 @@ export var ToggleBody = React.createClass({
     });
     return (togglesToReturn);
   },
-  determineCheck: function (value) {
-    if (value && (parseInt(this.state.localParams[value]) === 1))
+  determineCheck: function (key) {
+    if (key && (parseInt(this.state.localParams[key]) === 1))
       return(true);
     return (false);
   },
-  executeFilters: function () {
-    var params = this.accessSortToggle(this.state.localParams, 'delete');
-    params[this.state.sortParam] = 1;
-    refreshWithNewParam(params);
-    this.forceUpdate()
-  },
   toggleFilter: function (event) {
-    var isChecked = event.props.toggle, params = this.state.localParams;
+    var isChecked = event.props.toggle, params = getUrlParameters();
     if (params[isChecked]) {
       delete params[isChecked];
     }
     else {
       params[isChecked] = "1"
     }
-    this.setState({
-      localParams: params
-    });
+
+    refreshWithNewParam(params);
   },
   toggleMobileOptions: function () {
 
+  },
+  anyToggleChecked: function(toggles) {
+    const urlParams = getUrlParameters()
+    return Object.values(toggles).some(function(param) {
+      return urlParams[param] === 1
+    });
   },
   render: function () {
     console.log(getUrlParameters()[this.props.toggles[0]['name']])
@@ -1128,7 +1127,7 @@ export var ToggleBody = React.createClass({
               }
             }
           }>Show areas</button>) : (null)}
-          <div className={(Object.keys(section['toggles']).length > 5) ? "showhide padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal"}>
+          <div className={(Object.keys(section['toggles']).length > 5 && !this.anyToggleChecked(section['toggles'])) ? "showhide padding-1 paddingNoneHorizontal mobileFalse" : "padding-1 paddingNoneHorizontal"}>
             {
             (section['type'] === 'checkbox') ?
                 (Object.keys(section['toggles']).map((key, innerIndex) => {
@@ -1156,7 +1155,6 @@ export var ToggleBody = React.createClass({
       );
     });
     return (<div key = {createReactRootIndex()}>
-              <button className = "load margin-1" onClick={this.executeFilters}>Apply</button>
               {components}
             </div>
            )

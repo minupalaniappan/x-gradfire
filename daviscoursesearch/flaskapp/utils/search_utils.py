@@ -309,4 +309,4 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
     request_args['term_year'], request_args['term_month'] = previous_term(*term)
     return courses_and_sections_for_search(request_args, user_meta, instructors)
 
-  return courses_and_sections, ge_areas_for_query(courses_and_sections, user_meta)
+  return courses_and_sections

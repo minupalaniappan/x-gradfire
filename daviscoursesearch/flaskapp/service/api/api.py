@@ -61,11 +61,10 @@ def subjectsFromQuery(query, tokens):
     subjects_from_tokens = map(lambda code: {'code': code, 'name': constants.SUBJECT_NAMES_BY_CODE[code]}, subject_codes_from_tokens)
 
     subject_codes_from_kw, names_headlined, _ = search_utils.subject_candidates_for_keywords(query.split())
-    subjects_from_kw = map(lambda subject: {'code': subject[0], 'name': subject[1]},
-        zip(subject_codes_from_kw, names_headlined))
-
+    subjects_from_kw = list(map(lambda subject: {'code': subject[0], 'name': subject[1]},
+        zip(subject_codes_from_kw, names_headlined)))
     subjects = chain(subjects_from_tokens, subjects_from_kw)
-    uniqueSubjects = {subject['code']:subject for subject in subjects}.values()
+    uniqueSubjects = utils.unique_everseen(subjects, key=lambda subject: subject['code'])
 
     return list(uniqueSubjects)
 
@@ -88,7 +87,6 @@ def autocompleteCourse(query):
     """
     tokens = tokenizer.tokenize(query)
     subjects = subjectsFromQuery(query, tokens)
-
     subjectSuggestions = suggestionsForSubjects(subjects)
     courseSuggestions = courseSuggestionsFromSubjectsAndTokens(subjects, tokens)
 

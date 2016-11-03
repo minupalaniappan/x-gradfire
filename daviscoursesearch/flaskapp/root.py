@@ -400,7 +400,7 @@ def search():
     if request.args.get('term_year'):
         fall_back = False # Don't automatically produce alternate results if a specific term
                           # is queried.
-    courses, courses_ge_areas = courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=fall_back)
+    courses  = courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=fall_back)
     all_sections = list(chain(*[course['sections'] for course in courses]))
     instructors = [(instr_id, name, any(section['instructor_id'] == instr_id for section in all_sections), url) for instr_id, name, url in instructors]
     instructors =  sorted(instructors, key=lambda instr: instr[2], reverse=True)
@@ -427,12 +427,14 @@ def search():
             context['prev_session'] = const.PRETTY_SESSION_BY_MONTH[prev_term_month]
             context['prev_term_link'] = url_modify_keys(term_year=prev_term_year, term_month=prev_term_month)
 
+    courses_ge_areas = set(list(chain(*[course['ge_areas'] for course in courses])))
 
     return render_template('pages/results.html',
         request_args=request_args,
         instructors=instructors,
         courses=courses,
-        ge_codes_by_area={v: k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()},
+        ge_codes_by_area={v: k for k, v in const.GE_AREAS_BY_OASIS_ABBRV.items()
+            if v in courses_ge_areas},
         courses_ge_areas=courses_ge_areas,
         **context)
 

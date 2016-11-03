@@ -5,10 +5,10 @@ import * as cards from 'cards'
 export var _init = function() {
 	var binaryToggles;
 	if (window.USER_META && window.USER_META['role'] === 'student')
-		binaryToggles = {Grades: 'grades', Completed: 'pslz_no_cc'};
+		binaryToggles = {Grades: 'grades', 'Hide my completed': 'pslz_no_cc'};
 	else
 		binaryToggles = {Grades: 'grades'};
-	var sortToggles = {Forum: 'size', Grades: 'avg_grade', Seats: 'seats_avail', Code: 'number'}
+	var sortToggles = {Popularity: 'size', Grades: 'avg_grade', 'Available Seats': 'seats_avail', 'Number': 'number'}
 	var courseToggles = [
 		{title: 'SORT', name: 'sort', toggles: sortToggles, type: 'dropdown'},
 		{title: 'TOGGLES', toggles: binaryToggles, type: 'checkbox'},
