@@ -48,7 +48,7 @@ export var GenericBlock = React.createClass({
 
 
 		return (
-			<div className={"column-" + this.props.column_size}>
+			<div>
 				<div id = {this.props.id} className={(!this.props.header) ? "column-12" : "column-12 card-col"}>
 					{(this.props.header) ? <div>
 						{headerText}

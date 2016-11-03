@@ -4,49 +4,49 @@ import * as common from 'common'
 export var InfiniteList = React.createClass({
     getInitialState: function() {
         return {
-            elements: [],
+            elements: this.buildElements(1),
             isInfiniteLoading: false,
             page: 1,
-            isAtEnd: false
+            isAtEnd: this.getIsAtEnd(this.buildElements(1))
         }
     },
-
+    getIsAtEnd: function (arr) {
+        if (arr.length)
+            return false;
+        return true;
+    }, 
     buildElements: function(page) {
-        if(this.state.isInfiniteLoading) {
-            return;
-        }
-        this.setState({
-            isInfiniteLoading: true,
-            page: page
-        });
-        this.props.fetchComponentsWithCallback(page, function(elements) {
-            const that = this;
-            var endState = {isInfiniteLoading: false}
-            if(elements.length == 0) {
-                endState['isAtEnd'] = true;
-            } else {
-                endState['elements'] = that.state.elements.concat(elements)
-            }
-            this.setState(endState);
-        }.bind(this));
-        console.log(this.isMounted());
-        console.log(this.state.isAtEnd);
-    },
-
-    handleInfiniteLoad: function() {
         var that = this;
-        if (!this.state.isAtEnd) {
-            this.buildElements(this.state.page + 1);
-        } else {
-            this.setState({
-                isInfiniteLoading: false,
-                isAtEnd: true
-            });
-        }
-
+        var elems = [];
+        this.props.fetchComponentsWithCallback(page, function(elements) {
+          elems = elements;
+        });
+        return (elems);
     },
-    componentDidMount: function () {
-        this.buildElements(1);
+    handleInfiniteLoad: function() {
+        if (!this.state.isAtEnd) {
+            var that = this;
+            this.setState({
+                isInfiniteLoading: true,
+                page: this.state.page+1
+            });
+            setTimeout(function() {
+                that.setState({
+                    isInfiniteLoading: false
+                });
+                if (!that.state.isAtEnd) {
+                    newElements = that.buildElements(that.state.page);
+                    that.setState({
+                        elements: that.state.elements.concat(newElements)
+                    });
+                    if (newElements.length) {
+                        that.setState({
+                            isAtEnd: true
+                        });
+                    }
+                }
+            }, 2500);
+        }
     },
     elementInfiniteLoad: function() {
         return (<div className="column-12 center padding-1"><button className="infinite-list-item load center column-2 wrapper-2">

@@ -16,9 +16,10 @@ var sassVariables;
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
 
 function lineBreaksFromNewlines(text) {
-  return text.split("\n").map((item, index) => {
-    return (index === 0) ? item : [<br/>, item]
-  })
+  if (text)
+    return text.split("\n").map((item, index) => {
+      return (index === 0) ? item : [<br/>, item]
+    })
 }
 
 export function adjustHeight(el){
@@ -570,17 +571,17 @@ export var Response = React.createClass({
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var responseBar;
     if ((this.props.isAnchor))
-      responseBar = (<form className="column-12 border">
+      responseBar = (<div className="column-12 border">
                       <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={this.enterToSubmit} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
-                      </form>);
+                      </div>);
     else
-      responseBar = (<form className="column-12">
+      responseBar = (<div className="column-12">
                       <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={this.enterToSubmit} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
-                    </form>);
+                    </div>);
     return (
       <div>{responseBar}</div>
     )
@@ -899,7 +900,9 @@ export var QAStream = React.createClass({
   },
   addAdvice: function (text) {
     var addedAdvice;
+    var that = this;
       AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
+        console.log(payload);
         addedAdvice = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...payload}
@@ -907,10 +910,11 @@ export var QAStream = React.createClass({
                           columns = {1}
                           column_size = {12}
                           className = "column-12 padding-none"/>);
+        that.setState({
+          localData: that.state.localData.concat(addedAdvice)
+        });
       });
-      this.setState({
-        localData: this.state.localData.concat(addedAdvice)
-      });
+      
   },
   sendQuestion: function (response) {
     var addedQuestion;
@@ -1074,7 +1078,6 @@ export var ToggleBody = React.createClass({
   executeFilters: function () {
     var params = this.accessSortToggle(this.state.localParams, 'delete');
     params[this.state.sortParam] = 1;
-    console.log(params);
     refreshWithNewParam(params);
     this.forceUpdate()
   },
