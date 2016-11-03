@@ -1,5 +1,5 @@
 from .db_utils import conn
-from .discussion_utils import escape_user_content
+from .discussion_utils import escape_user_content, add_timestamp_ago, convert_timestamps
 from . import utils
 from psycopg2 import IntegrityError
 
@@ -13,7 +13,8 @@ def addAdvice(user_id, subject, number, title, advice):
                 (select course_advice.*,
                     1 votes,
                     true user_voted,
-                    true is_owner) as t)""", (user_id, subject, number, title, advice))
+                    true is_owner,
+                    'Just now' timestamp_ago) as t)""", (user_id, subject, number, title, advice))
         return cur.fetchone()[0]
     except IntegrityError:
         return {'type': 'api_error', 'message': 'You already contributed this advice'}
@@ -77,4 +78,6 @@ def _adviceQueryForUserId(user_id, whereConditions=('true',), sort='recent', lim
 
     cur = conn.cursor()
     cur.execute(query, values)
-    return [row[0] for row in cur.fetchall()]
+    advice = [row[0] for row in cur.fetchall()]
+    advice = map(convert_timestamps, advice)
+    return list(map(add_timestamp_ago, advice))

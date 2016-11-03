@@ -5,6 +5,7 @@ from .utils import _subjectNumberPairsForCourses
 import html
 import json
 import psycopg2
+import timeago
 from datetime import datetime
 from flask import url_for
 #import dateutil.parser
@@ -169,13 +170,24 @@ def questions_and_answers_for_courses(courses, user_id, sort='recent', limit='AL
 def questions_and_answers_for_subject(subject, user_id, sort='recent', limit='ALL', offset=0):
     return question_query_for_user_id(user_id, ('q.subject = %s', subject), sort=sort, limit=limit, offset=offset)
 
+def add_timestamp_ago(timestamped_dict):
+    now = datetime.now()
+    timestamped_dict['timestamp_ago'] = timeago.format(timestamped_dict['timestamp'], now)
+    return timestamped_dict
+
+def add_timestamp_ago_answers(question):
+    for answer in question['answers']:
+        add_timestamp_ago(answer)
+    return question
+
 def transformQuestionRows(questions, userId):
     questions = [convert_timestamps(question[0]) for question in questions]
     questions = [escape_user_content(question) for question in questions]
     questions = [add_user_answered(question, userId) for question in questions]
     questions = [add_url_to_question(question) for question in questions]
     questions = map(add_answer_count, questions)
-
+    questions = map(add_timestamp_ago, questions)
+    questions = map(add_timestamp_ago_answers, questions)
     return list(questions)
 
 def answers_for_courses(courses, user_id):
@@ -202,8 +214,9 @@ def answers_for_courses(courses, user_id):
     cur = db_conn.cursor()
     subjectNumberPairs = _subjectNumberPairsForCourses(courses)
     cur.execute(q, (user_id, user_id, subjectNumberPairs))
-
-    return cur.fetchone()[0]
+    answers = cur.fetchone()[0]
+    answers = map(add_timestamp_ago, answers)
+    return list(answers)
 
 def questions_and_answers_for_course(subject, number, user_id):
     return questions_and_answers_for_courses([{'subject': subject, 'number': number}], user_id)
@@ -230,7 +243,8 @@ def store_question(subject, number, term_year, term_month, question, user_id):
                 1 votes,
                 true user_voted,
                 true is_owner,
-                '[]'::json answers) as t)
+                '[]'::json answers
+                'Just now' timestamp_ago) as t)
             """, (user_id, html.escape(question.strip()), subject, number, term_year, term_month))
 
     except psycopg2.IntegrityError as e:
@@ -258,7 +272,8 @@ def store_answer(question_id, user_id, answer):
                 course_answers.*,
                 true user_voted,
                 1 votes,
-                true is_owner) as t)""",
+                true is_owner,
+                'Just now' timestamp_ago) as t)""",
             (user_id, question_id, html.escape(answer.strip())))
     except psycopg2.IntegrityError:
         return {'type': 'api_error', 'message': 'You already answered this question'}

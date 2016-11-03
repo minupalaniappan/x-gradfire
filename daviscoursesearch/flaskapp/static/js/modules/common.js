@@ -35,26 +35,6 @@ export function prettyDateAndTime() {
     return [(now.getMonth() + 1), now.getDate(), now.getFullYear()].join('/');
   }
 
-export function prettyTimeStamp(string) {
-  // time string must comply with ISO 8601
-  var timeStamp = new Date(string),
-  current = new Date(),
-  locale = "en-us",
-  day = timeStamp.getDate(),
-  month = timeStamp.toLocaleString(locale, { month: "long" }),
-  diffTime = new Date((timeStamp.getTime() - current.getTime()));
-
-  if ((current.getTime() - timeStamp.getTime()) > 86400000)
-    return (month + " " + day);
-  else if (diffTime.getHours() > 1 && diffTime.getHours() < 24)
-    return (diffTime.getHours() + " hours ago");
-  else if (diffTime.getMinutes() && diffTime.getHours() < 1) // can getHours() = 1 and getMinutes() = 0
-    return (diffTime.getMinutes() + " minutes ago");
-  else
-    return (diffTime.getSeconds() + " seconds ago");
-
-}
-
 export var API = {
       addQuestion: '/api/add_question',
       addAnswer: '/api/add_answer',
@@ -462,7 +442,7 @@ export var Question = React.createClass ({
             <div className = "inline middle">
               <div className="column-12 qaheader">
                 <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
-                <p className="small">{prettyTimeStamp(this.props.timestamp)}</p><span className="dot"></span>
+                <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
                 <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
                 <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
                 { delQuestionButton }
@@ -519,7 +499,7 @@ export var Answer = React.createClass({
                 <p className = "regular">{lineBreaksFromNewlines(this.props.answer)}</p>
             </div>
             <div className="qaheader">
-                <p className="small">{prettyTimeStamp(this.props.timestamp)}</p>
+                <p className="small">{this.props.timestamp_ago}</p>
                 <span className="dot"></span><p className="small">{this.props.votes} Votes</p>
                 { voteAnswer }
                 { deleteAnswer }
@@ -829,6 +809,7 @@ export var Advice = React.createClass({
           <div className="column-12 qaheader paddingNoneVertical">
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p><span className="dot"></span>
+            <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
             { deleteAdvice }
           </div>
           <div className="column-12"><p className="large">{lineBreaksFromNewlines(this.props.advice)}</p></div>
