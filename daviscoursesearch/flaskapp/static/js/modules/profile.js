@@ -81,7 +81,7 @@ function studentMain () {
 		ReactDOM.render(transcript_warning, document.getElementById('transcript_warning'));
 
 	ReactDOM.render(<common.CourseStream
-		functionAPI = {Courses.savedCourses}
+		courseApiFunc = {Courses.savedCourses}
 		caption = {'Classes you follow'}
 		header = {'Favorites'}
 		column_size = {12}
@@ -89,7 +89,7 @@ function studentMain () {
 		type = {'following'}
 	/>, document.getElementById('saved_courses'));
 	ReactDOM.render(<common.CourseStream
-		functionAPI = {Courses.completedCourses}
+		courseApiFunc = {Courses.completedCourses}
 		caption = {'Classes you have finished'}
 		header = {'History'}
 		column_size = {12}

@@ -631,6 +631,7 @@ export var PaginatedQuestions = React.createClass({
         column_size = {12}
         columns = {1}
         id = {'questions'}
+        hasData = {this.state.hasData}
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
@@ -640,12 +641,8 @@ export var PaginatedQuestions = React.createClass({
   },
   render: function () {
     var questions = this.renderQuestions();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">ASK A QUESTION</p></div>);
     return (
       <div className="padding-none">
-          { emptyText }
           { questions }
       </div>
     )
@@ -695,6 +692,7 @@ export var PaginatedAdvice = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'advice'}
+        hasData = {this.state.hasData}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advices'}
         key={createReactRootIndex()}
@@ -704,12 +702,8 @@ export var PaginatedAdvice = React.createClass({
   render: function () {
     this.determineData();
     var advice = this.renderAdvice();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">REVIEW THIS COURSE</p></div>);
     return (
       <div>
-        { emptyText }
         { advice }
       </div>
     )
@@ -738,17 +732,28 @@ export var PaginatedCourse = React.createClass({
       }
     });
   },
-  fetchCourseWithCallback: function(page, callback) {
-    this.props.courseApiFunc(page, (courses) => {
-      var components = courses.map((course) => {
-        return (<cards.Template key={createReactRootIndex()}
-                                {...course}
-                                columns = {1}
-                                column_size = {this.props.column_size}
-                                className = "column-12"/>);
+  fetchCourses: function (courses) {
+    var components = courses.map((course) => {
+      return (<cards.Template key={createReactRootIndex()}
+                              {...course}
+                              columns = {1}
+                              column_size = {this.props.column_size}
+                              className = "column-12"/>);
       });
-      callback(components)
-    })
+    return (components); 
+  }, 
+  fetchCourseWithCallback: function(page, callback=null) {
+    console.log(page, callback);
+    if (!callback) {
+      callback = page; 
+      this.props.courseApiFunc((courses) => {
+        callback(this.fetchCourses(courses));
+      })
+    } else {
+      this.props.courseApiFunc(page, (courses) => {
+        callback(this.fetchCourses(courses));
+      });
+    }
   },
   renderCourse: function () {
     var components = (<GenericBlock
@@ -756,6 +761,7 @@ export var PaginatedCourse = React.createClass({
         columns = {1}
         id = {'course'}
         hasFunctions={false}
+        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
         header = {this.props.header}
@@ -767,12 +773,8 @@ export var PaginatedCourse = React.createClass({
   render: function () {
     this.determineData();
     var courses = this.renderCourse();
-    var emptyText;
-    if (!this.state.hasData)
-      emptyText = (<div className="center"><p className="heavy padding-1 gray">FIND COURSES</p></div>);
     return (
       <div>
-        { emptyText }
         { courses }
       </div>
     )
@@ -962,46 +964,15 @@ export var CourseStream = React.createClass({
   },
   componentDidMount: function () {
     var that = this;
-    if (!this.props.functionAPI) {
-      var content = (<PaginatedCourse
-                  header = {this.props.header}
-                  caption = {this.props.caption}
-                  column_size = {this.props.column_size}
-                  courseApiFunc={this.props.courseApiFunc}
-             />);
-      that.setState({
-        object: content
-      })
-    }
-    else {
-        this.props.functionAPI((elements) => {
-            var convertedObjects;
-            if (elements.length) {
-              convertedObjects = elements.map((element, index) => {
-                return (
-                  <cards.Template key={createReactRootIndex()}
-                      {...element}
-                      columns = {1}
-                      column_size = {this.props.column_size}
-                      className = "column-12"
-                  />
-                )
-              });
-            } else {
-              convertedObjects = (<div className={"center"}><p className={"heavy gray padding-1"}>GO FOLLOW COURSES</p></div>)
-            }
-            var newObject = (<div className="column-12 card-col">
-                              <div className="column-12 paddingNoneVertical">
-                                <h2>{this.props.header}</h2>
-                                <p className="large padding-1">{this.props.caption}</p>
-                              </div>
-                              {convertedObjects}
-                            </div>);
-            that.setState({
-              object: newObject
-            })
-        });
-      }
+    var content = (<PaginatedCourse
+                header = {this.props.header}
+                caption = {this.props.caption}
+                column_size = {this.props.column_size}
+                courseApiFunc={this.props.courseApiFunc}
+           />);
+    that.setState({
+      object: content
+    })
   },
   render: function () {
       return (

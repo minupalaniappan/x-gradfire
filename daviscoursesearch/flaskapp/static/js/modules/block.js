@@ -41,7 +41,7 @@ export var GenericBlock = React.createClass({
 		if (this.props.header)
 			headerText = (<div className = "column-12"><h2>{this.props.header}</h2><p className="large padding-1">{this.props.caption}</p></div>);
 
-		if (this.props.hasData)
+		if (!this.props.hasData)
 			component = (<p className={"center column-12 regular"}>No content found!</p>);
 		else if (this.props.fetchComponentsWithCallback !== null)
 			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
