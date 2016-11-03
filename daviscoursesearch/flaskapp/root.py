@@ -23,12 +23,13 @@ import math
 import time
 from . import service
 app = Flask(__name__)
-app.debug = (config.host != '0.0.0.0')
+app.debug = False
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
-from raven.contrib.flask import Sentry
-sentry = Sentry(app, dsn=config.sentry_dsn)
+if config.env == 'production':
+    from raven.contrib.flask import Sentry
+    sentry = Sentry(app, dsn=config.sentry_dsn)
 
 # Profiler
 # if app.debug:
@@ -38,6 +39,8 @@ sentry = Sentry(app, dsn=config.sentry_dsn)
 
 @app.errorhandler(Exception)
 def handle_exception(error):
+    if sentry:
+        sentry.captureException()
     exception_summary = {
         'time': datetime.now().isoformat(),
         'url': request.url,
