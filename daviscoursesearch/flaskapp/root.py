@@ -23,10 +23,13 @@ import math
 import time
 from . import service
 app = Flask(__name__)
-app.debug = (config.host != '0.0.0.0')
+app.debug = False
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+if config.env == 'production':
+    from raven.contrib.flask import Sentry
+    sentry = Sentry(app, dsn=config.sentry_dsn)
 
 # Profiler
 # if app.debug:
@@ -36,6 +39,8 @@ app.secret_key = secret_key
 
 @app.errorhandler(Exception)
 def handle_exception(error):
+    if sentry:
+        sentry.captureException()
     exception_summary = {
         'time': datetime.now().isoformat(),
         'url': request.url,
@@ -130,7 +135,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'term_session': const.PRETTY_SESSION_BY_MONTH[session['term_month']],
             'current_term': const.CURRENT_TERM,
             'active_term': const.ACTIVE_TERM,
-            'env': 'production' if config.db_name == 'dcs_dev' else 'dev',
+            'env': config.env,
             'notifications': notifications,
             'has_unread_notifications': any(not notif['read'] for notif in notifications)
         }

@@ -33,7 +33,13 @@
     }
   }
   </script>
-
+  {% if env == 'production' %}
+    <script src="https://cdn.ravenjs.com/3.8.0/raven.min.js"
+      crossorigin="anonymous"></script>
+    <script>
+    Raven.config('https://7608018366b54a2ba4fe3c013af9ad35@sentry.io/110631').install()
+    </script>
+  {% endif %}
   <script>
   {% include 'includes/bootstrap.js' %}
   </script>
