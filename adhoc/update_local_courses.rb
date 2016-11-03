@@ -16,7 +16,7 @@ end.parse!
 
 file = Tempfile.new('discourse')
 
-system("aws s3 cp s3://ucdiscourse/db/latest.dump #{file.path}")
+system("aws s3 cp s3://gradfire/db/latest.dump #{file.path}")
 if options[:erase]
     system("psql #{DB_NAME} -c 'DROP TABLE courses CASCADE;
         DROP TABLE courses_grades CASCADE;

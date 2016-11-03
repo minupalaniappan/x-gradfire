@@ -1,1 +1,1 @@
-update students set email = 'team@ucdiscourse.com' where name = 'Discourse';
+update students set email = 'team@gradfire.com' where name = 'Discourse';

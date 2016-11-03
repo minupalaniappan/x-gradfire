@@ -8,10 +8,10 @@ INSERT INTO course_advice (user_id, subject, number, title, advice, timestamp, d
         ans.timestamp,
         ans.deleted
     FROM course_answers ans
-    JOIN students ON students.name = 'Discourse' and students.email = 'team@ucdiscourse.com'
+    JOIN students ON students.name = 'Discourse' and students.email = 'team@gradfire.com'
     JOIN course_questions q ON ans.question_id = q.id AND q.user_id = students.id
 );
 
 UPDATE course_questions SET deleted = true
  WHERE user_id = (SELECT id FROM students
-    WHERE students.name = 'Discourse' and students.email = 'team@ucdiscourse.com');
+    WHERE students.name = 'Discourse' and students.email = 'team@gradfire.com');

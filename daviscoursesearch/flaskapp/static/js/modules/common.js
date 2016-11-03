@@ -358,7 +358,7 @@ export var Question = React.createClass ({
         votes: ++this.state.votes
       });
 
-      if(window.USER_META['role'] !== 'student') {
+      if(window.USER_META['role'] !== student) {
         var newEndorsements = this.props.endorsements;
         newEndorsements = newEndorsements.concat(window.USER_META);
         this.setState({
@@ -652,7 +652,6 @@ export var PaginatedQuestions = React.createClass({
         columns = {1}
         id = {'questions'}
         hasFunctions={false}
-        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
         key={createReactRootIndex()}
@@ -661,8 +660,12 @@ export var PaginatedQuestions = React.createClass({
   },
   render: function () {
     var questions = this.renderQuestions();
+    var emptyText;
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">ASK A QUESTION</p></div>);
     return (
       <div className="padding-none">
+          { emptyText }
           { questions }
       </div>
     )
@@ -712,7 +715,6 @@ export var PaginatedAdvice = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'advice'}
-        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advices'}
         key={createReactRootIndex()}
@@ -722,8 +724,12 @@ export var PaginatedAdvice = React.createClass({
   render: function () {
     this.determineData();
     var advice = this.renderAdvice();
+    var emptyText;
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">REVIEW THIS COURSE</p></div>);
     return (
       <div>
+        { emptyText }
         { advice }
       </div>
     )
@@ -769,7 +775,6 @@ export var PaginatedCourse = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'course'}
-        hasData = {this.state.hasData}
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
@@ -782,8 +787,12 @@ export var PaginatedCourse = React.createClass({
   render: function () {
     this.determineData();
     var courses = this.renderCourse();
+    var emptyText;
+    if (!this.state.hasData)
+      emptyText = (<div className="center"><p className="heavy padding-1 gray">FIND COURSES</p></div>);
     return (
       <div>
+        { emptyText }
         { courses }
       </div>
     )
@@ -1028,7 +1037,7 @@ export var ToggleBody = React.createClass({
   getInitialState: function () {
     return ({
       localParams: getUrlParameters(),
-      sortParam: this.accessSortToggle(this.props.liveParams, 'add'),
+      sortParam: this.accessSortToggle(this.props.liveParams, 'add')
     })
   },
   getDefaultProps: function () {
@@ -1038,6 +1047,10 @@ export var ToggleBody = React.createClass({
     })
   },
   swapToggle: function (event) {
+    const params = getUrlParameters();
+    params[event.target.name] = event.target.value;
+    refreshWithNewParam(params);
+
     this.setState({
       sortParam: event.target.value
     });
@@ -1097,6 +1110,7 @@ export var ToggleBody = React.createClass({
 
   },
   render: function () {
+    console.log(getUrlParameters()[this.props.toggles[0]['name']])
     var that = this;
     var components = this.props.toggles.map((section, index) => {
       return (
@@ -1126,7 +1140,12 @@ export var ToggleBody = React.createClass({
                             key = {createReactRootIndex()}
                             type = {section['type']} />
                   );
-                })) : (<select key = {createReactRootIndex()} id = "sortSelect" className = "dropdown width-10" onChange={this.swapToggle} value={this.state.sortParam}>
+                })) : (<select key = {createReactRootIndex()}
+                               name={section['name']}
+                               id = "sortSelect"
+                               className = "dropdown width-10"
+                               onChange={this.swapToggle}
+                               value={getUrlParameters()[section['name']]}>
                           {Object.keys(section['toggles']).map((innerKey, innerIndex)=> {
                             return (<option key = {createReactRootIndex()} value={section['toggles'][innerKey]}>{innerKey}</option>);
                           })};

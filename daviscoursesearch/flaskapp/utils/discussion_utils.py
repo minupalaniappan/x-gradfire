@@ -20,7 +20,7 @@ class UnverifiedUserError(Exception):
 
 def discourseTeamUserId():
     cur = db_conn.cursor()
-    cur.execute("SELECT id FROM users WHERE email = 'team@ucdiscourse.com'")
+    cur.execute("SELECT id FROM users WHERE email = 'team@gradfire.com'")
 
     return cur.fetchone()[0]
 

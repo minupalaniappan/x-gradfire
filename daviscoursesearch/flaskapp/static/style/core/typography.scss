@@ -34,7 +34,7 @@ a {
 }
 
 .index-banner {
-    font-size: 39px; 
+    font-size: 39px;
     color: $logo-alt;
     text-align: right;
     line-height: 1.3em;
@@ -115,9 +115,9 @@ p, a, li {
         cursor: pointer;
     }
     &.metric {
-        color: $logo-alt; 
-        font-weight: 600; 
-        font-size: 14px; 
+        color: $logo-alt;
+        font-weight: 600;
+        font-size: 14px;
     }
     &.small-link {
         color: $primary
@@ -139,4 +139,8 @@ p, a, li {
     cursor: pointer;
 }
 
-
+.oneline-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
