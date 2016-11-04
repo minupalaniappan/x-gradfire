@@ -27,6 +27,7 @@ app.debug = False
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
+sentry = None
 if config.env == 'production':
     from raven.contrib.flask import Sentry
     sentry = Sentry(app, dsn=config.sentry_dsn)
@@ -41,6 +42,7 @@ if config.env == 'production':
 def handle_exception(error):
     if sentry:
         sentry.captureException()
+
     exception_summary = {
         'time': datetime.now().isoformat(),
         'url': request.url,

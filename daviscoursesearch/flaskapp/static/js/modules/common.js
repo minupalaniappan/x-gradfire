@@ -699,8 +699,8 @@ export var PaginatedCourse = React.createClass({
                               column_size = {this.props.column_size}
                               className = "column-12"/>);
       });
-    return (components); 
-  }, 
+    return (components);
+  },
   fetchCourseWithCallback: function(page, callback=null) {
     this.props.courseApiFunc(page, (courses) => {
       callback(this.fetchCourses(courses));
@@ -1075,10 +1075,11 @@ export var Toggle = React.createClass({
 
     var component = (<div className = "paddingNoneHorizontal" key = {createReactRootIndex()}>
                             <input className={"column-1"}
-                               type="checkbox" value={this.props.toggle}
+                               type="checkbox" name={this.props.toggle}
+                               id={this.props.toggle}
                                defaultChecked = {this.props.isChecked}
                                onChange={this.props.toggleFilter.bind(null, this)}/>
-                            <p className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</p></div>);
+                            <label htmlFor={this.props.toggle} className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</label></div>);
     return (
       <div>
         { component }
@@ -1114,33 +1115,39 @@ export var Warning = React.createClass({
 });
 
 export var CourseCatalog = React.createClass({
-  getDefaultProps: function () {
-    departments: []
+  getInitialState: function() {
+    departments: this.props.departments
   },
-  fetchData: function () {
-    var idx = parseInt((Math.random() * this.props.departments.length));
-    var tempData = this.props.departments[idx];
+  popRandomDepartment: function() {
+    const departments = this.state.departments;
+    var idx = parseInt((Math.random() * this.state.departments.length));
+    var tempData = this.state.departments.splice(idx, 1)[0];
+
+  },
+  nextDepartment: function () {
+    var department = popRandomDepartment();
+
     var randomList = (Array(5).fill(1)).map((constant, index) => {
-      return (parseInt((Math.random() * tempData['array_agg'].length)));
+      return (parseInt((Math.random() * department['numbers'].length)));
     });
     var mappedCourses = randomList.map((index, c) => {
-      if (tempData['array_agg'][index])
-        return (tempData['array_agg'][index]);
+      if (department['numbers'][index])
+        return (department['numbers'][index]);
     });
 
-    tempData['array_agg'] = mappedCourses;
+    department['numbers'] = mappedCourses;
 
-    return (tempData);
+    return (department);
   },
   render: function () {
-    var data = this.fetchData;
+    var nextDepartment = this.nextDepartment;
     var catalogs = (Array(50).fill(4)).map((constant, index) => {
       return (
         <cards.Template key={createReactRootIndex()}
           columns = {4}
           column_size = {12}
           className = "column-12 padding-none"
-          {...data()}/>
+          {...nextDepartment()}/>
 
       )
     });
