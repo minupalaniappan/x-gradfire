@@ -19,10 +19,10 @@ function hideBlocks () {
 function clearHighlight (event) {
 	var tabs = Array.from(document.getElementsByClassName('tabs'));
 	tabs.forEach((elem) => {
-		elem.className = 'tab column-2 tabs left padding-1';
+		elem.className = 'tab column-1 tabs center padding-1';
 	});
 	if (event)
-		event.target.className = 'tab column-2 tabs left selected padding-1';
+		event.target.className = 'tab column-1 tabs center padding-1 selected';
 }
 
 function selectTabToDisplay () {
@@ -46,15 +46,13 @@ function selectTabToDisplayMobile () {
 		clearHighlight();
 		var tabSelected = e.options[e.selectedIndex].value;
 		var highlightedTab = $('p[data-name='+ e.options[e.selectedIndex].value +']').get();
-		highlightedTab[0].className = 'tab column-2 tabs left selected padding-1';
+		highlightedTab[0].className = 'tab column-1 tabs center padding-d1 selecte';
 		document.getElementById(tabSelected).style.display = 'block';
 	});
 }
 
 function studentMain () {
 	ReactDOM.render(<common.CourseStream
-		caption = {'Find new classes that are core to your degree'}
-		header = {'Major discovery'}
 		column_size = {12}
 		id = {'major'}
 		type = {'major'}
@@ -66,13 +64,12 @@ function studentMain () {
 		column_size = {12}
 		questionApiFunc={Questions.relevantAnswers}
 		/>
-
 	const transcript_warning = (<common.Warning
 									message = {'Your transcript is out of date, please update it!'}
 									link = {'/settings'}
 								/>);
 
-	const contentContainer = (<div className="column-10">{answersForMe}</div>);
+	const contentContainer = (<div className="column-12">{answersForMe}</div>);
 	//const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications} className={"mobileTrue"}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
 	//ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
@@ -80,7 +77,7 @@ function studentMain () {
 	if (window.USER_META['transcript_needs_update'])
 		ReactDOM.render(transcript_warning, document.getElementById('transcript_warning'));
 
-	ReactDOM.render(<common.CourseStream
+	/*ReactDOM.render(<common.CourseStream
 		courseApiFunc = {Courses.savedCourses}
 		caption = {'Classes you follow'}
 		header = {'Favorites'}
@@ -95,17 +92,15 @@ function studentMain () {
 		column_size = {12}
 		id = {'completed'}
 		type = {'completed'}
-		/>, document.getElementById('previous_courses'));
+		/>, document.getElementById('previous_courses'));*/
 	ReactDOM.render(<common.CourseStream
 		column_size = {12}
-		header = {'Random'}
 		id = {'popular'}
 		type = {'random'}
 		courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
 	/>, document.getElementById('popular'));
 	ReactDOM.render(<common.CourseStream
 		column_size = {12}
-		header = {'General Education'}
 		id = {'breadth'}
 		type = {'ge'}
 		courseApiFunc = {User.discoveriesForType.bind(null, 'ge')}

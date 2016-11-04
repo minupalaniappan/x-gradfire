@@ -3,12 +3,13 @@ import * as common from 'common'
 
 export var InfiniteList = React.createClass({
     getInitialState: function() {
-        return {
-            elements: this.buildElements(1),
+        var initElements = this.buildElements(1);
+        return ({
+            elements: initElements,
             isInfiniteLoading: false,
             page: 1,
-            isAtEnd: this.getIsAtEnd(this.buildElements(1))
-        }
+            isAtEnd: this.getIsAtEnd(initElements)
+        });
     },
     getIsAtEnd: function (arr) {
         if (arr.length)
@@ -24,28 +25,25 @@ export var InfiniteList = React.createClass({
         return (elems);
     },
     handleInfiniteLoad: function() {
+        console.log("HIT");
         if (!this.state.isAtEnd) {
             var that = this;
             this.setState({
-                isInfiniteLoading: true,
-                page: this.state.page+1
+                page: this.state.page+1,
+                isInfiniteLoading: true
             });
-            setTimeout(function() {
+            if (!that.state.isAtEnd) {
+                newElements = that.buildElements(that.state.page);
                 that.setState({
-                    isInfiniteLoading: false
+                    isInfiniteLoading: false,
+                    elements: that.state.elements.concat(newElements)
                 });
-                if (!that.state.isAtEnd) {
-                    newElements = that.buildElements(that.state.page);
+                if (newElements.length) {
                     that.setState({
-                        elements: that.state.elements.concat(newElements)
+                        isAtEnd: true
                     });
-                    if (newElements.length) {
-                        that.setState({
-                            isAtEnd: true
-                        });
-                    }
                 }
-            }, 2500);
+            }
         }
     },
     elementInfiniteLoad: function() {
@@ -54,15 +52,19 @@ export var InfiniteList = React.createClass({
         </button></div>);
     },
     render: function() {
-        return <Infinite elementHeight={100}
-                         //containerHeight={400}
-                         infiniteLoadBeginEdgeOffset={200}
-                         onInfiniteLoad={this.handleInfiniteLoad}
-                         loadingSpinnerDelegate={this.elementInfiniteLoad()}
-                         isInfiniteLoading={this.state.isInfiniteLoading}
-                         useWindowAsScrollContainer
+        var contentNone;
+        if (this.state.isAtEnd)
+            contentNone = (<p className={"center column-12 regular"}>No content found!</p>);
+        console.log(this.state.isInfiniteLoading);
+        return (<Infinite elementHeight={50}
+                          containerHeight={400}
+                          infiniteLoadBeginEdgeOffset={200}
+                          onInfiniteLoad={this.handleInfiniteLoad}
+                          loadingSpinnerDelegate={this.elementInfiniteLoad()}
+                          isInfiniteLoading={this.state.isInfiniteLoading}
                          >
             {this.state.elements}
-        </Infinite>;
+            {contentNone}
+        </Infinite>);
     }
 });

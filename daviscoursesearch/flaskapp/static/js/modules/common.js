@@ -580,7 +580,6 @@ export var PaginatedQuestions = React.createClass({
     return ({
       filter: 'all',
       sort: 'recent',
-      hasData: true
     });
   },
   changeFilter: function (event) {
@@ -591,15 +590,6 @@ export var PaginatedQuestions = React.createClass({
   changeSort: function (event) {
     this.setState({
       sort: event.target.getAttribute("value")
-    });
-  },
-  determineData: function () {
-    this.props.questionApiFunc(1, this.state.sort, params, (questions) => {
-      if (!questions.length) {
-        this.setState({
-          hasData: false
-        });
-      }
     });
   },
   fetchQuestionsWithCallback: function(page, callback) {
@@ -631,7 +621,6 @@ export var PaginatedQuestions = React.createClass({
         column_size = {12}
         columns = {1}
         id = {'questions'}
-        hasData = {this.state.hasData}
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
@@ -657,20 +646,6 @@ export var PaginatedAdvice = React.createClass({
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
   },
-  getInitialState: function () {
-    return ({
-      hasData: true
-    })
-  },
-  determineData: function () {
-    this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', 1, (advice) => {
-      if (!advice.length) {
-        this.setState({
-          hasData: false
-        })
-      }
-    });
-  },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
       var components = advice.map((perAdvice) => {
@@ -692,7 +667,6 @@ export var PaginatedAdvice = React.createClass({
         column_size = {this.props.column_size}
         columns = {1}
         id = {'advice'}
-        hasData = {this.state.hasData}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advices'}
         key={createReactRootIndex()}
@@ -700,7 +674,6 @@ export var PaginatedAdvice = React.createClass({
     return (components);
   },
   render: function () {
-    this.determineData();
     var advice = this.renderAdvice();
     return (
       <div>
@@ -718,20 +691,6 @@ export var PaginatedCourse = React.createClass({
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
   },
-  getInitialState: function () {
-    return ({
-      hasData: true
-    })
-  },
-  determineData: function () {
-    this.props.courseApiFunc(1, (courses) => {
-      if (!courses.length) {
-        this.setState({
-          hasData: false
-        })
-      }
-    });
-  },
   fetchCourses: function (courses) {
     var components = courses.map((course) => {
       return (<cards.Template key={createReactRootIndex()}
@@ -743,17 +702,9 @@ export var PaginatedCourse = React.createClass({
     return (components); 
   }, 
   fetchCourseWithCallback: function(page, callback=null) {
-    console.log(page, callback);
-    if (!callback) {
-      callback = page; 
-      this.props.courseApiFunc((courses) => {
-        callback(this.fetchCourses(courses));
-      })
-    } else {
-      this.props.courseApiFunc(page, (courses) => {
-        callback(this.fetchCourses(courses));
-      });
-    }
+    this.props.courseApiFunc(page, (courses) => {
+      callback(this.fetchCourses(courses));
+    });
   },
   renderCourse: function () {
     var components = (<GenericBlock
@@ -761,7 +712,6 @@ export var PaginatedCourse = React.createClass({
         columns = {1}
         id = {'course'}
         hasFunctions={false}
-        hasData={this.state.hasData}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
         header = {this.props.header}
@@ -771,7 +721,6 @@ export var PaginatedCourse = React.createClass({
     return (components);
   },
   render: function () {
-    this.determineData();
     var courses = this.renderCourse();
     return (
       <div>

@@ -38,22 +38,12 @@ export var GenericBlock = React.createClass({
 		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
 		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
 		              </div></div>);
-		if (this.props.header)
-			headerText = (<div className = "column-12"><h2>{this.props.header}</h2><p className="large padding-1">{this.props.caption}</p></div>);
-
-		if (!this.props.hasData)
-			component = (<p className={"center column-12 regular"}>No content found!</p>);
-		else if (this.props.fetchComponentsWithCallback !== null)
-			component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
+		component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
 
 
 		return (
 			<div>
-				<div id = {this.props.id} className={(!this.props.header) ? "column-12" : "column-12 card-col"}>
-					{(this.props.header) ? <div>
-						{headerText}
-						{toggles}
-					</div> : null}
+				<div id = {this.props.id} className={"column-12 card-col"}>
 					<div>
 						{ component }
 					</div>
