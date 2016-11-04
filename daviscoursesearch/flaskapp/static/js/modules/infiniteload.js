@@ -12,7 +12,6 @@ export var InfiniteList = React.createClass({
     },
 
     buildElements: function(page) {
-        console.trace();
         this.setState({
             isInfiniteLoading: true,
             page: page
@@ -25,8 +24,6 @@ export var InfiniteList = React.createClass({
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
             }
-            console.trace();
-            console.log(elements)
             that.setState(endState);
         });
     },
