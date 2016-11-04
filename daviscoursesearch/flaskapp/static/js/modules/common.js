@@ -1115,17 +1115,13 @@ export var Warning = React.createClass({
 });
 
 export var CourseCatalog = React.createClass({
-  getInitialState: function() {
-    departments: this.props.departments
+  popRandomDepartment: function(departments) {
+    var idx = parseInt((Math.random() * departments.length));
+    var randomDept = departments.splice(idx, 1)[0]; // Removes element in place from departments
+    return randomDept;
   },
-  popRandomDepartment: function() {
-    const departments = this.state.departments;
-    var idx = parseInt((Math.random() * this.state.departments.length));
-    var tempData = this.state.departments.splice(idx, 1)[0];
-
-  },
-  nextDepartment: function () {
-    var department = popRandomDepartment();
+  nextDepartment: function (departments) {
+    var department = this.popRandomDepartment(departments);
 
     var randomList = (Array(5).fill(1)).map((constant, index) => {
       return (parseInt((Math.random() * department['numbers'].length)));
@@ -1140,14 +1136,14 @@ export var CourseCatalog = React.createClass({
     return (department);
   },
   render: function () {
-    var nextDepartment = this.nextDepartment;
+    const departments = this.props.departments;
     var catalogs = (Array(50).fill(4)).map((constant, index) => {
       return (
         <cards.Template key={createReactRootIndex()}
           columns = {4}
           column_size = {12}
           className = "column-12 padding-none"
-          {...nextDepartment()}/>
+          {...this.nextDepartment(departments)}/>
 
       )
     });

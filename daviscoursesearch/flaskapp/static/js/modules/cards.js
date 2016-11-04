@@ -92,13 +92,13 @@ export var Catalog = React.createClass({
     return ({
       subject_name: null,
       code: null,
-      array_agg: []
+      numbers: []
     })
   },
   render: function () {
     var title = this.props.subject_name;
     var subject = this.props.code;
-    var courses = this.props.array_agg;
+    var courses = this.props.numbers;
     var renderedCourses = courses.map((course, index) => {
       return (
         <p key = {common.createReactRootIndex()} className="link padding-1"><a href = {"/course/" + subject + "/" + course}>{subject + " " + course}</a></p>
