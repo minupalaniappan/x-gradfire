@@ -18,8 +18,10 @@ const Endpoints = {
 const fetchWithParams = function(baseUrl, params, callback) {
     fetch(baseUrl + '?' + objectToQueryString(params), {credentials: 'same-origin'})
         .then(
-            (resp) => resp.text().then(
-                (text) => callback(JSON.parse(text))
+            (resp) => resp.json().then(
+                (json) => {
+                    callback(json)
+                }
             )
         )
 }
@@ -104,7 +106,7 @@ class ApiCourses {
     }
 
 
-    savedCoursesWithQuestions(page=1, sort=DEFAULT_COURSE_SORT, callback) {
+    savedCoursesWithQuestions(sort=DEFAULT_COURSE_SORT, callback) {
         fetchWithParams(common.API.userSavedCourses, {with_questions: 1, page: page, sort: sort},
             _zipQuestions.bind(null, callback));
     }
@@ -150,7 +152,7 @@ class ApiAdvice {
         fetchWithParams(Endpoints.adviceGivenByUser, {sort: sort}, callback)
     }
 
-    forSavedCourses(sort='time', callback) {
+    forSavedCourses(sort='time', page=1, callback) {
         fetchWithParams(Endpoints.adviceForSavedCourses, {sort: sort}, callback)
     }
 

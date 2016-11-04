@@ -779,6 +779,11 @@ def parse_transcript(transcript_text):
 class InvalidTranscriptError(Exception):
   pass
 
+def set_transcript_needs_update(user_id, transcript_needs_update):
+  cur = db_connc.cursor()
+  cur.execute("UPDATE students SET transcript_needs_update = %s WHERE user_id = %s",
+    (transcript_needs_update, user_id))
+
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
   if not (completed_course_ids or tentative_course_ids or course_equivalences):
@@ -827,6 +832,9 @@ def handle_transcript(user_id, transcript_text):
     except psycopg2.IntegrityError:
       # Equivalence already stored
       pass
+
+  set_transcript_needs_update(user_id, False)
+
   store_ge_progress(user_id)
 
 def credited_courses_for_user(user_id): # TODO find occurances and change to expect 3-tuple

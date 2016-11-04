@@ -267,7 +267,7 @@ def add_answer_count_to_search(course_query):
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:
-    return [], []
+    return []
 
   tokens = tokenize(query)
   if config.debug:
