@@ -70,9 +70,7 @@ function studentMain () {
 								/>);
 
 	const contentContainer = (<div className="column-12">{answersForMe}</div>);
-	//const notification_stream = (<common.PaginatedNotifications column_size = {4} notificationApiFunc={User.notifications} className={"mobileTrue"}/>);
 	ReactDOM.render(contentContainer, document.getElementById('content_stream'));
-	//ReactDOM.render(notification_stream, document.getElementById('notification_stream'));
 
 	if (window.USER_META['transcript_needs_update'])
 		ReactDOM.render(transcript_warning, document.getElementById('transcript_warning'));

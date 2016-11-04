@@ -57,11 +57,11 @@ export var InfiniteList = React.createClass({
             contentNone = (<p className={"center column-12 regular"}>No content found!</p>);
         console.log(this.state.isInfiniteLoading);
         return (<Infinite elementHeight={50}
-                          containerHeight={400}
                           infiniteLoadBeginEdgeOffset={200}
                           onInfiniteLoad={this.handleInfiniteLoad}
                           loadingSpinnerDelegate={this.elementInfiniteLoad()}
                           isInfiniteLoading={this.state.isInfiniteLoading}
+                          useWindowAsScrollContainer
                          >
             {this.state.elements}
             {contentNone}

@@ -71,10 +71,10 @@
                 {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
                   <ul>
                      <li>
-                        <a href="/settings"><h3>Settings</h3></a>
+                        <a href="/settings"><p class="regular">Settings</p></a>
                       </li>
                       <li>
-                        <a onclick="signOut(this)" href="/logout"><h3>Log Out</h3></a>
+                        <a onclick="signOut(this)" href="/logout"><p class="regular">Logout</p></a>
                       </li>
                   </ul>
               {% else %}

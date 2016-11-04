@@ -43,7 +43,7 @@ export var GenericBlock = React.createClass({
 
 		return (
 			<div>
-				<div id = {this.props.id} className={"column-12 card-col"}>
+				<div id = {this.props.id} className={"column-12"}>
 					<div>
 						{ component }
 					</div>
