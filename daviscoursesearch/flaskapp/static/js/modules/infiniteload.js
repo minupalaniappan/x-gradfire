@@ -2,6 +2,11 @@ import * as common from 'common'
 
 
 export var InfiniteList = React.createClass({
+    getDefaultProps: function () {
+        return ({
+            redirectURL: null
+        })
+    },
     getInitialState: function() {
         return {
             elements: [],
@@ -48,8 +53,7 @@ export var InfiniteList = React.createClass({
     render: function() {
         var contentNone;
         if (this.state.isAtEnd)
-            contentNone = (<p className={"center column-12 regular"}>No content found!</p>);
-        console.log(this.state.isInfiniteLoading);
+            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>No content found!</a></p>);
         return (<Infinite elementHeight={50}
                           infiniteLoadBeginEdgeOffset={200}
                           onInfiniteLoad={this.handleInfiniteLoad}
@@ -58,6 +62,6 @@ export var InfiniteList = React.createClass({
                           useWindowAsScrollContainer
                          >
             {this.state.elements}
-        </Infinite>;
+        </Infinite>);
     }
 });

@@ -80,7 +80,7 @@ export var NumberList = React.createClass({
           <span className="dot"></span>
           {aggregates}
           <p className="regular">Avg. Grade: {this.props.avg_grade_letter}</p>
-          <p className="column-6 paddingNoneHorizontal small oneline-ellipsis">{this.props.description}</p>
+          <p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{this.props.description}</p>
         </div>
       </div>
     );

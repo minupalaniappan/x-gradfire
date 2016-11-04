@@ -780,7 +780,7 @@ class InvalidTranscriptError(Exception):
   pass
 
 def set_transcript_needs_update(user_id, transcript_needs_update):
-  cur = db_connc.cursor()
+  cur = db_conn.cursor()
   cur.execute("UPDATE students SET transcript_needs_update = %s WHERE user_id = %s",
     (transcript_needs_update, user_id))
 

@@ -14,6 +14,7 @@ import * as update from 'modules/update'
 import * as cards from 'modules/cards'
 import * as onboard from 'modules/onboard'
 import * as index from 'modules/index'
+import * as header from 'modules/header'
 import {onSignIn, googleApiInit} from 'modules/init'
 
 var initByPage = {
@@ -28,6 +29,7 @@ var initByPage = {
 };
 
 var start = function() {
+    header.headerDriver();
     var active_page = document.body.dataset.page;
     initByPage[active_page]();
 }
@@ -39,5 +41,5 @@ else {
   window.onload = start;
 }
 
-if (document.getElementById('autocompleteSearch'))
-  ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
+
+

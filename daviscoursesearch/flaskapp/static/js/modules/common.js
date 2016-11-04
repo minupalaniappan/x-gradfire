@@ -338,7 +338,7 @@ export var Question = React.createClass ({
         votes: ++this.state.votes
       });
 
-      if(window.USER_META['role'] !== student) {
+      if(window.USER_META['role'] !== 'student') {
         var newEndorsements = this.props.endorsements;
         newEndorsements = newEndorsements.concat(window.USER_META);
         this.setState({
@@ -599,6 +599,7 @@ export var PaginatedQuestions = React.createClass({
     }
     this.props.questionApiFunc(page, this.state.sort, params, (questions) => {
       var components = questions.map((question) => {
+        console.log(question);
         return(
           <cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Question className = {"column-12 padding-none"}
@@ -624,6 +625,7 @@ export var PaginatedQuestions = React.createClass({
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
+        redirectURL = {'/search'}
         key={createReactRootIndex()}
     />);
     return (components);
@@ -649,6 +651,7 @@ export var PaginatedAdvice = React.createClass({
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
       var components = advice.map((perAdvice) => {
+        console.log(perAdvice);
         return (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...perAdvice}
@@ -669,6 +672,7 @@ export var PaginatedAdvice = React.createClass({
         id = {'advice'}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advices'}
+        redirectURL = {'/profile'}
         key={createReactRootIndex()}
       />);
     return (components);
@@ -714,6 +718,7 @@ export var PaginatedCourse = React.createClass({
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
+        redirectURL = {'/profile'}
         header = {this.props.header}
         caption = {this.props.caption}
         key={createReactRootIndex()}
@@ -743,7 +748,9 @@ export var Advice = React.createClass({
       number: null,
       title: null,
       deleteAdvice: () => {
-        delAdvice(this.props.id);
+        AdviceController.deleteAdvice(this.props.id, (payload) => {
+          console.log(payload);
+        })
         this.setState({
           isDeleted: true
         });
@@ -843,7 +850,6 @@ export var QAStream = React.createClass({
     var addedAdvice;
     var that = this;
       AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
-        console.log(payload);
         addedAdvice = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...payload}
@@ -1153,5 +1159,71 @@ export var CourseCatalog = React.createClass({
     )
   }
 });
+
+export var TabbedAPI = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      tabs: {},  // structure: {dataid: prettyName, dataid2: prettyName}
+      components: {} //structure: {dataid: component, dataid2: component}
+    })
+  }, 
+  getInitialState: function () {
+    var tabs = this.props.tabs;
+    return ({
+      selected: Object.keys(tabs)[0]
+    });
+  }, 
+  changeSelected: function (event) {
+    var components = this.props.components;
+    var newSelection = event.target.getAttribute("data-name");
+    this.setState({
+      selected: (this.props.isMobile) ? event.target.value : newSelection
+    }, () => {
+      ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected)); 
+    });
+  }, 
+  getTabPrettyName: function (key) {
+    return (this.props.tabs[key]); 
+  },
+  componentDidMount: function () {
+    var components = this.props.components;
+    ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected)); 
+  }, 
+  render: function () {
+    for (key in this.props.tabs) {
+      if (key === this.state.selected)
+        document.getElementById(key).style.display = "block"; 
+      else
+        document.getElementById(key).style.display="none";
+    }
+    var that = this;
+    var toolset = Object.keys(this.props.tabs).map((key, index) => {
+      var item; 
+      if (this.props.isMobile)
+        item = <option value={key} key = {createReactRootIndex()}>{this.getTabPrettyName(key)}</option>
+      else 
+        item = (<p className = {(key === this.state.selected) ? ("tab column-1 tabs center padding-1 selected") : 
+                                           ("tab column-1 tabs center padding-1")} 
+                   data-name = {key} 
+                   key = {createReactRootIndex()}
+                   onClick={this.changeSelected}>
+                   {this.getTabPrettyName(key)}
+                </p>); 
+
+      return (item)
+    }); 
+
+    var wrapper; 
+    if (this.props.isMobile) {
+      wrapper = <select id = "profileTabChange" className = "dropdown width-10" onChange={this.changeSelected} value={this.state.selected}>{toolset}</select>
+    } else {
+      wrapper = (<div>{toolset}</div>);
+    }
+
+    return (
+      <div className="inline">{wrapper}</div>
+    );
+  }
+}); 
 
 loadSassVariables();

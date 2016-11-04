@@ -60,14 +60,15 @@ def _urlForAdvice(advice):
 def _adviceQueryForUserId(user_id, whereConditions=('true',), sort='recent', limit='ALL', offset=0):
     try:
         filterSql = whereConditions[0]
-        values = whereConditions[1:]
+        values = list(whereConditions[1:])
     except ValueError:
         filter_sql = whereConditions
         values = []
 
+    values = [user_id] + values
     query = """
         SELECT row_to_json(a) advice FROM
-        (SELECT id, subject, number, title, advice, timestamp
+        (SELECT id, subject, number, title, advice, timestamp, (%s = user_id) is_owner
         FROM
         course_advice a
         WHERE
@@ -78,6 +79,7 @@ def _adviceQueryForUserId(user_id, whereConditions=('true',), sort='recent', lim
 
     cur = conn.cursor()
     cur.execute(query, values)
+    print(cur.query)
     advice = [row[0] for row in cur.fetchall()]
     advice = map(convert_timestamps, advice)
     return list(map(add_timestamp_ago, advice))

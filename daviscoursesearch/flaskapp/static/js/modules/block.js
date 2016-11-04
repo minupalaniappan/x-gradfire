@@ -16,6 +16,7 @@ export var GenericBlock = React.createClass({
 			hasFunctions: false,
 			type: null,
 			fetchComponentsWithCallback: null,
+			redirectURL: null, 
 			filter: function () {
 				return (null);
 			}
@@ -38,7 +39,9 @@ export var GenericBlock = React.createClass({
 		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
 		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
 		              </div></div>);
-		component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}/>);
+		component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}
+		redirectURL={this.props.redirectURL}
+		/>);
 
 
 		return (
