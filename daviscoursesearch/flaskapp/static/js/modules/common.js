@@ -1085,7 +1085,7 @@ export var Toggle = React.createClass({
                                id={this.props.toggle}
                                defaultChecked = {this.props.isChecked}
                                onChange={this.props.toggleFilter.bind(null, this)}/>
-                            <label htmlFor={this.props.toggle} className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</label></div>);
+                            <p htmlFor={this.props.toggle} className={"small paddingNoneVertical inline"}>{this.props.prettyToggle}</p></div>);
     return (
       <div>
         { component }
