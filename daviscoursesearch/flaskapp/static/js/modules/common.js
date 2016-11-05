@@ -767,6 +767,7 @@ export var Advice = React.createClass({
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p><span className="dot"></span>
             <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
+            <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
             { deleteAdvice }
           </div>
           <div className="column-12"><p className="large">{lineBreaksFromNewlines(this.props.advice)}</p></div>
