@@ -934,6 +934,7 @@ export var QAStream = React.createClass({
     var addedQuestion;
     const that = this;
     addQuestion(response, (payload) => {
+      payload = JSON.parse(payload)
       addedQuestion = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Question className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...payload}
