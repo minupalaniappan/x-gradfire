@@ -782,7 +782,9 @@ export var PaginatedCourse = React.createClass({
 export var Advice = React.createClass({
   getInitialState: function () {
     return ({
-      isDeleted: false
+      isDeleted: false, 
+      userVoted: this.props.userVoted,
+      votes: this.props.votes
     });
   },
   getDefaultProps: function () {
@@ -791,7 +793,9 @@ export var Advice = React.createClass({
       subject: null,
       number: null,
       title: null,
-      hideSave: false
+      hideSave: false, 
+      userVoted: false,
+      votes: 0
     })
   },
   deleteAdvice: function() {
@@ -801,8 +805,19 @@ export var Advice = React.createClass({
       isDeleted: true
     });
   },
+  voteAdvice: function () {
+    var currentVote = (!this.state.userVoted);
+    var votes = this.state.votes; 
+    this.setState({
+      userVoted: currentVote, 
+      votes: (currentVote) ? (++votes) : (--votes)
+    })
+
+    upvote(this.props.id, 'advice');
+  }, 
   render: function () {
-    var deleteAdvice, advice;
+    var deleteAdvice, advice, voteAdvice;
+    voteAdvice = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteAdvice} />);
     if (this.props.is_owner)
       deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteAdvice}>Delete</button></div>);
     if (!this.state.isDeleted) {
