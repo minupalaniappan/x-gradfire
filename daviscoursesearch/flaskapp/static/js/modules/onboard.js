@@ -55,6 +55,12 @@ const ProgramSelect = React.createClass({
   getInitialState: function() {
     return {programs: []}
   },
+  fetchCurrentPrograms: function () {
+    var that = this;
+    this.props.user.programs.forEach((major) => {
+      that.addProgram(major); 
+    })
+  }, 
   addProgram: function(program) {
     if(this.state.programs.map(p => p['id']).indexOf(program['id']) != -1) {
       return;
@@ -65,7 +71,12 @@ const ProgramSelect = React.createClass({
     console.log(program_id)
     this.setState({programs: this.state.programs.filter(p => p['id'] != program_id)})
   },
+  componentDidMount: function () {
+    if (this.props.user)
+      this.fetchCurrentPrograms();
+  }, 
   render: function() {
+
     const programComponents = this.state.programs.map((program) => {
       return <Program key={program['id']}
                       onRemove={this.removeProgram.bind(this, program['id'])}
@@ -93,7 +104,7 @@ const Program = React.createClass({
   render: function() {
     return (
       <div>
-        <p className="regular inline">{this.props.long_name}</p>
+        <p className="regular inline">{(this.props.long_name) ? this.props.long_name : this.props.name}</p>
         <input className = "inline" type="hidden" name="programs" value={this.props.program_id} />
         <p onClick={this.props.onRemove} className="inline"><i className="fa fa-times" aria-hidden="true"></i></p>
       </div>
