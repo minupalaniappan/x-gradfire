@@ -4,7 +4,8 @@ import * as common from 'common'
 export var InfiniteList = React.createClass({
     getDefaultProps: function () {
         return ({
-            redirectURL: null
+            redirectURL: null,
+            noContentText: ''
         })
     },
     getInitialState: function() {
@@ -28,7 +29,7 @@ export var InfiniteList = React.createClass({
                 endState['isAtEnd'] = true;
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
-                that.buildElements(that.state.page + 1);
+                that.buildElements(page + 1);
             }
             that.setState(endState);
         });
@@ -56,8 +57,11 @@ export var InfiniteList = React.createClass({
     },
     render: function() {
         var contentNone;
-        if(this.state.elements.length == 0 && this.state.isAtEnd)
-            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>Be the first to contribute!</a></p>);
+        if(this.state.elements.length == 0 && this.state.isAtEnd) {
+            contentNone = (<p className={"center column-12 regular"}>
+                {this.props.noContentText}
+                </p>);
+        }
         return (<div>
                     {this.state.elements}
                     {contentNone}

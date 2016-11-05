@@ -4,6 +4,11 @@ import * as infiniteload from 'infiniteload'
 import * as cards from 'cards'
 
 export var GenericBlock = React.createClass({
+	propTypes: {
+		redirectURL: React.PropTypes.string,
+		noContentText: React.PropTypes.string,
+		prependComponents: React.PropTypes.array
+	},
 	getDefaultProps: function () {
 		return ({
 			column_size: 12,
@@ -16,7 +21,7 @@ export var GenericBlock = React.createClass({
 			hasFunctions: false,
 			type: null,
 			fetchComponentsWithCallback: null,
-			redirectURL: null, 
+			redirectURL: null,
 			filter: function () {
 				return (null);
 			}
@@ -39,8 +44,12 @@ export var GenericBlock = React.createClass({
 		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
 		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
 		              </div></div>);
-		component = (<infiniteload.InfiniteList ref="infiniteList" key={common.createReactRootIndex()} fetchComponentsWithCallback={this.props.fetchComponentsWithCallback} type={this.props.type}
-		redirectURL={this.props.redirectURL}
+		component = (<infiniteload.InfiniteList ref="infiniteList"
+			key={common.createReactRootIndex()}
+			fetchComponentsWithCallback={this.props.fetchComponentsWithCallback}
+			type={this.props.type}
+			noContentText={this.props.noContentText}
+			redirectURL={this.props.redirectURL}
 		/>);
 
 
@@ -48,6 +57,7 @@ export var GenericBlock = React.createClass({
 			<div>
 				<div id = {this.props.id} className={"column-12"}>
 					<div>
+						{ this.props.prependComponents }
 						{ component }
 					</div>
 				</div>

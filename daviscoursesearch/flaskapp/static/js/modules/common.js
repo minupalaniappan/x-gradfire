@@ -3,7 +3,6 @@ import "../../../../../node_modules/babel-polyfill/dist/polyfill";
 import * as update from 'update'
 import Autocomplete from 'autocomplete'
 import "../../../../../node_modules/whatwg-fetch/fetch";
-import * as infiniteload from 'infiniteload'
 import { Questions, User, Courses } from 'api'
 import { Advice as AdviceController } from 'api'
 import { GenericBlock } from 'block'
@@ -616,11 +615,12 @@ export var Response = React.createClass({
 
 export var PaginatedQuestions = React.createClass({
   propTypes: {
-    questionApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+    questionApiFunc: React.PropTypes.func, // questionApiFunc will receive parameters:
                         // (1) page number (int)
                         // (2) sort type (one of 'recent', 'votes', 'answers')
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
+    addedQuestions: React.PropTypes.array
   },
   getInitialState: function () {
     return ({
@@ -670,7 +670,8 @@ export var PaginatedQuestions = React.createClass({
         hasFunctions={false}
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
-        redirectURL = {'/search'}
+        noContentText = {'Ask a question and learn from your peers'}
+        prependComponents = {this.props.addedQuestions}
         key={createReactRootIndex()}
     />);
     return (components);
@@ -687,11 +688,12 @@ export var PaginatedQuestions = React.createClass({
 
 export var PaginatedAdvice = React.createClass({
   propTypes: {
-    adviceApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+    adviceApiFunc: React.PropTypes.func, // questionApiFunc will receive parameters:
                         // (1) page number (int)
                         // (2) sort type (one of 'recent', 'votes', 'answers')
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
+    addedAdvice: React.PropTypes.array
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
@@ -717,6 +719,8 @@ export var PaginatedAdvice = React.createClass({
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advice'}
         redirectURL = {'/profile'}
+        noContentText = {'Be the first to contribute!'}
+        prependComponents = {this.props.addedAdvice}
         key={createReactRootIndex()}
       />);
     return (components);
@@ -763,6 +767,7 @@ export var PaginatedCourse = React.createClass({
         fetchComponentsWithCallback={this.fetchCourseWithCallback}
         type = {'courses'}
         redirectURL = {'/profile'}
+        noContentText = {'No courses found'}
         header = {this.props.header}
         caption = {this.props.caption}
         key={createReactRootIndex()}
@@ -782,7 +787,7 @@ export var PaginatedCourse = React.createClass({
 export var Advice = React.createClass({
   getInitialState: function () {
     return ({
-      isDeleted: false, 
+      isDeleted: false,
       userVoted: this.props.userVoted,
       votes: this.props.votes
     });
@@ -793,7 +798,7 @@ export var Advice = React.createClass({
       subject: null,
       number: null,
       title: null,
-      hideSave: false, 
+      hideSave: false,
       userVoted: false,
       votes: 0
     })
@@ -807,14 +812,14 @@ export var Advice = React.createClass({
   },
   voteAdvice: function () {
     var currentVote = (!this.state.userVoted);
-    var votes = this.state.votes; 
+    var votes = this.state.votes;
     this.setState({
-      userVoted: currentVote, 
+      userVoted: currentVote,
       votes: (currentVote) ? (++votes) : (--votes)
     })
 
     upvote(this.props.id, 'advice');
-  }, 
+  },
   render: function () {
     var deleteAdvice, advice, voteAdvice;
     if (this.props.is_owner)
@@ -867,6 +872,7 @@ export var PaginatedNotifications = React.createClass({
           caption = {'Updates about your content'}
           fetchComponentsWithCallback={this.fetchNotificationWithCallback}
           type = {'notifications'}
+          noContentText = {'No notifications'}
           key={createReactRootIndex()}
     />);
 
@@ -904,22 +910,29 @@ export var Notification = React.createClass({
 });
 
 export var QAStream = React.createClass({
+  getInitialState: function() {
+    return {addedAdvice: [],
+      addedQuestions: []};
+  },
   addAdvice: function (text) {
-    var addedAdvice;
     var that = this;
       AdviceController.addAdvice(text, this.props.subject, this.props.number, this.props.title, (payload) => {
-        addedAdvice = (<cards.Template key={createReactRootIndex()}
+        const addedAdvice = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...payload}
                           />}
                           columns = {1}
                           column_size = {12}
                           className = "column-12 padding-none"/>);
+        const newAddedAdvice = this.state.addedAdvice
+        newAddedAdvice.push(addedAdvice)
+        that.setState({addedAdvice: newAddedAdvice})
       });
 
   },
   sendQuestion: function (response) {
     var addedQuestion;
+    const that = this;
     addQuestion(response, (payload) => {
       addedQuestion = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Question className = {"column-12 padding-none"}
@@ -928,6 +941,10 @@ export var QAStream = React.createClass({
                           columns = {1}
                           column_size = {12}
                           className = "column-12 padding-none"/>)
+
+      const newAddedQuestions = this.state.addedQuestions
+      newAddedQuestions.push(addedQuestion)
+      that.setState({addedQuestions: newAddedQuestions})
     });
   },
   getDefaultProps: function () {
@@ -943,8 +960,11 @@ export var QAStream = React.createClass({
           <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'} isAnchor = {true} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
           <div className="column-12 paddingNoneHorizontal">
             {(this.props.type === 'question') ?
-              (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
-              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>)
+              (<PaginatedQuestions addedQuestions={this.state.addedQuestions}
+                questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
+              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(AdviceController)}
+                addedAdvice={this.state.addedAdvice}
+                subject = {this.props.subject} number = {this.props.number}/>)
             }
           </div>
       </div>

@@ -9,9 +9,10 @@ export var renderAutoComplete = function () {
   ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
 }
 
-export var disambugateRole = function() {
+export var disambiguateRole = function() {
 
 };
+
 
 export var studentDriver = function () {
   var profileTabs = {
@@ -61,7 +62,7 @@ export var studentDriver = function () {
 
 /* For the course header */
 
-export var studentCourseDriver = function () {
+export var courseCommunityTabs = function () {
 
   var courseTabs = {
     dataReviews: 'Reviews',

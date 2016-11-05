@@ -473,10 +473,8 @@ def course_response(term_year, term_month, subject, number, title):
 
     show_grade_distrib = True
     grade_views = 1
-    if not context['user_meta'] and course_detail['grades']:
-        grade_views = int(request.cookies.get('grade_views', grade_views))
-        show_grade_distrib = service.course.show_grade_distrib(grade_views)
-
+    if not context['user_meta']:
+        course_detail.pop('grades')
     try:
         resp = make_response(render_template('pages/course.html',
             course=course_detail,
@@ -909,11 +907,13 @@ def profile():
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
 
-    if context['user_meta']['role'] == 'student':
+    if context['user_meta']['role'] == 'student' or not context['user_meta']['role']:
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('pages/student_profile.html', **context)
-    else:
+    elif context['user_meta']['role'] == 'instructor':
         return render_template('pages/teacher_profile.html', **context, **service.uni_profile.context(context))
+    elif context['user_meta']['role'] == 'affiliate':
+        return render_template('pages/affiliate_profile.html', **context)
 
 def paginate_link(page):
     query = urllib.parse.urlparse(request.url).query
