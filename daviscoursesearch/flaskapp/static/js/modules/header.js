@@ -23,7 +23,12 @@ export var studentDriver = function () {
                   id = {'major'}
                   type = {'major'}
                   courseApiFunc = {User.discoveriesForType.bind(null, 'major')}/>), 
-    dataPopular: (<div>none</div>), 
+    dataPopular: (<common.CourseStream
+              column_size = {12}
+              id = {'popular'}
+              type = {'random'}
+              courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
+              />), 
     dataGe: (<common.CourseStream
               column_size = {12}
               id = {'breadth'}
@@ -59,7 +64,6 @@ export var studentCourseDriver = function () {
   var courseTabs = {
     dataReviews: 'Reviews', 
     dataQuestions: 'Questions',
-    dataNotes: 'Notes'
   }
 
   var courseComponents = {
@@ -77,7 +81,6 @@ export var studentCourseDriver = function () {
                    column_size = {12}
                    number = {window.COURSE['number']}
                    title = {window.COURSE['title']}/>), 
-    dataNotes: (<div>none</div>)
   }
 
  ReactDOM.render(<common.TabbedAPI 

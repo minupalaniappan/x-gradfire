@@ -599,7 +599,6 @@ export var PaginatedQuestions = React.createClass({
     }
     this.props.questionApiFunc(page, this.state.sort, params, (questions) => {
       var components = questions.map((question) => {
-        console.log(question);
         return(
           <cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Question className = {"column-12 padding-none"}

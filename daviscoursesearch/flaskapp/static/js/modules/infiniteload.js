@@ -62,6 +62,7 @@ export var InfiniteList = React.createClass({
                           useWindowAsScrollContainer
                          >
             {this.state.elements}
+            { contentNone }
         </Infinite>);
     }
 });
