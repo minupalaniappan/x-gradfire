@@ -402,13 +402,17 @@ export var Question = React.createClass ({
     }
   },
   submitAnswer: function (answer) {
+    var that = this;
     if (answer) {
       addAnswer(answer, this.props.id, (payload) => {
         var jsnpayload = JSON.parse(payload);
-        var answerobject = update.constructAnswer(window.USER_META, answer, window.COURSE, jsnpayload['answer_id'], this.props.id);
-        var newanswerdata = update.addItem(this.state.answerdata, answerobject);
+        jsnpayload.deleteAnswer = that.deleteAnswer;
+        jsnpayload.saveAnswer = that.saveAnswer;
+        jsnpayload.voteAnswer = that.voteAnswer;
+        jsnpayload.voteText = update.mapElementTextToState('userVoted', jsnpayload['userVoted']);
+        jsnpayload.endorsements = [];
         this.setState({
-          answerdata: newanswerdata
+          answerdata: this.state.answerdata.concat(jsnpayload)
         }, this.setState({
           answercount: ++this.state.answercount,
           userAnswered: true,
@@ -482,7 +486,7 @@ export var Question = React.createClass ({
               { voteQuestion }
             </div>
           </div>
-          {(this.state.userAnswered || this.props.is_owner) ?
+          {(!this.state.userAnswered) ?
           (<Response isAnchor={false} className = "column-12 foundation-form" type = {'question'} sendResponse={this.submitAnswer}/>)
           :
           (null)
@@ -509,6 +513,7 @@ export var Answer = React.createClass({
     });
   },
   render: function () {
+    console.log(this.props);
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
       deleteAnswer = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
@@ -532,8 +537,8 @@ export var Answer = React.createClass({
                 { deleteAnswer }
             </div>
             <div className = "left">
-              <div className = {"margin-side-2 padding-1"} onClick={this.toggleEndorsements}><p className={"small small-link"}>{(this.state.endorsementsShown) ? 'Hide endorsements' : 'View endorsements'}</p></div>
-              {(this.state.endorsements.length) ? <div style={(this.state.endorsementsShown) ? {display: 'block'} : {display: 'none'}}>{ endorsements }</div> : null}
+              {((this.state.endorsements.length)) ? (<div onClick={this.toggleEndorsements}><p className={"small small-link"}>{(this.state.endorsementsShown) ? 'Hide endorsements' : 'View endorsements'}</p></div>) : (null)}
+              {(this.state.endorsements.length) ? (<div style={(this.state.endorsementsShown) ? {display: 'block'} : {display: 'none'}}>{ endorsements }</div>) : (null)}
             </div>
         </li>
     )
@@ -544,7 +549,8 @@ export var Response = React.createClass({
   getDefaultProps: function () {
     return ({
       sendResponse: function () {
-      }
+      },
+      isAnswered: false
     });
   },
   getInitialState: function () {
@@ -690,7 +696,6 @@ export var PaginatedAdvice = React.createClass({
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
       var components = advice.map((perAdvice) => {
-        console.log(perAdvice);
         return (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...perAdvice}
@@ -791,7 +796,6 @@ export var Advice = React.createClass({
   },
   deleteAdvice: function() {
     AdviceController.deleteAdvice(this.props.id, (payload) => {
-      console.log(payload);
     })
     this.setState({
       isDeleted: true
@@ -1044,7 +1048,6 @@ export var ToggleBody = React.createClass({
     });
   },
   render: function () {
-    console.log(getUrlParameters()[this.props.toggles[0]['name']])
     var that = this;
     var components = this.props.toggles.map((section, index) => {
       return (

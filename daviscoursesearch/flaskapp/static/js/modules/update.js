@@ -30,7 +30,7 @@ export function voteAnswer (user, obj, id) {
 	return (obj);
 }
 
-export function constructAnswer (user, response, course, id, questionid) {
+export function constructAnswer (user, response, course, id, questionid, timestamp) {
 	return (
 		{
 			answer: response,
@@ -41,7 +41,7 @@ export function constructAnswer (user, response, course, id, questionid) {
 			question_id: questionid,
 			role: user.role,
 			role_desc: user.role_desc,
-			timestamp: common.prettyDateAndTime(),
+			timestamp: timestamp,
 			url: "",
 			user_id: user.id,
 			user_voted: false,
