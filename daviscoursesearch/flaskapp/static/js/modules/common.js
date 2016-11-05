@@ -817,9 +817,11 @@ export var Advice = React.createClass({
   }, 
   render: function () {
     var deleteAdvice, advice, voteAdvice;
-    voteAdvice = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteAdvice} />);
     if (this.props.is_owner)
       deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteAdvice}>Delete</button></div>);
+    else
+      voteAdvice = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteAdvice} />);
+
     if (!this.state.isDeleted) {
       advice = (<div className="column-12 question-col border margin-1">
           <div className="column-12 qaheader paddingNoneVertical">
@@ -830,6 +832,8 @@ export var Advice = React.createClass({
             { deleteAdvice }
           </div>
           <div className="column-12"><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div>
+          { voteAdvice }
+
       </div>);
     }
     return (
