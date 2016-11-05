@@ -475,7 +475,7 @@ export var Question = React.createClass ({
                 { delQuestionButton }
               </div>
               <div className="column-12 paddingNoneVertical middle">
-                <p className="large">{lineBreaksFromNewlines(this.props.question)}</p>
+                <p className="regular">{lineBreaksFromNewlines(this.props.question)}</p>
               </div>
             </div>
             <div className = "left middle">
@@ -579,7 +579,7 @@ export var Response = React.createClass({
     var responseBar;
     if ((this.props.isAnchor)) {
       responseBar = (<div className="column-12 border">
-                      <div className = "form-backdrop column-12 max-width-10 inline middle"
+                      <div className = "form-backdrop column-12 max-width-10 inline middle small"
                         contentEditable="true"
                         ref="formInputText"
                         onInput={this.setResponse.bind(null, this)}
@@ -597,7 +597,7 @@ export var Response = React.createClass({
                       </div>);
     } else {
       responseBar = (<div className="column-12">
-                      <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
+                      <div className = "form-backdrop column-12 max-width-10 inline middle small" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
                     </div>);
@@ -810,7 +810,7 @@ export var Advice = React.createClass({
             <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
             { deleteAdvice }
           </div>
-          <div className="column-12"><p className="large">{lineBreaksFromNewlines(this.props.advice)}</p></div>
+          <div className="column-12"><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div>
       </div>);
     }
     return (
@@ -881,11 +881,6 @@ export var Notification = React.createClass({
 });
 
 export var QAStream = React.createClass({
-  getInitialState: function () {
-    return ({
-      localData: []
-    });
-  },
   addAdvice: function (text) {
     var addedAdvice;
     var that = this;
@@ -897,9 +892,6 @@ export var QAStream = React.createClass({
                           columns = {1}
                           column_size = {12}
                           className = "column-12 padding-none"/>);
-        that.setState({
-          localData: that.state.localData.concat(addedAdvice)
-        });
       });
 
   },
@@ -914,9 +906,6 @@ export var QAStream = React.createClass({
                           column_size = {12}
                           className = "column-12 padding-none"/>)
     });
-    this.setState({
-      localData: this.state.localData.concat(addedQuestion)
-    })
   },
   getDefaultProps: function () {
     return ({
@@ -930,7 +919,6 @@ export var QAStream = React.createClass({
       <div className="column-12 padding-none">
           <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'} isAnchor = {true} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
           <div className="column-12 paddingNoneHorizontal">
-            {this.state.localData}
             {(this.props.type === 'question') ?
               (<PaginatedQuestions questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
               (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse} subject = {this.props.subject} number = {this.props.number}/>)
