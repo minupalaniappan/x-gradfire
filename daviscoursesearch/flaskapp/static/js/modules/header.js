@@ -14,8 +14,7 @@ export var studentDriver = function () {
       dataMajor: 'Your Major', 
       dataPopular: 'Popular', 
       dataGe: 'Top GEs',
-      dataActivity: 'Activity',
-      dataMe: 'Me'
+      dataActivity: 'Your Q&A',
   }
   var profileComponents = {
     dataMajor: (<common.CourseStream
@@ -38,8 +37,7 @@ export var studentDriver = function () {
     dataActivity: (<common.PaginatedQuestions
                     column_size = {12}
                     questionApiFunc={Questions.relevantAnswers}
-                    />),
-    dataMe: (<div>none</div>)
+                    />)
   }
 
   ReactDOM.render(<common.TabbedAPI 
