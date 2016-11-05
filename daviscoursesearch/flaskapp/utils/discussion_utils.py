@@ -292,14 +292,21 @@ def store_answer(question_id, user_id, answer):
 
 def add_vote(user_id, item_id, item_type):
     cur = db_conn.cursor()
-    question_id, answer_id = (None, None)
+    question_id, answer_id, advice_id = (None, None, None)
     if item_type == 'question':
         question_id = item_id
-    else:
+    elif item_type == 'answer':
         answer_id = item_id
+    elif item_type == 'advice':
+        advice_id = item_id
 
-    cur.execute("INSERT INTO course_votes (user_id, question_id, answer_id, vote) VALUES (%s, %s, %s, %s)",
-        (user_id, question_id, answer_id, 1))
+    if not (question_id or answer_id or advice_id):
+        raise ValueError('Invalid item type')
+
+    data_id_column = item_type + '_id'
+    cur.execute("""INSERT INTO course_votes (user_id, question_id, answer_id, advice_id, vote)
+        VALUES (%s, %s, %s, %s, %s)""",
+        (user_id, question_id, answer_id, advice_id, 1))
 
 def saveQuestion(user_id, question_id):
     cur = db_conn.cursor()

@@ -28,6 +28,7 @@ export var InfiniteList = React.createClass({
                 endState['isAtEnd'] = true;
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
+                that.buildElements(that.state.page + 1);
             }
             that.setState(endState);
         });
@@ -45,6 +46,9 @@ export var InfiniteList = React.createClass({
         }
 
     },
+    componentDidMount: function() {
+        this.handleInfiniteLoad();
+    },
     elementInfiniteLoad: function() {
         return (<div className="column-12 center padding-1"><button className="infinite-list-item load center column-2 wrapper-2">
             <p>Loading...</p>
@@ -53,16 +57,10 @@ export var InfiniteList = React.createClass({
     render: function() {
         var contentNone;
         if (this.state.isAtEnd)
-            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>No more {this.props.type} found!</a></p>);
-        return (<Infinite elementHeight={50}
-                          infiniteLoadBeginEdgeOffset={200}
-                          onInfiniteLoad={this.handleInfiniteLoad}
-                          loadingSpinnerDelegate={this.elementInfiniteLoad()}
-                          isInfiniteLoading={this.state.isInfiniteLoading}
-                          useWindowAsScrollContainer
-                         >
-            {this.state.elements}
-            { contentNone }
-        </Infinite>);
+            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>No content found!</a></p>);
+        return (<div>
+                    {this.state.elements}
+                    {contentNone}
+                </div>);
     }
 });

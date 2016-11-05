@@ -23,7 +23,7 @@ import math
 import time
 from . import service
 app = Flask(__name__)
-app.debug = False
+app.debug = (config.env == 'dev')
 app.config.from_object(__name__)
 app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
 app.secret_key = secret_key
@@ -711,7 +711,7 @@ def addAdvice():
             request.form['title'],
             request.form['advice'])
 
-@app.route('/api/qa_upvote', methods=['POST'])
+@app.route('/api/upvote', methods=['POST'])
 @auth_required
 def qa_vote():
     item_id = request.form['item_id']

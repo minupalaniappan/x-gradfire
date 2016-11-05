@@ -48,7 +48,7 @@ export var API = {
       delAnswer: '/api/del_answer',
       saveQuestion: '/api/save_question',
       unsaveQuestion: '/api/unsave_question',
-      upvote: '/api/qa_upvote',
+      upvote: '/api/upvote',
       autoComplete: '/api/autocomplete',
       userRelevantAnswers: '/api/user/relevant_answers',
       userUnansweredQuestions: '/api/user/unanswered_questions',
@@ -316,6 +316,24 @@ export var AutocompleteSearch = React.createClass({
   }
 });
 
+export var Votes = React.createClass({
+  propTypes: {
+    userVoted: React.PropTypes.bool.isRequired,
+    votes: React.PropTypes.number.isRequired,
+    voteFunc: React.PropTypes.func.isRequired
+  },
+  render: function() {
+    vote = (<div className={"column-12"}>
+      <div onClick={this.props.voteFunc} className={"inline middle"}>
+        <i className={(this.props.userVoted) ? "fa fa-heart fa-1x voted" : "fa fa-heart fa-1x unvoted"}></i>
+      </div>
+      <p className="metric inline top margin-side-2">{this.props.votes} VOTES</p>
+      </div>);
+
+    return (vote);
+  }
+})
+
 export var Question = React.createClass ({
   getInitialState: function () {
     return ({
@@ -431,8 +449,9 @@ export var Question = React.createClass ({
     }
 
     if (!window.USER_META) {
-      replyQuestion = (<a href = {'/'}><button type="button">{ replyText }</button></a>);
-      //saveQuestion = (<a href = {'/'}><button className="btn btn-link btn-save" type="button">{ saveText }</button></a>);
+    replyQuestion = (<div><div id="g-signin2" class="google-signin"></div>
+        <div><a href = {'/'}><button type="button">Sign up to answer this question</button></a></div></div>);
+      //saveQuestion = (<a href = {'/'}><button className="btn "btn-link btn-save" type="button">{ saveText }</button></a>);
     }
     if (!this.props.hideSave && !this.props.is_owner) {
       //saveQuestion = (<button className="btn btn-link btn-save" type="button" onClick={this.saveCurrentQuestion}>{ saveGraphic }</button>);
@@ -443,7 +462,7 @@ export var Question = React.createClass ({
     if (this.props.is_owner)
       delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteQuestion}>Delete</button></div>);
     //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
-    voteQuestion = (<div className={"column-12"}><div onClick={this.voteQuestion} className={"inline middle"}><i className={(this.state.userVoted) ? "fa fa-heart fa-1x voted" : "fa fa-heart fa-1x unvoted"}></i></div><p className="metric inline top margin-side-2">{this.state.votes} VOTES</p></div>);
+    voteQuestion = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteQuestion} />);
 
     if (!this.state.isDeleted)
       question = (
@@ -560,18 +579,32 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var responseBar;
-    if ((this.props.isAnchor))
+    if ((this.props.isAnchor)) {
       responseBar = (<div className="column-12 border">
-                      <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
+                      <div className = "form-backdrop column-12 max-width-10 inline middle"
+                        contentEditable="true"
+                        ref="formInputText"
+                        onInput={this.setResponse.bind(null, this)}
+                        placeholder = {(this.props.type === 'question')
+                          ?
+                            "Add an answer..."
+                          :
+                            (this.props.type === 'question_ask')
+                            ?
+                              "Ask a question..."
+                            :
+                              "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
+                      <p>Your contribution is anonymous</p>
                       </div>);
-    else
+    } else {
       responseBar = (<div className="column-12">
                       <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
                     </div>);
+    }
     return (
       <div>{responseBar}</div>
     )
@@ -1176,54 +1209,54 @@ export var TabbedAPI = React.createClass({
       tabs: {},  // structure: {dataid: prettyName, dataid2: prettyName}
       components: {} //structure: {dataid: component, dataid2: component}
     })
-  }, 
+  },
   getInitialState: function () {
     var tabs = this.props.tabs;
     return ({
       selected: Object.keys(tabs)[0]
     });
-  }, 
+  },
   changeSelected: function (event) {
     var components = this.props.components;
     var newSelection = event.target.getAttribute("data-name");
     this.setState({
       selected: (this.props.isMobile) ? event.target.value : newSelection
     }, () => {
-      ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected)); 
+      ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected));
     });
-  }, 
+  },
   getTabPrettyName: function (key) {
-    return (this.props.tabs[key]); 
+    return (this.props.tabs[key]);
   },
   componentDidMount: function () {
     var components = this.props.components;
-    ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected)); 
-  }, 
+    ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected));
+  },
   render: function () {
     for (key in this.props.tabs) {
       if (key === this.state.selected)
-        document.getElementById(key).style.display = "block"; 
+        document.getElementById(key).style.display = "block";
       else
         document.getElementById(key).style.display="none";
     }
     var that = this;
     var toolset = Object.keys(this.props.tabs).map((key, index) => {
-      var item; 
+      var item;
       if (this.props.isMobile)
         item = <option value={key} key = {createReactRootIndex()}>{this.getTabPrettyName(key)}</option>
-      else 
-        item = (<p className = {(key === this.state.selected) ? ("tab column-1 tabs center padding-1 selected") : 
-                                           ("tab column-1 tabs center padding-1")} 
-                   data-name = {key} 
+      else
+        item = (<p className = {(key === this.state.selected) ? ("tab column-1 tabs center padding-1 selected") :
+                                           ("tab column-1 tabs center padding-1")}
+                   data-name = {key}
                    key = {createReactRootIndex()}
                    onClick={this.changeSelected}>
                    {this.getTabPrettyName(key)}
-                </p>); 
+                </p>);
 
       return (item)
-    }); 
+    });
 
-    var wrapper; 
+    var wrapper;
     if (this.props.isMobile) {
       wrapper = <select id = "profileTabChange" className = "dropdown width-10" onChange={this.changeSelected} value={this.state.selected}>{toolset}</select>
     } else {
@@ -1234,6 +1267,6 @@ export var TabbedAPI = React.createClass({
       <div className="inline">{wrapper}</div>
     );
   }
-}); 
+});
 
 loadSassVariables();
