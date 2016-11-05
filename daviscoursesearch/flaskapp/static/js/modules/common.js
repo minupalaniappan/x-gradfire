@@ -22,6 +22,12 @@ function lineBreaksFromNewlines(text) {
     })
 }
 
+export function initGoogle() {
+  window.gapi_auth2.signIn().then(function() {
+    var googleUser = window.gapi_auth2.currentUser.get();
+    window.GAuth.onSignIn(googleUser);
+  });
+}
 export function adjustHeight(el){
     el.target.style.height = (el.scrollHeight > el.clientHeight) ? (el.scrollHeight)+"px" : "60px";
 }
@@ -239,10 +245,14 @@ export var SaveCourse = React.createClass({
   },
   render: function () {
     var currentMode;
-    if (!this.state.mode)
+    if (!window.USER_META)
+      currentMode = (<button className = "load" onClick={initGoogle}>Follow</button>)
+    else {
+      if (!this.state.mode)
       currentMode = (<button className = "load" onClick={this.addCourse}>Follow</button>);
-    else
-      currentMode = (<button className = "loadAlternate" style = {{border: '2px solid #769aff'}} onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
+      else
+        currentMode = (<button className = "loadAlternate" style = {{border: '2px solid #769aff'}} onClick={this.deleteCourse}><i aria-hidden="true"></i>Unfollow</button>);
+    }
     return (<div>{currentMode}</div>);
   }
 });
@@ -486,7 +496,7 @@ export var Answer = React.createClass({
     if (this.props.is_owner)
       deleteAnswer = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
     if (!(this.props.is_owner)) {
-      voteAnswer = (<div><span className="dot"></span><a className = {"small link"} onClick={this.props.voteAnswer.bind(null, this.props.id)}>{ this.props.voteText }</a></div>);
+      voteAnswer = (<div><span className="dot"></span><a className = {"small link"} onClick={(window.USER_META) ? this.props.voteAnswer.bind(null, this.props.id) : initGoogle}>{ this.props.voteText }</a></div>);
     }
 
     var endorsements = this.state.endorsements.map((element, index) => {
@@ -554,13 +564,13 @@ export var Response = React.createClass({
       responseBar = (<div className="column-12 border">
                       <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
-                      <button onClick={this.enterToSubmit} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
+                      <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
                       </div>);
     else
       responseBar = (<div className="column-12">
                       <div className = "form-backdrop column-12 max-width-10 inline middle" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
-                      <button onClick={this.enterToSubmit} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
+                      <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
                     </div>);
     return (
       <div>{responseBar}</div>
