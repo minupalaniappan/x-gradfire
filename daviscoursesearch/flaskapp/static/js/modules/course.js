@@ -10,21 +10,23 @@ export var _init = function() {
   var instructor = instructors[0];
   ReactDOM.render(<common.SaveCourse initialMode={update.hasCourse(window.COURSE['subject'], window.COURSE['number'], window.ADDED_COURSES)} />,
     document.getElementById('course-add-delete-container'));
-  if (!window.USER_META) 
-    header.studentCourseDriver(); 
-  else
+  header.courseCommunityTabs();
+  if(window.USER_META) {
     switch (window.USER_META['role']) {
       case 'student':
-        header.studentCourseDriver();        
         break;
       case 'instructor':
+        // Prof note
         break;
       default:
         break;
     }
+  }
 
   if (!window.USER_META) {
-    ReactDOM.render(<graph.GraphWarning url={'/'} message={'Make an account to view grades'}/>, document.getElementById('distribution'));
+    ReactDOM.render(<graph.GraphWarning url={'/'}
+      message={'Make an account to view grade statistics history'}
+      imageUrl={'/static/imgs/grades.png'} />, document.getElementById('distribution'));
   } else if (!window.COURSE['grades'].length) {
     ReactDOM.render(<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>, document.getElementById('distribution'));
   } else {
@@ -32,7 +34,7 @@ export var _init = function() {
     term = term['term_month'] +"," + term['term_year'];
     ReactDOM.render(<graph.GradeDistributionBody key={common.createReactRootIndex()} instructor={instructor} term={term} instructors={instructors}/>, document.getElementById('distribution'));
   }
-    
+
 
 
 };

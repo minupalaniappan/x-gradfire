@@ -283,7 +283,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
     keyword_sql_query = keyword_sql_query.merge(TokenQueries.query_for_token(token))
   filter_sql_query, ordering = _course_query_for_filters(request_args, tokens)
   sql_query = filter_sql_query.merge(keyword_sql_query)
-  if user_meta:
+  if user_meta and user_meta['role'] == 'student':
     sql_query = personalize_sql_query_for_search(sql_query, request_args, user_meta)
 
   if sql_query == CourseQuery():
@@ -295,7 +295,7 @@ def courses_and_sections_for_search(request_args, user_meta, instructors, fall_b
   add_average_grade_to_course_query(sql_query)
   add_enrollment_aggregates(sql_query)
   add_answer_count_to_search(sql_query)
-  if user_meta:
+  if user_meta and user_meta['role'] == 'student':
     add_major_requirements_to_search(sql_query, user_meta['id'])
 
   courses_and_sections = course_query(*sql_query.sql_and_values())

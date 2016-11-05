@@ -240,15 +240,15 @@ const UserRoleChoices = React.createClass({
         case 'instructor':
           showInstructorVerification();
           break;
-        default: 
+        default:
           break;
       }
-    }, 
+    },
     componentDidMount: function () {
       this.setRole(this.state.selected);
     },
     render: function() {
-        const choices = userRoles.map((role) => {
+        const choices = this.props.userRoles.map((role) => {
             return <UserRoleChoice onclick = {this.setRole} key={role.role} {...role} selected={this.state.selected === role.role}/>
         });
         return (<div>{choices}</div>);
@@ -284,14 +284,14 @@ const showInstructorVerification = () => {
 
 const userRoles = [
     {'role': 'student',
-     'rolePretty': 'Student'    
+     'rolePretty': 'Student'
     },
     {'role': 'instructor',
      'rolePretty': 'Instructor'
     }
 ];
 
-export const MajorSelect = ProgramSelect; 
+export const MajorSelect = ProgramSelect;
 
 export function _init() {
     ReactDOM.render(<UserRoleChoices userRoles={userRoles} />, document.getElementById('user-role-choices'));

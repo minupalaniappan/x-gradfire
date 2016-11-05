@@ -1,4 +1,4 @@
-/* For the header */ 
+/* For the header */
 import * as common from 'common'
 import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
@@ -9,10 +9,15 @@ export var renderAutoComplete = function () {
   ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
 }
 
+export var disambiguateRole = function() {
+
+};
+
+
 export var studentDriver = function () {
   var profileTabs = {
-      dataMajor: 'Your Major', 
-      dataPopular: 'Popular', 
+      dataMajor: 'Your Major',
+      dataPopular: 'Popular',
       dataGe: 'Top GEs',
       dataActivity: 'Your Q&A',
   }
@@ -21,13 +26,13 @@ export var studentDriver = function () {
                   column_size = {12}
                   id = {'major'}
                   type = {'major'}
-                  courseApiFunc = {User.discoveriesForType.bind(null, 'major')}/>), 
+                  courseApiFunc = {User.discoveriesForType.bind(null, 'major')}/>),
     dataPopular: (<common.CourseStream
               column_size = {12}
               id = {'popular'}
               type = {'random'}
               courseApiFunc = {User.discoveriesForType.bind(null, 'random')}
-              />), 
+              />),
     dataGe: (<common.CourseStream
               column_size = {12}
               id = {'breadth'}
@@ -40,16 +45,16 @@ export var studentDriver = function () {
                     />)
   }
 
-  ReactDOM.render(<common.TabbedAPI 
+  ReactDOM.render(<common.TabbedAPI
     tabs = {profileTabs}
-    components = {profileComponents} 
-    isMobile = {false} />, 
+    components = {profileComponents}
+    isMobile = {false} />,
   document.getElementById("profile_tools_desktop"));
 
-  ReactDOM.render(<common.TabbedAPI 
+  ReactDOM.render(<common.TabbedAPI
     tabs = {profileTabs}
-    components = {profileComponents} 
-    isMobile = {true} />, 
+    components = {profileComponents}
+    isMobile = {true} />,
   document.getElementById("profile_tools_mobile"));
 
 }
@@ -57,34 +62,34 @@ export var studentDriver = function () {
 
 /* For the course header */
 
-export var studentCourseDriver = function () {
+export var courseCommunityTabs = function () {
 
   var courseTabs = {
-    dataReviews: 'Reviews', 
+    dataReviews: 'Reviews',
     dataQuestions: 'Questions',
   }
 
   var courseComponents = {
-    dataReviews: (<common.QAStream 
-                    type = {'advice'} 
+    dataReviews: (<common.QAStream
+                    type = {'advice'}
                     key={common.createReactRootIndex()}
                     subject = {window.COURSE['subject']}
                     column_size = {12}
                     number = {window.COURSE['number']}
-                    title = {window.COURSE['title']}/>), 
+                    title = {window.COURSE['title']}/>),
     dataQuestions:(<common.QAStream type = {'question'}
                    key={common.createReactRootIndex()}
-                   type = {'question'} 
+                   type = {'question'}
                    subject = {window.COURSE['subject']}
                    column_size = {12}
                    number = {window.COURSE['number']}
-                   title = {window.COURSE['title']}/>), 
+                   title = {window.COURSE['title']}/>),
   }
 
- ReactDOM.render(<common.TabbedAPI 
+ ReactDOM.render(<common.TabbedAPI
   tabs = {courseTabs}
-  components = {courseComponents} 
-  isMobile = {false} />, 
+  components = {courseComponents}
+  isMobile = {false} />,
   document.getElementById("course_toolset"));
 
 }

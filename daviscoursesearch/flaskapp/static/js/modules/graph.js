@@ -184,9 +184,18 @@ export var GradeChart = React.createClass({
 });
 
 export var GraphWarning = React.createClass({
+	propTypes: {
+		url: React.PropTypes.string,
+		message: React.PropTypes.string,
+		imageUrl: React.PropTypes.string
+	},
 	render: function () {
+		let image = null;
+		if(this.props.imageUrl) {
+			image = (<img style={{opacity: 0.5}} src={this.props.imageUrl} />)
+		}
 		return (
-			<div><p className={"link"}><a href = {this.props.url}>{this.props.message}</a></p></div>
+			<div><p className={"link"}><a href = {this.props.url}>{this.props.message}</a></p>{ image }</div>
 		)
 	}
 });

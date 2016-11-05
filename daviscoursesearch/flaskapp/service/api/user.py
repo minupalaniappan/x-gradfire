@@ -48,6 +48,8 @@ COURSES_PER_PAGE = 100
 @redis_lru()
 def _major_courses_for_user(user_id):
     user_meta = student.user_meta_by_id(user_id)
+    if 'programs' not in user_meta:
+        return []
     major_ids = [program['id'] for program in user_meta['programs']]
     query = CourseQuery(joins=(('JOIN', """ majors_required_courses mrc
                ON mrc.program_id = ANY(%s)

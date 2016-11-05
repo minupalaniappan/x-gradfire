@@ -11,8 +11,11 @@ export function _init() {
 			header.studentDriver();
 			break;
 		case 'instructor':
+			header.studentDriver();
 			break;
 		default:
+			header.disambiguateRole();
+			header.studentDriver();
 			break;
 	}
 }
