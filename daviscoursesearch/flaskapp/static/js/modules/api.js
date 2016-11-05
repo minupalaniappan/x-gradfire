@@ -4,6 +4,8 @@ import {objectToQueryString} from 'utils';
 
 const Endpoints = {
     advice: (advice_id) => `/api/advice/${advice_id}`,
+    question: (question_id) => `/api/question/${question_id}`,
+    answer: (answer_id) => `/api/answer/${answer_id}`,
     addAdvice: '/api/add_advice',
     adviceForCourse: (subject, number) => `/api/course/${subject}/${number}/advice`,
     adviceForSavedCourses: '/api/user/courses/saved/advice',
@@ -50,7 +52,12 @@ const deleteWithData = function(baseUrl, data, callback) {
     fetch(baseUrl, {method: 'DELETE', body: formData, credentials: 'same-origin'})
         .then(
             (resp) => resp.json().then(
-                (json) => callback(json)
+                (json) =>
+                    {
+                        if(callback){
+                            callback(json)
+                        }
+                    }
             )
          );
 }
@@ -90,6 +97,14 @@ class ApiQuestions {
             sort: sort
         }
         fetchWithParams(common.API.userRelevantAnswers, args, callback)
+    }
+
+    delete(q_id, callback) {
+        deleteWithData(Endpoints.question(q_id), {}, callback)
+    }
+
+    deleteAnswer(answer_id, callback) {
+        deleteWithData(Endpoints.answer(answer_id), {}, callback)
     }
 }
 

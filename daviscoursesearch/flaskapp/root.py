@@ -638,18 +638,18 @@ def api_course_note_update(subject, number):
         note_json,
         note_plain)
 
+@app.route('/api/question/<question_id>', methods=['DELETE'])
 @auth_required
-def apiDelQuestion():
-    user_meta = user_meta_by_id(session.get('user_id'))
-    deleteQuestion(user_meta['id'], request.form['question_id'])
+def apiDelQuestion(question_id):
+    deleteQuestion(session['user_id'], question_id)
     return '1'
 
-@app.route('/api/del_answer', methods=['POST'])
+@app.route('/api/answer/<answer_id>', methods=['DELETE'])
 @auth_required
-def apiDelAnswer():
-    user_meta = user_meta_by_id(session.get('user_id'))
-    deleteAnswer(user_meta['id'], request.form['answer_id'])
+def apiDelAnswer(answer_id):
+    deleteAnswer(session['user_id'], answer_id)
     return '1'
+
 
 @app.route('/api/save_question', methods=['POST'])
 @auth_required

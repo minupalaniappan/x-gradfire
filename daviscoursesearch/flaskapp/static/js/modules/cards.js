@@ -61,15 +61,26 @@ export var NumberList = React.createClass({
   },
   render: function () {
     var count = this.props.column_size/this.props.columns;
-    let aggregates = null;
+    let answer_count = null;
     if(this.props.answer_count != null) {
-      aggregates = (<div><p className="regular">
-            {this.props.available_seats} available seats
-          </p>
-          <span className="dot"></span>
+      aggregates = (<div>
           <p className="regular">{this.props.answer_count} answers</p>
           <span className="dot"></span></div>);
     }
+
+    let available_seats = null;
+    if(this.props.available_seats != null) {
+      available_seats = (<div><p className="regular">
+        {this.props.available_seats} available seats
+      </p>
+      <span className="dot"></span></div>);
+    }
+
+    let average_grade = null;
+    if(this.props.avg_grade_letter != null) {
+      average_grade = (<p className="regular">Avg. Grade: {this.props.avg_grade_letter}</p>);
+    }
+
     return (
       <div className="column-12 list_caption padding-full-1">
         <div className="">
@@ -78,8 +89,9 @@ export var NumberList = React.createClass({
         <div className="qaheader padding-vert-none">
           <p className="regular">{this.props.units_frmt} units</p>
           <span className="dot"></span>
-          {aggregates}
-          <p className="regular">Avg. Grade: {this.props.avg_grade_letter}</p>
+          {available_seats}
+          {answer_count}
+          {average_grade}
           <p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{(this.props.description) ? this.props.description : "Cannot find description"}</p>
         </div>
       </div>

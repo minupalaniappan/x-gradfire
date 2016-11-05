@@ -44,7 +44,7 @@ def update(user_id, fields):
 
     return json.dumps(student.user_meta_by_id(user_id), cls=SchemaEncoder)
 
-COURSES_PER_PAGE = 20
+COURSES_PER_PAGE = 100
 @redis_lru()
 def _major_courses_for_user(user_id):
     user_meta = student.user_meta_by_id(user_id)
@@ -70,7 +70,7 @@ def _major_courses_for_user(user_id):
 
 @redis_lru()
 def _ge_courses(*args):
-    query = CourseQuery(where_conditions=[('array_length(courses.ge_areas, 1) > 0',)])
+    query = CourseQuery(where_conditions=[('array_length(courses.ge_areas, 1) > 0',), ('avg_grade_order <= 5',)],)
     query = query.merge(FilterConditions.term_at_least(constants.CURRENT_TERM))
     query = query.merge(FilterConditions.lower_and_upper())
     add_average_grade_to_course_query(query)
@@ -128,11 +128,13 @@ def discover_courses(user_id, discover_type, page=1):
 
 
     """
+    if page > 1:
+        return [] # Until infinite load
     discover_func = DISCOVER_FUNC_BY_TYPE[discover_type]
 
     discoveries = discover_func(user_id)
+    return _reservoir_sample(discoveries, COURSES_PER_PAGE)
+    # start_idx = ((page-1) * COURSES_PER_PAGE)
+    # end_idx = page*COURSES_PER_PAGE
 
-    start_idx = ((page-1) * COURSES_PER_PAGE)
-    end_idx = page*COURSES_PER_PAGE
-
-    return discoveries[start_idx:end_idx]
+    # return discoveries[start_idx:end_idx]

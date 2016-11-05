@@ -25,17 +25,19 @@ function sendSignIn(email, id_token, callback) {
   xhr.send(formData);
 }
 
-function onSignIn(googleUser) {
-  var id_token = googleUser.getAuthResponse().id_token;
-  var profile = googleUser.getBasicProfile();
-  sendSignIn(profile.getEmail(), id_token, redirectToOnboard);
-};
-
+window.GAuth = {
+  onSignIn: function(googleUser) {
+    var id_token = googleUser.getAuthResponse().id_token;
+    var profile = googleUser.getBasicProfile();
+    sendSignIn(profile.getEmail(), id_token, redirectToOnboard);
+  }
+}
 // platform.js?onload=googleApiInit
 function googleApiInit() {
   var params = {
       client_id: '1075641739653-20ki5bp29jhremd95dl13jhgf6lpimdj.apps.googleusercontent.com',
       fetch_basic_profile: true,
+      scope: 'profile email',
       hosted_domain: 'ucdavis.edu',
       cookiepolicy: 'single_host_origin'
   };
@@ -47,7 +49,7 @@ function googleApiInit() {
       for(var i = 0; i < signinButtonIds.length; i++) {
         gapi.signin2.render(signinButtonIds[i], {
           'scope': 'profile email',
-          'onsuccess': onSignIn,
+          'onsuccess': window.GAuth.onSignIn,
           'onfailure': console.log.bind(null, 'fail')
         });
       }

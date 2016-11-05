@@ -56,8 +56,8 @@ export var InfiniteList = React.createClass({
     },
     render: function() {
         var contentNone;
-        if (this.state.isAtEnd)
-            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>No content found!</a></p>);
+        if(this.state.elements.length == 0 && this.state.isAtEnd)
+            contentNone = (<p className={"center column-12 regular"}><a href = {this.props.redirectURL}>Be the first to contribute!</a></p>);
         return (<div>
                     {this.state.elements}
                     {contentNone}

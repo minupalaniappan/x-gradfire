@@ -32,7 +32,10 @@
                     </div>
                     <div>
                         <div class = "column-6">
-                            <p class = "tab heavy padding-1">Terms Offered</p><p class = "small">Fall 2016, Winter 2017</p>
+                            <p class = "tab heavy padding-1">Terms Offered</p><p class = "small">{{ course['term_session'] }} {{ course['term_year'] }}
+                            {% if course['latest_offering'] %}
+                            , {{ course['latest_offering']['session'] }} {{ course['latest_offering']['term_year'] }}
+                            {% endif %}</p>
                         </div>
                         {% if course['ge_areas']|length > 0 %}
 
@@ -47,7 +50,7 @@
                 </div>
                 <div class = "column-12 card-col">
 
-                    <p class = "tab heavy padding-1">Instructors for this quarter</p>
+                    <p class = "tab heavy padding-1">Instructors for {{ course['term_session'] }} {{ course['term_year'] }}</p>
                     {% if course['instructors'] | length == 0 %}
                         <p class="regular">TBA</p>
                     {% else %}

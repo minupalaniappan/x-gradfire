@@ -348,16 +348,14 @@ export var Question = React.createClass ({
     })
 
   },
+  deleteQuestion: function() {
+    Questions.delete(this.props.id);
+    this.setState({
+      isDeleted: true
+    });
+  },
   getDefaultProps: function () {
-    return ({
-      deleteQuestion: (question) => {
-        delQuestion(question.props.id);
-        question.setState({
-          isDeleted: true
-        });
-      },
-      hideSave: false
-    })
+    return ({hideSave: false})
   },
   voteQuestion: function () {
     if (!this.state.userVoted) {
@@ -383,7 +381,7 @@ export var Question = React.createClass ({
       answerdata: update.deleteItem(currentdata, id),
       answercount: --this.state.answercount,
       userAnswered: false
-    }, delAnswer(id));
+    }, Questions.deleteAnswer(id));
   },
   saveCurrentQuestion: function (id) {
     if(this.state.isSaved) {
@@ -460,7 +458,7 @@ export var Question = React.createClass ({
       //owner = (<span className="btn btn-owner" type="button">By me</span>)
 
     if (this.props.is_owner)
-      delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteQuestion}>Delete</button></div>);
+      delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteQuestion}>Delete</button></div>);
     //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
     voteQuestion = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteQuestion} />);
 
@@ -713,7 +711,7 @@ export var PaginatedAdvice = React.createClass({
         columns = {1}
         id = {'advice'}
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
-        type = {'advices'}
+        type = {'advice'}
         redirectURL = {'/profile'}
         key={createReactRootIndex()}
       />);
@@ -789,21 +787,21 @@ export var Advice = React.createClass({
       subject: null,
       number: null,
       title: null,
-      deleteAdvice: () => {
-        AdviceController.deleteAdvice(this.props.id, (payload) => {
-          console.log(payload);
-        })
-        this.setState({
-          isDeleted: true
-        });
-      },
       hideSave: false
     })
+  },
+  deleteAdvice: function() {
+    AdviceController.deleteAdvice(this.props.id, (payload) => {
+      console.log(payload);
+    })
+    this.setState({
+      isDeleted: true
+    });
   },
   render: function () {
     var deleteAdvice, advice;
     if (this.props.is_owner)
-      deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAdvice}>Delete</button></div>);
+      deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteAdvice}>Delete</button></div>);
     if (!this.state.isDeleted) {
       advice = (<div className="column-12 question-col border margin-1">
           <div className="column-12 qaheader paddingNoneVertical">

@@ -121,6 +121,7 @@ def relevantAnswersForUser(user_id, sort='recent', page=1):
     if page > 1:
         return json.dumps([])
     questionsAskedByUser = discussion_utils.questionsAskedByUser(session.get('user_id'))
+    print(questionsAskedByUser)
     savedQuestions = discussion_utils.saved_questions_for_user(session.get('user_id'))
 
     for q in questionsAskedByUser:

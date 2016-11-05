@@ -85,16 +85,9 @@ def questions_from_completed_courses(courses, user_id):
 
     return questions
 
-def fetchQuestionsWithAnswers(questions):
-    questionsWithAnswers = []
-    for question in questions:
-        if (len(question['answers'])):
-            questionsWithAnswers.append(question)
-    return (questionsWithAnswers)
-
 
 def questionsAskedByUser(user_id):
-    return (fetchQuestionsWithAnswers(question_query_for_user_id(user_id, ('q.user_id = %s', user_id))))
+    return (question_query_for_user_id(user_id, ('q.user_id = %s', user_id)))
 
 def sortAnswersByIsOwner(question):
     question['answers'] = sorted(question['answers'], key=lambda answer: answer['is_owner'])
@@ -143,11 +136,11 @@ def question_query_for_user_id(user_id, filter_sql_and_values, sort='recent', li
         left join users on users.id = q.user_id
         WHERE {} AND NOT q.deleted
         group by q.id, users.id
-        ORDER BY {}) question_and_answers
+        ORDER BY (q.user_id = %s) DESC, {}) question_and_answers
         LIMIT {} OFFSET {};""".format(filter_sql, sortFields, limit, offset)
 
     cur = db_conn.cursor()
-    cur.execute(query, (user_id, user_id, user_id, user_id, user_id, *values))
+    cur.execute(query, (user_id, user_id, user_id, user_id, user_id, *values, user_id))
     return transformQuestionRows(cur.fetchall(), user_id)
 
 SORT_FIELDS_BY_TYPE = {
@@ -226,7 +219,7 @@ def saved_questions_for_user(user_id):
     cur.execute("SELECT question_id FROM users_saved_questions WHERE user_id = %s", (user_id,))
     question_ids = [row[0] for row in cur.fetchall()]
 
-    return (fetchQuestionsWithAnswers(question_query_for_user_id(user_id, ('q.id = ANY(%s)', question_ids))))
+    return (question_query_for_user_id(user_id, ('q.id = ANY(%s)', question_ids)))
 
 def store_question(subject, number, term_year, term_month, question, user_id):
     if not is_user_verified(user_id):
@@ -243,7 +236,7 @@ def store_question(subject, number, term_year, term_month, question, user_id):
                 1 votes,
                 true user_voted,
                 true is_owner,
-                '[]'::json answers
+                '[]'::json answers,
                 'Just now' timestamp_ago) as t)
             """, (user_id, html.escape(question.strip()), subject, number, term_year, term_month))
 
