@@ -49,6 +49,7 @@ function googleApiInit() {
       for(var i = 0; i < signinButtonIds.length; i++) {
         gapi.signin2.render(signinButtonIds[i], {
           'scope': 'profile email',
+          'theme': 'dark',
           'onsuccess': window.GAuth.onSignIn,
           'onfailure': console.log.bind(null, 'fail')
         });
