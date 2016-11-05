@@ -954,3 +954,12 @@ def notifications():
 @app.route('/about')
 def about():
     return render_template('pages/about.html', **template_context())
+
+@app.route('/unsubscribe',methods=['GET', 'POST'])
+def unsubscribe():
+    if request.method == 'GET':
+        return render_template('pages/unsubscribe.html')
+    else:
+        service.unsubscribe.unsub(request.form['email'])
+        return render_template('pages/unsubscribe.html', success=1)
+

@@ -594,7 +594,6 @@ export var Response = React.createClass({
                               "What did you think about this class?"} autoFocus={this.props.autoFocus}>
                       </div>
                       <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
-                      <p>Your contribution is anonymous</p>
                       </div>);
     } else {
       responseBar = (<div className="column-12">

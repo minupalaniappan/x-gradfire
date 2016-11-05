@@ -11,3 +11,4 @@ from . import user
 from . import auth
 from . import onboard
 from . import index
+from . import unsubscribe
