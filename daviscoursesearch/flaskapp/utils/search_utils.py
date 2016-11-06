@@ -262,8 +262,8 @@ def add_answer_count_to_search(course_query):
   course_query.fields += ("""(SELECT count(1) FROM course_answers a
     JOIN course_questions q ON q.subject = courses.subject AND q.number = courses.number AND q.id = a.question_id) answer_count""",)
 
-@redis_lru(slice=slice(2))
 @timeit
+@redis_lru(slice=slice(2))
 def courses_and_sections_for_search(request_args, user_meta, instructors, fall_back=True):
   query = request_args.get('q', '')
   if not query:

@@ -16,7 +16,7 @@ def subjects_and_top_classes():
         FROM courses
         JOIN subjects ON subjects.code = courses.subject AND subjects.is_undergraduate
         WHERE term_year >= %s AND term_month >= %s
-        AND substring(number, 0, 4)::integer < 190
+        AND (substring(number, 0, 4)::integer <@ int4range(0, 89) or substring(number, 0, 4)::integer <@ int4range (100,189))
         GROUP BY courses.subject, subjects.name
         """, CURRENT_TERM)
     results = cur.fetchall()

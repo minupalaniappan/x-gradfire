@@ -1199,16 +1199,15 @@ export var CourseCatalog = React.createClass({
   },
   nextDepartment: function (departments) {
     var department = this.popRandomDepartment(departments);
+    var deptNumbers = department['numbers'];
+    var randomNumbers = [];
 
-    var randomList = (Array(5).fill(1)).map((constant, index) => {
-      return (parseInt((Math.random() * department['numbers'].length)));
-    });
-    var mappedCourses = randomList.map((index, c) => {
-      if (department['numbers'][index])
-        return (department['numbers'][index]);
-    });
+    while(randomNumbers.length < 5) {
+      const number = department['numbers'].splice(Math.floor(Math.random()*deptNumbers.length), 1);
+      randomNumbers.push(number);
+    }
 
-    department['numbers'] = mappedCourses;
+    department['numbers'] = randomNumbers;
 
     return (department);
   },

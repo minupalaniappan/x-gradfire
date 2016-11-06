@@ -267,6 +267,10 @@ def get_all_users():
   # TODO use  single query...
   return [user_meta_by_id(uid) for uid in student_ids]
 
+def set_student_programs(user_id, program_ids):
+  for pid in program_ids:
+    cur.execute("INSERT INTO students_programs (user_id, program_id) VALUES (%s, %s)",
+      (user_id, pid))
 def _add_programs_to_student_meta(student_meta):
   """
   Adds 'majors' field to user_meta dict
