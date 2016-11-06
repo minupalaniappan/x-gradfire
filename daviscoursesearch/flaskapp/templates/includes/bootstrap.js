@@ -5,9 +5,10 @@ window.__gcfg = {
   parsetags: 'onload'
 };
 
-function signOut(element) {
-  gapi.auth2.getAuthInstance().disconnect().then(function() {
-    window.location = '/';
+function signOut(event) {
+  event.preventDefault()
+  gapi.auth2.getAuthInstance().signOut().then(function() {
+    window.location = '/logout';
   });
 }
 function redirectToOnboard() {
@@ -56,4 +57,11 @@ function googleApiInit() {
       }
     });
   });
+
+  var signoutButtons = Array.prototype.slice.call(document.getElementsByClassName('logout'));
+  console.log(signoutButtons)
+  for(var i = 0; i < signoutButtons.length; i++) {
+    var signoutBtn = signoutButtons[i];
+    signoutBtn.addEventListener('click', signOut);
+  }
 }
