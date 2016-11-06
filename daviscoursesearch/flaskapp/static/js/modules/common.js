@@ -1202,7 +1202,7 @@ export var CourseCatalog = React.createClass({
     var deptNumbers = department['numbers'];
     var randomNumbers = [];
 
-    while(randomNumbers.length < 5) {
+    while(randomNumbers.length < 5 && department['numbers'].length > 0 ) {
       const number = department['numbers'].splice(Math.floor(Math.random()*deptNumbers.length), 1);
       randomNumbers.push(number);
     }
