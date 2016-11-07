@@ -1,4 +1,6 @@
 import * as common from 'common'
+import * as update from 'update'
+import * as graph from 'graph'
 
 export var Template = React.createClass({
   getDefaultProps: function () {
@@ -62,6 +64,7 @@ export var NumberList = React.createClass({
   render: function () {
     var count = this.props.column_size/this.props.columns;
     let answer_count = null;
+    var graphCase = (<graph.LineChart />);
     if(this.props.answer_count != null) {
       aggregates = (<div>
           <p className="regular">{this.props.small} answers</p>
@@ -84,7 +87,7 @@ export var NumberList = React.createClass({
     //<p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{(this.props.description) ? this.props.description : "Cannot find description"}</p>
 
     return (
-      <div className="column-12 list_caption padding-full-1">
+      <div className="column-12 list_caption padding-combo-3-1">
         <div className="inline middle">
           <a href = {this.props.url} className = "inline large">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}<span className="inline margin-side-1">{this.props.title}</span></a>
         </div>
@@ -94,6 +97,9 @@ export var NumberList = React.createClass({
           {available_seats}
           {answer_count}
           {average_grade}
+        </div>
+        <div className={"inline middle"} style = {{float: "right"}}>
+          { graphCase }
         </div>
       </div>
     );

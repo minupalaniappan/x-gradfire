@@ -73,6 +73,14 @@ body {
     }
 }
 
+@for $i from 1 through 10 {
+    @for $p from 1 through 10 {
+    .padding-combo-#{$i}-#{$p} {
+            padding: #{10 * $i}px #{10 * $p}px;
+        }
+    }
+}
+
 
 @for $i from 1 through 10 {
     .padding-#{$i} {

@@ -1,5 +1,5 @@
 {% set page = 'course' %}
-{% set header_scripts = ['lib/moment.min.js', 'lib/chart.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js', 'loader.js', 'lib/bootstrap.min.js'] %}
+{% set header_scripts = ['lib/moment.min.js', 'lib/jquery-2.2.0.min.js', 'lib/underscore.js', 'loader.js', 'lib/bootstrap.min.js', 'lib/chart.min.js'] %}
 {% set title = course['subject'] ~ ' ' ~ course['number'].lstrip('0') ~ ' UC Davis - ' ~ term_session ~ ' ' ~ session.get('term_year') %}
 {% include 'common/header.html' %}
 
@@ -61,12 +61,6 @@
                 </div>
             </div>
             <div>
-                <div>
-                    <div id="distribution" class="column-12 card-col">
-                    </div>
-                </div>
-            </div>
-            <div>
                 <div class = "column-12">
                     <section>
                         <p class="tab heavy padding-1">RELATED COURSES</p>
@@ -82,6 +76,12 @@
             </div>
         </div>
         <div class="column-8">
+            <div>
+                <div>
+                    <div id="distribution" class="column-12 card-col">
+                    </div>
+                </div>
+            </div>
             <div id = "dataReviews" class="column-12 paddingNoneVertical paddingNoneHorizontal card-col">
             </div>
         </div>

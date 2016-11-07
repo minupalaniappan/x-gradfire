@@ -86,8 +86,6 @@ export var GradeDistributionBody = React.createClass({
 	}
 });
 
-
-
 export var GradeChart = React.createClass({
 	componentDidMount: function () {
 	    this.updateCanvas();
@@ -139,6 +137,9 @@ export var GradeChart = React.createClass({
 		    }],
 		};
 
+		console.log(data);
+
+
 		var myBarChart = new Chart(ctxRef, {
 	        type: 'bar',
 	        data: data,
@@ -182,6 +183,71 @@ export var GradeChart = React.createClass({
 		)
 	}
 });
+
+export var LineChart = React.createClass({
+	componentDidMount: function () {
+	    this.updateCanvas();
+    },
+    updateCanvas: function () {
+        const ctx = this.refs.canvas.getContext('2d');
+        ctx.canvas.width = 100;
+		ctx.canvas.height = 30;
+        this.loadGraph(ctx);
+    },
+    loadGraph: function (ctxRef) {
+    	console.log(ctxRef);
+
+    	var data = {
+		    labels: ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F'],
+		    datasets: [{
+		        borderWidth: 4,
+		        borderColor: "#59ABE3", 
+		        backgroundColor: "#FFFFFF", 
+		        data: [10, 5, 5, 20, 3, 3, 4, 20, 10, 5, 5, 2, 8]
+		    }],
+		};
+
+		var options = {
+			animation: false,
+			elements: {
+				point: {
+					radius: 0,
+					borderWidth: 0
+				}
+			},
+			legend: {
+				display: false
+			},
+			tooltips: {
+				enabled: false
+			},
+			gridLines: {
+				display: false
+			}, 
+			scales: {
+				xAxes: [{
+	                display: false
+	            }], 
+	            yAxes: [{
+	                display: false
+	            }]
+			}
+		};
+
+		var myLineChart = new Chart(ctxRef, {
+			type: 'line',
+			data: data, 
+			options: options
+		});
+
+	},
+	render: function () {
+		return (
+			<div style = {{height: '30px', width: '100px'}}><canvas width = "30" height = "100" ref = "canvas" style = {{height: '30px', width: '100px'}}/></div>
+		)
+	}
+
+}); 
 
 export var GraphWarning = React.createClass({
 	propTypes: {

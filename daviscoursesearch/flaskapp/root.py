@@ -129,6 +129,7 @@ def template_context(user_meta=None, term_year=None, term_month=None):
             'saved_questions': discussion_utils.saved_questions_for_user(user_id),
             'added_courses': added_courses,
             'user_meta': user_meta,
+            'catalog': service.index.subjects_and_top_classes(),
             'sessions': const.TERM_SESSION_BY_MONTH,
             'pretty_sessions': const.PRETTY_SESSION_BY_MONTH,
             'is_admin': user_is_admin(session.get('user_id')),
@@ -150,7 +151,6 @@ def home(signup_errors=None):
 
     context['majors'] = majors_by_id()
     return render_template('pages/index.html',
-        subjects_and_classes=service.index.subjects_and_top_classes(),
         signup_errors=signup_errors, **context)
 
 @app.route("/admin/api/major_reqs_by_id")

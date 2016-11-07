@@ -671,6 +671,7 @@ export var PaginatedQuestions = React.createClass({
         fetchComponentsWithCallback={this.fetchQuestionsWithCallback}
         type = {'questions'}
         noContentText = {'Ask a question and learn from your peers'}
+        //contentNoneComponent = {}
         prependComponents = {this.props.addedQuestions}
         key={createReactRootIndex()}
     />);
@@ -720,6 +721,7 @@ export var PaginatedAdvice = React.createClass({
         type = {'advice'}
         redirectURL = {'/profile'}
         noContentText = {'Be the first to contribute!'}
+        //contentNoneComponent = {}
         prependComponents = {this.props.addedAdvice}
         key={createReactRootIndex()}
       />);
@@ -768,6 +770,7 @@ export var PaginatedCourse = React.createClass({
         type = {'courses'}
         redirectURL = {'/profile'}
         noContentText = {'No courses found'}
+        contentNoneComponent = {<CourseCatalog departments={window.SUBJECTS_AND_CLASSES} />}
         header = {this.props.header}
         caption = {this.props.caption}
         key={createReactRootIndex()}
@@ -873,6 +876,7 @@ export var PaginatedNotifications = React.createClass({
           fetchComponentsWithCallback={this.fetchNotificationWithCallback}
           type = {'notifications'}
           noContentText = {'No notifications'}
+          //contentNoneComponent = {}
           key={createReactRootIndex()}
     />);
 
