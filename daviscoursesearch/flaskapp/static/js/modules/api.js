@@ -116,7 +116,7 @@ const _zipQuestions = function(callback, courses) {
 }
 
 class ApiCourses {
-    savedCourses(callback) {
+    savedCourses(page=1, callback) {
         fetchWithParams(common.API.userSavedCourses, {sort: DEFAULT_COURSE_SORT}, callback);
     }
 
@@ -127,7 +127,7 @@ class ApiCourses {
     }
 
 
-    completedCourses(callback) {
+    completedCourses(page=1, callback) {
         fetchWithParams(common.API.userCompletedCourses, {sort: DEFAULT_COURSE_SORT}, callback)
     }
 

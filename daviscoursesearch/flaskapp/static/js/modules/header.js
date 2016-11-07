@@ -20,7 +20,12 @@ export var studentDriver = function () {
       dataPopular: 'Popular',
       dataGe: 'Top GEs',
       dataActivity: 'Your Q&A',
+      dataCompleted: 'Completed', 
+      dataFollowing: 'Bookmarked'
   }
+
+  console.log(Courses.completedCourses);
+
   var profileComponents = {
     dataMajor: (<common.CourseStream
                   column_size = {12}
@@ -42,7 +47,20 @@ export var studentDriver = function () {
     dataActivity: (<common.PaginatedQuestions
                     column_size = {12}
                     questionApiFunc={Questions.relevantAnswers}
-                    />)
+                    />),
+    dataCompleted: (<common.CourseStream
+                    column_size = {12}
+                    id = {'completed'}
+                    type = {'completed'}
+                    courseApiFunc={Courses.completedCourses}
+                    />),
+    dataFollowing: (<common.CourseStream
+                    column_size = {12}
+                    id = {'saved'}
+                    type = {'saved'}
+                    courseApiFunc={Courses.savedCourses}
+                    />),
+
   }
 
   ReactDOM.render(<common.TabbedAPI
@@ -63,34 +81,28 @@ export var studentDriver = function () {
 /* For the course header */
 
 export var courseCommunityTabs = function () {
-
+  /*
   var courseTabs = {
     dataReviews: 'Reviews',
-    dataQuestions: 'Questions',
   }
 
   var courseComponents = {
-    dataReviews: (<common.QAStream
+    dataReviews: (),
+  }*/
+
+  ReactDOM.render(<common.QAStream
                     type = {'advice'}
                     key={common.createReactRootIndex()}
                     subject = {window.COURSE['subject']}
                     column_size = {12}
                     number = {window.COURSE['number']}
-                    title = {window.COURSE['title']}/>),
-    dataQuestions:(<common.QAStream type = {'question'}
-                   key={common.createReactRootIndex()}
-                   type = {'question'}
-                   subject = {window.COURSE['subject']}
-                   column_size = {12}
-                   number = {window.COURSE['number']}
-                   title = {window.COURSE['title']}/>),
-  }
+                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews'))
 
- ReactDOM.render(<common.TabbedAPI
+  /*ReactDOM.render(<common.TabbedAPI
   tabs = {courseTabs}
   components = {courseComponents}
   isMobile = {false} />,
-  document.getElementById("course_toolset"));
+  document.getElementById("course_toolset"));*/
 
 }
 
