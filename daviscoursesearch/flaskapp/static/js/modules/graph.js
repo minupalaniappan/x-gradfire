@@ -148,6 +148,9 @@ export var GradeChart = React.createClass({
 		          display: false
 		        },
 		        animation: false,
+		        gridLines: {
+					display: false
+				}, 
 		        scales: {
 		          yAxes: [{
 		            ticks: {

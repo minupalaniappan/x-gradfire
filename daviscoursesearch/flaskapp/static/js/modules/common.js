@@ -556,7 +556,28 @@ export var Response = React.createClass({
     return ({
       response: '',
       wordcount: 500,
+      focus: false
     })
+  },
+  componentDidMount: function () {
+      window.addEventListener('click', this.pageClick, false);
+  },
+  pageClick: function (e) {
+    if ((e.target.getAttribute('contenteditable')) === null) {
+      this.setState({
+        focus: false
+      }); 
+      return;
+    }
+    else {
+      if (this.state.focus) {
+        return;
+      }
+    }
+
+    this.setState({
+        focus: true
+    });
   },
   enterToSubmit: function (e) {
     if (/\S/.test(this.state.response)) {
@@ -582,33 +603,33 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var responseBar;
-    if ((this.props.isAnchor)) {
-      responseBar = (<div className="column-12 border">
-                      <div className = "form-backdrop column-12 max-width-10 inline middle small"
-                        contentEditable="true"
-                        ref="formInputText"
-                        onInput={this.setResponse.bind(null, this)}
-                        placeholder = {(this.props.type === 'question')
+    var formBar; 
+
+    responseBar = (<div className="column-12 border">
+                    <div className = "form-backdrop column-12 max-width-10 inline middle small" style={(this.state.focus) ? {height: "300px"} :{}}
+                      contentEditable="true"
+                      ref="formInputText"
+                      onInput={this.setResponse.bind(null, this)}
+                      placeholder = {(this.props.type === 'question')
+                        ?
+                          "Add an answer..."
+                        :
+                          (this.props.type === 'question_ask')
                           ?
-                            "Add an answer..."
+                            "Ask a question..."
                           :
-                            (this.props.type === 'question_ask')
-                            ?
-                              "Ask a question..."
-                            :
-                              "What did you think about this class?"} autoFocus={this.props.autoFocus}>
-                      </div>
-                      <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
-                      </div>);
-    } else {
-      responseBar = (<div className="column-12">
-                      <div className = "form-backdrop column-12 max-width-10 inline middle small" contentEditable="true" ref="formInputText" onInput={this.setResponse.bind(null, this)} placeholder = {(this.props.type === 'question') ? "Add an answer..." : (this.props.type === 'question_ask') ? "Ask a question..." : "What did you think about this class?"} autoFocus={this.props.autoFocus}>
-                      </div>
-                      <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate max-width-3 right segmented"} style = {{float: 'right'}}>SUBMIT</button>
+                            "What did you think about this class?"} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
+                    </div>
+                    <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
                     </div>);
+    if (this.state.focus) {
+      formBar = (<div>form select</div>);
     }
     return (
-      <div>{responseBar}</div>
+      <div>
+        <div>{responseBar}</div>
+        <div>{formBar}</div>
+      </div>
     )
   }
 });
