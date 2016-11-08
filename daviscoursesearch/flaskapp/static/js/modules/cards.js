@@ -58,13 +58,25 @@ export var NumberList = React.createClass({
     answer_count: null,
     waitlist_length: null,
     avg_grade_letter: null,
-    url: null
+    url: null, 
+    labels: [],
+    counts: [],
     })
   },
+  getInitialState: function () {
+    return ({
+      graph: null
+    })
+  }, 
   render: function () {
     var count = this.props.column_size/this.props.columns;
     let answer_count = null;
-    var graphCase = (<graph.LineChart />);
+    let that = this;
+    common.fetchGrades(this.props.subject, this.props.number, (data) => {
+      that.setState({
+        graph: (<graph.LineChart labels={Object.keys(data)} counts={Object.values(data)}/>)
+      })
+    });
     if(this.props.answer_count != null) {
       aggregates = (<div>
           <p className="regular">{this.props.small} answers</p>
@@ -99,7 +111,7 @@ export var NumberList = React.createClass({
           {average_grade}
         </div>
         <div className={"inline middle"} style = {{float: "right"}}>
-          { graphCase }
+          { this.state.graph }
         </div>
       </div>
     );

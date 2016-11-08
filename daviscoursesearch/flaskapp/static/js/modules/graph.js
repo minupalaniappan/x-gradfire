@@ -136,10 +136,6 @@ export var GradeChart = React.createClass({
 		        data: grades['distributions']
 		    }],
 		};
-
-		console.log(data);
-
-
 		var myBarChart = new Chart(ctxRef, {
 	        type: 'bar',
 	        data: data,
@@ -148,9 +144,6 @@ export var GradeChart = React.createClass({
 		          display: false
 		        },
 		        animation: false,
-		        gridLines: {
-					display: false
-				}, 
 		        scales: {
 		          yAxes: [{
 		            ticks: {
@@ -158,6 +151,12 @@ export var GradeChart = React.createClass({
 		                return (value + '%');
 		              }
 		            },
+		          }],
+		          xAxes: [{
+		          	gridLines: {
+	                    display:false
+	                },
+	                scaleLabel: "<%= ' ' + value%>"
 		          }]
 		        },
 		        tooltips : {
@@ -188,6 +187,12 @@ export var GradeChart = React.createClass({
 });
 
 export var LineChart = React.createClass({
+	getDefaultProps: function () {
+		return ({
+			labels: [],
+			data: []
+		})
+	},
 	componentDidMount: function () {
 	    this.updateCanvas();
     },
@@ -198,15 +203,15 @@ export var LineChart = React.createClass({
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
-    	console.log(ctxRef);
 
     	var data = {
-		    labels: ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F'],
+		    labels: this.props.labels,
 		    datasets: [{
-		        borderWidth: 4,
+		        borderWidth: 2,
 		        borderColor: "#59ABE3", 
 		        backgroundColor: "#FFFFFF", 
-		        data: [10, 5, 5, 20, 3, 3, 4, 20, 10, 5, 5, 2, 8]
+		        data: this.props.counts, 
+		        lineTension: 0
 		    }],
 		};
 

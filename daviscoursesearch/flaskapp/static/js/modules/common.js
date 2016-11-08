@@ -206,6 +206,24 @@ export function autoCompleteQuery(query, callback) {
   });
 }
 
+export function fetchGrades(subject, number, callback) {
+  Courses.fetchGrades(subject, number, (grades) => {
+    var labels = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'], spread = {}; 
+    labels.forEach((letter, i) => {
+      spread[letter] = 0;
+      grades.map((values, j) => {
+        var indexOfLetter = values['letters'].indexOf(letter);
+        if (indexOfLetter > -1) {
+          spread[letter] += values['counts'][indexOfLetter]; 
+        } else {
+          spread[letter] += 0; 
+        }
+      })
+    }); 
+    callback(spread)
+  }); 
+} 
+
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function() {
@@ -512,7 +530,6 @@ export var Answer = React.createClass({
     });
   },
   render: function () {
-    console.log(this.props);
     var deleteAnswer, saveAnswer, voteAnswer;
     if (this.props.is_owner)
       deleteAnswer = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.props.deleteAnswer.bind(null, this.props.id)}>Delete</button></div>);
@@ -761,6 +778,7 @@ export var PaginatedAdvice = React.createClass({
 export var PaginatedCourse = React.createClass({
   propTypes: {
     courseApiFunc: React.PropTypes.func // questionApiFunc will receive parameters:
+
                         // (1) page number (int)
                         // (2) sort type (one of 'recent', 'votes', 'answers')
                         // (3) callback accepting the API response as an array of questions
@@ -768,6 +786,7 @@ export var PaginatedCourse = React.createClass({
   },
   fetchCourses: function (courses) {
     var components = courses.map((course) => {
+      var courseDataPoints; 
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
                               columns = {1}

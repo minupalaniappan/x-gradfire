@@ -14,7 +14,8 @@ const Endpoints = {
     userLogin: '/api/web/login',
     discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`,
     instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`,
-    programsForUniversity: '/api/programs'
+    programsForUniversity: '/api/programs', 
+    grades: (subject, number) => `/api/course/${subject}/${number}/grades`
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
@@ -140,6 +141,10 @@ class ApiCourses {
             {note_json: note_json,
              note_plain: note_plain},
             callback)
+    }
+
+    fetchGrades(subject, number, callback) {
+        fetchWithParams(Endpoints.grades(subject, number), {}, callback)
     }
 }
 
