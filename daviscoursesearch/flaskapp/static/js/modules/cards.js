@@ -144,3 +144,23 @@ export var Catalog = React.createClass({
   }
 })
 
+export var DataHeader = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      meta: []
+    })
+  },
+  render: function () {
+    var components = this.props.meta.map((element, index) => {
+      return (
+        (<p key = {common.createReactRootIndex()} className={"inline small"} style = {{float: element['align']}}>{element['text']}</p>)
+      )
+    })
+    return (
+      <div className="column-12"> 
+        { components }
+      </div>
+    )
+  }
+});
+

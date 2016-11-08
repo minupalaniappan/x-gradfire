@@ -813,6 +813,7 @@ export var PaginatedCourse = React.createClass({
         contentNoneComponent = {<CourseCatalog departments={window.SUBJECTS_AND_CLASSES} />}
         header = {this.props.header}
         caption = {this.props.caption}
+        prependComponents = {[<cards.DataHeader key = {createReactRootIndex()} meta = {[{align: "left", text: "Subject | Number | Bio | Units | Avg. Grade"}, {align: "right", text: "Grade Trend"}]}/>]}
         key={createReactRootIndex()}
       />);
     return (components);
@@ -1049,7 +1050,7 @@ export var CourseStream = React.createClass({
       return (
         <div>
               <div>
-                { this.state.object }
+                { this.state.object }      
               </div>
         </div>
       );
