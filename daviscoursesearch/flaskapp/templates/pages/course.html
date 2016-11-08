@@ -91,9 +91,12 @@
 <script type="text/json" id="course_json">
 {{ course['json'] | safe }}
 </script>
+<script type="text/json" id="student_completion">
+{{ student_completion['json'] | safe if student_completion else "{}" }}
+</script>
 <script type="text/javascript">
-    window.COURSE = JSON.parse('{{ course['json'] | safe }}');
-    window.STUDENT_COMPLETION = JSON.parse('{{ student_completion['json'] | safe if student_completion else "{}" }}');
+    window.COURSE = JSON.parse(document.getElementById('course_json').innerText);
+    window.STUDENT_COMPLETION = JSON.parse(document.getElementById('student_completion').innerText);
 </script>
 
 {% include 'common/footer.html' %}

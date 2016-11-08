@@ -469,7 +469,7 @@ def course_response(term_year, term_month, subject, number, title):
         context['student_completion']['json'] = json.dumps(context['student_completion'])
 
     course_detail['json'] = utils.stringify_obj_for_json(copy.deepcopy(course_detail))
-    course_detail['json'] = json.dumps(course_detail['json']).replace("'", "\\'").replace('\\"', '\\\\"')
+    course_detail['json'] = json.dumps(course_detail['json'], cls=utils.SchemaEncoder)
 
     show_grade_distrib = True
     grade_views = 1
