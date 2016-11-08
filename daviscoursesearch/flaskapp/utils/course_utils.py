@@ -371,7 +371,7 @@ def average_grade(letters, counts):
   return avg_letter
 
 @utils.redis_lru()
-def grade_stats_for_course(subject, number, title):
+def grade_stats_for_course(subject, number):
   cur = db_conn.cursor()
   cur.execute("""SELECT term_year, term_month,
     instructors.name,
@@ -640,7 +640,7 @@ def get_course_detail(term_year, term_month, subject, number, title=None, mock_q
   instructors = list(set(instructors))
   course['instructors'] = [{'name': name, 'url': url} for name, url in instructors] # transform to dict
 
-  course['grades'] = grade_stats_for_course(course['subject'], course['number'], course['title'])
+  course['grades'] = grade_stats_for_course(course['subject'], course['number'])
   for grade in course['grades']:
     grade['is_term_relevant'] = any(instr == grade['instructor'] for instr, url in instructors)
   course['grades'] = sorted(course['grades'], key=lambda grade: not grade['is_term_relevant'])

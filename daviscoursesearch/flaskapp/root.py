@@ -611,6 +611,11 @@ def apiAutocomplete():
 def apiPrograms():
     return json.dumps(service.api.programs.getPrograms(), cls=utils.SchemaEncoder)
 
+@app.route('/api/course/<subject>/<number>/grades')
+@auth_required
+def apiCourseGrades(subject, number):
+    return json.dumps(service.api.course.get_grades(subject, number), cls=utils.SchemaEncoder)
+
 @app.route('/api/course/<subject>/<number>/questions')
 def apiCourseQuestions(subject, number):
     return service.api.questionsForCourse(subject, number, session.get('user_id'), page=int(request.args.get('page', 1)))
@@ -621,7 +626,7 @@ def api_course_advice(subject, number):
 
 @app.route('/api/course/<subject>/<number>/note', methods=['GET'])
 def api_course_note(subject, number):
-    return service.api.course.get_note_for_course(subject, number)
+    return service.api.course.get_note(subject, number)
 
 @app.route('/api/course/<subject>/<number>/note', methods=['POST'])
 @auth_required
@@ -629,7 +634,7 @@ def api_course_note_update(subject, number):
     note_json = request.form['note_json']
     note_plain = request.form['note_plain']
 
-    return service.api.course.update_note_for_course(
+    return service.api.course.update_note(
         session.get('user_id'),
         subject,
         number,
