@@ -13,7 +13,7 @@ export var InfiniteList = React.createClass({
             elements: [],
             isInfiniteLoading: true,
             page: 0,
-            isAtEnd: false
+            isAtEnd: false, 
         }
     },
 
@@ -24,12 +24,12 @@ export var InfiniteList = React.createClass({
         });
         const that = this;
         this.props.fetchComponentsWithCallback(page, function(elements) {
+            console.log(elements);
             var endState = {isInfiniteLoading: false}
             if(elements.length == 0) {
                 endState['isAtEnd'] = true;
             } else {
                 endState['elements'] = that.state.elements.concat(elements)
-                that.buildElements(page + 1);
             }
             that.setState(endState);
         });
@@ -55,6 +55,11 @@ export var InfiniteList = React.createClass({
             <p>Loading...</p>
         </button></div>);
     },
+    elementLoad: function () {
+        return (<div className="column-12 center padding-1"><button className="infinite-list-item load center column-2 wrapper-2" onClick={this.handleInfiniteLoad}>
+            <p>Load more</p>
+        </button></div>)
+    }, 
     render: function() {
         var contentNone, contentNoneComponent, loading;
         if(this.state.elements.length == 0 && this.state.isAtEnd) {
@@ -66,6 +71,10 @@ export var InfiniteList = React.createClass({
 
         if (this.state.isInfiniteLoading) {
             loading = this.elementInfiniteLoad();
+        } else if (!this.state.isAtEnd) {
+            loading = this.elementLoad();
+        } else {
+            loading = null;
         }
 
         return (<div>

@@ -24,8 +24,6 @@ export var studentDriver = function () {
       dataFollowing: 'Bookmarked'
   }
 
-  console.log(Courses.completedCourses);
-
   var profileComponents = {
     dataMajor: (<common.CourseStream
                   column_size = {12}
