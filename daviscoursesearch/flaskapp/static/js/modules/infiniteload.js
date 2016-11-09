@@ -24,7 +24,6 @@ export var InfiniteList = React.createClass({
         });
         const that = this;
         this.props.fetchComponentsWithCallback(page, function(elements) {
-            console.log(elements);
             var endState = {isInfiniteLoading: false}
             if(elements.length == 0) {
                 endState['isAtEnd'] = true;
@@ -61,12 +60,11 @@ export var InfiniteList = React.createClass({
         </button></div>)
     }, 
     render: function() {
-        var contentNone, contentNoneComponent, loading;
+        var contentNone, loading;
         if(this.state.elements.length == 0 && this.state.isAtEnd) {
             contentNone = (<p className={"center column-12 regular"}>
                 {this.props.noContentText}
                 </p>);
-            contentNoneComponent = this.props.contentNoneComponent
         }
 
         if (this.state.isInfiniteLoading) {
@@ -80,7 +78,6 @@ export var InfiniteList = React.createClass({
         return (<div>
                     {this.state.elements}
                     {contentNone}
-                    {contentNoneComponent}
                     { loading }
                 </div>);
     }

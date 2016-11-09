@@ -49,7 +49,6 @@ export var GenericBlock = React.createClass({
 			fetchComponentsWithCallback={this.props.fetchComponentsWithCallback}
 			type={this.props.type}
 			noContentText={this.props.noContentText}
-			contentNoneComponent = {this.props.contentNoneComponent} 
 			redirectURL={this.props.redirectURL}
 		/>);
 

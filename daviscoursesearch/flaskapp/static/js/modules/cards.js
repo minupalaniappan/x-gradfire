@@ -5,7 +5,8 @@ import * as graph from 'graph'
 export var Template = React.createClass({
   getDefaultProps: function () {
     return ({
-      preloadedElement: null
+      preloadedElement: null, 
+      showGrades: true
     });
   },
   render: function () {
@@ -29,11 +30,6 @@ export var Template = React.createClass({
           case 3:
             break;
           case 4:
-            element = (<Catalog
-                        key={common.createReactRootIndex()}
-                        index={common.createReactRootIndex()}
-                        {...this.props}
-                      />)
             break;
           case 5:
             break;
@@ -75,11 +71,13 @@ export var NumberList = React.createClass({
     var count = this.props.column_size/this.props.columns;
     let answer_count = null;
     let that = this;
-    common.fetchGrades(this.props.subject, this.props.number, (data) => {
-      that.setState({
-        graph: (<graph.LineChart labels={Object.keys(data)} counts={Object.values(data)}/>)
-      })
-    });
+    if (this.props.showGrades) {
+      common.fetchGrades(this.props.subject, this.props.number, (data) => {
+        that.setState({
+          graph: (<graph.LineChart labels={Object.keys(data)} counts={Object.values(data)}/>)
+        })
+      });
+    }
     if(this.props.answer_count != null) {
       aggregates = (<div>
           <p className="regular">{this.props.small} answers</p>
@@ -123,31 +121,6 @@ export var NumberList = React.createClass({
   }
 });
 
-export var Catalog = React.createClass({
-  getDefaultProps: function () {
-    return ({
-      subject_name: null,
-      code: null,
-      numbers: []
-    })
-  },
-  render: function () {
-    var title = this.props.subject_name;
-    var subject = this.props.code;
-    var courses = this.props.numbers;
-    var renderedCourses = courses.map((course, index) => {
-      return (
-        <p key = {common.createReactRootIndex()} className="link padding-1"><a href = {"/course/" + subject + "/" + course}>{subject + " " + course}</a></p>
-      )
-    });
-    return (
-      <div className = {"center margin-vert-3"}>
-        <h3><a href = {"/search?q=" + subject} style={{fontSize: "13px"}}>{title}</a></h3>
-        <div className = "padding-1">{renderedCourses}</div>
-      </div>
-    )
-  }
-})
 
 export var DataHeader = React.createClass({
   getDefaultProps: function () {

@@ -810,7 +810,6 @@ export var PaginatedCourse = React.createClass({
         type = {'courses'}
         redirectURL = {'/profile'}
         noContentText = {'No courses found'}
-        contentNoneComponent = {<CourseCatalog departments={window.SUBJECTS_AND_CLASSES} />}
         header = {this.props.header}
         caption = {this.props.caption}
         prependComponents = {[<cards.DataHeader key = {createReactRootIndex()} meta = {[{align: "left", text: "Subject | Number | Bio | Units | Avg. Grade"}, {align: "right", text: "Grade Trend"}]}/>]}
@@ -1247,7 +1246,7 @@ export var CourseCatalog = React.createClass({
     var deptNumbers = department['numbers'];
     var randomNumbers = [];
 
-    while(randomNumbers.length < 5 && department['numbers'].length > 0 ) {
+    while(randomNumbers.length < 2 && department['numbers'].length > 0 ) {
       const number = department['numbers'].splice(Math.floor(Math.random()*deptNumbers.length), 1);
       randomNumbers.push(number);
     }
@@ -1267,14 +1266,16 @@ export var CourseCatalog = React.createClass({
           column_size = {12}
           className = "column-12 padding-none"
           subject= {item['code']}
-          number={element[0]}/>
+          url = {"/course/" + item['code'] + "/" + element[0]}
+          number={element[0]}
+          showGrades = {false}/>
         ); 
 
       });
       return (
-        <div key = {createReactRootIndex()} className="left column-12">
+        <div key = {createReactRootIndex()} className="center column-4">
           <div className="column-12">
-            <p>{item['subject_name']}</p>
+            <h2><a href={"/search?q=" + item['code']}>{item['subject_name']}</a></h2>
           </div>
           {items}
         </div>
