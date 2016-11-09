@@ -61,6 +61,9 @@ export var NumberList = React.createClass({
     url: null, 
     labels: [],
     counts: [],
+    title: null, 
+    number: null, 
+    subject: null
     })
   },
   getInitialState: function () {

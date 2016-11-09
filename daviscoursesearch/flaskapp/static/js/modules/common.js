@@ -1259,14 +1259,26 @@ export var CourseCatalog = React.createClass({
   render: function () {
     const departments = this.props.departments;
     var catalogs = (Array(50).fill(4)).map((constant, index) => {
-      return (
-        <cards.Template key={createReactRootIndex()}
-          columns = {4}
+      var item = this.nextDepartment(departments); 
+      var items = item['numbers'].map((element, idx) => {
+        return (
+          <cards.Template key={createReactRootIndex()}
+          columns = {1}
           column_size = {12}
           className = "column-12 padding-none"
-          {...this.nextDepartment(departments)}/>
+          subject= {item['code']}
+          number={element[0]}/>
+        ); 
 
-      )
+      });
+      return (
+        <div key = {createReactRootIndex()}>
+          <div>
+            <p>{item['subject_name']}</p>
+          </div>
+          {items}
+        </div>
+      );
     });
 
     return (
