@@ -86,6 +86,73 @@ export var GradeDistributionBody = React.createClass({
 	}
 });
 
+export var BarChartAggregate = React.createClass({
+	getDefaultProps: function () {
+		return ({
+			labels: [],
+			counts: []
+		})
+	},
+	updateCanvas: function () {
+        const ctx = this.refs.canvas.getContext('2d');
+        this.loadGraph(ctx);
+    },
+	loadGraph: function (ctxRef) {
+		var data = {
+		    labels: this.props.labels,
+		    datasets: [{
+		        backgroundColor: "#C2D1FF",
+		        borderColor: "#C2D1FF",
+		        borderWidth: 1,
+		        hoverBackgroundColor: "#295EFF",
+		        hoverBorderColor: "#295EFF",
+		        data: this.props.counts
+		    }],
+		};
+		var myBarChart = new Chart(ctxRef, {
+	        type: 'bar',
+	        data: data,
+	        options: {
+		        legend: {
+		          display: false
+		        },
+		        animation: false,
+		        scales: {
+		          yAxes: [{
+		            ticks: {
+		              callback: function(value, index, ticks) {
+		                return (value + '%');
+		              }
+		            },
+		          }],
+		          xAxes: [{
+		          	gridLines: {
+	                    display:false
+	                },
+	                scaleLabel: "<%= ' ' + value%>"
+		          }]
+		        },
+		        tooltips : {
+		          callbacks: {
+		             title: function(tooltipItems, data) {
+		              return(grades['counts'][tooltipItems[0]['index']] + " students");
+		            },
+		             label: function(tooltipItems, data) {
+		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
+		              }
+		            }
+		          }
+		        }
+	    });
+    },
+    componentDidMount: function () {
+	    this.updateCanvas();
+    },
+	render: function () {
+		<div style = {{height: '30px', width: '100px'}}><canvas width = "30" height = "100" ref = "canvas" style = {{height: '30px', width: '100px'}}/></div>
+	}
+}); 
+
 export var GradeChart = React.createClass({
 	componentDidMount: function () {
 	    this.updateCanvas();

@@ -57,7 +57,6 @@ function googleApiInit() {
   });
 
   var signoutButtons = Array.prototype.slice.call(document.getElementsByClassName('logout'));
-  console.log(signoutButtons)
   for(var i = 0; i < signoutButtons.length; i++) {
     var signoutBtn = signoutButtons[i];
     signoutBtn.addEventListener('click', signOut);
