@@ -1,9 +1,5 @@
-    <script type="text/json" id="subjects_and_classes">
-      {{ catalog | tojson | safe }}
-    </script>
-
     <script type="text/javascript">
-      window.SUBJECTS_AND_CLASSES = JSON.parse(document.getElementById('subjects_and_classes').innerText); 
+      window.SUBJECTS_AND_CLASSES = JSON.parse('{{ catalog | tojson | safe }}'); 
       window.ADDED_COURSES = JSON.parse('{{ added_courses | tojson | safe }}');
       window.PRETTY_SESSION_BY_MONTH = JSON.parse('{{ pretty_sessions | tojson | safe }}')
     </script>

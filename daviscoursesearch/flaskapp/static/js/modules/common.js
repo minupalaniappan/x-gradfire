@@ -1272,8 +1272,8 @@ export var CourseCatalog = React.createClass({
 
       });
       return (
-        <div key = {createReactRootIndex()}>
-          <div>
+        <div key = {createReactRootIndex()} className="left column-12">
+          <div className="column-12">
             <p>{item['subject_name']}</p>
           </div>
           {items}

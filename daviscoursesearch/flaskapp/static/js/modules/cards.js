@@ -100,15 +100,17 @@ export var NumberList = React.createClass({
     }
 
     //<p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{(this.props.description) ? this.props.description : "Cannot find description"}</p>
-
+    var units = null;    
+    if (this.props.units_frmt) {
+      units = (<div><p className="small">{this.props.units_frmt} units</p><span className="dot"></span></div>);
+    }
     return (
       <div className="column-12 list_caption padding-combo-3-1">
         <div className="inline middle">
           <a href = {this.props.url} className = "inline large">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}<span className="inline margin-side-1">{this.props.title}</span></a>
         </div>
         <div className="qaheader padding-vert-none inline middle">
-          <p className="small">{this.props.units_frmt} units</p>
-          <span className="dot"></span>
+          {units}
           {available_seats}
           {answer_count}
           {average_grade}
