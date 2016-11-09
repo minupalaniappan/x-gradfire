@@ -35,9 +35,9 @@ a {
 
 .index-banner {
     font-size: 39px;
-    color: $logo-alt;
-    text-align: right;
-    line-height: 1.3em;
+    color: white;
+    text-align: center;
+    font-weight: 600; 
 }
 
 @mixin dropDown($size) {

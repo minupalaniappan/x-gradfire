@@ -42,18 +42,16 @@ function googleApiInit() {
       hosted_domain: 'ucdavis.edu',
       cookiepolicy: 'single_host_origin'
   };
-  var signinButtons = Array.prototype.slice.call(document.getElementsByClassName('google-signin'));
-  var signinButtonIds = signinButtons.map(function(btn) { return btn.id; });
+  var signinButtons = Array.prototype.slice.call(document.getElementsByClassName('customGoogleSignin'));
   gapi.load('auth2', function() {
     window.gapi_auth2 = gapi.auth2.init(params)
     window.gapi_auth2.then(function() {
-      for(var i = 0; i < signinButtonIds.length; i++) {
-        gapi.signin2.render(signinButtonIds[i], {
-          'scope': 'profile email',
-          'theme': 'dark',
-          'onsuccess': window.GAuth.onSignIn,
-          'onfailure': console.log.bind(null, 'fail')
-        });
+      for(var i = 0; i < signinButtons.length; i++) {
+        window.gapi_auth2.attachClickHandler(signinButtons[i],
+          {},
+          window.GAuth.onSignIn,
+          console.log.bind(null, 'fail'));
+      
       }
     });
   });
