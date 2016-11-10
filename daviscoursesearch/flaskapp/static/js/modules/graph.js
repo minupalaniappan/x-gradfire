@@ -97,7 +97,15 @@ export var BarChartAggregate = React.createClass({
         const ctx = this.refs.canvas.getContext('2d');
         this.loadGraph(ctx);
     },
+    fetchPercentage: function (arr) {
+    	var that = this;
+    	arr = arr.map((elem, index)=> {
+    		return ((elem*100)/(that.props.counts.reduce(function(a, b) { return a + b; }, 0)))
+    	});
+    	return (arr); 
+    }, 
 	loadGraph: function (ctxRef) {
+		var grades = {counts: this.props.counts, distributions: this.fetchPercentage(this.props.counts), letters: this.props.labels}
 		var data = {
 		    labels: this.props.labels,
 		    datasets: [{
@@ -106,7 +114,7 @@ export var BarChartAggregate = React.createClass({
 		        borderWidth: 1,
 		        hoverBackgroundColor: "#295EFF",
 		        hoverBorderColor: "#295EFF",
-		        data: this.props.counts
+		        data: this.fetchPercentage(this.props.counts)
 		    }],
 		};
 		var myBarChart = new Chart(ctxRef, {
@@ -149,7 +157,9 @@ export var BarChartAggregate = React.createClass({
 	    this.updateCanvas();
     },
 	render: function () {
-		<div style = {{height: '30px', width: '100px'}}><canvas width = "30" height = "100" ref = "canvas" style = {{height: '30px', width: '100px'}}/></div>
+		return (
+			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
+		)
 	}
 }); 
 
