@@ -126,6 +126,9 @@ export var BarChartAggregate = React.createClass({
 		        },
 		        animation: false,
 		        scales: {
+	        	  gridLines: {
+                    display:false
+                  },
 		          yAxes: [{
 		            ticks: {
 		              callback: function(value, index, ticks) {
@@ -135,9 +138,8 @@ export var BarChartAggregate = React.createClass({
 		          }],
 		          xAxes: [{
 		          	gridLines: {
-	                    display:false
-	                },
-	                scaleLabel: "<%= ' ' + value%>"
+						color: 'rgba(0,0,0,0)'
+					} 
 		          }]
 		        },
 		        tooltips : {
@@ -222,6 +224,10 @@ export var GradeChart = React.createClass({
 		        },
 		        animation: false,
 		        scales: {
+		          gridLines: {
+	                display:false
+	              },
+	              scaleLabel: "<%= ' ' + value%>", 
 		          yAxes: [{
 		            ticks: {
 		              callback: function(value, index, ticks) {
@@ -231,9 +237,8 @@ export var GradeChart = React.createClass({
 		          }],
 		          xAxes: [{
 		          	gridLines: {
-	                    display:false
-	                },
-	                scaleLabel: "<%= ' ' + value%>"
+						color: 'rgba(0,0,0,0)'
+					} 
 		          }]
 		        },
 		        tooltips : {
@@ -306,10 +311,10 @@ export var LineChart = React.createClass({
 			tooltips: {
 				enabled: false
 			},
-			gridLines: {
-				display: false
-			}, 
 			scales: {
+				gridLines: {
+					display: false
+				}, 
 				xAxes: [{
 	                display: false
 	            }], 
