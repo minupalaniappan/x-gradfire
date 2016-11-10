@@ -8,7 +8,6 @@
         <section id="confirmation">Verified</section>
     {% endif %}
     <div class = "column-12">
-        <div id="g-signin2" class="google-signin inline middle"></div>
         {% if env == 'dev' %}
         <h2 class = "padding-1 center">Log into existing account</h2>
         <form action="/login" method="POST" id="main_form" class = "column-12 center">
@@ -35,6 +34,8 @@
                 <div class = "width-5 right inline" style = "width: 58%"><a href="/send_password_reset" id="forgot_password">Forgot your password?</a></div>
             </div>
         </div>
+        <div class = "center column-12"><a href = "/" class = ""></a><div id="g-signin2" class="google-signin inline middle "></div></div>
+        <div class = "customGoogleSignin column-12">SIGN IN WITH GOOGLE</div>
         {% endif %}
     </div>
 </div>

@@ -301,6 +301,11 @@ input[type="checkbox"]:checked:before {
 	margin: 0 auto;
 }
 
+.facebook_like {
+	@extend .customGoogleSignin; 
+	background-color: $light-blue;
+}
+
 .customGoogleSignin:hover {
 	cursor: pointer;
 }
