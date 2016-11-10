@@ -645,7 +645,6 @@ export var Response = React.createClass({
     return (
       <div>
         <div>{responseBar}</div>
-        <div>{formBar}</div>
       </div>
     )
   }
@@ -758,7 +757,7 @@ export var PaginatedAdvice = React.createClass({
         fetchComponentsWithCallback={this.fetchAdviceWithCallback}
         type = {'advice'}
         redirectURL = {'/profile'}
-        noContentText = {'Be the first to contribute!'}
+        noContentText = {'Be the first to contribute some advice!'}
         //contentNoneComponent = {}
         prependComponents = {this.props.addedAdvice}
         key={createReactRootIndex()}
@@ -954,6 +953,11 @@ export var Notification = React.createClass({
 });
 
 export var QAStream = React.createClass({
+  getDefaultProps: function () {
+    return ({
+      appendedComponent: []
+    })
+  },
   getInitialState: function() {
     return {addedAdvice: [],
       addedQuestions: []};
@@ -1000,9 +1004,13 @@ export var QAStream = React.createClass({
     });
   },
   render: function () {
+    var injectedComponents = this.props.appendedComponent.map((element, index) => {
+      return (<div key = {createReactRootIndex()}>{element}</div>); 
+    });
     return (
       <div className="column-12 padding-none">
           <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'} isAnchor = {true} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
+          { injectedComponents }
           <div className="column-12 paddingNoneHorizontal">
             {(this.props.type === 'question') ?
               (<PaginatedQuestions addedQuestions={this.state.addedQuestions}

@@ -160,7 +160,6 @@ class ApiAdvice {
 
     cacheResponse(endpoint, params, callback, response) {
         this.cache[endpoint + '?' + objectToQueryString(params)] = response
-        console.log(this.getCachedResponse(endpoint, params))
         callback(response)
     }
 
@@ -195,7 +194,6 @@ class ApiAdvice {
         const endpoint = Endpoints.adviceForCourse(subject, number)
         const params = {sort: sort, page: page}
         const cachedResp = this.getCachedResponse(endpoint, params)
-        console.log(cachedResp)
         if(cachedResp) {
 
             callback(cachedResp);

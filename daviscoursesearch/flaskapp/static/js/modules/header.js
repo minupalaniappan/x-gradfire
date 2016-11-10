@@ -2,6 +2,8 @@
 import * as common from 'common'
 import { GenericBlock } from 'block'
 import { Questions, Courses, Advice, User } from 'api'
+import * as graph from 'graph'
+import * as update from 'update'
 
 
 export var renderAutoComplete = function () {
@@ -79,28 +81,30 @@ export var studentDriver = function () {
 /* For the course header */
 
 export var courseCommunityTabs = function () {
-  /*
-  var courseTabs = {
-    dataReviews: 'Reviews',
-  }
 
-  var courseComponents = {
-    dataReviews: (),
-  }*/
+  var graphElement = null; 
+
+  if (!window.USER_META) {
+    graphElement = (<graph.GraphWarning url={'/'}
+      message={'Make an account to view grade statistics history'}
+      imageUrl={'/static/imgs/grades.png'} />); 
+  } else if (!window.COURSE['grades'].length) {
+    graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>); 
+  }
+  else {
+    var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
+    graphElement = (<graph.GradeDistributionBody key={common.createReactRootIndex()} instructors={instructors}/>);
+  }
 
   ReactDOM.render(<common.QAStream
                     type = {'advice'}
                     key={common.createReactRootIndex()}
                     subject = {window.COURSE['subject']}
                     column_size = {12}
+                    appendedComponent = {[graphElement]}
                     number = {window.COURSE['number']}
                     title = {window.COURSE['title']}/>, document.getElementById('dataReviews'))
 
-  /*ReactDOM.render(<common.TabbedAPI
-  tabs = {courseTabs}
-  components = {courseComponents}
-  isMobile = {false} />,
-  document.getElementById("course_toolset"));*/
 
 }
 

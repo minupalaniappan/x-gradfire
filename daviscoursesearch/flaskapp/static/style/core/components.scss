@@ -309,3 +309,22 @@ input[type="checkbox"]:checked:before {
 .customGoogleSignin:hover {
 	cursor: pointer;
 }
+
+.dropdown-blank {
+	border: none;
+	border-radius: 0px;
+	padding: 10px 5px;
+	-webkit-appearance: none;
+	background-color: white;
+	color: $gray; 
+	font-size: 15px; 
+	font-weight: 400;
+
+
+}
+
+.dropdown-font-blank {
+	font-size: 15px; 
+	color: $gray; 
+	font-weight: 400;
+}

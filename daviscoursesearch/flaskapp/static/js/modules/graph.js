@@ -5,16 +5,21 @@ import * as update from 'update'
 export var GradeDistributionBody = React.createClass({
 	getInitialState: function () {
 		return ({
-			instructor: this.props.instructor,
-			term: this.props.term
+			instructor: this.props.instructors[0],
+			term: this.termFinder()
 		});
 	},
+	termFinder: function () {
+		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0]; 
+		term = term['term_month'] +"," + term['term_year'];
+		return (term);
+	}, 
 	buildInstructors: function () {
 		var instructors = this.props.instructors;
 		var options = [];
 
 		instructors.forEach(instructor => {
-			options.push(<option key={common.createReactRootIndex()} value = {instructor}>{instructor}</option>);
+			options.push(<option className = {"dropdown-font-blank"} key={common.createReactRootIndex()} value = {instructor}>{instructor}</option>);
 		});
 
 		return (options);
@@ -25,6 +30,7 @@ export var GradeDistributionBody = React.createClass({
 
 		terms.forEach(term => {
 			options.push(<option key={common.createReactRootIndex()}
+								 className = {"dropdown-font-blank"}
 								 value = {term['term_month'] + "," + term['term_year']}>
 								 {term['pretty_term_month'] + " " + term['term_year']}
 						</option>);
@@ -61,23 +67,31 @@ export var GradeDistributionBody = React.createClass({
 		var chart = this.buildChart();
 
 		return (
-			<div className="column-12">
-				<div className="column-6">
-                    <select id = "select_teacher_per_term_data"
-                    		onChange={this.changeInstructor}
-                    		value = {this.state.instructor}
-                    		className="column-12 dropdown">
-                    	{ instructors }
-                    </select>
-	            </div>
-	            <div className="column-6">
-                    <select id = "select_teacher_per_term_data"
-                    		onChange={this.changeTerm}
-                    		value = {this.state.term}
-                    		className="column-12 dropdown">
-                    	{ terms }
-                    </select>
-	            </div>
+			<div>
+				<div className = "width-5 inline padding-combo-1-2">
+					<p className={"tab heavy"}>INSTRUCTOR</p>
+                </div>
+                <div className = "width-5 inline padding-combo-1-2">
+					<p className={"tab heavy"}>TERM</p>
+                </div>
+				<div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
+					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
+	                		onChange={this.changeInstructor}
+	                		value = {this.state.instructor}
+	                		style = {{paddingLeft: "20px"}}
+	                		>
+	                	{ instructors }
+	                </select>
+                </div>
+                <div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
+					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
+	                		onChange={this.changeTerm}
+	                		value = {this.state.term}
+	                		style = {{paddingLeft: "20px"}}
+	                		>
+	                	{ terms }
+	                </select>
+                </div>
 	            <div className="column-12">
 	            	{ chart }
 	            </div>
