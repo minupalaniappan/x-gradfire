@@ -17,10 +17,6 @@ a {
     font-family: $logo-font;
 }
 
-.span-logo {
-    color: $logo;
-}
-
 @mixin logo($size) {
     @extend %logo;
     color: $logo;
@@ -148,3 +144,12 @@ p, a, li, label {
 .spanbold {
     font-weight: 600;
 }
+
+.span-logo {
+    color: $logo !important;
+}
+
+.span-green {
+    color: $green !important;
+}
+

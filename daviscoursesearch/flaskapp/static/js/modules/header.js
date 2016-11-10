@@ -103,7 +103,9 @@ export var courseCommunityTabs = function () {
                     column_size = {12}
                     appendedComponent = {[graphElement]}
                     number = {window.COURSE['number']}
-                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews'))
+                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews')); 
+
+  ReactDOM.render(<common.SJA_activity grades={window.COURSE['grades']} />, document.getElementById('sja_activity'));
 
 
 }

@@ -1362,4 +1362,25 @@ export var TabbedAPI = React.createClass({
   }
 });
 
+export var SJA_activity = React.createClass({
+  getDefaultProps: function () {
+    grades: null
+  }, 
+  fetchY: function () {
+    var SJAcount = 0;
+    this.props.grades.forEach((element, index) => {
+      if (element['letters'].indexOf('Y') > -1)
+        SJAcount += element.counts[element['letters'].indexOf('Y')]
+    });
+
+    return (SJAcount);
+  },
+  render: function () {
+    var count = this.fetchY();
+    return (
+      <p className = {(count > 100) ? "small span-logo" : "small span-green"}>{(count > 100) ? "High activity: " + count + " cases reported (Y's)" : "Low activity: " + count + " cases reported (Y's)"}</p>
+    )
+  }
+});
+
 loadSassVariables();
