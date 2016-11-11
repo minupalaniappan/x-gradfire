@@ -2,6 +2,10 @@
     text-decoration: none;
 }
 
+.no-wrap {
+    white-space: nowrap;
+}
+
 a {
     color: $primary;
     &:hover {

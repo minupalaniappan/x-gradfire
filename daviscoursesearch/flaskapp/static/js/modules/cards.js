@@ -80,32 +80,32 @@ export var NumberList = React.createClass({
     }
     if(this.props.answer_count != null) {
       aggregates = (<div>
-          <p className="regular">{this.props.small} answers</p>
+          <p className="regular">{this.props.small}&nbsp;answers</p>
           <span className="dot"></span></div>);
     }
 
     let available_seats = null;
     if(this.props.available_seats != null) {
       available_seats = (<div><p className="regular">
-        {this.props.available_seats} available seats
+        {this.props.available_seats}&nbsp;available seats
       </p>
       <span className="dot"></span></div>);
     }
 
     let average_grade = null;
     if(this.props.avg_grade_letter != null) {
-      average_grade = (<p className="small">Avg. Grade: <span className="spanbold span-logo">{this.props.avg_grade_letter}</span></p>);
+      average_grade = (<p className="small">Avg. Grade:&nbsp;<span className="spanbold span-logo">{this.props.avg_grade_letter}</span></p>);
     }
 
     //<p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{(this.props.description) ? this.props.description : "Cannot find description"}</p>
     var units = null;    
     if (this.props.units_frmt) {
-      units = (<div><p className="small">{this.props.units_frmt} units</p><span className="dot"></span></div>);
+      units = (<div><p className="small">{this.props.units_frmt}&nbsp;units</p><span className="dot"></span></div>);
     }
     return (
       <div className="column-12 list_caption padding-combo-3-1">
         <div className="inline middle">
-          <a href = {this.props.url} className = "inline large">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}<span className="inline margin-side-1">{this.props.title}</span></a>
+          <a href = {this.props.url} className = "inline large no-wrap">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}&nbsp;{this.props.title}</a>
         </div>
         <div className="qaheader padding-vert-none inline middle">
           {units}
