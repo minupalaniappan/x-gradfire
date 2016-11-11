@@ -28,8 +28,27 @@ html, body {
     display: none;
 }
 
-.sticky-footer {
-    flex: 1;
+body {
+    background-color: $max-light-gray;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    height: 100%;
+}
+
+.site-content {
+  flex: 1 0 auto; /* 2 */
+  padding-top: 2em;
+}
+
+.site-header,
+.site-footer {
+  -webkit-box-flex: 0;
+  flex-shrink: 0; /* 2 */
+  flex: none;
 }
 
 .block {
@@ -44,7 +63,6 @@ body {
     &.column-12 {
         padding: 0px;
     }
-    min-height: 100%;
 }
 
 .left {
@@ -143,18 +161,6 @@ body {
     list-style: none;
 }
 
-
-.Site-content {
-  flex: 1;
-}
-
-body {
-    background-color: $max-light-gray;
-    display: flex;
-    min-height: 100vh;
-    flex-direction: column;
-}
-
 html {
   box-sizing: border-box;
 }
@@ -192,6 +198,7 @@ header {
 }
 
 footer {
+    flex-shrink: 0;
     padding: 30px 0px;
     background-color: $nav-bottom;
     border-top: 1px solid $ultra-light-gray;

@@ -1378,7 +1378,7 @@ export var SJA_activity = React.createClass({
   render: function () {
     var count = this.fetchY();
     return (
-      <p className = {(count > 100) ? "small span-logo" : "small span-green"}>{(count > 100) ? "High activity: " + count + " cases reported (Y's)" : "Low activity: " + count + " cases reported (Y's)"}</p>
+      <p className = {(count > 50) ? "small span-logo" : "small span-green"}>{(count > 50) ? "High activity: " + count + " cases reported (Y's)" : "Low activity: " + count + " cases reported (Y's)"}</p>
     )
   }
 });
