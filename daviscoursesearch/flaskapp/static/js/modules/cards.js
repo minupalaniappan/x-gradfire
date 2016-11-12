@@ -5,140 +5,42 @@ import * as graph from 'graph'
 export var Template = React.createClass({
   getDefaultProps: function () {
     return ({
-      preloadedElement: null, 
-      showGrades: true
+      datapoints: []
     });
   },
   render: function () {
-    var columns = this.props.columns;
-    var columns_size = this.props.column_size;
-    var element;
-    if (this.props.preloadedElement)
-      element = this.props.preloadedElement
-    else
-      switch (columns) {
-          case 1:
-            element = (<NumberList
-                      key={common.createReactRootIndex()}
-                      index={common.createReactRootIndex()}
-                      {...this.props}
-                      {...this.props.data}
-                    />);
-            break;
-          case 2:
-            break;
-          case 3:
-            break;
-          case 4:
-            break;
-          case 5:
-            break;
-          case 6:
-            break;
-          default:
-            break;
-        }
+    var element = (<Row datapoints = {this.props.datapoints} 
+                        url = {this.props.url}
+                        subject = {this.props.subject}
+                        number = {this.props.number}
+                        title = {this.props.title} />); 
     return (
-        <div className = {"column-" + 12/(columns) + " padding-none"}>
-            {(!this.props.preloadedElement) ? (<div className={"column-12 padding-none"} key = {common.createReactRootIndex()}>
-              { element }
-            </div>) : (<div key = {common.createReactRootIndex()} className={"column-12 padding-none"}>{ element }</div>)}
-        </div>
+      <div key = {common.createReactRootIndex()} className={"column-12 padding-none"}>{ element }</div>
     );
     }
 });
 
-export var NumberList = React.createClass({
-  getDefaultProps: function () {
-    return ({units_frmt: null,
-    answer_count: null,
-    waitlist_length: null,
-    avg_grade_letter: null,
-    url: null, 
-    labels: [],
-    counts: [],
-    title: null, 
-    number: null, 
-    subject: null
-    })
+export var Row = React.createClass({
+  buildDataBlock: function () {
+    var subdata = (<div>
+                    {this.props.datapoints.map((datapoint, index) => {
+                      return (<p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p>); 
+                    })}
+                  </div>); 
+    return (subdata);
   },
-  getInitialState: function () {
-    return ({
-      graph: null
-    })
-  }, 
   render: function () {
-    var count = this.props.column_size/this.props.columns;
-    let answer_count = null;
-    let that = this;
-    if (this.props.showGrades) {
-      common.fetchGrades(this.props.subject, this.props.number, (data) => {
-        that.setState({
-          graph: (<graph.LineChart labels={Object.keys(data)} counts={Object.values(data)}/>)
-        })
-      });
-    }
-    if(this.props.answer_count != null) {
-      aggregates = (<div>
-          <p className="regular">{this.props.small}&nbsp;answers</p>
-          <span className="dot"></span></div>);
-    }
-
-    let available_seats = null;
-    if(this.props.available_seats != null) {
-      available_seats = (<div><p className="regular">
-        {this.props.available_seats}&nbsp;available seats
-      </p>
-      <span className="dot"></span></div>);
-    }
-
-    let average_grade = null;
-    if(this.props.avg_grade_letter != null) {
-      average_grade = (<p className="small">Avg. Grade:&nbsp;<span className="spanbold span-logo">{this.props.avg_grade_letter}</span></p>);
-    }
-
-    //<p className="column-12 paddingNoneHorizontal small oneline-ellipsis">{(this.props.description) ? this.props.description : "Cannot find description"}</p>
-    var units = null;    
-    if (this.props.units_frmt) {
-      units = (<div><p className="small">{this.props.units_frmt}&nbsp;units</p><span className="dot"></span></div>);
-    }
+    var subdata = this.buildDataBlock();
     return (
       <div className="column-12 list_caption padding-combo-3-1">
         <div className="inline middle">
           <a href = {this.props.url} className = "inline large no-wrap">{this.props.subject} {this.props.number.replace(/\b0+/g, '')}&nbsp;{this.props.title}</a>
         </div>
-        <div className="qaheader padding-vert-none inline middle">
-          {units}
-          {available_seats}
-          {answer_count}
-          {average_grade}
-        </div>
-        <div className={"inline middle"} style = {{float: "right"}}>
-          { this.state.graph }
+        <div className="qaheader padding-vert-none inline middle float-right right">
+          { subdata }
         </div>
       </div>
     );
-  }
-});
-
-
-export var DataHeader = React.createClass({
-  getDefaultProps: function () {
-    return ({
-      meta: []
-    })
-  },
-  render: function () {
-    var components = this.props.meta.map((element, index) => {
-      return (
-        (<p key = {common.createReactRootIndex()} className={"inline small"} style = {{float: element['align']}}>{element['text']}</p>)
-      )
-    })
-    return (
-      <div className="column-12"> 
-        { components }
-      </div>
-    )
   }
 });
 

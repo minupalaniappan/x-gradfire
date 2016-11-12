@@ -810,6 +810,7 @@ def handle_transcript(user_id, transcript_text):
         VALUES (%(student_id)s, %(id)s, %(letter_grading)s, %(letter_grade)s, %(units)s, %(ge_areas)s,
         %(from_transcript)s)""", completed_course)
     except psycopg2.IntegrityError as e:
+      print(e)
       # Course completion already stored; move along
       pass
 
@@ -858,7 +859,8 @@ def credited_courses_for_user(user_id): # TODO find occurances and change to exp
 
 def completed_courses_and_urls(user_id, transfer_courses=True):
   query = CourseQuery(joins=completed_courses_join_tuple(user_id, 'JOIN'))
-  add_enrollment_aggregates(query)
+  add_enrollment_aggregates(query, user_id=user_id)
+  print(query.sql_and_values())
   sections = course_query(*query.sql_and_values(), omit_sections=True)
   return sections
 

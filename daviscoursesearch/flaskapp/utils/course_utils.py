@@ -314,7 +314,7 @@ def add_enrollment_aggregates(course_query, user_id=None):
         AND q.subject = courses.subject AND q.number = courses.number) answer_count,
       (SELECT count(*) FROM course_questions q
          WHERE NOT deleted
-         AND NOT EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id AND a.user_id = %s)
+         AND NOT EXISTS (SELECT 1 FROM course_answers a WHERE a.question_id = q.id)
          AND subject = agg.subject AND number = agg.number) unanswered_question_count
     FROM courses agg
     {}
@@ -323,7 +323,7 @@ def add_enrollment_aggregates(course_query, user_id=None):
     AND course_agg.number = courses.number
     AND course_agg.title = courses.title
       AND course_agg.term_year = courses.term_year
-      AND course_agg.term_month = courses.term_month""".format(where_conditions_lateral_join), user_id, *existing_values),)
+      AND course_agg.term_month = courses.term_month""".format(where_conditions_lateral_join), *existing_values),)
 
   # Remove all where conditions except aggregates
   if course_query.group_by:

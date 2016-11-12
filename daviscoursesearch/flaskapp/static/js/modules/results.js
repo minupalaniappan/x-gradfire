@@ -32,10 +32,6 @@ export var _init = function() {
 		)
 	});
 	var resultsWrapper = (<div className="column-12 card-col">
-							<div className="column-12">
-								<h2>Search results</h2>
-							</div>
-							<cards.DataHeader key = {common.createReactRootIndex()} meta = {[{align: "left", text: "Subject | Number | Bio | Units | Avg. Grade"}, {align: "right", text: "Grade Trend"}]}/>
 							{results}
 						</div>);
 	ReactDOM.render(searchTools, document.getElementById('searchTools'));

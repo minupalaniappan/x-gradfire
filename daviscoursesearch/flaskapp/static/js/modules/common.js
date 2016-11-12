@@ -811,7 +811,6 @@ export var PaginatedCourse = React.createClass({
         noContentText = {'No courses found'}
         header = {this.props.header}
         caption = {this.props.caption}
-        prependComponents = {[<cards.DataHeader key = {createReactRootIndex()} meta = {[{align: "left", text: "Subject | Number | Bio | Units | Avg. Grade"}, {align: "right", text: "Grade Trend"}]}/>]}
         key={createReactRootIndex()}
       />);
     return (components);
@@ -1293,72 +1292,6 @@ export var CourseCatalog = React.createClass({
     return (
       <div>{catalogs}</div>
     )
-  }
-});
-
-export var TabbedAPI = React.createClass({
-  getDefaultProps: function () {
-    return ({
-      tabs: {},  // structure: {dataid: prettyName, dataid2: prettyName}
-      components: {} //structure: {dataid: component, dataid2: component}
-    })
-  },
-  getInitialState: function () {
-    var tabs = this.props.tabs;
-    return ({
-      selected: Object.keys(tabs)[0]
-    });
-  },
-  changeSelected: function (event) {
-    var components = this.props.components;
-    var newSelection = event.target.getAttribute("data-name");
-    this.setState({
-      selected: (this.props.isMobile) ? event.target.value : newSelection
-    }, () => {
-      ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected));
-    });
-  },
-  getTabPrettyName: function (key) {
-    return (this.props.tabs[key]);
-  },
-  componentDidMount: function () {
-    var components = this.props.components;
-    ReactDOM.render(components[this.state.selected], document.getElementById(this.state.selected));
-  },
-  render: function () {
-    for (key in this.props.tabs) {
-      if (key === this.state.selected)
-        document.getElementById(key).style.display = "block";
-      else
-        document.getElementById(key).style.display="none";
-    }
-    var that = this;
-    var toolset = Object.keys(this.props.tabs).map((key, index) => {
-      var item;
-      if (this.props.isMobile)
-        item = <option value={key} key = {createReactRootIndex()}>{this.getTabPrettyName(key)}</option>
-      else
-        item = (<p className = {(key === this.state.selected) ? ("tab column-1 tabs center padding-1 selected") :
-                                           ("tab column-1 tabs center padding-1")}
-                   data-name = {key}
-                   key = {createReactRootIndex()}
-                   onClick={this.changeSelected}>
-                   {this.getTabPrettyName(key)}
-                </p>);
-
-      return (item)
-    });
-
-    var wrapper;
-    if (this.props.isMobile) {
-      wrapper = <select id = "profileTabChange" className = "dropdown width-10" onChange={this.changeSelected} value={this.state.selected}>{toolset}</select>
-    } else {
-      wrapper = (<div>{toolset}</div>);
-    }
-
-    return (
-      <div className="inline">{wrapper}</div>
-    );
   }
 });
 

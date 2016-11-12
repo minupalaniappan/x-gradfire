@@ -10,12 +10,7 @@ export function _init() {
 		case 'student':
 			header.studentDriver();
 			break;
-		case 'instructor':
-			header.studentDriver();
-			break;
 		default:
-			header.disambiguateRole();
-			header.studentDriver();
 			break;
 	}
 }

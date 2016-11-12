@@ -1,52 +1,38 @@
 import * as common from 'common'
+import * as cards from 'cards'
 
-var CourseTaught = React.createClass({
-	propTypes: {
-		sections: React.PropTypes.array.isRequired
-	},
+
+export var CoursesTaught = React.createClass({
+	fetchCourses: function () {
+		var courses = window.taught.map((course, index) => {
+			var isCurrent;
+			course[1].forEach((element) => {(element.is_current) ? (isCurrent = true) : ( isCurrent = false)}); 
+			return ({
+				subject: course[0][0], 
+				number: course[0][1], 
+				title: course[0][2],
+				frequency: course[1].length, 
+				current: isCurrent,
+				url: course[1][0].url
+			})
+		}); 
+		return (courses);
+	}, 
 	render: function () {
-		var frequency = this.props.sections.length, term_history, currentlyTeaching = false;
-		this.props.sections.forEach((section) => {
-			if (section['is_current'])
-				currentlyTeaching = true;
-				return;
-		});
-
-		if (currentlyTeaching)
-			term_history = (<p className="tab heavy">{'Currently teaching'}</p>);
-		else
-			term_history = (<p className="small">{ 'Taught ' + frequency + " times in the past" }</p>);
-
-		const course = this.props.sections[0]; // Any section will do
-		return (
-			<div className = "column-3 margin-1">
-				<li className="column-12 card-col padding-1 center">
-					<div className = "column-12">
-						<a href={course['url']}>
-							<span>{ course['subject'] + course['number'] }</span>: { course['title'] }
-						</a>
-						<div className = "column-12 padding-1">
-							{ term_history }
-				        </div>
-			        </div>
-				</li>
-			</div>
-		);
-	}
-});
-
-var CoursesTaught = React.createClass({
-	render: function () {
-		var courses = [];
-		window.taught.forEach((course) => {
-			courses.push(<CourseTaught key={common.createReactRootIndex()} sections={course[1]}/>);
+		var rows = this.fetchCourses(); 
+		var renderedRows = rows.map((result, index) => {
+			return (
+				<cards.Template key={common.createReactRootIndex()}
+								{...result}
+	                            datapoints={[result.frequency, result.isCurrent]}/>
+			)
 		});
 		return (
-			<div>{courses}</div>
-		);
+			<div>{renderedRows}</div>
+		)
 	}
-});
+}); 
 
-export function _init() {
-	ReactDOM.render(<CoursesTaught />, document.getElementsByClassName('term-list')[0]);
+export var _init = function() { 
+	ReactDOM.render(<CoursesTaught />, document.getElementById('term-list'));
 }

@@ -37,13 +37,7 @@ export var GenericBlock = React.createClass({
 			functionType: (this.state.functionType === 'latest') ? 'earliest' : 'latest'
 		});
 	},
-	render: function () {
-		var toggles, headerText;
-		if (this.props.hasFunctions)
-			toggles = (<div className="column-12 wrapper-4 center"><div className = "column-12 card-col center toggleTabs">
-		                  <li value = "latest" id = "latest" className={(this.state.functionType === 'latest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>latest</li>
-		                  <li value = "earliest" id = "earliest" className={(this.state.functionType === 'earliest') ? 'clickHover selected column-6' : 'clickHover column-6'} onClick={this.sort}>earliest</li>
-		              </div></div>);
+	render: function () {		
 		component = (<infiniteload.InfiniteList ref="infiniteList"
 			key={common.createReactRootIndex()}
 			fetchComponentsWithCallback={this.props.fetchComponentsWithCallback}
@@ -57,7 +51,6 @@ export var GenericBlock = React.createClass({
 			<div>
 				<div id = {this.props.id} className={"column-12"}>
 					<div>
-						{ this.props.prependComponents }
 						{ component }
 					</div>
 				</div>

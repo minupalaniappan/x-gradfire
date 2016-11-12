@@ -101,27 +101,23 @@
             {% endif %}
           </div>
       </div>
-      {% if page == "profile" %}
-        <section class="padding-1 bg-blue center block">
-          <div class = "wrapper-12 column-12 left">
-              <div class = "mobileFalse" id = "profile_tools_desktop"></div>
-              <div class = "mobileTrue" id = "profile_tools_mobile"></div>
-        </section>
-      {% endif %}
-      {% if page == "course" %}
-        <section class="padding-1 bg-blue center">
-          <div class="wrapper-12 column-12 left">
-              <div>
-                <p class = "tab heavy padding-1 inline" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
-                <!--<div id = "course_toolset" class = "inline">
-                </div>-->
-                <div class = "inline paddingNoneVertical paddingNoneHorizontal right" style = "vertical-align: middle; float: right">
-                  <div id = "course-add-delete-container" class = "width-3" style = "min-width: 150px; position: relative; top: 6px;"></div>
-                </div>
-              </div>
-          </div>
-        </section>
-      {% endif %}
+      <section class="padding-1 bg-blue center block">
+        <div class = "wrapper-12 column-12 left">
+          {% if page == "course" %}
+            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
+          {% endif %}
+          {% if page == "profile" %}
+            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Completed Courses</p>
+          {% endif %}
+          {% if page == "results" %}
+            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Results</p>
+          {% endif %}
+          {% if page == 'instructor' %}
+            <p class = "tab heavy padding-1">{{ instructor['name'] }}</p>
+            <p class = "regular">Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
+          {% endif %}
+        </div>
+      </section>
     </header>
     {% endif %}
     {% if page != "index" and page != "login" %}
