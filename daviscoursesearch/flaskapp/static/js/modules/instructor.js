@@ -4,15 +4,13 @@ import * as cards from 'cards'
 
 export var CoursesTaught = React.createClass({
 	fetchCourses: function () {
-		var courses = window.taught.map((course, index) => {
-			var isCurrent;
-			course[1].forEach((element) => {(element.is_current) ? (isCurrent = true) : ( isCurrent = false)}); 
+		var courses = window.taught.map((course, index) => {			
 			return ({
 				subject: course[0][0], 
 				number: course[0][1], 
 				title: course[0][2],
 				frequency: course[1].length, 
-				current: isCurrent,
+				current: (_.where(course[1], {is_current: true}).length > 0),
 				url: course[1][0].url
 			})
 		}); 
@@ -21,10 +19,11 @@ export var CoursesTaught = React.createClass({
 	render: function () {
 		var rows = this.fetchCourses(); 
 		var renderedRows = rows.map((result, index) => {
+			var isTeaching = (result.current) ? ("Currently teaching") : (null);
 			return (
 				<cards.Template key={common.createReactRootIndex()}
 								{...result}
-	                            datapoints={[result.frequency, result.isCurrent]}/>
+	                            datapoints={[`Taught ${result.frequency} times`, isTeaching]}/>
 			)
 		});
 		return (

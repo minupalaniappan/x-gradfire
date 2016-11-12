@@ -24,7 +24,11 @@ export var Row = React.createClass({
   buildDataBlock: function () {
     var subdata = (<div>
                     {this.props.datapoints.map((datapoint, index) => {
-                      return (<p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p>); 
+                      if (this.props.datapoints[index+1])
+                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p><span className="dot"></span></div>); 
+                      else
+                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p></div>); 
+
                     })}
                   </div>); 
     return (subdata);

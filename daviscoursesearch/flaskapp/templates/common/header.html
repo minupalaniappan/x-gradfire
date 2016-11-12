@@ -113,8 +113,7 @@
             <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Results</p>
           {% endif %}
           {% if page == 'instructor' %}
-            <p class = "tab heavy padding-1">{{ instructor['name'] }}</p>
-            <p class = "regular">Teaching <a href = "/search?q={{ instructor['main_subject'] }}">{{ instructor['main_subject'] }}</a> since {{ instructor['earliest_session'].title() ~ ' ' ~ instructor['earliest_year'] }} (est)</p>
+            <p class = "tab heavy padding-1" style = "font-size: 20px">{{ instructor['name'] }}</p>
           {% endif %}
         </div>
       </section>
