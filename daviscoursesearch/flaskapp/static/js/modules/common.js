@@ -573,7 +573,8 @@ export var Response = React.createClass({
     return ({
       sendResponse: function () {
       },
-      isAnswered: false
+      isAnswered: false, 
+      course: "ECS 20"
     });
   },
   getInitialState: function () {
@@ -626,23 +627,19 @@ export var Response = React.createClass({
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
-    var responseBar;
-    var formBar; 
+    var formBar, course, responseBar; 
+
+    if (window.COURSE)
+      course = window.COURSE['subject'] + " " + window.COURSE['number']; 
+    else 
+      course = this.props.course;
 
     responseBar = (<div className="column-12 border">
                     <div className = "form-backdrop column-12 max-width-10 inline middle small" style={(this.state.focus) ? {height: "300px"} :{}}
                       contentEditable="true"
                       ref="formInputText"
                       onInput={this.setResponse.bind(null, this)}
-                      placeholder = {(this.props.type === 'question')
-                        ?
-                          "Add an answer..."
-                        :
-                          (this.props.type === 'question_ask')
-                          ?
-                            "Ask a question..."
-                          :
-                            "What did you think about this class?"} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
+                      placeholder = {"What do you think of " + this.props.course} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
                     </div>
                     <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
                     </div>);
@@ -794,7 +791,7 @@ export var PaginatedCourse = React.createClass({
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
                               datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`, 
-                                  `${course.units_frmt} units`, `${"1.2k"} instructors viewing`, `${"1.9k"} students viewing`]}
+                                  `${course.units_frmt} units`]}
                               />);
       });
     return (components);
@@ -1037,28 +1034,20 @@ export var CourseStream = React.createClass({
       caption: null,
     });
   },
-  getInitialState: function () {
-    return ({
-      object: null
-    })
-  },
-  componentDidMount: function () {
-    var that = this;
-    var content = (<PaginatedCourse
-                header = {this.props.header}
-                caption = {this.props.caption}
-                column_size = {this.props.column_size}
-                courseApiFunc={this.props.courseApiFunc}
-           />);
-    that.setState({
-      object: content
-    })
-  },
+  addAdvice: function () {
+    console.log("hi");
+  }, 
   render: function () {
       return (
         <div>
               <div>
-                { this.state.object }      
+                <Response type = {'advice_ask'} key={createReactRootIndex()} sendResponse={this.addAdvice}/>
+                <PaginatedCourse
+                    header = {this.props.header}
+                    caption = {this.props.caption}
+                    column_size = {this.props.column_size}
+                    courseApiFunc={this.props.courseApiFunc}
+               />    
               </div>
         </div>
       );
@@ -1324,10 +1313,10 @@ export var Me = React.createClass({
     var programs = user.programs.map((major, index) => {
       return (<p key = {createReactRootIndex()} className="regular">{major.name}</p>); 
     }); 
-    var update_transcript = (user.transcript_needs_update) ? (<div>update</div>) : (null); 
+    var update_transcript = (!user.transcript_needs_update) ? (<div className="column-12 load center"><p className="tab heavy" style = {{color: "white"}}>UPDATE YOUR TRANSCRIPT</p></div>) : (null); 
     return (
       <div>
-        <p className="large column-12">Welcome, {user.name}</p>
+        <p className="large column-12">{user.name}</p>
         <div className="column-12">
           <div className="column-12">
             <p className="heavy tab padding-1">EMAIL</p>
@@ -1338,7 +1327,7 @@ export var Me = React.createClass({
             <div>{programs}</div>
           </div>
         </div>
-        { update_transcript }
+        <div className="column-12"><div className="column-12">{ update_transcript }</div></div>
       </div>
     ); 
   }

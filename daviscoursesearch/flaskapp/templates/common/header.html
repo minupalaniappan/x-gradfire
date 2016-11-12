@@ -102,15 +102,15 @@
           </div>
       </div>
       <section class="padding-1 bg-blue center block">
-        <div class = "wrapper-12 column-12 center">
+        <div class = "wrapper-12 column-12 left">
           {% if page == "course" %}
             <p class = "tab heavy padding-1 inline" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
           {% endif %}
           {% if page == "profile" %}
-            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Share your experiences</p>
+            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Profile</p>
           {% endif %}
           {% if page == "results" %}
-            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Here's what we found</p>
+            <p class = "tab heavy padding-1 inline" style = "font-size: 20px">Search</p>
           {% endif %}
           {% if page == 'instructor' %}
             <p class = "tab heavy padding-1" style = "font-size: 20px">{{ instructor['name'] }}</p>
