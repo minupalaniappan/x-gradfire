@@ -22,16 +22,33 @@ export var _init = function() {
 						/>);
 
 	var results = window.RESULTS.map((result, index) => {
+		var avgGradeString;
+		if (result.avg_grade_letter) 
+			avgGradeString = result.avg_grade_letter;
+		else
+			avgGradeString = 'tba';
+
 		return (
 			<cards.Template key={common.createReactRootIndex()}
 							data = {result}
-                            columns = {1}
-                            column_size = {12}
                             className = "column-12"
-                            {...result}/>
+                            {...result}
+                           	datapoints={[`Average grade: ${avgGradeString}`, 
+                                  `${result.units_frmt} units`, `${result.drop_time} days to drop`]}/>
 		)
 	});
+	var instructors = window.INSTRUCTORS.map((result, index) => {
+		return (
+			<cards.Template key={common.createReactRootIndex()}
+                className = "column-12"
+                instructor = {result[1]}
+                instructorurl = {result[3]}
+                type = {'instructor'}
+            />
+		)
+	}); 
 	var resultsWrapper = (<div className="column-12 card-col">
+							{instructors}
 							{results}
 						</div>);
 	ReactDOM.render(searchTools, document.getElementById('searchTools'));

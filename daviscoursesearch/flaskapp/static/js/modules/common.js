@@ -788,9 +788,8 @@ export var PaginatedCourse = React.createClass({
       var courseDataPoints; 
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
-                              columns = {1}
-                              column_size = {this.props.column_size}
-                              className = "column-12"/>);
+                              datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`, 
+                                  `${course.units_frmt} units`]}/>);
       });
     return (components);
   },

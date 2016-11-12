@@ -18,11 +18,6 @@
 			</div>
 		</div>
 		<ul class = "column-9">
-			{% for id, name, teaching_relevant_term, url in instructors %}
-			<li>
-				<a href="{{ url }}" class = "{{ 'irrelevant_instructor' if not teaching_relevant_term }}">{{ name }}</a>
-			</li>
-			{% endfor %}
 			<div class = "column-12" id = "results_list">
 			</div>
 		</ul>
@@ -31,7 +26,11 @@
 <script type="text/json" id="results_json">
 {{ courses | tojson }}
 </script>
+<script type="text/json" id="instructors_json">
+{{ instructors | tojson }}
+</script>
 <script type="text/javascript">
+	window.INSTRUCTORS = JSON.parse(document.getElementById('instructors_json').innerText);
     window.RESULTS = JSON.parse(document.getElementById('results_json').innerText);
     window.AREAS = JSON.parse('{{ ge_codes_by_area | tojson }}');
 </script>
