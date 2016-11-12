@@ -87,6 +87,7 @@ input {
 	min-height: 200px;
 }
 
+
 [contentEditable=true] {
 	content:attr(placeholder);
     @extend p;
@@ -97,7 +98,9 @@ input {
     content:attr(placeholder);
     @extend p;
     color: $gray;
+    font-size: 20px !important; 
 }
+
 [contentEditable=true]:hover {
 	cursor:text;
 }
@@ -328,4 +331,8 @@ input[type="checkbox"]:checked:before {
 	font-size: 15px; 
 	color: $gray; 
 	font-weight: 400;
+}
+
+#select_teacher_per_term_data:hover {
+	cursor: pointer;
 }

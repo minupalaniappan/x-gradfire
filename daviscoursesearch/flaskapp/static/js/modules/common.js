@@ -735,15 +735,12 @@ export var PaginatedAdvice = React.createClass({
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
+      console.log(advice);
       var components = advice.map((perAdvice) => {
-        return (<cards.Template key={createReactRootIndex()}
-                          preloadedElement = {<Advice className = {"column-12 padding-none"}
-                                              key={createReactRootIndex()} {...perAdvice}
-                                              deleteAdvice={this.delete}
-                          />}
-                          columns = {1}
-                          column_size = {12}
-                          className = "column-12 padding-none"/>);
+        return (<Advice className = {"column-12 padding-none"}
+                        key={createReactRootIndex()} {...perAdvice}
+                        deleteAdvice={this.delete}
+                        />);
 
       });
       callback(components)
@@ -863,22 +860,21 @@ export var Advice = React.createClass({
   render: function () {
     var deleteAdvice, advice, voteAdvice;
     if (this.props.is_owner)
-      deleteAdvice = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteAdvice}>Delete</button></div>);
+      deleteAdvice = (<div><button type="button" className = "delete" onClick={this.deleteAdvice}>Delete</button></div>);
     else
       voteAdvice = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteAdvice} />);
 
     if (!this.state.isDeleted) {
-      advice = (<div className="column-12 question-col border margin-1">
+      advice = (<div className="column-12">
           <div className="column-12 qaheader paddingNoneVertical">
-            <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
-            <p className="small">{this.props.title}</p><span className="dot"></span>
-            <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
-            <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
-            { deleteAdvice }
+            <div><p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span></div>
+            <div><p className="small">{this.props.title}</p><span className="dot"></span></div>
+            <div><p className="small">{this.props.timestamp_ago}</p><span className="dot"></span></div>
+            <div><p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p><span className="dot"></span></div>
+            <div>{ deleteAdvice }</div>
           </div>
-          <div className="column-12"><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div>
+          <div className="column-12"><div className = "border" style = {{paddingBottom: "15px"}}><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div></div>
           { voteAdvice }
-
       </div>);
     }
     return (
@@ -957,7 +953,8 @@ export var QAStream = React.createClass({
     })
   },
   getInitialState: function() {
-    return {addedAdvice: [],
+    return {
+      addedAdvice: [],
       addedQuestions: []};
   },
   addAdvice: function (text) {
