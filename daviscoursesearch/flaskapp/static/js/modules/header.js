@@ -22,8 +22,16 @@ export var studentDriver = function () {
     <common.Me />
   )
 
+  var responseBar = (<common.Response 
+                      containStarBar={true}
+                      subject={"ECS"}
+                      number={"030"}
+                      id={"384"}
+                    />); 
+
   ReactDOM.render(profileContent, document.getElementById('dataCompleted'));
   ReactDOM.render(profileMe, document.getElementById('profileProvider'));
+  ReactDOM.render(responseBar, document.getElementById('promptBar'));
 }
 
 

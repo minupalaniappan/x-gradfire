@@ -571,17 +571,23 @@ export var Answer = React.createClass({
 export var Response = React.createClass({
   getDefaultProps: function () {
     return ({
-      sendResponse: function () {
+      subject: null, 
+      number: null, 
+      id: null, 
+      containStarBar: false,
+      sendResponse: function (answer) {
+        var that = this;
+        addAnswer(answer, this.props.id, (payload) => {
+        }); 
       },
-      isAnswered: false, 
-      course: "ECS 20"
     });
   },
   getInitialState: function () {
     return ({
       response: '',
       wordcount: 500,
-      focus: false
+      focus: false, 
+      isAnswered: false, 
     })
   },
   componentDidMount: function () {
@@ -624,31 +630,34 @@ export var Response = React.createClass({
       });
     }
   },
+  fetchStatistics: function () {
+    return (<p>This is the stat bar</p>);
+  }, 
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
-    var formBar, course, responseBar; 
+    var course, responseBar, statBar; 
 
     if (window.COURSE)
       course = window.COURSE['subject'] + " " + window.COURSE['number']; 
     else 
-      course = this.props.course;
+      course = this.props.subject + " " + this.props.number; 
 
-    responseBar = (<div className="column-12 border">
-                    <div className = "form-backdrop column-12 max-width-10 inline middle small" style={(this.state.focus) ? {height: "300px"} :{}}
+    responseBar = (<div className="column-12">
+                    <div className = "form-backdrop column-12 max-width-10 inline middle small floatNone" style={(this.state.focus) ? {height: "300px"} :{}}
                       contentEditable="true"
                       ref="formInputText"
                       onInput={this.setResponse.bind(null, this)}
-                      placeholder = {"What do you think of " + this.props.course} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
+                      placeholder = {"What do you think of " + course} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
                     </div>
-                    <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right"} style = {{float: 'right'}}>SUBMIT</button>
+                    <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>
                     </div>);
-    if (this.state.focus) {
-      formBar = (<div>form select</div>);
-    }
+    if (this.state.focus && this.props.containStarBar)
+      statBar = this.fetchStatistics(); 
     return (
       <div>
         <div>{responseBar}</div>
+        <div>{statBar}</div>
       </div>
     )
   }
@@ -1034,21 +1043,15 @@ export var CourseStream = React.createClass({
       caption: null,
     });
   },
-  addAdvice: function () {
-    console.log("hi");
-  }, 
   render: function () {
       return (
         <div>
-              <div>
-                <Response type = {'advice_ask'} key={createReactRootIndex()} sendResponse={this.addAdvice}/>
-                <PaginatedCourse
-                    header = {this.props.header}
-                    caption = {this.props.caption}
-                    column_size = {this.props.column_size}
-                    courseApiFunc={this.props.courseApiFunc}
-               />    
-              </div>
+            <PaginatedCourse
+                header = {this.props.header}
+                caption = {this.props.caption}
+                column_size = {this.props.column_size}
+                courseApiFunc={this.props.courseApiFunc}
+           />    
         </div>
       );
     }
