@@ -12,7 +12,8 @@ export var Template = React.createClass({
       subject: null, 
       type: 'course', 
       instructor: null, 
-      instructorurl: null
+      instructorurl: null, 
+      appendedComponent: null
     });
   },
   render: function () {
@@ -24,7 +25,9 @@ export var Template = React.createClass({
                         type = {this.props.type}
                         instructor = {this.props.instructor}
                         instructorurl = {this.props.instructorurl}
+                        appendedComponent = {this.props.appendedComponent}
                          />); 
+                        
     return (
       <div key = {common.createReactRootIndex()} className={"column-12 padding-none"}>{ element }</div>
     );
@@ -34,7 +37,8 @@ export var Template = React.createClass({
 export var Row = React.createClass({
   getDefaultProps: function () {
     return ({
-      type: 'course'
+      type: 'course', 
+      appendedComponent: null
     });
   },
   buildDataBlock: function () {
@@ -59,11 +63,16 @@ export var Row = React.createClass({
     }
     return (
       <div className="column-12 list_caption padding-combo-3-1">
-        <div className="inline middle">
-          { content }
+        <div className = {"inline middle"}>
+          <div>
+            { content }
+          </div>
+          <div className="qaheader padding-vert-none inline middle" style = {common.posCreate("2px")}>
+            { subdata }
+          </div>
         </div>
-        <div className="qaheader padding-vert-none inline middle float-right right">
-          { subdata }
+        <div className = "inline middle float-right center">
+          { this.props.appendedComponent }
         </div>
       </div>
     );

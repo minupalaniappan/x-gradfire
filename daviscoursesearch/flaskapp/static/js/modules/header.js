@@ -18,7 +18,12 @@ export var studentDriver = function () {
                     type = {'completed'}
                     courseApiFunc={Courses.completedCourses}
                     />);
+  var profileMe = (
+    <common.Me />
+  )
+
   ReactDOM.render(profileContent, document.getElementById('dataCompleted'));
+  ReactDOM.render(profileMe, document.getElementById('profileProvider'));
 }
 
 

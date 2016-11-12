@@ -10,6 +10,12 @@ import * as cards from 'cards'
 
 
 
+export function posCreate(top="0px", bottom="0px", left="0px", right="0px") {
+  return (
+    {position: "relative", top: top, bottom: bottom, left: left, right: right}
+  );
+}
+
 var sassVariables;
 
 var GLOBAL_MOUNT_POINT_MAX = Math.pow(2, 53);
@@ -783,11 +789,13 @@ export var PaginatedCourse = React.createClass({
   },
   fetchCourses: function (courses) {
     var components = courses.map((course) => {
-      var courseDataPoints; 
+      var courseDataPoints;
+
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
                               datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`, 
-                                  `${course.units_frmt} units`]}/>);
+                                  `${course.units_frmt} units`, `${"1.2k"} instructors viewing`, `${"1.9k"} students viewing`]}
+                              />);
       });
     return (components);
   },
@@ -1307,6 +1315,32 @@ export var SJA_activity = React.createClass({
     return (
       <p className = {(count > 50) ? "small span-logo" : "small span-green"}>{(count > 50) ? "High activity: " + count + " cases reported (Y's)" : "Low activity: " + count + " cases reported (Y's)"}</p>
     )
+  }
+});
+
+export var Me = React.createClass({
+  render: function () {
+    var user = window.USER_META;
+    var programs = user.programs.map((major, index) => {
+      return (<p key = {createReactRootIndex()} className="regular">{major.name}</p>); 
+    }); 
+    var update_transcript = (user.transcript_needs_update) ? (<div>update</div>) : (null); 
+    return (
+      <div>
+        <p className="large column-12">Welcome, {user.name}</p>
+        <div className="column-12">
+          <div className="column-12">
+            <p className="heavy tab padding-1">EMAIL</p>
+            <p className="regular">{user.email}</p>
+          </div>
+          <div className="column-12">
+            <p className="heavy tab padding-1">DEGREES</p>
+            <div>{programs}</div>
+          </div>
+        </div>
+        { update_transcript }
+      </div>
+    ); 
   }
 });
 
