@@ -294,6 +294,7 @@ export var AutocompleteSearch = React.createClass({
             items={this.state.results}
             getItemValue={(item) => item.name}
             onSelect={(value, item) => {
+              document.getElementById('searchform').submit();
               this.setState({ value, results: [ item ] })
             }}
             onChange={(event, value) => {
@@ -867,14 +868,11 @@ export var Advice = React.createClass({
     if (!this.state.isDeleted) {
       advice = (<div className="column-12">
           <div className="column-12 qaheader paddingNoneVertical">
-            <div><p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span></div>
-            <div><p className="small">{this.props.title}</p><span className="dot"></span></div>
-            <div><p className="small">{this.props.timestamp_ago}</p><span className="dot"></span></div>
-            <div><p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p><span className="dot"></span></div>
+            <div><p className="small">{this.props.timestamp_ago}</p>{(this.props.is_owner) ? <span className="dot"></span> : null}</div>
+            {(this.props.is_owner) ? (<div><p className="small">by you</p><span className="dot"></span></div>) : null}
             <div>{ deleteAdvice }</div>
           </div>
           <div className="column-12"><div className = "border" style = {{paddingBottom: "15px"}}><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div></div>
-          { voteAdvice }
       </div>);
     }
     return (
