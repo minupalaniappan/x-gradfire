@@ -633,16 +633,34 @@ export var Response = React.createClass({
     }
   },
   fetchStatistics: function () {
+    var breakdown;
+    if (this.state.focus)
+      breakdown = this.fetchStatisticsBreakdown();
     return (
-      <div className = "column-12">
-        <p className = "heavy tab">1.2K VIEWERS</p>
+      <div className = "column-12 inline">
+        <p className = "inline reader-stat">1.2K readers are waiting</p>
+        { breakdown }
       </div>
     );
+  },
+  fetchStatisticsBreakdown: function () {
+    return (
+      <div className = "inline margin-side-2">
+        <div className="inline margin-side-1">
+          <div className="agreen inline"></div>
+          <p className = "small inline margin-side-1">15 instructors</p>
+        </div>
+        <div className="inline margin-side-1">
+          <div className="alogo inline"></div>
+          <p className = "small inline margin-side-1">3k students</p>
+        </div>
+      </div>
+    )
   },
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
-    var course, responseBar, statBar, placeholder, rightElement;
+    var course, responseBar, statBar, placeholder, rightElement, statBreakdownBar;
 
     if (window.COURSE)
       course = window.COURSE['subject'] + " " + window.COURSE['number'];
@@ -669,12 +687,12 @@ export var Response = React.createClass({
                     </div>
                     { rightElement }
                     </div>);
-    if (this.state.focus && this.props.containStarBar)
+    if (!this.props.isAnswered && this.props.canAnswer)
       statBar = this.fetchStatistics();
     return (
       <div>
         <div>{responseBar}</div>
-        <div>{statBar}</div>
+        <div className = "column-12">{statBar}</div>
       </div>
     )
   }

@@ -10,10 +10,10 @@ export var GradeDistributionBody = React.createClass({
 		});
 	},
 	termFinder: function () {
-		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0]; 
+		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0];
 		term = term['term_month'] +"," + term['term_year'];
 		return (term);
-	}, 
+	},
 	buildInstructors: function () {
 		var instructors = this.props.instructors;
 		var options = [];
@@ -68,10 +68,10 @@ export var GradeDistributionBody = React.createClass({
 
 		return (
 			<div>
-				<div className = "width-5 inline padding-combo-1-2">
+				<div className = "width-5 inline padding-combo-1-2 border-top">
 					<p className={"tab heavy"}>INSTRUCTOR</p>
                 </div>
-                <div className = "width-5 inline padding-combo-1-2">
+                <div className = "width-5 inline padding-combo-1-2 border-top">
 					<p className={"tab heavy"}>TERM</p>
                 </div>
 				<div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
@@ -116,8 +116,8 @@ export var BarChartAggregate = React.createClass({
     	arr = arr.map((elem, index)=> {
     		return ((elem*100)/(that.props.counts.reduce(function(a, b) { return a + b; }, 0)))
     	});
-    	return (arr); 
-    }, 
+    	return (arr);
+    },
 	loadGraph: function (ctxRef) {
 		var grades = {counts: this.props.counts, distributions: this.fetchPercentage(this.props.counts), letters: this.props.labels}
 		var data = {
@@ -153,7 +153,7 @@ export var BarChartAggregate = React.createClass({
 		          xAxes: [{
 		          	gridLines: {
 						color: 'rgba(0,0,0,0)'
-					} 
+					}
 		          }]
 		        },
 		        tooltips : {
@@ -177,7 +177,7 @@ export var BarChartAggregate = React.createClass({
 			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
 		)
 	}
-}); 
+});
 
 export var GradeChart = React.createClass({
 	componentDidMount: function () {
@@ -241,7 +241,7 @@ export var GradeChart = React.createClass({
 		          gridLines: {
 	                display:false
 	              },
-	              scaleLabel: "<%= ' ' + value%>", 
+	              scaleLabel: "<%= ' ' + value%>",
 		          yAxes: [{
 		            ticks: {
 		              callback: function(value, index, ticks) {
@@ -252,7 +252,7 @@ export var GradeChart = React.createClass({
 		          xAxes: [{
 		          	gridLines: {
 						color: 'rgba(0,0,0,0)'
-					} 
+					}
 		          }]
 		        },
 		        tooltips : {
@@ -304,9 +304,9 @@ export var LineChart = React.createClass({
 		    labels: this.props.labels,
 		    datasets: [{
 		        borderWidth: 2,
-		        borderColor: "#59ABE3", 
-		        backgroundColor: "#FFFFFF", 
-		        data: this.props.counts, 
+		        borderColor: "#59ABE3",
+		        backgroundColor: "#FFFFFF",
+		        data: this.props.counts,
 		        lineTension: 0
 		    }],
 		};
@@ -328,10 +328,10 @@ export var LineChart = React.createClass({
 			scales: {
 				gridLines: {
 					display: false
-				}, 
+				},
 				xAxes: [{
 	                display: false
-	            }], 
+	            }],
 	            yAxes: [{
 	                display: false
 	            }]
@@ -340,7 +340,7 @@ export var LineChart = React.createClass({
 
 		var myLineChart = new Chart(ctxRef, {
 			type: 'line',
-			data: data, 
+			data: data,
 			options: options
 		});
 
@@ -351,7 +351,7 @@ export var LineChart = React.createClass({
 		)
 	}
 
-}); 
+});
 
 export var GraphWarning = React.createClass({
 	propTypes: {

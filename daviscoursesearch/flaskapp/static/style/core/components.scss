@@ -335,3 +335,26 @@ input[type="checkbox"]:checked:before {
 #select_teacher_per_term_data:hover {
 	cursor: pointer;
 }
+
+.reader-stat {
+  background-color: $viewer-blue;
+  color: white !important;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+@mixin activecircle($color) {
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  background-color: $color;
+}
+
+.agreen {
+  @include activecircle($green)
+}
+
+.alogo {
+  @include activecircle($logo)
+}
