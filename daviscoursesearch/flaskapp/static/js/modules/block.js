@@ -19,14 +19,14 @@ export var GenericBlock = React.createClass({
 			fetchComponentsWithCallback: null,
 		});
 	},
-	render: function () {		
-		component = (<infiniteload.InfiniteList ref="infiniteList"
+	render: function () {
+		var component = (<infiniteload.InfiniteList ref="infiniteList"
 			key={common.createReactRootIndex()}
 			fetchComponentsWithCallback={this.props.fetchComponentsWithCallback}
 			type={this.props.type}
 			noContentText={this.props.noContentText}
 		/>);
-		
+
 		return (
 			<div>
 				<div id = {this.props.id} className={"column-12"}>

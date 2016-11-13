@@ -1,12 +1,12 @@
 'use strict';
 import "../../../../../node_modules/babel-polyfill/dist/polyfill";
-import * as update from 'update'
-import Autocomplete from 'autocomplete'
+import * as update from 'update';
+import Autocomplete from 'autocomplete';
 import "../../../../../node_modules/whatwg-fetch/fetch";
-import { Questions, User, Courses } from 'api'
-import { Advice as AdviceController } from 'api'
-import { GenericBlock } from 'block'
-import * as cards from 'cards'
+import { Questions, User, Courses } from 'api';
+import { Advice as AdviceController } from 'api';
+import { GenericBlock } from 'block';
+import * as cards from 'cards';
 
 
 
@@ -64,7 +64,7 @@ export var API = {
       userQuestions: '/api/user/questions',
       userAnswers: '/api/user/answers',
       courseQuestions: (subject, number) => `/api/course/${subject}/${number}/questions`
-    }
+    };
 export function loadSassVariables() {
       if(sassVariables) {
         return;
@@ -73,13 +73,13 @@ export function loadSassVariables() {
         sassVariables = JSON.parse(resp);
       };
       getWithCallback('/static/style/variables.json', callback.bind(this));
-  }
+  };
 
 export function getWithCallback(endpoint, callback) {
       var xhr = requestWithCallback(callback);
       xhr.open('GET', endpoint);
       xhr.send();
-    }
+    };
 
 export var GE_CATEGORY_ORDER = ['Topical Breadth', 'Core Literacies'];
 export function termCodeFromArr(term) {
@@ -108,7 +108,7 @@ export var indefiniteArticleByLetter = {
       'F': 'an',
       'P': 'a',
       'N': 'a'
-}
+};
 
 export function getUrlParameters() {
       var vars = {}, hash;
@@ -124,19 +124,19 @@ export function getUrlParameters() {
 export function addCourse(callback) {
       endpoint = '/api/add_course';
       var form_data = new FormData();
-      form_data.append('user_id', window.USER_META['id']);
-      form_data.append('subject', window.COURSE['subject']);
-      form_data.append('number', window.COURSE['number']);
-      form_data.append('title', window.COURSE['title']);
-      form_data.append('term_year', window.COURSE['term_year']);
-      form_data.append('term_month', window.COURSE['term_month']);
+      form_data.append('user_id', window.USER_META.id);
+      form_data.append('subject', window.COURSE.subject);
+      form_data.append('number', window.COURSE.number);
+      form_data.append('title', window.COURSE.title);
+      form_data.append('term_year', window.COURSE.term_year);
+      form_data.append('term_month', window.COURSE.term_month);
 
       postFormData(endpoint, form_data, callback);
     }
 export function delCourse(callback) {
       endpoint = '/api/del_course';
       var form_data = new FormData();
-      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('user_id', window.USER_META.id);
       form_data.append('subject', window.COURSE['subject']);
       form_data.append('number', window.COURSE['number']);
       form_data.append('title', window.COURSE['title']);
@@ -170,21 +170,21 @@ export function delQuestion(question_id) {
 export function saveQuestion(question_id) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
-      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('user_id', window.USER_META.id);
       postFormData(API.saveQuestion, form_data);
     }
 
 export function unsaveQuestion(question_id) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
-      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('user_id', window.USER_META.id);
       postFormData(API.unsaveQuestion, form_data);
 }
 
 export function addAnswer(answer, question_id, callback) {
       var form_data = new FormData();
       form_data.append('question_id', question_id);
-      form_data.append('user_id', window.USER_META['id']);
+      form_data.append('user_id', window.USER_META.id);
       form_data.append('answer', answer);
       postFormData(API.addAnswer, form_data, callback);
     }
@@ -214,21 +214,21 @@ export function autoCompleteQuery(query, callback) {
 
 export function fetchGrades(subject, number, callback) {
   Courses.fetchGrades(subject, number, (grades) => {
-    var labels = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'], spread = {}; 
+    var labels = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'], spread = {};
     labels.forEach((letter, i) => {
       spread[letter] = 0;
       grades.map((values, j) => {
         var indexOfLetter = values['letters'].indexOf(letter);
         if (indexOfLetter > -1) {
-          spread[letter] += values['counts'][indexOfLetter]; 
+          spread[letter] += values['counts'][indexOfLetter];
         } else {
-          spread[letter] += 0; 
+          spread[letter] += 0;
         }
       })
-    }); 
+    });
     callback(spread)
-  }); 
-} 
+  });
+}
 
 export function requestWithCallback(callback) {
       var xhr = new XMLHttpRequest();
@@ -487,7 +487,7 @@ export var Question = React.createClass ({
 
     if (this.props.is_owner)
       delQuestionButton = (<div><span className="dot"></span><button type="button" className = "delete" onClick={this.deleteQuestion}>Delete</button></div>);
-    //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META['id'])fa-lg
+    //if (this.props.votable && window.USER_META && this.props.user_id !== window.USER_META.id)fa-lg
     voteQuestion = (<Votes userVoted={this.state.userVoted} votes={this.state.votes} voteFunc={this.voteQuestion} />);
 
     if (!this.state.isDeleted)
@@ -571,14 +571,16 @@ export var Answer = React.createClass({
 export var Response = React.createClass({
   getDefaultProps: function () {
     return ({
-      subject: null, 
-      number: null, 
-      id: null, 
+      subject: null,
+      number: null,
+      id: null,
       containStarBar: false,
+      isAnswered: false,
+      canAnswer: false,
       sendResponse: function (answer) {
         var that = this;
         addAnswer(answer, this.props.id, (payload) => {
-        }); 
+        });
       },
     });
   },
@@ -586,8 +588,8 @@ export var Response = React.createClass({
     return ({
       response: '',
       wordcount: 500,
-      focus: false, 
-      isAnswered: false, 
+      focus: false,
+      isAnswered: false,
     })
   },
   componentDidMount: function () {
@@ -597,7 +599,7 @@ export var Response = React.createClass({
     if ((e.target.getAttribute('contenteditable')) === null) {
       this.setState({
         focus: false
-      }); 
+      });
       return;
     }
     else {
@@ -631,29 +633,44 @@ export var Response = React.createClass({
     }
   },
   fetchStatistics: function () {
-    return (<p>This is the stat bar</p>);
-  }, 
+    return (
+      <div className = "column-12">
+        <p className = "heavy tab">1.2K VIEWERS</p>
+      </div>
+    );
+  },
   render: function () {
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
-    var course, responseBar, statBar; 
+    var course, responseBar, statBar, placeholder, rightElement;
 
     if (window.COURSE)
-      course = window.COURSE['subject'] + " " + window.COURSE['number']; 
-    else 
-      course = this.props.subject + " " + this.props.number; 
+      course = window.COURSE['subject'] + " " + window.COURSE['number'];
+    else
+      course = this.props.subject + " " + this.props.number;
+
+    if (!this.props.isAnswered && this.props.canAnswer) {
+      placeholder = "What do you think of " + course;
+      rightElement = (<button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>)
+    } else if (!this.props.canAnswer) {
+      placeholder = "You have not taken this class yet";
+      rightElement = (<div className = "inline middle loadAlternate segmented max-width-3 right float-right"><i className="fa fa-lock" aria-hidden="true"></i></div>);
+    } else {
+      placeholder = "You have already submitted your advice";
+      rightElement = (<div className = "inline middle loadAlternate segmented max-width-3 right float-right"><i className="fa fa-check" aria-hidden="true"></i></div>);
+    }
 
     responseBar = (<div className="column-12">
                     <div className = "form-backdrop column-12 max-width-10 inline middle small floatNone" style={(this.state.focus) ? {height: "300px"} :{}}
-                      contentEditable="true"
+                      contentEditable={(!this.props.isAnswered && this.props.canAnswer)}
                       ref="formInputText"
                       onInput={this.setResponse.bind(null, this)}
-                      placeholder = {"What do you think of " + course} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
+                      placeholder = {placeholder} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
                     </div>
-                    <button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>
+                    { rightElement }
                     </div>);
     if (this.state.focus && this.props.containStarBar)
-      statBar = this.fetchStatistics(); 
+      statBar = this.fetchStatistics();
     return (
       <div>
         <div>{responseBar}</div>
@@ -748,7 +765,6 @@ export var PaginatedAdvice = React.createClass({
   },
   fetchAdviceWithCallback: function(page, callback) {
     this.props.adviceApiFunc(this.props.subject, this.props.number, 'time', page, (advice) => {
-      console.log(advice);
       var components = advice.map((perAdvice) => {
         return (<Advice className = {"column-12 padding-none"}
                         key={createReactRootIndex()} {...perAdvice}
@@ -799,7 +815,7 @@ export var PaginatedCourse = React.createClass({
 
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
-                              datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`, 
+                              datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`,
                                   `${course.units_frmt} units`]}
                               />);
       });
@@ -1012,11 +1028,16 @@ export var QAStream = React.createClass({
   },
   render: function () {
     var injectedComponents = this.props.appendedComponent.map((element, index) => {
-      return (<div key = {createReactRootIndex()}>{element}</div>); 
+      return (<div key = {createReactRootIndex()}>{element}</div>);
     });
     return (
       <div className="column-12 padding-none">
-          <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'} isAnchor = {true} key={createReactRootIndex()} sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice} autoFocus={getUrlParameters()['ask']}/>
+          <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'}
+                    isAnchor = {true} key={createReactRootIndex()}
+                    sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice}
+                    autoFocus={getUrlParameters()['ask']}
+                    isAnswered = {false}
+                    canAnswer = {true}/>
           { injectedComponents }
           <div className="column-12 paddingNoneHorizontal">
             {(this.props.type === 'question') ?
@@ -1051,7 +1072,7 @@ export var CourseStream = React.createClass({
                 caption = {this.props.caption}
                 column_size = {this.props.column_size}
                 courseApiFunc={this.props.courseApiFunc}
-           />    
+           />
         </div>
       );
     }
@@ -1165,7 +1186,7 @@ export var ToggleBody = React.createClass({
                 })) : (<select key = {createReactRootIndex()}
                                name={section['name']}
                                id = "sortSelect"
-                               className = "dropdown width-10"
+                               className = "dropdown width-10 column-12 floatNone"
                                onChange={this.swapToggle}
                                value={getUrlParameters()[section['name']]}>
                           {Object.keys(section['toggles']).map((innerKey, innerIndex)=> {
@@ -1259,7 +1280,7 @@ export var CourseCatalog = React.createClass({
   render: function () {
     const departments = this.props.departments;
     var catalogs = (Array(50).fill(4)).map((constant, index) => {
-      var item = this.nextDepartment(departments); 
+      var item = this.nextDepartment(departments);
       var items = item['numbers'].map((element, idx) => {
         return (
           <cards.Template key={createReactRootIndex()}
@@ -1270,7 +1291,7 @@ export var CourseCatalog = React.createClass({
           url = {"/course/" + item['code'] + "/" + element[0]}
           number={element[0]}
           showGrades = {false}/>
-        ); 
+        );
 
       });
       return (
@@ -1292,7 +1313,7 @@ export var CourseCatalog = React.createClass({
 export var SJA_activity = React.createClass({
   getDefaultProps: function () {
     grades: null
-  }, 
+  },
   fetchY: function () {
     var SJAcount = 0;
     this.props.grades.forEach((element, index) => {
@@ -1314,9 +1335,9 @@ export var Me = React.createClass({
   render: function () {
     var user = window.USER_META;
     var programs = user.programs.map((major, index) => {
-      return (<p key = {createReactRootIndex()} className="regular">{major.name}</p>); 
-    }); 
-    var update_transcript = (!user.transcript_needs_update) ? (<div className="column-12 load center"><p className="tab heavy" style = {{color: "white"}}>UPDATE YOUR TRANSCRIPT</p></div>) : (null); 
+      return (<p key = {createReactRootIndex()} className="regular">{major.name}</p>);
+    });
+    var update_transcript = (!user.transcript_needs_update) ? (<div className="column-12 load center"><p className="tab heavy" style = {{color: "white"}}>UPDATE YOUR TRANSCRIPT</p></div>) : (null);
     return (
       <div>
         <p className="large column-12">{user.name}</p>
@@ -1332,7 +1353,7 @@ export var Me = React.createClass({
         </div>
         <div className="column-12"><div className="column-12">{ update_transcript }</div></div>
       </div>
-    ); 
+    );
   }
 });
 

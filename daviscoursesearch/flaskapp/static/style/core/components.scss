@@ -25,10 +25,11 @@ input {
 
 %dropdown {
 	background-color: white;
-	border: 2px solid $logo-alt;
+	border-radius: 0px;
+  border: 1px solid $ultra-light-gray;
 	padding: 10px 5px;
 	-webkit-appearance: none;
-	@include dropDown(13px);
+	@include dropDown(16px);
 }
 
 %load {
@@ -88,17 +89,17 @@ input {
 }
 
 
-[contentEditable=true] {
+[contentEditable=true],[contentEditable=false] {
 	content:attr(placeholder);
     @extend p;
     color: $dark-gray;
 }
 
-[contentEditable=true]:empty:not(:focus):before{
+[contentEditable=true]:empty:not(:focus):before, [contentEditable=false]:empty:not(:focus):before{
     content:attr(placeholder);
     @extend p;
     color: $gray;
-    font-size: 20px !important; 
+    font-size: 20px !important;
 }
 
 [contentEditable=true]:hover {
@@ -276,8 +277,8 @@ input[type="checkbox"]:checked:before {
 }
 
 .warning {
-	background-color: white; 
-	border: 1px solid $ultra-light-gray; 
+	background-color: white;
+	border: 1px solid $ultra-light-gray;
 	border-radius: 3px;
 	p,a {
 		color: $logo;
@@ -294,11 +295,11 @@ input[type="checkbox"]:checked:before {
 }
 
 .customGoogleSignin {
-	padding: 10px 15px; 
-	color: white; 
-	font-weight: 500; 
+	padding: 10px 15px;
+	color: white;
+	font-weight: 500;
 	text-align: center;
-	font-family: $base-font; 
+	font-family: $base-font;
 	background-color: $logo;
 	max-width: 250px;
 	border-radius: 3px;
@@ -306,7 +307,7 @@ input[type="checkbox"]:checked:before {
 }
 
 .facebook_like {
-	@extend .customGoogleSignin; 
+	@extend .customGoogleSignin;
 	background-color: $light-blue;
 }
 
@@ -320,16 +321,14 @@ input[type="checkbox"]:checked:before {
 	padding: 10px 5px;
 	-webkit-appearance: none;
 	background-color: white;
-	color: $gray; 
-	font-size: 15px; 
+	color: $gray;
+	font-size: 15px;
 	font-weight: 400;
-
-
 }
 
 .dropdown-font-blank {
-	font-size: 15px; 
-	color: $gray; 
+	font-size: 15px;
+	color: $gray;
 	font-weight: 400;
 }
 

@@ -22,12 +22,14 @@ export var studentDriver = function () {
     <common.Me />
   )
 
-  var responseBar = (<common.Response 
+  var responseBar = (<common.Response
                       containStarBar={true}
                       subject={"ECS"}
                       number={"030"}
                       id={"384"}
-                    />); 
+                      isAnswered = {true}
+                      canAnswer = {true}
+                    />);
 
   ReactDOM.render(profileContent, document.getElementById('dataCompleted'));
   ReactDOM.render(profileMe, document.getElementById('profileProvider'));
@@ -39,14 +41,14 @@ export var studentDriver = function () {
 
 export var courseCommunityTabs = function () {
 
-  var graphElement = null; 
+  var graphElement = null;
 
   if (!window.USER_META) {
     graphElement = (<graph.GraphWarning url={'/'}
       message={'Make an account to view grade statistics history'}
-      imageUrl={'/static/imgs/grades.png'} />); 
+      imageUrl={'/static/imgs/grades.png'} />);
   } else if (!window.COURSE['grades'].length) {
-    graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>); 
+    graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>);
   }
   else {
     var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
@@ -60,7 +62,7 @@ export var courseCommunityTabs = function () {
                     column_size = {12}
                     appendedComponent = {[graphElement]}
                     number = {window.COURSE['number']}
-                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews')); 
+                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews'));
 
   ReactDOM.render(<common.SJA_activity grades={window.COURSE['grades']} />, document.getElementById('sja_activity'));
 

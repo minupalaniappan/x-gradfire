@@ -17,13 +17,13 @@ export var _init = function() {
 		{title: 'COURSE FILTERS', toggles: courseFilters, type: 'checkbox'}
 	]
 
-	var searchTools = (<common.ToggleBody key = {common.createReactRootIndex()}
+	var searchTools=(<common.ToggleBody key = {common.createReactRootIndex()}
 						toggles={courseToggles}
 						/>);
 
 	var results = window.RESULTS.map((result, index) => {
 		var avgGradeString;
-		if (result.avg_grade_letter) 
+		if (result.avg_grade_letter)
 			avgGradeString = result.avg_grade_letter;
 		else
 			avgGradeString = 'tba';
@@ -33,7 +33,7 @@ export var _init = function() {
 							data = {result}
                             className = "column-12"
                             {...result}
-                           	datapoints={[`Average grade: ${avgGradeString}`, 
+                           	datapoints={[`Average grade: ${avgGradeString}`,
                                   `${result.units_frmt} units`, `${result.drop_time} days to drop`]}/>
 		)
 	});
@@ -46,7 +46,7 @@ export var _init = function() {
                 type = {'instructor'}
             />
 		)
-	}); 
+	});
 	var resultsWrapper = (<div className="column-12 card-col">
 							{instructors}
 							{results}
@@ -54,4 +54,3 @@ export var _init = function() {
 	ReactDOM.render(searchTools, document.getElementById('searchTools'));
 	ReactDOM.render(resultsWrapper, document.getElementById('results_list'));
 };
-

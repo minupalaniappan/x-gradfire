@@ -37,12 +37,12 @@ a {
     font-size: 39px;
     color: white;
     text-align: center;
-    font-weight: 600; 
+    font-weight: 600;
 }
 
 @mixin dropDown($size) {
-    font-weight: $bold-font;
-    color: $logo-alt;
+    font-weight: $large-font;
+    color: $dark-gray;
     font-size: $size;
 }
 
@@ -156,4 +156,3 @@ p, a, li, label {
 .span-green {
     color: $green !important;
 }
-
