@@ -1368,6 +1368,14 @@ export var Me = React.createClass({
             <p className="heavy tab padding-1">DEGREES</p>
             <div>{programs}</div>
           </div>
+          <div className="column-12">
+            <p className="heavy tab padding-1">INFLUENCE</p>
+            <p className="regular">15k readers</p>
+          </div>
+          <div className="column-12">
+            <p className="heavy tab padding-1">CONTRIBUTIONS</p>
+            <p className="regular">18 answers</p>
+          </div>
         </div>
         <div className="column-12"><div className="column-12">{ update_transcript }</div></div>
       </div>

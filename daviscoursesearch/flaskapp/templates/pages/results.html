@@ -1,6 +1,6 @@
 {% set page = 'results' %}
 {% set header_scripts = ['lib/jquery-2.2.0.min.js', 'loader.js', 'lib/chart.min.js'] %}
-{% set title = request.args.get('q') %}
+{% set title = request.args.get('q') + " | Gradfire" %}
 {% include 'common/header.html' %}
 
 {% import 'common/term_navigation.html' as term_nav with context %}

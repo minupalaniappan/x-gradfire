@@ -29,12 +29,12 @@ input {
   border: 1px solid $ultra-light-gray;
 	padding: 10px 5px;
 	-webkit-appearance: none;
-	@include dropDown(16px);
+	@include dropDown(20px);
 }
 
 %load {
 	@extend p.small;
-	background-color: $logo-alt;
+	background-color: $logo;
 	color: white;
 	border: none;
 	border-radius: 2px;
@@ -179,7 +179,7 @@ input {
 .loadAlternate {
 	@extend %load;
 	background-color: white;
-	color: $logo-alt;
+	color: $logo;
 	font-weight: 600;
 }
 
@@ -197,14 +197,15 @@ input {
 }
 
 .autocomplete-item {
-	color: $logo;
+  font-size: 20px;
+	color: $dark-gray;
 	a {
 		text-decoration: none;
 		color: inherit;
 	}
 	b {
 		font-weight: 500;
-		color: $logo-alt;
+		color: $logo;
 	}
 }
 

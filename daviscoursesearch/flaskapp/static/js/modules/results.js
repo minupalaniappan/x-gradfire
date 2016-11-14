@@ -11,7 +11,7 @@ export var _init = function() {
 	var sortToggles = {Popularity: 'size', Grades: 'avg_grade', 'Available Seats': 'seats_avail', 'Number': 'number'}
 	var courseFilters = {'Seats available': 'seats_avail', 'Upper Division': 'ud', 'Lower Division': 'ld'}
 	var courseToggles = [
-		{title: 'SORT', name: 'sort', toggles: sortToggles, type: 'dropdown'},
+		{title: 'SORT BY', name: 'sort', toggles: sortToggles, type: 'dropdown'},
 		{title: 'TOGGLES', toggles: binaryToggles, type: 'checkbox'},
 		{title: 'AREAS', toggles: window.AREAS, type: 'checkbox'},
 		{title: 'COURSE FILTERS', toggles: courseFilters, type: 'checkbox'}
