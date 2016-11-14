@@ -589,7 +589,7 @@ export var Response = React.createClass({
       response: '',
       wordcount: 500,
       focus: false,
-      isAnswered: false,
+      isAnswered: this.props.isAnswered,
     })
   },
   componentDidMount: function () {
@@ -615,9 +615,6 @@ export var Response = React.createClass({
   enterToSubmit: function (e) {
     if (/\S/.test(this.state.response)) {
       this.props.sendResponse(this.state.response);
-      this.setState({
-        userHasAnswered: true
-      });
       return;
     }
   },
@@ -679,11 +676,11 @@ export var Response = React.createClass({
     }
 
     responseBar = (<div className="column-12">
-                    <div className = "form-backdrop column-12 max-width-10 inline middle small floatNone" style={(this.state.focus) ? {height: "300px"} :{}}
+                    <div className = "form-backdrop column-12 max-width-10 inline middle small floatNone" style={(this.state.focus && !this.props.isAnswered) ? {height: "300px"} :{}}
                       contentEditable={(!this.props.isAnswered && this.props.canAnswer)}
                       ref="formInputText"
                       onInput={this.setResponse.bind(null, this)}
-                      placeholder = {placeholder} autoFocus={this.props.autoFocus} onClick={this.pageClick}>
+                      placeholder = {placeholder} autoFocus={this.props.autoFocus} onClick={(!this.props.isAnswered && this.props.canAnswer) ? this.pageClick : null}>
                     </div>
                     { rightElement }
                     </div>);
@@ -705,7 +702,8 @@ export var PaginatedQuestions = React.createClass({
                         // (2) sort type (one of 'recent', 'votes', 'answers')
                         // (3) callback accepting the API response as an array of questions
                         // See fetchQuestionsWithCallback for the calling code
-    addedQuestions: React.PropTypes.array
+    addedQuestions: React.PropTypes.array,
+    addedAdvice: React.PropTypes.array
   },
   getInitialState: function () {
     return ({
@@ -1001,7 +999,9 @@ export var QAStream = React.createClass({
   getInitialState: function() {
     return {
       addedAdvice: [],
-      addedQuestions: []};
+      addedQuestions: [],
+      isAnswered: false
+    }
   },
   addAdvice: function (text) {
     var that = this;
@@ -1009,33 +1009,19 @@ export var QAStream = React.createClass({
         const addedAdvice = (<cards.Template key={createReactRootIndex()}
                           preloadedElement = {<Advice className = {"column-12 padding-none"}
                                               key={createReactRootIndex()} {...payload}
+                                              subject = {that.props.subject}
+                                              number = {that.props.number}
+                                              title = {that.props.title}
+
                           />}
                           columns = {1}
                           column_size = {12}
                           className = "column-12 padding-none"/>);
         const newAddedAdvice = this.state.addedAdvice
         newAddedAdvice.push(addedAdvice)
-        that.setState({addedAdvice: newAddedAdvice})
+        that.setState({addedAdvice: newAddedAdvice, isAnswered: true})
       });
 
-  },
-  sendQuestion: function (response) {
-    var addedQuestion;
-    const that = this;
-    addQuestion(response, (payload) => {
-      payload = JSON.parse(payload)
-      addedQuestion = (<cards.Template key={createReactRootIndex()}
-                          preloadedElement = {<Question className = {"column-12 padding-none"}
-                                              key={createReactRootIndex()} {...payload}
-                          />}
-                          columns = {1}
-                          column_size = {12}
-                          className = "column-12 padding-none"/>)
-
-      const newAddedQuestions = this.state.addedQuestions
-      newAddedQuestions.push(addedQuestion)
-      that.setState({addedQuestions: newAddedQuestions})
-    });
   },
   getDefaultProps: function () {
     return ({
@@ -1052,19 +1038,15 @@ export var QAStream = React.createClass({
       <div className="column-12 padding-none">
           <Response type = {(this.props.type === 'question') ? 'question_ask' : 'advice_ask'}
                     isAnchor = {true} key={createReactRootIndex()}
-                    sendResponse={(this.props.type === 'question') ? this.sendQuestion : this.addAdvice}
+                    sendResponse={this.addAdvice}
                     autoFocus={getUrlParameters()['ask']}
-                    isAnswered = {false}
+                    isAnswered = {this.state.isAnswered}
                     canAnswer = {true}/>
           { injectedComponents }
           <div className="column-12 paddingNoneHorizontal">
-            {(this.props.type === 'question') ?
-              (<PaginatedQuestions addedQuestions={this.state.addedQuestions}
-                questionApiFunc={Questions.forCourse} subject = {this.props.subject} number = {this.props.number}/>):
-              (<PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(AdviceController)}
-                addedAdvice={this.state.addedAdvice}
-                subject = {this.props.subject} number = {this.props.number}/>)
-            }
+            <PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(AdviceController)}
+              addedAdvice={this.state.addedAdvice}
+              subject = {this.props.subject} number = {this.props.number}/>
           </div>
       </div>
     );

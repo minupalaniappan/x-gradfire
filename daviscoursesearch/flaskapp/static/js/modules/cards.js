@@ -5,19 +5,22 @@ import * as graph from 'graph'
 export var Template = React.createClass({
   getDefaultProps: function () {
     return ({
-      datapoints: [], 
-      number: null, 
-      url: null, 
-      title: null, 
-      subject: null, 
-      type: 'course', 
-      instructor: null, 
-      instructorurl: null, 
-      appendedComponent: null
+      datapoints: [],
+      number: null,
+      url: null,
+      title: null,
+      subject: null,
+      type: 'course',
+      instructor: null,
+      instructorurl: null,
+      appendedComponent: null,
+      preloadedElement: null
     });
   },
   render: function () {
-    var element = (<Row datapoints = {this.props.datapoints} 
+    var element;
+    if (this.props.preloadedElement === null) {
+      element = (<Row datapoints = {this.props.datapoints}
                         url = {this.props.url}
                         subject = {this.props.subject}
                         number = {this.props.number}
@@ -26,8 +29,12 @@ export var Template = React.createClass({
                         instructor = {this.props.instructor}
                         instructorurl = {this.props.instructorurl}
                         appendedComponent = {this.props.appendedComponent}
-                         />); 
-                        
+                         />);
+    }
+    else {
+      element = this.props.preloadedElement;
+    }
+
     return (
       <div key = {common.createReactRootIndex()} className={"column-12 padding-none"}>{ element }</div>
     );
@@ -37,7 +44,7 @@ export var Template = React.createClass({
 export var Row = React.createClass({
   getDefaultProps: function () {
     return ({
-      type: 'course', 
+      type: 'course',
       appendedComponent: null
     });
   },
@@ -45,12 +52,12 @@ export var Row = React.createClass({
     var subdata = (<div>
                     {this.props.datapoints.map((datapoint, index) => {
                       if (this.props.datapoints[index+1])
-                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p><span className="dot"></span></div>); 
+                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p><span className="dot"></span></div>);
                       else
-                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p></div>); 
+                        return (<div key = {common.createReactRootIndex()}><p key = {common.createReactRootIndex()} className="small inline middle">{datapoint}</p></div>);
 
                     })}
-                  </div>); 
+                  </div>);
     return (subdata);
   },
   render: function () {
@@ -78,4 +85,3 @@ export var Row = React.createClass({
     );
   }
 });
-

@@ -17,6 +17,7 @@ export var GenericBlock = React.createClass({
 			hasFunctions: false,
 			type: null,
 			fetchComponentsWithCallback: null,
+			prependComponents: []
 		});
 	},
 	render: function () {
@@ -31,6 +32,7 @@ export var GenericBlock = React.createClass({
 			<div>
 				<div id = {this.props.id} className={"column-12"}>
 					<div>
+						{ this.props.prependComponents }
 						{ component }
 					</div>
 				</div>
