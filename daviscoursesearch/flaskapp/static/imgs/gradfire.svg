@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="128px" height="128px" viewBox="0 0 128 128" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 39.1 (31720) - http://www.bohemiancoding.com/sketch -->
+    <title>favicon-128x128</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="favicon-128x128">
+            <g id="Group" transform="translate(28.000000, 28.000000)" fill="#FF6565">
+                <circle id="Oval" cx="36" cy="36" r="36"></circle>
+            </g>
+            <text id="g" font-family="Rubik-Medium, Rubik" font-size="50" font-weight="400" letter-spacing="1.66666663" fill="#FFFFFF">
+                <tspan x="48.1916667" y="72">g</tspan>
+            </text>
+        </g>
+    </g>
+</svg>
