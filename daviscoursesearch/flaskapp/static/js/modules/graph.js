@@ -29,10 +29,10 @@ export var DetermineGlobals = function () {
 	      yLineValue += helpers.aliasPixel(this.ctx.lineWidth);
 
 	      this.ctx.lineWidth = this.options.gridLines.lineWidth;
-	      this.ctx.strokeStyle = '#333';
+	      this.ctx.strokeStyle = '#F5F5F5';
 
 	      this.ctx.beginPath();
-	      this.ctx.moveTo(chartArea.left + 40, yLineValue);
+	      this.ctx.moveTo(chartArea.left+40, yLineValue);
 	      this.ctx.lineTo(chartArea.right, yLineValue);
 	      this.ctx.stroke();
 
@@ -170,11 +170,9 @@ export var BarChartAggregate = React.createClass({
 		var data = {
 		    labels: this.props.labels,
 		    datasets: [{
-		        backgroundColor: "#FFFFFF",
-		        borderColor: "#C2D1FF",
-		        borderWidth: 4,
-		        hoverBackgroundColor: "#FFFFFF",
-		        hoverBorderColor: "#295EFF",
+		        backgroundColor: "#B5EDFF",
+		        borderColor: "#2ECBFF",
+		        borderWidth: 1,
 		        data: this.fetchPercentage(this.props.counts)
 		    }],
 		};
@@ -182,6 +180,11 @@ export var BarChartAggregate = React.createClass({
 	        type: 'bar',
 	        data: data,
 	        options: {
+						layout: {
+							padding: {
+								left: -10
+							}
+						},
 						showLines: true,
 		        legend: {
 		          display: false
@@ -193,15 +196,14 @@ export var BarChartAggregate = React.createClass({
 			          display: false,
 			          gridLines: {
 			            display: false,
-			            lineWidth: 1,
-			            color: "rgba(0,0,0,0)"
+			            lineWidth: 2,
+			            color: "rgba(0, 0, 0, 0)"
 			          },
 			          ticks: {
-			            beginAtZero:true,
 			            mirror:true,
 			            fontColor: "#333",
 			            callback: function(value, index, ticks) {
-			              return (value + '%');
+			              return (value);
 			            },
 			          },
 			          afterBuildTicks: function(chart) {
@@ -212,9 +214,9 @@ export var BarChartAggregate = React.createClass({
 			          id: 'x-axis-0',
 			          gridLines: {
 			            display: false,
+									color: "#F5F5F5"
 			          },
 			          ticks: {
-			            beginAtZero: true
 			          }
 			        }]
 		        },
@@ -236,7 +238,7 @@ export var BarChartAggregate = React.createClass({
     },
 	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 500, width: '100%'}}/></div>
 		)
 	}
 });
@@ -268,15 +270,11 @@ export var GradeChart = React.createClass({
 
 	    for (var i = 0; i < grades['letters'].length; i++) {
 		    if(i == indexOfAverageGrade) {
-		      backgroundColorArray.push("#FF4262");
-		      hoverBackgroundColorArray.push("#FF4262");
-		      borderColorArray.push("#FF4262");
-		      borderColorHoverArray.push("#FF4262");
+		      backgroundColorArray.push("#FFCFCF");
+		      borderColorArray.push("#FF3838");
 		    } else {
-		      backgroundColorArray.push("#C2D1FF");
-		      hoverBackgroundColorArray.push("#C2D1FF");
-		      borderColorArray.push("#295EFF");
-		      borderColorHoverArray.push("#295EFF");
+		      backgroundColorArray.push("#B5EDFF");
+		      borderColorArray.push("#2ECBFF");
 		    }
 		}
 
@@ -296,27 +294,45 @@ export var GradeChart = React.createClass({
 	        type: 'bar',
 	        data: data,
 	        options: {
+						layout: {
+							padding: {
+								left: -10
+							}
+						},
+						showLines: true,
 		        legend: {
 		          display: false
 		        },
 		        animation: false,
 		        scales: {
-		          gridLines: {
-	                display:false
-	              },
-	              scaleLabel: "<%= ' ' + value%>",
-		          yAxes: [{
-		            ticks: {
-		              callback: function(value, index, ticks) {
-		                return (value + '%');
-		              }
-		            },
-		          }],
-		          xAxes: [{
-		          	gridLines: {
-						color: 'rgba(0,0,0,0)'
-					}
-		          }]
+							yAxes: [{
+			          id: 'y-axis-0',
+			          display: false,
+			          gridLines: {
+			            display: false,
+			            lineWidth: 2,
+			            color: "rgba(0, 0, 0, 0)"
+			          },
+			          ticks: {
+			            mirror:true,
+			            fontColor: "#333",
+			            callback: function(value, index, ticks) {
+			              return (value);
+			            },
+			          },
+			          afterBuildTicks: function(chart) {
+
+			          }
+			        }],
+							xAxes: [{
+			          id: 'x-axis-0',
+			          gridLines: {
+			            display: false,
+									color: "#F5F5F5",
+			          },
+			          ticks: {
+			          }
+			        }]
 		        },
 		        tooltips : {
 		          callbacks: {
@@ -324,15 +340,11 @@ export var GradeChart = React.createClass({
 		              return(grades['counts'][tooltipItems[0]['index']] + " students");
 		            },
 		             label: function(tooltipItems, data) {
-		              if(indexOfAverageGrade == tooltipItems['index']) {
-		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s (average)");
-		              } else {
 		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
 		              }
 		            }
 		          }
 		        }
-	        }
 	    });
 
 	    window.COURSE['gradechart'] = myBarChart;
@@ -340,7 +352,7 @@ export var GradeChart = React.createClass({
     },
  	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 300, width: '100%'}}/></div>
 		)
 	}
 });
@@ -367,7 +379,7 @@ export var LineChart = React.createClass({
     	var data = {
 		    labels: this.props.labels,
 		    datasets: [{
-		        borderWidth: 2,
+		        borderWidth: 1,
 		        borderColor: "#59ABE3",
 		        backgroundColor: "#FFFFFF",
 		        data: this.props.counts,
