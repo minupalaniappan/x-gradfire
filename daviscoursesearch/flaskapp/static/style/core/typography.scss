@@ -40,6 +40,10 @@ a {
     font-weight: 500;
 }
 
+.light-banner {
+  color: $light-gray;
+}
+
 @mixin dropDown($size) {
     font-weight: $large-font;
     color: $dark-gray;
