@@ -2,6 +2,52 @@ import * as common from 'common'
 import * as update from 'update'
 
 
+export var DetermineGlobals = function () {
+	Chart.defaults.global.defaultFontColor = "#333";
+	Chart.defaults.global.defaultFontFamily = "'Work Sans', sans-serif";
+
+	Chart.plugins.register({
+	  afterDraw: function (chart, easingDecimal) {
+	    var yScale = chart.scales['y-axis-0'];
+	    var helpers = Chart.helpers;
+	    var chartArea = chart.chartArea;
+
+	    // draw labels - all we do is turn on display and call scale.draw
+	    yScale.options.display = true;
+	    yScale.draw.apply(yScale, [chartArea]);
+	    yScale.options.display = false;
+
+	    // draw the grid lines - simplified version of library code
+	    yScale.ctx.save();
+	    yScale.ctx.globalCompositeOperation = 'destination-over';
+	    helpers.each(yScale.ticks, function (label, index) {
+	      if (label === undefined || label === null) {
+	        return;
+	      }
+
+	      var yLineValue = this.getPixelForTick(index);
+	      yLineValue += helpers.aliasPixel(this.ctx.lineWidth);
+
+	      this.ctx.lineWidth = this.options.gridLines.lineWidth;
+	      this.ctx.strokeStyle = '#333';
+
+	      this.ctx.beginPath();
+	      this.ctx.moveTo(chartArea.left + 40, yLineValue);
+	      this.ctx.lineTo(chartArea.right, yLineValue);
+	      this.ctx.stroke();
+
+	    }, yScale);
+	    yScale.ctx.restore();
+
+	    yScale.ctx.save();
+	    yScale.ctx.fillStyle = 'rgba(0,0,0,0)';
+	    yScale.ctx.globalCompositeOperation = 'destination-over';
+	    yScale.ctx.fillRect(0, yScale.bottom, chartArea.right, chartArea.bottom);
+	    yScale.ctx.restore();
+	  },
+	});
+}
+
 export var GradeDistributionBody = React.createClass({
 	getInitialState: function () {
 		return ({
@@ -109,6 +155,7 @@ export var BarChartAggregate = React.createClass({
 	},
 	updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
+				DetermineGlobals();
         this.loadGraph(ctx);
     },
     fetchPercentage: function (arr) {
@@ -123,10 +170,10 @@ export var BarChartAggregate = React.createClass({
 		var data = {
 		    labels: this.props.labels,
 		    datasets: [{
-		        backgroundColor: "#C2D1FF",
+		        backgroundColor: "#FFFFFF",
 		        borderColor: "#C2D1FF",
-		        borderWidth: 1,
-		        hoverBackgroundColor: "#295EFF",
+		        borderWidth: 4,
+		        hoverBackgroundColor: "#FFFFFF",
 		        hoverBorderColor: "#295EFF",
 		        data: this.fetchPercentage(this.props.counts)
 		    }],
@@ -135,26 +182,41 @@ export var BarChartAggregate = React.createClass({
 	        type: 'bar',
 	        data: data,
 	        options: {
+						showLines: true,
 		        legend: {
 		          display: false
 		        },
 		        animation: false,
 		        scales: {
-	        	  gridLines: {
-                    display:false
-                  },
-		          yAxes: [{
-		            ticks: {
-		              callback: function(value, index, ticks) {
-		                return (value + '%');
-		              }
-		            },
-		          }],
-		          xAxes: [{
-		          	gridLines: {
-						color: 'rgba(0,0,0,0)'
-					}
-		          }]
+							yAxes: [{
+			          id: 'y-axis-0',
+			          display: false,
+			          gridLines: {
+			            display: false,
+			            lineWidth: 1,
+			            color: "rgba(0,0,0,0)"
+			          },
+			          ticks: {
+			            beginAtZero:true,
+			            mirror:true,
+			            fontColor: "#333",
+			            callback: function(value, index, ticks) {
+			              return (value + '%');
+			            },
+			          },
+			          afterBuildTicks: function(chart) {
+
+			          }
+			        }],
+							xAxes: [{
+			          id: 'x-axis-0',
+			          gridLines: {
+			            display: false,
+			          },
+			          ticks: {
+			            beginAtZero: true
+			          }
+			        }]
 		        },
 		        tooltips : {
 		          callbacks: {
@@ -191,6 +253,7 @@ export var GradeChart = React.createClass({
     },
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
+				DetermineGlobals();
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
@@ -295,7 +358,8 @@ export var LineChart = React.createClass({
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
         ctx.canvas.width = 100;
-		ctx.canvas.height = 30;
+				ctx.canvas.height = 30;
+				DetermineGlobals();
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
