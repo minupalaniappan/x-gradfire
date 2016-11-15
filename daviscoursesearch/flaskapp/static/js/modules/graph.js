@@ -182,6 +182,7 @@ export var BarChartAggregate = React.createClass({
 	        options: {
 						layout: {
 							padding: {
+								top: 20,
 								left: -10
 							}
 						},
@@ -296,6 +297,7 @@ export var GradeChart = React.createClass({
 	        options: {
 						layout: {
 							padding: {
+								top: 20,
 								left: -10
 							}
 						},
