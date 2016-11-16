@@ -120,7 +120,7 @@ export var GradeDistributionBody = React.createClass({
                 <div className = "width-5 inline padding-combo-1-2 border-top">
 					<p className={"tab heavy"}>TERM</p>
                 </div>
-				<div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
+				<div className = "width-5 inline paddingNoneHorizontal center padding-1">
 					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
 	                		onChange={this.changeInstructor}
 	                		value = {this.state.instructor}
@@ -129,7 +129,7 @@ export var GradeDistributionBody = React.createClass({
 	                	{ instructors }
 	                </select>
                 </div>
-                <div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
+                <div className = "width-5 inline paddingNoneHorizontal center padding-1">
 					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
 	                		onChange={this.changeTerm}
 	                		value = {this.state.term}
@@ -138,7 +138,7 @@ export var GradeDistributionBody = React.createClass({
 	                	{ terms }
 	                </select>
                 </div>
-	            <div className="column-12">
+	            <div className="column-12 card-col graphbox">
 	            	{ chart }
 	            </div>
             </div>
@@ -239,7 +239,7 @@ export var BarChartAggregate = React.createClass({
     },
 	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 500, width: '100%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 500, width: '80%'}}/></div>
 		)
 	}
 });
@@ -354,7 +354,7 @@ export var GradeChart = React.createClass({
     },
  	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 300, width: '100%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 300, width: '80%'}}/></div>
 		)
 	}
 });
