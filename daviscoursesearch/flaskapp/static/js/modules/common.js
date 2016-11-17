@@ -14,6 +14,7 @@ export function posCreate(top="0px", bottom="0px", left="0px", right="0px") {
   return (
     {position: "relative", top: top, bottom: bottom, left: left, right: right}
   );
+  console.log("ji") 
 }
 
 var sassVariables;
@@ -293,7 +294,7 @@ export var AutocompleteSearch = React.createClass({
         <div className="foundation-form" id="query_input_container">
           <input className="hidden" type="submit" value=""/>
           <Autocomplete
-            inputProps={{name: "q", id: "query_input_large", className: "", placeholder: "Search"}}
+            inputProps={{name: "q", id: "query_input_large", className: "", placeholder: "Search classes and professors"}}
             ref="autocomplete"
             value={this.state.query}
             resize={this.state.resize}
@@ -665,7 +666,7 @@ export var Response = React.createClass({
       course = this.props.subject + " " + this.props.number;
 
     if (!this.props.isAnswered && this.props.canAnswer) {
-      placeholder = "What do you think of " + course;
+      placeholder = "What did you think of " + course + "?";
       rightElement = (<button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>)
     } else if (!this.props.canAnswer) {
       placeholder = "You have not taken this class yet";

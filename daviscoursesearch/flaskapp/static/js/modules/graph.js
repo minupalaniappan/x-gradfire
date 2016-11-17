@@ -239,7 +239,7 @@ export var BarChartAggregate = React.createClass({
     },
 	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 500, width: '80%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 200, width: '80%'}}/></div>
 		)
 	}
 });
