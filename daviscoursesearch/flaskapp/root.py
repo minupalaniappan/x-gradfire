@@ -826,7 +826,6 @@ def user_completed_courses():
     completed_courses = completed_courses_and_urls(session.get('user_id'))
     return json.dumps(completed_courses, cls=utils.SchemaEncoder)
 
-@app.route('/api/user/courses/')
 @app.route('/api/user/courses/<subject>/<number>')
 @auth_required
 def fetch_relation_to_specific_course(subject, number):

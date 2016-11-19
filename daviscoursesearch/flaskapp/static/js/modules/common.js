@@ -1036,12 +1036,16 @@ export var QAStream = React.createClass({
     });
   },
   fetchPlaceHolderTextForResponse: function () {
-    var that = this;
-    User.fetchRelationToCourse(this.props.subject, this.props.number, (relation) => {
-      that.setState({
-        placeholder: relation.placeholder
-      })
+    const course = `${this.props.subject} ${this.props.number}`
+    this.setState({
+      placeholder: `What is your advice to future ${course} students?`
     });
+    // var that = this;
+    // User.fetchRelationToCourse(this.props.subject, this.props.number, (relation) => {
+    //   that.setState({
+    //     placeholder: relation.placeholder
+    //   })
+    // });
   },
   componentDidMount: function () {
     this.fetchPlaceHolderTextForResponse();
