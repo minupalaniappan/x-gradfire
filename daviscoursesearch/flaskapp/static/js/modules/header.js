@@ -61,6 +61,7 @@ export var courseCommunityTabs = function () {
                     subject = {window.COURSE['subject']}
                     column_size = {12}
                     appendedComponent = {[graphElement]}
+                    id = {window.COURSE['id']}
                     number = {window.COURSE['number']}
                     title = {window.COURSE['title']}/>, document.getElementById('dataReviews'));
 

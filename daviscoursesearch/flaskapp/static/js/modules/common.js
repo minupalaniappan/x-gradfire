@@ -28,6 +28,10 @@ function lineBreaksFromNewlines(text) {
     })
 }
 
+export function commoncallback (data) {
+  return (data);
+}
+
 export function initGoogle() {
   window.gapi_auth2.signIn().then(function() {
     var googleUser = window.gapi_auth2.currentUser.get();
@@ -578,6 +582,7 @@ export var Response = React.createClass({
       containStarBar: false,
       isAnswered: false,
       canAnswer: false,
+      placeholder: null, 
       sendResponse: function (answer) {
         var that = this;
         addAnswer(answer, this.props.id, (payload) => {
@@ -635,7 +640,7 @@ export var Response = React.createClass({
     if (this.state.focus)
       breakdown = this.fetchStatisticsBreakdown();
     return (
-      <div className = "column-12 inline">
+      <div className = "column-12 inline paddingNoneHorizontal">
         <p className = "inline reader-stat">1.2K readers are waiting</p>
         { breakdown }
       </div>
@@ -660,19 +665,17 @@ export var Response = React.createClass({
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var course, responseBar, statBar, placeholder, rightElement, statBreakdownBar;
 
+
+
     if (window.COURSE)
       course = window.COURSE['subject'] + " " + window.COURSE['number'];
     else
       course = this.props.subject + " " + this.props.number;
-
     if (!this.props.isAnswered && this.props.canAnswer) {
-      placeholder = "What did you think of " + course + "?";
       rightElement = (<button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>)
     } else if (!this.props.canAnswer) {
-      placeholder = "You have not taken this class yet";
       rightElement = (<div className = "inline middle loadAlternate segmented max-width-3 right float-right"><i className="fa fa-lock" aria-hidden="true"></i></div>);
     } else {
-      placeholder = "You have already submitted your advice";
       rightElement = (<div className = "inline middle loadAlternate segmented max-width-3 right float-right"><i className="fa fa-check" aria-hidden="true"></i></div>);
     }
 
@@ -681,7 +684,7 @@ export var Response = React.createClass({
                       contentEditable={(!this.props.isAnswered && this.props.canAnswer)}
                       ref="formInputText"
                       onInput={this.setResponse.bind(null, this)}
-                      placeholder = {placeholder} autoFocus={this.props.autoFocus} onClick={(!this.props.isAnswered && this.props.canAnswer) ? this.pageClick : null}>
+                      placeholder = {this.props.placeholder} autoFocus={this.props.autoFocus} onClick={(!this.props.isAnswered && this.props.canAnswer) ? this.pageClick : null}>
                     </div>
                     { rightElement }
                     </div>);
@@ -1001,7 +1004,7 @@ export var QAStream = React.createClass({
     return {
       addedAdvice: [],
       addedQuestions: [],
-      isAnswered: false
+      isAnswered: false, 
     }
   },
   addAdvice: function (text) {
@@ -1026,11 +1029,23 @@ export var QAStream = React.createClass({
   },
   getDefaultProps: function () {
     return ({
-      course: null,
+      subject: null,
       number: null,
-      title: null
+      title: null, 
+      id: null
     });
   },
+  fetchPlaceHolderTextForResponse: function () {
+    var that = this;
+    User.fetchRelationToCourse(this.props.subject, this.props.number, (relation) => {
+      that.setState({
+        placeholder: relation.placeholder
+      })
+    }); 
+  }, 
+  componentDidMount: function () {
+    this.fetchPlaceHolderTextForResponse();
+  }, 
   render: function () {
     var injectedComponents = this.props.appendedComponent.map((element, index) => {
       return (<div key = {createReactRootIndex()}>{element}</div>);
@@ -1042,7 +1057,9 @@ export var QAStream = React.createClass({
                     sendResponse={this.addAdvice}
                     autoFocus={getUrlParameters()['ask']}
                     isAnswered = {this.state.isAnswered}
-                    canAnswer = {true}/>
+                    canAnswer = {true}
+                    placeholder = {this.state.placeholder}
+                    />
           { injectedComponents }
           <div className="column-12 paddingNoneHorizontal">
             <PaginatedAdvice adviceApiFunc={AdviceController.forCourse.bind(AdviceController)}

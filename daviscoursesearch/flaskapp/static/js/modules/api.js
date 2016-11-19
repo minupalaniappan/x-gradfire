@@ -15,7 +15,8 @@ const Endpoints = {
     discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`,
     instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`,
     programsForUniversity: '/api/programs', 
-    grades: (subject, number) => `/api/course/${subject}/${number}/grades`
+    grades: (subject, number) => `/api/course/${subject}/${number}/grades`,
+    relationToCourse: (subject, number) => `/api/user/courses/${subject}/${number}`
 }
 
 const fetchWithParams = function(baseUrl, params, callback) {
@@ -225,6 +226,10 @@ class ApiUser {
             id_token: id_token
         };
         postWithData(Endpoints.userLogin, data, callback);
+    }
+
+    fetchRelationToCourse(subject, number, callback) {
+        fetchWithParams(Endpoints.relationToCourse(subject, number), {}, callback)
     }
 }
 
