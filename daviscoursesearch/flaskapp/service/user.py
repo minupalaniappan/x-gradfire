@@ -1,6 +1,7 @@
 from ...flaskapp.utils.db_utils import conn
 from ...common.constants import CURRENT_TERM
 from ...flaskapp.utils.utils import previous_term
+from ..utils import student_utils as student
 
 def transcript_is_outdated(user_id):
     cur.execute("""SELECT term_year, term_month
@@ -23,3 +24,9 @@ def transcript_is_outdated(user_id):
 # prompt student "Did you take classes in the Spring? Yes/No"
 # No -> transcript_outdated = False
 # Yes -> Transcript upload -> transcript_outdated = True
+
+from ..utils import student_utils as student
+
+def update_student(user_id, transcript, programs):
+    student.handle_transcript(user_id, transcript)
+    student.set_student_programs(user_id, programs)

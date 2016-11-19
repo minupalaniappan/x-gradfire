@@ -59,70 +59,69 @@
   <script src="https://apis.google.com/js/platform.js?onload=googleApiInit" async defer></script>
 </head>
 <body data-page="{{ page }}" id="page_{{ page if page else 'default' }}">
-    <section class = "sticky-footer">
-    {% if page != "index" and page != "login" %}
-      <header class = "padding-none wrapper center">
-        <div class = "left column-12">
-            <div class = "inline width-2 max-width-10 middle">
-              <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
-                <p class="logo">grad<span style = "letter-spacing: -1.5px">fire<span></p>
-              </a>
-            </div>
-            <div id = "search-box" class = "inline middle width-6">
-              <form id="searchform" class = "max-width-10 wrapper-10" action="/search">
-                {% if '1' in request.args.getlist('satisfy_major') %}
-                  <input type="hidden" name="satisfy_major" value="1" />
-                {% endif %}
-                {% if '1' in request.args.getlist('satisfy_my_ge') %}
-                  <input type="hidden" name="satisfy_my_ge" value="1" />
-                {% endif %}
-                <div id="autocompleteSearch"></div>
-              </form>
-            </div>
-            <div id="user_actions" class = "inline width-2 max-width-10 middle">
-              {% if 'user_id' in session %}
-                {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
-                  <ul>
-                     <li>
-                        <a href="/settings"><p class="tab" style = "font-size: 16px">Settings</p></a>
-                      </li>
-                      <li>
-                        <a class="logout" href="/logout"><p class="tab" style = "font-size: 16px">Logout</p></a>
-                      </li>
-                  </ul>
-              {% else %}
-                  <ul>
-                    <li>
-                      <a href="/login"><p class="tab" style = "font-size: 16px">Login</p></a>
-                    </li>
-                    <li>
-                      <a href="/"><p class="tab" style = "font-size: 16px">Join</p></a>
-                    </li>
-                  </ul>
+  {% if page != "index" and page != "login" %}
+    <header class = "padding-none wrapper center">
+      <div class = "left column-12">
+          <div class = "inline width-2 max-width-10 middle">
+            <a href="{% if 'user_id' in session %} /profile {% else %} / {% endif %}">
+              <p class="logo">grad<span style = "letter-spacing: -1.5px">fire<span></p>
+            </a>
+          </div>
+          <div id = "search-box" class = "inline middle width-6">
+            <form id="searchform" class = "max-width-10 wrapper-10" action="/search">
+              {% if '1' in request.args.getlist('satisfy_major') %}
+                <input type="hidden" name="satisfy_major" value="1" />
               {% endif %}
-            </div>
-        </div>
-        {% if page == "profile" %}
-          <section class="padding-1 bg-blue center block">
-            <div class = "wrapper-12 column-12 left">
-                <div class = "mobileFalse" id = "profile_tools_desktop"></div>
-                <div class = "mobileTrue" id = "profile_tools_mobile"></div>
-          </section>
-        {% endif %}
-        {% if page == "course" %}
-          <section class="padding-1 bg-blue center">
-            <div class="wrapper-12 column-12 left">
-                <div>
-                  <p class = "tab heavy padding-1 inline" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
-                  <!--<div id = "course_toolset" class = "inline">
-                  </div>-->
-                  <div class = "inline paddingNoneVertical paddingNoneHorizontal right" style = "vertical-align: middle; float: right">
-                    <div id = "course-add-delete-container" class = "width-3" style = "min-width: 150px; position: relative; top: 6px;"></div>
-                  </div>
+              {% if '1' in request.args.getlist('satisfy_my_ge') %}
+                <input type="hidden" name="satisfy_my_ge" value="1" />
+              {% endif %}
+              <div id="autocompleteSearch"></div>
+            </form>
+          </div>
+          <div id="user_actions" class = "inline width-2 max-width-10 middle">
+            {% if 'user_id' in session %}
+              {% set schedule_endpoint = '/schedule/' ~ active_term[0] ~ '/' ~ sessions[active_term[1]] %}
+                <ul>
+                   <li>
+                      <a href="/settings"><p class="tab" style = "font-size: 16px">Settings</p></a>
+                    </li>
+                    <li>
+                      <a class="logout" href="/logout"><p class="tab" style = "font-size: 16px">Logout</p></a>
+                    </li>
+                </ul>
+            {% else %}
+                <ul>
+                  <li>
+                    <a href="/login"><p class="tab" style = "font-size: 16px">Login</p></a>
+                  </li>
+                  <li>
+                    <a href="/"><p class="tab" style = "font-size: 16px">Join</p></a>
+                  </li>
+                </ul>
+            {% endif %}
+          </div>
+      </div>
+      {% if page == "profile" %}
+        <section class="padding-1 bg-blue center block">
+          <div class = "wrapper-12 column-12 left">
+              <div class = "mobileFalse" id = "profile_tools_desktop"></div>
+              <div class = "mobileTrue" id = "profile_tools_mobile"></div>
+        </section>
+      {% endif %}
+      {% if page == "course" %}
+        <section class="padding-1 bg-blue center">
+          <div class="wrapper-12 column-12 left">
+              <div>
+                <p class = "tab heavy padding-1 inline" style = "font-size: 20px">{{ course['subject'] ~ ' ' ~ course['number'] }}</p>
+                <!--<div id = "course_toolset" class = "inline">
+                </div>-->
+                <div class = "inline paddingNoneVertical paddingNoneHorizontal right" style = "vertical-align: middle; float: right">
+                  <div id = "course-add-delete-container" class = "width-3" style = "min-width: 150px; position: relative; top: 6px;"></div>
                 </div>
-            </div>
-          </section>
-        {% endif %}
-      </header>
-        <div id="{{ page }}_content">
-    {% endif %}
+              </div>
+          </div>
+        </section>
+      {% endif %}
+    </header>
+      <div id="{{ page }}_content">
+  {% endif %}

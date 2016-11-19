@@ -268,9 +268,14 @@ def get_all_users():
   return [user_meta_by_id(uid) for uid in student_ids]
 
 def set_student_programs(user_id, program_ids):
+  cur.execute("""UPDATE students_programs SET expired = true
+    WHERE user_id = %s AND program_id != ANY(%s)""", (user_id, program_ids))
+
   for pid in program_ids:
+    print(pid)
     cur.execute("INSERT INTO students_programs (user_id, program_id) VALUES (%s, %s)",
       (user_id, pid))
+
 def _add_programs_to_student_meta(student_meta):
   """
   Adds 'majors' field to user_meta dict

@@ -251,13 +251,17 @@ def course_query(query, *args, sort=False, omit_sections=False, **kwargs):
       del course['max_enrollment']
       del course['crn']
 
-    number = int(course['number'][:3])
-    if number < 100:
-      course['lower_division'] = True
-      course['upper_division'] = False
-    elif number < 200:
-      course['upper_division'] = True
-      course['lower_division'] = False
+    try:
+      number = int(course['number'][:3])
+      if number < 100:
+        course['lower_division'] = True
+        course['upper_division'] = False
+      elif number < 200:
+        course['upper_division'] = True
+        course['lower_division'] = False
+    except ValueError:
+      course['lower_divison'] = course['upper_division'] = False
+
     if not omit_sections:
       for section in chain((first_section,), sections):
         course['sections'].append(section)

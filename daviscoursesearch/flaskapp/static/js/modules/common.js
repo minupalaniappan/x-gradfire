@@ -474,7 +474,7 @@ export var Question = React.createClass ({
                 <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
                 <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
                 <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
-                <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
+                <p className="small">{(this.props.is_owner) ? 'by you' : ''}</p>
                 { delQuestionButton }
               </div>
               <div className="column-12 paddingNoneVertical middle">
@@ -566,7 +566,7 @@ export var Response = React.createClass({
     if ((e.target.getAttribute('contenteditable')) === null) {
       this.setState({
         focus: false
-      }); 
+      });
       return;
     }
     else {
@@ -603,7 +603,7 @@ export var Response = React.createClass({
     var wc = this.state.wordcount;
     var wcClass = update.determineWordCountClass(this.state.wordcount);
     var responseBar;
-    var formBar; 
+    var formBar;
 
     responseBar = (<div className="column-12 border">
                     <div className = "form-backdrop column-12 max-width-10 inline middle small" style={(this.state.focus) ? {height: "300px"} :{}}
@@ -857,7 +857,7 @@ export var Advice = React.createClass({
             <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
             <p className="small">{this.props.title}</p><span className="dot"></span>
             <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
-            <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
+            <p className="small">{(this.props.is_owner) ? 'by you' : ''}</p>
             { deleteAdvice }
           </div>
           <div className="column-12"><p className="regular">{lineBreaksFromNewlines(this.props.advice)}</p></div>
