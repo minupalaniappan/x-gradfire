@@ -334,10 +334,12 @@ def user_meta_by_id(user_id):
     email,
     is_admin,
     verified,
-    signup_time
+    signup_time,
+    (SELECT COUNT(*) FROM course_answers WHERE user_id = %s) answer_count
+
     FROM users
     WHERE users.id = %s
-    GROUP BY users.id""", (user_id,))
+    GROUP BY users.id""", (user_id, user_id))
 
   user_meta = cur.fetchone()
 

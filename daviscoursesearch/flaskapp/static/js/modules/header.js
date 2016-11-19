@@ -26,7 +26,8 @@ export var studentDriver = function () {
                       containStarBar={true}
                       subject={"ECS"}
                       number={"030"}
-                      id={"384"}
+                      // questionId={"384"}
+
                       isAnswered = {false}
                       canAnswer = {true}
                     />);

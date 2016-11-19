@@ -14,7 +14,7 @@ export function posCreate(top="0px", bottom="0px", left="0px", right="0px") {
   return (
     {position: "relative", top: top, bottom: bottom, left: left, right: right}
   );
-  console.log("ji") 
+  console.log("ji")
 }
 
 var sassVariables;
@@ -578,14 +578,14 @@ export var Response = React.createClass({
     return ({
       subject: null,
       number: null,
-      id: null,
+      questionId: null,
       containStarBar: false,
       isAnswered: false,
       canAnswer: false,
-      placeholder: null, 
+      placeholder: null,
       sendResponse: function (answer) {
         var that = this;
-        addAnswer(answer, this.props.id, (payload) => {
+        addAnswer(answer, this.props.questionId, (payload) => {
         });
       },
     });
@@ -835,7 +835,7 @@ export var PaginatedCourse = React.createClass({
 
       return (<cards.Template key={createReactRootIndex()}
                               {...course}
-                              datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]}, ${course.term_year}`,
+                              datapoints={[`${window.PRETTY_SESSION_BY_MONTH[course.term_month]} ${course.term_year}`,
                                   `${course.units_frmt} units`]}
                               />);
       });
@@ -1004,7 +1004,7 @@ export var QAStream = React.createClass({
     return {
       addedAdvice: [],
       addedQuestions: [],
-      isAnswered: false, 
+      isAnswered: false,
     }
   },
   addAdvice: function (text) {
@@ -1031,7 +1031,7 @@ export var QAStream = React.createClass({
     return ({
       subject: null,
       number: null,
-      title: null, 
+      title: null,
       id: null
     });
   },
@@ -1041,11 +1041,11 @@ export var QAStream = React.createClass({
       that.setState({
         placeholder: relation.placeholder
       })
-    }); 
-  }, 
+    });
+  },
   componentDidMount: function () {
     this.fetchPlaceHolderTextForResponse();
-  }, 
+  },
   render: function () {
     var injectedComponents = this.props.appendedComponent.map((element, index) => {
       return (<div key = {createReactRootIndex()}>{element}</div>);
@@ -1369,12 +1369,8 @@ export var Me = React.createClass({
             <div>{programs}</div>
           </div>
           <div className="column-12">
-            <p className="heavy tab padding-1">INFLUENCE</p>
-            <p className="regular">15k readers</p>
-          </div>
-          <div className="column-12">
             <p className="heavy tab padding-1">CONTRIBUTIONS</p>
-            <p className="regular">18 answers</p>
+            <p className="regular">{ user.answer_count } answers</p>
           </div>
         </div>
         <div className="column-12"><div className="column-12">{ update_transcript }</div></div>

@@ -826,9 +826,10 @@ def user_completed_courses():
     completed_courses = completed_courses_and_urls(session.get('user_id'))
     return json.dumps(completed_courses, cls=utils.SchemaEncoder)
 
+@app.route('/api/user/courses/')
 @app.route('/api/user/courses/<subject>/<number>')
 @auth_required
-def fetch_relation_to_specific_course(subject, number): 
+def fetch_relation_to_specific_course(subject, number):
     completed_courses = completed_courses_and_urls(session.get('user_id'))
     course = list(filter(lambda course: course['subject'] == subject and course['number'] == number, completed_courses))[0]
     course['placeholder'] = determineAttributesForRelation(course['letter_grade'], course['upper_division'], course['subject'], course['number'], course['instructor'])
@@ -836,7 +837,7 @@ def fetch_relation_to_specific_course(subject, number):
 
 def determineAttributesForRelation (grade, division, subject, number, instructor):
     letter = grade[re.search('[a-zA-Z]', grade).start()]
-    course_instructor = instructor + "'s" + " " + subject + " " + number + " class?"
+    course_instructor = '?'
     result = {
       'A': lambda div: ('How did lower divs help you do really well in ' + course_instructor) if div else ('What allowed you to do well in this class ' + course_instructor),
       'B': lambda div: ('What could you have done to push yourself to an A ' + course_instructor) if div else ('Do you have any advice for underclassmen interested in taking ' + course_instructor),
