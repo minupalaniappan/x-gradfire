@@ -4,20 +4,19 @@
 {% set title = 'Settings' %}
 
 {% include 'common/header.html' %}
-
+{% include 'common/errors.html' %}
 <section class = "wrapper-6 padding-10">
+    <form action="{{ request.path }}" method="POST">
         <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true"><h3 class="padding-1 column-12 left">Update Transcript</h3></a>
         <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis to copy transcript</a>
-        <form action="/transcript_upload" method="POST" class="column-12 padding-2">
-            <div>
-                <textarea class="column-12 foundation-form" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
-                    {{- 'Paste transcript here' -}}
-                </textarea>
-                <input class="column-12 load padding-1 margin-1" type="submit" value="UPDATE"/>
-            </div>
-        </form>
+        <div class="column-12 padding-2">
+            <textarea class="column-12 foundation-form" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
+                {{- 'Paste transcript here' -}}
+            </textarea>
+            <input class="column-12 load padding-1 margin-1" type="submit" value="UPDATE"/>
+        </div>
         <h3 class="column-12 padding-1 left">Edit profile</h3>
-        <form action="" method="POST" id="main_form" class = "column-12 padding-2">
+        <div class = "column-12 padding-2">
             {% include 'common/errors.html' %}
             <div>
                 <input class="column-12 foundation-form" type="text" name="name" value="{{ user_meta['name'] }}" />
@@ -31,18 +30,16 @@
             <div>
                 <input class="column-12 load padding-1 margin-1" type="submit" value="UPDATE">
             </div>
-        </form>
+        </div>
         <div class = "column-12 padding-2">
             <h3 class="column-12 padding-1 left">Edit major</h3>
-            <form>
                 <div class = "column-12 paddingNoneHorizontal">
                     <div id = "major_update"></div>
                     <div id = "current_majors"></div>
                     <input class="column-12 load padding-1 margin-1" type="submit" value="UPDATE">
-
                 </div>
-            </form>
         </div>
+    </form>
 </section>
 
 {% include 'common/footer.html' %}

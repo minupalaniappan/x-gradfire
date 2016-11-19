@@ -7,8 +7,11 @@
 <div class = "wrapper-12 padding-10">
 	<section id = "term-list" class = "card-col column-12"></section>
 </div>
+<script type="text/json" id="coursesByTermJson">
+{{ courses_by_term | tojson }}
+</script>
 <script type="text/javascript">
-	window.taught = JSON.parse('{{ courses_by_term | tojson | safe }}');
+	window.taught = JSON.parse(document.getElementById('coursesByTermJson').innerText);
 </script>
 
 {% include 'common/footer.html' %}

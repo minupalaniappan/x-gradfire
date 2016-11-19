@@ -227,8 +227,8 @@ def store_question(subject, number, term_year, term_month, question, user_id):
 
     cur = db_conn.cursor()
     try:
-        cur.execute("""INSERT INTO course_questions AS q (user_id, question, subject, number, term_year, term_month)
-            VALUES (%s, %s, %s, %s, %s, %s)
+        cur.execute("""INSERT INTO course_questions AS q (user_id, question, question_escaped, subject, number, term_year, term_month)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
             RETURNING
             (select row_to_json(t) from (
                 select
@@ -236,9 +236,9 @@ def store_question(subject, number, term_year, term_month, question, user_id):
                 1 votes,
                 true user_voted,
                 true is_owner,
-                '[]'::json answers,
+                '[]'::json  answers,
                 'Just now' timestamp_ago) as t)
-            """, (user_id, html.escape(question.strip()), subject, number, term_year, term_month))
+            """, (user_id, question.strip(), html.escape(question.strip()), subject, number, term_year, term_month))
 
     except psycopg2.IntegrityError as e:
         return {'type': 'api_error', 'message': 'You already asked this question'}

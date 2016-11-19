@@ -504,7 +504,7 @@ export var Question = React.createClass ({
                 <p className="small">{this.props.subject} {this.props.number}</p><span className="dot"></span>
                 <p className="small">{this.props.timestamp_ago}</p><span className="dot"></span>
                 <p className="small">{this.state.answercount} Answers</p><span className="dot"></span>
-                <p className="small">{(this.props.is_owner) ? 'by you' : 'you answered'}</p>
+                <p className="small">{(this.props.is_owner) ? 'by you' : ''}</p>
                 { delQuestionButton }
               </div>
               <div className="column-12 paddingNoneVertical middle">
@@ -918,7 +918,8 @@ export var Advice = React.createClass({
     if (!this.state.isDeleted) {
       advice = (<div className="column-12">
           <div className="column-12 qaheader paddingNoneVertical">
-            <div><p className="small">{this.props.timestamp_ago}</p>{(this.props.is_owner) ? <span className="dot"></span> : null}</div>
+            <div>
+              <p className="small">{this.props.timestamp_ago}</p>{(this.props.is_owner) ? <span className="dot"></span> : null}</div>
             {(this.props.is_owner) ? (<div><p className="small">by you</p><span className="dot"></span></div>) : null}
             <div>{ deleteAdvice }</div>
           </div>

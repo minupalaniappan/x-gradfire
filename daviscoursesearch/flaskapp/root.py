@@ -291,19 +291,32 @@ def preferences_form():
 
 @app.route('/settings', methods=['POST'])
 @auth_required
-def handle_preferences():
+def handle_preferences(errors=[]):
+    context = template_context()
+    if context['user_meta']['role'] == 'student':
+        transcript = request.form['transcript']
+        programs = request.form.getlist('programs')
+        import ipdb; ipdb.set_trace()
+        try:
+            service.user.update_student(session['user_id'], transcript, programs)
+        except InvalidTranscriptError:
+            errors.append("""Invalid transcript.
+                Please make sure the contents of your entire OASIS transcript
+                is copied into the text box.""")
+
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
-    major_ids = [int(v) for k, v in form_stripped.items() if k.startswith('major_')]
-    errors = None
     try:
-        update_user(session.get('user_id'),
-            majors=major_ids,
+        update_user(session['user_id'],
             name=form_stripped.get('name'),
             current_password=form_stripped.get('current_password'),
             new_password=form_stripped.get('new_password'))
     except InvalidPasswordError:
-        errors = ['Incorrect current password.']
-    return render_template('user_settings.html', **template_context(), majors=majors_by_id(), errors=errors)
+        errors.append('Incorrect current password.')
+
+    return render_template('pages/user_settings.html',
+        **template_context(),
+        majors=majors_by_id(),
+        errors=errors)
 
 @app.route('/reset_password', methods=['GET', 'POST'])
 def reset_password_form():

@@ -19,7 +19,6 @@ COLUMN_MAPPINGS = {
   'TOTAL': 'COUNT'
 }
 
-
 def populate_grades(csv_rows):
   cur = db_conn.cursor()
   for row in csv_rows:
