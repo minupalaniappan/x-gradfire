@@ -11,10 +11,11 @@ const Endpoints = {
     adviceForSavedCourses: '/api/user/courses/saved/advice',
     adviceGivenByUser: '/api/user/advice',
     notificationsForUser: '/api/user/notifications',
+    surveyForUser: '/api/user/survey',
     userLogin: '/api/web/login',
     discoverCourses: (discoveryType) => `/api/user/discover/courses/${discoveryType}`,
     instructorNote: (subject, number) => `/api/course/${subject}/${number}/note`,
-    programsForUniversity: '/api/programs', 
+    programsForUniversity: '/api/programs',
     grades: (subject, number) => `/api/course/${subject}/${number}/grades`,
     relationToCourse: (subject, number) => `/api/user/courses/${subject}/${number}`
 }
@@ -230,6 +231,10 @@ class ApiUser {
 
     fetchRelationToCourse(subject, number, callback) {
         fetchWithParams(Endpoints.relationToCourse(subject, number), {}, callback)
+    }
+
+    surveyPrompt(callback) {
+        fetchWithParams(Endpoints.surveyForUser, {}, callback);
     }
 }
 

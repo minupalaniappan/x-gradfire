@@ -268,13 +268,18 @@ def get_all_users():
   return [user_meta_by_id(uid) for uid in student_ids]
 
 def set_student_programs(user_id, program_ids):
+  cur = db_conn.cursor()
   cur.execute("""UPDATE students_programs SET expired = true
-    WHERE user_id = %s AND program_id != ANY(%s)""", (user_id, program_ids))
+    WHERE user_id = %s""", (user_id,))
 
   for pid in program_ids:
     print(pid)
-    cur.execute("INSERT INTO students_programs (user_id, program_id) VALUES (%s, %s)",
-      (user_id, pid))
+    try:
+      cur.execute("INSERT INTO students_programs (user_id, program_id) VALUES (%s, %s)",
+        (user_id, pid))
+    except psycopg2.IntegrityError as e:
+      cur.execute("""UPDATE students_programs SET expired = false
+        WHERE user_id = %s and program_id = %s""", (user_id, pid))
 
 def _add_programs_to_student_meta(student_meta):
   """
@@ -320,7 +325,7 @@ def student_meta_by_user_id(user_id):
     array_agg(programs.variant) FILTER (WHERE programs.variant IS NOT NULL),
     ARRAY[]::text[]) program_variants
   FROM students
-  LEFT JOIN students_programs sp ON sp.user_id = students.user_id
+  LEFT JOIN students_programs sp ON sp.user_id = students.user_id AND NOT sp.expired
   LEFT JOIN programs ON programs.id = sp.program_id
   WHERE students.user_id = %s
   GROUP BY students.user_id""", (user_id,))

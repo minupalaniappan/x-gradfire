@@ -55,12 +55,6 @@ const ProgramSelect = React.createClass({
   getInitialState: function() {
     return {programs: []}
   },
-  fetchCurrentPrograms: function () {
-    var that = this;
-    this.props.user.programs.forEach((major) => {
-      that.addProgram(major); 
-    })
-  }, 
   addProgram: function(program) {
     if(this.state.programs.map(p => p['id']).indexOf(program['id']) != -1) {
       return;
@@ -73,10 +67,9 @@ const ProgramSelect = React.createClass({
   },
   componentDidMount: function () {
     if (this.props.user)
-      this.fetchCurrentPrograms();
-  }, 
+      this.setState({programs: this.props.user.programs})
+  },
   render: function() {
-
     const programComponents = this.state.programs.map((program) => {
       return <Program key={program['id']}
                       onRemove={this.removeProgram.bind(this, program['id'])}

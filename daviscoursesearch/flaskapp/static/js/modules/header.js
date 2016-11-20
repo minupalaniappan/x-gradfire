@@ -22,19 +22,32 @@ export var studentDriver = function () {
     <common.Me />
   )
 
-  var responseBar = (<common.Response
-                      containStarBar={true}
-                      subject={"ECS"}
-                      number={"030"}
-                      // questionId={"384"}
-
-                      isAnswered = {false}
-                      canAnswer = {true}
-                    />);
+  User.surveyPrompt((survey) => {
+    console.log(survey)
+    var responseBar = (<common.Response
+                        containStarBar={true}
+                        subject={survey['subject']}
+                        number={ survey['number']}
+                        placeholder={survey['prompt']}
+                        sendResponse={function(advice) {
+                          Advice.addAdvice(advice,
+                            survey['subject'],
+                            survey['number'],
+                            survey['title'], function(posted) {
+                              window.location = survey['course_url'];
+                            });
+                        }}
+                        readerCount={survey['reader_count']}
+                        instructorCount={survey['instructor_count']}
+                        studentCount={survey['student_count']}
+                        isAnswered = {false}
+                        canAnswer = {true}
+                      />);
+      ReactDOM.render(responseBar, document.getElementById('promptBar'));
+    });
 
   ReactDOM.render(profileContent, document.getElementById('dataCompleted'));
   ReactDOM.render(profileMe, document.getElementById('profileProvider'));
-  ReactDOM.render(responseBar, document.getElementById('promptBar'));
 }
 
 

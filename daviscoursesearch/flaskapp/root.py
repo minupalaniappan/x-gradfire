@@ -296,7 +296,6 @@ def handle_preferences(errors=[]):
     if context['user_meta']['role'] == 'student':
         transcript = request.form['transcript']
         programs = request.form.getlist('programs')
-        import ipdb; ipdb.set_trace()
         try:
             service.user.update_student(session['user_id'], transcript, programs)
         except InvalidTranscriptError:
@@ -827,6 +826,11 @@ def user_saved_courses():
                 questions))
 
     return json.dumps(saved_courses, cls=utils.SchemaEncoder)
+
+@app.route('/api/user/survey')
+@auth_required
+def user_survey():
+    return json.dumps(service.api.user.survey(session['user_id']), cls=utils.SchemaEncoder)
 
 @app.route('/api/user/courses/saved/advice')
 @auth_required

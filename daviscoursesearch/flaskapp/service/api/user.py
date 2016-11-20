@@ -1,13 +1,14 @@
 from ...utils.db_utils import conn
 from ...utils.course_utils import course_query, add_average_grade_to_course_query, add_enrollment_aggregates
 from ...utils import student_utils as student
+from ... import utils
 from ...utils import SchemaEncoder, redis_lru
 from ...models.models import CourseQuery, FilterConditions
 from ....common import constants
 from itertools import chain
 import random
 import json
-
+import psycopg2
 VALID_UPDATE_FIELDS = ['transcript_needs_update']
 def update(user_id, fields):
     """
@@ -140,3 +141,38 @@ def discover_courses(user_id, discover_type, page=1):
     # end_idx = page*COURSES_PER_PAGE
 
     # return discoveries[start_idx:end_idx]
+
+def survey(user_id):
+    q = """
+    select subject, number, title, term_year, term_month, sum(max_enrollment)
+    from students_completed_courses
+    join courses on courses.id = students_completed_courses.course_id
+    WHERE NOT EXISTS
+        (SELECT 1 FROM course_advice a
+            WHERE a.subject = courses.subject
+            and a.number = courses.number
+            and a.user_id = %s)
+        AND subject != 'PHE'
+        AND NOT substring(number, 0, 4)::integer <@ int4range(190,200)
+        AND NOT substring(number, 0, 4)::integer <@ int4range(90,100)
+    group by subject, number, title, term_year, term_month
+    ORDER BY term_year desc, term_month desc
+    limit 5;
+    """
+    cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+    cur.execute(q, (user_id,))
+
+    survey_candidates = [{'type': 'advice',
+             'subject': r['subject'],
+             'number': r['number'],
+             'title': r['title'],
+             'course_url': utils.course.url_for_section(r),
+             'prompt': "What advice do you have for {} {} students?".format(r['subject'], r['number'])}
+        for r in cur.fetchall()]
+    if survey_candidates:
+        candidate = _reservoir_sample(survey_candidates, 1)[0]
+        candidate['reader_count'] = utils.course.max_annual_enrollment(candidate['subject'],
+            candidate['number']) * 4
+        return candidate
+    else:
+        return None

@@ -582,6 +582,7 @@ export var Response = React.createClass({
       containStarBar: false,
       isAnswered: false,
       canAnswer: false,
+      readerCount: '1.2K',
       placeholder: null,
       sendResponse: function (answer) {
         var that = this;
@@ -618,7 +619,7 @@ export var Response = React.createClass({
         focus: true
     });
   },
-  enterToSubmit: function (e) {
+  submitResponse: function (e) {
     if (/\S/.test(this.state.response)) {
       this.props.sendResponse(this.state.response);
       return;
@@ -641,7 +642,7 @@ export var Response = React.createClass({
       breakdown = this.fetchStatisticsBreakdown();
     return (
       <div className = "column-12 inline paddingNoneHorizontal">
-        <p className = "inline reader-stat">1.2K readers are waiting</p>
+        <p className = "inline reader-stat">{this.props.readerCount} readers are waiting</p>
         { breakdown }
       </div>
     );
@@ -672,7 +673,7 @@ export var Response = React.createClass({
     else
       course = this.props.subject + " " + this.props.number;
     if (!this.props.isAnswered && this.props.canAnswer) {
-      rightElement = (<button onClick={(window.USER_META) ? this.enterToSubmit : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>)
+      rightElement = (<button onClick={(window.USER_META) ? this.submitResponse : initGoogle} className={"inline middle loadAlternate segmented max-width-3 right float-right"} style = {posCreate("8px")}>SUBMIT</button>)
     } else if (!this.props.canAnswer) {
       rightElement = (<div className = "inline middle loadAlternate segmented max-width-3 right float-right"><i className="fa fa-lock" aria-hidden="true"></i></div>);
     } else {
@@ -1360,7 +1361,13 @@ export var Me = React.createClass({
     var programs = user.programs.map((major, index) => {
       return (<p key = {createReactRootIndex()} className="regular">{major.name}</p>);
     });
-    var update_transcript = (!user.transcript_needs_update) ? (<div className="column-12 load center"><p className="tab heavy" style = {{color: "white"}}>UPDATE YOUR TRANSCRIPT</p></div>) : (null);
+    if(!programs.length) {
+      programs = (<a href="/settings"><p className="regular">Edit major</p></a>);
+    }
+    var update_transcript;
+    if(user.transcript_needs_update) {
+      update_transcript = (<a href="/settings"><div className="column-12 load center"><p className="tab heavy" style = {{color: "white"}}>UPDATE YOUR TRANSCRIPT</p></div></a>);
+    }
     return (
       <div>
         <p className="large column-12">{user.name}</p>

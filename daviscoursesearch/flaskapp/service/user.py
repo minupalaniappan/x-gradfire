@@ -28,5 +28,5 @@ def transcript_is_outdated(user_id):
 from ..utils import student_utils as student
 
 def update_student(user_id, transcript, programs):
-    student.handle_transcript(user_id, transcript)
     student.set_student_programs(user_id, programs)
+    student.handle_transcript(user_id, transcript)

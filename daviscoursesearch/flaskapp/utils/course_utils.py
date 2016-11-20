@@ -796,3 +796,20 @@ def coursesStartingWithNumber(subject, numberPrefix):
     (numberPrefix, numberPrefix, subject, numberPrefix + '%', numberPrefix, numberPrefix, numberPrefix))
 
   return [(subject, row[0]) for row in cur.fetchall()]
+
+def max_annual_enrollment(subject, number):
+  cur = db_conn.cursor()
+  q = """select term_year, sum(max_enrollment) from courses
+    where subject = %s
+    and number = %s
+    and max_enrollment is not null
+    group by term_year
+    order by sum desc limit 1;
+    """
+  cur.execute(q, (subject, number))
+
+  enrollment =  cur.fetchone()
+  if enrollment:
+    return enrollment[1]
+  else:
+    return None
