@@ -147,7 +147,9 @@ def survey(user_id):
     select subject, number, title, term_year, term_month, sum(max_enrollment)
     from students_completed_courses
     join courses on courses.id = students_completed_courses.course_id
-    WHERE NOT EXISTS
+    WHERE
+    students_completed_courses.student_id = %s
+    AND NOT EXISTS
         (SELECT 1 FROM course_advice a
             WHERE a.subject = courses.subject
             and a.number = courses.number
@@ -160,7 +162,7 @@ def survey(user_id):
     limit 5;
     """
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-    cur.execute(q, (user_id,))
+    cur.execute(q, (user_id, user_id))
 
     survey_candidates = [{'type': 'advice',
              'subject': r['subject'],
@@ -172,7 +174,10 @@ def survey(user_id):
     if survey_candidates:
         candidate = _reservoir_sample(survey_candidates, 1)[0]
         candidate['reader_count'] = utils.course.max_annual_enrollment(candidate['subject'],
-            candidate['number']) * 4
+            candidate['number'])
+        if candidate['reader_count']:
+            candidate['reader_count'] = candidate['reader_count'] * 4
+
         return candidate
     else:
         return None
