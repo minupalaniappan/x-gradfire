@@ -153,8 +153,8 @@ def survey(user_id):
             and a.number = courses.number
             and a.user_id = %s)
         AND subject != 'PHE'
-        AND NOT substring(number, 0, 4)::integer <@ int4range(190,200)
-        AND NOT substring(number, 0, 4)::integer <@ int4range(90,100)
+        AND NOT substring(number FROM '^[0-9]+')::integer <@ int4range(190,200)
+        AND NOT substring(number FROM '^[0-9]+')::integer <@ int4range(90,100)
     group by subject, number, title, term_year, term_month
     ORDER BY term_year desc, term_month desc
     limit 5;
