@@ -7,10 +7,14 @@ import * as update from 'update'
 
 
 export var renderAutoComplete = function () {
-  if (document.getElementById('autocompleteSearch'))
-  ReactDOM.render(<common.AutocompleteSearch key={common.createReactRootIndex()} />, document.getElementById('autocompleteSearch'));
-}
+  if (document.getElementById('autocompleteSearch')) {
+  const query = common.getUrlParameters()['q'];
+  ReactDOM.render(<common.AutocompleteSearch
+    key={common.createReactRootIndex()}
+    query={query} />, document.getElementById('autocompleteSearch'));
+  }
 
+}
 export var studentDriver = function () {
   var profileContent = (<common.CourseStream
                     column_size = {12}

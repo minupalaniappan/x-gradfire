@@ -45,13 +45,20 @@ function googleApiInit() {
   var signinButtons = Array.prototype.slice.call(document.getElementsByClassName('customGoogleSignin'));
   gapi.load('auth2', function() {
     window.gapi_auth2 = gapi.auth2.init(params)
+    gapi.signin2.render('g-signin2', {
+          'scope': 'profile email',
+          'theme': 'dark',
+          'onsuccess': window.GAuth.onSignIn,
+          'onfailure': console.log.bind(null, 'fail')
+        });
+
     window.gapi_auth2.then(function() {
       for(var i = 0; i < signinButtons.length; i++) {
         window.gapi_auth2.attachClickHandler(signinButtons[i],
           {},
           window.GAuth.onSignIn,
           console.log.bind(null, 'fail'));
-      
+
       }
     });
   });

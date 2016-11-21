@@ -288,7 +288,7 @@ export var SaveCourse = React.createClass({
 export var AutocompleteSearch = React.createClass({
   getInitialState: function () {
     return ({
-      query: '',
+      query: this.props.query,
       results: [],
       loading: false,
     });
@@ -296,7 +296,6 @@ export var AutocompleteSearch = React.createClass({
   render: function () {
     var queryInputContainer  = (
         <div className="foundation-form" id="query_input_container">
-          <input className="hidden" type="submit" value=""/>
           <Autocomplete
             inputProps={{name: "q", id: "query_input_large", className: "", placeholder: "Search classes and professors"}}
             ref="autocomplete"

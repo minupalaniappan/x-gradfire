@@ -13,7 +13,7 @@ export var InfiniteList = React.createClass({
             elements: [],
             isInfiniteLoading: true,
             page: 0,
-            isAtEnd: false, 
+            isAtEnd: false,
         }
     },
 
@@ -21,16 +21,16 @@ export var InfiniteList = React.createClass({
         this.setState({
             isInfiniteLoading: true,
             page: page
-        });
-        const that = this;
-        this.props.fetchComponentsWithCallback(page, function(elements) {
-            var endState = {isInfiniteLoading: false}
-            if(elements.length == 0) {
-                endState['isAtEnd'] = true;
-            } else {
-                endState['elements'] = that.state.elements.concat(elements)
-            }
-            that.setState(endState);
+        }, function(that = this) {
+            that.props.fetchComponentsWithCallback(page, function(elements) {
+                var endState = {isInfiniteLoading: false}
+                if(elements.length == 0) {
+                    endState['isAtEnd'] = true;
+                } else {
+                    endState['elements'] = that.state.elements.concat(elements)
+                }
+                that.setState(endState);
+            });
         });
     },
 
