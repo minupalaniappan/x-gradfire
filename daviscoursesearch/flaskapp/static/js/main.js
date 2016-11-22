@@ -1,4 +1,6 @@
 import * as common from 'common'
+import * as chartutils from 'modules/chartutils'
+import * as tooltip from 'modules/tooltip'
 import * as graph from 'graph'
 import * as profnote from 'profnote'
 import * as infiniteload from 'infiniteload'

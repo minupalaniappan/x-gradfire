@@ -1,449 +1,437 @@
 import * as common from 'common'
 import * as update from 'update'
+import {UtilFuncs} from 'chartutils';
+import * as tooltip from 'tooltip'
 
+export var StackedBarChart = React.createClass({
+  propTypes: {
+    points: React.PropTypes.arrayOf(React.PropTypes.shape({
+      x: React.PropTypes.number.isRequired,
+      y: React.PropTypes.array.isRequired,
+      label: React.PropTypes.string
+    })),
+    interval: React.PropTypes.string,
+    height: React.PropTypes.number,
+    width: React.PropTypes.number,
+    placement: React.PropTypes.string,
+    label: React.PropTypes.string,
+    markers: React.PropTypes.arrayOf(React.PropTypes.shape({
+      x: React.PropTypes.number.isRequired,
+      label: React.PropTypes.string
+    })),
+    tooltip: React.PropTypes.func,
+    barClasses: React.PropTypes.array
+  },
 
-export var DetermineGlobals = function () {
-	Chart.defaults.global.defaultFontColor = "#333";
-	Chart.defaults.global.defaultFontFamily = "'Work Sans', sans-serif";
+  mixins: [
+    tooltip.tooltipfunc(function () {
+      let chart = this;
 
-	Chart.plugins.register({
-	  afterDraw: function (chart, easingDecimal) {
-	    var yScale = chart.scales['y-axis-0'];
-	    var helpers = Chart.helpers;
-	    var chartArea = chart.chartArea;
+      return {
+        html: true,
+        placement: this.props.placement,
+        selector: '.tip',
+        viewport: this.props.viewport,
 
-	    // draw labels - all we do is turn on display and call scale.draw
-	    yScale.options.display = true;
-	    yScale.draw.apply(yScale, [chartArea]);
-	    yScale.options.display = false;
+        // This callback is fired when the user hovers over the
+        // barchart / triggers tooltip rendering. This is better
+        // than using data-title, which renders up-front for each
+        // StackedBarChart (slow).
+        title: function (instance) {
+          // `this` is the targeted element
+          let pointIdx = this.getAttribute('data-point-index');
+          let tooltipFunc = chart.props.tooltip || chart.renderTooltip;
 
-	    // draw the grid lines - simplified version of library code
-	    yScale.ctx.save();
-	    yScale.ctx.globalCompositeOperation = 'destination-over';
-	    helpers.each(yScale.ticks, function (label, index) {
-	      if (label === undefined || label === null) {
-	        return;
-	      }
+          if (pointIdx)
+            return tooltipFunc(
+              chart.props.points[pointIdx],
+              pointIdx,
+              chart,
+          );
+          else
+            return this.getAttribute('data-title');
+        }
+      };
+    })
+  ],
 
-	      var yLineValue = this.getPixelForTick(index);
-	      yLineValue += helpers.aliasPixel(this.ctx.lineWidth);
+  statics: {
+    getInterval(points) {
+      return points.length > 1 ? points[1].x - points[0].x : null;
+    }
+  },
 
-	      this.ctx.lineWidth = this.options.gridLines.lineWidth;
-	      this.ctx.strokeStyle = '#F5F5F5';
+  getDefaultProps() {
+    return {
+      className: '',
+      height: null,
+      label: 'students',
+      placement: 'bottom',
+      points: [],
+      markers: [],
+      width: null,
+      barClasses: ['chart-bar'],
+      tooltip: this.renderTooltip,
+    };
+  },
 
-	      this.ctx.beginPath();
-	      this.ctx.moveTo(chartArea.left+40, yLineValue);
-	      this.ctx.lineTo(chartArea.right, yLineValue);
-	      this.ctx.stroke();
+  getInitialState() {
+    return {
+      interval: StackedBarChart.getInterval(this.props.points)
+    };
+  },
 
-	    }, yScale);
-	    yScale.ctx.restore();
+  componentWillReceiveProps(nextProps) {
+    if (nextProps.points) {
+      this.setState({
+        interval: StackedBarChart.getInterval(nextProps.points)
+      });
+    }
+  },
 
-	    yScale.ctx.save();
-	    yScale.ctx.fillStyle = 'rgba(0,0,0,0)';
-	    yScale.ctx.globalCompositeOperation = 'destination-over';
-	    yScale.ctx.fillRect(0, yScale.bottom, chartArea.right, chartArea.bottom);
-	    yScale.ctx.restore();
-	  },
-	});
-}
+  shouldComponentUpdate(nextProps, nextState) {
+    return !UtilFuncs.valueIsEqual(this.props, nextProps, true);
+  },
 
-export var GradeDistributionBody = React.createClass({
-	getInitialState: function () {
-		return ({
-			instructor: this.props.instructors[0],
-			term: this.termFinder()
-		});
-	},
-	termFinder: function () {
-		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0];
-		term = term['term_month'] +"," + term['term_year'];
-		return (term);
-	},
-	buildInstructors: function () {
-		var instructors = this.props.instructors;
-		var options = [];
+  floatFormat(number, places) {
+    let multi = Math.pow(10, places);
+    return parseInt(number * multi, 10) / multi;
+  },
 
-		instructors.forEach(instructor => {
-			options.push(<option className = {"dropdown-font-blank"} key={common.createReactRootIndex()} value = {instructor}>{instructor}</option>);
-		});
+  timeLabelAsHour(point) {
+    let timeMoment = moment(point.x * 1000);
+    let nextMoment = timeMoment.clone().add(59, 'minute');
 
-		return (options);
-	},
-	buildTerms: function () {
-		var terms = update.fetchTerms(window.COURSE['grades'], this.state.instructor);
-		var options = [];
+    return (
+      '<span>' +
+        timeMoment.format('LL') + '<br />' +
+        timeMoment.format('LT') + '  &#8594; ' + nextMoment.format('LT') +
+      '</span>'
+    );
+  },
 
-		terms.forEach(term => {
-			options.push(<option key={common.createReactRootIndex()}
-								 className = {"dropdown-font-blank"}
-								 value = {term['term_month'] + "," + term['term_year']}>
-								 {term['pretty_term_month'] + " " + term['term_year']}
-						</option>);
-		});
+  timeLabelAsDay(point) {
+    let timeMoment = moment(point.x * 1000);
 
-		return (options);
-	},
-	buildChart: function () {
-		var term = this.state.term.split(",")[0];
-		var year = this.state.term.split(",")[1];
-		var chartObject = update.findGradeDistributionData(window.COURSE['grades'],
-						 								   this.state.instructor,
-						 								   term,
-						 								   year);
+    return (
+      '<span>' +
+        timeMoment.format('LL') +
+      '</span>'
+    );
+  },
 
-		return (<GradeChart data={chartObject} />);
-	},
-	changeInstructor: function (event) {
-		var newTerm = update.fetchTerms(window.COURSE['grades'], event.target.value)[0];
-		var termVal = newTerm['term_month'] + "," + newTerm['term_year'];
-		this.setState({
-			instructor: event.target.value,
-			term: termVal
-		});
-	},
-	changeTerm: function (event) {
-		this.setState({
-			term: event.target.value
-		});
-	},
-	render: function () {
-		var instructors = this.buildInstructors();
-		var terms = this.buildTerms();
-		var chart = this.buildChart();
+  timeLabelAsRange(interval, point) {
+    let timeMoment = moment(point.x * 1000);
+    let nextMoment = timeMoment.clone().add(interval - 1, 'second');
 
-		return (
-			<div>
-				<div className = "width-5 inline padding-combo-1-2 border-top">
-					<p className={"tab heavy"}>INSTRUCTOR</p>
-                </div>
-                <div className = "width-5 inline padding-combo-1-2 border-top">
-					<p className={"tab heavy"}>TERM</p>
-                </div>
-				<div className = "width-5 inline paddingNoneHorizontal center padding-1">
-					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
-	                		onChange={this.changeInstructor}
-	                		value = {this.state.instructor}
-	                		style = {{paddingLeft: "20px"}}
-	                		>
-	                	{ instructors }
-	                </select>
-                </div>
-                <div className = "width-5 inline paddingNoneHorizontal center padding-1">
-					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
-	                		onChange={this.changeTerm}
-	                		value = {this.state.term}
-	                		style = {{paddingLeft: "20px"}}
-	                		>
-	                	{ terms }
-	                </select>
-                </div>
-	            <div className="column-12 card-col graphbox">
-	            	{ chart }
-	            </div>
-            </div>
-		)
-	}
+    return (
+      '<span>' +
+        // e.g. Aug 23rd, 12:50 pm
+        timeMoment.format('MMM Do, h:mm a') +
+        ' &#8594 ' + nextMoment.format('MMM Do, h:mm a') +
+      '</span>'
+    );
+  },
+
+  timeLabelAsFull(point) {
+    let timeMoment = moment(point.x * 1000);
+    return timeMoment.format('lll');
+  },
+
+  getTimeLabel(point) {
+    switch (this.state.interval) {
+      case 3600:
+        return this.timeLabelAsHour(point);
+      case 86400:
+        return this.timeLabelAsDay(point);
+      case null:
+        return this.timeLabelAsFull(point);
+      default:
+        return this.timeLabelAsRange(this.state.interval, point);
+    }
+  },
+
+  maxPointValue() {
+    let maxval = 10;
+    this.props.points.forEach((point) => {
+      let totalY = 0;
+      point.y.forEach((y) => {
+        totalY += y;
+      });
+      if (totalY > maxval) {
+        maxval = totalY;
+      }
+    });
+    return maxval;
+  },
+
+  renderMarker(marker) {
+    let timeLabel = moment(marker.x * 1000).format('lll');
+    let title = (
+      '<div style="width:130px">' +
+        marker.label + '<br/>' +
+        timeLabel +
+      '</div>'
+    );
+    let className = 'chart-marker tip ' + (marker.className || '');
+
+    // example key: m-last-seen-22811123, m-first-seen-228191
+    let key = ['m', marker.className, marker.x].join('-');
+
+    return (
+      <a key={key} className={className} data-title={title}>
+        <span>{marker.label}</span>
+      </a>
+    );
+  },
+
+  renderTooltip(point, pointIdx) {
+    let timeLabel = this.getTimeLabel(point);
+    let totalY = 0;
+    for (let i = 0; i < point.y.length; i++) {
+      totalY += point.y[i];
+    }
+    let title = (
+      '<div style="width:130px">' +
+        `<div class="time-label">${timeLabel}</div>` +
+        `<div class="value-label">${UtilFuncs.intcomma(totalY)} ${this.props.label}</div>` +
+      '</div>'
+    );
+    if (point.label) {
+      title += '<div>(' + point.label + ')</div>';
+    }
+    return title;
+  },
+
+  renderChartColumn(pointIdx, maxval, pointWidth) {
+    let point = this.props.points[pointIdx];
+    let totalY = 0;
+    for (let i = 0; i < point.y.length; i++) {
+      totalY += point.y[i];
+    }
+    let totalPct = totalY / maxval;
+    let prevPct = 0;
+    let pts = point.y.map((y, i) => {
+        let pct = totalY && this.floatFormat((y / totalY) * totalPct * 99, 2);
+        let pt = (
+          <span key={i} className={this.props.barClasses[i]}
+                style={{height: pct + '%', bottom: prevPct + '%'}}>{y}</span>
+        );
+        prevPct += pct;
+        return pt;
+     });
+    return (
+      <a key={point.x}
+         className="chart-column tip"
+         data-point-index={pointIdx}
+         style={{width: pointWidth}}
+       >
+       {pts}
+      </a>
+    );
+  },
+
+  renderChart() {
+    let points = this.props.points;
+    let pointWidth = this.floatFormat(100.0 / points.length, 2) + '%';
+
+    let maxval = this.maxPointValue();
+
+    let markers = this.props.markers.slice();
+
+    let children = [];
+    points.forEach((point, pointIdx) => {
+      while(markers.length && markers[0].x <= point.x) {
+        children.push(this.renderMarker(markers.shift()));
+      }
+
+      children.push(this.renderChartColumn(pointIdx, maxval, pointWidth));
+    });
+
+    // in bizarre case where markers never got rendered, render them last
+    // NOTE: should this ever happen?
+    markers.forEach((marker) => {
+      children.push(this.renderMarker(marker));
+    });
+
+    return children;
+  },
+
+  render() {
+    let figureClass = [this.props.className, 'barchart'].join(' ');
+    let maxval = this.maxPointValue();
+
+    return (
+      <figure className={figureClass} height={this.props.height} width={this.props.width}>
+        <span className="max-y">{maxval}</span>
+        <span className="min-y">0</span>
+        <span>{this.renderChart()}</span>
+      </figure>
+    );
+  }
 });
 
-export var BarChartAggregate = React.createClass({
-	getDefaultProps: function () {
-		return ({
-			labels: [],
-			counts: []
-		})
-	},
-	updateCanvas: function () {
-        const ctx = this.refs.canvas.getContext('2d');
-				DetermineGlobals();
-        this.loadGraph(ctx);
-    },
-    fetchPercentage: function (arr) {
-    	var that = this;
-    	arr = arr.map((elem, index)=> {
-    		return ((elem*100)/(that.props.counts.reduce(function(a, b) { return a + b; }, 0)))
-    	});
-    	return (arr);
-    },
-	loadGraph: function (ctxRef) {
-		var grades = {counts: this.props.counts, distributions: this.fetchPercentage(this.props.counts), letters: this.props.labels}
-		var data = {
-		    labels: this.props.labels,
-		    datasets: [{
-		        backgroundColor: "#B5EDFF",
-		        borderColor: "#2ECBFF",
-		        borderWidth: 1,
-		        data: this.fetchPercentage(this.props.counts)
-		    }],
-		};
-		var myBarChart = new Chart(ctxRef, {
-	        type: 'bar',
-	        data: data,
-	        options: {
-						layout: {
-							padding: {
-								top: 20,
-								left: -10
-							}
-						},
-						showLines: true,
-		        legend: {
-		          display: false
-		        },
-		        animation: false,
-		        scales: {
-							yAxes: [{
-			          id: 'y-axis-0',
-			          display: false,
-			          gridLines: {
-			            display: false,
-			            lineWidth: 2,
-			            color: "rgba(0, 0, 0, 0)"
-			          },
-			          ticks: {
-			            mirror:true,
-			            fontColor: "#333",
-			            callback: function(value, index, ticks) {
-			              return (value);
-			            },
-			          },
-			          afterBuildTicks: function(chart) {
+export var BarChart = React.createClass({
+  propTypes: {
+    points: React.PropTypes.arrayOf(React.PropTypes.shape({
+      x: React.PropTypes.number.isRequired,
+      y: React.PropTypes.number.isRequired,
+      label: React.PropTypes.string
+    })),
+    interval: React.PropTypes.string,
+    height: React.PropTypes.number,
+    width: React.PropTypes.number,
+    placement: React.PropTypes.string,
+    label: React.PropTypes.string,
+    markers: React.PropTypes.arrayOf(React.PropTypes.shape({
+      x: React.PropTypes.number.isRequired,
+      label: React.PropTypes.string
+    }))
+  },
 
-			          }
-			        }],
-							xAxes: [{
-			          id: 'x-axis-0',
-			          gridLines: {
-			            display: false,
-									color: "#F5F5F5"
-			          },
-			          ticks: {
-			          }
-			        }]
-		        },
-		        tooltips : {
-		          callbacks: {
-		             title: function(tooltipItems, data) {
-		              return(grades['counts'][tooltipItems[0]['index']] + " students");
-		            },
-		             label: function(tooltipItems, data) {
-		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
-		              }
-		            }
-		          }
-		        }
-	    });
-    },
-    componentDidMount: function () {
-	    this.updateCanvas();
-    },
-	render: function () {
-		return (
-			<div><canvas ref = "canvas" style = {{height: 200, width: '80%'}}/></div>
-		)
-	}
-});
+  getDefaultProps() {
+    return {
+      points: [],
+    };
+  },
 
-export var GradeChart = React.createClass({
-	componentDidMount: function () {
-	    this.updateCanvas();
-    },
-    componentDidUpdate: function () {
-    	if (window.COURSE['gradechart'])
-    		window.COURSE['gradechart'].destroy();
 
-    	this.updateCanvas();
-    },
-    updateCanvas: function () {
-        const ctx = this.refs.canvas.getContext('2d');
-				DetermineGlobals();
-        this.loadGraph(ctx);
-    },
-    loadGraph: function (ctxRef) {
-
-    	var grades = this.props.data;
-    	var indexOfAverageGrade = grades['letters'].indexOf(grades['avg_letter_grade']);
-
-    	backgroundColorArray = [];
-	    hoverBackgroundColorArray = [];
-	    borderColorArray = [];
-	    borderColorHoverArray = [];
-
-	    for (var i = 0; i < grades['letters'].length; i++) {
-		    if(i == indexOfAverageGrade) {
-		      backgroundColorArray.push("#FFCFCF");
-		      borderColorArray.push("#FF3838");
-		    } else {
-		      backgroundColorArray.push("#B5EDFF");
-		      borderColorArray.push("#2ECBFF");
-		    }
-		}
-
-		var data = {
-		    labels: grades['letters'],
-		    datasets: [{
-		        label: "Grade Distributions for " + grades['instructor'],
-		        backgroundColor: backgroundColorArray,
-		        borderColor: borderColorArray,
-		        borderWidth: 1,
-		        hoverBackgroundColor: hoverBackgroundColorArray,
-		        hoverBorderColor: borderColorHoverArray,
-		        data: grades['distributions']
-		    }],
-		};
-		var myBarChart = new Chart(ctxRef, {
-	        type: 'bar',
-	        data: data,
-	        options: {
-						layout: {
-							padding: {
-								top: 20,
-								left: -10
-							}
-						},
-						showLines: true,
-		        legend: {
-		          display: false
-		        },
-		        animation: false,
-		        scales: {
-							yAxes: [{
-			          id: 'y-axis-0',
-			          display: false,
-			          gridLines: {
-			            display: false,
-			            lineWidth: 2,
-			            color: "rgba(0, 0, 0, 0)"
-			          },
-			          ticks: {
-			            mirror:true,
-			            fontColor: "#333",
-			            callback: function(value, index, ticks) {
-			              return (value);
-			            },
-			          },
-			          afterBuildTicks: function(chart) {
-
-			          }
-			        }],
-							xAxes: [{
-			          id: 'x-axis-0',
-			          gridLines: {
-			            display: false,
-									color: "#F5F5F5",
-			          },
-			          ticks: {
-			          }
-			        }]
-		        },
-		        tooltips : {
-		          callbacks: {
-		             title: function(tooltipItems, data) {
-		              return(grades['counts'][tooltipItems[0]['index']] + " students");
-		            },
-		             label: function(tooltipItems, data) {
-		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
-		              }
-		            }
-		          }
-		        }
-	    });
-
-	    window.COURSE['gradechart'] = myBarChart;
-
-    },
- 	render: function () {
-		return (
-			<div><canvas ref = "canvas" style = {{height: 300, width: '80%'}}/></div>
-		)
-	}
-});
-
-export var LineChart = React.createClass({
-	getDefaultProps: function () {
-		return ({
-			labels: [],
-			data: []
-		})
-	},
-	componentDidMount: function () {
-	    this.updateCanvas();
-    },
-    updateCanvas: function () {
-        const ctx = this.refs.canvas.getContext('2d');
-        ctx.canvas.width = 100;
-				ctx.canvas.height = 30;
-				DetermineGlobals();
-        this.loadGraph(ctx);
-    },
-    loadGraph: function (ctxRef) {
-
-    	var data = {
-		    labels: this.props.labels,
-		    datasets: [{
-		        borderWidth: 1,
-		        borderColor: "#59ABE3",
-		        backgroundColor: "#FFFFFF",
-		        data: this.props.counts,
-		        lineTension: 0
-		    }],
-		};
-
-		var options = {
-			animation: false,
-			elements: {
-				point: {
-					radius: 0,
-					borderWidth: 0
-				}
-			},
-			legend: {
-				display: false
-			},
-			tooltips: {
-				enabled: false
-			},
-			scales: {
-				gridLines: {
-					display: false
-				},
-				xAxes: [{
-	                display: false
-	            }],
-	            yAxes: [{
-	                display: false
-	            }]
-			}
-		};
-
-		var myLineChart = new Chart(ctxRef, {
-			type: 'line',
-			data: data,
-			options: options
-		});
-
-	},
-	render: function () {
-		return (
-			<div style = {{height: '30px', width: '100px'}}><canvas width = "30" height = "100" ref = "canvas" style = {{height: '30px', width: '100px'}}/></div>
-		)
-	}
-
+  render() {
+    let points = this.props.points.map((point) => {
+      return {x: point.x, y: [point.y]};
+    });
+    let props = Object.assign({}, this.props, {points: points});
+    return <StackedBarChart {...props} />;
+  }
 });
 
 export var GraphWarning = React.createClass({
-	propTypes: {
-		url: React.PropTypes.string,
-		message: React.PropTypes.string,
-		imageUrl: React.PropTypes.string
-	},
+	getDefaultProps: function () {
+		return ({
+			imageUrl: null,
+			message: null,
+			url: null
+		})
+	}, 
 	render: function () {
-		let image = null;
-		if(this.props.imageUrl) {
-			image = (<img style={{opacity: 0.5}} src={this.props.imageUrl} />)
-		}
 		return (
-			<div><p className={"link"}><a href = {this.props.url}>{this.props.message}</a></p>{ image }</div>
+			<a href = {this.props.url}>
+				<div>
+					<img src = {this.props.imageUrl} />
+					<p>{this.props.message}</p>
+				</div>
+			</a>
 		)
 	}
+});
+
+export var GradeDistribution = React.createClass({
+    getDefaultProps: function () {
+        return ({
+          grades: [], 
+        });
+    },
+    getInitialState: function () {
+      var initialRecord = this.props.grades[0]; 
+      return ({
+        instructor: initialRecord.instructor,
+        term: initialRecord.term_month,
+        year: initialRecord.term_year
+      });
+    }, 
+    changeTerm: function (event) {
+      var term = event.target.value.substring(4, event.target.value.length);
+      var year = event.target.value.substring(0, 4);
+      this.setState ({
+        term: parseInt(term),
+        year: parseInt(year)
+      });
+    }, 
+    changeInstructor: function (event) {
+      var newSet = _.findWhere(this.props.grades, {instructor: event.target.value});
+      this.setState ({
+        instructor: event.target.value,
+        term: newSet.term_month,
+        year: newSet.term_year
+      });
+    }, 
+    fetchTerms: function () {
+      var listOfObjectsWithInstructorName = _.where(this.props.grades, {instructor: this.state.instructor});
+      
+      var termsListWithInstructorName = _.map(listOfObjectsWithInstructorName, (distribution) => { 
+        return ({month: distribution.term_month, year: distribution.term_year}) 
+      });
+
+      var selectTerm = (
+        <select value={this.state.year.toString()+this.state.term.toString()} onChange={this.changeTerm}>
+          {
+            termsListWithInstructorName.map((term) => {
+              return (<option key = {common.createReactRootIndex()} value={term.year.toString()+term.month.toString()}>{window.PRETTY_SESSION_BY_MONTH[term.month] + ", " + term.year}</option>)
+            })
+          }
+        </select>
+      )
+      return (selectTerm);
+    }, 
+    fetchInstructors: function () {
+      var instructors = _.map(this.props.grades, (record) => { return (record.instructor) });
+      var selectInstructor = (
+        <select value={this.state.instructor} onChange={this.changeInstructor}>
+          {
+            instructors.map((instructor) => {
+              return (<option key = {common.createReactRootIndex()} value={instructor}>{instructor}</option>)
+            }) 
+          }
+        </select>
+      )
+
+      return (selectInstructor);
+    }, 
+    fetchDataForCurrentState: function () {
+      var instructor = this.state.instructor;
+      var term = this.state.term;
+      var year = this.state.year;
+      var key = {
+        instructor: instructor,
+        term_month: term,
+        term_year: year
+      }
+
+      return (_.findWhere(this.props.grades, key));  
+    }, 
+    renderGraph: function () {
+      var terms = this.fetchTerms(); 
+      var instructors = this.fetchInstructors(); 
+      var data = this.fetchDataForCurrentState();
+      var points = data.letters.map((letter_grade, index) => {
+        return (
+          {
+            x: common.createReactRootIndex(), 
+            y: [parseInt(data.distributions[index])], 
+            count: data.counts[index], 
+            average: data.avg_letter_grade
+          }
+        );
+      }); 
+      return (
+        <div className="chart-wrapper">
+          { terms }
+          { instructors }
+          <StackedBarChart
+              points={points}
+              markers={[]}
+              placement={'bottom'}
+              barClasses={["received"]}
+              height={150}
+              width={null}
+              className="sparkline dashboard-sparkline" />
+        </div>
+      );
+    }, 
+    render: function () {
+      var graph = this.renderGraph();
+      return (
+        <div>{graph}</div>
+      );
+    }
 });

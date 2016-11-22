@@ -21,19 +21,8 @@ export var studentDriver = function () {
   var profileMe = (
     <common.Me />
   )
-
-  var responseBar = (<common.Response
-                      containStarBar={true}
-                      subject={"ECS"}
-                      number={"030"}
-                      id={"384"}
-                      isAnswered = {false}
-                      canAnswer = {true}
-                    />);
-
   ReactDOM.render(profileContent, document.getElementById('dataCompleted'));
   ReactDOM.render(profileMe, document.getElementById('profileProvider'));
-  ReactDOM.render(responseBar, document.getElementById('promptBar'));
 }
 
 
@@ -51,20 +40,10 @@ export var courseCommunityTabs = function () {
     graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>);
   }
   else {
-    var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
-    graphElement = (<graph.GradeDistributionBody key={common.createReactRootIndex()} instructors={instructors}/>);
+    graphElement = (<graph.GradeDistribution grades={window.COURSE['grades']}/>); 
   }
 
-  ReactDOM.render(<common.QAStream
-                    type = {'advice'}
-                    key={common.createReactRootIndex()}
-                    subject = {window.COURSE['subject']}
-                    column_size = {12}
-                    appendedComponent = {[graphElement]}
-                    id = {window.COURSE['id']}
-                    number = {window.COURSE['number']}
-                    title = {window.COURSE['title']}/>, document.getElementById('dataReviews'));
-
+  ReactDOM.render(graphElement, document.getElementById('dataReviews'));
   ReactDOM.render(<common.SJA_activity grades={window.COURSE['grades']} />, document.getElementById('sja_activity'));
 
 
