@@ -270,13 +270,13 @@ def establish_user_session(user_id, response, remember_me=False):
     if remember_me:
         response.set_cookie('token',
             value=session['token'],
-            max_age=remember_me_expiration.total_seconds(),
-            expires=datetime.now() + remember_me_expiration,
+            max_age=config.remember_me_expiration.total_seconds(),
+            expires=datetime.now() + config.remember_me_expiration,
             secure=True)
         response.set_cookie('user_id',
             value=str(session['user_id']),
-            max_age=remember_me_expiration.total_seconds(),
-            expires=datetime.now() + remember_me_expiration,
+            max_age=config.remember_me_expiration.total_seconds(),
+            expires=datetime.now() + config.remember_me_expiration,
             secure=True)
     else:
         response.set_cookie('token',
