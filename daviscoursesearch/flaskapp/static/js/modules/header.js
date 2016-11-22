@@ -68,10 +68,10 @@ export var courseCommunityTabs = function () {
   } else if (!window.COURSE['grades'].length) {
     graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>);
   }
-  else {
+  // else {
     var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
     graphElement = (<graph.GradeDistributionBody key={common.createReactRootIndex()} instructors={instructors}/>);
-  }
+  // }
 
   ReactDOM.render(<common.QAStream
                     type = {'advice'}

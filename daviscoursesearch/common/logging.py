@@ -48,3 +48,4 @@ def log_js_exception(message, url, linecol, user_id):
           channel=config.slack_exception_channel,
           text=exception_json,
           username='discourse')
+

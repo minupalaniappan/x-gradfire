@@ -1,3 +1,12 @@
+
+{% macro subjectSelect(selected=None) %}
+<select class="subject_selection">
+    {% for subject in subjects %}
+      <option {{- ' selected' if selected == subject }}>{{ subject }}</option>
+    {% endfor %}
+  </select>
+{% endmacro %}
+
 {% macro role_select() -%}
   <div>
     <select class = "column-12 dropdown">

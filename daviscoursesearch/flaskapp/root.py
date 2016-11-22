@@ -1,6 +1,22 @@
+from ..common import config
+from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
+app = Flask(__name__)
+app.debug = (config.env == 'dev')
+app.config.from_object(__name__)
+app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
+app.secret_key = config.secret_key
+
+sentry = None
+if config.env == 'production':
+    from raven.contrib.flask import Sentry
+    sentry = Sentry(app, dsn=config.sentry_dsn)
+
+def log_exception_to_sentry():
+    if sentry:
+        sentry.captureException()
+
 from collections import OrderedDict
 from datetime import datetime
-from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 from functools import wraps
 from .utils.course_utils import get_course_detail, course_metadata_for_term, subjectsWithPrequisitesForTerm
 from .utils.instructor_utils import courses_taught_by_term, instructor_name_for_id, most_taught_subject, teaching_since
@@ -10,8 +26,6 @@ from .utils.search_utils import courses_and_sections_for_search, instructors_for
 from .utils.major_utils import majors_by_id, add_major, update_major, remove_major, get_major_req_json, store_major_reqs, get_major_detail
 from .utils.prereq_utils import store_prereq_json
 from .utils import utils, discussion_utils, student_utils, course_utils
-from ..common.config import secret_key, remember_me_expiration, intercom_secret_key
-from ..common import config
 from ..common import constants as const
 from ..common.logging import exception_logger, slack_log_exception, log_js_exception
 from itertools import chain
@@ -23,15 +37,6 @@ import math
 import time
 from . import service
 import re
-app = Flask(__name__)
-app.debug = (config.env == 'dev')
-app.config.from_object(__name__)
-app.config.from_envvar('DAVISCOURSESEARCH_SETTINGS', silent=True)
-app.secret_key = secret_key
-sentry = None
-if config.env == 'production':
-    from raven.contrib.flask import Sentry
-    sentry = Sentry(app, dsn=config.sentry_dsn)
 
 # Profiler
 # if app.debug:
@@ -625,7 +630,7 @@ def apiPrograms():
     return json.dumps(service.api.programs.getPrograms(), cls=utils.SchemaEncoder)
 
 @app.route('/api/course/<subject>/<number>/grades')
-@auth_required
+# @auth_required
 def apiCourseGrades(subject, number):
     return json.dumps(service.api.course.get_grades(subject, number), cls=utils.SchemaEncoder)
 

@@ -5,6 +5,7 @@ from ...common import constants as const
 from ...common import logging
 from ...common import config
 from .db_utils import redis_conn
+from ..root import log_exception_to_sentry
 import json
 import redis
 import re
@@ -183,6 +184,7 @@ def redis_lru(capacity=5000, slice=slice(None)):
             try:
                 eject()
             except redis.exceptions.RedisError as e:
+                log_exception_to_sentry()
                 logging.exception_logger.exception('Redis error')
                 return value
             redis_conn.incr(cache_miss)
@@ -213,7 +215,7 @@ def redis_lru(capacity=5000, slice=slice(None)):
                     key = pickle.dumps(items[slice])
                     return get(key) or add(key, func(*args, **kwargs))
             except redis.exceptions.RedisError as e:
-                pass
+                log_exception_to_sentry()
             return func(*args, **kwargs)
 
         def info():

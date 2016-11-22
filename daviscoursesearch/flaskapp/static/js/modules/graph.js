@@ -5,7 +5,7 @@ import * as update from 'update'
 export var DetermineGlobals = function () {
 	Chart.defaults.global.defaultFontColor = "#333";
 	Chart.defaults.global.defaultFontFamily = "'Work Sans', sans-serif";
-
+	if(!Chart.plugins) return;
 	Chart.plugins.register({
 	  afterDraw: function (chart, easingDecimal) {
 	    var yScale = chart.scales['y-axis-0'];
