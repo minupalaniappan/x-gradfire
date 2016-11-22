@@ -2,52 +2,6 @@ import * as common from 'common'
 import * as update from 'update'
 
 
-export var DetermineGlobals = function () {
-	Chart.defaults.global.defaultFontColor = "#333";
-	Chart.defaults.global.defaultFontFamily = "'Work Sans', sans-serif";
-	if(!Chart.plugins) return;
-	Chart.plugins.register({
-	  afterDraw: function (chart, easingDecimal) {
-	    var yScale = chart.scales['y-axis-0'];
-	    var helpers = Chart.helpers;
-	    var chartArea = chart.chartArea;
-
-	    // draw labels - all we do is turn on display and call scale.draw
-	    yScale.options.display = true;
-	    yScale.draw.apply(yScale, [chartArea]);
-	    yScale.options.display = false;
-
-	    // draw the grid lines - simplified version of library code
-	    yScale.ctx.save();
-	    yScale.ctx.globalCompositeOperation = 'destination-over';
-	    helpers.each(yScale.ticks, function (label, index) {
-	      if (label === undefined || label === null) {
-	        return;
-	      }
-
-	      var yLineValue = this.getPixelForTick(index);
-	      yLineValue += helpers.aliasPixel(this.ctx.lineWidth);
-
-	      this.ctx.lineWidth = this.options.gridLines.lineWidth;
-	      this.ctx.strokeStyle = '#F5F5F5';
-
-	      this.ctx.beginPath();
-	      this.ctx.moveTo(chartArea.left+40, yLineValue);
-	      this.ctx.lineTo(chartArea.right, yLineValue);
-	      this.ctx.stroke();
-
-	    }, yScale);
-	    yScale.ctx.restore();
-
-	    yScale.ctx.save();
-	    yScale.ctx.fillStyle = 'rgba(0,0,0,0)';
-	    yScale.ctx.globalCompositeOperation = 'destination-over';
-	    yScale.ctx.fillRect(0, yScale.bottom, chartArea.right, chartArea.bottom);
-	    yScale.ctx.restore();
-	  },
-	});
-}
-
 export var GradeDistributionBody = React.createClass({
 	getInitialState: function () {
 		return ({
@@ -56,10 +10,10 @@ export var GradeDistributionBody = React.createClass({
 		});
 	},
 	termFinder: function () {
-		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0];
+		var term = update.fetchTerms(window.COURSE['grades'], this.props.instructors[0])[0]; 
 		term = term['term_month'] +"," + term['term_year'];
 		return (term);
-	},
+	}, 
 	buildInstructors: function () {
 		var instructors = this.props.instructors;
 		var options = [];
@@ -114,13 +68,13 @@ export var GradeDistributionBody = React.createClass({
 
 		return (
 			<div>
-				<div className = "width-5 inline padding-combo-1-2 border-top">
+				<div className = "width-5 inline padding-combo-1-2">
 					<p className={"tab heavy"}>INSTRUCTOR</p>
                 </div>
-                <div className = "width-5 inline padding-combo-1-2 border-top">
+                <div className = "width-5 inline padding-combo-1-2">
 					<p className={"tab heavy"}>TERM</p>
                 </div>
-				<div className = "width-5 inline paddingNoneHorizontal center padding-1">
+				<div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
 					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
 	                		onChange={this.changeInstructor}
 	                		value = {this.state.instructor}
@@ -129,7 +83,7 @@ export var GradeDistributionBody = React.createClass({
 	                	{ instructors }
 	                </select>
                 </div>
-                <div className = "width-5 inline paddingNoneHorizontal center padding-1">
+                <div className = "width-5 inline paddingNoneHorizontal center padding-1 border">
 					<select className= "width-10 dropdown-blank column-6" id = "select_teacher_per_term_data"
 	                		onChange={this.changeTerm}
 	                		value = {this.state.term}
@@ -138,7 +92,7 @@ export var GradeDistributionBody = React.createClass({
 	                	{ terms }
 	                </select>
                 </div>
-	            <div className="column-12 card-col graphbox">
+	            <div className="column-12">
 	            	{ chart }
 	            </div>
             </div>
@@ -155,7 +109,6 @@ export var BarChartAggregate = React.createClass({
 	},
 	updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
-				DetermineGlobals();
         this.loadGraph(ctx);
     },
     fetchPercentage: function (arr) {
@@ -163,16 +116,18 @@ export var BarChartAggregate = React.createClass({
     	arr = arr.map((elem, index)=> {
     		return ((elem*100)/(that.props.counts.reduce(function(a, b) { return a + b; }, 0)))
     	});
-    	return (arr);
-    },
+    	return (arr); 
+    }, 
 	loadGraph: function (ctxRef) {
 		var grades = {counts: this.props.counts, distributions: this.fetchPercentage(this.props.counts), letters: this.props.labels}
 		var data = {
 		    labels: this.props.labels,
 		    datasets: [{
-		        backgroundColor: "#B5EDFF",
-		        borderColor: "#2ECBFF",
+		        backgroundColor: "#C2D1FF",
+		        borderColor: "#C2D1FF",
 		        borderWidth: 1,
+		        hoverBackgroundColor: "#295EFF",
+		        hoverBorderColor: "#295EFF",
 		        data: this.fetchPercentage(this.props.counts)
 		    }],
 		};
@@ -180,46 +135,26 @@ export var BarChartAggregate = React.createClass({
 	        type: 'bar',
 	        data: data,
 	        options: {
-						layout: {
-							padding: {
-								top: 20,
-								left: -10
-							}
-						},
-						showLines: true,
 		        legend: {
 		          display: false
 		        },
 		        animation: false,
 		        scales: {
-							yAxes: [{
-			          id: 'y-axis-0',
-			          display: false,
-			          gridLines: {
-			            display: false,
-			            lineWidth: 2,
-			            color: "rgba(0, 0, 0, 0)"
-			          },
-			          ticks: {
-			            mirror:true,
-			            fontColor: "#333",
-			            callback: function(value, index, ticks) {
-			              return (value);
-			            },
-			          },
-			          afterBuildTicks: function(chart) {
-
-			          }
-			        }],
-							xAxes: [{
-			          id: 'x-axis-0',
-			          gridLines: {
-			            display: false,
-									color: "#F5F5F5"
-			          },
-			          ticks: {
-			          }
-			        }]
+	        	  gridLines: {
+                    display:false
+                  },
+		          yAxes: [{
+		            ticks: {
+		              callback: function(value, index, ticks) {
+		                return (value + '%');
+		              }
+		            },
+		          }],
+		          xAxes: [{
+		          	gridLines: {
+						color: 'rgba(0,0,0,0)'
+					} 
+		          }]
 		        },
 		        tooltips : {
 		          callbacks: {
@@ -239,10 +174,10 @@ export var BarChartAggregate = React.createClass({
     },
 	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 200, width: '80%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
 		)
 	}
-});
+}); 
 
 export var GradeChart = React.createClass({
 	componentDidMount: function () {
@@ -256,7 +191,6 @@ export var GradeChart = React.createClass({
     },
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
-				DetermineGlobals();
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
@@ -271,11 +205,15 @@ export var GradeChart = React.createClass({
 
 	    for (var i = 0; i < grades['letters'].length; i++) {
 		    if(i == indexOfAverageGrade) {
-		      backgroundColorArray.push("#FFCFCF");
-		      borderColorArray.push("#FF3838");
+		      backgroundColorArray.push("#FF4262");
+		      hoverBackgroundColorArray.push("#FF4262");
+		      borderColorArray.push("#FF4262");
+		      borderColorHoverArray.push("#FF4262");
 		    } else {
-		      backgroundColorArray.push("#B5EDFF");
-		      borderColorArray.push("#2ECBFF");
+		      backgroundColorArray.push("#C2D1FF");
+		      hoverBackgroundColorArray.push("#C2D1FF");
+		      borderColorArray.push("#295EFF");
+		      borderColorHoverArray.push("#295EFF");
 		    }
 		}
 
@@ -295,46 +233,27 @@ export var GradeChart = React.createClass({
 	        type: 'bar',
 	        data: data,
 	        options: {
-						layout: {
-							padding: {
-								top: 20,
-								left: -10
-							}
-						},
-						showLines: true,
 		        legend: {
 		          display: false
 		        },
 		        animation: false,
 		        scales: {
-							yAxes: [{
-			          id: 'y-axis-0',
-			          display: false,
-			          gridLines: {
-			            display: false,
-			            lineWidth: 2,
-			            color: "rgba(0, 0, 0, 0)"
-			          },
-			          ticks: {
-			            mirror:true,
-			            fontColor: "#333",
-			            callback: function(value, index, ticks) {
-			              return (value);
-			            },
-			          },
-			          afterBuildTicks: function(chart) {
-
-			          }
-			        }],
-							xAxes: [{
-			          id: 'x-axis-0',
-			          gridLines: {
-			            display: false,
-									color: "#F5F5F5",
-			          },
-			          ticks: {
-			          }
-			        }]
+		          gridLines: {
+	                display:false
+	              },
+	              scaleLabel: "<%= ' ' + value%>", 
+		          yAxes: [{
+		            ticks: {
+		              callback: function(value, index, ticks) {
+		                return (value + '%');
+		              }
+		            },
+		          }],
+		          xAxes: [{
+		          	gridLines: {
+						color: 'rgba(0,0,0,0)'
+					} 
+		          }]
 		        },
 		        tooltips : {
 		          callbacks: {
@@ -342,11 +261,15 @@ export var GradeChart = React.createClass({
 		              return(grades['counts'][tooltipItems[0]['index']] + " students");
 		            },
 		             label: function(tooltipItems, data) {
+		              if(indexOfAverageGrade == tooltipItems['index']) {
+		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s (average)");
+		              } else {
 		                return(grades['distributions'][tooltipItems['index']].toFixed(2) + "% " + grades['letters'][tooltipItems['index']] + "'s");
 		              }
 		            }
 		          }
 		        }
+	        }
 	    });
 
 	    window.COURSE['gradechart'] = myBarChart;
@@ -354,7 +277,7 @@ export var GradeChart = React.createClass({
     },
  	render: function () {
 		return (
-			<div><canvas ref = "canvas" style = {{height: 300, width: '80%'}}/></div>
+			<div><canvas ref = "canvas" style = {{height: 'auto', width: '100%'}}/></div>
 		)
 	}
 });
@@ -372,8 +295,7 @@ export var LineChart = React.createClass({
     updateCanvas: function () {
         const ctx = this.refs.canvas.getContext('2d');
         ctx.canvas.width = 100;
-				ctx.canvas.height = 30;
-				DetermineGlobals();
+		ctx.canvas.height = 30;
         this.loadGraph(ctx);
     },
     loadGraph: function (ctxRef) {
@@ -381,10 +303,10 @@ export var LineChart = React.createClass({
     	var data = {
 		    labels: this.props.labels,
 		    datasets: [{
-		        borderWidth: 1,
-		        borderColor: "#59ABE3",
-		        backgroundColor: "#FFFFFF",
-		        data: this.props.counts,
+		        borderWidth: 2,
+		        borderColor: "#59ABE3", 
+		        backgroundColor: "#FFFFFF", 
+		        data: this.props.counts, 
 		        lineTension: 0
 		    }],
 		};
@@ -406,10 +328,10 @@ export var LineChart = React.createClass({
 			scales: {
 				gridLines: {
 					display: false
-				},
+				}, 
 				xAxes: [{
 	                display: false
-	            }],
+	            }], 
 	            yAxes: [{
 	                display: false
 	            }]
@@ -418,7 +340,7 @@ export var LineChart = React.createClass({
 
 		var myLineChart = new Chart(ctxRef, {
 			type: 'line',
-			data: data,
+			data: data, 
 			options: options
 		});
 
@@ -429,7 +351,7 @@ export var LineChart = React.createClass({
 		)
 	}
 
-});
+}); 
 
 export var GraphWarning = React.createClass({
 	propTypes: {
