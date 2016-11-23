@@ -67,11 +67,15 @@ export var courseCommunityTabs = function () {
       imageUrl={'/static/imgs/grades.png'} />);
   } else if (!window.COURSE['grades'].length) {
     graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>);
+  } else if (window.USER_META['transcript_needs_update']) {
+    graphElement = (<graph.GraphWarning url={'/settings?ref=course'}
+      message={'Upload your transcript to view grade distributions'}
+      imageUrl={'/static/imgs/grades.png'} />);
   }
-  // else {
+  else {
     var instructors = update.fetchInstructorsForGradeDistribution(window.COURSE['grades']);
     graphElement = (<graph.GradeDistributionBody key={common.createReactRootIndex()} instructors={instructors}/>);
-  // }
+  }
 
   ReactDOM.render(<common.QAStream
                     type = {'advice'}

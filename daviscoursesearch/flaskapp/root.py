@@ -630,7 +630,7 @@ def apiPrograms():
     return json.dumps(service.api.programs.getPrograms(), cls=utils.SchemaEncoder)
 
 @app.route('/api/course/<subject>/<number>/grades')
-# @auth_required
+@auth_required
 def apiCourseGrades(subject, number):
     return json.dumps(service.api.course.get_grades(subject, number), cls=utils.SchemaEncoder)
 

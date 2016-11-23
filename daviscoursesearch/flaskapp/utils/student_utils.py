@@ -346,7 +346,6 @@ def user_meta_by_id(user_id):
     verified,
     signup_time,
     (SELECT COUNT(*) FROM course_answers WHERE user_id = %s) answer_count
-
     FROM users
     WHERE users.id = %s
     GROUP BY users.id""", (user_id, user_id))
