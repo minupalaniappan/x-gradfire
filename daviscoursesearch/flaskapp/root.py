@@ -298,15 +298,15 @@ def preferences_form():
 @auth_required
 def handle_preferences(errors=[]):
     context = template_context()
-    if context['user_meta']['role'] == 'student':
-        transcript = request.form['transcript']
-        programs = request.form.getlist('programs')
-        try:
-            service.user.update_student(session['user_id'], transcript, programs)
-        except InvalidTranscriptError:
-            errors.append("""Invalid transcript.
-                Please make sure the contents of your entire OASIS transcript
-                is copied into the text box.""")
+    transcript = request.form['transcript']
+    programs = request.form.getlist('programs')
+    try:
+        service.user.update_student(session['user_id'], transcript, programs)
+    except InvalidTranscriptError:
+        log_exception_to_sentry()
+        errors.append("""Invalid transcript.
+            Please make sure the contents of your entire OASIS transcript
+            is copied into the text box.""")
 
     form_stripped = {k: v.strip() for k, v in request.form.items() if v.strip()}
     try:
@@ -924,6 +924,7 @@ def onboard_process():
         try:
             service.onboard.process_student_onboard(session['user_id'], transcript, programs)
         except InvalidTranscriptError:
+
             return redirect('/onboard?role=student&error=invalid_transcript')
     elif request.form.get('instructor_id'):
         # Instructor
