@@ -266,7 +266,6 @@ const UserRoleChoice = React.createClass({
 
 const transcriptUpload = <TranscriptUpload />
 const showTranscriptUpload = () => {
-    console.log("hi");
     ReactDOM.render(transcriptUpload, document.getElementById('user-role-detail'))
 };
 

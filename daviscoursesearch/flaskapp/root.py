@@ -68,17 +68,23 @@ def ensure_verified_session():
     if not verify_session(session.get('user_id'), session.get('token')):
         session.clear()
 
-def auth_required(func):
-    @wraps(func)
-    def verify_auth(*args, **kwargs):
-        if not verify_session(session.get('user_id'), session.get('token')) or (
-            request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
-            session.clear()
-            return redirect(url_for('login'))
+def auth_required(func=None, onboard_redirect=True):
+    def decorator(f):
+        @wraps(f)
+        def verify_auth(*args, **kwargs):
+            if not verify_session(session.get('user_id'), session.get('token')) or (
+                request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
+                session.clear()
+                return redirect(url_for('login'))
+            if onboard_redirect:
+                if not student_utils.get_user_role(session.get('user_id')):
+                    return redirect(url_for('onboard'))
 
-        return func(*args, **kwargs)
-
-    return verify_auth
+            return f(*args, **kwargs)
+        return verify_auth
+    if func:
+        return decorator(func)
+    return decorator
 
 @app.context_processor
 def template_utility_processor():
@@ -907,7 +913,7 @@ def user_saved_advice():
     return service.api.advice_saved_by_user(session['user_id'])
 
 @app.route('/onboard')
-@auth_required
+@auth_required(onboard_redirect=False)
 def onboard():
     if service.onboard.is_user_onboarded(session['user_id']):
         return redirect('profile')
@@ -915,16 +921,18 @@ def onboard():
     return render_template('pages/onboard.html', **template_context())
 
 @app.route('/onboard', methods=['POST'])
-@auth_required
+@auth_required(onboard_redirect=False)
 def onboard_process():
     if request.form.get('transcript'):
         # Student
         transcript = request.form['transcript']
+        if not ('programs' in request.form):
+            return redirect('/onboard?role=student&error=no_program')
+
         programs = request.form['programs']
         try:
             service.onboard.process_student_onboard(session['user_id'], transcript, programs)
         except InvalidTranscriptError:
-
             return redirect('/onboard?role=student&error=invalid_transcript')
     elif request.form.get('instructor_id'):
         # Instructor
@@ -959,7 +967,7 @@ def profile():
         resend_verification_email(session['user_id'])
         return redirect(url_for('profile', resent_verification=1))
 
-    if context['user_meta']['role'] == 'student' or not context['user_meta']['role']:
+    if context['user_meta']['role'] == 'student':
         completed_courses = completed_courses_and_urls(session['user_id'])
         return render_template('pages/student_profile.html', **context)
     elif context['user_meta']['role'] == 'instructor':

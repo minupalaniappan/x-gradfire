@@ -132,6 +132,11 @@ def add_user_google(token_info):
 
   return cur.fetchone()[0]
 
+def get_user_role(user_id):
+  cur = db_conn.cursor()
+  cur.execute("SELECT role FROM users WHERE id = %s", (user_id,))
+  return cur.fetchone()[0]
+
 def add_user_email(email, password, name, role, major_ids=None):
   # TODO update for new schema
 

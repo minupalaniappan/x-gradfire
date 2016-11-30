@@ -1,5 +1,6 @@
 from ..utils import student_utils, user
 from ..utils.db_utils import conn
+import psycopg2
 
 def is_user_onboarded(user_id):
     cur = conn.cursor()
@@ -8,13 +9,13 @@ def is_user_onboarded(user_id):
 
 def process_student_onboard(user_id, transcript, program_ids):
     student_utils.handle_transcript(user_id, transcript)
-    student_utils.add_student_meta(user_id, program_ids)
-    user.set_role(user_id, 'student')
-    # TODO handle programs.
-    # 1. db update students_programs table
-    # 2. insert programs
-    # 3. update user meta / other occurences to read program ids instead of major
+    try:
+        student_utils.add_student_meta(user_id, program_ids)
+    except psycopg2.IntegrityError:
+        # Student already onboarded; update instead of insert
+        student_utils.set_student_programs(user_id, program_ids)
 
+    user.set_role(user_id, 'student')
 
 def process_instructor_onboard(user_id, instructor_id):
     user.set_role(user_id, 'instructor')
