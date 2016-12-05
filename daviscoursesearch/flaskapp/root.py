@@ -935,7 +935,7 @@ def onboard_process():
         try:
             service.onboard.process_student_onboard(session['user_id'], transcript, programs)
         except InvalidTranscriptError:
-            return redirect('/onboard?role=student&error=invalid_transcript')
+            return redirect('/onboard?role=student&error=invalid_tratnscript')
     elif request.form.get('instructor_id'):
         # Instructor
         service.onboard.process_instructor_onboard(session['user_id'], request.form['instructor_id'])

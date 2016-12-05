@@ -185,12 +185,16 @@ const TranscriptUpload = React.createClass({
               <ProgramSelect />
             </div>
             <div>
-              <h3 className="regular padding-1 left">Provide your university transcript</h3>
+              <h3 className="regular padding-1 left">Upload your classes</h3>
+              <p class="regular">Personalize your Gradfire experience in 3 easy steps</p>
+
               <div className="padding-1">
                 <p className="regular">1. <a target="_blank" className="link" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis</a></p>
               </div>
               <div className="padding-1">
                 <p className="regular">2. Login, and copy the whole page.</p>
+                <p class="regular">Mac: Command-A, Command-C</p>
+              <p class="regular">Windows: Ctrl-A, Ctrl-C</p>
               </div>
               <div className="padding-1">
                 <p className="regular">3. Paste your transcript into the input box below.</p>

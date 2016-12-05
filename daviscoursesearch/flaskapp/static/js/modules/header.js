@@ -69,7 +69,7 @@ export var courseCommunityTabs = function () {
     graphElement = (<graph.GraphWarning url={'/about'} message={'This class does not have data'}/>);
   } else if (window.USER_META['transcript_needs_update']) {
     graphElement = (<graph.GraphWarning url={'/settings?ref=course'}
-      message={'Upload your transcript to view grade distributions'}
+      message={'Upload your classes to view grade distributions'}
       imageUrl={'/static/imgs/grades.png'} />);
   }
   else {
