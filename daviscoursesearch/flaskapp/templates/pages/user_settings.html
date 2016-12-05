@@ -8,7 +8,9 @@
 <section class = "wrapper-6 padding-10">
     <form action="{{ request.path }}" method="POST">
         <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true"><h3 class="padding-1 column-12 left">Update Transcript</h3></a>
-        <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis to copy transcript</a>
+        <a target="_blank" href="https://students.ucdavis.edu/student/courses.aspx?sv=true">Visit Oasis and copy the whole page &rarr;</a>
+        <p class="small">Mac: Command-A, Command-C</p>
+        <p class="small">Windows: Ctrl-A, Ctrl-C</p>
         <div class="column-12 padding-2">
             <textarea class="column-12 foundation-form" id = "transcript_upload" name="transcript" onclick="this.focus();this.select();" >
                 {{- 'Paste transcript here' -}}

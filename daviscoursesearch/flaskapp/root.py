@@ -75,7 +75,7 @@ def auth_required(func=None, onboard_redirect=True):
             if not verify_session(session.get('user_id'), session.get('token')) or (
                 request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
                 session.clear()
-                return redirect(url_for('home'))
+                return redirect(url_for('home', ref=func.__name__))
             if onboard_redirect:
                 if not student_utils.get_user_role(session.get('user_id')):
                     return redirect(url_for('onboard'))
@@ -162,7 +162,9 @@ def home(signup_errors=None):
         return redirect(url_for('profile'))
 
     context['majors'] = majors_by_id()
+    ref = request.args.get('ref')
     return render_template('pages/index.html',
+        ref_url=url_for(ref) if ref else None,
         signup_errors=signup_errors, **context)
 
 @app.route("/admin/api/major_reqs_by_id")

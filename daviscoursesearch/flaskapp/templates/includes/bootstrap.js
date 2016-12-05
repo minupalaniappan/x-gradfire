@@ -30,7 +30,14 @@ window.GAuth = {
   onSignIn: function(googleUser) {
     var id_token = googleUser.getAuthResponse().id_token;
     var profile = googleUser.getBasicProfile();
-    sendSignIn(profile.getEmail(), id_token, redirectToOnboard);
+    if(referringUrl == null) {
+      sendSignIn(profile.getEmail(), id_token, redirectToOnboard);
+    }
+    else {
+      sendSignIn(profile.getEmail(), id_token, function() {
+        window.location = referringUrl;
+      });
+    }
   }
 }
 // platform.js?onload=googleApiInit

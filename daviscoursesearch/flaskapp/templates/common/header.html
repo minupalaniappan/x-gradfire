@@ -41,6 +41,7 @@
     </script>
   {% endif %}
   <script>
+  var referringUrl = {{ ref_url | tojson if ref_url else 'null' }};
   {% include 'includes/bootstrap.js' %}
   </script>
   {% if env == 'production' %}
