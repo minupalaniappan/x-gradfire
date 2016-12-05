@@ -807,7 +807,7 @@ def set_transcript_needs_update(user_id, transcript_needs_update):
 def handle_transcript(user_id, transcript_text):
   completed_course_ids, tentative_course_ids, course_equivalences = parse_transcript(transcript_text)
   if not (completed_course_ids or tentative_course_ids or course_equivalences):
-    raise InvalidTranscriptError()
+    raise InvalidTranscriptError(transcript_text)
 
   cur = db_conn.cursor()
   cur.execute("""
