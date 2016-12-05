@@ -75,7 +75,7 @@ def auth_required(func=None, onboard_redirect=True):
             if not verify_session(session.get('user_id'), session.get('token')) or (
                 request.path.startswith('/admin') and not user_is_admin(session.get('user_id'))):
                 session.clear()
-                return redirect(url_for('login'))
+                return redirect(url_for('home'))
             if onboard_redirect:
                 if not student_utils.get_user_role(session.get('user_id')):
                     return redirect(url_for('onboard'))
@@ -349,7 +349,7 @@ def handle_reset_password(user_id):
     except InvalidPasswordError as e:
         return render_template('pages/reset_password.html', error=e, **template_context())
 
-    return redirect(url_for('login'))
+    return redirect(url_for('home'))
 
 @app.route('/send_password_reset', methods=['GET'])
 def send_password_reset_form():
@@ -387,9 +387,9 @@ def verify_email():
     stored_code = verification_code_for_user(user_id)
     if stored_code == request.args.get('code'):
         set_user_is_verified(user_id)
-        return redirect(url_for('login', verified=1))
+        return redirect(url_for('home', verified=1))
     else:
-        return redirect(url_for('login', verified=0))
+        return redirect(url_for('home', verified=0))
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
