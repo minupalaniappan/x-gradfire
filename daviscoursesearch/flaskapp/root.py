@@ -1,3 +1,4 @@
+from werkzeug.routing import BuildError
 from ..common import config
 from flask import Flask, abort, render_template, request, redirect, session, url_for, make_response
 app = Flask(__name__)
