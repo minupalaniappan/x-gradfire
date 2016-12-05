@@ -163,9 +163,14 @@ def home(signup_errors=None):
 
     context['majors'] = majors_by_id()
     ref = request.args.get('ref')
-    return render_template('pages/index.html',
-        ref_url=url_for(ref) if ref else None,
-        signup_errors=signup_errors, **context)
+    try:
+        return render_template('pages/index.html',
+            ref_url=url_for(ref) if ref else None,
+            signup_errors=signup_errors, **context)
+    except BuildError:
+        return render_template('pages/index.html',
+            ref_url=None,
+            signup_errors=signup_errors, **context)
 
 @app.route("/admin/api/major_reqs_by_id")
 @auth_required
@@ -935,7 +940,7 @@ def onboard_process():
         try:
             service.onboard.process_student_onboard(session['user_id'], transcript, programs)
         except InvalidTranscriptError:
-            return redirect('/onboard?role=student&error=invalid_tratnscript')
+            return redirect('/onboard?role=student&error=invalid_transcript')
     elif request.form.get('instructor_id'):
         # Instructor
         service.onboard.process_instructor_onboard(session['user_id'], request.form['instructor_id'])
